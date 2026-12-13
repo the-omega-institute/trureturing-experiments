@@ -1,4 +1,4 @@
-# 原始持久谱律上的注册弧体与受限 spin-1 联合记忆
+# 原始持久谱律上的注册弧体、联合记忆与原 C19/B2 算子三角
 
 在完整有理单位载体、原高度制备 \(\eta\)、完整带号 Poisson 零点律 \(p\) 和同一持久标签下，固定读数
 \(\Phi(q)=4\operatorname{Re}(q)^2-1\) 是整个 \(V=\operatorname{Im}\mathbb H\) 注册边界上的连续函数。
@@ -24,6 +24,11 @@ Pell 条件首项则有实际 Gibbs 加权的精确有限投影公式；\(\epsil
 \(0.0001488106671708162022718576034\)，包围半径小于 \(1.6\times10^{-32}\)。这依赖完整入射能量和接受率。新增对象是一个内点上的有限受限场，源壳、联络及物理标量读数仍按原处方使用。结果限于所定义的模型，尚无物理选态机制或参数拟合依据；所列证明和数值不构成新的 Lean 核验证据。
 
 [唯一复算程序](ch39-active-native-matter.py) · [紧凑生成结果](ch39-active-native-matter.json)。这里给出定义与证明，JSON 给出有外向误差包围的数值、全部十二态入射能量、逆地址表和重建表的摘要。完整地址表及接受表在执行中重建、检查，不存储大矩阵或轨迹。
+
+原十九维复振幅另有下文的算子三角构造：在明示的 Gibbs 制备、地址绑定和量子重置下，
+原 \(16\times19\) 消费者 \(B_2\) 的两对指令响应严格下降超过 \(4043/10000>2/5\)。
+这是另一项 **MODEL**，没有增加受限 spin-1 仿真。它保留完整时长律及平稳一步地址边缘，
+却改变地址和端点历史；前面的记忆定理只用于原辅助过程。
 
 ## 源绑定与制备
 
@@ -607,6 +612,289 @@ Pell 的 \(U=17/18\) 四地址图有 24 个十二态分量。
 
 原质量、手征、行列式及 gauge/Higgs/vacuum 读数继续是同一 \(X\) 上的原函数，在原 \(\nu\) 下的可积期望也保持。原三窗认证检验的是源律支持身份，新增场的能量与归一化不进入原物理读数。没有场对原 \(K_z\) 的反馈、没有壳钟演化、没有从源作用选择 \(\epsilon\) 的物理机制。导入 RH 只提供实际临界线零点的身份；Metropolis 平衡、商态算术及反射因式分解没有新 RH 步骤。共同动力学的物理选择仍是开放条件。
 
+## 原 C19/B2 的算子三角与量子反馈
+
+本节给原内部振幅一个不同的量子仪器；上述“没有反馈”、reducing 分解、谱隙、
+\(\Theta(L_n)\) 及 Regge 切口属于前述辅助过程 \(A\)，没有自动转移到这里的新过程。
+新构造不把受限 spin-1 当作原物质，仍使用原 \(\mathbb C^{19}\)、
+\(H=L_2(X)\)、原矩形 \(B_2\) 与共同 \(c\)。
+
+本节源固定为 books fcacc3dc26336f5534550a19960da3138fb361a1、
+main 82678c5e0b2e1eb033bd90471e45b5191073110d、
+experiments 13848163b3236fe2d094433208c37e4797ea1726。
+重新核对 books 的 ch01、ch07、完整 7.2.1 原边界合同、ch07-s03、
+actual-body 附录、H.2.1 及 ch03-s04，和实验的 laplacian、boundary_sites、
+high_squares 及原几何定义。canonical ch07-s02-lattice-weyl-and-taste-matching.md
+的 SHA-256 是 630cb255320e565678dd64e3cecdb2af7701a9a3b2bc4726725f94fb65b19fe1。
+该章还讨论别的动能加权边界模型；这里严格采用已存在程序的未额外加权
+\(B_2=R_TL_2\)，不移植那些模型的质量隙或色制备结果。
+所有读取来自拥有仓库的固定 Git 对象，关闭 lazy fetch；未修改输入提交。
+
+### 源边、全地址绑定与制备
+
+原行 \(i\)、列 \(j\) 的元素为 \(-w_{ij}t_{ij}\)，\(t_{ij}=g_{ij}^2\)。令
+\[
+ P_{ij}=\tfrac12(e_i-\overline{t_{ij}}e_j)(e_i-\overline{t_{ij}}e_j)^*,
+ \qquad V_{ij}=I+(\omega-1)P_{ij},\quad \omega=(-1+i\sqrt3)/2 .
+\]
+直接乘法得 \(P=P^*=P^2\)、\(V^*V=I\)、\(V^3=I\)。
+保持原 \(g\) 的方向、钟及 \(d^2=200\) 负号；负号只在当前荷二平方中消掉。
+有 \(H=2\sum w_{ij}P_{ij}\) 及
+\(\langle f,Hf\rangle=\sum w_{ij}|f_i-t_{ij}f_j|^2\)。
+因 \(0<w_{ij}\le1\)、度至多 18，\(0\le H\le36I\)。
+十八个入射项每项至多四，故 \(0\le E_r(h)\le72\)；
+共同 \(E_{\rm rest}\) 只在归一 \(m_X\) 中约去。
+
+选定 \(\rho_X=e^{-H/540}/\operatorname{tr}e^{-H/540}\)。
+地址 4290 的 \(V\) 选为 \(V_{p,r}\)，地址 3 的 \(V\) 为 \(V_{r,y}\)，
+\(p=14,r=6,y=7\)。逆地址 \(30030/a\) 使用 \(V_a^*\)。
+其余三十个无序逆对以较小标签为正向，均使用 \(V_{p,r}\)。
+JSON 保存全部 32 个定向逆对。这是固定于 \(X,a\) 的 **MODEL 绑定**，
+不随 \(q,h,o\) 或历元改变；没有声称 64 地址覆盖 135 条不同源边。
+原 \(g_aq=Lq\bar R\) 和 \(h\mapsto[g_ah]\) 仍按原符号使用。
+全准备为
+\[
+ \nu_{H,\beta}(dX)\,p_{\rm occ}(o)\,\eta(q)\,m_X(h)\rho_X .
+\]
+shell 截点 \(H\) 与算子 \(H=L_2\) 由上下文区分；\(\beta\) 与 \(1/540\) 不同。
+完整 \(\nu,p_{\rm occ},\eta,m\) 的归一化、带号出现、重数及所有有理轨道均保留；
+\(X,o\) 持久且不同。\(\rho\)、绑定、仪器及重置都是新 MODEL 输入，不由 RH 选择。
+
+### 可复用的非对易算子三角引理
+
+**Operator-triangle lemma.** Let positive definite matrices \(M_0,M_1,M_2\)
+share one enclosure \(\ell I\le M_j\le uI\), \(\ell>0\), \(R=u/\ell<2\).
+Then \(C_\pm=(M_0+M_{1,2}-M_{2,1})/2\) are positive definite,
+\(C_++C_-=M_0\), and the ordered filters \(\sqrt{C_\pm}M_0^{-1/2}\)
+give a normalized two-outcome Kraus family after left multiplication by unitaries.
+Without any commutativity assumption,
+\[
+ \left\|\sqrt{C_\pm}M_0^{-1/2}-I/\sqrt2\right\|
+ \le\frac{R-1}{\sqrt2(1+\sqrt{2-R})}
+ =\frac{1-\sqrt{2-R}}{\sqrt2}.
+\]
+证明：Loewner 界给 \((2\ell-u)I/2\le C_\pm\le(2u-\ell)I/2\)。
+记 \(S=\sqrt{C_\pm}\)、\(T=\sqrt{M_0/2}\)、\(D=C_\pm-M_0/2\)，严格按次序有
+\[
+ S(S-T)+(S-T)T=D,\qquad
+ S-T=\int_0^\infty e^{-tS}D e^{-tT}\,dt .
+\]
+因 \(\|D\|\le(u-\ell)/2\)，积分范数至多
+\((u-\ell)/[2(\sqrt{(2\ell-u)/2}+\sqrt{\ell/2})]\)。
+再从**右边**乘 \(M_0^{-1/2}\)，范数至多 \(\ell^{-1/2}\)，即得引理。
+没有交换非对易平方根。
+
+对固定逆对的正向 \(a\)，设
+\[
+ M_j=m_X(g_a^jh)V^{-j}\rho_XV^j,\quad j=0,1,2,\qquad
+ A_+=V\sqrt{C_+}M_0^{-1/2},\quad A_-=V^*\sqrt{C_-}M_0^{-1/2}.
+\]
+取 \(\ell=m_{\min}\lambda_{\min}(\rho)\)、\(u=m_{\max}\lambda_{\max}(\rho)\)；
+共同归一量不能分开粗估。源界给
+\[
+ R\le e^{(72+36)/540}=e^{1/5}<11/9,\qquad C_\pm>7\ell I/18 .
+\]
+严格界由精确交错级数
+\(\log(11/9)>\sum_{k=1}^4(-1)^{k+1}(2/9)^k/k=1316/6561>1/5\) 认证。
+故 \(\sum_\pm A_\pm^*A_\pm=I\)。
+每支 \(\sigma\mapsto A_\pm\sigma A_\pm^*\) 是固定线性 CP 映射，
+任意辅助维数的放大仍是共轭正映射；总和 TP。观察结果后才按迹归一条件态。
+先以概率 \(2K_z(q,a)\) 选合法无序逆对，再读仪器结果并执行对应的实际地址及 \(h\) 更新，
+得到单一归一律。这不是由纯向量采样核推断 CP。
+
+### 平稳量子块、Petz 逆与较小比较器
+
+置 \(N_h=m_X(h)\rho_X\)。因 \(g_a^3=I\) 及平方根的酉协变，
+\[
+ C_-(g_ah)=V C_+(h)V^*,\quad
+ A_+(h)N_hA_+(h)^*=C_-(g_ah),\quad
+ A_-(g_ah)=N_h^{1/2}A_+(h)^*N_{g_ah}^{-1/2}.
+\]
+另一个入流为目标处的 \(C_+\)，两者相加为 \(N_{g_ah}\)。
+每对的 \(K\) 沿真实三周期恒定，\(\eta\) 在轨道内等点质量，故逐对成立；
+加上全部逆对及未变的 \(\nu,p_{\rm occ}\) 混合，严格保有上述平稳块。
+非负迹和由 Tonelli 交换。固定点 \(h\) 亦成立，合法带号 \(q\) 周期仍长三。
+
+最后一式是参考态的逐支 **Petz reversal**。
+含 \(\sqrt{2K}\) 的完整块仪器，其 Heisenberg 算子在
+\[
+ \langle F,G\rangle_{\Omega,\mathrm{KMS}}
+ =\sum_{q,h}\operatorname{tr}
+ (\Omega_{q,h}^{1/2}F_{q,h}^*\Omega_{q,h}^{1/2}G_{q,h}),
+ \quad\Omega_{q,h}=\eta(q)m_X(h)\rho_X
+\]
+下自伴：交换正反支并用上式及迹的循环性即可验证；完整律再积分 \(\nu p_{\rm occ}\)。
+这是 symmetric KMS/Petz 平衡，没有断言 GNS 内积
+\(\sum\operatorname{tr}(\Omega F^*G)\) 对称、modular covariance、可逆测量或物理时间反演。
+main 固定版的 FiniteStateChannel、finite_kraus_quantum_channel
+及 completed_reference_petz_channel 提供先前接口；没有编译新的精确应用。
+
+更小的比较器是
+\[
+ r_+=(m_0+m_1-m_2)/(2m_0),\quad r_-=(m_0+m_2-m_1)/(2m_0),
+ \qquad J_\pm=\sqrt{r_\pm}V^{\pm1}.
+\]
+因 \(m_{\max}/m_{\min}\le e^{2/15}<2\)，两率正且和为一，
+\(m_0r_+(h)=m_1r_-(g_ah)\)，故其平稳块是 \(m_X(h)I_{19}/19\)。
+它已能响应振幅，其效果是标量，不能产生量子态到地址的反馈。
+采用算子版本的额外理由是指定 Gibbs 平衡及非标量反馈，
+不声称它对振幅响应本身必要。比较器只作书面比较，没有新增仿真。
+
+### 原矩形消费者的两对响应
+
+边界函数给删行 \(\{6,7,8\}\)，保留其余十六行与全部十九列。
+由源相位模长和指定三条软边直接数得
+\[
+ Q=B_2^*B_2,\quad Q_{pp}=(18-3\delta)^2+12+3(1-\delta)^2
+ =339-114\delta+12\delta^2,\quad Q_{rr}=Q_{yy}=16,\quad\|B_2\|\le36 .
+\]
+中性迹仍为 \(270-6\delta\)，共同 \(c=15-\delta/3\)，
+源质量多项式仍为 \(D_q=L_q(L_q-cI)\)。
+这里只对原映射的输入取密度扩展 \(I(\sigma)=\operatorname{tr}(B_2\sigma B_2^*)\)；
+固定 \(X\) 的 high_squares 谱及原质量、规范和真空函数不变。
+
+在历元零重置仅量子输入为 \(D_p=|p\rangle\langle p|\)，保持其余准备，
+记录 \(q_0=1\) 及无序逆对 \(\{4290,7\}\)、\(\{3,10010\}\)，两步均不筛除任何量子结果。
+这是 CP 重置 \(\sigma\mapsto\operatorname{tr}(\sigma)D_p\)，Kraus 可取 \(|p\rangle\langle j|\)。
+它不是从 Gibbs 纯态轨迹抽出 \(D_p\)，也不以 Lüders 条件化悄悄重加权 \(\nu\)。
+Hurwitz 轨道每行有 24 个合法地址，全重叠 \(1/2\)，故每个指定逆对概率为 \(1/12\)，
+对任意正有限 \(w\) 与有限持久标记都一样。JSON 逐一保存四条真实带号分支。
+两对记录概率为 \(1/144\)，全律中的事件质量为 \(\eta(\{1\})/144>0\)；
+第二对选择不重加权第一步结果。
+
+为下述扰动比较，另定义辅助均匀滤波仪器
+\(A_s^0=V^s/\sqrt2,\ s\in\{+1,-1\}\)，下称均匀滤波控制。
+这里固定 \(\rho_X=e^{-H/540}/\operatorname{tr}e^{-H/540}\)，
+源上 \([P_{pr},\rho_X]\ne0\)，故仅令场逆温度 \(\epsilon=0\) 并不能得到这些滤波器。
+比较 Stinespring 等距映射时保留相同的初始物理 \(m_X\)（\(\epsilon=1/540\)）；
+\(\rho_X\) 仍固定如上，响应的量子输入仍是前述明示重置的 \(D_p\)。
+源 \(p-r\) 的 \(t=1\)，\(r-y\) 的真实未加钟相位为
+\[
+ g_{ry}=-(99+i\sqrt3)/\sqrt{9804},\qquad t_{ry}=(1633+33i\sqrt3)/1634 .
+\]
+精确 \(\mathbb Q(\sqrt{-3})\) 矩阵运算（其余十六坐标恒等）给未读混合
+\[
+ D_p\longmapsto\tfrac14D_p+\tfrac34D_r
+ \longmapsto\tfrac14D_p+\tfrac3{16}D_r+\tfrac9{16}D_y .
+\]
+两次均无非对角项，控制强度均为 \(Q_{pp}/4+12\le387/4\)；
+这些控制没有被当成物理 epsilon 的实际输出。
+
+引理使每对 Stinespring 等距映射距其控制至多
+\[
+ s\le1-\sqrt{2-R}<1-\sqrt7/3<71/600 ,
+\]
+最后一步由 \((529/200)^2<7\) 精确认证。
+两次顺序作用（含不同 \(h\) 的分支）距控制至多 \(2s\)：
+第二仪器作用在保留第一结果的正交直和上，每块都满足同一界，
+再用等距范数一及三角不等式。因选对不重加权，这正是记录事件的条件态。
+对 \(\epsilon=1/540\)，均匀于所有源 \(X,h\) 及有限标记，
+\[
+ \sqrt{I(\sigma_2)}\le\sqrt{387/4}+72s
+ <197/20+72(71/600)=1837/100 .
+\]
+源 \(\delta<(23/25)2^{-20}/(1823/60)<1/100\)，且 \(Q_{pp}\) 在此区间递减，故
+\[
+ I(D_p)>\frac{844653}{2500},\qquad I(\sigma_2)<\frac{3374569}{10000},\qquad
+ I(D_p)-I(\sigma_2)>\frac{4043}{10000}>\frac25 .
+\]
+严格全源界依赖书面扰动证明及精确算术，不依赖数值扫描或矩阵根近似。
+平稳 Gibbs 总平均没有漂移；这是明示干预的条件响应。
+将差乘记录指标，在完整准备上的平均仍严格大于
+\((\eta(\{1\})/144)(4043/10000)>0\)，未删其他轨道或截断 \(p\)。
+
+### 非标量效果与确实改变的历史
+
+源上 \([P_{pr},H]_{p,y}=(t_{ry}-1)/2=(-1+33i\sqrt3)/3268\ne0\)。
+若 \([P,\rho]=0\)，则与 \(\log\rho=-H/540-\mathrm{constant}\,I\) 也对易，矛盾。
+若 \(E_+=A_+^*A_+\) 是标量，取迹确定该标量后，\(P/(I-P)\) 交叉块要求
+\[
+ [m_1(\bar\omega-1)-m_2(\omega-1)]P\rho(I-P)=0 .
+\]
+系数虚部为 \(-\sqrt3(m_1+m_2)/2\ne0\)，不可能。
+于是效果非标量，确实反馈到两个不同原生端点。
+若要求每个密度输入仍有原地址概率 \(K\)，就必须 \(E_\pm=I/2\)，与此反馈不相容。
+
+即使平衡历史也改变。对同一逆对选两次，定义
+\(\|F\|_N^2=\sum_h\operatorname{tr}(N_h^{1/2}F_h^*N_h^{1/2}F_h)\)。
+Petz 恒等式给
+\[
+ \Pr(+,-\mid\text{同对两次})=\|E_-\|_N^2
+ =\tfrac14+\|E_--I/2\|_N^2>\tfrac14 .
+\]
+因 \(\sum_h\operatorname{tr}(N_hE_-)=1/2\)、\(\sum_h\operatorname{tr}N_h=1\)，
+交叉项消掉，忠实 \(N_h\) 使余项严格正。
+恢复选对系数 \((2K)^2\) 后，逐地址返回概率严格大于原 \(K^2\)。
+精确有理见证 \(q=(83,144,96,72)/205\) 上，4290 的目标只有这一地址到达，
+反向也只有地址 7 返回，重叠 \(18361/84050\)。
+该点有正 \(\eta\) 质量，故实际端点记录 \((q,q',q)\) 也有差异；
+没有据此断言所有未分辨总返回概率都增大。
+
+给定地址字的新似然为
+\(\prod_j[2K_z(q_{j-1},a_j)]Q_X(a_1,\ldots,a_n)\)，
+\(Q_X\) 是实际 Kraus 复合对初始 \(m_X(h)\rho_X\)（或明示重置）的迹，
+依赖 \(X\) 和整个字，与原生出现 \(o\) 无关。
+指定独立准备下，标记后验仍正比于
+\(p_{\rm occ}(o)e^{-\kappa|\gamma_o|S_n}D_O(\kappa|\gamma_o|)^{-n}\)；
+同一绝对高度的符号与重数仍不被分辨。
+壳后验要乘 \(Q_X\)，内部条件态要用 Kraus 复合，未来地址预测还需内部态，
+不能继续只用原 \((q,n,S_n)\) 闭合。
+相关初始输入、依赖出现的仪器或另加测量记录须使用完整新似然。
+
+### 完整时长律、几何与物理钟的界限
+
+每个正交三阶 \(g_a\) 有 \(u_a(q)=u_{a^{-1}}(q)=u_a(g_aq)\)。
+Hurwitz 共轭置换全部左右半单位，故完整合法重叠直方图在每个 \(G\) 轨道恒定。
+任意完整过去和任意内部量子准备下，一对的两结果概率和恰为一，因此
+\[
+ \Pr(\tau_{\rm next}=t\mid O,o,\mathrm{past})
+ =f_{O,z}(t)=c_O(t)w(e^{-t})e^{-zt}/D_O(z).
+\]
+这是全有理代数证明，有限分量只用于检查。
+逐步乘法给全部有限时长柱事件的原条件 iid 律、\(S_n\) 的卷积律和
+\(\mathbb E(e^{-sS_n}\mid O,o)=[D_O(z+s)/D_O(z)]^n\)。
+保持原 \(O,o\) 边缘后，完整 \(\eta,p_{\rm occ}\) 混合仍相同；
+相同初始切口下的完成计数 \(N(t)\)、年龄、余寿命律亦相同。
+每个有限轨道合法时长有正最小值，故几乎必然不爆炸；
+没有声称跨全部轨道有统一正最小值。
+component stationary、历元及 Palm 准备的平均时长权须分别使用。
+平稳时另有 \(\sum_h\operatorname{tr}C_+(h)=1/2\)，故保留一步地址边缘 \(K_z\)，
+但地址/端点与时长的联合历史、壳后验及旧记忆定理一般改变。
+仅时钟记录不提供新增 \(X\) 信息，前提仍是指定独立准备。
+
+C19 是内部图场，\(B_2\) 不要求原生点访问壳位置 \(n_p,n_r\)；
+另要求位置移动或原生/体路径到站点的 intertwiner 时，须另给消费者映射。
+绑定也不下降为端点群表示：原生复合 \(g_3g_{4290}\) 的立方恒等，
+而 \(W=V_{ry}V_{pr}\) 在三维支撑上的迹为 \(1+(5/4)\omega\)。
+其两个非平凡特征值除以 \(\omega\) 后，积一、和 \(5/4\)；
+若均为单位根，这个有理和应为整数，矛盾。因此 \(W\) 无限阶。
+有内部历史记忆的仪器不是原生端点关系的表示；复振幅也没有自动变成原有理单位/
+整数射线或物理 \(d^c\)、色、费米子。
+
+已限定的腰部 lift 可携带所选合法字的实际 Levi-Civita 路径，仍只在其腰部/注册域有效；
+没有给出所有 full-\(V\) 历史的物理振幅图，也没有把 Petz 逆变成几何逆。
+原生 \(\tau\)、体弧长和实验室时间各有合同。固定非平凡 kick 在 \(\tau\to0\) 时，
+若实验室时长正比于 \(\tau\)，有界生成元假设下不能有统一有界控制率；
+还需 dilation、物理钟、重置和能量律。这里没有有限能量或统一物理速率结论。
+
+**English scope.** The noncommuting operator triangle gives a CP/TP instrument
+with faithful Gibbs stationary blocks and symmetric KMS/Petz balance. A two-pair
+intervention drops the original rectangular B2 intensity by more than \(2/5\)
+on an event of full-law probability \(\eta(\{1\})/144\). All conditional duration
+cylinders and stationary one-step address marginals survive; a strict equilibrium
+two-address return excess shows that endpoint histories change. The cheaper scalar
+lift already supplies amplitude response. Operator filters add the chosen Gibbs
+equilibrium and quantum feedback. Physical selection and realization remain open.
+
+main 的 D5.S3.Zeros.GRH.riemannHypothesis : RiemannHypothesis
+（源码终端名 riemannHypothesis）只在原出现认作实际临界线零点时使用。
+其冻结记录列 Classical.choice、Quot.sound、propext；
+它不选择 Gibbs 态、绑定、滤波或耦合。本节是书面 MODEL 数学和精确/区间证书，
+未新编译、冻结、运行 strict backend 或声称零公理，既有精确应用预算没有重开。
+Q1 共同作用、规范/Higgs/绝对尺度；Q2 三代、手征相互作用与连续极限；
+Q3 共同味/质子选择；Q4 Lorentzian spin-two、Newton 尺度与稳定暗能量均仍开放，
+持续目标有效到 2027。
+
 整个统一目标持续有效：完整 57 维行列式的物理作用、带号中心基本表示提升、
 529 面作用与概率推前的共同实现、实际 Gauss/64 地址路径与原始钟反射、
 四个物理耦合在同一动力学中的同时实现仍是各自未闭合的桥梁。
@@ -626,12 +914,20 @@ python3.12 -B experiments/ch39-omega-research/replay/ch39-active-native-matter.p
 
 全部断言通过后，程序将生成结果写入并覆盖同目录的 `ch39-active-native-matter.json`，末行标准输出的 `checks` 字段为 `"passed"`，并列出输出文件名、字节数、计时及峰值 RSS。复核数学结果应比较精确结构、断言及认证包围；计时、RSS 和 Python 补丁版本是随环境变化的测量记录。已记录的 RSS 按 macOS 的字节约定报告；其他系统的 RSS 须按其 `resource.getrusage` 单位解释。
 
-已测执行使用 Python 3.12.13、python-flint 0.9.0，退出码 0，壁钟 **10.204525 秒**，
-终了峰值 RSS **63,668,224 字节（60.72 MiB）**，单进程、无子进程；JSON 为 **46,599 字节**。
-JSON 内的序列化前计时为 10.202925 秒，RSS 相同；终了值来自唯一入口最后的资源输出。
+当前完整复算使用 Python 3.14.4、python-flint 0.9.0，退出码 0，壁钟 **10.526848 秒**，
+终了峰值 RSS **68,026,368 字节（64.88 MiB）**，单进程、无子进程；JSON 为 **60,524 字节**。
+JSON 内的序列化前计时为 10.525719 秒，RSS 为 67,977,216 字节；
+终了值来自唯一入口最后的资源输出。调用时设置
+PYTHONPATH=/private/tmp/omega-unification-01a2319e/python-deps 和 PYTHONDONTWRITEBYTECODE=1。
 两源输入、每源两个 epsilon 控制，共检查 19,968 个原生状态/地址槽（其中合法 12,096 条）、
 48 个有符号全图场能量（6,480 个边项），以及每组合的 768 个十二态转移行和 1,536 个有符号控制行。
-原有数学输出逐字段保持一致，直接 helper 的 SHA-256 亦不变。
+与 experiments 13848163 的原 JSON 比较，二十个既有数学顶层字段逐字段完全一致；
+只新增 original_c19_instrument，运行资源另按本次测量更新，四个直接 helper 的 SHA-256 不变。
+新增证书检查两输入各 135 个源边相位、全部十六行的三个列范数及原共同中心，
+用精确 \(\mathbb Q(\sqrt{-3})\) 验证两个投影、三阶酉和两级未读密度控制，
+保留四条指定两对分支、全部 64 个地址绑定及两项唯一端点地址检查。
+原生复合立方用四个基列检查，统一响应常数用 Fraction 及 Arb 交叉检查。
+没有计算物理 epsilon 的 Gibbs 矩阵或矩阵根；其全源结论来自上述书面算子/Sylvester 证明。
 有限记忆证书另检查 45 个矩单项式、256 个三周期矩阵列、256 个双逆列、
 768 个两步场返回与 768 个三步场作用、24 个原生分量的 384 个二次张量项、
 48 个 Cartesian 分量与 13,824 条拒绝边、288 个稀疏算子多项式列，以及九个 Metropolis 二次型探针。
