@@ -1,0 +1,341 @@
+{
+  "matched_witness_controls": [
+    {
+      "D": "17366747357/100000000000",
+      "T_perp_floor": "2223765103453/800000000000",
+      "active_z": [
+        "2025441/51200000",
+        "507483/12800000"
+      ],
+      "address": "010101000010000101",
+      "box": [
+        "2025441/51200000",
+        "507483/12800000",
+        "41/16000",
+        "369/128000"
+      ],
+      "branch": "R <= u",
+      "completion_deficit": "41/31959",
+      "edge": "207913701151/800000000000",
+      "endpoint_reserve_floors_e12": [
+        123620,
+        57816135
+      ],
+      "joint_minimum_shortage": "17366747357/50000000000",
+      "kind": "mixed_exchange",
+      "phase_source": "3189/10000",
+      "price": "57/16",
+      "r413_comparison": null,
+      "rho": "3987/12500",
+      "y": [
+        "31/125",
+        "497/2000"
+      ]
+    },
+    {
+      "D": "4337369933/25000000000",
+      "T_perp_floor": "5559365026271/2000000000000",
+      "active_z": [
+        "7903/200000",
+        "10161/256000"
+      ],
+      "address": "01010100001000000",
+      "box": [
+        "7903/200000",
+        "10161/256000",
+        "41/16000",
+        "369/128000"
+      ],
+      "branch": "R <= u",
+      "completion_deficit": "41/31959",
+      "edge": "1559305026271/6000000000000",
+      "endpoint_reserve_floors_e12": [
+        2505735,
+        118344803
+      ],
+      "joint_minimum_shortage": "4337369933/12500000000",
+      "kind": "mixed_exchange",
+      "phase_source": "1593/5000",
+      "price": "115/32",
+      "r413_comparison": null,
+      "rho": "15933/50000",
+      "y": [
+        "497/2000",
+        "199/800"
+      ]
+    },
+    {
+      "D": "16964384837/100000000000",
+      "T_perp_floor": "2784672508457/1000000000000",
+      "active_z": [
+        "467723/12800000",
+        "59033/1600000"
+      ],
+      "address": "01010000110101",
+      "box": [
+        "467723/12800000",
+        "59033/1600000",
+        "41/8000",
+        "41/6400"
+      ],
+      "branch": "R <= u",
+      "completion_deficit": "41/15959",
+      "edge": "261547502819/1000000000000",
+      "endpoint_reserve_floors_e12": [
+        1405833,
+        236996278
+      ],
+      "joint_minimum_shortage": "16964384837/50000000000",
+      "kind": "mixed_exchange",
+      "phase_source": "3119/10000",
+      "price": "115/32",
+      "r413_comparison": null,
+      "rho": "3899/12500",
+      "y": [
+        "199/800",
+        "249/1000"
+      ]
+    }
+  ],
+  "panels": [
+    {
+      "closed_y": [
+        "31/125",
+        "497/2000"
+      ],
+      "count_reserves": [
+        "13874189/32720500",
+        "23166811/32720500"
+      ],
+      "counts": {
+        "R <= u": {
+          "mixed_exchange": 129,
+          "pair": 213,
+          "pair_cofactor": 180,
+          "pair_cubic": 6
+        },
+        "R >= u": {
+          "cofactor": 1,
+          "marked": 8,
+          "mixed_exchange": 17
+        }
+      },
+      "f_cutoff": "41/250",
+      "factored_branches": [
+        "R <= u",
+        "R >= u"
+      ],
+      "leaves": 554,
+      "ledger_sha256": "5177cd0996d227b5e58fc09062b891beadfaf96209c9385bf8148e2cb990b2c8",
+      "margin": "1/100000",
+      "mark": "65441/200000",
+      "maximum_depth": 19,
+      "min_mixed_e12": 123620,
+      "min_reserve_e12": 123620,
+      "min_squared_gap_e12": 614667,
+      "moving_seam_z": [
+        "4441/100000",
+        "4491/100000"
+      ],
+      "packing_reserve": "65158417452822919/48175769783503125000",
+      "phase_rows": 276,
+      "roots": {
+        "R <= u": [
+          "0",
+          "4491/100000",
+          "0",
+          "41/250"
+        ],
+        "R >= u": [
+          "4441/100000",
+          "8150462779872840731513/110701607612871296100000",
+          "0",
+          "41/250"
+        ]
+      },
+      "trial": "1429/100"
+    },
+    {
+      "closed_y": [
+        "497/2000",
+        "199/800"
+      ],
+      "count_reserves": [
+        "13874189/32720500",
+        "23166811/32720500"
+      ],
+      "counts": {
+        "R <= u": {
+          "mixed_exchange": 143,
+          "pair": 229,
+          "pair_cofactor": 180,
+          "pair_cubic": 6
+        },
+        "R >= u": {
+          "cofactor": 1,
+          "marked": 8,
+          "mixed_exchange": 14
+        }
+      },
+      "f_cutoff": "41/250",
+      "factored_branches": [
+        "R <= u",
+        "R >= u"
+      ],
+      "leaves": 581,
+      "ledger_sha256": "960ea53a8aec9f2d1ba4caa13343deb9f81b6a10f3b9fa1ba8ad503048415102",
+      "margin": "1/100000",
+      "mark": "65441/200000",
+      "maximum_depth": 19,
+      "min_mixed_e12": 864704,
+      "min_reserve_e12": 864704,
+      "min_squared_gap_e12": 322937,
+      "moving_seam_z": [
+        "4491/100000",
+        "1129/25000"
+      ],
+      "packing_reserve": "2484025699489626311/1541533521463200000000",
+      "phase_rows": 277,
+      "roots": {
+        "R <= u": [
+          "0",
+          "1129/25000",
+          "0",
+          "41/250"
+        ],
+        "R >= u": [
+          "4491/100000",
+          "8158404746759355190021/110695645178073271200000",
+          "0",
+          "41/250"
+        ]
+      },
+      "trial": "1429/100"
+    },
+    {
+      "closed_y": [
+        "199/800",
+        "249/1000"
+      ],
+      "count_reserves": [
+        "13874189/32720500",
+        "23166811/32720500"
+      ],
+      "counts": {
+        "R <= u": {
+          "mixed_exchange": 209,
+          "pair": 294,
+          "pair_cofactor": 385,
+          "pair_cubic": 7
+        },
+        "R >= u": {
+          "cofactor": 1,
+          "marked": 8,
+          "mixed_exchange": 13
+        }
+      },
+      "f_cutoff": "41/250",
+      "factored_branches": [
+        "R <= u",
+        "R >= u"
+      ],
+      "leaves": 917,
+      "ledger_sha256": "49b9c732a7ca3942402a8c51517e794a17ec7413513ca80b0dfd4a9047f9e384",
+      "margin": "1/100000",
+      "mark": "65441/200000",
+      "maximum_depth": 21,
+      "min_mixed_e12": 1405833,
+      "min_reserve_e12": 1405833,
+      "min_squared_gap_e12": 56231,
+      "moving_seam_z": [
+        "1129/25000",
+        "4541/100000"
+      ],
+      "packing_reserve": "3435248053911347431/1973104487107200000000",
+      "phase_rows": 284,
+      "roots": {
+        "R <= u": [
+          "0",
+          "4541/100000",
+          "0",
+          "41/250"
+        ],
+        "R >= u": [
+          "1129/25000",
+          "217779253144019311667/2951804223766297400000",
+          "0",
+          "41/250"
+        ]
+      },
+      "trial": "1429/100"
+    }
+  ],
+  "phase_audit": {
+    "legacy": 3,
+    "legacy_tiles": 216,
+    "maximum_signed_ceiling_e12": -37787,
+    "rows": 380,
+    "sha256": "abd199484be5e847ba31b28bec8eb1d27221c44354e8d65ea814e84098b479bf",
+    "signed": 377,
+    "signed_tiles": 9489
+  },
+  "terminal_receipts": [
+    {
+      "carrier_exit": 0,
+      "result_ref": "/tmp/ch39-8453-evidence/sshx-r415-same-pencil-and-portable-frontiers.0nXfxQHl/native-run-root/6b1e25e92d767fd3aa5c6cdd/attempt-1/result.json",
+      "result_sha256": "0bd792347996b61ecb16b8cb74364674789113029e55ec513996210b9067e25e",
+      "role": "Three closed lower subpanels and directed phase audit",
+      "round": "R415",
+      "status": "COMPLETE",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r415-same-pencil-and-portable-frontiers.0nXfxQHl/native-run-root/6b1e25e92d767fd3aa5c6cdd/attempt-1/status.json",
+      "status_sha256": "98e3cd49ff12996f758375c422e1bcad949478d893785f1d1a021c9e50d5420d"
+    },
+    {
+      "carrier_exit": 0,
+      "result_ref": "/tmp/ch39-8453-evidence/sshx-r411-exterior-lean-and-middle.WTXiOvFq/native-run-root/6b1e1da9fcee6dd925da22f6/attempt-1/result.json",
+      "result_sha256": "1faff8a2319cc835fecfbb4b03b3c918c4b3b431cb5fab947f3546d46635266b",
+      "role": "Original factored coefficient and its first-order derivative bound",
+      "round": "R411",
+      "status": "COMPLETE",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r411-exterior-lean-and-middle.WTXiOvFq/native-run-root/6b1e1da9fcee6dd925da22f6/attempt-1/status.json",
+      "status_sha256": "d521d6f68d63d583a990b832b6fbb799fd51a698ba1c54aaecefe6bb62f646c0"
+    },
+    {
+      "carrier_exit": 0,
+      "result_ref": "/tmp/ch39-8453-evidence/sshx-r412-portable-tails-and-labels.8ZRUNmks/native-run-root/6b1e1fd348bf7adbce80c1b0/attempt-1/result.json",
+      "result_sha256": "0e00d076bc11c8cb0eafe98c7486006f6424236aef806c1f88974d19d80fc32f",
+      "role": "Portable comparator, geometry and checked phase rows",
+      "round": "R412",
+      "status": "COMPLETE",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r412-portable-tails-and-labels.8ZRUNmks/native-run-root/6b1e1fd348bf7adbce80c1b0/attempt-1/status.json",
+      "status_sha256": "4a20432a13293104a51a9e62e11d2eb3007e84bb5a6be42b64edee1ad8358518"
+    },
+    {
+      "carrier_exit": 0,
+      "result_ref": "/tmp/ch39-8453-evidence/sshx-r413-localized-crossings-and-closure.Zf5ZUha9/native-run-root/6b1e217a0d13bc68e5bda0e1/attempt-1/result.json",
+      "result_sha256": "191b3a84ccb46ca9e53473831dcebd68fc837bbb752f42faa1fd66bf8568f392",
+      "role": "Lower endpoint at 31/125, both signed factored comparisons and active witness hypotheses",
+      "round": "R413",
+      "status": "COMPLETE",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r413-localized-crossings-and-closure.Zf5ZUha9/native-run-root/6b1e217a0d13bc68e5bda0e1/attempt-1/status.json",
+      "status_sha256": "2224ef200cc38b0fb0fe20efd36daaf9ca74b71d4b7471faa8ed8072ab6b80be"
+    },
+    {
+      "carrier_exit": 0,
+      "result_ref": "/tmp/ch39-8453-evidence/sshx-r414-freeze-and-three-label.UX2vj71y/native-run-root/6b1e23527b722218cae65c0f/attempt-1/result.json",
+      "result_sha256": "2d06d3afe75c2ef9aaa36662fb31984538d57c30b5ed8d461cd2d349b9cb1d46",
+      "role": "Fourth-minor allocations and physical trace estimate used to derive the lower-slab incidence bound",
+      "round": "R414",
+      "status": "COMPLETE",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r414-freeze-and-three-label.UX2vj71y/native-run-root/6b1e23527b722218cae65c0f/attempt-1/status.json",
+      "status_sha256": "22bdb8f4f3c26a07a9091309af0362bc9681066059d47a75b1df364950334c57"
+    }
+  ],
+  "witness_floor_ablation": {
+    "comparison": null,
+    "erased_floor": "3266269/10240000",
+    "fallback_single_witness_floor": "128609/925534",
+    "grid_erasure": "3987/12500",
+    "scope": "Same first control cell and new marked line, rank guard and witness price menu. Suppress the phase floor and retain the simple erasure-only fallback. The comparison then misses."
+  }
+}

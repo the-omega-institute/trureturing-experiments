@@ -543,7 +543,8 @@ def erased_floor(u, residual_trace, fifth_square):
     return min(u, residual_trace - fifth_square)
 
 
-def factored_marked_affine(hi, u, k, P, J, G, B, top_cap, fl, fh, Rl, Rh, delta_floor):
+def factored_marked_affine(hi, u, k, P, J, G, B, top_cap, fl, fh, Rl, Rh, delta_floor,
+                           *, cross_loss=2):
     """R411 marked floor at the left z endpoint and its slope.
 
     Rh is a bound on the directed R range of the chosen sign. The
@@ -563,8 +564,8 @@ def factored_marked_affine(hi, u, k, P, J, G, B, top_cap, fl, fh, Rl, Rh, delta_
     e_slope = (u+fl)*(1-Wh-2*top_cap)-u*fh+u*fl*(2-Wh-2*top_cap)
     drift = 2*(1-Wh-2*top_cap)+k*e_slope
     square = root_ceiling(fh*delta_floor)
-    penalty = 2*G*chi*square
-    penalty_slope = G*chi*square/delta_floor
+    penalty = cross_loss*G*chi*square
+    penalty_slope = penalty/(2*delta_floor)
     incidence_bounds = [(Q(2,3)*fl, 1+fh/3)]
     for t in map(Q, ('1/40', '7/200', '1/20', '3/40', '1/10', '3/20', '1/4')):
         incidence_bounds.append((root_floor(fl)-(1-fl)*t/2, root_ceiling(fh)/2+1/(4*t)))
@@ -581,7 +582,8 @@ def factored_marked_affine(hi, u, k, P, J, G, B, top_cap, fl, fh, Rl, Rh, delta_
     return max(candidates, default=None)
 
 
-def band(lo, hi, u, *, deficit, marked_deficit, accepted, factored_branches=()):
+def band(lo, hi, u, *, deficit, marked_deficit, accepted, factored_branches=(),
+         r415=False):
     from directed import completion as directed_completion, monotone_witness
 
     prices = SHARP_PRICES
@@ -629,6 +631,13 @@ def band(lo, hi, u, *, deficit, marked_deficit, accepted, factored_branches=()):
     debit = G*((s(lo)/2+coarse/6)/r+(1-r)*gamma)
     delta_credit = 2*(1-Xmax)-young-debit
     side_debit = G/(5*lo)
+    cross_loss = 2
+    if r415:
+        assert top_cap <= Q(13,200) and u+Xmax <= 1-top_cap
+        cross_loss = Q(3,2)
+        assert 2/(1-top_cap) < cross_loss**2
+        # Debit the two non-fifth incidences against the same spread budget.
+        side_debit += 2*k*coarse*(u+Xmax)/lo
     assert delta_credit > 0 and side_debit < Q(5, 6)
 
     # For R >= u, retain the positive f-squared term with a directed R cap.
@@ -772,10 +781,15 @@ def band(lo, hi, u, *, deficit, marked_deficit, accepted, factored_branches=()):
             if branch_name in factored_branches:
                 directed_upper = min(u, Rh) if branch_name == "R <= u" else Rh
                 affine = factored_marked_affine(
-                    hi, u, k, P, J, G, B, top_cap, fl, fh, Rl, directed_upper, delta_floor)
+                    hi, u, k, P, J, G, B, top_cap, fl, fh, Rl, directed_upper,
+                    delta_floor, cross_loss=cross_loss)
                 if affine is not None and affine[0] > left+z_rate*zl:
                     value, z_rate = affine
                     left = value-z_rate*zl
+            if r415:
+                incidence_rate = 5*k*(1-top_cap)*fl*2*s(hi)
+                left += incidence_rate*(u+r-fh)
+                z_rate += incidence_rate
             # The packed marked cost spends part of the common Haar budget.
             R_lower = r+zl
             pack_floor = min(f*(R_lower-f) for f in (fl,fh))
