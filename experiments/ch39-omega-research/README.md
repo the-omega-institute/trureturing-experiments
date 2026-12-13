@@ -34,6 +34,8 @@ Hurwitz 壳自同构的本征相位精确分布在八次和十二次单位根。
 
 在标定的 $A,B,S=(0,32,16)$ 切口，等权三标签的 trine Kraus 构造实现两个阶段各自的重置和配对载荷的指定 Choi 核（秩为 15）以及 $153/328$ 的单态回返。配对载荷的 Choi 矩阵与标定目标相差 39 项。 [精确构造及差额复算](replay/ch39-coherent-spectator-recoding/uniform-trine-kraus-lift.md)
 
+在同一标定切口，R457 对两个编码列对作跨标签旋转并重解解码器 Gram 矩阵。该构造在保留两段重置和指定核的同时，使 Bell-3 输入块的平方误差较固定块下界降低超过 $3/500000$，使完整载荷平方误差较特定 R456 点降低超过 $19971/10^9$。完整三标签可行性仍待确定。 [精确构造与复算](replay/ch39-coherent-spectator-recoding/trine-cross-label-rotation.md)
+
 §39.12 的有理平面 CHSH 测量族若规定斜边上限 $C$，最佳平方读数在 Pell 递推斜边处逐级上升。上限 13 时，取等斜边仍为 5，距平方值 8 的差为 $4/25$。 [上限公式与整数枚举](replay/ch39-rational-chsh-cutoff.md)
 
 允许两端局部泡利校准律含轴外权重时，一个双 Kraus 信道把每次单态输入的 Bell XOR 固定为所选轴。两条局部律给出的联合表上界为 $7/10$，实际差额为 $3/10$。使用固定边缘的尖锐单项上界，差额为 $2/5$。 [三条轴的精确复算](replay/ch39-hopf-holonomy-channel.md#局部律含轴外权重时的-bell-校准差额)

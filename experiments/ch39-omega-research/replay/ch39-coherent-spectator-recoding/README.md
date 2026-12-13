@@ -58,3 +58,5 @@ The [common Bell-shift basis bound](common-bell-shift.md) excludes three-public 
 With arbitrary Kraus supports, every public weight in an exact three-label realization exceeds \(13967/100000\). The same model implies encoder and decoder Choi ranks of at least three at each label. [Proof and exact replay](arbitrary-encoder-weights.md)
 
 The uniform trine lift realizes both standalone resets, the prescribed matched payload kernel with Choi rank 15, and singlet return \(153/328\) with three CPTP branch pairs. Its full matched payload Choi matrix differs from the calibrated endpoint in 39 entries. [Construction and exact discrepancy](uniform-trine-kraus-lift.md)
+
+The R457 cross-label rotation decreases the squared input-Bell-3 error below the fixed transported block floor by more than \(3/500000\) and improves the full squared payload residual over the specific R456 point by more than \(19971/10^9\). The general three-label target remains open. [Construction and exact replay](trine-cross-label-rotation.md)
