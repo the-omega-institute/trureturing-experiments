@@ -107,4 +107,36 @@ nearby_upper = 15 * (haar_ceiling + Q(2, 15) * Q(1, 250)) / nearby_x_min
 assert nearby_lower > Q(4, 5)
 assert nearby_upper < Q(27, 100)
 
-print("Exact double-zero face and neighborhood verified.")
+# Coefficient spread only, with no least-spread or trace-band condition.
+spread = Q(21, 50)
+
+trace_bound = tau_min / 5 - spread - 2 - 2 * epsilon
+smallest_middle_square = Q(437999, 10**6)
+middle_root_lower = Q(3309, 5000)
+assert trace_bound >= smallest_middle_square > middle_root_lower**2
+cross_root_lower = Q(559, 250)
+assert cross_root_lower**2 < 5
+
+gram_root_upper = Q(3321, 10000)
+assert gram_root_upper**2 > Q(5, 8) * spread**2
+diagonal_upper = (gram_root_upper + 4 * delta)**2 / smallest_middle_square
+assert diagonal_upper < Q(63, 250)
+
+spread_lower = (tau_min - 20 + 2 * cross_root_lower
+         + 4 * middle_root_lower - smallest_middle_square
+         - Q(63, 250) - 4 * delta - 14 * epsilon)
+assert spread_lower > Q(719, 1000)
+
+k = 1 + delta
+h = k**2 - 1
+directional_budget = 2 * (1 + epsilon / h) / (1 - epsilon / 2)
+spread_mixed_error = (2 * (directional_budget - 2) + 2 * h * directional_budget
+               + 880 * delta + 64 * epsilon)
+assert spread_mixed_error < Q(1, 1000)
+
+mean_upper = Q(2, 3) * (3 - tau_min / 5)**2 + spread**2 / 24
+assert mean_upper == Q(31189, 1500000)
+spread_upper = (15 * mean_upper + Q(2, 1000)) / smallest_middle_square
+assert spread_upper < Q(717, 1000)
+
+print("Exact double-zero face and both neighborhoods verified.")

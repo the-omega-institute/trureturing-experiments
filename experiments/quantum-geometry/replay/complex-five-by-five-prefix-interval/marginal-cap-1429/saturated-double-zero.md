@@ -125,6 +125,44 @@ Hence the actual mixed coefficient gives \(K(v)>2x e(v)-1/250\). The endpoint te
 \]
 Combining with the central Haar ceiling yields \(M<27/100\), incompatible with its lower bound. The intervals are closed in the four singular squares.
 
+## A neighborhood based only on coefficient spread
+For a complex-linear pencil \(P:\mathbb C^5\to M_5(\mathbb C)\) with \(\|P(v)\|_{\mathrm{op}}\le\|v\|_2\), let \(\tau\) be its squared tensor Frobenius norm and \(H_C\) the coefficient Gram. Put \(m=\tau/5\), \(h_C=\|H_C-mI\|_F^2\), and \(y^2=4h_C/5\) with \(y\ge0\). Suppose \(\tau\ge1429/100\) and \(y\le21/50\). If \(x_i\) are the ordered squared singular values of any unit slice, then at least one of \(x_2<1-10^{-12}\) and \(x_4>10^{-12}\) holds. The result applies to every selected coefficient slot with the stated spread.
+
+Use the same notation and matching frames. Suppose \(x_1,x_2\ge1-\varepsilon\), \(x_4,x_5\le\varepsilon\) with \(\varepsilon=10^{-12}\). Write \(x=x_3\), \(\delta=\sqrt{\varepsilon}\) and \(p_{ii}=(P(v_\alpha)_{ii})_\alpha\), so \(b_{ii}=\|p_{ii}\|^2\). The actual slice trace is \(T=\sum_i x_i\). In the coefficient basis beginning at the chosen unit vector, the four other centered Gram diagonal entries sum to \(m-T\). The first Gram column off the diagonal has squared norm \(\|\sum_i d_i p_{ii}\|^2\), with \(d_i=\sqrt{x_i}\). Counting both off-diagonal orientations gives
+\[
+ h_C\ge \tfrac54(T-m)^2+2\big\|\textstyle\sum_i d_i p_{ii}\big\|^2.
+\]
+Thus \(x\ge m-y-2-2\varepsilon\ge437999/10^6=:x_*\). The individual entry caps give \(b_{ii}\le1-x_i\), so \(d_i\|p_{ii}\|\le\delta\) at each of the four indices besides 3. Consequently
+\[
+ \sqrt{x b_{33}}\le\sqrt{h_C/2}+4\delta
+ \le \sqrt{5/8}\,(21/50)+4\delta,
+ \qquad b_{33}<63/250.
+\]
+
+The transverse head block has mass at most \(8\varepsilon\). The rectangle estimate for each head and index 3 is \(b_{i3}+b_{3i}\le2(1-\sqrt{x}+\delta+\varepsilon)\). Each cross block has mass at most \(7-\sqrt5\). Subtracting these three block ceilings and \(b_{33}\) from \(\tau-T\) gives
+\[
+ M>\tau-20+2\sqrt5+4\sqrt{x}-x-63/250-4\delta-14\varepsilon .
+\]
+The function \(4\sqrt{x}-x\) increases on \([0,1]\). With \(\sqrt{x_*}>3309/5000\) and \(\sqrt5>559/250\), this yields \(M>719/1000\).
+
+Set \(k=1+\delta\), \(h=k^2-1\), and \(L=2(1+\varepsilon/h)/(1-\varepsilon/2)\). The finite even dilation bound from the neighborhood proof applies at this \(k\) for each head and every transverse unit slice. Using \(k(k+d_i)/2\ge1-\varepsilon/2\) and \(x_4,x_5\ge0\) gives
+\[
+ \frac{a(v)}{1-x+h}+\frac{b(v)}{1+h}\le L,\qquad
+ a(v)+(1-x)b(v)\le(1-x+h)L.
+\]
+The second inequality follows because \((1-x+h)/(1+h)\ge1-x\). Both inequalities hold when \(x=1\). For the comparison face \(D_0=\operatorname{diag}(1,1,\sqrt{x},0,0)\) and \(A_0\) with its head block zero, the mixed coefficient polynomial is
+\[
+ K_0(v)=4(1-x)-2a(v)-2(1-x)b(v)+2x e(v).
+\]
+The preceding inequalities give \(K_0(v)\ge 2x e(v)-2(L-2)-2hL\). In the actual mixed coefficient the matrix perturbation costs at most \(880\delta+64\varepsilon\), as in the neighborhood proof. The exact sum of the two errors is below \(1/1000\).
+
+The constant and transverse endpoint scores are nonnegative. Averaging the mixed coefficient as in the same proof gives \(\mathbb EF>xM/15-(2/15)(1/1000)\). With no ordering assumption on the marginal spreads, \(-\Delta\le2h_C\) from \(h_L,h_R\ge0\). The Haar identity therefore yields
+\[
+ \mathbb EF\le \tfrac23(3-m)^2+y^2/24
+ \le31189/1500000.
+\]
+Here the full cap gives \(m\le3\) and the mass threshold gives \(m\ge1429/500\). Consequently \(M<717/1000\), contradicting the lower bound throughout the stated closed neighborhood.
+
 The [exact replay](saturated-double-zero.py) checks the minor weights, four-phase cancellation, and rational margins. Run with Python and assertions enabled.
 
     python3 -IBS saturated-double-zero.py
