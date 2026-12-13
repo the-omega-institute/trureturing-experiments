@@ -62,3 +62,5 @@ The uniform trine lift realizes both standalone resets, the prescribed matched p
 In the same decoded model the two-sided bound gives \(14061/100000<p_j<12019/25000\) at each label. If the largest weight is at least \(12/25\), the smallest lies in \((39/250,113/500)\) and the middle lies in \((7331/25000,91/250)\). The full three-label feasibility problem remains open. [Proof and exact replay](arbitrary-weight-tight-interval.md)
 
 The R457 cross-label rotation decreases the squared input-Bell-3 error below the fixed transported block floor by more than \(3/500000\) and improves the full squared payload residual over the specific R456 point by more than \(19971/10^9\). The general three-label target remains open. [Construction and exact replay](trine-cross-label-rotation.md)
+
+The R459 correction lowers the full squared payload error from the R458 witness by more than \(4648/10^7\) and the Bell-1/2 coherence contribution by more than \(9255/10^9\). Both endpoints have the same 63 discrepancies while preserving both resets, rank 15, and singlet return \(153/328\). [Endpoint construction and exact replay](trine-second-bell-pair.md)
