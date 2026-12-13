@@ -286,7 +286,7 @@ def check_words(folded, pinch, gates, bell, edges, bell_forms):
     print("Both repeat exclusions and the arbitrary-suffix parity rule verified.")
 
 
-def main():
+def native_experiment():
     here = Path(__file__).resolve().parent
     folded = run_path(str(here / "ch39-folded-pell-preparation.py"))
     pauli = run_path(str(here / "ch39-rational-chsh-cutoff.py"))
@@ -305,6 +305,11 @@ def main():
     )
     bell = pauli["chsh"](z, x, z, x)
     assert bell == matrix_sum(f, d, a, n)
+    return folded, pinch, gates, rows, bell, basis
+
+
+def main():
+    folded, pinch, gates, rows, bell, basis = native_experiment()
     check_recurrence(pinch, basis)
     edges, positive, negative, bell_forms = check_frames(folded, pinch, tuple(gates.values()), rows, bell, basis)
     check_quotient(edges, frozenset({folded["IDENTITY"]}), positive, negative, bell_forms)
