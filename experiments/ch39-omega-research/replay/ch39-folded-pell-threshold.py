@@ -11,6 +11,7 @@ RELAXED_RETENTION = Fraction(40499, 50000)
 HISTORY_RETENTION = Fraction(8107, 10000)
 ROOT_LOWER = Fraction(183913, 10**6)
 ROOT_UPPER = Fraction(183914, 10**6)
+WITNESS_STRENGTH = Fraction(37, 200)
 ALPHA = Fraction(5, 7)
 MULTIPLIER = Fraction(29, 500)
 # Ascending coefficients of the primitive part after removing the factor eta.
@@ -37,9 +38,10 @@ def check_witness():
     right = tuple(Fraction(s, 2) for s in (1, -1, 1, 1))
     gate = gates[left, right]
     assert gate == ((1, 1, -1, -1), (1, 1, 1, 1), (-1, 1, 1, -1), (-1, 1, -1, 1))
-    assert pinching["multiply"](gate, gate) == tuple(
+    four_identity = tuple(
         tuple(4 if i == j else 0 for j in range(4)) for i in range(4)
     )
+    assert pinching["multiply"](gate, gate) == four_identity
     parities = tuple(folded["pullback"](gates[u, v], signs) for u, v, signs in recipes)
     bell = tuple(
         tuple(zz + zx + xz - xx for zz, zx, xz, xx in zip(*rows, strict=True))
@@ -87,6 +89,25 @@ def check_witness():
     assert numerator / denominator == Fraction(62498155224126739248, 22197028796061236239)
     print(f"Depth-three polynomial identity verified with content {content}.")
     print(f"Transformed signs {signs}. Unique interior root in ({ROOT_LOWER}, {ROOT_UPPER}).")
+
+    # G swaps the two quaternion labels of H. The inverse is a native address too.
+    gate_g = gates[right, left]
+    inverse_left = tuple(Fraction(s, 2) for s in (1, -1, -1, -1))
+    inverse_right = tuple(Fraction(s, 2) for s in (1, -1, 1, -1))
+    gate_g_inverse = gates[inverse_left, inverse_right]
+    assert pinching["multiply"](gate_g_inverse, gate_g) == four_identity
+    retention = 1 - WITNESS_STRENGTH
+    payload = initial
+    for beat_gate in (gate, gate, gate, gate, gate_g, gate_g_inverse):
+        # The integer pinch weights and doubled gates contribute only positive scales.
+        payload = pinching["square_pinched"](
+            payload, beat_gate, retention.denominator, retention.numerator
+        )
+    excess = pinching["score"](payload, bell) - CEILING
+    lower, upper = 118836248, 118836249
+    assert Fraction(lower, 10**12) < excess < Fraction(upper, 10**12)
+    print(f"Six-beat witness at eta = {WITNESS_STRENGTH} verifies "
+          f"{lower}/10^12 < S - 14/5 < {upper}/10^12.")
 
 
 def block_ratio(retention):
@@ -149,11 +170,12 @@ def check_certificate():
 
     certified_strength = 1 - HISTORY_RETENTION
     assert certified_strength == Fraction(1893, 10000)
-    assert ROOT_UPPER < certified_strength
-    assert certified_strength - ROOT_LOWER == Fraction(5387, 10**6)
+    assert ROOT_UPPER < WITNESS_STRENGTH < certified_strength
+    bracket_width = certified_strength - WITNESS_STRENGTH
+    assert bracket_width == Fraction(43, 10000)
     print("Positive certificate margins verified for the relaxed cone, all four rectangle")
     print("edges, and both preceding-pinch cases.")
-    print(f"Ceiling certified from eta = {certified_strength}. Bracket width < 5387/1000000.")
+    print(f"Ceiling certified from eta = {certified_strength}. Bracket width = {bracket_width}.")
 
 
 if __name__ == "__main__":

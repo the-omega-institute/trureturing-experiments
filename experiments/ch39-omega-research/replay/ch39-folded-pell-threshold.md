@@ -4,15 +4,16 @@ In the all-depth Pell experiment, the sharp absolute score over all
 finite preparation words is $`14/5`$ for
 every supplied strength $`1893/10000\le\eta\le1`$, with equality at the
 empty word. Three repeats of one native address exceed $`14/5`$ exactly
-for $`0<\eta<\eta_3`$, where $`183913/10^6<\eta_3<183914/10^6`$. If
+for $`0<\eta<\eta_3`$, where $`183913/10^6<\eta_3<183914/10^6`$.
+An interleaved six-beat word exceeds $`14/5`$ at $`\eta=37/200`$. If
 $`\eta_{\sup}`$ is the supremum of positive strengths at which some
 finite word exceeds $`14/5`$ in magnitude, then
 ~~~math
-\eta_3\le\eta_{\sup}\le\frac{1893}{10000},\qquad
-\frac{1893}{10000}-\eta_3<\frac{5387}{10^6}.
+\eta_3<\frac{37}{200}<\eta_{\sup}\le\frac{1893}{10000},\qquad
+\frac{1893}{10000}-\frac{37}{200}=\frac{43}{10000}.
 ~~~
 The sufficient strength improves #3747's $`1-\sqrt{53-20\sqrt2}/7`$.
-Additional exceedances within the bracket remain open. The definition
+The exact value of $`\eta_{\sup}`$ remains open. The definition
 by supremum and the two bounds apply without a monotonicity assumption
 on reachable scores as functions of strength.
 [Experiments #3747](https://github.com/the-omega-institute/trureturing-experiments/pull/3747) ·
@@ -224,6 +225,28 @@ coefficient is $`P(1)<0`$. This gives the stated interval of strict
 exceedance. At $`\eta=1/10`$ the replay recovers the #3747 exact
 score $`62498155224126739248/22197028796061236239`$.
 
+## Six-beat lower witness
+
+In chronological order use $`(H,H,H,H,G,G^{-1})`$. The address of
+$`G`$ swaps the two quaternion labels of $`H`$. The native address
+of $`G^{-1}`$ is $`((1-i-j-k)/2,\,(1-i+j-k)/2)`$. The replay checks
+$`H^2=I`$ and $`G^{-1}G=I`$ from the addressed matrices, so the word
+ends in the laboratory frame.
+
+At $`\eta=37/200`$, apply the same matrix recurrence with the doubled
+matrix of each gate and integer pinch weights $`200`$ on the diagonal
+and $`163`$ off the diagonal. These weights multiply the true pinch by
+a common positive factor, which cancels in the score. The fixed
+terminal score satisfies
+~~~math
+\frac{118836248}{10^{12}}<S-\frac{14}{5}<\frac{118836249}{10^{12}}.
+~~~
+The trace denominator stays positive by the same argument as for
+$`H^3`$, since every addressed gate is invertible. The fixed word's
+score is continuous in strength, so the strict excess persists at
+some strength above $`37/200`$ and gives the strict lower bound on
+$`\eta_{\sup}`$.
+
 ## Exact replay and scope
 
 From the experiment repository root run both standard-library Python
@@ -233,8 +256,9 @@ python3 -IBS experiments/ch39-omega-research/replay/ch39-folded-pell-all-depth.p
 python3 -IBS experiments/ch39-omega-research/replay/ch39-folded-pell-threshold.py
 ~~~
 The first checks the finite gate, Pauli and terminal premises. The
-second checks the polynomial identity and root signs, the relaxed
-crossing tests, and the rational margins in the history certificate.
+second checks the polynomial identity and root signs, the six-beat
+score interval, the relaxed crossing tests, and the rational margins
+in the history certificate.
 The transport, positivity and preceding-pinch arguments above extend
 the bound to arbitrary finite words. Physical realization of the
 normalized square, an endogenous choice of pinching strength, and
