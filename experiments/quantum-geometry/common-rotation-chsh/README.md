@@ -113,6 +113,82 @@ the framed menu gives all 16 of the same product Born atoms and conditional
 CHSH $21/10$ with the same $4/25$ herald. The two encodings have overlapping
 cell supports. Their algebraic compatibility leaves spatial localization open.
 
+## Five cells with full common rotations
+
+Use five spin-half cells with the action $U^{\otimes5}$. Let $e_i$ be the
+computational vector whose only down spin is at site $i$. Label the
+following highest-weight columns $00,01,10,11$, respectively.
+
+$$
+\tfrac12(1,1,-1,-1,0),\quad
+\tfrac12(1,-1,1,-1,0),\quad
+\tfrac12(1,-1,-1,1,0),\quad
+\tfrac{1+2i}{10}(1,1,1,1,-4).
+$$
+
+The column sums vanish, so $J_+$ kills the resulting matrix $V_0$.
+Its four columns are orthonormal and have entries in $\mathbb Q(i)$.
+With $J_-=\sum_i |1\rangle_i\langle0|$, put $V_k=J_-^kV_0/k!$ and
+$d_k=\binom{3}{k}$ for $0\le k\le3$. The row of $V_k$ at a $(k+1)$-site
+down-spin set is the sum of the corresponding rows of $V_0$.
+The identities are $V_k^\dagger V_\ell=\delta_{k\ell}d_kI_4$,
+$J_-V_k=(k+1)V_{k+1}$ and $J_+V_{k+1}=(3-k)V_k$ for $0\le k<3$.
+The chains terminate at $J_+V_0=J_-V_3=0$. They give the full spin-$3/2$
+sector because the weight-one and weight-zero dimensions differ by $5-1=4$.
+
+For a two-qubit matrix $M$ define
+$$
+L(M)=\sum_{k=0}^3 V_k M V_k^\dagger/d_k,\qquad P=L(I_4).
+$$
+The Gram identities give $L(M)L(N)=L(MN)$ and
+$L(M)^\dagger=L(M^\dagger)$. The ladder identities give zero commutators
+with $J_\pm$ and $J_z$ and hence with the full common rotation group.
+The replay checks the generator equations in the computational basis.
+
+Use the four logical settings from the framed control and extend each
+signed setting $M$ as $L(M)+(I_{32}-P)$. The extension gives Hermitian
+involutions. In the convention $[S,T]=ST-TS$ their commutators are
+$$
+[A_x,B_y]=0,\qquad [A_0,A_1]=2iL(Z\otimes I),\qquad
+[B_0,B_1]=-\tfrac{48i}{25}L(I\otimes Z).
+$$
+The product of the two intra-wing commutators is
+$\tfrac{96}{25}L(Z\otimes Z)$. A signed setting $O$ has binary effects
+$E_\pm=(I_{32}\pm O)/2$. The four product effects for each setting pair
+are projections and sum to $I_{32}$. They preserve $P$ and have rank
+four there. The complement gives $++$ deterministically, so the full
+ranks in $++,+-,-+,--$ order are $20,4,4,4$. For any two opposite-wing
+effects, the actual compressed product is $(P E_A P)(P E_B P)$.
+
+Let $\sigma_{AB}$ be the unnormalized accepted two-qubit state from the
+source above after tracing out its spectator. Encode it as
+$\sigma_H=L(\sigma_{AB})/4$. This trace-preserving channel on the
+two-qubit input uses a maximally mixed spin carrier and keeps the
+original source flag mass $4/25$. Its Gaussian-rational Kraus
+operators are $V_0/2$, $V_3/2$, and three copies each of $V_1/6$ and
+$V_2/6$. A herald on the five-spin register
+itself uses $\rho_{\rm in}=\sigma_H+(21/25)P_{5/2}/6$, where $P_{5/2}$
+projects onto the symmetric sector. Measure $\{P,I_{32}-P\}$ before
+sampling settings and use the corresponding projection on each branch.
+Acceptance gives $\sigma_H$ with mass $4/25$ and rejection has mass
+$21/25$. This source stipulates the symmetric state on the failure branch.
+Each joint probability including acceptance is
+$\operatorname{tr}(\sigma_HE_AE_B)$, which is $4/25$ times the framed
+table entry. The conditional and herald-weighted scores are $21/10$
+and $42/125$.
+
+For each setting the replay finds off-diagonal entries in the
+one-down-spin block that change each of the five sites. Both logical
+wings therefore use all five physical sites. The collective
+multiplicities for four spins are $1,3,2$, and for five spins are
+$1,4,5$, in decreasing spin order. The dimensions of the two factors
+multiply on each jointly irreducible block of two commuting setting
+algebras. A violation requires both factor dimensions to be at least
+two on some block, so multiplicity four is necessary. Strictly
+disjoint support requires at least three spins per wing, since a
+one- or two-spin invariant algebra is abelian. Spatial separation
+and native folded preparation and transport remain open.
+
 ## Replay and application
 
 ```sh
@@ -123,9 +199,10 @@ The replay loads the repo's Pauli matrices and Gaussian rational
 multiplication from `ch39-quaternion-bloch-noncentral.py`, and the pure
 state and dephasing maps from `ch39-fixed-pinching-lorentz-covariance.py`.
 It also loads the canonical Gram compression and Pauli table routines.
-The eight-dimensional lift and elimination use only integer and
-`Fraction` arithmetic. The JSON receipt records the minors, commutator
-entries, and all 16 conditional Born probabilities. The linked experiment sources were
+The lifts and elimination use integers and `Fraction` arithmetic with
+the existing Gaussian rational matrix operations. The JSON receipt records
+the minors, commutator results, and all 16 conditional Born probabilities.
+The linked experiment sources were
 checked at merge `24cfb3ea984418909d606bd9e189c54ec6c07885`.
 [Pauli matrices](https://github.com/the-omega-institute/trureturing-experiments/blob/24cfb3ea984418909d606bd9e189c54ec6c07885/experiments/quantum-geometry/fixed-pinching-lorentz-covariance/ch39-quaternion-bloch-noncentral.py) · [Fixed-basis pinching](https://github.com/the-omega-institute/trureturing-experiments/blob/24cfb3ea984418909d606bd9e189c54ec6c07885/experiments/quantum-geometry/fixed-pinching-lorentz-covariance/ch39-fixed-pinching-lorentz-covariance.py) · [Framed benchmark](https://github.com/the-omega-institute/trureturing-experiments/blob/24cfb3ea984418909d606bd9e189c54ec6c07885/experiments/ch39-omega-research/replay/ch39-native-folded-bell-bound.py)
 

@@ -434,5 +434,92 @@
     "commutant": "M4(C)",
     "same_accepted_state_and_born_rows": true,
     "conditional_chsh": "21/10"
+  },
+  "five_spin_shared": {
+    "physical_dimension": 32,
+    "spin": "3/2",
+    "code_rank": 16,
+    "ladder_norm_squares": [
+      1,
+      3,
+      3,
+      1
+    ],
+    "collective_generator_commutators": "zero",
+    "cross_setting_commutators": "zero",
+    "intra_wing_commutators": [
+      "2i L(Z tensor I)",
+      "-48i/25 L(I tensor Z)"
+    ],
+    "sites_used_by_each_setting": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "off_code_signed_settings": "+I",
+    "full_joint_effect_ranks": [
+      20,
+      4,
+      4,
+      4
+    ],
+    "p_H": "4/25",
+    "p_reject": "21/25",
+    "joint_born_rows": [
+      [
+        "29/500",
+        "11/500",
+        "11/500",
+        "29/500"
+      ],
+      [
+        "29/500",
+        "11/500",
+        "11/500",
+        "29/500"
+      ],
+      [
+        "8/125",
+        "2/125",
+        "2/125",
+        "8/125"
+      ],
+      [
+        "2/125",
+        "8/125",
+        "8/125",
+        "2/125"
+      ]
+    ],
+    "conditional_born_rows": [
+      [
+        "29/80",
+        "11/80",
+        "11/80",
+        "29/80"
+      ],
+      [
+        "29/80",
+        "11/80",
+        "11/80",
+        "29/80"
+      ],
+      [
+        "2/5",
+        "1/10",
+        "1/10",
+        "2/5"
+      ],
+      [
+        "1/10",
+        "2/5",
+        "2/5",
+        "1/10"
+      ]
+    ],
+    "conditional_chsh": "21/10",
+    "weighted_chsh": "42/125"
   }
 }
