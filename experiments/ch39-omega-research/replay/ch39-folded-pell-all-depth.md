@@ -62,8 +62,9 @@ preserves positive semidefiniteness and is normalized to trace one. Since $`Q`$ 
 The restrictions to the two-dimensional eigenspaces of $`Q`$ are
 $`[(1+z)I_++2xA_++(a+b)F_+]/4`$ and
 $`[(1-z)I_-+(a-b)F_-]/4`$. The plus axes are anticommuting involutions and $`F_-`$ is an
-involution. These restrictions are traceless by taking the trace
-against the block projectors $`(I\pm Q)/2`$. Hence
+involution. The restricted Pauli axes $`A_+,F_+,F_-`$ are traceless by
+Pauli trace orthogonality against the block projectors $`(I\pm Q)/2`$.
+The density blocks have traces $`(1\pm z)/2`$. Positive semidefiniteness gives
 ~~~math
 u=\frac{2x}{1+z},\qquad v=\frac{a+b}{1+z},\qquad
 u^2+v^2\le1,\qquad |a-b|\le1-z.
@@ -184,6 +185,9 @@ increases with $`c`$. At $`5/7`$ its square is $`8(72/73)^2<196/25`$.
 So if $`\eta\geq 1-c_*`$, the sharp all-depth bound, with depth zero
 allowed, is $`14/5`$. The derivation certifies this interval without
 asserting it is maximal.
+The [threshold follow-up](ch39-folded-pell-threshold.md) certifies the
+larger interval $`1893/10000\le\eta\le1`$ and gives a lower bound on the
+supremum of strengths admitting a finite-word exceedance.
 
 ## Exact replay and scope
 
