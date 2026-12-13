@@ -10,7 +10,7 @@ for a unique real \(3\times3\) matrix \(K\). With adaptive correlated block weig
  \qquad \rho=72/125,\quad g=\sqrt{2-c^2},\quad c=7/25,\quad d=24/25.
 \tag{1}
 \]
-The normalized Choi condition is \(\|K\|_{\mathrm F}\le1/4\). Positivity on all density matrices has the separate sharp criterion in (4) below.
+The normalized Choi condition is \(\|K\|_{\mathrm F}\le1/4\). Positivity on density matrices of the two cells has the sharp criterion in (4) below. Positivity with an additional reference qubit has a stricter test on this family. [Qubit-reference proof and replay](ch39-native-reference-qubit.md)
 
 ## Calibration and hypotheses
 

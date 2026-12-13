@@ -2878,6 +2878,12 @@ python3 ch39-heldout-schur-threshold.py
 
 全横向且具有普通制备仿射性的关联写作 \([r]_\times K[s]_\times^\mathsf T\)。两个奇异值不等式刻画原生可行性。完全正性等价于 \(\|K\|_F\le1/4\)，而全态正性还取决于行列式符号。一个有理秩三构造同时满足严格原生可行性与严格正性，且其 Choi 最小特征值为 \((1-\sqrt3)/16\)。[证明](replay/ch39-native-double-cross.md) · [精确复算](replay/ch39-native-double-cross.py)
 
+## 两原胞终点的参考量子位检验
+
+取 \(K=(41/187)P\)，其中 \(P\) 是循环置换矩阵。在严格满足原生可行性时，两原胞无参考系统的最小输出特征值为 \(16/187\)。加入一个参考量子位后，有理输入和测试给出期望值 \(-10075977/777748859096\)。秩一系数的二正性与完全正性等价。每个更高秩方向在完全正性边界外都有一段严格二正的原生终点。[证明](replay/ch39-native-reference-qubit.md) · [精确复算](replay/ch39-native-reference-qubit.py)
+
+在同一正循环方向 \(K=\alpha P\) 上，三正性恰要求 \(0\le\alpha\le(7-\sqrt{33})/8\)。归一化 Choi 形式在 Schmidt 秩至多三的向量上的最小值由复数右核求得。两个有理例子分别区分二正性与三正性，以及三正性与完全正性。[锐阈值证明](replay/ch39-native-reference-qutrit.md) · [精确复算](replay/ch39-native-reference-qutrit.py)
+
 ## 多原胞的奇偶相位关联
 
 两次单独标定都是全重置，匹配终点的每个真子系统也都是最大混合。联合仿射延拓的正性充要条件是 \((2\eta)^n\le2\)，完全正性的条件是 \(\eta\le1/2\)。在两原胞、\(\eta=9/16\) 的精确模型中，一只旁观量子位给出期望值 \(-17/512\)。[证明](replay/ch39-native-parity-resets.md) · [精确复算](replay/ch39-native-parity-resets.py)
