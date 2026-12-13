@@ -26,8 +26,8 @@ of the four output slots. Put
 Conjugating each signed diagonal matrix by its gate gives the
 displayed tensor-product Pauli parity. These are four contexts of a
 joint terminal payload analyzer. Supply the listed address for each
-setting, or draw the terminal address independently and keep trials
-with the required label. Retain every slot outcome on the matched
+setting, or draw the terminal address independently with positive
+probability for each listed address and keep trials with the required label. Retain every slot outcome on the matched
 trials. The signed score is \(E_{ZZ}+E_{ZX}+E_{XZ}-E_{XX}\).
 
 ## Exact ceiling for each supplied Pell rung
