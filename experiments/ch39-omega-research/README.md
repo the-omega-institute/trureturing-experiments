@@ -2894,6 +2894,10 @@ python3 ch39-heldout-schur-threshold.py
 
 两次单独标定都是全重置，匹配终点的每个真子系统也都是最大混合。联合仿射延拓的正性充要条件是 \((2\eta)^n\le2\)，完全正性的条件是 \(\eta\le1/2\)。在两原胞、\(\eta=9/16\) 的精确模型中，一只旁观量子位给出期望值 \(-17/512\)。[证明](replay/ch39-native-parity-resets.md) · [精确复算](replay/ch39-native-parity-resets.py)
 
+## 两次独立退极化标定的五标签模拟
+
+在有理系数 \(K_*=\operatorname{diag}(6/41,6/41,23/164)\) 上，五个共享标签与四维传递寄存器就能同时实现两次单独退极化和匹配终点。任意 CPTP 分支的标签数至少为三。如果每个编码器把四个指定 Bell 基输入各自送到纯态，至少需要六个。[证明、证书与复算](replay/ch39-five-label-serial/README.md)
+
 ## 两步原生重置的仿射终点
 
 在固定的原生相位与两次单独退极化标定下，块概率若只依赖纯射线，仿射终点的幅度至多为 \(288/625\)。允许块概率依赖完整提升态时，尖锐上限为 \(72/125\)，边界的归一化 Choi 最小特征值为 \(-19/500\)。[证明](replay/ch39-native-affine-endpoints.md) · [精确复算](replay/ch39-native-affine-endpoints.py)
