@@ -2869,3 +2869,7 @@ python3 ch39-heldout-schur-threshold.py
 - [证明](replay/native-hopf-exact-eighty-four-classes.txt)
 - [精确复算](replay/native-hopf-mixed-prime-factorization.py)
 - [陪集覆盖证书](replay/native-hopf-five-thirteen-cover.json.gz)
+
+## 两步原生重置的仿射终点
+
+在固定的原生相位与两次单独退极化标定下，块概率若只依赖纯射线，仿射终点的幅度至多为 \(288/625\)。允许块概率依赖完整提升态时，尖锐上限为 \(72/125\)，边界的归一化 Choi 最小特征值为 \(-19/500\)。[证明](replay/ch39-native-affine-endpoints.md) · [精确复算](replay/ch39-native-affine-endpoints.py)
