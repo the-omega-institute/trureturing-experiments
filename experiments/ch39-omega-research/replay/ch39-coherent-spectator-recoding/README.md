@@ -54,3 +54,5 @@ The replay runs the two sibling experiments and verifies their output digests be
 The [retained-memory bound](retained-memory.md) determines the minimum under a pure four-dimensional encoder discard cap. It also replays the obstruction to merging any pair of these fixed encoders and using an arbitrary decoder for the grouped label.
 
 The [common Bell-shift basis bound](common-bell-shift.md) excludes three-public realizations whose encoders mix one common Bell-shift unitary basis. The replay includes overlapping atom supports and arbitrary CPTP decoders.
+
+With arbitrary Kraus supports, every public weight in an exact three-label realization exceeds \(13967/100000\). The same model implies encoder and decoder Choi ranks of at least three at each label. [Proof and exact replay](arbitrary-encoder-weights.md)
