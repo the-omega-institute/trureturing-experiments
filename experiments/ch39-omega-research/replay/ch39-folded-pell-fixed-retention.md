@@ -381,6 +381,22 @@ Constant-strength histories are admissible joint histories, giving
 equality of the positive fixed and joint depth tails under the
 stated four-state suffix condition.
 
+## The untagged threshold fibers
+
+Work in the comparison band for the fixed Pell preparation, pinches, normalized square and sheet-blind Bell readout. Let \(K_\eta\) be the fixed-strength accepted payload closure and \(J_\eta\) the joint graph closure fiber. These fibers forget the DFA tag. Let \(B=14/5\). The fixed-strength steering lemma permits approximation of any positive terminal ratio with arbitrarily deep histories at a single retention. A fixed connector may follow its tag-9 prefix. Matched terminal ratios contract transverse differences by at least the factor \((7/10)^N\) over a common suffix of length \(N\).
+
+**Proposition.** Every nonseed payload \(p\in J_\eta\) with \(L(p)\ge B\) belongs to \(K_\eta\). If it arose in the joint depth tail, it belongs to the fixed-strength depth tail. The approximants for this depth-tail conclusion can end in tag 10 for suffix 132 and tag 4 for suffix 231.
+
+The positive plus coordinates follow from \(L\ge B>2\) and the disk bound. The terminal restriction gives suffix 132 or 231. First consider a joint approximating sequence of bounded depth. Pass to one fixed accepted row word and take the limit of its score and payload at \(c=1-\eta\). It realizes \(p\) directly.
+
+For approximants of unbounded depth, fix any \(N\ge3\) and pass to a subsequence with the same length-\(N\) suffix \(v\). Pass to a further subsequence with convergent inlet coordinates for this finite suffix. The inlet ratio is bounded above and away from zero by the bounds on the row multipliers and the positive limiting terminal ratio. The limiting inlet, propagated through \(v\) at retention \(c\), gives \(p\).
+
+The native DFA is closed on \(Q=\{4,9,10,14\}\). Put \(A=\{4,14\}\) and \(D=\{9,10\}\). Every row switches between \(A\) and \(D\). From \(A\), final row 2 reaches tag 10. From \(D\), final row 1 reaches tag 4. Choose the inlet class of \(v\) so its final row has the appropriate preceding class. The steering prefix ends in tag 9, in \(D\). Use the empty connector for \(D\) and row 1, which reaches tag 4, for \(A\). Steering followed by that connector and \(v\) gives accepted fixed-\(c\) words of arbitrarily large depth whose terminal ratios approach the ratio of \(p\). This step uses every selected suffix row and may change the terminal tag from the original joint approximants.
+
+Pass to a convergent subsequence of the fixed-strength inlets to \(v\) as above. The two limiting trajectories through \(v\) have the same terminal ratio. Their transverse inlet distance is at most \(1/4\) because both are physical. Their output distance is bounded by \((7/10)^N/4\). The resulting fixed-strength limit lies in the depth tail. Let \(N\) tend to infinity and use its closedness.
+
+**Corollary.** At the global active critical strength there is a nonseed accepted fixed-strength closure point that attains \(14/5\). Take finite strict excesses with strengths tending to the supremum. The upper and lower bounds put the critical strength in the comparison band. Compactness gives a joint limit with \(L\ge B\), and the uniform isolation of the seed excludes it as the limit. The proposition transfers the limit to \(K_{\eta_*}\). Continuity of each finite word's score implies that at \(\eta_*\) no finite word strictly exceeds \(B\), since such a word would remain strict at a higher strength. The same upper bound extends to \(K_{\eta_*}\). Thus the transferred limit attains equality. Whether it is realized by a nonempty finite word remains open.
+
 ## Replay
 
 Run from the repository root with standard Python 3 and assertions enabled.

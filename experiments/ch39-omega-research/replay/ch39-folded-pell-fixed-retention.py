@@ -82,6 +82,11 @@ def audit_language(language, weak):
     for tag, connector in connectors.items():
         assert follow(connector, 9) == tag
         assert set(transitions[tag]) <= connectors.keys()
+    first_class, second_class = {4, 14}, {9, 10}
+    assert {state for tag in first_class for state in transitions[tag]} <= second_class
+    assert {state for tag in second_class for state in transitions[tag]} <= first_class
+    assert {transitions[tag][1] for tag in first_class} == {10}
+    assert {transitions[tag][0] for tag in second_class} == {4}
     assert follow(weak["entry"]) == follow(block, 9) == follow(block, 10) == 10
     image = {follow(block, tag) for tag in range(len(transitions))}
     assert image == {10, 14} and image & accepting == {10}
@@ -90,6 +95,7 @@ def audit_language(language, weak):
     return {
         "steering_prefix_terminal_tag": 9,
         "four_state_connectors_from_tag_9": connectors,
+        "threshold_suffix_terminal_tags": {"132": 10, "231": 4},
         "block_image": sorted(image),
         "accepted_block_terminal_tag": 10,
         "least_backward_row_period": len(block),
