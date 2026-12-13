@@ -154,4 +154,6 @@ The [exact central replay](central-gram-1429/README.md) gives a closed exclusion
 
 The [low-eigenvalue localization](low-eigenline-1429/README.md) gives a strict rank-three gap for every trace at least \(1429/500-(1531/2500)y\) when \(149/500\le y\le71/125\). A projective bundle obstruction forces a crossing below that trace in the chart of the unique lowest coefficient eigenline.
 
+A [finite-radius phase comparison](marginal-cap-1429/README.md) jointly bounds both leading physical marginal traces. It rules out a further closed central box with two nearly saturated singular squares and with \(x_4,x_5\in[3/25,137/1000]\).
+
 The [lower continuation](lower-continuations-1429/README.md) replays seven closed panels ending at \(31/125\). The [upper continuation](upper-continuations-1429/README.md) replays the closed chain beginning at \(14361243/40000000\), including independent checks of the two mark-specific seams at the latest join.
