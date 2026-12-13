@@ -925,5 +925,118 @@
       "2100/299573"
     ],
     "derivative_at_zero": "2100/299573"
+  },
+  "nonaxial_rank_three_attainment": {
+    "triplet_mass": "9/14",
+    "squared_triplet_bilinear_overlap": "729/4900",
+    "phases": {
+      "q_star": {
+        "relative_phase": "429/4900",
+        "F_at_one_plus_y_ascending": [
+          "0",
+          "4527/245",
+          "650838/8575",
+          "16586/175",
+          "328/7",
+          "8"
+        ],
+        "top_eigenvalue_multiplicity": 2,
+        "exact_rank_three_infimum_attained_for_u_positive": true
+      },
+      "q_one": {
+        "relative_phase": "27/196",
+        "F_at_one_plus_y_ascending": [
+          "1107/8575",
+          "163242/8575",
+          "3750/49",
+          "116348/1225",
+          "328/7",
+          "8"
+        ],
+        "top_eigenvalue_multiplicity": 1,
+        "exact_rank_three_infimum_attained_for_u_positive": false
+      }
+    },
+    "sharp_pairing_each_for_u_positive": "(1-4*u)/16",
+    "nonnegative_iff_for_u_positive": "u <= 1/4",
+    "q_star_rank_three_witness": {
+      "kernel_ray": [
+        "5",
+        "4/5*sqrt(46)+2/5*i*sqrt(41)",
+        "2/5*i*sqrt(46)-1/5*sqrt(41)",
+        "0"
+      ],
+      "sector_matrix": [
+        [
+          "4377+6*i*sqrt(46)*sqrt(41)",
+          "-400*sqrt(46)+170*i*sqrt(41)",
+          "200*i*sqrt(46)+85*sqrt(41)",
+          "0"
+        ],
+        [
+          "72*sqrt(46)-54*i*sqrt(41)",
+          "311+8*i*sqrt(46)*sqrt(41)",
+          "1112*i+4*sqrt(46)*sqrt(41)",
+          "0"
+        ],
+        [
+          "-36*i*sqrt(46)-27*sqrt(41)",
+          "-448*i+4*sqrt(46)*sqrt(41)",
+          "1141-2*i*sqrt(46)*sqrt(41)",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "975"
+        ]
+      ],
+      "rank": 3,
+      "frob_sq_before_normalization": "34329750",
+      "score_numerator": "34329750",
+      "score": "1",
+      "pairings_by_orientation": [
+        {
+          "3/20": "1/40",
+          "1/4": "0"
+        },
+        {
+          "3/20": "1/40",
+          "1/4": "0"
+        }
+      ]
+    },
+    "q_one_rank_two_minimizing_line": [
+      [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "-1/2*i"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "1/2*i",
+        "-1",
+        "0"
+      ]
+    ],
+    "q_one_rank_three_limit": {
+      "matrix": "K + epsilon*(E00 - 5*E01/6)",
+      "minor_023": "epsilon",
+      "score_after_normalization": "(5/2 + 83*epsilon^2/72)/(5/2 + 61*epsilon^2/36)"
+    }
   }
 }

@@ -230,6 +230,55 @@ Substituting \(x=y=21/16\) gives the derivative at the zero,
 gives separate bounds on each side of the crossing. The replay records
 those coefficients and the rational determinant sign evaluations.
 
+## Equal nonaxial sharp values with different attaining ranks
+
+Set \(r=\sqrt{46}\), \(s=\sqrt{41}\), \(h=rs\), and \(z=(2r+is)/15\).
+Compare \(q_\star=(5,6z,3iz,0)/\sqrt{70}\) with
+\(q_1=(5,6,3i,0)/\sqrt{70}\). Both have \(\tau=9/14\) and
+\(\sigma=729/4900<\tau^2\). Their relative phase invariants are
+\(\rho_\star=429/4900\) and \(\rho_1=27/196\).
+
+At these fixed \(\tau,\sigma\), the prescribed-kernel factorization gives
+\(F(1)=(18/7)(\rho-\rho_\star)\). The replay reconstructs the two
+compressed characteristic polynomials and checks that every nonconstant
+coefficient of \(F(1+y)\) is positive for each ray. The constant terms
+are zero at \(q_\star\) and \(1107/8575\) at \(q_1\). Since \(N(1+y)>0\)
+for \(y\geq0\), the top score is \(1\) in both cases, with multiplicities
+two and one, respectively.
+
+At \(q_\star\) the replay verifies the top eigenmatrix
+\[
+ B_\star=\begin{pmatrix}
+ 4377+6ih & -400r+170is & 85s+200ir & 0\\
+ 72r-54is & 311+8ih & 4h+1112i & 0\\
+ -27s-36ir & 4h-448i & 1141-2ih & 0\\
+ 0&0&0&975
+ \end{pmatrix}.
+\]
+It annihilates \(q_\star\), has squared Frobenius norm \(34329750\), and
+has principal minor \(975^3(1459+2ih)/625\) on indices \((0,1,3)\).
+Thus its Frobenius normalization attains the infimum at exact rank three.
+
+At \(q_1\) the top eigenline is spanned by the rank-two matrix
+\(K=-iE_{13}/2+E_{23}+iE_{31}/2-E_{32}\), with zero-based indices.
+For real \(\epsilon\ne0\), \(K+\epsilon(E_{00}-5E_{01}/6)\) annihilates
+\(q_1\) and its \((0,2,3)\) principal minor is \(\epsilon\), so it has
+exact rank three. Its score after Frobenius normalization is
+\[
+ \frac{5/2+83\epsilon^2/72}{5/2+61\epsilon^2/36}\longrightarrow 1.
+\]
+The minimizing line therefore supplies a limit, with strict inequality
+for each member of the approximating family at \(u>0\).
+
+For each ray and either physical orientation at \(t=-u<0\), the sharp
+normalized Choi infimum at exact rank three is \((1-4u)/16\).
+In particular the two values are \(1/40\) at \(u=3/20\) and \(0\) at
+\(u=1/4\). The pairing is nonnegative on each prescribed kernel
+exactly when \(u\le 1/4\). At \(u=0\) every unit test attains \(1/16\).
+This comparison concerns the calibrated model on two prescribed right
+kernels. [Chapter 39 dependency #8449](https://github.com/the-omega-institute/trureturing-books/issues/8449)
+[Prescribed-kernel factorization #3717](https://github.com/the-omega-institute/trureturing-experiments/pull/3717)
+
 ## Exact witnesses and canonical floor
 
 - The threshold ray \((\sqrt3,i\sqrt5,0,0)\) gives
