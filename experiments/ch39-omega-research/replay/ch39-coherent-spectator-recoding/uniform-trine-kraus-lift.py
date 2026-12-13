@@ -37,7 +37,8 @@ def decorate(motifs):
     ]
 
 
-def branches():
+def reduced_branches():
+    """Yield each trine direction and its encoder and decoder motifs."""
     remaining = G - BETA - C * BETA / D
     assert remaining == Q(65, 1056) and G - GAMMA > 0
     a, b, ell = C - D, G - 2 * BETA, G - 2 * GAMMA
@@ -54,19 +55,24 @@ def branches():
         rotation = Matrix([[x, -y], [y, x]])
         v, u, t = Matrix([x, y]), rotation * u_seed, rotation * t_seed
         vp, up, tp = (QUARTER_TURN * vector for vector in (v, u, t))
-        encoder_adjoint = decorate([
+        encoder = [
             (sqrt(G)*v, z, z, Matrix([sqrt(S), 0])),
             (z, sqrt(G)*u, z, Matrix([sqrt(E), 0])),
             (z, z, sqrt(G)*t, wp),
-        ])
-        decoder = decorate([
+        ]
+        decoder = [
             (sqrt(C)*v, -sqrt(BETA)*u, z, w),
             (z, z, -sqrt(GAMMA)*t, wp),
             (sqrt(D)*vp, sqrt(C*BETA/D)*up, z, z),
             (z, sqrt(remaining)*up, z, z),
             (z, z, sqrt(G - GAMMA)*tp, z),
-        ])
-        yield v, [operator.T for operator in encoder_adjoint], decoder
+        ]
+        yield v, encoder, decoder
+
+
+def branches():
+    for v, encoder, decoder in reduced_branches():
+        yield v, [operator.T for operator in decorate(encoder)], decorate(decoder)
 
 
 def choi_columns(operators):
