@@ -521,5 +521,236 @@
     ],
     "conditional_chsh": "21/10",
     "weighted_chsh": "42/125"
+  },
+  "normalized_square_sharp": {
+    "five_spin_shared": {
+      "physical_dimension": 32,
+      "eta": "1/50",
+      "root_eigenvalues": [
+        "1",
+        "11/5",
+        "7/25",
+        "19/25",
+        "1/25",
+        "19/25",
+        "43/25"
+      ],
+      "root_eigenvalue_multiplicities": [
+        6,
+        4,
+        4,
+        8,
+        2,
+        4,
+        4
+      ],
+      "root_min_eigenvalue": "1/25",
+      "seed_min_eigenvalue": "1/1568",
+      "seed_rank": 32,
+      "collective_generator_commutators": "zero",
+      "trace_root_square": "27776/625",
+      "purity_after_dephasing": "217/5000",
+      "preparation_success": "217/160000",
+      "herald_code_mass": "949/1736",
+      "singlet_thinning": "2509/3025",
+      "mass_after_thinning": "205/434",
+      "final_coin": "1736/5125",
+      "p_H": "4/25",
+      "p_reject": "21/25",
+      "accepted_bell_gauge_ranks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "accepted_conditional_bell_populations": [
+        "2509/3280",
+        "49/3280",
+        "361/3280",
+        "361/3280"
+      ],
+      "cross_setting_commutators": "zero",
+      "correlators": [
+        "9/20",
+        "9/20",
+        "3/5",
+        "-3/5"
+      ],
+      "conditional_born_rows": [
+        [
+          "29/80",
+          "11/80",
+          "11/80",
+          "29/80"
+        ],
+        [
+          "29/80",
+          "11/80",
+          "11/80",
+          "29/80"
+        ],
+        [
+          "2/5",
+          "1/10",
+          "1/10",
+          "2/5"
+        ],
+        [
+          "1/10",
+          "2/5",
+          "2/5",
+          "1/10"
+        ]
+      ],
+      "joint_born_rows": [
+        [
+          "29/500",
+          "11/500",
+          "11/500",
+          "29/500"
+        ],
+        [
+          "29/500",
+          "11/500",
+          "11/500",
+          "29/500"
+        ],
+        [
+          "8/125",
+          "2/125",
+          "2/125",
+          "8/125"
+        ],
+        [
+          "2/125",
+          "8/125",
+          "8/125",
+          "2/125"
+        ]
+      ],
+      "conditional_chsh": "21/10",
+      "weighted_chsh": "42/125",
+      "readout_register": "shared five-cell spin-3/2 code",
+      "source_trial_herald": "217/1000000"
+    },
+    "six_spin_disjoint_readouts": {
+      "physical_dimension": 64,
+      "eta": "1/4",
+      "root_eigenvalues": [
+        "1",
+        "7/5",
+        "3/5",
+        "11/5",
+        "3/5",
+        "3/5",
+        "3/5",
+        "3/5",
+        "11/5",
+        "3/5",
+        "3/5"
+      ],
+      "root_eigenvalue_multiplicities": [
+        16,
+        16,
+        16,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root_min_eigenvalue": "3/5",
+      "seed_min_eigenvalue": "7/960",
+      "seed_rank": 64,
+      "collective_generator_commutators": "zero",
+      "trace_root_square": "384/5",
+      "purity_after_dephasing": "3/160",
+      "preparation_success": "3/10240",
+      "herald_code_mass": "37/160",
+      "singlet_thinning": "117/121",
+      "mass_after_thinning": "9/40",
+      "final_coin": "32/45",
+      "p_H": "4/25",
+      "p_reject": "21/25",
+      "accepted_bell_gauge_ranks": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "accepted_conditional_bell_populations": [
+        "13/16",
+        "1/16",
+        "1/16",
+        "1/16"
+      ],
+      "cross_setting_commutators": "zero",
+      "correlators": [
+        "9/20",
+        "9/20",
+        "3/5",
+        "-3/5"
+      ],
+      "conditional_born_rows": [
+        [
+          "29/80",
+          "11/80",
+          "11/80",
+          "29/80"
+        ],
+        [
+          "29/80",
+          "11/80",
+          "11/80",
+          "29/80"
+        ],
+        [
+          "2/5",
+          "1/10",
+          "1/10",
+          "2/5"
+        ],
+        [
+          "1/10",
+          "2/5",
+          "2/5",
+          "1/10"
+        ]
+      ],
+      "joint_born_rows": [
+        [
+          "29/500",
+          "11/500",
+          "11/500",
+          "29/500"
+        ],
+        [
+          "29/500",
+          "11/500",
+          "11/500",
+          "29/500"
+        ],
+        [
+          "8/125",
+          "2/125",
+          "2/125",
+          "8/125"
+        ],
+        [
+          "2/125",
+          "8/125",
+          "8/125",
+          "2/125"
+        ]
+      ],
+      "conditional_chsh": "21/10",
+      "weighted_chsh": "42/125",
+      "readout_register": "disjoint triplets 1\u20133 and 4\u20136",
+      "herald_gauge": "joint total spin 1 inside the two local spin-1/2 codes",
+      "source_trial_herald": "3/64000"
+    }
   }
 }

@@ -1,4 +1,4 @@
-# Common-rotation CHSH on three spin-half cells
+# Common-rotation CHSH on spin-half cells
 
 On the three-cell logical cut, individually common-rotation-invariant binary
 readouts with cross-party commutation and product Born effects have a sharp
@@ -189,6 +189,122 @@ disjoint support requires at least three spins per wing, since a
 one- or two-spin invariant algebra is abelian. Spatial separation
 and native folded preparation and transport remain open.
 
+## Normalized-square sources for sharp five- and six-cell readouts
+
+Use the R468 real-rational mixed witnesses and the sharp logical settings
+$A_0=-X_A$, $A_1=-Z_A$, $B_0=(3X_B+4Z_B)/5$, and
+$B_1=(3X_B-4Z_B)/5$. The logical $X,Z$ menu reproduces the same
+calibration rows as the framed control. The five-cell settings share a
+register. The six-cell settings act on disjoint triplets and use an
+upstream joint herald.
+
+Let $M$ be the real symmetric matrix specified below for each witness,
+with unit diagonal and $lambda_{\min}(M)>\eta>0$. For register dimension
+$d$, the seed and the state on successful beat preparation are
+$$
+\rho=\frac{M-\eta I}{d(1-\eta)},\qquad
+S=D_\eta(\rho)=M/d,\qquad
+T_\eta(\rho)=\frac{S^2}{\operatorname{tr}(S^2)}.
+$$
+Here $D_\eta$ preserves diagonal entries and multiplies all other
+entries by $1-\eta$. The replay verifies the diagonal, a complete
+orthogonal spectral resolution, trace one, and commutation of the seed,
+$S$, and $T_\eta(\rho)$ with the collective $G_X,G_Z$.
+
+The coherent preparation in §39.11 and Appendix J.3 uses two independent
+copies of the same real purification and projects their environments
+onto $d^{-1/2}\sum_i|i,i\rangle$. The resulting amplitudes are
+$\rho_{ij}/\sqrt d$. A diagonal success filter on these amplitudes
+attenuates the off-diagonal labels by $1-\eta$. Tracing out the column
+register after success gives $T_\eta(\rho)$. The preparation success is
+$\operatorname{tr}(S^2)/d$. Both seeds have rank $d$, so this preparation
+uses an environment of dimension $d$ for each copy.
+
+**Five cells.** For a subset of $m$ sites the spin Casimir is
+$m(4-m)I/4+\sum_{i<j} F_{ij}$, with $F_{ij}$ the swap. Use simultaneous
+spin projectors for the first pair, last triplet and whole register.
+
+| Spins $(j_{12},j_{345},j)$ | Rank | Eigenvalue of $M$ |
+| --- | ---: | ---: |
+| $(1,3/2,5/2)$ | 6 | $1$ |
+| $(1,3/2,3/2)$ | 4 | $11/5$ |
+| $(0,3/2,3/2)$ | 4 | $7/25$ |
+| $(1,1/2,3/2)$ | 8 | $19/25$ |
+| $(1,3/2,1/2)$ | 2 | $1/25$ |
+| $(1,1/2,1/2)$ | 4 | $19/25$ |
+| $(0,1/2,1/2)$ | 4 | $43/25$ |
+
+Set $\eta=1/50$. In the spin-$3/2$ sector the four highest weights
+$(3,3,-2,-2,-2)$, $(1,-1,0,0,0)$, $(0,0,1,-1,0)$, and
+$(0,0,1,1,-2)$ represent $\Psi^-,\Phi^+,\Psi^+,\Phi^-$ in that order.
+The four vectors at each weight are obtained by the same subset sums
+as above. Their squared norms factor as the respective highest-weight
+norm times $\binom{3}{k}$. The replay checks orthogonality, verifies
+that the Bell projections fill the spin-$3/2$ sector, and checks
+collective invariance of every rational ladder matrix unit. If
+$v_{i,k}$ is a ladder vector and $n_i=\|v_{i,0}\|^2$, the matrix unit
+$\sum_k v_{i,k}v_{j,k}^\top/\|v_{j,k}\|^2$ becomes an orthonormal
+matrix unit upon multiplication by $\sqrt{n_j/n_i}$. Thus the sharp
+product effects lift from the exact logical products on each gauge
+component. All four signed settings extend by $+I$ outside the code.
+
+**Six cells.** Use sites $1$–$3$ and $4$–$6$. Within either triplet use
+local labels $1,2,3$ and put
+$P=(F_{12}+F_{13}+F_{23})/3$, $Q=I-P$, $R=F_{12}F_{23}$,
+$X=(F_{23}-F_{13})/\sqrt3$ and $Z=P-F_{12}$. The replay verifies the
+local axes commute with common rotations, square to $Q$ and
+anticommute. Each setting extends by $+I$ on its own $P$. Cross-wing
+effects commute by tensor support.
+
+Let $W$ exchange the triplets in order, and write $A,B$ for the two
+triplet factors. Use
+$$
+C_e=\tfrac12(R_AR_B+R_A^{-1}R_B^{-1})W,\qquad
+C_s=\tfrac14(R_A+R_A^{-1}+R_B+R_B^{-1})W,
+$$
+$$
+M=I+\tfrac{2}{15}(R_A-R_A^{-1})(R_B-R_B^{-1})
+     +\tfrac{8}{15}(C_s-C_e),\qquad \eta=1/4 .
+$$
+On $P_AP_B$ the eigenvalue is $1$. On the two exchange eigenspaces of
+$Q_AP_B+P_AQ_B$ the eigenvalues are $7/5$ and $3/5$. Each of those
+three sectors has rank 16. Within $Q_AQ_B$ the replay resolves the
+total spin-one and spin-zero gauges and the four joint signs of
+$X_AX_B$ and $Z_AZ_B$. The spin-one gauge has eigenvalue $11/5$ on
+$\Psi^-$ and $3/5$ on the other Bell components. The spin-zero gauge
+has eigenvalue $11/5$ on $\Phi^+$ and $3/5$ on the other components.
+The replay checks that the spin-one gauge projector commutes with both
+triplets' axes, so the sharp effects restrict to logical product
+effects on that gauge.
+
+**Pre-setting herald and Born atoms.** After preparing $T_\eta(\rho)$,
+project onto the indicated code, retain its logical singlet with
+probability $t$ and every other code component with probability one,
+and apply an independent final acceptance coin of probability $q$.
+With $C$ the code projector and $P_-$ its singlet projection, the
+accept effect is $q[C+(t-1)P_-]$. It commutes with the beat state,
+so its product with the beat state equals the unnormalized
+square-root-filter update. The herald is fixed before either setting
+is drawn.
+
+| Witness | Code used for herald | $t$ | Mass after thinning | $q$ | Preparation success | Overall source-trial herald |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Five cells | Total spin $3/2$ | $2509/3025$ | $205/434$ | $1736/5125$ | $217/160000$ | $217/1000000$ |
+| Six cells | Total spin $1$ within $Q_AQ_B$ | $117/121$ | $9/40$ | $32/45$ | $3/10240$ | $3/64000$ |
+
+The accepted physical state is scalar on each of the four Bell
+projections. The physical trace against any actual product effect
+therefore equals the trace in the logical Bell basis with each
+population obtained by summing its physical gauge components. The
+accepted conditional Bell populations in the stated order are
+$(2509,49,361,361)/3280$ and $(13,1,1,1)/16$. The replay evaluates all
+16 product effects on each source and checks both the conditional rows
+and the joint rows including the herald on beat-success trials. In
+each case $p_H=4/25$, conditional CHSH is $21/10$, and the
+herald-weighted CHSH is $42/125$. The experiment certifies these fixed
+finite-register sources with supplied purification access. Native
+folded preparation and transport remain open.
+
 ## Replay and application
 
 ```sh
@@ -201,8 +317,8 @@ state and dephasing maps from `ch39-fixed-pinching-lorentz-covariance.py`.
 It also loads the canonical Gram compression and Pauli table routines.
 The lifts and elimination use integers and `Fraction` arithmetic with
 the existing Gaussian rational matrix operations. The JSON receipt records
-the minors, commutator results, and all 16 conditional Born probabilities.
-The linked experiment sources were
+the minors, commutator results, and both sets of 16 Born probabilities
+for each normalized-square witness. The linked experiment sources were
 checked at merge `24cfb3ea984418909d606bd9e189c54ec6c07885`.
 [Pauli matrices](https://github.com/the-omega-institute/trureturing-experiments/blob/24cfb3ea984418909d606bd9e189c54ec6c07885/experiments/quantum-geometry/fixed-pinching-lorentz-covariance/ch39-quaternion-bloch-noncentral.py) · [Fixed-basis pinching](https://github.com/the-omega-institute/trureturing-experiments/blob/24cfb3ea984418909d606bd9e189c54ec6c07885/experiments/quantum-geometry/fixed-pinching-lorentz-covariance/ch39-fixed-pinching-lorentz-covariance.py) · [Framed benchmark](https://github.com/the-omega-institute/trureturing-experiments/blob/24cfb3ea984418909d606bd9e189c54ec6c07885/experiments/ch39-omega-research/replay/ch39-native-folded-bell-bound.py)
 
