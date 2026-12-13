@@ -109,6 +109,8 @@ The control at \(f=3/25\) belongs to the larger box. Both leading marginal trace
 
 The control at \(f=1/1000\) keeps the same \(y,z,x_1,x_2\) and has both leading traces \(267/50\). It passes the same scalar tests with assigned loss \(1/200\) on \(14,25\) and Haar reserve \(301272845837/36800000000000\). The supremum of its pooled phase left sides over positive radii is the limit \(2733760/345897<8\) at zero radius, since at \(x_1=x_2=1\) the coefficients decrease with \(h\). Thus even retaining the oriented leading-two phase tests and both marginal floors leaves room in this scalar relaxation when the tail guard is dropped. The spectra and masses in both controls specify obstructions to implications between relaxations. Actual low-tail realization and full central or whole-trial exclusion remain open here.
 
+An asymmetric bridge gives an all-trace exclusion and two central exclusions that include \(x_5=0\). Five exact overlaps connect the new regions to the R452 asymmetric box and both R452 low-fifth panels. The rational replay certifies 418 closed cells. [Asymmetric bridge proof and replay](asymmetric-connected-bridge.md)
+
 ## Exact replay
 
 Run the [standard-library replay](replay.py) with assertions enabled from this directory.
