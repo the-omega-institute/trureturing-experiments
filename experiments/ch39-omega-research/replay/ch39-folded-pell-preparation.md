@@ -1,11 +1,14 @@
 # A fixed Pell preparation under the folded-cell gates
 
-Take a single-sheet real seed with payload coordinates
-\((m,n,n,-m)/\sqrt{2h}\), where \(h=m^2+n^2\). The controls are any
-finite word of the 64 coherent folded-cell gates of Appendix J.5.
-The sheet is ignored by the detector. The gate addresses are supplied
-as controls, or kept and conditioned on before the measurement setting.
-The same accepted preparation ensemble is used for all four contexts.
+The source supplies only the declared Pell seed or a seed from the
+declared bank. A seed has definite sheet and real payload coordinates
+\((m,n,n,-m)/\sqrt{2h}\), with \(h=m^2+n^2\). Each pure branch uses a finite
+word of the 64 folded-cell gates of Appendix J.5 at \(\eta=0\). The gate
+addresses are supplied as controls, or their retained labels select the
+allowed words. Acceptance and mixing of the completed branches both
+finish before the setting. Use the same accepted ensemble in all four
+contexts. The detector ignores the sheet and orders the payload slots
+as \((1,i,j,k)=(00,01,10,11)\).
 [Appendix J.5 gate conventions](https://github.com/the-omega-institute/trureturing-books/blob/dbffb3806abff0345b038d1a06543f289edff88b/books/quantum-geometry/en/appendix-j-s05-klein64-two-sheet-beat.md)
 
 A terminal gate sends the payload quaternion \(q\) to
@@ -22,7 +25,10 @@ of the four output slots. Put
 
 Conjugating each signed diagonal matrix by its gate gives the
 displayed tensor-product Pauli parity. These are four contexts of a
-joint terminal payload analyzer.
+joint terminal payload analyzer. Supply the listed address for each
+setting, or draw the terminal address independently and keep trials
+with the required label. Retain every slot outcome on the matched
+trials. The signed score is \(E_{ZZ}+E_{ZX}+E_{XZ}-E_{XX}\).
 
 ## Exact ceiling for each supplied Pell rung
 
@@ -39,8 +45,9 @@ The norm of the fixed CHSH operator bounds the score by \(2\sqrt2\).
 On a Pell rung write \(b=m^2-n^2+2mn\). The identity preparation
 has score \(2b/h\) and \(b^2=2h^2-1\), as in the existing fixed
 Pauli replay. Since \(2\sqrt2 h-2b=4/(2\sqrt2 h+2b)<1\), this
-preparation attains the largest allowable grid point. A common
-pre-setting mixture preserves the same absolute bound. For a finite
+preparation attains the largest allowable grid point. The score of a common pre-setting mixture is the weighted average of
+the branch scores. Arbitrary real mixture weights preserve the same
+absolute bound. For a finite
 bank of Pell seeds the largest supplied height \(H\) gives the
 attained squared deficit \(4/H^2\).
 [Fixed Pauli preparation experiment #3734](https://github.com/the-omega-institute/trureturing-experiments/pull/3734)
