@@ -2921,3 +2921,7 @@ python3 ch39-heldout-schur-threshold.py
 ## 平面 Choi 边界的有理标签判据
 
 固定 Pauli 坐标下，开放边界上的三个有理标签存在当且仅当对应的整数四次方程有本原方向解。\(x=33/41\) 有三个有理标签。\(x=4/13\) 和 \(x=6/13\) 各处局部可解，仍需要四个标签。[证明](replay/ch39-rational-planar-edge.md) · [精确复算](replay/ch39-rational-planar-edge.py)
+
+### 循环 Pauli 模型的三阶放大
+
+校准的 \(XY,YZ,ZX\) 循环线上，三阶放大保持正性的区间为 \([(\sqrt2-2)/4,(7-\sqrt{33})/8]\)。两侧的书面证明与精确复算一并归档。复算直接核验 \(t=1/5\) 和 \(t=-3/20\) 的纯输入与测试向量。 [证明与复算](replay/ch39-cyclic-qutrit-amplification/README.md)
