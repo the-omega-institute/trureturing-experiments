@@ -160,3 +160,7 @@ squared distance \(2-2/\sqrt N\). Its excess is \(u(x+3/2)/4\), so as
 
 The written argument gives the estimate for arbitrary admissible matrices.
 Executable verification covers the indicated identities and fixtures.
+
+The [sharp-rate supplement](positive-stability-sharp.md) gives a uniform
+physical constant of \(1792\) and proves the optimal square-root exponent
+with exact complex right-kernel witnesses.

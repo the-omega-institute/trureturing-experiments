@@ -348,14 +348,19 @@ def rotated(cosine, sine):
     return multiply(orbit(AXIS), rotation)
 
 
-def check_family_identities():
-    # Values at 0, +/- coordinate vectors and their pairwise sums determine
-    # every quadratic in n. The overlap and its claimed formulas are affine
-    # in (cosine, sine), so the three affine nodes suffice even off the circle.
+def quadratic_directions():
+    """Return the ten nodes that determine a quadratic in three variables."""
     directions = [(0, 0, 0)]
     directions += [tuple(sign*int(i == j) for i in range(3))
                    for j, sign in product(range(3), (-1, 1))]
     directions += [tuple(int(i in pair) for i in range(3)) for pair in ((0, 1), (0, 2), (1, 2))]
+    return directions
+
+
+def check_family_identities():
+    # The overlap and its claimed formulas are affine in (cosine, sine),
+    # so the three affine nodes suffice even off the circle.
+    directions = quadratic_directions()
     for cosine, sine in ((0, 0), (1, 0), (0, 1)):
         raw = rotated(cosine, sine)
         maximum = (4+D.square())*(1+cosine)+8
@@ -373,23 +378,31 @@ def check_family_identities():
         assert X*N - positive_score(rotated(cosine, sine)) == expected
 
 
-def check_test(model, value, expected_rank, expected_tau, delta, distance, label):
+def check_fixture(model, value):
+    """Check a sector fixture and its physical transport before normalization."""
     frame, frame_scale, slope = model
     norm = frob_sq(value)
     assert norm.sign() == 1
     rank, projector = support(value)
-    assert rank == expected_rank and projector[0][0] == Exact.scalar(expected_tau)
-    assert X - positive_score(value) / norm == delta
+    delta = X - positive_score(value) / norm
     check_completion(value, rank, projector, norm, delta)
-    physical = scale(frame_scale, multiply(multiply(frame, value), adjoint(frame)))
+    frame_adjoint = adjoint(frame)
+    physical = scale(frame_scale, multiply(multiply(frame, value), frame_adjoint))
     physical_rank, physical_projector = support(physical)
     assert physical_rank == rank and frob_sq(physical) == norm
-    assert physical_projector == scale(frame_scale, multiply(multiply(frame, projector), adjoint(frame)))
+    assert physical_projector == scale(frame_scale, multiply(multiply(frame, projector), frame_adjoint))
     vec = flatten(physical)
     slope_vec = tuple(sum(a*b for a, b in zip(row, vec)) for row in slope)
     slope_coefficient = inner(vec, slope_vec)/norm
     # This coefficient identity verifies the excess for every real u.
     assert slope_coefficient == 4*(X-delta)
+    return rank, projector, norm, delta, slope_coefficient
+
+
+def check_test(model, value, expected_rank, expected_tau, delta, distance, label):
+    rank, projector, _, actual_delta, slope_coefficient = check_fixture(model, value)
+    assert rank == expected_rank and projector[0][0] == Exact.scalar(expected_tau)
+    assert actual_delta == delta
     gaps = {}
     for name, u in (("zero", ZERO), ("tiny", CUTOFF/2**20), ("half_cutoff", CUTOFF/2),
                     ("cutoff", CUTOFF), ("twice_cutoff", 2*CUTOFF)):

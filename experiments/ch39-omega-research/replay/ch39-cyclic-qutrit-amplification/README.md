@@ -31,3 +31,8 @@ Run from this directory with Python 3 and SymPy 1.14.0.
     python3 -IBS replay.py
 
 The [positive-ray stability estimate](positive-stability.md) gives a squared Frobenius distance bound to the rank-three minimizing orbit and checks exact tests with varying complex right support.
+
+The [sharp-rate supplement](positive-stability-sharp.md) gives the uniform
+constant \(1792\) and proves that the square-root rate in the normalized
+excess is sharp at each fixed positive scale. The same page gives the exact
+replay command for the two complex rank-three witness families.
