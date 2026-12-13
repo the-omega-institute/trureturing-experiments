@@ -5,7 +5,7 @@ from collections import Counter
 from fractions import Fraction as Q
 from hashlib import sha256
 from pathlib import Path
-from types import ModuleType
+from importlib.util import module_from_spec, spec_from_file_location
 
 WIDE_TAIL_SHA256 = "1e82c1f8cd29b95b184dc0321588f78f1b6b2084e32c7cfe3754a97ecd97670c"
 LATITUDE = Q(147, 500), Q(153, 500)
@@ -15,12 +15,13 @@ CHARGED_K = Q(211, 200)
 
 def load_wide_tail():
     path = Path(__file__).with_name("wide-tail.py")
-    source = path.read_bytes()
-    if sha256(source).hexdigest() != WIDE_TAIL_SHA256:
+    if sha256(path.read_bytes()).hexdigest() != WIDE_TAIL_SHA256:
         raise SystemExit("Unexpected #3698 wide-tail.py SHA-256")
-    module = ModuleType("wide_tail")
-    module.__file__ = str(path)
-    exec(compile(source, str(path), "exec"), vars(module))
+    spec = spec_from_file_location("wide_tail", path)
+    if spec is None or spec.loader is None:
+        raise SystemExit("Cannot load the sibling wide-tail replay")
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
     return module
 
 
