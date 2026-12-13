@@ -82,3 +82,5 @@ The tuple \(\tau=1,\ a=2L,\ n=4L^2,\ z=2,\ m=2,\ s=4\) attains \(L\) in the rela
 ## Verification scope
 
 The proof uses the supplied r439 rank-two adjoint-support audit and the local CyclicChoiModel.lean sector and transport identities. Their paths and hashes are recorded in the result envelope. The witness and scalar arithmetic replay is python3 verify.py. The rank-three proof is mathematical, with an exact arithmetic replay of its constants.
+
+For a prescribed complex right-kernel line, the sharp pairing depends on the relative singlet–triplet phase. The characteristic polynomial and exact witnesses give a criterion for every such line. [Prescribed right-kernel formula and replay](negative-phase.md)
