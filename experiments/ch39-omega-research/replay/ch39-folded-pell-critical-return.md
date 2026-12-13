@@ -134,11 +134,13 @@ images of the two \(R\) extrema greater than \(D_R\) whenever \(D_R>0\).
 Both images lie in the union, so all diameters vanish. The two
 sequences converge to the same fixed point in \(K_{1-c_0}\).
 
-The nonreturn construction uses moving retentions for joint
-membership. Its strength \(1-c_0\in(0.187086422,0.187086782)\)
-is below the critical window. Fixed-strength membership of these
-nonreturning points, the remaining return classes and longer periods at \(\eta_*\),
+The exit-face construction gives joint membership using moving
+retentions. Fixed-retention steering places the same nonreturning
+points in the tag-10 depth tail at the single strength
+\(1-c_0\in(0.187086422,0.187086782)\), below the critical window.
+The remaining return classes and longer periods at \(\eta_*\),
 and general nonempty active attainment at \(\eta_*\) remain open.
+[Fixed-strength proof and replay](ch39-folded-pell-fixed-retention.md)
 
 ## Replay
 
