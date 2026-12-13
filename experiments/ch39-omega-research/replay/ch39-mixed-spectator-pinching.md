@@ -19,4 +19,4 @@ On the four retained levels, the channel has Choi rank four for 0 < η ≤ 1. At
 
 Run `python3 -IBS experiments/ch39-omega-research/replay/ch39-mixed-spectator-pinching.py` from the repository root. The replay verifies the conditional blocks and the whole circuit, all sixteen matrix units for each strength, the spectator marginal and the balanced readout. See the [chapter's selection-law witnesses](ch39-selection-law-witnesses.md).
 
-The replay follows the mixed-spectator Gram construction and the independently contributed matrix-unit calculation for [Q1 of the chapter's model-selection issue](https://github.com/the-omega-institute/trureturing-books/issues/10341#issuecomment-7674748388).
+The replay follows the mixed-spectator Gram construction and uses the independently contributed matrix-unit calculation. [Replay provenance](https://github.com/the-omega-institute/trureturing-experiments/pull/3736#issuecomment-7675300337)
