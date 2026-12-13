@@ -2892,6 +2892,8 @@ python3 ch39-heldout-schur-threshold.py
 
 在 \(K=t\operatorname{diag}(1,1,h)P\) 上，三正性的锐阈值 \(t_3=1/(2+h+\sqrt{9h^2-12h+12})\) 适用于含两端点的最大区间 \(h\in[-3^{-1/3},h_+]\)。其中 \(h_+\) 是 \(3h^3-10h^2+6h+3\) 在 \((-1/3,-3/10)\) 内的根。在 \(h\in[-3/5,-2/5]\) 上还得到二正性的锐阈值 \(t_2=(\sqrt{(2-h)^2+4}-(2-h))/4\)。[三正性证明](replay/ch39-native-anisotropic-three-positive.md) · [二正性证明](replay/ch39-native-anisotropic-two-positive.md)
 
+二正性的锐阈值也已覆盖 \(h\in[-1,1]\) 全域。左支的取等矩阵使用圆偏振，右支由带单态成分的秩二见证实现。在 \(h=2/3\) 的精确算例，复测试与指定标架下的实测试给出不同锐阈值。[二正性全区间证明与复算](replay/ch39-native-anisotropic-two-positive-profile.md)
+
 上述三正性区间外的锐阈值由两个三次方程的唯一大于 1 的实根给出。两个外侧区间和中央区间拼接覆盖全部 \(h\in[-1,1]\)。相应复算逐项核对复矩阵右核所用的分块逆、根计数和各向同性端点的取等矩阵。[全区间证明与复算](replay/ch39-native-anisotropic-three-positive-exterior.md)
 
 ## 多原胞的奇偶相位关联
