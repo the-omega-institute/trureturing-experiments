@@ -37,6 +37,44 @@ def exclude_return(word, intervals, retention):
     return {"word": word, "counts": dict(counts), "minimum_multiplier_gaps": margins}
 
 
+def sharper_finite_crossing(period, native):
+    reduced = run_path(str(HERE / "ch39-folded-pell-finite-threshold-witness.py"))
+    language = run_path(str(HERE / "ch39-folded-pell-native-language.py"))
+    word = "122333122211233211111233111111112111233333333213211111111111112333333332132"
+    strengths = Fraction("0.187100940568263"), Fraction("0.187100940568264")
+    threshold = Fraction(14, 5)
+    seed = (Fraction(3, 4), Fraction(1), Fraction(0), Fraction(0))
+    addresses = reduced["native_address_lift"](language, word)
+    assert len(addresses["address_pairs"]) == len(word) == 75
+    assert native["follow"](word) == 10 and native["follow"](word[:-3]) == 14
+    assert addresses["doubled_final_frame"] in native["stabilizers"]
+    seed_box = tuple((value, value) for value in seed)
+    retention = (1 - strengths[1], 1 - strengths[0])
+    derivative = period["derivative_rows"](word, seed_box, retention)[-1][-1]
+    assert 0 < derivative[0] <= derivative[1]
+    scale = 10**22
+    labels = list(map(tuple, addresses["address_pairs"]))
+    excesses = []
+    for eta in strengths:
+        point = reduced["point"]
+        state = tuple(map(point, seed))
+        for row in word:
+            state = reduced["advance"](row, state, point(1 - eta), point(eta / (2 - eta)))
+        score_squared = reduced["score_squared"](state)
+        lo, hi = period["native_score_interval"](labels, 1 - eta, native)
+        assert 0 < lo <= hi and score_squared.lo <= lo**2 <= hi**2 <= score_squared.hi
+        lower, upper = (lo - threshold) * scale, (hi - threshold) * scale
+        excesses.append([lower // 1, -((-upper) // 1)])
+    assert excesses[0][0] > 0 > excesses[1][1]
+    return {
+        "eta": list(map(str, strengths)),
+        "native_addresses": addresses,
+        "score_excess_scale": scale,
+        "score_excess_enclosures": excesses,
+        "squared_score_decreases_on_crossing_interval": True,
+    }
+
+
 def main():
     cover = run_path(str(HERE / "ch39-folded-pell-period26-cover.py"))
     intervals = run_path(str(cover["INTERVAL"]))
@@ -50,7 +88,10 @@ def main():
     eta_lo = Fraction(finite["eta_closed"][1])
     eta_hi = Fraction(467799, 2500000)
     assert eta_lo == Fraction("0.187100901") < eta_hi
-    closed_retention = (1 - eta_hi, 1 - eta_lo)
+    crossing = sharper_finite_crossing(period, native)
+    sharper_eta_lo = Fraction(crossing["eta"][0])
+    assert eta_lo < sharper_eta_lo < eta_hi
+    closed_retention = (1 - eta_hi, 1 - sharper_eta_lo)
     grid_retention = (
         intervals["enclose"](closed_retention[0])[0],
         intervals["enclose"](closed_retention[1])[1],
@@ -67,7 +108,8 @@ def main():
     addressed = period["native_cutoffs"](first, intervals["S"], native)[0]
     assert addressed["dfa"] == 10 and addressed["infinite_accepted_gap"] == 26
     result = {
-        "strict_critical_strength_bracket": [str(eta_lo), str(eta_hi)],
+        "strict_critical_strength_bracket": [str(sharper_eta_lo), str(eta_hi)],
+        "sharper_finite_crossing": crossing,
         "covered_retention_interval": [str(c) for c in closed_retention],
         "rounding_grid": intervals["S"],
         "critical_canonical_words_excluded": excluded,

@@ -22,16 +22,24 @@ by imposing each finite lower bound on word length.
 
 Let \(\eta_*\) be the supremum of strengths at which some finite
 native history has \(|S|>B\), and put \(c_*=1-\eta_*\).
-The fixed addressed 75-beat word exceeds \(B\) on the closed
-strength interval \([0.187100899,0.187100901]\). Continuity at the
-upper endpoint gives \(\eta_*>0.187100901\). The all-depth ceiling gives
-\(\eta_*\le 0.1871196\). At the upper endpoint the joint closure
-has only the seed at \(L\ge B\). A sequence of finite strict excesses
-approaching that endpoint would have a joint limit with \(L\ge B\)
-distinct from the uniformly isolated seed. Thus
+Four substitutions at positions 18, 20, 24 and 33 of the earlier
+addressed 75-beat row word give a new finite witness. Its native
+address lift ends at tag 10 and preserves the positive Bell readout.
+At \(\eta=0.187100940568263\), the literal signed score exceeds \(B\)
+by an amount in \([2457586,2457587]/10^{22}\). At the next grid point
+\(0.187100940568264\), the excess lies in
+\([-1024752,-1024751]/10^{22}\). The derivative of the squared
+score is strictly negative throughout that interval. This word has
+a unique crossing in the interval. By continuity at the lower
+endpoint, \(\eta_*>0.187100940568263\).
+
+The all-depth ceiling gives \(\eta_*\le 0.1871196\). At the upper
+endpoint the joint closure has only the seed at \(L\ge B\). A sequence
+of finite strict excesses approaching that endpoint would have a joint
+limit with \(L\ge B\) distinct from the uniformly isolated seed. Thus
 \[
-0.187100901<\eta_*<0.1871196,\qquad
-0.8128804<c_*<0.812899099.
+0.187100940568263<\eta_*<0.1871196,\qquad
+0.8128804<c_*<0.812899059431737.
 \]
 [75-beat witness](ch39-folded-pell-period26.md#a-finite-entry-at-larger-strength) ·
 [Uniform ceiling](ch39-folded-pell-threshold.md#revised-uniform-ceiling) ·
@@ -48,7 +56,7 @@ side switches. At a threshold phase of either closure the suffix is
 \]
 and their row-1/row-2 mirrors. Apply the existing directed-rounding
 return-box test to each canonical word on the entire closed retention
-interval \([0.8128804,0.812899099]\). Begin at the inherited
+interval \([0.8128804,0.812899059431737]\). Begin at the inherited
 threshold-phase box. Intersect with each return image, enforcing the
 terminal pinch floors and requiring a ratio multiplier of one and
 \(L^2\ge196/25\). An undecided box after four maps is bisected in its
@@ -136,7 +144,7 @@ and general nonempty active attainment at \(\eta_*\) remain open.
 
 Run `python3 experiments/ch39-omega-research/replay/ch39-folded-pell-critical-return.py`
 from the repository root. It uses the period-26 replay modules, verifies
-the two closed exclusion covers, reruns the stronger finite witness
+the two closed exclusion covers, checks both finite witnesses,
 and recomputes the strict face, score, inlet and native address premises.
 The exit-face argument uses compactness and needs no numerical
 selection of the trapped retention.
