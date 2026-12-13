@@ -66,4 +66,51 @@ report = json.dumps({
     "U_lower": haar, "U_upper": upper, "exclusion_gap": haar - upper,
 }, default=str, sort_keys=True, indent=2, allow_nan=False) + "\n"
 assert sha256(report.encode()).hexdigest() == "cec51ff47d3db491918f0fc81251c43366b0a88bfc3a8ab4219a5853d8ff8026"
+
+physical_budget = Q(4, 3) * (3 - tau0 / 5)**2 - y[0]**2 / 12
+assert physical_budget == Q(59047, 3000000)
+for plane, endpoint_weight, inner in ((1, Q(1, 25), Q(1, 6)), (2, Q(1, 10), Q(1, 3))):
+    assert endpoint_weight + (1 - endpoint_weight) * inner == Q(plane, 5)
+    assert endpoint_weight + (1 - endpoint_weight) * inner**2 == Q(plane * (plane + 1), 30)
+trace_ceiling = 3 + Q(25, 2) * physical_budget
+gamma = 2 - Q(4, 25) * trace_ceiling
+coefficient = (Q(1, 5) + Q(9, 10) * gamma * Q(1, 3)**4) / 2
+assert trace_ceiling == Q(779047, 240000)
+assert gamma == Q(2220953, 1500000)
+assert coefficient == Q(29220953, 270000000)
+stronger_floor = 2 * tau0 - 12 - physical_budget / coefficient
+assert stronger_floor == Q(23958458537, 1461047650) > haar
+
+extended_head = Q(9999, 10000)
+extended_tail = Q(17, 200)
+extended_radius = Q(1007, 1000)
+tail_square_root = Q(583, 2000)
+assert tail_square_root**2 <= extended_tail < tail[0]
+assert 1 - extended_head == Q(1, 100)**2
+tail_cap = Q(23, 8)
+assert 4 - 4 * (extended_head * tail_square_root - Q(1, 100)) < tail_cap
+
+extended_h = extended_radius**2 - 1
+extended_rho = tail_square_root / extended_radius
+extended_surplus = Q(113, 200)
+surplus_square_root = Q(1503, 2000)
+assert extended_rho == Q(11, 38) and surplus_square_root**2 <= extended_surplus
+assert extended_surplus + 2 * extended_rho * surplus_square_root - 1 == Q(3, 38000)
+extended_budget = (3 + extended_surplus) * (2 + 2 * (1 - extended_head) / extended_h)
+assert extended_budget == Q(10088237, 1404900)
+
+def extended_cost(square):
+    return extended_radius * (extended_radius + extended_head) / (2 * (extended_radius**2 - square))
+
+extended_third_cost = extended_cost(third_lower)
+extended_tail_cost = extended_cost(extended_tail)
+extended_price = 1 / extended_third_cost
+extended_residual = 1 - extended_tail_cost * extended_price
+assert extended_third_cost == Q(20209483, 11940980)
+assert extended_tail_cost == Q(429989, 395340)
+assert extended_residual > 0
+extended_l = 4 + 8 * (1 - extended_head) + extended_price * extended_budget + 2 * extended_residual * tail_cap
+assert extended_l == Q(24082429490297538113, 2338461028386078750) < Q(103, 10)
+assert 3 * stronger_floor - 2 * Q(103, 10) - 2 * tau0 == Q(10526092, 730523825) > Q(7, 500)
+
 print("Exact charged three-plane exclusion verified.")

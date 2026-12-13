@@ -52,3 +52,30 @@ The spectral and trace guards admit \((1,1,433/1000,93/1000,92/1000)\) at \(y=3/
 Run the [exact rational comparisons](charged-three-plane.py) from this directory.
 
     python3 -IBS charged-three-plane.py
+
+## Extension to lower head and tail squares
+
+The same latitude and trace guards permit a larger exclusion with \(x_2\ge9999/10000\) and \(x_4,x_5\in[17/200,19/200]\). The new enclosure uses the fourth minors at the interior Haar quadrature node.
+
+For a physical slot \(s\), let \(A_s=\mathbb E_s F\) with \(F=2e_2-4T_s+6\) and \(T_s\) the slice trace. The [physical moment calculation](pooled-trace.md) gives
+\[
+ 0\le A_L+A_R\le B_*=\frac{59047}{3000000}.
+\]
+On a one-plane the overlap mean and second moment are \(1/5\) and \(1/15\). Weights \(1/25,24/25\) at \(1,1/6\) reproduce these moments. Using \(F\ge0\) at the interior node and \(F\ge2(T_s-3)\) at the endpoint yields \(T_s\le3+(25/2)B_*=779047/240000\) on either physical sphere. On the eigenvalue cube \(F\ge2e_4-4e_5\) and \(e_4\ge T_s-3\), by their values at the vertices. Cauchy–Schwarz gives \(e_5\le(T_s/25)e_4\) for positive spectra and continuity includes zeros. Hence \(F\ge\gamma e_4\) for \(\gamma=2220953/1500000\).
+
+For a physical two-plane with trace \(p\), the endpoint average obeys \(q(1)\ge2(p/2-3)_+\). In the decomposition of each fourth minor at overlap \(t\), phase averaging retains the squared pure plane term with weight \(t^4\). Cauchy–Binet and \(e_4\ge T_s-3\) therefore give \(q(t)\ge\gamma t^4(p/2-3)_+\). The two-plane rule from the pooled proof yields
+\[
+ A_s\ge\frac{29220953}{270000000}(p-6)_+.
+\]
+Combining the two physical slots and using the same \(B_*\) gives
+\[
+ U_j\ge f_*+2(\tau-1429/100),\qquad
+ f_*=\frac{23958458537}{1461047650},
+\]
+for each of the three choices of physical complements.
+
+On the larger box put \(r=9999/10000\) and \(k=1007/1000\). Then \(d_4,d_5\ge583/2000\), and the square-root deficit in the head-to-tail rectangles is at most \(1/100\). The rectangle cap gives \(N_4,N_5<23/8\). The charged comparison now has \(\rho\ge11/38\). If \(s_i\ge113/200\), its left side is at least \(113/200+2(11/38)(1503/2000)=1+3/38000\). Consequently the budget on \(T_1+T_2\) is at most \(10088237/1404900\). The cost lower bounds at \(x_3\ge417/1000\) and at \(x_4,x_5\ge17/200\) are \(20209483/11940980\) and \(429989/395340\), respectively. Applying the same price argument with these costs gives
+\[
+ L\le\frac{24082429490297538113}{2338461028386078750}<\frac{103}{10}.
+\]
+Together with the trace identity \(U_3+U_4+U_5=2L+2\tau\), the new lower bound contradicts this cap by a margin of at least \(10526092/730523825>7/500\). Each estimate uses the same pencil and includes the boundary of the enlarged box.

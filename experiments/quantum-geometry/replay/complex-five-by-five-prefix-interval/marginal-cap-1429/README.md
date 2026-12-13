@@ -119,4 +119,4 @@ It checks the directed margins and the spectra used to test which assumptions ea
 
 The [pooled physical marginal trace bound](pooled-trace.md) uses the physical-slot principal-minor bound to constrain the leading three directions on the extended latitude. Run the [pooled replay](pooled-trace.py) with python3 -IBS from this directory.
 
-The [charged three-plane comparison](charged-three-plane.md) excludes a closed central box with both tail squares between \(9/100\) and \(19/200\). Its exact arithmetic is in the [charged replay](charged-three-plane.py).
+The [charged three-plane comparison](charged-three-plane.md) excludes a closed central box with both tail squares between \(17/200\) and \(19/200\). Its exact arithmetic is in the [charged replay](charged-three-plane.py).
