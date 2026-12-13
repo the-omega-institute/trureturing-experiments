@@ -1,9 +1,9 @@
 # Chapter 39 upper panels at trial 1429/100
 
 This verifier replays the closed latitude interval
-`[14361243/40000000, 14444983/40000000]`. R413 adds the westernmost
-closed panel, of width `3/4000`, to the R404–R410 chain. R411 gives
-another certificate on a subinterval of R410 using the R409 mark.
+`[14341243/40000000, 14444983/40000000]`. R415 extends the PR3692
+chain by a closed panel of width `1/2000`. R411 gives another
+certificate on a subinterval of R410 using the R409 mark.
 
 | Panel | Closed latitude interval, with denominator 40000000 | Squared mark $u$ | Marked top-pair deficit cap | Terminals $R\le u$ | Terminals $R\ge u$ |
 | --- | --- | --- | --- | ---: | ---: |
@@ -16,6 +16,7 @@ another certificate on a subinterval of R410 using the R409 mark.
 | R410 | [14391243, 14401243] | 1311/5000 | 27/500 | 132 | 89 |
 | R411 | [14400943, 14401243] | 1309/5000 | 53/1000 | 143 | 89 |
 | R413 | [14361243, 14391243] | 5249/20000 | 109/2000 | 206 | 89 |
+| R415 | [14341243, 14361243] | 2627/10000 | 267/5000 | 219 | 94 |
 
 ## Hypotheses and mathematical reduction
 
@@ -98,6 +99,25 @@ $0\le\beta_1^2-\beta_2^2\le X$ after ordering.
   at each panel's seam. It also checks the midpoint
   `1057243/40000000`, where $R-u=1/4000$ for R410 and
   $R-u=-1/4000$ for R413.
+- R415 checks 261 added exchange leaves and four added marked
+  leaves. Its 172 floor queries use 53 anchors from R410 and R413
+  and 23 new reciprocal certificates on 1,099 phase tiles. Its
+  minimum added reserve lies in `[483400,483401]/10^12` after the
+  debit. The exact-mark floor `141338241/1000000000` applies to
+  34 high-sign exchanges. Eleven low-sign and eighteen high-sign
+  exchange leaves touching $f=0$ use zero witness cubic credit.
+- At $y=14361243/40000000$, the R413 and R415 seams lie at
+  `1037243/40000000` and `1057243/40000000` respectively. Each
+  panel covers the full closed fifth-square interval in both signs
+  at its own seam. At the midpoint `1047243/40000000`, $R-u$ is
+  $1/4000$ for R413 and $-1/4000$ for R415. Each panel uses its
+  own marked crossing. Positive $f$ at $R=u$ reduces the guaranteed
+  erasure floor to $u-f$. The exact R415 example with $f=1/1000$
+  has $\rho=2617/10000$, $X=141238241/1000000000$, and a strict
+  negative defect-determinant discriminant for
+  $G=\sqrt{1-X/2}\,I$ and $E=\sqrt{\rho}\,e_{12}$.
+  This example satisfies the compression cap and lies below the
+  exact-mark deficit floor.
 
 ## Reproduction and scope
 
@@ -108,17 +128,21 @@ and directed integer square roots. Run these commands from this directory.
 python3 -IBS verify.py
 python3 -IBS verify.py 410
 python3 -IBS verify.py 413
+python3 -IBS verify.py 415
 ```
 
 The first command emits the canonical full receipt recorded in
 [verified.json](verified.json). A panel number from 404 through 411,
-or 413, selects a single panel. The R413 replay uses the archived
-R410 phase inputs in this bundle. A relocated copy can run from any
+413, or 415 selects a single panel. The R415 replay uses the archived
+R410 and R413 phase inputs in this bundle. A relocated copy can run from any
 current directory. [provenance.json](provenance.json) records the
 original R412 and R413 status and result references, panel hashes,
 and phase source digests. The compact R413 input retains
 the closed leaves and floor assignments and pins the reconstructed
-reciprocal proof reports by digest.
+reciprocal proof reports by digest. The compact R415 input uses the
+same format. The absolute historical references in the provenance
+document identify the sources and are metadata. The verifier loads
+its replay inputs by relative path.
 The canonical kernel retains the checked bytes from commit
 `91c69416a147ecd8753a8178d72cd1d2baeb669d`, including
 `upper-panels-1429` and its 14.30, 14.31 and 14.32 dependencies.
@@ -128,11 +152,12 @@ the finite arithmetic under those reductions and uses the archived
 terminal subdivision as certificate data.
 
 The full receipt reports the joined upper interval
-`[14361243/40000000, 71/125]`, using the inherited upper result east
-of the replay endpoint `14444983/40000000`. The lower exclusion
-through `99/400` is predecessor context. The latitude gap between
+`[14341243/40000000, 71/125]`, using the inherited upper result east
+of the replay endpoint `14444983/40000000`. PR3692 independently
+replays the connected lower exclusion through `31/125`. The latitude gap between
 the tails, endpoint maximality, a sharp marked top-pair cap, and
 full-trial exclusion remain open. Any middle exclusions retain
 their joint-coordinate hypotheses.
 
-The verifier uses the [canonical replay sources in this directory's parent](../README.md).
+The verifier loads the canonical solver from the parent replay directory.
+[Upper-panel solver](../upper-panels-1429/replay.py)

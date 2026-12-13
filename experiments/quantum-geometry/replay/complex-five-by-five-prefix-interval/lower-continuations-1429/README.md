@@ -1,8 +1,9 @@
 # Chapter 39 exact lower-panel verifier
 
-The replay verifies seven closed slabs at trial `1429/100`. Their
-union is `[197/800, 31/125]`. Each covers every admissible marked trace
-surplus and fifth square on both signed branches.
+The lower verifier covers ten closed slabs at trial `1429/100`. Their
+union is `[197/800, 249/1000]`. The R415 continuation starts at
+`31/125`. Each slab covers every admissible marked trace surplus and
+fifth square on both signed branches.
 
 | Source | Closed latitude | Leaves (R ≤ u) | Leaves (R ≥ u) |
 | --- | --- | ---: | ---: |
@@ -13,6 +14,9 @@ surplus and fifth square on both signed branches.
 | R410 | `[2471/10000, 4943/20000]` | 1808 | 29 |
 | R411 portable rebuild | `[4943/20000, 99/400]` | 300 | 29 |
 | R413 portable rebuild | `[99/400, 31/125]` | 480 | 28 |
+| R415 first | `[31/125, 497/2000]` | 528 | 26 |
+| R415 second | `[497/2000, 199/800]` | 558 | 23 |
+| R415 third | `[199/800, 249/1000]` | 895 | 22 |
 
 ## Hypotheses and coordinates
 
@@ -73,6 +77,46 @@ the resulting affine line and its slope when it raises the marked floor
 at the left z face. The R411 rebuild enables this comparison on
 `R ≤ u`. The R413 rebuild enables it on both signs.
 
+### R415 continuation
+
+Retain the factored comparison on both signs. In the principal-minor
+combination, use the L² norm of an entry of `P(v)` over uniform unit
+`v` in the four-dimensional perpendicular coefficient space. The full
+complex entry cap gives
+`||c55||₂ ≤ sqrt(1−f)/2` and
+`||c11/sqrt(r1)+c22/sqrt(r2)||₂ ≤ sqrt(d/(2(1−d)))`.
+The latter follows by Cauchy–Schwarz from the individual entry caps and
+`r1,r2 ≥ 1−d`. Thus the principal-minor cross loss is at most
+`p sqrt(fd) sqrt(2(1−f)/(1−d))/(u+R+d)`. The packing guard
+`d ≤ 13/200` allows the factor `3/2` in the loss and in its tangent
+in `d`.
+
+For the additional fourth-minor derivative contribution, let `b_ij`
+be the squared Euclidean norm of the four perpendicular coefficients of
+entry `ij`, and put `n_ij = b_ij + b_ji` and
+`N_i = Σ_{j≠i} n_ij`. Here `b_ij` is four times the squared
+perpendicular L² norm above. For each off-diagonal pair `ij`,
+the two corresponding minor derivatives contribute `n_ij` times the
+product of the three squares at the other positions. The pairs
+`13, 23, 34` pay `r2 r3 f (N3 − n35)` and the pairs
+`14, 24, 34` pay `r2 u f (N4 − n45)`. The shared pair `34`
+pays both because `u+r3 ≤ r1`, which follows from the checked bound
+`u+Rmax+U ≤ 1−U` for the top-pair deficit cap `U` and the slab
+bound `Rmax`. These pairs are disjoint from the principal minors and
+the pairs incident to position five.
+
+Taking the two physical marginal traces on the matching singular
+vectors and using `x_i+b_ii ≤ 1` gives
+`N_i ≥ 2m−2−2 sqrt(y²+2Δ/5)`. With `n_i5 ≤ 2` and
+`sqrt(y²+2Δ/5) ≤ y+Δ/(5y)`, this gives
+`N_i−n_i5 ≥ 2(1−A−y)−2Δ/(5y)`. On a cell
+`[ell,h] × [z_l,z_h] × [f_l,f_h]`, put `r = 1−A−h−u`.
+The existing Haar weight `5k` gives the extra affine contribution
+`5k(1−U) f_l · 2(1−A−h) · (u+r+z−f_h)`. Debit at most
+`2k f_coarse (u+Rmax+U) Δ/ell` against the common spread
+budget in the atom and cofactor tests, where `f_coarse` is the
+projected packing cutoff.
+
 ## Closed faces
 
 The signed seam is `z_*(y) = y + 2u + A − 1`. Thus `R−u = z−z_*(y)`,
@@ -81,9 +125,9 @@ branch begins at `z = z_*(y)+f`, equivalently `R = u+f`.
 The verifier independently reconstructs both projected roots and the
 high-`f` packing and top-pair guards, rebuilds the complete closed binary
 partitions, checks both `f=0` faces and sweeps the moving signed seam.
-It clips the fixed-y signed roots at all eight endpoints and checks both
-incident covers at each of the six interior joins. It checks the clipped
-saturation diagonal on both slab ends and tests the erasure on either
+It clips the fixed-y signed roots at every slab endpoint and checks both
+incident covers at each join, including the R413–R415 join at `31/125`.
+It checks the clipped saturation diagonal on both slab ends and tests the erasure on either
 side. The full projected-box coverage includes every interior slice of
 that diagonal. The cutoff is `41/250`, with positive high-`f` packing
 reserve after the exact debit `1/100000`.
@@ -96,6 +140,7 @@ newer and assertions enabled.
 ```sh
 set -o pipefail
 python3 -IBS verify.py | cmp - replay.json
+python3 -IBS verify.py --r415
 ```
 
 The program uses exact fractions and directed integer square roots.
@@ -115,9 +160,24 @@ on the radical-subtracted reserve. The verifier recomputes the phase
 certificates and matches their hashes. The standalone run reads its
 relative inputs beside the entry point.
 
+The `--r415` replay uses the same canonical comparators, arithmetic,
+phase input pool and geometry checks. It rebuilds the R413 cover for
+the first join and all three R415 trees from both signed roots. It
+recertifies each phase input used by those trees and compares the R415
+ledger and phase hashes with the receipt values in `r415.json`. The
+2,052 new leaves have minimum floored scalar reserve or affine side
+`123620/10^12` and minimum floored signed squared excess
+`56231/10^12`. The R415 phase audit covers 377 signed and three
+legacy inputs. Its largest directed signed ceiling is
+`−37787/10^12`. The replay checks one matched mixed-exchange cell per
+subpanel, including the missed comparisons with the R413 bound and
+the first cell with the certified phase floor suppressed.
+
 ## Limits
 
-The exact arithmetic verification covers `[197/800, 31/125]` under
+The exact arithmetic verification covers `[197/800, 249/1000]` under
 the stated analytic reductions. The predecessor chain supplies
-`[0, 197/800]`, yielding the joined lower exclusion `[0, 31/125]`.
-Frontier maximality and the whole-latitude trial `1429/100` remain open.
+`[0, 197/800]`, yielding the joined lower exclusion `[0, 249/1000]`.
+The R415 search reported a comparison miss on
+`[249/1000, 997/4000]`. Feasibility beyond `249/1000`, frontier
+maximality and the whole-latitude trial `1429/100` remain open.

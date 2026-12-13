@@ -16,13 +16,14 @@ LOW, HIGH = "R <= u", "R >= u"
 BRANCHES = LOW, HIGH
 TRIAL, A, DEBIT = Q(1429, 100), Q(71, 500), Q(1, 10**6)
 SCALE = 40_000_000
-EDGES = (14444983, 14420983, 14416983, 14408983, 14406183, 14406043, 14401243, 14391243, 14361243)
-ROUNDS = (*range(404, 411), 413)
+EDGES = (14444983, 14420983, 14416983, 14408983, 14406183, 14406043, 14401243,
+         14391243, 14361243, 14341243)
+ROUNDS = (*range(404, 411), 413, 415)
 MARKS = {n: Q(26137, 100000) for n in range(404, 409)} | {
-    409: Q(1309, 5000), 410: Q(1311, 5000), 413: Q(5249, 20000),
+    409: Q(1309, 5000), 410: Q(1311, 5000), 413: Q(5249, 20000), 415: Q(2627, 10000),
 }
 MARKS[411] = MARKS[409]
-CAPS = {410: Q(27, 500), 413: Q(109, 2000)}
+CAPS = {410: Q(27, 500), 413: Q(109, 2000), 415: Q(267, 5000)}
 EXACT_MARK = {
     404: (Q(".14035"), Q(12), "square", 26),
     405: (Q(".1404"), Q(12), "weighted", 26),
@@ -33,6 +34,7 @@ EXACT_MARK = {
     410: (Q(28209427, 200000000), Q(608983, 50000), "multiscale", 44),
     411: (Q(70407167, 500000000), Q("12.20309"), "reciprocal", 36),
     413: (Q(70596339, 500000000), Q(152063, 12500), "reciprocal", 36),
+    415: (Q(141338241, 1000000000), Q(243009, 20000), "reciprocal", 36),
 }
 EXCHANGE_FIELDS = (
     "rho", "D", "trace_slope", "small_deficit_cut", "completion_each_over_k",
@@ -149,12 +151,17 @@ def load_panel(number, provenance):
     return load_json(HERE / "panels" / f"r{number}.json", pin)
 
 
-def adaptive_phase_menu(panel, provenance, encode):
-    u = MARKS[413]
-    exact_d, exact_n, kernel, depth = EXACT_MARK[413]
+def adaptive_phase_menu(panel, number, provenance, encode):
+    u = MARKS[number]
+    exact_d, exact_n, kernel, depth = EXACT_MARK[number]
     mark = u, exact_d, exact_n
     prior = {tuple(map(Q, (r, d, n))): proof
              for r, d, n, proof in load_panel(410, provenance)["phase_rows"]}
+    r413_pins = {}
+    if number == 415:
+        r413_pins = {tuple(map(Q, (r, d, n))): pin
+                     for r, d, n, pin in load_panel(413, provenance)["phase_proofs"]}
+        assert not prior.keys() & r413_pins.keys()
     fresh = {tuple(map(Q, (r, d, n))): pin for r, d, n, pin in panel["phase_proofs"]}
     assignments = {Q(q): tuple(map(Q, entry)) for q, entry in panel["phase_menu"].items()}
     assert len(fresh) == len(panel["phase_proofs"])
@@ -162,7 +169,8 @@ def adaptive_phase_menu(panel, provenance, encode):
     assert all(0 < r <= q <= u and 0 < d < Q(1, 5) for q, (r, d, _) in assignments.items())
     anchors = set(assignments.values())
     assert {key for key in anchors if key[0] == u} == {mark}
-    assert fresh.keys() == anchors - prior.keys() and mark in fresh
+    inherited = prior.keys() | r413_pins.keys()
+    assert fresh.keys() == anchors - inherited and mark in fresh
     # Recompute the exact-mark proof and its uncoupled comparison on the same tiles.
     mark_proof, open_tiles = phase_namespace(kernel)["reciprocal_control"](*mark)
     certified = {}
@@ -173,14 +181,16 @@ def adaptive_phase_menu(panel, provenance, encode):
             assert json.loads(encode(proof)) == prior[key]
         else:
             proof = mark_proof if key == mark else exact_phase(r, d, n, kernel, depth)
-            assert digest(encode(proof)) == fresh[key]
+            assert digest(encode(proof)) == (r413_pins[key] if key in r413_pins else fresh[key])
         assert (r, d) not in certified
         certified[r, d] = directed_phase(proof)
     control = dict(D=exact_d, ratio=exact_n, proof=mark_proof,
                    uncoupled_open_tiles=len(open_tiles), example=open_tiles[-1])
-    return ({q: (r, d) for q, (r, d, _) in assignments.items()}, certified,
-            dict(inherited_anchors=len(anchors & prior.keys()), fresh_certificates=len(fresh),
-                 proof_queries=len(assignments), exact_mark_phase=control))
+    report = dict(inherited_anchors=len(anchors & inherited), fresh_certificates=len(fresh),
+                  proof_queries=len(assignments), exact_mark_phase=control)
+    if number == 415:
+        report["fresh_phase_tiles"] = sum(certified[r, d][1] for r, d, _ in fresh)
+    return {q: (r, d) for q, (r, d, _) in assignments.items()}, certified, report
 
 
 def inherited_cover(api, filed, bounds, cap, phase_functions):
@@ -285,8 +295,8 @@ def verify_panel(number, api, filed, provenance, phase_functions):
         assert old_cap_guard < 0
 
     canonical_phase = reg["band"].__globals__["guards"]["phase_with_ratio"]
-    if number == 413:
-        menu, certified, phase_report = adaptive_phase_menu(panel, provenance, encode)
+    if number in (413, 415):
+        menu, certified, phase_report = adaptive_phase_menu(panel, number, provenance, encode)
     else:
         menu, certified = phase_menu(panel, number, canonical_phase, encode)
     for rho, d, ratio, ticks, tiles in used:
@@ -355,16 +365,16 @@ def verify_panel(number, api, filed, provenance, phase_functions):
                     erasure_surpluses.append(1-A-hi-2*u+a-d)
             if c == 0:
                 assert Q(row["witness_cubic_each_over_k"]) == 0
-                if number == 413:
+                if number in (413, 415):
                     assert Q(row["D"]) == deficit
                 zero_exchanges[branch] += 1
     assert mark_uses[LOW] == 0 < mark_uses[HIGH]
-    if number in (410, 413):
+    if number in (410, 413, 415):
         assert phase_queries == set(menu)
     coverage = {}
     for branch in BRANCHES:
         root = tuple(map(Q, roots[branch]))
-        coverage[branch] = check_cover(boxes[branch], root, seam, partition_seam=number != 413)
+        coverage[branch] = check_cover(boxes[branch], root, seam, partition_seam=number not in (413, 415))
         coverage[branch].update(counts[branch], root=root, exact_mark_exchanges=mark_uses[branch],
                                 f_zero_exchanges=zero_exchanges[branch])
     gap = min(Q(row["reserve_above_margin"]) for row in rows)
@@ -374,11 +384,25 @@ def verify_panel(number, api, filed, provenance, phase_functions):
                   direct_comparisons=dict(independent))
     if old_cap_guard is not None:
         report["old_cap_guard_at_west_edge"] = old_cap_guard
-    if number == 413:
+    if number in (413, 415):
         for branch, expected in panel["partition"].items():
             assert {key: coverage[branch][key] for key in expected} == expected
         report.update(phase_report, minimum_added_reserve=gap,
-                      packing_and_erasure=adaptive_controls(bounds, cap, guards))
+                      packing_and_erasure=adaptive_controls(bounds, cap, guards, number))
+    if number == 415:
+        audit = provenance["r415_audit"]
+        assert gap == Q(audit["minimum_added_reserve"])
+        assert len(certified) == audit["unique_applied"]
+        assert phase_report["fresh_certificates"] == audit["fresh_certificates"]
+        assert phase_report["fresh_phase_tiles"] == audit["phase_tiles"]
+        assert phase_report["proof_queries"] == audit["queried_floors"]
+        for branch in BRANCHES:
+            assert counts[branch]["inherited"] == audit["terminal_counts"][branch]["inherited"]
+            assert counts[branch]["exchange"] + counts[branch]["marked"] == audit["terminal_counts"][branch]["added"]
+            assert mark_uses[branch] == audit["exact_mark_exchanges"][branch]
+            assert zero_exchanges[branch] == audit["f_zero_exchanges"][branch]
+        assert report["packing_and_erasure"]["equality_erasure_countermodel"]["discriminant"] == Q(
+            audit["seam_countermodel_discriminant"])
     if number == 411:
         assert min(old_floor_reserves) == Q(panel["old_floor_same_leaves_minimum_reserve"]) > 0
         assert min(erasure_surpluses) == Q(panel["exact_mark_min_erasure_surplus"]) > 0
@@ -387,7 +411,7 @@ def verify_panel(number, api, filed, provenance, phase_functions):
     return report, boxes
 
 
-def adaptive_controls(bounds, cap, guards):
+def adaptive_controls(bounds, cap, guards, number):
     lo, hi, u = bounds
     b, k, budget = (guards[key] for key in ("f_cut", "k", "budget"))
     p = (2+k)*u
@@ -400,7 +424,7 @@ def adaptive_controls(bounds, cap, guards):
     # R=u alone is insufficient for an exact-mark phase anchor at positive f.
     f = Q(1, 1000)
     rho = u-f
-    floor = EXACT_MARK[413][0]
+    floor = EXACT_MARK[number][0]
     x = floor-Q(1, 10000)
     discriminant = rho*(x*x-2*x+rho)
     assert 0 < x < floor and discriminant < 0
@@ -465,13 +489,20 @@ def main():
         assert r410["closed_y"][0] < overlap["closed_y"][0] < overlap["closed_y"][1] == r410["closed_y"][1]
         receipt["overlapping_panel"] = overlap
         receipt["overlapping_panel_join"] = verify_join(overlap, r409, boxes, r409_boxes)
-        context = provenance["extension"]
+        context = provenance["r415_extension"]
         inherited_west, east = map(Q, context["inherited_upper_closed_y"])
-        assert reports[-1]["closed_y"][1] == inherited_west == r410["closed_y"][0]
+        r413, _ = results[ROUNDS.index(413)]
+        assert reports[-1]["closed_y"][1] == inherited_west == r413["closed_y"][0]
+        assert r413["closed_y"][1] == r410["closed_y"][0]
         assert inherited_west <= receipt["closed_y"][1] <= east
         joined = receipt["closed_y"][0], east
         assert joined == tuple(map(Q, context["joined_upper_closed_y"]))
         receipt["joined_upper_closed_y"] = joined
+        join = joins[-1]
+        assert join["y"] == inherited_west
+        assert join["midpoint_R_minus_u"] == (-Q(1, 4000), Q(1, 4000))
+        for number in (413, 415):
+            assert join["sections"][number]["seam_z"] == Q(context["seam_z"][str(number)])
     sys.stdout.buffer.write(api["canonical"](receipt))
 
 

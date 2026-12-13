@@ -1,4 +1,4 @@
-"""Verify seven closed lower panels using the Python standard library."""
+"""Verify closed lower panels using the Python standard library."""
 from bisect import bisect_right
 import json
 from pathlib import Path
@@ -116,7 +116,7 @@ def replay_panel(panel, lo, hi):
     return (result, audit), phases
 
 
-def rebuild_factored_panel(summary, lo, hi, factored_branches, phase_pool):
+def rebuild_factored_panel(summary, lo, hi, factored_branches, phase_pool, *, r415=False):
     """Discover both signed trees by exact comparisons from their closed roots."""
     assert tuple(map(Q, summary['closed_y'])) == (lo, hi)
     assert tuple(summary['factored_branches']) == factored_branches
@@ -132,7 +132,7 @@ def rebuild_factored_panel(summary, lo, hi, factored_branches, phase_pool):
 
     saved_mixed = {}
     bands = c.band(lo, hi, geometry.U, deficit=deficit, marked_deficit=trace_floor,
-                   accepted=saved_mixed, factored_branches=factored_branches)
+                   accepted=saved_mixed, factored_branches=factored_branches, r415=r415)
     assert set(bands) == set(BRANCHES)
     ledger, mixed_endpoints = {}, {}
     used_sources = set()
@@ -198,6 +198,100 @@ def check_erasure_controls(endpoint):
         assert [rule(probe['R'], probe['f']) for probe in probes] != expected
 
 
+def r415_witness_controls(certificate, phase_pool):
+    keys = sorted(phase_pool)
+
+    def deficit(rho):
+        index = bisect_right(keys, rho)
+        return phase_pool[keys[index-1]]['D'] if index else Q(0)
+
+    for control in certificate['matched_witness_controls']:
+        lo, hi = map(Q, control['y'])
+        box = tuple(map(Q, control['box']))
+        branch = control['branch']
+        saved = {}
+        root, compare = c.band(lo, hi, geometry.U, deficit=deficit, marked_deficit=trace_floor,
+                               accepted=saved, factored_branches=BRANCHES, r415=True)[branch]
+        actual_box = root
+        for bit in control['address']:
+            assert bit in '01'
+            actual_box = c.bisect_box(actual_box)[int(bit)]
+        assert actual_box == box
+        kind, reserve, _, rho = compare(*box)
+        assert kind == control['kind'] == 'mixed_exchange' and rho == Q(control['rho'])
+        assert keys[bisect_right(keys, rho)-1] == Q(control['phase_source'])
+        terms = c.mixed_terms(saved.pop((branch, box)), box, reserve, lo, rho, deficit)
+        assert terms['D'] == Q(control['D']) and 2*terms['D'] == Q(control['joint_minimum_shortage'])
+        assert terms['price'] == Q(control['price']) and terms['T'] == Q(control['T_perp_floor'])
+        assert terms['edge'] == Q(control['edge'])
+        assert terms['active_z'] == tuple(map(Q, control['active_z']))
+        assert terms['completion_deficit'] == Q(control['completion_deficit'])
+        assert [v*c.SCALE//1 for v in terms['reserves']] == control['endpoint_reserve_floors_e12']
+        _, old_compare = c.band(lo, hi, geometry.U, deficit=deficit, marked_deficit=trace_floor,
+                                 accepted={}, factored_branches=BRANCHES)[branch]
+        assert old_compare(*box) is control['r413_comparison'] is None
+
+    first = certificate['matched_witness_controls'][0]
+    lo, hi = map(Q, first['y'])
+    zl, zh, fl, fh = map(Q, first['box'])
+    ablation = certificate['witness_floor_ablation']
+    erased = c.erased_floor(geometry.U, 1-c.A-hi-geometry.U+zl, fh)
+    rho = c.grid_floor(erased)
+    assert erased == Q(ablation['erased_floor']) and rho == Q(ablation['grid_erasure'])
+    assert (rho+fl)/(2*(1-fl)+rho) == Q(ablation['fallback_single_witness_floor'])
+    _, compare = c.band(lo, hi, geometry.U, deficit=lambda rho: Q(0), marked_deficit=trace_floor,
+                         accepted={}, factored_branches=BRANCHES, r415=True)[first['branch']]
+    assert compare(zl, zh, fl, fh) is ablation['comparison'] is None
+
+
+def replay_r415():
+    c.verify_moments()
+    c.verify_atom_moments()
+    c.verify_mixed_weights()
+    panels = json.loads((HERE/'panels.json').read_text(encoding='utf-8'))
+    provenance = json.loads((HERE/'provenance.json').read_text(encoding='utf-8'))
+    certificate = json.loads((HERE/'r415.json').read_text(encoding='utf-8'))
+    edges = tuple(map(Q, ('31/125', '497/2000', '199/800', '249/1000')))
+    assert edges[0] == EDGES[-1]
+    seeds = {}
+    for panel in panels:
+        for rho, row in panel['phase_inputs'].items():
+            assert seeds.setdefault(rho, row) == row
+    phase_pool = {Q(rho): dict(D=Q(row[0])) for rho, row in seeds.items()}
+    predecessor = provenance['factored_portable_rebuilds'][-1]
+    assert predecessor['label'] == 'R413'
+    old, old_used, _ = rebuild_factored_panel(predecessor['summary'], *EDGES[-2:],
+                                              BRANCHES, phase_pool)
+    audited, receipts, new_used = [old], [], set()
+    for panel, lo, hi in zip(certificate['panels'], edges[:-1], edges[1:], strict=True):
+        entry, used, arithmetic_sha = rebuild_factored_panel(panel, lo, hi, BRANCHES,
+                                                             phase_pool, r415=True)
+        assert entry[1]['high_f']['top_pair_deficit_cap'] <= Q(13, 200)
+        audited.append(entry)
+        new_used.update(used)
+        receipts.append(dict(summary=panel, geometry=entry[1], arithmetic_sha256=arithmetic_sha))
+
+    phases = replay_phases({rho: seeds[rho] for rho in old_used.keys() | new_used})
+    assert phase_audit({rho: phases[rho] for rho in old_used}) == provenance[
+        'r413_phase_audits']['fresh_phase_audit']
+    audit = phase_audit({rho: phases[rho] for rho in new_used})
+    assert audit == certificate['phase_audit']
+    r415_witness_controls(certificate, phase_pool)
+    endpoints = []
+    for y in edges:
+        incident = tuple(entry for entry in audited if y in entry[1]['y'])
+        assert len(incident) == (1 if y == edges[-1] else 2)
+        endpoint = geometry.signed_endpoint(y, incident)
+        check_erasure_controls(endpoint)
+        endpoints.append(endpoint)
+    return dict(trial=c.TRIAL, marked_square=geometry.U, verified_closed_y=(edges[0], edges[-1]),
+                terminal_leaves=sum(panel['summary']['leaves'] for panel in receipts),
+                panels=receipts, endpoints=endpoints, phase_audit=audit,
+                matched_witness_controls=certificate['matched_witness_controls'],
+                witness_floor_ablation=certificate['witness_floor_ablation'],
+                predecessor_ledger_sha256=predecessor['summary']['ledger_sha256'])
+
+
 def replay():
     c.verify_moments()
     c.verify_atom_moments()
@@ -253,4 +347,9 @@ def replay():
 
 
 if __name__ == '__main__':
-    sys.stdout.buffer.write(c.encode(replay()))
+    if sys.argv[1:] == ['--r415']:
+        sys.stdout.buffer.write(c.encode(replay_r415()))
+    elif len(sys.argv) == 1:
+        sys.stdout.buffer.write(c.encode(replay()))
+    else:
+        raise SystemExit('usage: verify.py [--r415]')
