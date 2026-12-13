@@ -2,17 +2,21 @@
 
 In the all-depth Pell experiment, the sharp absolute score over all
 finite preparation words is $`14/5`$ for
-every supplied strength $`1893/10000\le\eta\le1`$, with equality at the
+every supplied strength $`377/2000\le\eta\le1`$, with equality at the
 empty word. Three repeats of one native address exceed $`14/5`$ exactly
 for $`0<\eta<\eta_3`$, where $`183913/10^6<\eta_3<183914/10^6`$.
-An interleaved six-beat word exceeds $`14/5`$ at $`\eta=37/200`$. If
+A fixed interleaved six-beat word exceeds $`14/5`$ exactly for
+$`0<\eta<\eta_6`$, where
+$`185294383139/10^{12}<\eta_6<185294383140/10^{12}`$. If
 $`\eta_{\sup}`$ is the supremum of positive strengths at which some
 finite word exceeds $`14/5`$ in magnitude, then
 ~~~math
-\eta_3<\frac{37}{200}<\eta_{\sup}\le\frac{1893}{10000},\qquad
-\frac{1893}{10000}-\frac{37}{200}=\frac{43}{10000}.
+\eta_3<\frac{37}{200}<\eta_6\le\eta_{\sup}\le\frac{377}{2000},
+\qquad
+\frac{377}{2000}-\eta_6<\frac{3205616861}{10^{12}}.
 ~~~
-The sufficient strength improves #3747's $`1-\sqrt{53-20\sqrt2}/7`$.
+The sufficient strength improves the earlier $`1893/10000`$ by
+$`1/1250`$.
 The exact value of $`\eta_{\sup}`$ remains open. The definition
 by supremum and the two bounds apply without a monotonicity assumption
 on reachable scores as functions of strength.
@@ -184,6 +188,74 @@ $`\eta\ge1893/10000`$. The empty word gives $`S=14/5`$. Linearity and
 the triangle inequality extend the upper bound to common pre-setting
 mixtures.
 
+## Refined all-depth upper certificate
+
+Keep $`\alpha,\lambda`$ and the last-pinch formulas (1)–(2). The
+preceding certificate covers $`c\le8107/10000`$. For
+$`8107/10000\le c\le C=1623/2000`$, put $`W=U/k_C`$ as before and
+write
+~~~math
+D=1+U^2+V^2+J^2+K^2-2\alpha(U+V).
+~~~
+Equations (1)–(2) give
+~~~math
+D\ge \rho_C+A_C(W-W_C)^2+B_C(V-V_C)^2
+  +\lambda(1-W^2-V^2)+2e(1-V)(J-e).
+~~~
+The comparison uses $`1+e^2\ge j_C`$. The disk bound and $`J\ge e`$
+give nonnegative last two terms.
+
+The two centers lie inside the rectangle
+~~~math
+[1447/2000,191/250]\times[6503/10000,6863/10000].
+~~~
+With $`w_{\min},w_{\max},v_{\min},v_{\max}`$ denoting its edges, the
+replay checks $`\rho_C>-345/10^6`$ and that the residue plus the
+corresponding single square exceeds $`3/10^7`$ at each edge. The
+same edge margin applies farther out. In particular, a depth-one
+word has $`V=3/5<v_{\min}`$.
+
+Inside the rectangle set $`E_0=13/125`$, $`E_1=21/200`$ and
+$`t_0=27/5000`$. Over the whole comparison interval
+$`E_0<e<E_1`$. For $`t\ge t_0`$, use
+$`J-e=(1-e^2)t/(1+et)`$ and the increasing function
+$`t/(1+E_1t)`$ to get
+~~~math
+2e(1-V)(J-e)\ \ge\
+\frac{2E_0(1-v_{\max})(1-E_1^2)t_0}{1+E_1t_0}
+>\frac{348}{10^6}.
+~~~
+For $`t<t_0`$, a preceding row 1 or 2 would give
+$`t\ge e^2/2>E_0^2/2>t_0`$ by the earlier purity argument. The
+preceding row is therefore 3. The last-pinch formulas and $`d\le t`$
+give $`u\ge w_{\min}`$ and
+$`v\ge v_*:=v_{\min}-E_1t_0(1-v_{\min})`$. Let $`(U_0,V_0)`$ be
+the plus vector after the preceding pinch and $`r`$ its radius.
+The preceding square sends it to $`2(U_0,V_0)/(1+r^2)`$. At
+$`r_0=789/1000`$ the replay verifies
+~~~math
+w_{\min}^2+v_*^2>\left(\frac{2r_0}{1+r_0^2}\right)^2,
+~~~
+so $`r>r_0`$. Then $`V_0\ge v_*(1+r_0^2)/2`$ and the row-3
+ellipse $`U_0^2+V_0^2/c^2\le1`$ gives
+~~~math
+1-r^2\ge h:=\left(\frac{1}{C^2}-1\right)
+      \left(\frac{v_*(1+r_0^2)}{2}\right)^2,\qquad 0<h<1.
+~~~
+The preceding square gives radial slack
+$`1-u^2-v^2\ge(h/(2-h))^2`$. Using the last-pinch disk average,
+~~~math
+\lambda(1-W^2-V^2)\ge
+\frac{\lambda}{1+E_1t_0}\left(\frac{h}{2-h}\right)^2
+>\frac{350}{10^6}.
+~~~
+Both interior margins exceed $`-\rho_C`$. Thus $`D>0`$ for each
+matching nonempty word in the added interval. Nonmatching words
+have $`|S|\le2`$. Together with the preceding certificate this
+gives $`|S|<14/5`$ for every nonempty word at $`\eta\ge377/2000`$.
+The empty word gives equality, and common pre-setting mixtures
+satisfy $`|S|\le14/5`$ by linearity and the triangle inequality.
+
 ## The depth-three crossing
 
 Let $`H`$ be the gate with address
@@ -225,13 +297,63 @@ coefficient is $`P(1)<0`$. This gives the stated interval of strict
 exceedance. At $`\eta=1/10`$ the replay recovers the #3747 exact
 score $`62498155224126739248/22197028796061236239`$.
 
-## Six-beat lower witness
+## The unique crossing of the six-beat word
 
 In chronological order use $`(H,H,H,H,G,G^{-1})`$. The address of
 $`G`$ swaps the two quaternion labels of $`H`$. The native address
 of $`G^{-1}`$ is $`((1-i-j-k)/2,\,(1-i+j-k)/2)`$. The replay checks
 $`H^2=I`$ and $`G^{-1}G=I`$ from the addressed matrices, so the word
 ends in the laboratory frame.
+
+For $`0\le\eta<1`$, write $`T=\eta/(1-\eta)`$. Multiplying the
+pinch by $`1+T`$ gives weights $`1+T`$ on the retained row and the
+identity, and weight $`1`$ on the other axes. The successive retained
+rows in the co-moving frame are $`(2,1,2,1,3,1)`$. Use
+unnormalized coordinates $`(k,x,a,b,z)`$ for
+$`kI+x(A+D)+aF+bN+zQ`$ and start at $`(5,4,3,3,5)`$ for
+$`2ww^{\mathsf T}`$. The pinch multiplies $`k`$ and the retained
+coordinates ($`a`$, $`b`$ or $`(x,z)`$ for rows 1, 2 or 3). For
+the weighted tuple $`(K,X,A_0,B_0,Z_0)`$ the square gives
+~~~math
+\bigl(
+K^2+2X^2+A_0^2+B_0^2+Z_0^2,\;
+2X(K+Z_0),\;
+2(KA_0+B_0Z_0),\;
+2(KB_0+A_0Z_0),\;
+2(KZ_0+X^2+A_0B_0)
+\bigr).
+~~~
+The identity endpoint gives $`S=(2x+a+b)/k\ge0`$ and
+$`S-14/5=P(T)/(5k)`$ for $`P(T)=5(2x+a+b)-14k`$. The recurrence
+keeps $`k>0`$ for $`T\ge0`$. The replay checks $`k`$ and
+$`2x+a+b`$ against the native matrix kernel, after accounting for
+their common positive scale. Both pairs of polynomials have
+degree at most $`126`$ because each beat sends a degree bound
+$`d`$ to $`2(d+1)`$. Equality at the 127 distinct nodes
+$`T=0,1,\ldots,126`$ verifies the polynomial identities.
+
+The degree-126 polynomial $`P`$ has zero constant coefficient,
+positive coefficients at degrees 1 through 10 and negative
+coefficients at degrees 11 through 126. Its positive content is
+$`2^{33}`$. The SHA-256 of its primitive ascending coefficients,
+including the initial zero, as comma-separated ASCII with no
+spaces or final newline, is
+`f7bfc10cd7f398e38307082994fb6c133c5301bc644f2c3cef18fe3c5d2b7a1b`.
+The excess has these exact open bounds.
+
+| Strength $`\eta`$ | Interval for $`10^{16}(S-14/5)`$ |
+| --- | --- |
+| $`185294383139/10^{12}`$ | $`(559,560)`$ |
+| $`185294383140/10^{12}`$ | $`(-3487,-3486)`$ |
+
+Descartes' rule gives at most one positive root counted with
+multiplicity, and the opposite endpoint signs give one simple
+root. The map $`T=\eta/(1-\eta)`$ is strictly increasing on
+$`[0,1)`$. The low-order positive coefficients and the negative
+leading coefficient give strict excess exactly for $`0<\eta<\eta_6`$.
+At $`\eta=0`$ the word gives $`S=14/5`$. At $`\eta=1`$ the native
+kernel gives $`S=0`$ with positive trace. This word yields
+$`\eta_{\sup}\ge\eta_6`$ by approaching its root from below.
 
 At $`\eta=37/200`$, apply the same matrix recurrence with the doubled
 matrix of each gate and integer pinch weights $`200`$ on the diagonal
@@ -242,10 +364,7 @@ terminal score satisfies
 \frac{118836248}{10^{12}}<S-\frac{14}{5}<\frac{118836249}{10^{12}}.
 ~~~
 The trace denominator stays positive by the same argument as for
-$`H^3`$, since every addressed gate is invertible. The fixed word's
-score is continuous in strength, so the strict excess persists at
-some strength above $`37/200`$ and gives the strict lower bound on
-$`\eta_{\sup}`$.
+$`H^3`$, since every addressed gate is invertible.
 
 ## Exact replay and scope
 
@@ -256,9 +375,9 @@ python3 -IBS experiments/ch39-omega-research/replay/ch39-folded-pell-all-depth.p
 python3 -IBS experiments/ch39-omega-research/replay/ch39-folded-pell-threshold.py
 ~~~
 The first checks the finite gate, Pauli and terminal premises. The
-second checks the polynomial identity and root signs, the six-beat
-score interval, the relaxed crossing tests, and the rational margins
-in the history certificate.
+second checks both fixed-word polynomial identities and crossing
+signs, the six-beat score at $`37/200`$, the relaxed crossing tests,
+and the rational margins of both history certificates.
 The transport, positivity and preceding-pinch arguments above extend
 the bound to arbitrary finite words. Physical realization of the
 normalized square, an endogenous choice of pinching strength, and

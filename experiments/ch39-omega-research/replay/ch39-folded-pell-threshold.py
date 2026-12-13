@@ -1,6 +1,8 @@
 """Replay the exact Pell threshold bracket in ch39-folded-pell-threshold.md."""
 
 from fractions import Fraction
+from hashlib import sha256
+from itertools import zip_longest
 from math import comb, gcd
 from pathlib import Path
 from runpy import run_path
@@ -9,9 +11,12 @@ from runpy import run_path
 CEILING = Fraction(14, 5)
 RELAXED_RETENTION = Fraction(40499, 50000)
 HISTORY_RETENTION = Fraction(8107, 10000)
+REFINED_RETENTION = Fraction(1623, 2000)
 ROOT_LOWER = Fraction(183913, 10**6)
 ROOT_UPPER = Fraction(183914, 10**6)
 WITNESS_STRENGTH = Fraction(37, 200)
+SIX_BEAT_LOWER = Fraction(185294383139, 10**12)
+SIX_BEAT_UPPER = Fraction(185294383140, 10**12)
 ALPHA = Fraction(5, 7)
 MULTIPLIER = Fraction(29, 500)
 # Ascending coefficients of the primitive part after removing the factor eta.
@@ -27,6 +32,114 @@ def evaluate(coefficients, argument):
     for coefficient in reversed(coefficients):
         result = result * argument + coefficient
     return result
+
+
+def add_polynomials(*terms):
+    return tuple(sum(coefficients) for coefficients in zip_longest(*terms, fillvalue=0))
+
+
+def scale_polynomial(factor, polynomial):
+    return tuple(factor * coefficient for coefficient in polynomial)
+
+
+def multiply_polynomials(left, right):
+    coefficients = [0] * (len(left) + len(right) - 1)
+    for i, a in enumerate(left):
+        for j, b in enumerate(right):
+            coefficients[i + j] += a * b
+    return tuple(coefficients)
+
+
+def six_beat_polynomials(retained_rows):
+    # Ascending coefficients in T = eta/(1-eta), starting from 2ww^T.
+    k, x, a, b, z = ((value,) for value in (5, 4, 3, 3, 5))
+    add, scale, mul = add_polynomials, scale_polynomial, multiply_polynomials
+    for row in retained_rows:
+        k = mul(k, (1, 1))
+        if row == 0:
+            a = mul(a, (1, 1))
+        elif row == 1:
+            b = mul(b, (1, 1))
+        else:
+            assert row == 2
+            x, z = mul(x, (1, 1)), mul(z, (1, 1))
+        x_squared = mul(x, x)
+        k, x, a, b, z = (
+            add(mul(k, k), scale(2, x_squared), mul(a, a), mul(b, b), mul(z, z)),
+            scale(2, mul(x, add(k, z))),
+            scale(2, add(mul(k, a), mul(b, z))),
+            scale(2, add(mul(k, b), mul(a, z))),
+            scale(2, add(mul(k, z), x_squared, mul(a, b))),
+        )
+    return k, add(scale(2, x), a, b)
+
+
+def check_six_beat_crossing(word, initial, bell, parities, folded, pinching):
+    frame = folded["IDENTITY"]
+    rotate = pinching["rotate"]
+    w = ((0, -1), (1, 0))  # XZ on one bit.
+    q_axis = tuple(
+        tuple(-w[i // 2][j // 2] * w[i % 2][j % 2] for j in range(4))
+        for i in range(4)
+    )
+    row_axes = (parities[0], parities[3], q_axis)
+    retained_rows = []
+    for gate in word:
+        frame = folded["compose"](gate, frame)
+        transported = [rotate(axis, frame) for axis in row_axes]
+        diagonal_rows = [
+            row for row, axis in enumerate(transported)
+            if all(i == j or axis[i][j] == 0 for i in range(4) for j in range(4))
+        ]
+        assert len(diagonal_rows) == 1
+        retained_rows.append(diagonal_rows[0])
+    assert retained_rows == [1, 0, 1, 0, 2, 0] and frame == folded["IDENTITY"]
+
+    k, numerator = six_beat_polynomials(retained_rows)
+    degree = 2 ** (len(word) + 1) - 2
+    assert degree == 126 and len(k) == degree + 1 and len(numerator) <= degree + 1
+    assert all(coefficient > 0 for coefficient in k)
+    assert all(coefficient >= 0 for coefficient in numerator)
+
+    doubled_seed = tuple(tuple(2 * value for value in row) for row in initial)
+    matrix_scale = 4 * 16 ** (2 ** len(word) - 1)
+    multiply, trace, step = (pinching[name] for name in ("multiply", "trace", "square_pinched"))
+
+    def native_terms(diagonal_weight, off_diagonal_weight):
+        payload = doubled_seed
+        for gate in word:
+            payload = step(payload, gate, diagonal_weight, off_diagonal_weight)
+        return trace(payload), trace(multiply(bell, payload))
+
+    # Both pairs of polynomials have degree at most 126. These exact evaluations
+    # check the trace and Bell contraction as identities in T.
+    for argument in range(degree + 1):
+        assert native_terms(1 + argument, 1) == (
+            matrix_scale * evaluate(k, argument),
+            matrix_scale * evaluate(numerator, argument),
+        )
+
+    excess = add_polynomials(scale_polynomial(5, numerator), scale_polynomial(-14, k))
+    assert excess[0] == 0
+    assert all(coefficient > 0 for coefficient in excess[1:11])
+    assert all(coefficient < 0 for coefficient in excess[11:])
+    content = gcd(*excess)
+    assert content == 2**33
+    primitive = ",".join(str(coefficient // content) for coefficient in excess).encode("ascii")
+    expected_hash = "f7bfc10cd7f398e38307082994fb6c133c5301bc644f2c3cef18fe3c5d2b7a1b"
+    assert sha256(primitive).hexdigest() == expected_hash
+
+    for eta, lower, upper in ((SIX_BEAT_LOWER, 559, 560), (SIX_BEAT_UPPER, -3487, -3486)):
+        argument = eta / (1 - eta)
+        margin = Fraction(evaluate(excess, argument), 5 * evaluate(k, argument))
+        denominator, signed_trace = native_terms(eta.denominator, eta.denominator - eta.numerator)
+        assert margin == Fraction(signed_trace, denominator) - CEILING
+        assert Fraction(lower, 10**16) < margin < Fraction(upper, 10**16)
+
+    full_trace, full_score = native_terms(1, 0)
+    assert full_trace > 0 and full_score == 0
+    print(f"Six-beat polynomial of degree {degree} has one positive sign change. "
+          f"Unique interior crossing in ({SIX_BEAT_LOWER}, {SIX_BEAT_UPPER}).")
 
 
 def check_witness():
@@ -96,9 +209,10 @@ def check_witness():
     inverse_right = tuple(Fraction(s, 2) for s in (1, -1, 1, -1))
     gate_g_inverse = gates[inverse_left, inverse_right]
     assert pinching["multiply"](gate_g_inverse, gate_g) == four_identity
+    word = (gate, gate, gate, gate, gate_g, gate_g_inverse)
     retention = 1 - WITNESS_STRENGTH
     payload = initial
-    for beat_gate in (gate, gate, gate, gate, gate_g, gate_g_inverse):
+    for beat_gate in word:
         # The integer pinch weights and doubled gates contribute only positive scales.
         payload = pinching["square_pinched"](
             payload, beat_gate, retention.denominator, retention.numerator
@@ -108,6 +222,7 @@ def check_witness():
     assert Fraction(lower, 10**12) < excess < Fraction(upper, 10**12)
     print(f"Six-beat witness at eta = {WITNESS_STRENGTH} verifies "
           f"{lower}/10^12 < S - 14/5 < {upper}/10^12.")
+    check_six_beat_crossing(word, initial, bell, parities, folded, pinching)
 
 
 def block_ratio(retention):
@@ -175,9 +290,52 @@ def check_certificate():
     assert bracket_width == Fraction(43, 10000)
     print("Positive certificate margins verified for the relaxed cone, all four rectangle")
     print("edges, and both preceding-pinch cases.")
-    print(f"Ceiling certified from eta = {certified_strength}. Bracket width = {bracket_width}.")
+    print(f"Earlier ceiling certificate starts at eta = {certified_strength}. "
+          f"Width from the single-point witness = {bracket_width}.")
+
+
+def check_refined_certificate():
+    rho, weight_w, weight_v, center_w, center_v = square_completion(REFINED_RETENTION)
+    w_min, w_max = Fraction(1447, 2000), Fraction(191, 250)
+    v_min, v_max = Fraction(6503, 10000), Fraction(6863, 10000)
+    assert w_min < center_w < w_max and v_min < center_v < v_max
+    assert Fraction(3, 5) < v_min  # The depth-one seed is outside the rectangle.
+    edge_margins = (
+        *(rho + weight_w * (edge - center_w)**2 for edge in (w_min, w_max)),
+        *(rho + weight_v * (edge - center_v)**2 for edge in (v_min, v_max)),
+    )
+    assert min(edge_margins) > Fraction(3, 10**7)
+    assert rho > -Fraction(345, 10**6)
+
+    e_min, e_max = Fraction(13, 125), Fraction(21, 200)
+    assert e_min < block_ratio(REFINED_RETENTION) < block_ratio(HISTORY_RETENTION) < e_max
+    t_cutoff = Fraction(27, 5000)
+    assert e_min**2 / 2 > t_cutoff
+    large_t_margin = (2 * e_min * (1 - v_max) * (1 - e_max**2) * t_cutoff
+                      / (1 + e_max * t_cutoff))
+    assert large_t_margin > Fraction(348, 10**6)
+
+    entry_v_min = v_min - e_max * t_cutoff * (1 - v_min)
+    radius_floor = Fraction(789, 1000)
+    assert entry_v_min > 0
+    assert w_min**2 + entry_v_min**2 > (2 * radius_floor / (1 + radius_floor**2))**2
+    pre_square_v_min = entry_v_min * (1 + radius_floor**2) / 2
+    ellipse_deficit = (1 / REFINED_RETENTION**2 - 1) * pre_square_v_min**2
+    assert 0 < ellipse_deficit < 1
+    small_t_margin = (MULTIPLIER * (ellipse_deficit / (2 - ellipse_deficit))**2
+                      / (1 + e_max * t_cutoff))
+    assert small_t_margin > Fraction(350, 10**6)
+
+    certified_strength = 1 - REFINED_RETENTION
+    assert certified_strength == Fraction(377, 2000)
+    assert ROOT_UPPER < WITNESS_STRENGTH < SIX_BEAT_LOWER < SIX_BEAT_UPPER < certified_strength
+    bracket_width = certified_strength - SIX_BEAT_LOWER
+    assert bracket_width == Fraction(3205616861, 10**12)
+    print("Refined certificate margins verified on all four edges and both minus-block ranges.")
+    print(f"Ceiling certified from eta = {certified_strength}. Bracket width < {bracket_width}.")
 
 
 if __name__ == "__main__":
     check_witness()
     check_certificate()
+    check_refined_certificate()
