@@ -2873,3 +2873,7 @@ python3 ch39-heldout-schur-threshold.py
 ## 两步原生重置的仿射终点
 
 在固定的原生相位与两次单独退极化标定下，块概率若只依赖纯射线，仿射终点的幅度至多为 \(288/625\)。允许块概率依赖完整提升态时，尖锐上限为 \(72/125\)，边界的归一化 Choi 最小特征值为 \(-19/500\)。[证明](replay/ch39-native-affine-endpoints.md) · [精确复算](replay/ch39-native-affine-endpoints.py)
+
+## 各向同性平面信道的有理标签数
+
+在固定概率的单量子位中点模拟器内，当 \(\eta\) 依次位于 \(0\)、\((0,1/4]\)、\((1/4,1/2)\)、\(1/2\) 时，有理分支分别最少需要一、二、三、四个标签。边界的任意三标签实现都强制采用等权正三方向。[证明](replay/ch39-rational-planar-labels.md) · [精确复算](replay/ch39-rational-planar-labels.py)
