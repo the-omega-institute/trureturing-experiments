@@ -72,7 +72,7 @@ The four incident tail columns at either head can be chosen orthogonal with squa
  (329/100)\frac{k+1}{2k}\le329/100<4
  \qquad (k>1).
 \]
-One assignment for both heads uses \(W(v)=\sqrt{329/400}\left(\begin{smallmatrix}v_1&v_2\\v_3&v_4\end{smallmatrix}\right)\) and \(X(v)=\operatorname{adj}W(v)\) on the two head and zero-tail blocks. The identity \(WW^*+X^*X=\operatorname{tr}(WW^*)I_2\) gives the same even cap after any matching head rotation. The remaining scalar Haar allowance at \(\mathcal D_4=21939/50000\) and \(\Delta=3873/50000\) is \(5368409/33120000>0\). The control concerns the projection, mass, and charge inequalities. Realization by a globally capped trial tensor is open.
+One assignment for both heads uses \(W(v)=\sqrt{329/400}\left(\begin{smallmatrix}v_1&v_2\\v_3&v_4\end{smallmatrix}\right)\) and \(X(v)=\operatorname{adj}W(v)\) on the two head and zero-tail blocks. The identity \(WW^*+X^*X=\operatorname{tr}(WW^*)I_2\) gives the same even cap after any matching head rotation. The remaining scalar Haar allowance at \(\mathcal D_4=21939/50000\) and \(\Delta=3873/50000\) is \(5368409/33120000>0\). The control concerns the projection, mass, and charge inequalities. The [double-zero exclusion](saturated-double-zero.md) rules out a globally capped trial tensor at this projected point.
 
 ## Replay
 
