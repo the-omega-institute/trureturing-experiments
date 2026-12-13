@@ -1,9 +1,10 @@
 # Chapter 39 exact lower-panel verifier
 
-The lower verifier covers ten closed slabs at trial `1429/100`. Their
-union is `[197/800, 249/1000]`. The R415 continuation starts at
-`31/125`. Each slab covers every admissible marked trace surplus and
-fifth square on both signed branches.
+The lower verifier covers thirteen closed slabs at trial `1429/100`. Their
+union is `[197/800, 997/4000]`. The R415 continuation starts at
+`31/125`, and the R417 continuation starts at `249/1000`. Each slab
+covers every admissible marked trace surplus and fifth square on both
+signed branches.
 
 | Source | Closed latitude | Leaves (R ≤ u) | Leaves (R ≥ u) |
 | --- | --- | ---: | ---: |
@@ -17,6 +18,9 @@ fifth square on both signed branches.
 | R415 first | `[31/125, 497/2000]` | 528 | 26 |
 | R415 second | `[497/2000, 199/800]` | 558 | 23 |
 | R415 third | `[199/800, 249/1000]` | 895 | 22 |
+| R417 first | `[249/1000, 2491/10000]` | 815 | 22 |
+| R417 second | `[2491/10000, 623/2500]` | 1131 | 21 |
+| R417 third | `[623/2500, 997/4000]` | 1154 | 21 |
 
 ## Hypotheses and coordinates
 
@@ -141,6 +145,7 @@ newer and assertions enabled.
 set -o pipefail
 python3 -IBS verify.py | cmp - replay.json
 python3 -IBS verify.py --r415
+python3 -IBS verify.py --r417
 ```
 
 The program uses exact fractions and directed integer square roots.
@@ -173,11 +178,24 @@ legacy inputs. Its largest directed signed ceiling is
 subpanel, including the missed comparisons with the R413 bound and
 the first cell with the certified phase floor suppressed.
 
+The `--r417` replay uses the R415 comparator and the same R412 seeds.
+It rebuilds the last R415 slab and the three R417 slabs, checking both
+incident covers at `249/1000` and at the two internal joins. It checks
+the right endpoint at `997/4000` and recertifies the used phase inputs.
+`r417.json` records the new ledger hashes, per-slab phase audits and
+matched controls from the independently replayed R417 proof input
+(SHA-256 `ee8686c0a11ab05767d4ad609b52e3309b20652a5da8b6a6f9dbfea897b22429`).
+The 3,164 new leaves give minimum floored scalar reserve or affine side
+`403203/10^12` and minimum floored signed squared excess `5030/10^12`.
+At one matched terminal cell per slab the comparison fails when the phase
+contribution is suppressed. The replay also verifies a separate direct
+phase bound that repairs one cell on the broader slab
+`[2491/10000, 997/4000]`. The three-slab proof uses the inherited seeds.
+
 ## Limits
 
-The exact arithmetic verification covers `[197/800, 249/1000]` under
+The exact arithmetic verification covers `[197/800, 997/4000]` under
 the stated analytic reductions. The predecessor chain supplies
-`[0, 197/800]`, yielding the joined lower exclusion `[0, 249/1000]`.
-The R415 search reported a comparison miss on
-`[249/1000, 997/4000]`. Feasibility beyond `249/1000`, frontier
-maximality and the whole-latitude trial `1429/100` remain open.
+`[0, 197/800]`, yielding the joined lower exclusion `[0, 997/4000]`.
+Frontier maximality and whole-latitude exclusion at trial `1429/100`
+remain open.
