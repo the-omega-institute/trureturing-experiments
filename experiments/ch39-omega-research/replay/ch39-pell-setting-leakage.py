@@ -146,6 +146,8 @@ def check_sequential_contrast():
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError("Run the replay with Python assertions enabled.")
     assert all(add(*probes.values()) == I4 for probes in PROBES.values())
     xor_joint = {str(bit): tuple(F(1, 4) if x ^ y == bit else F(0) for x, y in CONTEXTS)
                  for bit in (0, 1)}

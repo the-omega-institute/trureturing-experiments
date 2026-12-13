@@ -40,6 +40,8 @@ The same message reproduces R504 seat8's half-yield parity law using local respo
 
 ## Sequential use
 
+Choose the bet and any history-level cap before observing the current leakage message. A bet chosen after that message uses the bound for its actual posterior, with the same penalty for the chosen bet.
+
 For a predictable cap \(\gamma_j\ge g(H_{j-1})\) at each history and a predictable bet \(\lambda_j\ge 0\), replace \(b\) by \(B_j=(1-r)\gamma_j\) in the #3762 process,
 \[
 E_n=\exp\left(\sum_{j=1}^n M_j\left[\lambda_j(C_j-rA_j-B_j)-\frac{\lambda_j^2}{8}\right]\right).
