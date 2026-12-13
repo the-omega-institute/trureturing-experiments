@@ -122,3 +122,5 @@ The [pooled physical marginal trace bound](pooled-trace.md) uses the physical-sl
 The [charged three-plane comparison](charged-three-plane.md) excludes a closed central box with both tail squares between \(17/200\) and \(19/200\). Its exact arithmetic is in the [charged replay](charged-three-plane.py).
 
 The [closed tail union](closed-tail-union.md) gives an all-head fifth-square cap of \(113/1000\) and six more exclusions at large second square. It includes a scalar comparison at zero tail squares.
+
+The [saturated double-zero exclusion](saturated-double-zero.md) uses the full complex pencil cap to rule out the reported zero-tail spectral face. Its [exact replay](saturated-double-zero.py) checks the second-minor identities and rational gap.
