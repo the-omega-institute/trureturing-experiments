@@ -43,8 +43,29 @@ def two_labels():
             "planar_diagonal_before_rotation": endpoint}
 
 
+def rational_anisotropic_frame():
+    h = Q(3, 5)
+    transverse = Q(4, 5)
+    samples = (
+        (Q(3, 8), Q(1), Q(0)),
+        (Q(5, 16), -h, transverse),
+        (Q(5, 16), -h, -transverse),
+    )
+    assert all(x*x + y*y == 1 and p > 0 for p, x, y in samples)
+    assert sum(p for p, _, _ in samples) == 1
+    assert sum(p*x for p, x, _ in samples) == sum(p*y for p, _, y in samples) == 0
+    assert sum(p*x*y for p, x, y in samples) == 0
+    diagonal = (sum(p*x*x for p, x, _ in samples),
+                sum(p*y*y for p, _, y in samples), 0)
+    assert diagonal == (h, 1-h, 0)
+    assert pauli_weights(*diagonal) == (Q(1, 2), Q(3, 10), Q(1, 5), 0)
+    return {"label_probabilities": tuple(p for p, _, _ in samples),
+            "planar_diagonal_before_rotation": diagonal}
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Replay requires assertions.")
-    print(json.dumps({"three_labels": three_labels(), "two_labels": two_labels()},
+    print(json.dumps({"three_labels": three_labels(), "two_labels": two_labels(),
+                      "rational_anisotropic_frame": rational_anisotropic_frame()},
                      default=str, sort_keys=True, separators=(",", ":"), allow_nan=False))
