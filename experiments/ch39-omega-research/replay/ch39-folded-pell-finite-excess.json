@@ -1,0 +1,35 @@
+{
+  "direct_witness": {
+    "eta": "0.187101096662",
+    "word": "3^1194 1^2245 2312132132",
+    "rows": 3449,
+    "terminal_tag": 10,
+    "grid": "1e-165",
+    "terminal_R_in_units_1e_15": [
+      1001556848445482,
+      1001556848445483
+    ],
+    "squared_margin_in_units_1e_15": [
+      194,
+      195
+    ]
+  },
+  "compressed_witness": {
+    "eta": "0.1871010966621",
+    "word": "3^819222 1^1539371 2312132132",
+    "rows": 2358603,
+    "tags_after_side_run_and_at_finish": [
+      9,
+      10
+    ],
+    "direct_rows": 260,
+    "terminal_R_in_units_1e_15": [
+      1001556656905405,
+      1001556656905406
+    ],
+    "squared_margin_in_units_1e_15": [
+      103,
+      108
+    ]
+  }
+}
