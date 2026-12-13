@@ -116,3 +116,5 @@ Run the [standard-library replay](replay.py) with assertions enabled from this d
     python3 -IBS replay.py
 
 It checks the directed margins and the spectra used to test which assumptions each inequality needs.
+
+The [pooled physical marginal trace bound](pooled-trace.md) uses the physical-slot principal-minor bound to constrain the leading three directions on the extended latitude. Run the [pooled replay](pooled-trace.py) with python3 -IBS from this directory.
