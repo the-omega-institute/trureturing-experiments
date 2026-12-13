@@ -202,6 +202,34 @@ points. It also transports a rank-three negative witness at
 \(\theta=\pi/2\), with score \(236/179\) and normalized Choi pairing
 \(-17/60144\) in both physical orientations.
 
+## Quantitative response across the phase crossing
+
+For two phases \(\rho_1>\rho_2\), let \(x=L(\rho_1)\) and \(y=L(\rho_2)\).
+The cubic has positive roots \(x<y\), and writing the phase as a function of
+the root gives
+\[
+ \frac{\rho_1-\rho_2}{y-x}=2(x+y)+\frac45+\frac{32}{25xy}.
+\]
+This divisor increases in each variable for \(x,y\ge1\). For example,
+increasing \(x\) to \(x+h\) changes it by
+\(h[2-32/(25x(x+h)y)]>0\) for \(h>0\).
+The real endpoint score lies in \((12798/10000,12799/10000)\) and the
+imaginary endpoint score lies in \((13271/10000,13272/10000)\) by the
+exact determinant sign rule. Strict phase ordering places every intermediate
+score between those two outer endpoints.
+
+For the attained physical minimum \(m(\rho)=(21/16-L(\rho))/21\) in
+either orientation, the resulting exact uniform bounds are
+\[
+ \frac{6966}{10^6}(\rho_1-\rho_2)
+ < m(\rho_1)-m(\rho_2)
+ < \frac{7107}{10^6}(\rho_1-\rho_2).
+\]
+Substituting \(x=y=21/16\) gives the derivative at the zero,
+\(2100/299573\), by continuity. Substituting this endpoint only once
+gives separate bounds on each side of the crossing. The replay records
+those coefficients and the rational determinant sign evaluations.
+
 ## Exact witnesses and canonical floor
 
 - The threshold ray \((\sqrt3,i\sqrt5,0,0)\) gives

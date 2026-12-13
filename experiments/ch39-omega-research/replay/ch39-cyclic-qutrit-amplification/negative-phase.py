@@ -681,6 +681,40 @@ def witnesses(models):
     }
 
 
+def axial_phase_sensitivity():
+    endpoint_fences = (
+        (Q(4, 25), Q(6399, 5000), Q(12799, 10000)),
+        (-Q(4, 25), Q(13271, 10000), Q(1659, 1250)),
+    )
+    labels = ("real", "imaginary")
+    evaluations = {}
+    for label, (rho, lower, upper) in zip(labels, endpoint_fences):
+        _, f, _ = factors(X, Q(4, 5), Q(16, 25), rho)
+        bounds = tuple(f.evaluate(0, x).constant().rational() for x in (lower, upper))
+        assert bounds[0] < 0 < bounds[1]
+        evaluations[label] = {"scores": [str(lower), str(upper)], "F_values": list(map(str, bounds))}
+
+    def response(x, y):
+        divisor = 2 * (x + y) + Q(4, 5) + Q(32, 25) / (x * y)
+        return 1 / (21 * divisor)
+
+    low, high = endpoint_fences[0][1], endpoint_fences[1][2]
+    crossing = Q(21, 16)
+    assert 1 < low < crossing < high
+    assert 2 - Q(32, 25) / low**3 > 0
+    span = (response(high, high), response(low, low))
+    assert Q(6966, 1000000) < span[0] < span[1] < Q(7107, 1000000)
+    derivative = response(crossing, crossing)
+    assert derivative == Q(2100, 299573)
+    return {
+        "endpoint_fences": evaluations,
+        "all_pair_response_interval": list(map(str, span)),
+        "above_zero_response_interval": list(map(str, (derivative, response(low, crossing)))),
+        "below_zero_response_interval": list(map(str, (response(crossing, high), derivative))),
+        "derivative_at_zero": str(derivative),
+    }
+
+
 def axial_phase_crossing(models):
     tau, sigma = Q(4, 5), Q(16, 25)
     threshold = Q(21, 16)
@@ -759,6 +793,7 @@ def main():
         "exact_rank_three_singlet_limit": singlet_limit(),
         "physical_choi_checks": witnesses(models),
         "axial_phase_crossing": axial_phase_crossing(models),
+        "axial_phase_sensitivity": axial_phase_sensitivity(),
     }, indent=2, allow_nan=False))
 
 
