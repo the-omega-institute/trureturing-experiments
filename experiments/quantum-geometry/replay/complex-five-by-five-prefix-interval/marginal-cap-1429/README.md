@@ -111,6 +111,8 @@ The control at \(f=1/1000\) keeps the same \(y,z,x_1,x_2\) and has both leading 
 
 An asymmetric bridge gives an all-trace exclusion and two central exclusions that include \(x_5=0\). Five exact overlaps connect the new regions to the R452 asymmetric box and both R452 low-fifth panels. The rational replay certifies 418 closed cells. [Asymmetric bridge proof and replay](asymmetric-connected-bridge.md)
 
+Three actual coefficient Gram rows and one pooled physical-trace row extend the low-fifth panels and asymmetric bridge to the first upper latitude endpoint. Four positive-volume spectral overlaps connect the rows, and the exact replay certifies 71,068 passing cells. [Central-to-outer proof and replay](central-outer-connected-guard.md)
+
 ## Exact replay
 
 Run the [standard-library replay](replay.py) with assertions enabled from this directory.
