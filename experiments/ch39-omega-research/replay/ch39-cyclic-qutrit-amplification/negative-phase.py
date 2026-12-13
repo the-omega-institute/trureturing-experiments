@@ -6,17 +6,17 @@ import json
 from dataclasses import dataclass
 from fractions import Fraction as Q
 from itertools import combinations, permutations, product
-from math import isqrt
+from math import isqrt, prod
 
 
-# Bit masks encode products of sqrt(2), sqrt(3), sqrt(5), sqrt(33), and i.
+# Preserve the original bit positions when appending real square roots.
 # The related rank-two replay is archived in trureturing-experiments PR #3708.
-GENERATORS = (2, 3, 5, 33, -1)
+GENERATORS = (2, 3, 5, 33, -1, 46, 41)
+GENERATOR_BITS = tuple(1 << bit for bit in range(len(GENERATORS)))
+I_BIT = 1 << GENERATORS.index(-1)
 SQUARES = tuple(
-    (2 if mask & 1 else 1) * (3 if mask & 2 else 1)
-    * (5 if mask & 4 else 1) * (33 if mask & 8 else 1)
-    * (-1 if mask & 16 else 1)
-    for mask in range(32)
+    prod(d for bit, d in zip(GENERATOR_BITS, GENERATORS) if mask & bit)
+    for mask in range(1 << len(GENERATORS))
 )
 
 
@@ -68,12 +68,12 @@ class Exact:
 
     __rmul__ = __mul__
 
-    def conjugate(self, mask=16):
+    def conjugate(self, mask=I_BIT):
         return Exact(tuple((key, -a if key & mask else a) for key, a in self.terms))
 
     def __truediv__(self, other):
         numerator, denominator = self, self.scalar(other)
-        for mask in (16, 8, 4, 2, 1):
+        for mask in reversed(GENERATOR_BITS):
             if any(key & mask for key, _ in denominator.terms):
                 factor = denominator.conjugate(mask)
                 numerator *= factor
@@ -92,7 +92,7 @@ class Exact:
         return self.terms[0][1] if self.terms else Q(0)
 
     def sign(self):
-        assert all(mask < 16 for mask, _ in self.terms)
+        assert all(not mask & I_BIT for mask, _ in self.terms)
         if not self:
             return 0
         scale = 1
@@ -122,7 +122,9 @@ class Exact:
 
 ZERO = Exact(())
 ONE = Exact(((0, Q(1)),))
-SQRT2, SQRT3, SQRT5, SQRT33, I = (Exact(((1 << i, Q(1)),)) for i in range(5))
+SQRT2, SQRT3, SQRT5, SQRT33, I, SQRT46, SQRT41 = (
+    Exact(((bit, Q(1)),)) for bit in GENERATOR_BITS
+)
 
 
 class Poly:
@@ -767,6 +769,87 @@ def axial_phase_crossing(models):
     }
 
 
+def nonaxial_rank_three_attainment(models):
+    r, s = SQRT46, SQRT41
+    h = r * s
+    z = (2*r + I*s) / 15
+    assert z * z.conjugate() == ONE
+    q_star = (5, 6*z, 3*I*z, 0)
+    q_one = (5, 6, 3*I, 0)
+    tau, sigma, rho_star = Q(9, 14), Q(729, 4900), Q(429, 4900)
+    phase = Poly.variable(1)
+    _, phase_factor, _ = factors(X, tau, sigma, phase)
+    assert phase_factor.evaluate(0, 1) == Q(18, 7) * (phase - rho_star)
+    phases = {}
+    for name, ray, rho, multiplicity in (
+        ("q_star", q_star, rho_star, 2),
+        ("q_one", q_one, Q(27, 196), 1),
+    ):
+        assert inner(ray, ray) == Exact.scalar(70)
+        assert invariants(ray) == tuple(map(Exact.scalar, (tau, sigma, rho)))
+        n, f, expected = factors(X, tau, sigma, rho)
+        assert n.evaluate(0, X + 1) == 2*X**2 + (3 + 2*tau)*X + 2*tau
+        shifted = f.evaluate(0, X + 1)
+        coefficients = [shifted.terms.get((k, 0, 0, 0, 0), ZERO).rational()
+                        for k in range(6)]
+        assert all(c > 0 for c in coefficients[1:])
+        assert (coefficients[0] == 0 if multiplicity == 2 else coefficients[0] > 0)
+        ambient = characteristic(compression(ray))
+        assert ambient[-4:] == [ZERO] * 4 and polynomial(ambient[:-4]) == expected
+        phases[name] = {
+            "relative_phase": str(rho),
+            "F_at_one_plus_y_ascending": list(map(str, coefficients)),
+            "top_eigenvalue_multiplicity": multiplicity,
+            "exact_rank_three_infimum_attained_for_u_positive": multiplicity == 2,
+        }
+
+    rank_three = (
+        (4377+6*I*h, -400*r+170*I*s, 85*s+200*I*r, 0),
+        (72*r-54*I*s, 311+8*I*h, 4*h+1112*I, 0),
+        (-27*s-36*I*r, 4*h-448*I, 1141-2*I*h, 0),
+        (0, 0, 0, 975),
+    )
+    assert matvec(compression(q_star), vec(rank_three)) == vec(
+        tuple(tuple(map(Exact.scalar, row)) for row in rank_three)
+    )
+    assert inner(vec(rank_three), vec(rank_three)) == Exact.scalar(34329750)
+    assert determinant(tuple(tuple(rank_three[i][j] for j in (0, 1, 3))
+                             for i in (0, 1, 3))) == Q(975**3, 625) * (1459 + 2*I*h)
+    witness, score, pairings = exact_witness(rank_three, q_star, (Q(3, 20), Q(1, 4)), models)
+    assert score == ONE and pairings == [Exact.scalar(Q(1, 40)), ZERO] * 2
+
+    k = ((0, 0, 0, 0), (0, 0, 0, -I/2), (0, 0, 0, 1), (0, I/2, -1, 0))
+    d = add(matrix_unit(0, 0), scale(-Q(5, 6), matrix_unit(0, 1)))
+    assert all(not entry for entry in matvec(k, q_one) + matvec(d, q_one))
+    k_vec, d_vec = (tuple(map(Exact.scalar, vec(value))) for value in (k, d))
+    assert matvec(H, k_vec) == k_vec
+    assert inner(k_vec, k_vec) == Exact.scalar(Q(5, 2))
+    assert inner(k_vec, d_vec) == ZERO
+    assert inner(d_vec, d_vec) == Exact.scalar(Q(61, 36))
+    assert inner(d_vec, matvec(H, d_vec)) == Exact.scalar(Q(83, 72))
+    # The last three rows have rank two. The (0,2,3) minor adds the first
+    # row of d only, so the minor of k + epsilon*d equals epsilon.
+    assert all(not (entry + I*other/2) for entry, other in zip(k[1], k[2]))
+    assert determinant(((k[2][2], k[2][3]), (k[3][2], k[3][3]))) == ONE
+    trial = add(k, d)
+    assert determinant(tuple(tuple(trial[i][j] for j in (0, 2, 3))
+                             for i in (0, 2, 3))) == ONE
+    return {
+        "triplet_mass": str(tau),
+        "squared_triplet_bilinear_overlap": str(sigma),
+        "phases": phases,
+        "sharp_pairing_each_for_u_positive": "(1-4*u)/16",
+        "nonnegative_iff_for_u_positive": "u <= 1/4",
+        "q_star_rank_three_witness": witness,
+        "q_one_rank_two_minimizing_line": [list(map(str, row)) for row in k],
+        "q_one_rank_three_limit": {
+            "matrix": "K + epsilon*(E00 - 5*E01/6)",
+            "minor_023": "epsilon",
+            "score_after_normalization": "(5/2 + 83*epsilon^2/72)/(5/2 + 61*epsilon^2/36)",
+        },
+    }
+
+
 def main():
     models = [physical_model(False), physical_model(True)]
     print(json.dumps({
@@ -794,6 +877,7 @@ def main():
         "physical_choi_checks": witnesses(models),
         "axial_phase_crossing": axial_phase_crossing(models),
         "axial_phase_sensitivity": axial_phase_sensitivity(),
+        "nonaxial_rank_three_attainment": nonaxial_rank_three_attainment(models),
     }, indent=2, allow_nan=False))
 
 
