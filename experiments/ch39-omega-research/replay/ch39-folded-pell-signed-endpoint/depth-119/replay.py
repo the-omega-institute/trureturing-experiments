@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 from fractions import Fraction as Q
 from itertools import product
 import json
-from math import comb
+from math import ceil, comb, floor
 from pathlib import Path
 from runpy import run_path
 import sys
@@ -62,6 +62,17 @@ def check_frontier(three, gap, equality, signed, native):
     return sorted(frontier), early_cap, [max(first), max(second), max(cut_uppers)]
 
 
+def count_tags(native, rows):
+    counts = Counter({0: 1})
+    for _ in range(rows):
+        following = Counter()
+        for start, multiplicity in counts.items():
+            for end in native.TRANSITIONS[start]:
+                following[end] += multiplicity
+        counts = following
+    return counts
+
+
 def check_language(frontier, three, gap, native, budget, signed, prefix_rows):
     assert native.ACCEPT == {0, 2, 4, 10}
     assert 0 in native.EVEN and (native.MIRROR[0], native.MIRROR[10]) == (2, 4)
@@ -72,13 +83,7 @@ def check_language(frontier, three, gap, native, budget, signed, prefix_rows):
             assert (start in native.EVEN) == (end in native.ODD)
             assert native.tagged(row.translate(native.SWAP), native.MIRROR[start]) == native.MIRROR[end]
 
-    counts = Counter({0: 1})
-    for _ in range(prefix_rows):
-        following = Counter()
-        for start, multiplicity in counts.items():
-            for end in native.TRANSITIONS[start]:
-                following[end] += multiplicity
-        counts = following
+    counts = count_tags(native, prefix_rows)
     prefix_tags = native.ODD if prefix_rows % 2 else native.EVEN
     assert counts.keys() == prefix_tags and sum(counts.values()) == 3**prefix_rows
     for word in frontier:
@@ -161,11 +166,12 @@ def ratio_intervals(word, layer, gains, one):
         yield (centers, context), ratio * factors[context], count
 
 
-def screen(frontier, terminal, layer, gains, one, prefix_rows, overlaps=None):
+def screen(frontier, terminal, layer, gains, one, prefix_rows, overlaps=None, *, count_classes=False):
     per_suffix = {}
     total_centers = Counter()
     for word in frontier:
         sides = Counter()
+        classes = Counter()
         nearest = None
         suffix_centers = word.count("3")
         for (centers, context), image, count in ratio_intervals(word, layer, gains, one):
@@ -174,15 +180,44 @@ def screen(frontier, terminal, layer, gains, one, prefix_rows, overlaps=None):
                 nearest = (distance, centers, context, image.lo, image.hi)
             if distance <= 0 and overlaps is not None:
                 overlaps.setdefault(word, set()).add((centers, context))
-                sides["overlap"] += count
+                side = "overlap"
             else:
                 assert distance > 0, (word, centers, context, image)
-                sides["below" if image.hi < terminal.lo else "above"] += count
+                side = "below" if image.hi < terminal.lo else "above"
+            sides[side] += count
+            if count_classes:
+                classes[side] += 1
             total_centers[centers + suffix_centers] += count
         assert sum(sides.values()) == 3**prefix_rows
         per_suffix[word] = {"frontier_joins": sum(sides.values()), "nearest": nearest,
                             "joins_by_side": sides}
+        if count_classes:
+            assert sum(classes.values()) == len(layer)
+            per_suffix[word]["classes_by_side"] = classes
     return per_suffix, total_centers
+
+
+def depth132_center_screen(strength, cap, terminal):
+    eta_lo, eta_hi = strength
+    e_lo, e_hi = (eta / (2 - eta) for eta in strength)
+    c_lo, c_hi = 1 - eta_hi, 1 - eta_lo
+    assert 0 < cap < e_lo <= e_hi < 1
+    assert ((e_hi + cap) / (1 + e_hi * cap)) ** 2 <= cap
+    side_lo = (1 - e_lo * cap) / (1 - e_lo)
+    side_hi = (1 + e_hi * cap) / (1 - e_hi)
+    assert 0 < c_lo <= c_hi < 1 < side_lo <= side_hi
+    # Replacing a side row by a center reduces both ratio bounds.
+    lower = floor(GRID * Q(3, 4) * c_lo**44 * side_lo**88)
+    upper = ceil(GRID * Q(3, 4) * c_hi**45 * side_hi**87)
+    gaps = {"above": lower - terminal.hi, "below": terminal.lo - upper}
+    assert min(gaps.values()) > 0
+    return {
+        "lower_numerator_at_most_44_centers": lower,
+        "upper_numerator_at_least_45_centers": upper,
+        "gap_numerators": gaps,
+        "possible_center_counts": [],
+        "ratio_coverage": 3**132,
+    }
 
 
 def main():
@@ -194,7 +229,9 @@ def main():
     parser.add_argument("adaptive_report", type=Path)
     parser.add_argument("--source", type=Path, default=HERE.parent,
                         help="landed ch39-folded-pell-signed-endpoint directory")
-    parser.add_argument("--depth", type=int, choices=(119, 120, 121, 122, 123, 125, 126, 127, 128, 129, 131), default=119)
+    parser.add_argument("--depth", type=int,
+                        choices=(119, 120, 121, 122, 123, 125, 126, 127, 128, 129, 131, 132),
+                        default=119)
     args = parser.parse_args()
     prefix_rows = args.depth - SUFFIX_ROWS
     source = args.source.resolve()
@@ -224,10 +261,17 @@ def main():
     c = box.make(1 - eta_hi, 1 - eta_lo)
     e = box.make(eta_lo / (2 - eta_lo), eta_hi / (2 - eta_hi))
     terminal = box.make(*(Q(n, signed.GRID) for n in gap["application_ratio_e105"]))
+    depth132 = args.depth == 132
+    if depth132:
+        assert counts.keys() == native.EVEN
+        frontier = sorted(word.translate(native.SWAP) for word in frontier)
+        assert all(word.endswith("231") for word in frontier)
+        center_screen = depth132_center_screen(strength, budget.M, terminal)
     gains = context_gains(native, budget, c, e)
     layers, overlaps = ([], {}) if args.depth == 127 else (None, None)
     layer = prefix_classes(native.ROWS, gains, box, prefix_rows, layers)
-    per_suffix, total_centers = screen(frontier, terminal, layer, gains, budget.ONE, prefix_rows, overlaps)
+    per_suffix, total_centers = screen(frontier, terminal, layer, gains, budget.ONE, prefix_rows,
+                                      overlaps, count_classes=depth132)
     minimum = min(row["nearest"][0] for row in per_suffix.values())
     joins = sum(total_centers.values())
     assert joins == len(frontier) * sum(counts.values())
@@ -249,6 +293,15 @@ def main():
         "joins_by_total_centers": total_centers,
         "per_suffix": per_suffix,
     }
+    if depth132:
+        depth_counts = count_tags(native, args.depth)
+        assert sum(depth_counts.values()) == center_screen["ratio_coverage"]
+        accepted = {tag: count for tag, count in depth_counts.items() if tag in native.ACCEPT}
+        assert accepted.keys() == {0, 4} and joins <= sum(accepted.values())
+        result["accepted_depth_row_words_by_tag"] = accepted
+        result["physical_ending"] = "231"
+        result["center_screen"] = center_screen
+        result["strict_signed_cut_counts"] = [39, 169, 107]
     if overlaps:
         # Isolated Python still needs the entry point's directory for this supplier.
         sys.path.insert(0, str(HERE))

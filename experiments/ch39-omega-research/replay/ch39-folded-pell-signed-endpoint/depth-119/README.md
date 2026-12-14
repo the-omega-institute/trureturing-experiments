@@ -253,3 +253,11 @@ printf '%s\n' '2070d0e4b983a239a45fe9b0adecd1c44903789e76b6446089024f44bf91865f 
 
 Use the reports fixed in [inputs.json](inputs.json). The committed
 [exact receipt](depth-131.json) counts 58 × 3^57 physical joins.
+
+## Depth 132
+
+The even root-0 calculation excludes equality and strict excess at the same
+accepted tail crossing. All 87,696 terminal interval classes are separated
+from the closed window. A separate center-count bound covers every rooted
+row word. Follow the [depth 132 statement and replay](depth-132.md) and compare
+against the [exact receipt](depth-132.json).
