@@ -1,10 +1,14 @@
 # Book #8453 · Approved rooted suffix 122 increment
 
-The r543 certificate covers the closed retention band **[0.8192037, 0.819203862]**. Joined to the r544 portable baseline, it establishes strict safety on **[0.819160, 0.819203862]** and places the first-failure infimum in **[0.819203862, 0.8192038750]**, of width **0.0000000130**. The inherited positive witness at the upper endpoint has 160 prefix beats and 163 total beats. Its excess over the cap lies in **[0.0000000000318366, 0.0000000000318367]**. [Original r543 proof](original/predecessor-bound.md) · [Original r543 result](original/verified-envelope.json)
+The centered interval certificate covers **[0.8192037, 0.819203862]**.
+Combined with the preceding certificate, it establishes strict safety on
+**[0.819160, 0.819203862]**. The [combined replay](../README.md) pairs this
+lower endpoint with the 396-beat prefix witness.
+[Predecessor inequality](original/predecessor-bound.md) · [Interval report](original/verified-envelope.json)
 
 ## Exact scope
 
-Start at the native seed \((2,1,1,-2)\) and fix one retention \(c\) for every beat. Quantify over every finite native prefix ending at quotient tag 0, including the empty prefix, followed by every native realization of chronological suffix \(\mathtt{122}\) along \(0\to1\to5\to10\). The bound is \(\lvert S_{\mathrm{lab}}\rvert <2799/1000\) on the certified band. The coefficient chart admits real \(c\). Each rational \(c\) is realized by integer pinch weights \((\operatorname{den}c,\operatorname{num}c)\) because a common scale cancels after squaring and normalization. First failure means the infimum over the search band \([0.819160,0.8192038750]\) of retentions where some history in this scope has \(\lvert S_{\mathrm{lab}}\rvert\ge2799/1000\).
+Start at the native seed \((2,1,1,-2)\) and fix one retention \(c\) for every beat. Quantify over every finite native prefix ending at quotient tag 0, including the empty prefix, followed by every native realization of chronological suffix \(\mathtt{122}\) along \(0\to1\to5\to10\). The bound is \(\lvert S_{\mathrm{lab}}\rvert <2799/1000\) on the certified band. The coefficient chart admits real \(c\). Each rational \(c\) is realized by integer pinch weights \((\operatorname{den}c,\operatorname{num}c)\) because a common scale cancels after squaring and normalization.
 
 ## Proof and exact obstruction
 
@@ -35,8 +39,5 @@ From this directory, use Python 3.10+ and GNU C++17 with 128-bit integers and UB
 python3 -EBS replay.py
 ~~~
 
-To replay the entire bracket, supply the `approved-122` directory of the r544 portable baseline. Its pinned manifest covers the proof, native language and interval replays, and the 163-beat upper witness. The extension replay and the baseline can be relocated independently. The original r543 report paths and commands are retained verbatim for provenance.
-
-~~~sh
-python3 -EBS replay.py --baseline /path/to/approved-122
-~~~
+Run the [combined replay](../README.md) from the Experiments repository to
+verify the earlier lower bands and the exact upper witness.
