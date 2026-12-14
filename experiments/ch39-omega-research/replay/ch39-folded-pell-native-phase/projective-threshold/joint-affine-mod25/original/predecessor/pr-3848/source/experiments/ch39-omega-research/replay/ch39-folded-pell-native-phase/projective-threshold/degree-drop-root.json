@@ -1,0 +1,764 @@
+{
+  "inputs": {
+    "leading": "c65e1e5dd63e7997a1d5be85a74d39def385b065c78e3e5de1ebea2247c19969",
+    "length": "b7bd3301dc0cec3db52f667730f7f65287588aec80733c5f3dc4855936e2c94c"
+  },
+  "allowed_primes": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13,
+    17,
+    19,
+    23,
+    29,
+    43,
+    53,
+    67,
+    73,
+    79,
+    131,
+    139,
+    179,
+    181,
+    193,
+    199,
+    229,
+    281,
+    331,
+    337,
+    379,
+    419,
+    479,
+    487,
+    499,
+    587,
+    599,
+    863,
+    997,
+    3389,
+    4567,
+    6967,
+    10567,
+    13367
+  ],
+  "retention_closed": [
+    "25403090729307389495492689515641211355364348609789811428867817400712726748211/31250000000000000000000000000000000000000000000000000000000000000000000000000",
+    "8128989033378364638557660645005187633716591555313029563006915400296807/10000000000000000000000000000000000000000000000000000000000000000000000"
+  ],
+  "records": {
+    "rational": {
+      "survivors_of_prior_filters": 29,
+      "survivors_after_leading_filter": 0,
+      "rows": [
+        {
+          "candidate": [
+            1804893091940641922570566,
+            2220316800194449205885229
+          ],
+          "leading_coefficient": 2220316800194449205885229,
+          "obstruction": {
+            "factor_outside_allowed_primes": 2925318577331290126331
+          }
+        },
+        {
+          "candidate": [
+            1860529949456174382426851,
+            2288759330116783321238293
+          ],
+          "leading_coefficient": 2288759330116783321238293,
+          "obstruction": {
+            "factor_outside_allowed_primes": 2288759330116783321238293
+          }
+        },
+        {
+          "candidate": [
+            1884794678252546534424308,
+            2318608956800666125876743
+          ],
+          "leading_coefficient": 2318608956800666125876743,
+          "obstruction": {
+            "factor_outside_allowed_primes": 257623217422296236208527
+          }
+        },
+        {
+          "candidate": [
+            1916166806971706842283136,
+            2357201860039117436591357
+          ],
+          "leading_coefficient": 2357201860039117436591357,
+          "obstruction": {
+            "factor_outside_allowed_primes": 124063255791532496662703
+          }
+        },
+        {
+          "candidate": [
+            1940431535768078994280593,
+            2387051486723000241229807
+          ],
+          "leading_coefficient": 2387051486723000241229807,
+          "obstruction": {
+            "factor_outside_allowed_primes": 2387051486723000241229807
+          }
+        },
+        {
+          "candidate": [
+            1956117600127659148210007,
+            2406347938342225896587114
+          ],
+          "leading_coefficient": 2406347938342225896587114,
+          "obstruction": {
+            "factor_outside_allowed_primes": 13221691968913329102127
+          }
+        },
+        {
+          "candidate": [
+            1996068393283611454136878,
+            2455494016645334356582871
+          ],
+          "leading_coefficient": 2455494016645334356582871,
+          "obstruction": {
+            "factor_outside_allowed_primes": 2455494016645334356582871
+          }
+        },
+        {
+          "candidate": [
+            2100234708391888217988077,
+            2583635799935434081212835
+          ],
+          "leading_coefficient": 2583635799935434081212835,
+          "obstruction": {
+            "factor_outside_allowed_primes": 22466398260308122445329
+          }
+        },
+        {
+          "candidate": [
+            2195822359063372983771233,
+            2701224408160876656561656
+          ],
+          "leading_coefficient": 2701224408160876656561656,
+          "obstruction": {
+            "factor_outside_allowed_primes": 1474467471703535292883
+          }
+        },
+        {
+          "candidate": [
+            2355625531687182207478717,
+            2897808721373310496544684
+          ],
+          "leading_coefficient": 2897808721373310496544684,
+          "obstruction": {
+            "factor_outside_allowed_primes": 724452180343327624136171
+          }
+        },
+        {
+          "candidate": [
+            2435527117999086819332459,
+            2996100877979527416536198
+          ],
+          "leading_coefficient": 2996100877979527416536198,
+          "obstruction": {
+            "factor_outside_allowed_primes": 51656911689302196836831
+          }
+        },
+        {
+          "candidate": [
+            2515428704310991431186201,
+            3094393034585744336527712
+          ],
+          "leading_coefficient": 3094393034585744336527712,
+          "obstruction": {
+            "factor_outside_allowed_primes": 13814254618686358645213
+          }
+        },
+        {
+          "candidate": [
+            2595330290622896043039943,
+            3192685191191961256519226
+          ],
+          "leading_coefficient": 3192685191191961256519226,
+          "obstruction": {
+            "factor_outside_allowed_primes": 37124246409208851819991
+          }
+        },
+        {
+          "candidate": [
+            2635281083778848348966814,
+            3241831269495069716514983
+          ],
+          "leading_coefficient": 3241831269495069716514983,
+          "obstruction": {
+            "factor_outside_allowed_primes": 3241831269495069716514983
+          }
+        },
+        {
+          "candidate": [
+            2666653212498008656825642,
+            3280424172733521027229597
+          ],
+          "leading_coefficient": 3280424172733521027229597,
+          "obstruction": {
+            "factor_outside_allowed_primes": 3280424172733521027229597
+          }
+        },
+        {
+          "candidate": [
+            2690917941294380808823099,
+            3310273799417403831868047
+          ],
+          "leading_coefficient": 3310273799417403831868047,
+          "obstruction": {
+            "factor_outside_allowed_primes": 551436581612094591349
+          }
+        },
+        {
+          "candidate": [
+            2755133463246705266747427,
+            3389269504404395096502254
+          ],
+          "leading_coefficient": 3389269504404395096502254,
+          "obstruction": {
+            "factor_outside_allowed_primes": 99684397188364561661831
+          }
+        },
+        {
+          "candidate": [
+            2770819527606285420676841,
+            3408565956023620751859561
+          ],
+          "leading_coefficient": 3408565956023620751859561,
+          "obstruction": {
+            "factor_outside_allowed_primes": 26422991907159850789609
+          }
+        },
+        {
+          "candidate": [
+            2835035049558609878601169,
+            3487561661010612016493768
+          ],
+          "leading_coefficient": 3487561661010612016493768,
+          "obstruction": {
+            "factor_outside_allowed_primes": 6506644889945171672563
+          }
+        },
+        {
+          "candidate": [
+            2946308764589674798313739,
+            3624446720855280247199896
+          ],
+          "leading_coefficient": 3624446720855280247199896,
+          "obstruction": {
+            "factor_outside_allowed_primes": 527310060961296989
+          }
+        },
+        {
+          "candidate": [
+            2954887429026466796381782,
+            3634999895919937396481039
+          ],
+          "leading_coefficient": 3634999895919937396481039,
+          "obstruction": {
+            "factor_outside_allowed_primes": 3634999895919937396481039
+          }
+        },
+        {
+          "candidate": [
+            3010524286541999256238067,
+            3703442425842271511834103
+          ],
+          "leading_coefficient": 3703442425842271511834103,
+          "obstruction": {
+            "factor_outside_allowed_primes": 1234480808614090503944701
+          }
+        },
+        {
+          "candidate": [
+            3026210350901579410167481,
+            3722738877461497167191410
+          ],
+          "leading_coefficient": 3722738877461497167191410,
+          "obstruction": {
+            "factor_outside_allowed_primes": 372273887746149716719141
+          }
+        },
+        {
+          "candidate": [
+            3066161144057531716094352,
+            3771884955764605627187167
+          ],
+          "leading_coefficient": 3771884955764605627187167,
+          "obstruction": {
+            "factor_outside_allowed_primes": 3771884955764605627187167
+          }
+        },
+        {
+          "candidate": [
+            3114690601650276020089266,
+            3831584209132371236464067
+          ],
+          "leading_coefficient": 3831584209132371236464067,
+          "obstruction": {
+            "factor_outside_allowed_primes": 52487454919621523787179
+          }
+        },
+        {
+          "candidate": [
+            3121798001573064175950637,
+            3840327485686939742540231
+          ],
+          "leading_coefficient": 3840327485686939742540231,
+          "obstruction": {
+            "factor_outside_allowed_primes": 89309941527603249826517
+          }
+        },
+        {
+          "candidate": [
+            3146062730369436327948094,
+            3870177112370822547178681
+          ],
+          "leading_coefficient": 3870177112370822547178681,
+          "obstruction": {
+            "factor_outside_allowed_primes": 3870177112370822547178681
+          }
+        },
+        {
+          "candidate": [
+            3345816696149197857582449,
+            4115907503886364847157466
+          ],
+          "leading_coefficient": 4115907503886364847157466,
+          "obstruction": {
+            "factor_outside_allowed_primes": 2057953751943182423578733
+          }
+        },
+        {
+          "candidate": [
+            3361502760508778011511863,
+            4135203955505590502514773
+          ],
+          "leading_coefficient": 4135203955505590502514773,
+          "obstruction": {
+            "factor_outside_allowed_primes": 4135203955505590502514773
+          }
+        }
+      ]
+    },
+    "quadratic": {
+      "survivors_of_prior_filters": 37,
+      "survivors_after_leading_filter": 0,
+      "rows": [
+        {
+          "candidate": [
+            2614113852390231,
+            -10071644374366586,
+            6459810137441924
+          ],
+          "leading_coefficient": 2614113852390231,
+          "obstruction": {
+            "factor_outside_allowed_primes": 871371284130077
+          }
+        },
+        {
+          "candidate": [
+            10670640548317053,
+            -181009048701964,
+            -6904066590708341
+          ],
+          "leading_coefficient": 10670640548317053,
+          "obstruction": {
+            "factor_outside_allowed_primes": 3556880182772351
+          }
+        },
+        {
+          "candidate": [
+            6960416248272588,
+            8443744797156645,
+            -11463386148710812
+          ],
+          "leading_coefficient": 6960416248272588,
+          "obstruction": {
+            "factor_outside_allowed_primes": 345464376031
+          }
+        },
+        {
+          "candidate": [
+            11388667715175016,
+            5026193656133795,
+            -11611471633132951
+          ],
+          "leading_coefficient": 11388667715175016,
+          "obstruction": {
+            "factor_outside_allowed_primes": 203369066342411
+          }
+        },
+        {
+          "candidate": [
+            9146966862030143,
+            7814812051736034,
+            -12397010172530467
+          ],
+          "leading_coefficient": 9146966862030143,
+          "obstruction": {
+            "factor_outside_allowed_primes": 9146966862030143
+          }
+        },
+        {
+          "candidate": [
+            13575218328932571,
+            4397260910713184,
+            -12545095656952606
+          ],
+          "leading_coefficient": 13575218328932571,
+          "obstruction": {
+            "factor_outside_allowed_primes": 19093134077261
+          }
+        },
+        {
+          "candidate": [
+            15055082338933989,
+            5606553065329944,
+            -14506028908466153
+          ],
+          "leading_coefficient": 15055082338933989,
+          "obstruction": {
+            "factor_outside_allowed_primes": 152071538777111
+          }
+        },
+        {
+          "candidate": [
+            15093221733668568,
+            -7121273992161379,
+            -4184794940071229
+          ],
+          "leading_coefficient": 15093221733668568,
+          "obstruction": {
+            "factor_outside_allowed_primes": 89840605557551
+          }
+        },
+        {
+          "candidate": [
+            4724385676678628,
+            14755076995195449,
+            -15116281823167579
+          ],
+          "leading_coefficient": 4724385676678628,
+          "obstruction": {
+            "factor_outside_allowed_primes": 1181096419169657
+          }
+        },
+        {
+          "candidate": [
+            1896086685532268,
+            -15278847079202345,
+            11167215179866534
+          ],
+          "leading_coefficient": 1896086685532268,
+          "obstruction": {
+            "factor_outside_allowed_primes": 474021671383067
+          }
+        },
+        {
+          "candidate": [
+            1770327938226705,
+            15859206488398494,
+            -14061772455199736
+          ],
+          "leading_coefficient": 1770327938226705,
+          "obstruction": {
+            "repeated_terminal_prime": 13,
+            "valuation": 2
+          }
+        },
+        {
+          "candidate": [
+            7294689852783367,
+            13888545875883621,
+            -16110348519061328
+          ],
+          "leading_coefficient": 7294689852783367,
+          "obstruction": {
+            "factor_outside_allowed_primes": 251541029406323
+          }
+        },
+        {
+          "candidate": [
+            16195002462873715,
+            -2151669661216837,
+            -8952642654569933
+          ],
+          "leading_coefficient": 16195002462873715,
+          "obstruction": {
+            "factor_outside_allowed_primes": 249153884044211
+          }
+        },
+        {
+          "candidate": [
+            12106694882032979,
+            10233396360969554,
+            -16318876675557561
+          ],
+          "leading_coefficient": 12106694882032979,
+          "obstruction": {
+            "factor_outside_allowed_primes": 12106694882032979
+          }
+        },
+        {
+          "candidate": [
+            15767439224241039,
+            7291041967729138,
+            -16346076815831512
+          ],
+          "leading_coefficient": 15767439224241039,
+          "obstruction": {
+            "factor_outside_allowed_primes": 5255813074747013
+          }
+        },
+        {
+          "candidate": [
+            16151192786588223,
+            7053443593837921,
+            -16406519487905606
+          ],
+          "leading_coefficient": 16151192786588223,
+          "obstruction": {
+            "repeated_terminal_prime": 7,
+            "valuation": 2
+          }
+        },
+        {
+          "candidate": [
+            16529276067384494,
+            3293131417510139,
+            -13599605024920449
+          ],
+          "leading_coefficient": 16529276067384494,
+          "obstruction": {
+            "factor_outside_allowed_primes": 8264638033692247
+          }
+        },
+        {
+          "candidate": [
+            799976237878034,
+            -16725737607710322,
+            13067705759305987
+          ],
+          "leading_coefficient": 799976237878034,
+          "obstruction": {
+            "factor_outside_allowed_primes": 57141159848431
+          }
+        },
+        {
+          "candidate": [
+            16907359348180765,
+            -467180758817643,
+            -10792690561935292
+          ],
+          "leading_coefficient": 16907359348180765,
+          "obstruction": {
+            "factor_outside_allowed_primes": 3381471869636153
+          }
+        },
+        {
+          "candidate": [
+            17241632952691544,
+            4977620319909333,
+            -15439652932285808
+          ],
+          "leading_coefficient": 17241632952691544,
+          "obstruction": {
+            "factor_outside_allowed_primes": 2155204119086443
+          }
+        },
+        {
+          "candidate": [
+            17291112910527949,
+            -704779132708860,
+            -10853133234009386
+          ],
+          "leading_coefficient": 17291112910527949,
+          "obstruction": {
+            "factor_outside_allowed_primes": 17291112910527949
+          }
+        },
+        {
+          "candidate": [
+            18009140077385912,
+            4502423572126899,
+            -15560538276433996
+          ],
+          "leading_coefficient": 18009140077385912,
+          "obstruction": {
+            "factor_outside_allowed_primes": 24737829776629
+          }
+        },
+        {
+          "candidate": [
+            18047279472120491,
+            -8225403485364424,
+            -5239304308039072
+          ],
+          "leading_coefficient": 18047279472120491,
+          "obstruction": {
+            "factor_outside_allowed_primes": 18047279472120491
+          }
+        },
+        {
+          "candidate": [
+            12435298204992845,
+            12155483637259965,
+            -18098481910848826
+          ],
+          "leading_coefficient": 12435298204992845,
+          "obstruction": {
+            "factor_outside_allowed_primes": 1188275031533
+          }
+        },
+        {
+          "candidate": [
+            18337743400345778,
+            6424510848417310,
+            -17340143511725261
+          ],
+          "leading_coefficient": 18337743400345778,
+          "obstruction": {
+            "factor_outside_allowed_primes": 539345394127817
+          }
+        },
+        {
+          "candidate": [
+            18387223358182183,
+            742111395799117,
+            -12753623813448839
+          ],
+          "leading_coefficient": 18387223358182183,
+          "obstruction": {
+            "factor_outside_allowed_primes": 346928742607211
+          }
+        },
+        {
+          "candidate": [
+            16611225138404565,
+            -18639808895035942,
+            4175505776810148
+          ],
+          "leading_coefficient": 16611225138404565,
+          "obstruction": {
+            "factor_outside_allowed_primes": 1107415009226971
+          }
+        },
+        {
+          "candidate": [
+            3962548833535173,
+            18752987545414448,
+            -17862753614078642
+          ],
+          "leading_coefficient": 3962548833535173,
+          "obstruction": {
+            "factor_outside_allowed_primes": 188692801596913
+          }
+        },
+        {
+          "candidate": [
+            18759636357427541,
+            -6540914582965230,
+            -7079352215404431
+          ],
+          "leading_coefficient": 18759636357427541,
+          "obstruction": {
+            "factor_outside_allowed_primes": 18759636357427541
+          }
+        },
+        {
+          "candidate": [
+            7300360134334280,
+            17411259678320186,
+            -18977705654120579
+          ],
+          "leading_coefficient": 7300360134334280,
+          "obstruction": {
+            "factor_outside_allowed_primes": 610398004543
+          }
+        },
+        {
+          "candidate": [
+            15389355943444768,
+            11051354144056920,
+            -19152991278816669
+          ],
+          "leading_coefficient": 15389355943444768,
+          "obstruction": {
+            "factor_outside_allowed_primes": 480917373232649
+          }
+        },
+        {
+          "candidate": [
+            15773109505791952,
+            10813755770165703,
+            -19213433950890763
+          ],
+          "leading_coefficient": 15773109505791952,
+          "obstruction": {
+            "factor_outside_allowed_primes": 3508253893637
+          }
+        },
+        {
+          "candidate": [
+            16156863068139136,
+            10576157396274486,
+            -19273876622964857
+          ],
+          "leading_coefficient": 16156863068139136,
+          "obstruction": {
+            "factor_outside_allowed_primes": 18032213245691
+          }
+        },
+        {
+          "candidate": [
+            1775998219777618,
+            19381920290835059,
+            -16929129590258987
+          ],
+          "leading_coefficient": 1775998219777618,
+          "obstruction": {
+            "factor_outside_allowed_primes": 887999109888809
+          }
+        },
+        {
+          "candidate": [
+            19483333805836417,
+            2189001924307094,
+            -14654114392888292
+          ],
+          "leading_coefficient": 19483333805836417,
+          "obstruction": {
+            "factor_outside_allowed_primes": 1771212164166947
+          }
+        },
+        {
+          "candidate": [
+            19867087368183601,
+            1951403550415877,
+            -14714557064962386
+          ],
+          "leading_coefficient": 19867087368183601,
+          "obstruction": {
+            "factor_outside_allowed_primes": 218319641408611
+          }
+        },
+        {
+          "candidate": [
+            5826166405883775,
+            19724681326139991,
+            -19884129537666283
+          ],
+          "leading_coefficient": 5826166405883775,
+          "obstruction": {
+            "factor_outside_allowed_primes": 3699153273577
+          }
+        }
+      ]
+    }
+  }
+}

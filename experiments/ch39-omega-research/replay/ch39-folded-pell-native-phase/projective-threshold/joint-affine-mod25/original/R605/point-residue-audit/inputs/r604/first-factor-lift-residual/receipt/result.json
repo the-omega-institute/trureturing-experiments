@@ -1,0 +1,660 @@
+{
+  "conclusion": {
+    "artifacts": {
+      "accepted_R603_frame_model": {
+        "bytes": 3241,
+        "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/sources/r603/inputs/frame-model.json",
+        "sha256": "1e1b64fafb081f4f6103dc4b7107d801987ef81877e1703ca4e1f0e618636ad5"
+      },
+      "accepted_R603_native_tag_source": {
+        "bytes": 13592,
+        "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/sources/r603/inputs/native.py",
+        "sha256": "f74f6971d261039df55f2c9f084964942fa3ee4aa513306ef15f9c60631d3f08"
+      },
+      "accepted_R603_original_graph": {
+        "bytes": 134810,
+        "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/sources/r603/runs/final/stdout",
+        "sha256": "7d16004627fd6c6c8565ae6df8b2cdb0c409012c09b6ecce744c387760b47909"
+      },
+      "artifact_manifest": {
+        "bytes": 22851,
+        "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/artifact-manifest.json",
+        "sha256": "1be4fca35df09e491a28534cf37cae436f1c45070698615b1fadb5edabf2c1dc"
+      },
+      "checker": {
+        "bytes": 14984,
+        "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/check.py",
+        "sha256": "252e4209fa9ced389e525c83fbb2d8cd70c30c118e72be32a9b0951a86c252c8"
+      },
+      "forward_audit": {
+        "bytes": 2334,
+        "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/audit.py",
+        "sha256": "bafa71ae15f6fd75cc6cfd76a78812604d18debf6ddef52c4122566ed5c5d2fe"
+      },
+      "proof": {
+        "bytes": 8689,
+        "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/PROOF.md",
+        "sha256": "cdf3f7e3dc2e4eea1306b1e394d23575672003beff26b0d92b52e5724dd53388"
+      },
+      "query": {
+        "bytes": 1553,
+        "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/ending.py",
+        "sha256": "1581b532d98ff051f517c967ff441bf827de3a0b2fe2d4fa195dc68a18141e6e"
+      },
+      "source_manifest": {
+        "bytes": 13389,
+        "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/sources/manifest.json",
+        "sha256": "5db775cf4613032df4e44626c7b66b77fc7462964dab551997496e8442c59077"
+      }
+    },
+    "claim": "The exact two-coordinate rooted graph decides modular survival of every literal ending at every monic quadratic lift of X^2+4X+1 modulo 25.",
+    "factor": "X^2+4X+1",
+    "invariant": {
+      "collision_vertices": 23,
+      "coordinates": "p=(u+v)/2 and q=(h+k)/2, normalized by a unit, with the native tag and a dedicated seed vertex",
+      "edges": 43371,
+      "initialization": "One raw step before using the two-coordinate recurrence",
+      "lifts": 25,
+      "lifts_with_collision": 16,
+      "lifts_without_any_collision": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "reader": "H=-14(p+q) modulo (25,G) after every nonempty prefix",
+      "terminal_tags": [
+        0,
+        2,
+        4,
+        10
+      ],
+      "vertices": 14457
+    },
+    "issue": "trureturing-books #8453",
+    "literal_endings": {
+      "additional_length_four_exclusions": [
+        "1132",
+        "1232",
+        "2231",
+        "2232",
+        "3131",
+        "3132",
+        "3231",
+        "3232"
+      ],
+      "globally_shortest": {
+        "addresses_zero_based": [
+          8,
+          8,
+          2
+        ],
+        "bell_sign": 1,
+        "lift_digits": [
+          4,
+          1
+        ],
+        "lift_polynomial": "X^2+24X+6",
+        "raw_state": [
+          [
+            9,
+            0
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            15,
+            10
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "remainder": [
+          0,
+          0
+        ],
+        "terminal_tag": 2,
+        "word": "312"
+      },
+      "length_four_R603_residual_count": 44,
+      "length_four_exact_mod25_residual": [
+        "1112",
+        "1122",
+        "1131",
+        "1212",
+        "1222",
+        "1311",
+        "1312",
+        "1321",
+        "1322",
+        "1331",
+        "1332",
+        "2112",
+        "2122",
+        "2131",
+        "2212",
+        "2222",
+        "2311",
+        "2312",
+        "2321",
+        "2322",
+        "2331",
+        "2332",
+        "3111",
+        "3112",
+        "3121",
+        "3122",
+        "3211",
+        "3212",
+        "3221",
+        "3222",
+        "3311",
+        "3312",
+        "3321",
+        "3322",
+        "3331",
+        "3332"
+      ],
+      "length_four_mod5_count": 46,
+      "mod25_excluded_length_three_while_allowed_mod5": [
+        "132",
+        "231",
+        "232"
+      ],
+      "prior_R603_exclusion": [
+        "1231",
+        "2132"
+      ],
+      "shortest_per_lift": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            "1333332",
+            "2333332"
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          []
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            "1313332",
+            "1323332",
+            "2313332",
+            "2323332"
+          ]
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            "13333331",
+            "23333331"
+          ]
+        ],
+        [
+          [
+            0,
+            4
+          ],
+          []
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            "131331",
+            "132331"
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          []
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          []
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            "13332",
+            "23332"
+          ]
+        ],
+        [
+          [
+            1,
+            4
+          ],
+          [
+            "113331",
+            "123331",
+            "213331",
+            "223331"
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          []
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          []
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          []
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            "13133331",
+            "13233331",
+            "23133331",
+            "23233331"
+          ]
+        ],
+        [
+          [
+            2,
+            4
+          ],
+          [
+            "11332",
+            "12332",
+            "22332"
+          ]
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            "1311333331",
+            "1312333331",
+            "1321333331",
+            "1322333331",
+            "2311333331",
+            "2312333331",
+            "2321333331",
+            "2322333331"
+          ]
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            "131333332",
+            "132333332",
+            "231333332",
+            "232333332"
+          ]
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            "131133332",
+            "131233332",
+            "132133332",
+            "132233332",
+            "231133332",
+            "231233332",
+            "232133332",
+            "232233332"
+          ]
+        ],
+        [
+          [
+            3,
+            3
+          ],
+          []
+        ],
+        [
+          [
+            3,
+            4
+          ],
+          [
+            "1131",
+            "2131"
+          ]
+        ],
+        [
+          [
+            4,
+            0
+          ],
+          [
+            "133331",
+            "233331"
+          ]
+        ],
+        [
+          [
+            4,
+            1
+          ],
+          [
+            "312"
+          ]
+        ],
+        [
+          [
+            4,
+            2
+          ],
+          [
+            "313331",
+            "323331"
+          ]
+        ],
+        [
+          [
+            4,
+            3
+          ],
+          [
+            "331331",
+            "332331"
+          ]
+        ],
+        [
+          [
+            4,
+            4
+          ],
+          []
+        ]
+      ],
+      "suffix_count_columns": [
+        "mod5",
+        "union_of_mod25_lifts"
+      ],
+      "suffix_counts": {
+        "1": [
+          2,
+          2
+        ],
+        "2": [
+          6,
+          6
+        ],
+        "3": [
+          18,
+          15
+        ],
+        "4": [
+          46,
+          36
+        ],
+        "5": [
+          108,
+          81
+        ],
+        "6": [
+          219,
+          161
+        ],
+        "7": [
+          445,
+          341
+        ],
+        "8": [
+          924,
+          728
+        ]
+      }
+    },
+    "transfer": "At a real tie, any monic quadratic lift dividing the primitive minimal polynomial modulo 25 forces a modular collision. A simple factor modulo 5 supplies the lift. Repeated factors require explicit lift divisibility.",
+    "unresolved": [
+      "Real tie existence for the surviving modular ending classes",
+      "Repeated first-factor cases with no quadratic lift dividing the minimal polynomial modulo 25",
+      "Arithmetic type of the global crossing, finite attainment, and strict overshoot"
+    ],
+    "variable": "X=(1-c)/2",
+    "verdict": "propose",
+    "verification": {
+      "R603_replay_matches_original_bytes": true,
+      "book_validation": "Hosted CI only",
+      "final_replays": {
+        "final": {
+          "artifacts": {
+            "argv.json": {
+              "bytes": 32,
+              "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/runs/final/argv.json",
+              "sha256": "486b5ed8f3f24fbed1f65b3395bedf04bd4c01564a7652bb049d1025ec1cf871"
+            },
+            "cwd": {
+              "bytes": 91,
+              "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/runs/final/cwd",
+              "sha256": "13bdbc21907cacd7bfe97ceb9b03b1d1de750ea0c2af190b1d16379622578cb2"
+            },
+            "exit": {
+              "bytes": 2,
+              "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/runs/final/exit",
+              "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+            },
+            "stderr": {
+              "bytes": 0,
+              "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/runs/final/stderr",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 2218526,
+              "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/runs/final/stdout",
+              "sha256": "e5af115da4afb1c8b8656fa2cfe38761d9d345281e9906d9fef24bb59a43c75f"
+            }
+          },
+          "exit_code": 0
+        },
+        "forward-audit": {
+          "artifacts": {
+            "argv.json": {
+              "bytes": 32,
+              "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/runs/forward-audit/argv.json",
+              "sha256": "023a637a3666424c668976ad55e26d632d74827ab17efbf86b4c8cb0a5e9b005"
+            },
+            "cwd": {
+              "bytes": 91,
+              "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/runs/forward-audit/cwd",
+              "sha256": "13bdbc21907cacd7bfe97ceb9b03b1d1de750ea0c2af190b1d16379622578cb2"
+            },
+            "exit": {
+              "bytes": 2,
+              "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/runs/forward-audit/exit",
+              "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+            },
+            "stderr": {
+              "bytes": 0,
+              "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/runs/forward-audit/stderr",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 438,
+              "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/runs/forward-audit/stdout",
+              "sha256": "48e85598fdbc6dedf4d083cbab19880195511590edae0b2125b14136630be787"
+            }
+          },
+          "exit_code": 0
+        },
+        "r603-replay": {
+          "artifacts": {
+            "argv.json": {
+              "bytes": 32,
+              "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/runs/r603-replay/argv.json",
+              "sha256": "486b5ed8f3f24fbed1f65b3395bedf04bd4c01564a7652bb049d1025ec1cf871"
+            },
+            "cwd": {
+              "bytes": 104,
+              "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/runs/r603-replay/cwd",
+              "sha256": "9d8ac4947573a421d8ee61be34e9d20699ed4b01b5a1b3d8e10d9f6a1dc61d12"
+            },
+            "exit": {
+              "bytes": 2,
+              "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/runs/r603-replay/exit",
+              "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+            },
+            "stderr": {
+              "bytes": 0,
+              "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/runs/r603-replay/stderr",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 134810,
+              "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/runs/r603-replay/stdout",
+              "sha256": "7d16004627fd6c6c8565ae6df8b2cdb0c409012c09b6ecce744c387760b47909"
+            }
+          },
+          "exit_code": 0
+        },
+        "repeat": {
+          "artifacts": {
+            "argv.json": {
+              "bytes": 32,
+              "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/runs/repeat/argv.json",
+              "sha256": "486b5ed8f3f24fbed1f65b3395bedf04bd4c01564a7652bb049d1025ec1cf871"
+            },
+            "cwd": {
+              "bytes": 91,
+              "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/runs/repeat/cwd",
+              "sha256": "13bdbc21907cacd7bfe97ceb9b03b1d1de750ea0c2af190b1d16379622578cb2"
+            },
+            "exit": {
+              "bytes": 2,
+              "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/runs/repeat/exit",
+              "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+            },
+            "stderr": {
+              "bytes": 0,
+              "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/runs/repeat/stderr",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 2218526,
+              "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/runs/repeat/stdout",
+              "sha256": "e5af115da4afb1c8b8656fa2cfe38761d9d345281e9906d9fef24bb59a43c75f"
+            }
+          },
+          "exit_code": 0
+        },
+        "suffix-query": {
+          "artifacts": {
+            "argv.json": {
+              "bytes": 124,
+              "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/runs/suffix-query/argv.json",
+              "sha256": "7a2db9e7b1b2d8f9c6e3b2192c44ffd4e99183ace7f2b3b6a739ccf3d2658386"
+            },
+            "cwd": {
+              "bytes": 91,
+              "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/runs/suffix-query/cwd",
+              "sha256": "13bdbc21907cacd7bfe97ceb9b03b1d1de750ea0c2af190b1d16379622578cb2"
+            },
+            "exit": {
+              "bytes": 2,
+              "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/runs/suffix-query/exit",
+              "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+            },
+            "stderr": {
+              "bytes": 0,
+              "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/runs/suffix-query/stderr",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 531,
+              "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/runs/suffix-query/stdout",
+              "sha256": "19c7b17f9d436611066962eff22d6113b258487d27d2366c379bfc51bcdea4a2"
+            }
+          },
+          "exit_code": 0
+        }
+      },
+      "forward_walk": "All 120 literal endings of length one through four and all 59 shortest surviving witnesses agree with reverse preimages.",
+      "new_replays_byte_identical": true
+    }
+  },
+  "log_ref": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a180fe53fba76dd54e/attempt-1/worker.stdout.log"
+}

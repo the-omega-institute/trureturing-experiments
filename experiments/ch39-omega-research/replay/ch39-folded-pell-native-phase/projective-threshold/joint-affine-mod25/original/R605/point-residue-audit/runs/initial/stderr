@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/point-residue-audit/check.py", line 392, in <module>
+    main()
+  File "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/point-residue-audit/check.py", line 349, in main
+    mod5, raw5, _ = analyze(5)
+                    ^^^^^^^^^^
+  File "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/point-residue-audit/check.py", line 96, in analyze
+    assert all(any(x % 5 for x in state) for state in raw)
+AssertionError

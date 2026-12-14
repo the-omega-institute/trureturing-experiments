@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "workers": [
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/degree19-matched-lower",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/degree19-matched-lower/brief.md",
+      "stage": "thinking"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/degree19-physical-mesh",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/degree19-physical-mesh/brief.md",
+      "stage": "thinking"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/depth304-next-bound",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/depth304-next-bound/brief.md",
+      "stage": "implementation"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/actual180-review",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/actual180-review/brief.md",
+      "stage": "review"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/actual181",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/actual181/brief.md",
+      "stage": "implementation"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/brief.md",
+      "stage": "review"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/point-and-quadratic-split",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/point-and-quadratic-split/brief.md",
+      "stage": "thinking"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/periodic-loop-exclusion-review",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/periodic-loop-exclusion-review/brief.md",
+      "stage": "review"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/long-period-alternative",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/long-period-alternative/brief.md",
+      "stage": "thinking"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/archive14-consumer",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/archive14-consumer/brief.md",
+      "stage": "review"
+    }
+  ]
+}

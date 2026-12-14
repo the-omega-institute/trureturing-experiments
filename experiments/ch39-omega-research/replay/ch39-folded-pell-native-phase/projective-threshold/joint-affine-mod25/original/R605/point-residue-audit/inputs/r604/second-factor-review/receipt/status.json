@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "flight_id": "6b2062a1433d549c6c8bc40f",
+  "attempt": 1,
+  "stage": "review",
+  "status": "COMPLETE",
+  "reason_code": "COMPLETE",
+  "execution_failure": null,
+  "carrier_exit": 0,
+  "run_dir": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a1433d549c6c8bc40f/attempt-1",
+  "result_ref": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a1433d549c6c8bc40f/attempt-1/result.json",
+  "completion_sentinel_ref": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a1433d549c6c8bc40f/attempt-1/completion.sentinel",
+  "log_refs": {
+    "stdout": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a1433d549c6c8bc40f/attempt-1/worker.stdout.log",
+    "stderr": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a1433d549c6c8bc40f/attempt-1/worker.stderr.log",
+    "last_message": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a1433d549c6c8bc40f/attempt-1/last-message.txt"
+  },
+  "verdict": "approve",
+  "started_at": "2026-12-14T21:41:54Z",
+  "finished_at": "2026-12-14T21:53:10Z",
+  "duration_seconds": 676,
+  "work_target": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review",
+  "sandbox": "danger-full-access",
+  "brief_ref": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a1433d549c6c8bc40f/attempt-1/brief.md"
+}

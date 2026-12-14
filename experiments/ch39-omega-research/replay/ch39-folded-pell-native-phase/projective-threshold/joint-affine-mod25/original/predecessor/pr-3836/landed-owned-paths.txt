@@ -1,0 +1,4 @@
+experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/README.md
+experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/projective-threshold/README.md
+experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/projective-threshold/evidence.json
+experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/projective-threshold/replay.py

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/review.py", line 516, in <module>
+    main()
+  File "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/review.py", line 505, in main
+    lifts = compare_lifts(native, rows[lift_start:], archive["lifts"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/review.py", line 425, in compare_lifts
+    by_suffix = {s: [] for s in by_suffix}
+                                ^^^^^^^^^
+UnboundLocalError: cannot access local variable 'by_suffix' where it is not associated with a value

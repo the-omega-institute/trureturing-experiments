@@ -1,0 +1,127 @@
+{
+  "root_replay_byte_identical": true,
+  "classes": [
+    {
+      "base": 2,
+      "states": 285,
+      "edges": 855,
+      "points": [
+        {
+          "residue": 2,
+          "raw_states": 760,
+          "normalized_states": 285,
+          "zero_side_edges": 0,
+          "first_zero": null,
+          "witness_state": null,
+          "witness_read": null
+        },
+        {
+          "residue": 7,
+          "raw_states": 764,
+          "normalized_states": 285,
+          "zero_side_edges": 0,
+          "first_zero": null,
+          "witness_state": null,
+          "witness_read": null
+        },
+        {
+          "residue": 12,
+          "raw_states": 792,
+          "normalized_states": 221,
+          "zero_side_edges": 0,
+          "first_zero": null,
+          "witness_state": null,
+          "witness_read": null
+        },
+        {
+          "residue": 17,
+          "raw_states": 792,
+          "normalized_states": 285,
+          "zero_side_edges": 0,
+          "first_zero": null,
+          "witness_state": null,
+          "witness_read": null
+        },
+        {
+          "residue": 22,
+          "raw_states": 376,
+          "normalized_states": 189,
+          "zero_side_edges": 16,
+          "first_zero": [
+            3,
+            1
+          ],
+          "witness_state": [
+            14,
+            9,
+            5,
+            11,
+            16
+          ],
+          "witness_read": 0
+        }
+      ]
+    },
+    {
+      "base": 4,
+      "states": 313,
+      "edges": 939,
+      "points": [
+        {
+          "residue": 4,
+          "raw_states": 557,
+          "normalized_states": 193,
+          "zero_side_edges": 12,
+          "first_zero": [
+            3,
+            1
+          ],
+          "witness_state": [
+            16,
+            11,
+            10,
+            9,
+            14
+          ],
+          "witness_read": 0
+        },
+        {
+          "residue": 9,
+          "raw_states": 955,
+          "normalized_states": 313,
+          "zero_side_edges": 0,
+          "first_zero": null,
+          "witness_state": null,
+          "witness_read": null
+        },
+        {
+          "residue": 14,
+          "raw_states": 1061,
+          "normalized_states": 313,
+          "zero_side_edges": 0,
+          "first_zero": null,
+          "witness_state": null,
+          "witness_read": null
+        },
+        {
+          "residue": 19,
+          "raw_states": 1093,
+          "normalized_states": 313,
+          "zero_side_edges": 0,
+          "first_zero": null,
+          "witness_state": null,
+          "witness_read": null
+        },
+        {
+          "residue": 24,
+          "raw_states": 965,
+          "normalized_states": 313,
+          "zero_side_edges": 0,
+          "first_zero": null,
+          "witness_state": null,
+          "witness_read": null
+        }
+      ]
+    }
+  ]
+}

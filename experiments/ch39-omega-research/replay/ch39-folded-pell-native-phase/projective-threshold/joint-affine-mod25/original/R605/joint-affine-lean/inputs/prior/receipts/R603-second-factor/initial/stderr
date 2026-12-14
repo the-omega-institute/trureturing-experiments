@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/certify.py", line 311, in <module>
+    main()
+  File "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/certify.py", line 303, in main
+    frames, address = native_frames(model, core)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/certify.py", line 68, in native_frames
+    assert model["pinned_native_gate_commit"] == recurrence["NATIVE_COMMIT"]
+           ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'pinned_native_gate_commit'

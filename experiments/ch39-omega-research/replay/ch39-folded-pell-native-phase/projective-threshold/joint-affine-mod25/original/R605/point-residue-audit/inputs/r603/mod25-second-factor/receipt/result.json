@@ -1,0 +1,1354 @@
+{
+  "conclusion": {
+    "claim": "With the fixed native seed, reader, alphabet and shared retention, every nonempty signed matching word whose comparison vanishes modulo (5,X^2+4X+2) has the form P31 or P32, with P in {1,2}*. Exactly 11 monic lifts admit a matching modular zero modulo 25. The other 14 exclude every nonempty matching word at every depth.",
+    "coverage": {
+      "additional_suffixes": {
+        "11": {
+          "eligible": 127,
+          "zeros": 0
+        },
+        "12": {
+          "eligible": 101,
+          "zeros": 0
+        },
+        "21": {
+          "eligible": 105,
+          "zeros": 0
+        },
+        "22": {
+          "eligible": 123,
+          "zeros": 0
+        },
+        "3132": {
+          "eligible": 103,
+          "zeros": 0
+        },
+        "3231": {
+          "eligible": 107,
+          "zeros": 0
+        }
+      },
+      "all_depths": true,
+      "exact_residual_membership": "For P31 or P32, fold P from the seed modulo the chosen lift. In the matching terminal group in runs/final/stdout, test the five packed residues, inlet tag and inlet tail against zero_classes_packed.",
+      "inherited_five_row_remainders": {
+        "31231": {
+          "eligible_tagged_inlets": 103,
+          "readouts": [
+            [
+              1,
+              0,
+              18
+            ],
+            [
+              1,
+              1,
+              38
+            ],
+            [
+              2,
+              0,
+              29
+            ],
+            [
+              3,
+              3,
+              18
+            ]
+          ]
+        },
+        "32132": {
+          "eligible_tagged_inlets": 107,
+          "readouts": [
+            [
+              1,
+              0,
+              18
+            ],
+            [
+              1,
+              2,
+              18
+            ],
+            [
+              2,
+              0,
+              39
+            ],
+            [
+              2,
+              4,
+              32
+            ]
+          ]
+        }
+      },
+      "minimality": "Two rows is minimal among nonvacuous matching suffixes by actual modulo-25 collisions on both one-row endings. In the 231 and 132 families, 3231 and 3132 are the shortest additional all-lift exclusions since each three-row ending has exact lift collisions.",
+      "prime_augmented_edges": 2217,
+      "prime_augmented_states": 739,
+      "prime_raw_states": 315,
+      "prime_zero_classes": [
+        {
+          "centers_capped_at_two": 0,
+          "payload": [
+            [
+              4,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "tag": 0,
+          "tail": "",
+          "word": ""
+        },
+        {
+          "centers_capped_at_two": 1,
+          "payload": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "tag": 4,
+          "tail": "31",
+          "word": "1131"
+        },
+        {
+          "centers_capped_at_two": 1,
+          "payload": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "tag": 0,
+          "tail": "31",
+          "word": "2131"
+        },
+        {
+          "centers_capped_at_two": 1,
+          "payload": [
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "tag": 10,
+          "tail": "32",
+          "word": "11132"
+        },
+        {
+          "centers_capped_at_two": 1,
+          "payload": [
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "tag": 2,
+          "tail": "32",
+          "word": "21232"
+        }
+      ],
+      "raw_side_prefix_states_per_lift": 32455,
+      "rooted_terminal_tests_per_prefix": [
+        "31",
+        "32"
+      ],
+      "side_edges_per_lift": 64910,
+      "terminal_tags": [
+        0,
+        2,
+        4,
+        10
+      ],
+      "zero_class_and_terminal_pairs_per_admitting_lift": 2509
+    },
+    "evidence": {
+      "capture": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/capture.py",
+      "checker": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/certify.py",
+      "initial_failure": "The first check expected a commit metadata field absent from the frame JSON. Both final replays validate the exact frame bytes by archival digest, the seed, and the original frame identities.",
+      "packed_and_pair_replay_byte_identical": true,
+      "proof": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/PROOF.md",
+      "runs": {
+        "final": {
+          "argv.json": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/runs/final/argv.json",
+          "cwd": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/runs/final/cwd",
+          "exit": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/runs/final/exit",
+          "returncode": 0,
+          "sha256": {
+            "argv.json": "f139b654d61e5b49e1f54722b7454af4fb8da2524d492efb3eb3b37529e3785d",
+            "cwd": "25f34bfa1fdaf44117362c9b2d8f7a2755274bed6872e20cebe2d4b900a8ec62",
+            "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+            "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout": "66c8cdfa18acfd93d678ad8571e0e5f8980c962e96da61fb62837f8984dd9b8b"
+          },
+          "stderr": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/runs/final/stderr",
+          "stdout": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/runs/final/stdout"
+        },
+        "independent": {
+          "argv.json": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/runs/independent/argv.json",
+          "cwd": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/runs/independent/cwd",
+          "exit": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/runs/independent/exit",
+          "returncode": 0,
+          "sha256": {
+            "argv.json": "b5e3a811000ae87dff7eecdd8cc2cc946275c7f0f0fd2173cac5d4cf58914295",
+            "cwd": "25f34bfa1fdaf44117362c9b2d8f7a2755274bed6872e20cebe2d4b900a8ec62",
+            "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+            "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout": "66c8cdfa18acfd93d678ad8571e0e5f8980c962e96da61fb62837f8984dd9b8b"
+          },
+          "stderr": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/runs/independent/stderr",
+          "stdout": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/runs/independent/stdout"
+        },
+        "initial": {
+          "argv.json": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/runs/initial/argv.json",
+          "cwd": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/runs/initial/cwd",
+          "exit": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/runs/initial/exit",
+          "returncode": 1,
+          "sha256": {
+            "argv.json": "f139b654d61e5b49e1f54722b7454af4fb8da2524d492efb3eb3b37529e3785d",
+            "cwd": "25f34bfa1fdaf44117362c9b2d8f7a2755274bed6872e20cebe2d4b900a8ec62",
+            "exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+            "stderr": "0107ef434687ac39ab246e56ea633e0a48942eccd778096e4303836d41ff92cf",
+            "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/runs/initial/stderr",
+          "stdout": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/runs/initial/stdout"
+        },
+        "probe": {
+          "argv.json": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/runs/probe/argv.json",
+          "cwd": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/runs/probe/cwd",
+          "exit": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/runs/probe/exit",
+          "returncode": 0,
+          "sha256": {
+            "argv.json": "689a411cabfefe452118486e08a1458018fcef61eea000fa66ecf08b248e68e1",
+            "cwd": "25f34bfa1fdaf44117362c9b2d8f7a2755274bed6872e20cebe2d4b900a8ec62",
+            "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+            "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout": "5cfe46a9508ca8e9b97172ae903d187043ba55fedf2bef2409a704b54671a42d"
+          },
+          "stderr": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/runs/probe/stderr",
+          "stdout": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/runs/probe/stdout"
+        },
+        "raw-probe": {
+          "argv.json": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/runs/raw-probe/argv.json",
+          "cwd": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/runs/raw-probe/cwd",
+          "exit": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/runs/raw-probe/exit",
+          "returncode": 0,
+          "sha256": {
+            "argv.json": "79920b2407d115ea761376e28a0fbfe9260547a41fc14a3691249a03bbe48f44",
+            "cwd": "25f34bfa1fdaf44117362c9b2d8f7a2755274bed6872e20cebe2d4b900a8ec62",
+            "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+            "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout": "5a4354579e8ea59a5c94c08c3107d8427f3d22687e608ded5def46c8c804d5db"
+          },
+          "stderr": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/runs/raw-probe/stderr",
+          "stdout": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/runs/raw-probe/stdout"
+        }
+      },
+      "sha256": {
+        "PROOF.md": "56fbfae98ba75d4e0d6a04b293ffc77efda0f3a15923197ff47eac2a4b73cfe7",
+        "capture.py": "8223a6fd45835e7e60fbb37e2dfd6eb47bb1ccf010602fc5616e15809fe9260d",
+        "certify.py": "088f9f18795b9019e20d1a33605f6de0c7e53c0821f4a7f8cc0b87a381800be4",
+        "inputs/manifest.json": "5f623d2f078f78493bae779caf9953b0742987f737625138759a5eb0073326ba"
+      },
+      "sources": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/inputs/manifest.json"
+    },
+    "factor_modulo_5_ascending": [
+      2,
+      4,
+      1
+    ],
+    "issue": "trureturing-books #8453",
+    "roots_modulo_25": {
+      "by_terminal_row": {
+        "1": [
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              9,
+              8,
+              11
+            ],
+            "bell_sign": -1,
+            "digits": [
+              0,
+              4
+            ],
+            "polynomial_ascending": [
+              22,
+              4,
+              1
+            ],
+            "shortest_word": "1111111131",
+            "tag": 4,
+            "zero_prefix_classes": 2509
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              8,
+              8
+            ],
+            "bell_sign": 1,
+            "digits": [
+              1,
+              1
+            ],
+            "polynomial_ascending": [
+              7,
+              9,
+              1
+            ],
+            "shortest_word": "11111131",
+            "tag": 4,
+            "zero_prefix_classes": 2509
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              8,
+              8
+            ],
+            "bell_sign": 1,
+            "digits": [
+              2,
+              3
+            ],
+            "polynomial_ascending": [
+              17,
+              14,
+              1
+            ],
+            "shortest_word": "11111111111131",
+            "tag": 4,
+            "zero_prefix_classes": 2509
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              9,
+              9,
+              8,
+              35
+            ],
+            "bell_sign": 1,
+            "digits": [
+              3,
+              0
+            ],
+            "polynomial_ascending": [
+              2,
+              19,
+              1
+            ],
+            "shortest_word": "111131",
+            "tag": 4,
+            "zero_prefix_classes": 2509
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              9,
+              9,
+              8,
+              35
+            ],
+            "bell_sign": 1,
+            "digits": [
+              4,
+              2
+            ],
+            "polynomial_ascending": [
+              12,
+              24,
+              1
+            ],
+            "shortest_word": "111111111131",
+            "tag": 4,
+            "zero_prefix_classes": 2509
+          }
+        ],
+        "2": [
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              9,
+              1,
+              32
+            ],
+            "bell_sign": 1,
+            "digits": [
+              0,
+              0
+            ],
+            "polynomial_ascending": [
+              2,
+              4,
+              1
+            ],
+            "shortest_word": "1111111111132",
+            "tag": 10,
+            "zero_prefix_classes": 2509
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              9,
+              1,
+              32
+            ],
+            "bell_sign": 1,
+            "digits": [
+              0,
+              3
+            ],
+            "polynomial_ascending": [
+              17,
+              4,
+              1
+            ],
+            "shortest_word": "1111132",
+            "tag": 10,
+            "zero_prefix_classes": 2509
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              9,
+              9,
+              1,
+              32
+            ],
+            "bell_sign": -1,
+            "digits": [
+              2,
+              0
+            ],
+            "polynomial_ascending": [
+              2,
+              14,
+              1
+            ],
+            "shortest_word": "111111111111132",
+            "tag": 10,
+            "zero_prefix_classes": 2509
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              9,
+              9,
+              1,
+              32
+            ],
+            "bell_sign": -1,
+            "digits": [
+              2,
+              1
+            ],
+            "polynomial_ascending": [
+              7,
+              14,
+              1
+            ],
+            "shortest_word": "111111132",
+            "tag": 10,
+            "zero_prefix_classes": 2509
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              32
+            ],
+            "bell_sign": -1,
+            "digits": [
+              3,
+              2
+            ],
+            "polynomial_ascending": [
+              12,
+              19,
+              1
+            ],
+            "shortest_word": "11111111132",
+            "tag": 10,
+            "zero_prefix_classes": 2509
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              1,
+              32
+            ],
+            "bell_sign": -1,
+            "digits": [
+              3,
+              3
+            ],
+            "polynomial_ascending": [
+              17,
+              19,
+              1
+            ],
+            "shortest_word": "11132",
+            "tag": 10,
+            "zero_prefix_classes": 2509
+          }
+        ]
+      },
+      "excluded_digits": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "lift_formula": "G_(u,v)=X^2+(4+5u)X+(2+5v), 0<=u,v<5",
+      "suffixes": {
+        "1231": [
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              9,
+              9,
+              8,
+              1,
+              32
+            ],
+            "bell_sign": -1,
+            "digits": [
+              0,
+              4
+            ],
+            "polynomial_ascending": [
+              22,
+              4,
+              1
+            ],
+            "shortest_word": "1111111231",
+            "tag": 4,
+            "zero_prefix_classes": 624
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              9,
+              8,
+              1,
+              32
+            ],
+            "bell_sign": 1,
+            "digits": [
+              1,
+              1
+            ],
+            "polynomial_ascending": [
+              7,
+              9,
+              1
+            ],
+            "shortest_word": "11111231",
+            "tag": 4,
+            "zero_prefix_classes": 624
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              9,
+              8,
+              1,
+              32
+            ],
+            "bell_sign": 1,
+            "digits": [
+              2,
+              3
+            ],
+            "polynomial_ascending": [
+              17,
+              14,
+              1
+            ],
+            "shortest_word": "11111111111231",
+            "tag": 4,
+            "zero_prefix_classes": 624
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              8,
+              1,
+              32
+            ],
+            "bell_sign": -1,
+            "digits": [
+              3,
+              0
+            ],
+            "polynomial_ascending": [
+              2,
+              19,
+              1
+            ],
+            "shortest_word": "111231",
+            "tag": 4,
+            "zero_prefix_classes": 624
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              8,
+              1,
+              32
+            ],
+            "bell_sign": -1,
+            "digits": [
+              4,
+              2
+            ],
+            "polynomial_ascending": [
+              12,
+              24,
+              1
+            ],
+            "shortest_word": "111111111231",
+            "tag": 4,
+            "zero_prefix_classes": 624
+          }
+        ],
+        "132": [
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              9,
+              1,
+              32
+            ],
+            "bell_sign": 1,
+            "digits": [
+              0,
+              0
+            ],
+            "polynomial_ascending": [
+              2,
+              4,
+              1
+            ],
+            "shortest_word": "1111111111132",
+            "tag": 10,
+            "zero_prefix_classes": 1248
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              9,
+              1,
+              32
+            ],
+            "bell_sign": 1,
+            "digits": [
+              0,
+              3
+            ],
+            "polynomial_ascending": [
+              17,
+              4,
+              1
+            ],
+            "shortest_word": "1111132",
+            "tag": 10,
+            "zero_prefix_classes": 1248
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              9,
+              9,
+              1,
+              32
+            ],
+            "bell_sign": -1,
+            "digits": [
+              2,
+              0
+            ],
+            "polynomial_ascending": [
+              2,
+              14,
+              1
+            ],
+            "shortest_word": "111111111111132",
+            "tag": 10,
+            "zero_prefix_classes": 1248
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              9,
+              9,
+              1,
+              32
+            ],
+            "bell_sign": -1,
+            "digits": [
+              2,
+              1
+            ],
+            "polynomial_ascending": [
+              7,
+              14,
+              1
+            ],
+            "shortest_word": "111111132",
+            "tag": 10,
+            "zero_prefix_classes": 1248
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              32
+            ],
+            "bell_sign": -1,
+            "digits": [
+              3,
+              2
+            ],
+            "polynomial_ascending": [
+              12,
+              19,
+              1
+            ],
+            "shortest_word": "11111111132",
+            "tag": 10,
+            "zero_prefix_classes": 1248
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              1,
+              32
+            ],
+            "bell_sign": -1,
+            "digits": [
+              3,
+              3
+            ],
+            "polynomial_ascending": [
+              17,
+              19,
+              1
+            ],
+            "shortest_word": "11132",
+            "tag": 10,
+            "zero_prefix_classes": 1248
+          }
+        ],
+        "2132": [
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              8,
+              8,
+              1,
+              32
+            ],
+            "bell_sign": -1,
+            "digits": [
+              0,
+              0
+            ],
+            "polynomial_ascending": [
+              2,
+              4,
+              1
+            ],
+            "shortest_word": "1111111112132",
+            "tag": 10,
+            "zero_prefix_classes": 624
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              8,
+              8,
+              1,
+              32
+            ],
+            "bell_sign": -1,
+            "digits": [
+              0,
+              3
+            ],
+            "polynomial_ascending": [
+              17,
+              4,
+              1
+            ],
+            "shortest_word": "1112132",
+            "tag": 10,
+            "zero_prefix_classes": 624
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              9,
+              8,
+              8,
+              1,
+              32
+            ],
+            "bell_sign": 1,
+            "digits": [
+              2,
+              0
+            ],
+            "polynomial_ascending": [
+              2,
+              14,
+              1
+            ],
+            "shortest_word": "111111111112132",
+            "tag": 10,
+            "zero_prefix_classes": 624
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              9,
+              8,
+              8,
+              1,
+              32
+            ],
+            "bell_sign": 1,
+            "digits": [
+              2,
+              1
+            ],
+            "polynomial_ascending": [
+              7,
+              14,
+              1
+            ],
+            "shortest_word": "111112132",
+            "tag": 10,
+            "zero_prefix_classes": 624
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              9,
+              9,
+              8,
+              8,
+              1,
+              32
+            ],
+            "bell_sign": -1,
+            "digits": [
+              3,
+              2
+            ],
+            "polynomial_ascending": [
+              12,
+              19,
+              1
+            ],
+            "shortest_word": "11111112132",
+            "tag": 10,
+            "zero_prefix_classes": 624
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              9,
+              9,
+              8,
+              8,
+              1,
+              32
+            ],
+            "bell_sign": -1,
+            "digits": [
+              3,
+              3
+            ],
+            "polynomial_ascending": [
+              17,
+              19,
+              1
+            ],
+            "shortest_word": "11111111111112132",
+            "tag": 10,
+            "zero_prefix_classes": 624
+          }
+        ],
+        "231": [
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              9,
+              9,
+              8,
+              1,
+              32
+            ],
+            "bell_sign": -1,
+            "digits": [
+              0,
+              4
+            ],
+            "polynomial_ascending": [
+              22,
+              4,
+              1
+            ],
+            "shortest_word": "1111111231",
+            "tag": 4,
+            "zero_prefix_classes": 1248
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              9,
+              8,
+              1,
+              32
+            ],
+            "bell_sign": 1,
+            "digits": [
+              1,
+              1
+            ],
+            "polynomial_ascending": [
+              7,
+              9,
+              1
+            ],
+            "shortest_word": "11111231",
+            "tag": 4,
+            "zero_prefix_classes": 1248
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              9,
+              8,
+              1,
+              32
+            ],
+            "bell_sign": 1,
+            "digits": [
+              2,
+              3
+            ],
+            "polynomial_ascending": [
+              17,
+              14,
+              1
+            ],
+            "shortest_word": "11111111111231",
+            "tag": 4,
+            "zero_prefix_classes": 1248
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              8,
+              1,
+              32
+            ],
+            "bell_sign": -1,
+            "digits": [
+              3,
+              0
+            ],
+            "polynomial_ascending": [
+              2,
+              19,
+              1
+            ],
+            "shortest_word": "111231",
+            "tag": 4,
+            "zero_prefix_classes": 1248
+          },
+          {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              8,
+              1,
+              32
+            ],
+            "bell_sign": -1,
+            "digits": [
+              4,
+              2
+            ],
+            "polynomial_ascending": [
+              12,
+              24,
+              1
+            ],
+            "shortest_word": "111111111231",
+            "tag": 4,
+            "zero_prefix_classes": 1248
+          }
+        ]
+      }
+    },
+    "scope": {
+      "analysis": "Restricted to the X^2+4X+2 branch and to native words under the pinned model.",
+      "book_validation": "Hosted CI only.",
+      "global_crossing": "The arithmetic type, nonempty finite attainment and strict finite overshoot at the global crossing remain open."
+    },
+    "transfer": {
+      "modulo_25": "Each monic lift dividing Q modulo 25 must occur in the appropriate terminal-row list and its word must hit a zero class. A simple factor g of Q modulo 5 has a unique monic lift. For repeated g the modulo-25 conclusion uses explicit lift divisibility.",
+      "modulo_5": "For a primitive minimal relation Q, any nonempty matching tie forces Q to divide H_W over Z[X], so if g divides Q modulo 5 the word must lie in the stated residual, including repeated g.",
+      "native_frames": {
+        "frame_edges": 36864,
+        "frames": 576,
+        "gates": 64,
+        "matching_frames_per_side_row_and_sign": 4,
+        "native_endpoint_witness_prefix": [
+          11,
+          16
+        ],
+        "other_frame_absolute_upper_bound": 2,
+        "reachable_subsets": 24,
+        "retained_row_counts": {
+          "1": 192,
+          "2": 192,
+          "3": 192
+        },
+        "subset_edges": 72,
+        "tags": 16
+      }
+    },
+    "variable": "X=(1-c)/2",
+    "verdict": "propose"
+  },
+  "log_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5cc25a0f5f2b708ec1/attempt-1/worker.stdout.log"
+}

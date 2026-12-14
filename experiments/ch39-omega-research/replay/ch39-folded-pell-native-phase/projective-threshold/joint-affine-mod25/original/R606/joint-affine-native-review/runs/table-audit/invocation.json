@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-IBS",
+    "audit.py"
+  ],
+  "cwd": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review",
+  "environment": {
+    "TMPDIR": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/tmp"
+  }
+}

@@ -1,0 +1,13 @@
+PellJointAffine.no_hit_at_successful_point consumes _private.D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryDyadicThreshold.0.D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryDyadicThreshold.no_hit_of_side_certificate from /tmp/ch39-8453-evidence/43990-mod25-unit-quotient.oMgxBYM4/bridge-objects/D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryDyadicThreshold.olean
+PellJointAffine.no_hit_at_successful_point consumes PellJointAffine.side_for_successful_point from /tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/JointAffine.olean
+D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryMod25Threshold.no_hit_at_mod25_root consumes _private.D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryDyadicThreshold.0.D5.S3.Quantum.AURICOmega.SheetBeat.PellLaboratoryDyadicThreshold.no_hit_of_side_certificate from /tmp/ch39-8453-evidence/43990-mod25-unit-quotient.oMgxBYM4/bridge-objects/D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryDyadicThreshold.olean
+PellJointAffine.side_for_successful_point (r : Residue)
+  (hr : r = 2 ∨ r = 7 ∨ r = 12 ∨ r = 17 ∨ r = 9 ∨ r = 14 ∨ r = 19 ∨ r = 24) : SideCertificate r
+PellJointAffine.no_hit_at_successful_point (r : Residue)
+  (hr : r = 2 ∨ r = 7 ∨ r = 12 ∨ r = 17 ∨ r = 9 ∨ r = 14 ∨ r = 19 ∨ r = 24) : ¬HasHitAtRoot r
+JointAffineReview.exact_side_domain (r : Residue) (h : ZMod.val r % 5 = 2 ∨ ZMod.val r % 5 = 4) :
+  SideCertificate r ↔ Certified r
+theorem JointAffineReview.old_condition_at_twelve : HasHitAtRoot 12 ↔ has_hit_at_mod25_root :=
+Iff.rfl
+'JointAffineReview.exact_side_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointAffineReview.old_consequence_from_joint' depends on axioms: [propext, Classical.choice, Quot.sound]

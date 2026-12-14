@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "all_workers_waited": true,
+  "interrupted": false,
+  "workers": [
+    {
+      "flight_id": "6b206dcf0732b36f40c0d5ba",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/native-run-root/6b206dcf0732b36f40c0d5ba/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/native-run-root/6b206dcf0732b36f40c0d5ba/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b206dcf92f66576f6e449f6",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/native-run-root/6b206dcf92f66576f6e449f6/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/native-run-root/6b206dcf92f66576f6e449f6/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b206dcf3ad3f2473a35b018",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/native-run-root/6b206dcf3ad3f2473a35b018/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/native-run-root/6b206dcf3ad3f2473a35b018/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b206dcf4e208bc42b9c714f",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/native-run-root/6b206dcf4e208bc42b9c714f/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/native-run-root/6b206dcf4e208bc42b9c714f/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b206dcf4f9076787e04d792",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/native-run-root/6b206dcf4f9076787e04d792/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/native-run-root/6b206dcf4f9076787e04d792/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b206dcf58d046452c0aa7d5",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/native-run-root/6b206dcf58d046452c0aa7d5/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/native-run-root/6b206dcf58d046452c0aa7d5/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b206dcf496f48930dd59e91",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/native-run-root/6b206dcf496f48930dd59e91/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/native-run-root/6b206dcf496f48930dd59e91/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b206dcff13283fd77f91ce6",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/native-run-root/6b206dcff13283fd77f91ce6/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/native-run-root/6b206dcff13283fd77f91ce6/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b206dcf0e3c60083ff45ced",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/native-run-root/6b206dcf0e3c60083ff45ced/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/native-run-root/6b206dcf0e3c60083ff45ced/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b206dcfd8bbb5c5c9879334",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/native-run-root/6b206dcfd8bbb5c5c9879334/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/native-run-root/6b206dcfd8bbb5c5c9879334/attempt-1/status.json",
+      "receipt_error": null
+    }
+  ],
+  "resolved_manifest": {
+    "schema_version": 1,
+    "workers": [
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/degree19-matched-lower",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/degree19-matched-lower/brief.md",
+        "stage": "thinking",
+        "flight_id": "6b206dcf0732b36f40c0d5ba",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/degree19-physical-mesh",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/degree19-physical-mesh/brief.md",
+        "stage": "thinking",
+        "flight_id": "6b206dcf92f66576f6e449f6",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/depth304-next-bound",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/depth304-next-bound/brief.md",
+        "stage": "implementation",
+        "flight_id": "6b206dcf3ad3f2473a35b018",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/actual180-review",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/actual180-review/brief.md",
+        "stage": "review",
+        "flight_id": "6b206dcf4e208bc42b9c714f",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/actual181",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/actual181/brief.md",
+        "stage": "implementation",
+        "flight_id": "6b206dcf4f9076787e04d792",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/brief.md",
+        "stage": "review",
+        "flight_id": "6b206dcf58d046452c0aa7d5",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/point-and-quadratic-split",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/point-and-quadratic-split/brief.md",
+        "stage": "thinking",
+        "flight_id": "6b206dcf496f48930dd59e91",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/periodic-loop-exclusion-review",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/periodic-loop-exclusion-review/brief.md",
+        "stage": "review",
+        "flight_id": "6b206dcff13283fd77f91ce6",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/long-period-alternative",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/long-period-alternative/brief.md",
+        "stage": "thinking",
+        "flight_id": "6b206dcf0e3c60083ff45ced",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/archive14-consumer",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/archive14-consumer/brief.md",
+        "stage": "review",
+        "flight_id": "6b206dcfd8bbb5c5c9879334",
+        "attempt": 1
+      }
+    ]
+  }
+}

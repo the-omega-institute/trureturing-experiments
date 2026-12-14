@@ -1,0 +1,11 @@
+experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/projective-threshold/README.md
+experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/projective-threshold/capped_exclusion.py
+experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/projective-threshold/larger-cap-certificate.json
+experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/projective-threshold/larger-cap-inputs.json
+experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/projective-threshold/larger-cap-proofs/quadratic_one.py
+experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/projective-threshold/larger-cap-proofs/quadratic_two.py
+experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/projective-threshold/larger-cap-proofs/rational.py
+experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/projective-threshold/larger-cap-residual-checks.json
+experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/projective-threshold/larger-cap.md
+experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/projective-threshold/larger_cap.py
+experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/projective-threshold/replay.py

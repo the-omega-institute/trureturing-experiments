@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/home/heca/.cache/trureturing-pinned-runtime/lean-4.35.0-linux/bin/lean",
+    "-o",
+    "JointAffine.olean",
+    "JointAffine.lean"
+  ],
+  "cwd": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review",
+  "environment": {
+    "TMPDIR": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/tmp",
+    "LEAN_PATH": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review:/tmp/ch39-8453-evidence/43990-mod25-unit-quotient.oMgxBYM4/bridge-objects:/home/heca/trureturing-ch39-dyadic-threshold-43990/.lake/build/lib/lean:/home/heca/trureturing-ch39-dyadic-threshold-43990/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/heca/trureturing-ch39-dyadic-threshold-43990/.lake/packages/Qq/.lake/build/lib/lean:/home/heca/trureturing-ch39-dyadic-threshold-43990/.lake/packages/aesop/.lake/build/lib/lean:/home/heca/trureturing-ch39-dyadic-threshold-43990/.lake/packages/batteries/.lake/build/lib/lean:/home/heca/trureturing-ch39-dyadic-threshold-43990/.lake/packages/importGraph/.lake/build/lib/lean:/home/heca/trureturing-ch39-dyadic-threshold-43990/.lake/packages/mathlib/.lake/build/lib/lean:/home/heca/trureturing-ch39-dyadic-threshold-43990/.lake/packages/plausible/.lake/build/lib/lean:/home/heca/trureturing-ch39-dyadic-threshold-43990/.lake/packages/proofwidgets/.lake/build/lib/lean"
+  }
+}

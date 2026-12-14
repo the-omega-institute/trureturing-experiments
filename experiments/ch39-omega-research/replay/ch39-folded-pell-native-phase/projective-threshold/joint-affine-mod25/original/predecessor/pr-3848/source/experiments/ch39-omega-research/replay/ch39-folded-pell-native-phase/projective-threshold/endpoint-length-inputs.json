@@ -1,0 +1,827 @@
+{
+  "issue": 8453,
+  "band_receipt_extracts": {
+    "r577": {
+      "source": "sshx-r577-cover-and-exact-roots.FKZ2oPlH/rooted-269-270-analysis/rooted-269-270.json",
+      "sha256": "3560de2267bf8b56028778fdd656c1aa6939e21f381162bf4a1eb2deda1b74aa",
+      "retention_c_closed": [
+        "25403090729307389495492689515641211355364348609789811428867817400712726748211/31250000000000000000000000000000000000000000000000000000000000000000000000000",
+        "8128989033378364638557660645005187633716591555313029563006915400296807/10000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "eta_closed": [
+        "1871010966621635361442339354994812366283408444686970436993084599703193/10000000000000000000000000000000000000000000000000000000000000000000000",
+        "5846909270692610504507310484358788644635651390210188571132182599287273251789/31250000000000000000000000000000000000000000000000000000000000000000000000000"
+      ]
+    },
+    "r578": {
+      "source": "sshx-r578-algebraic-and-rooted-frontier.X2Kgso0S/rooted-271-272-analysis/rooted-271-272.json",
+      "sha256": "4aefcf0f7d26155998ac1edfd1b707cdc5db0fbf8a995caa37fe1f0627033daf",
+      "retention_c_closed": [
+        "25403090729307389495492689515641211355364348609789811428867817400712726748211/31250000000000000000000000000000000000000000000000000000000000000000000000000",
+        "8128989033378364638557660645005187633716591555313029563006915400296807/10000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "eta_closed": [
+        "1871010966621635361442339354994812366283408444686970436993084599703193/10000000000000000000000000000000000000000000000000000000000000000000000",
+        "5846909270692610504507310484358788644635651390210188571132182599287273251789/31250000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "conditional_next_possible_nonempty_depth": 273
+    }
+  },
+  "r577_rational": {
+    "receipt": {
+      "source": "sshx-r577-cover-and-exact-roots.FKZ2oPlH/odd-prime-extension-example/replay.json",
+      "sha256": "2c4049ef0c71d9467881a5230c19c2cf3d9af7a2978e2fdf9fd55827cd8cc159"
+    },
+    "checker": {
+      "source": "sshx-r577-cover-and-exact-roots.FKZ2oPlH/odd-prime-extension-example/replay.py",
+      "sha256": "0fed2887fd6a5493150abbae100a918059e47087bf7e9399d9fd77aab3763980"
+    },
+    "proof": {
+      "source": "sshx-r577-cover-and-exact-roots.FKZ2oPlH/odd-prime-extension-example/proof.md",
+      "sha256": "c731453e1f6d3451c7827a259918555d41d313940cd955b10d71275af848f348"
+    },
+    "extract": {
+      "source_commit": "33b070763fe518b562f133e8d4abe9b2ea54f734",
+      "retention_closed": [
+        "25403090729307389495492689515641211355364348609789811428867817400712726748211/31250000000000000000000000000000000000000000000000000000000000000000000000000",
+        "8128989033378364638557660645005187633716591555313029563006915400296807/10000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "farey_parents": [
+        [
+          39950793155952305926871,
+          49146078303108459995757
+        ],
+        [
+          335292409607198601344382,
+          412465078044093335323363
+        ]
+      ],
+      "excluded_denominator_upper_inclusive": 2072878565285123825897958,
+      "excluded_fractions": [
+        {
+          "parent_coefficients": [
+            1,
+            1
+          ],
+          "numerator": 375243202763150907271253,
+          "denominator": 461611156347201795319120,
+          "excluding_prime": 375511,
+          "gcd_with_R575_product": 1
+        },
+        {
+          "parent_coefficients": [
+            2,
+            1
+          ],
+          "numerator": 415193995919103213198124,
+          "denominator": 510757234650310255314877,
+          "excluding_prime": 113,
+          "gcd_with_R575_product": 1
+        },
+        {
+          "parent_coefficients": [
+            3,
+            1
+          ],
+          "numerator": 455144789075055519124995,
+          "denominator": 559903312953418715310634,
+          "excluding_prime": 5,
+          "gcd_with_R575_product": 5
+        },
+        {
+          "parent_coefficients": [
+            4,
+            1
+          ],
+          "numerator": 495095582231007825051866,
+          "denominator": 609049391256527175306391,
+          "excluding_prime": 5892839,
+          "gcd_with_R575_product": 1
+        },
+        {
+          "parent_coefficients": [
+            5,
+            1
+          ],
+          "numerator": 535046375386960130978737,
+          "denominator": 658195469559635635302148,
+          "excluding_prime": 463,
+          "gcd_with_R575_product": 1
+        },
+        {
+          "parent_coefficients": [
+            6,
+            1
+          ],
+          "numerator": 574997168542912436905608,
+          "denominator": 707341547862744095297905,
+          "excluding_prime": 1930090659466259959,
+          "gcd_with_R575_product": 1
+        },
+        {
+          "parent_coefficients": [
+            7,
+            1
+          ],
+          "numerator": 614947961698864742832479,
+          "denominator": 756487626165852555293662,
+          "excluding_prime": 592484533,
+          "gcd_with_R575_product": 1
+        },
+        {
+          "parent_coefficients": [
+            3,
+            2
+          ],
+          "numerator": 790437198682254120469377,
+          "denominator": 972368390997512050633997,
+          "excluding_prime": 4099,
+          "gcd_with_R575_product": 1
+        },
+        {
+          "parent_coefficients": [
+            5,
+            2
+          ],
+          "numerator": 870338784994158732323119,
+          "denominator": 1070660547603728970625511,
+          "excluding_prime": 870338784994158732323119,
+          "gcd_with_R575_product": 1
+        },
+        {
+          "parent_coefficients": [
+            7,
+            2
+          ],
+          "numerator": 950240371306063344176861,
+          "denominator": 1168952704209945890617025,
+          "excluding_prime": 5080241,
+          "gcd_with_R575_product": 1
+        },
+        {
+          "parent_coefficients": [
+            9,
+            2
+          ],
+          "numerator": 1030141957617967956030603,
+          "denominator": 1267244860816162810608539,
+          "excluding_prime": 1459151454089052569,
+          "gcd_with_R575_product": 1
+        },
+        {
+          "parent_coefficients": [
+            11,
+            2
+          ],
+          "numerator": 1110043543929872567884345,
+          "denominator": 1365537017422379730600053,
+          "excluding_prime": 5,
+          "gcd_with_R575_product": 155
+        },
+        {
+          "parent_coefficients": [
+            4,
+            3
+          ],
+          "numerator": 1165680401445405027740630,
+          "denominator": 1433979547344713845953117,
+          "excluding_prime": 5,
+          "gcd_with_R575_product": 5
+        },
+        {
+          "parent_coefficients": [
+            13,
+            2
+          ],
+          "numerator": 1189945130241777179738087,
+          "denominator": 1463829174028596650591567,
+          "excluding_prime": 1973,
+          "gcd_with_R575_product": 1
+        },
+        {
+          "parent_coefficients": [
+            5,
+            3
+          ],
+          "numerator": 1205631194601357333667501,
+          "denominator": 1483125625647822305948874,
+          "excluding_prime": 53,
+          "gcd_with_R575_product": 1
+        },
+        {
+          "parent_coefficients": [
+            7,
+            3
+          ],
+          "numerator": 1285532780913261945521243,
+          "denominator": 1581417782254039225940388,
+          "excluding_prime": 1459,
+          "gcd_with_R575_product": 1
+        },
+        {
+          "parent_coefficients": [
+            8,
+            3
+          ],
+          "numerator": 1325483574069214251448114,
+          "denominator": 1630563860557147685936145,
+          "excluding_prime": 37,
+          "gcd_with_R575_product": 1
+        },
+        {
+          "parent_coefficients": [
+            10,
+            3
+          ],
+          "numerator": 1405385160381118863301856,
+          "denominator": 1728856017163364605927659,
+          "excluding_prime": 40875440367953,
+          "gcd_with_R575_product": 1
+        },
+        {
+          "parent_coefficients": [
+            11,
+            3
+          ],
+          "numerator": 1445335953537071169228727,
+          "denominator": 1778002095466473065923416,
+          "excluding_prime": 317,
+          "gcd_with_R575_product": 1
+        },
+        {
+          "parent_coefficients": [
+            13,
+            3
+          ],
+          "numerator": 1525237539848975781082469,
+          "denominator": 1876294252072689985914930,
+          "excluding_prime": 127,
+          "gcd_with_R575_product": 1
+        },
+        {
+          "parent_coefficients": [
+            5,
+            4
+          ],
+          "numerator": 1540923604208555935011883,
+          "denominator": 1895590703691915641272237,
+          "excluding_prime": 1540923604208555935011883,
+          "gcd_with_R575_product": 1
+        },
+        {
+          "parent_coefficients": [
+            14,
+            3
+          ],
+          "numerator": 1565188333004928087009340,
+          "denominator": 1925440330375798445910687,
+          "excluding_prime": 5,
+          "gcd_with_R575_product": 145
+        },
+        {
+          "parent_coefficients": [
+            7,
+            4
+          ],
+          "numerator": 1620825190520460546865625,
+          "denominator": 1993882860298132561263751,
+          "excluding_prime": 5,
+          "gcd_with_R575_product": 5
+        },
+        {
+          "parent_coefficients": [
+            16,
+            3
+          ],
+          "numerator": 1645089919316832698863082,
+          "denominator": 2023732486982015365902201,
+          "excluding_prime": 94781,
+          "gcd_with_R575_product": 1
+        },
+        {
+          "parent_coefficients": [
+            17,
+            3
+          ],
+          "numerator": 1685040712472785004789953,
+          "denominator": 2072878565285123825897958,
+          "excluding_prime": 8764795566591513203,
+          "gcd_with_R575_product": 1
+        }
+      ],
+      "prime_checks": {
+        "5": {
+          "method": "complete squaring orbits",
+          "orbits": {
+            "16": {
+              "distinct_residues": 1,
+              "repeat_residue": 1
+            },
+            "81": {
+              "distinct_residues": 1,
+              "repeat_residue": 1
+            }
+          }
+        },
+        "13": {
+          "method": "complete squaring orbits",
+          "orbits": {
+            "16": {
+              "distinct_residues": 2,
+              "repeat_residue": 3
+            },
+            "81": {
+              "distinct_residues": 2,
+              "repeat_residue": 3
+            }
+          }
+        },
+        "29": {
+          "method": "complete squaring orbits",
+          "orbits": {
+            "16": {
+              "distinct_residues": 3,
+              "repeat_residue": 16
+            },
+            "81": {
+              "distinct_residues": 3,
+              "repeat_residue": 23
+            }
+          }
+        },
+        "31": {
+          "method": "complete squaring orbits",
+          "orbits": {
+            "16": {
+              "distinct_residues": 4,
+              "repeat_residue": 16
+            },
+            "81": {
+              "distinct_residues": 4,
+              "repeat_residue": 19
+            }
+          }
+        },
+        "37": {
+          "method": "complete squaring orbits",
+          "orbits": {
+            "16": {
+              "distinct_residues": 6,
+              "repeat_residue": 16
+            },
+            "81": {
+              "distinct_residues": 6,
+              "repeat_residue": 7
+            }
+          }
+        },
+        "53": {
+          "method": "complete squaring orbits",
+          "orbits": {
+            "16": {
+              "distinct_residues": 12,
+              "repeat_residue": 16
+            },
+            "81": {
+              "distinct_residues": 12,
+              "repeat_residue": 28
+            }
+          }
+        },
+        "113": {
+          "method": "complete squaring orbits",
+          "orbits": {
+            "16": {
+              "distinct_residues": 3,
+              "repeat_residue": 16
+            },
+            "81": {
+              "distinct_residues": 5,
+              "repeat_residue": 49
+            }
+          }
+        },
+        "127": {
+          "method": "complete squaring orbits",
+          "orbits": {
+            "16": {
+              "distinct_residues": 3,
+              "repeat_residue": 16
+            },
+            "81": {
+              "distinct_residues": 6,
+              "repeat_residue": 81
+            }
+          }
+        },
+        "317": {
+          "method": "complete squaring orbits",
+          "orbits": {
+            "16": {
+              "distinct_residues": 39,
+              "repeat_residue": 16
+            },
+            "81": {
+              "distinct_residues": 39,
+              "repeat_residue": 81
+            }
+          }
+        },
+        "463": {
+          "method": "complete squaring orbits",
+          "orbits": {
+            "16": {
+              "distinct_residues": 30,
+              "repeat_residue": 16
+            },
+            "81": {
+              "distinct_residues": 30,
+              "repeat_residue": 81
+            }
+          }
+        },
+        "1459": {
+          "method": "complete squaring orbits",
+          "orbits": {
+            "16": {
+              "distinct_residues": 162,
+              "repeat_residue": 16
+            },
+            "81": {
+              "distinct_residues": 486,
+              "repeat_residue": 81
+            }
+          }
+        },
+        "1973": {
+          "method": "complete squaring orbits",
+          "orbits": {
+            "16": {
+              "distinct_residues": 56,
+              "repeat_residue": 16
+            },
+            "81": {
+              "distinct_residues": 56,
+              "repeat_residue": 81
+            }
+          }
+        },
+        "4099": {
+          "method": "complete squaring orbits",
+          "orbits": {
+            "16": {
+              "distinct_residues": 22,
+              "repeat_residue": 16
+            },
+            "81": {
+              "distinct_residues": 22,
+              "repeat_residue": 81
+            }
+          }
+        },
+        "94781": {
+          "trace_exponent": 4,
+          "trace_base_powers": [
+            65536,
+            16147
+          ],
+          "method": "subgroup membership",
+          "exponent": 23695,
+          "target_power": 94780
+        },
+        "375511": {
+          "trace_exponent": 2,
+          "trace_base_powers": [
+            256,
+            6561
+          ],
+          "method": "subgroup membership",
+          "exponent": 187755,
+          "target_power": 375510
+        },
+        "5080241": {
+          "trace_exponent": 16,
+          "trace_base_powers": [
+            4531193,
+            2588065
+          ],
+          "method": "subgroup membership",
+          "exponent": 1270060,
+          "target_power": 2958900
+        },
+        "5892839": {
+          "trace_exponent": 2,
+          "trace_base_powers": [
+            256,
+            6561
+          ],
+          "method": "subgroup membership",
+          "exponent": 2946419,
+          "target_power": 5892838
+        },
+        "592484533": {
+          "trace_exponent": 4,
+          "trace_base_powers": [
+            65536,
+            43046721
+          ],
+          "method": "subgroup membership",
+          "exponent": 148121133,
+          "target_power": 592484532
+        },
+        "40875440367953": {
+          "trace_exponent": 16,
+          "trace_base_powers": [
+            25714615674293,
+            35086101289012
+          ],
+          "method": "subgroup membership",
+          "exponent": 10218860091988,
+          "target_power": 40875440367952
+        },
+        "1459151454089052569": {
+          "trace_exponent": 8,
+          "trace_base_powers": [
+            4294967296,
+            1853020188851841
+          ],
+          "method": "subgroup membership",
+          "exponent": 364787863522263142,
+          "target_power": 1459151454089052568
+        },
+        "1930090659466259959": {
+          "trace_exponent": 2,
+          "trace_base_powers": [
+            256,
+            6561
+          ],
+          "method": "subgroup membership",
+          "exponent": 965045329733129979,
+          "target_power": 1930090659466259958
+        },
+        "8764795566591513203": {
+          "trace_exponent": 2,
+          "trace_base_powers": [
+            256,
+            6561
+          ],
+          "method": "projection to a subgroup of prime order",
+          "projection_exponent": 2584361,
+          "projected_order": 1695737469841,
+          "target_projection": 304096232643692957,
+          "target_logs_in_projected_bases": [
+            825820070204,
+            1002914878968
+          ],
+          "subgroup_exponent": 3686385804,
+          "log_power_residues_for_each_sign": [
+            [
+              1097507293363,
+              1097507293363
+            ],
+            [
+              310708075985,
+              310708075985
+            ]
+          ]
+        },
+        "870338784994158732323119": {
+          "trace_exponent": 2,
+          "trace_base_powers": [
+            256,
+            6561
+          ],
+          "method": "subgroup membership",
+          "exponent": 290112928331386244107706,
+          "target_power": 616620518730648273580858
+        },
+        "1540923604208555935011883": {
+          "trace_exponent": 2,
+          "trace_base_powers": [
+            256,
+            6561
+          ],
+          "method": "subgroup membership",
+          "exponent": 770461802104277967505941,
+          "target_power": 1540923604208555935011882
+        }
+      }
+    },
+    "pocklington_base_two_certificates": {
+      "1109021": [
+        [
+          71,
+          2
+        ]
+      ],
+      "1617137": [
+        [
+          1907,
+          1
+        ]
+      ],
+      "3408409": [
+        [
+          47339,
+          1
+        ]
+      ],
+      "4937371": [
+        [
+          5309,
+          1
+        ]
+      ],
+      "5080241": [
+        [
+          251,
+          1
+        ],
+        [
+          23,
+          1
+        ]
+      ],
+      "5892839": [
+        [
+          383,
+          1
+        ],
+        [
+          157,
+          1
+        ]
+      ],
+      "40273777": [
+        [
+          279679,
+          1
+        ]
+      ],
+      "42951463": [
+        [
+          70877,
+          1
+        ]
+      ],
+      "49373711": [
+        [
+          4937371,
+          1
+        ]
+      ],
+      "274913291": [
+        [
+          1617137,
+          1
+        ]
+      ],
+      "592484533": [
+        [
+          49373711,
+          1
+        ]
+      ],
+      "15635593157": [
+        [
+          228097,
+          1
+        ]
+      ],
+      "26941502519": [
+        [
+          274913291,
+          1
+        ]
+      ],
+      "94374048271": [
+        [
+          108637,
+          1
+        ],
+        [
+          1259,
+          1
+        ]
+      ],
+      "1695737469841": [
+        [
+          1109021,
+          1
+        ],
+        [
+          277,
+          1
+        ]
+      ],
+      "40875440367953": [
+        [
+          3408409,
+          1
+        ],
+        [
+          17431,
+          1
+        ]
+      ],
+      "359802069678636209": [
+        [
+          42951463,
+          1
+        ],
+        [
+          40273777,
+          1
+        ]
+      ],
+      "1459151454089052569": [
+        [
+          15635593157,
+          1
+        ]
+      ],
+      "1930090659466259959": [
+        [
+          94374048271,
+          1
+        ]
+      ],
+      "8764795566591513203": [
+        [
+          1695737469841,
+          1
+        ]
+      ],
+      "870338784994158732323119": [
+        [
+          26941502519,
+          1
+        ],
+        [
+          22501,
+          1
+        ]
+      ],
+      "1540923604208555935011883": [
+        [
+          359802069678636209,
+          1
+        ]
+      ]
+    }
+  },
+  "r577_small_prime_audit": {
+    "receipt": {
+      "source": "sshx-r577-cover-and-exact-roots.FKZ2oPlH/all-prime-criterion-audit/independent-replay.json",
+      "sha256": "6126b3be93aef9a320bd7ac8dd92036bfd38a7985c1946595605fa77a523de82"
+    },
+    "maximum_prime": 10000,
+    "excluding_primes_count": 1028,
+    "sorted_excluding_primes_compact_json_sha256": "7a628b059fbf2876b9672e2cdced852cbb63e073c37f283d90362e0f45d1e7e7"
+  },
+  "r579_original": {
+    "proof": {
+      "source": "sshx-r579-endpoints-and-quadratic-height.HQdogYH6/endpoint-congruence-length-bound/proof.md",
+      "sha256": "5c81db45693963bd212ba1f45061747f68559a6b19c87a4370284a7cdcbe8cd5"
+    },
+    "checker": {
+      "source": "sshx-r579-endpoints-and-quadratic-height.HQdogYH6/endpoint-congruence-length-bound/replay.py",
+      "sha256": "a0761452995237698839fa767b4ae3076b0729af99007dd7dbb18a900f28fec6"
+    },
+    "receipt": {
+      "source": "sshx-r579-endpoints-and-quadratic-height.HQdogYH6/endpoint-congruence-length-bound/replay.json",
+      "sha256": "b7bd3301dc0cec3db52f667730f7f65287588aec80733c5f3dc4855936e2c94c"
+    },
+    "original_sha256": {
+      "8453-endpoint-congruence-root.yJp2AyGc/proof.md": "ea8247025d6aefb57b7b72b7e7d3aa0ea3895c6a5d67e9c4c7459c077c33b3ed",
+      "8453-endpoint-congruence-root.yJp2AyGc/matching.stdout": "02d368fa631891c28d202d4be97b8cbc30b3f6c8443521215f2c97754ce63e23",
+      "sshx-r577-cover-and-exact-roots.FKZ2oPlH/odd-prime-extension-example/replay.json": "2c4049ef0c71d9467881a5230c19c2cf3d9af7a2978e2fdf9fd55827cd8cc159",
+      "sshx-r578-algebraic-and-rooted-frontier.X2Kgso0S/algebraic-root-next-obstruction/quadratic-certificate.json": "2dadd12b934a45d59df79f1673adc368773923246ad129069466ea708fe6cea6",
+      "sshx-r577-cover-and-exact-roots.FKZ2oPlH/all-prime-criterion-audit/independent-replay.json": "6126b3be93aef9a320bd7ac8dd92036bfd38a7985c1946595605fa77a523de82",
+      "sshx-r578-algebraic-and-rooted-frontier.X2Kgso0S/rooted-271-272-analysis/rooted-271-272.json": "4aefcf0f7d26155998ac1edfd1b707cdc5db0fbf8a995caa37fe1f0627033daf"
+    }
+  },
+  "r580_independent_approval": {
+    "verdict": "approve",
+    "review": {
+      "source": "sshx-r580-length-and-asymptotic-frontier.F1rdP6s5/length-congruence-independent/review.md",
+      "sha256": "8288160e63fddde1dad1c2a750018c1b5135291075973b0c9533cf286253957b"
+    },
+    "checker": {
+      "source": "sshx-r580-length-and-asymptotic-frontier.F1rdP6s5/length-congruence-independent/audit.py",
+      "sha256": "c6f8b7746fe87d91981d9c4c7a31b38d211a3996c3d3d8e0547a34c3b85af068"
+    },
+    "constant_term_checker": {
+      "source": "sshx-r580-length-and-asymptotic-frontier.F1rdP6s5/length-congruence-independent/constant_term.py",
+      "sha256": "8558587539b3e9ceda60ec723c30f7a879f46e015b6e6a9872dd92d965fb07f9"
+    },
+    "endpoint_checker": {
+      "source": "sshx-r580-length-and-asymptotic-frontier.F1rdP6s5/length-congruence-independent/endpoint.py",
+      "sha256": "6f2e835846d3c8480b568165dea68bebed26512f68654b4186c91bb05124218c"
+    },
+    "receipt": {
+      "source": "sshx-r580-length-and-asymptotic-frontier.F1rdP6s5/length-congruence-independent/independent-replay.json",
+      "sha256": "b9767e4e4e8a854b26d9188be887905dcdcd7f291d6a89411bae781b8b698e73"
+    }
+  }
+}

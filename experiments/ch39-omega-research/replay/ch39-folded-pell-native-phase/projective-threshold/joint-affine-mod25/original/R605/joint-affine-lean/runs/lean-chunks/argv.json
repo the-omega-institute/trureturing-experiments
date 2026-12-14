@@ -1,0 +1,1 @@
+["bash", "check_lean.sh", "-o", "JointAffineChunks.olean", "JointAffine.lean"]

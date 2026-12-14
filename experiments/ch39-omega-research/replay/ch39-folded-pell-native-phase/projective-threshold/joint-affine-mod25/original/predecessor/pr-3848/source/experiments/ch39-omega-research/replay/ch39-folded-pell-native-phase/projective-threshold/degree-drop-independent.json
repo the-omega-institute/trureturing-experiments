@@ -1,0 +1,131 @@
+{
+  "candidates": {
+    "quadratic": {
+      "cap": 20000000000000000,
+      "leading_obstructions": {
+        "factor_outside_allowed_primes": 35,
+        "repeated_terminal_prime": 2
+      },
+      "minimum_length_if_hit": 8993896728390,
+      "prior_row_counts": {
+        "conjugate_excluded": 7,
+        "conjugate_excluded prime valuation_above": 2,
+        "conjugate_excluded uniform_excluding_prime": 12,
+        "lengths": 37,
+        "prime valuation_above": 6,
+        "uniform_excluding_prime": 106
+      },
+      "remaining": 0
+    },
+    "rational": {
+      "cap": 4145757130570247651795916,
+      "leading_obstructions": {
+        "factor_outside_allowed_primes": 29
+      },
+      "minimum_length_if_hit": 498239397201043227488,
+      "prior_row_counts": {
+        "lengths": 29,
+        "prime valuation_above": 4,
+        "uniform_excluding_prime": 62
+      },
+      "remaining": 0
+    }
+  },
+  "input_sha256": {
+    "leading": "c65e1e5dd63e7997a1d5be85a74d39def385b065c78e3e5de1ebea2247c19969",
+    "length": "b7bd3301dc0cec3db52f667730f7f65287588aec80733c5f3dc4855936e2c94c",
+    "length_independent": "b9767e4e4e8a854b26d9188be887905dcdcd7f291d6a89411bae781b8b698e73",
+    "root": "b2c0259e9dd98c6fd0a6322d381330b6b8f2ebbeb308d5dbced26d50544ffc16"
+  },
+  "leading": {
+    "allowed_primes": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      43,
+      53,
+      67,
+      73,
+      79,
+      131,
+      139,
+      179,
+      181,
+      193,
+      199,
+      229,
+      281,
+      331,
+      337,
+      379,
+      419,
+      479,
+      487,
+      499,
+      587,
+      599,
+      863,
+      997,
+      3389,
+      4567,
+      6967,
+      10567,
+      13367
+    ],
+    "drop_transitions": 896,
+    "gates_per_state": 64,
+    "states": 100,
+    "terminal_lcm_factors_for_either_sign": {
+      "2": 3,
+      "3": 2,
+      "7": 1,
+      "11": 1,
+      "13": 1,
+      "17": 1,
+      "19": 1,
+      "23": 1,
+      "29": 1,
+      "43": 1,
+      "53": 1,
+      "67": 1,
+      "73": 1,
+      "79": 1,
+      "131": 1,
+      "139": 1,
+      "179": 1,
+      "181": 1,
+      "193": 1,
+      "199": 1,
+      "229": 1,
+      "281": 1,
+      "331": 1,
+      "337": 1,
+      "379": 1,
+      "419": 1,
+      "479": 1,
+      "487": 1,
+      "499": 1,
+      "587": 1,
+      "599": 1,
+      "863": 1,
+      "997": 1,
+      "3389": 1,
+      "4567": 1,
+      "6967": 1,
+      "10567": 1,
+      "13367": 1
+    }
+  },
+  "retention_closed": [
+    "25403090729307389495492689515641211355364348609789811428867817400712726748211/31250000000000000000000000000000000000000000000000000000000000000000000000000",
+    "8128989033378364638557660645005187633716591555313029563006915400296807/10000000000000000000000000000000000000000000000000000000000000000000000"
+  ],
+  "source_commit": "33b070763fe518b562f133e8d4abe9b2ea54f734"
+}

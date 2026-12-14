@@ -1,0 +1,190 @@
+{
+  "conclusion": {
+    "verdict": "propose",
+    "issue": "trureturing-books #8453",
+    "summary": "Kernel-checked joint affine certificates exclude every arbitrary-prefix side comparison zero at eight residues modulo 25. The native consumer excludes the exact finite squared Bell threshold under the stated primitive-polynomial point-root hypotheses.",
+    "work_target": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/joint-affine-lean",
+    "classes": [
+      {
+        "base": 2,
+        "successful_digits": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "successful_points": [
+          2,
+          7,
+          12,
+          17
+        ],
+        "joint_states": 285,
+        "joint_edges": 855,
+        "projection_counts": {
+          "2": 285,
+          "7": 285,
+          "12": 221,
+          "17": 285,
+          "22": 189
+        },
+        "exception": {
+          "residue": 22,
+          "shortest_chronological_word": [
+            3,
+            1
+          ],
+          "raw_final_state": [
+            14,
+            9,
+            5,
+            11,
+            16
+          ],
+          "read_mod25": 0
+        }
+      },
+      {
+        "base": 4,
+        "successful_digits": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "successful_points": [
+          9,
+          14,
+          19,
+          24
+        ],
+        "joint_states": 313,
+        "joint_edges": 939,
+        "projection_counts": {
+          "4": 193,
+          "9": 313,
+          "14": 313,
+          "19": 313,
+          "24": 313
+        },
+        "exception": {
+          "residue": 4,
+          "shortest_chronological_word": [
+            3,
+            1
+          ],
+          "raw_final_state": [
+            16,
+            11,
+            10,
+            9,
+            14
+          ],
+          "read_mod25": 0
+        }
+      }
+    ],
+    "normalization": "A residue is a unit exactly when it is nonzero modulo 5. The first unit coordinate has the same position in every lift. Lean verifies the affine product and inverse identities and certifies the unit factor and scaled successor on every edge at all five digits. Homogeneity and linearity propagate the result to arbitrary prefixes.",
+    "table_representation": {
+      "row_bits": 67,
+      "rows_per_chunk": 16,
+      "chunks_by_base": {
+        "2": 18,
+        "4": 20
+      },
+      "fields": "Five 5-bit base coordinates, five 3-bit slopes divided by 5, and three 9-bit successor indices. The checker recomputes the pivot factor."
+    },
+    "theorems": [
+      "PellJointAffine.side_for_successful_point",
+      "PellJointAffine.exceptions_word_31",
+      "PellJointAffine.no_hit_at_successful_point"
+    ],
+    "scope": {
+      "finite_threshold": "Fixed Pell seed, Bell reader, 64-gate alphabet and one shared real retention in [0,1]. The nonempty addressed word uses a real point (1-c)/2 annihilated by a primitive integral polynomial irreducible over the rationals. That polynomial has a root at a certified residue modulo 25.",
+      "open": [
+        "Real equality at the exceptional residues",
+        "Global crossing and its arithmetic type",
+        "Finite attainment or strict overshoot at the global crossing"
+      ],
+      "books_verification": "Hosted CI only"
+    },
+    "artifacts": {
+      "certificate_ref": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/joint-affine-lean/JointAffine.lean",
+      "native_transfer_ref": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/joint-affine-lean/NativeConsumer.lean",
+      "proof_ref": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/joint-affine-lean/PROOF.md",
+      "original_input_manifest_ref": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/joint-affine-lean/inputs/manifest.json",
+      "original_root_report_ref": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/joint-affine-lean/inputs/root/affine-residue-closure.original.json",
+      "exact_root_replay_ref": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/joint-affine-lean/runs/root",
+      "independent_replay_ref": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/joint-affine-lean/runs/replay-chunks",
+      "lean_receipt_ref": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/joint-affine-lean/runs/lean-chunks",
+      "native_transfer_receipt_ref": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/joint-affine-lean/runs/consumer-chunks",
+      "hashes": {
+        "JointAffine.lean": {
+          "bytes": 19549,
+          "sha256": "5f11ecdfba87cfe920362b69c6770028fe33ae4908a8a07eced6ffbef7d8cb33"
+        },
+        "NativeConsumer.lean": {
+          "bytes": 1332,
+          "sha256": "fd928b8ef329d57b5f21032966be4a3f704ecd6c475ae194c8286fcaf83a2e9e"
+        },
+        "PROOF.md": {
+          "bytes": 5423,
+          "sha256": "d7086f232ee278418abd222796581c7d41b5084b5b63b6b651434c6c98de6acf"
+        },
+        "replay.py": {
+          "bytes": 6684,
+          "sha256": "4c581af9122a2688c3aa83ba4f49613e4be379ef2ac70cd6bf2e857ee7061df8"
+        },
+        "inputs/manifest.json": {
+          "bytes": 31771,
+          "sha256": "1bdc517bfd2688fcbca59a6716799a9c8af11cb1a510317448b94a4910972306"
+        },
+        "runs/lean-chunks/stdout": {
+          "bytes": 346,
+          "sha256": "d6a9c156db464eb95f8fd839fdd3a0d49712e2bd15223478cd3ddb8432078953"
+        },
+        "runs/consumer-chunks/stdout": {
+          "bytes": 104,
+          "sha256": "db43b1163b90f71275ccf434a7f45f630587e2deaedea84895dd36024952525f"
+        },
+        "runs/replay-chunks/stdout": {
+          "bytes": 2865,
+          "sha256": "f96ee03f7d0204cef87b4a97f1504e7875ff4f8e60eb9be75cbc4c4bf3022551"
+        },
+        "runs/lean-first/stdout": {
+          "bytes": 1536,
+          "sha256": "2011a69bd3e9899212d0adf6111f40bc8cc2839d15ce222af3a607b6c76812a5"
+        },
+        "JointAffine.olean": {
+          "bytes": 1754928,
+          "sha256": "f1745046d6722c781ab4d60836b0d5543d296f10d582e6ca855f6f96acce391a"
+        }
+      }
+    },
+    "verification": {
+      "lean": "4.35.0",
+      "kernel_checked": true,
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "root_replay_byte_identical": true,
+      "independently_traversed_raw_points": 10,
+      "exact_snapshots_verified": 108
+    },
+    "retained_failures": [
+      {
+        "exit": 1,
+        "cause": "The first Lean attempt hit the recursion depth limit on the unchunked literals. Raising the limit verified the original representation before the checked 16-row chunk encoding.",
+        "receipt_ref": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/joint-affine-lean/runs/lean-first",
+        "source_ref": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/joint-affine-lean/runs/first-proof.lean"
+      },
+      {
+        "receipt_ref": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/joint-affine-lean/inputs/manifest.json",
+        "cause": "The root and relevant R603 and R604 failures are preserved in the byte-exact snapshot manifest with their original status and streams."
+      }
+    ]
+  },
+  "log_ref": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/native-run-root/6b206a2ff5803cda17b55140/attempt-1/worker.stdout.log"
+}
