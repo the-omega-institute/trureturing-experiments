@@ -36,6 +36,8 @@ Hurwitz 壳自同构的本征相位精确分布在八次和十二次单位根。
 
 三个相同二能级因子采用同一个有限四元数群时，对易子为 $\mathbb C\oplus M_2(\mathbb C)$ 恰对应二元八面体和二元二十面体两种情况。复算从旋转极点计数得到精确特征标平均。[有限对角门群](replay/ch39-finite-diagonal-gates.md)
 
+在 $2\times4$ 分解的指定阶 24 非对角分支中，投影像在逐因子酉共轭下唯一，群为 $C_3\rtimes D_8$。标量子群为 $\{I,-I\}$ 的通常提升有四个共轭类，复算以旋转普通迹的平方和反射提升的平方加以区分。[非对角共同门](replay/ch39-nondiagonal-order24.md)
+
 在标定的 $A,B,S=(0,32,16)$ 切口，等权三标签的 trine Kraus 构造实现两个阶段各自的重置和配对载荷的指定 Choi 核（秩为 15）以及 $153/328$ 的单态回返。配对载荷的 Choi 矩阵与标定目标相差 39 项。 [精确构造及差额复算](replay/ch39-coherent-spectator-recoding/uniform-trine-kraus-lift.md)
 
 在同一标定切口，R457 对两个编码列对作跨标签旋转并重解解码器 Gram 矩阵。该构造在保留两段重置和指定核的同时，使 Bell-3 输入块的平方误差较固定块下界降低超过 $3/500000$，使完整载荷平方误差较特定 R456 点降低超过 $19971/10^9$。完整三标签可行性仍待确定。 [精确构造与复算](replay/ch39-coherent-spectator-recoding/trine-cross-label-rotation.md)
