@@ -58,3 +58,10 @@ portable replay checks the finite words and their outward score enclosures.
 The least scaled length at the optimal quadratic coefficient depends on the
 limiting fractional phase. The [native witness replay](phase-envelope/README.md)
 checks both parity choices and the finite histories used in the phase analysis.
+
+## Exact finite Pell threshold
+
+The projective recurrence gives a nonzero integer polynomial for each
+nonempty word's equality at squared score 196/25. The replay verifies four
+prime restrictions on any root's minimal polynomial.
+[Derivation and exact replay](projective-threshold/README.md)
