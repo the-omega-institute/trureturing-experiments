@@ -1,0 +1,162 @@
+{
+  "conclusion": {
+    "artifacts": {
+      "audit": "/tmp/ch39-8453-evidence/sshx-r546-physical-closure-and-sharper-bound.yxuCor1a/strict-119-port-audit/AUDIT.md",
+      "independent_checker": "/tmp/ch39-8453-evidence/sshx-r546-physical-closure-and-sharper-bound.yxuCor1a/strict-119-port-audit/audit.py",
+      "independent_report": "/tmp/ch39-8453-evidence/sshx-r546-physical-closure-and-sharper-bound.yxuCor1a/strict-119-port-audit/independent-audit.json",
+      "inherited_comparison": "/tmp/ch39-8453-evidence/sshx-r546-physical-closure-and-sharper-bound.yxuCor1a/strict-119-port-audit/inherited-comparison.json",
+      "portable_output": "/tmp/ch39-8453-evidence/sshx-r546-physical-closure-and-sharper-bound.yxuCor1a/strict-119-port-audit/relocated case/report work/depth-119.json"
+    },
+    "depth119": {
+      "archive_backward_root_boxes": 50,
+      "archive_backward_seed_gap_numerator_e35": 486437626250097177331241306197673,
+      "closed_strength_bracket": [
+        "1871010966621635361442339354994812366283408444686970436993084599703193/10000000000000000000000000000000000000000000000000000000000000000000000",
+        "5846909270692610504507310484358788644635651390210188571132182599287273251789/31250000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "early_guide_squared_excess_upper": "20672253/2000000000000000000000000000000000000000000000000000000",
+      "forward_class_intervals": 67338,
+      "original_R544_common_output_fields_match": 13,
+      "port_gap_numerator_e128_binary": 1992972318287783454093779441474282381,
+      "prefix_classes": 1161,
+      "strict_signed_upper_maxima_e105": [
+        -1377990673443755755778493533123270932647103322407,
+        -38483180892813410614008417152263352547521549080,
+        -50740904632101464842
+      ],
+      "tag10_joins": 171350136979948354521294,
+      "tag4_joins": 0,
+      "terminal_window_e128_binary": [
+        340812054696626934419691248504601621552,
+        340812054696626934419691248567679116636
+      ]
+    },
+    "independent_forward": {
+      "denominator": 340282366920938463463374607431768211456,
+      "depths": {
+        "113": {
+          "class_intervals": 57942,
+          "minimum_gap_numerator": 0,
+          "overlap_class_intervals": 1552,
+          "physical_terminal_tag": 10,
+          "words_by_interval_side": {
+            "above": 104136132588424134656,
+            "below": 100582442424705364606,
+            "overlap": 30329623861971124224
+          }
+        },
+        "116": {
+          "class_intervals": 62640,
+          "minimum_gap_numerator": 0,
+          "overlap_class_intervals": 286,
+          "physical_terminal_tag": 4,
+          "words_by_interval_side": {
+            "above": 3474315583149934903296,
+            "below": 2731048044453952443210,
+            "overlap": 140937742023829487616
+          }
+        },
+        "119": {
+          "class_intervals": 67338,
+          "minimum_gap_numerator": 2028364664876394624046610927752025273,
+          "overlap_class_intervals": 0,
+          "physical_terminal_tag": 10,
+          "words_by_interval_side": {
+            "above": 97237117551943547355136,
+            "below": 74113019428004807166158
+          }
+        }
+      },
+      "interpretation": "The unpruned 58-suffix pass excludes every interval at 119 and leaves overlaps at 113 and 116. Those overlaps are interval enclosures.",
+      "method": "Exact rational corner bounds for the h map and each ratio gain, followed by outward dyadic multiplication at every chronological row and class hulls by center count and three-row context."
+    },
+    "inherited_replay": {
+      "depths": {
+        "113": {
+          "counts": {
+            "29_R529": 15279733186297331712,
+            "2_R535": 1623503677685760,
+            "58_center_constrained": 30559466372594663424,
+            "58_frontier": 235048198875100623486,
+            "5_R533": 4023465636003840
+          },
+          "independent_gap_floor_e12": 694471748,
+          "landed_gap_floor_e12": 694471748,
+          "physical_terminal_tag": 10,
+          "strict_ratio_gap_lower_bound": "69/100000",
+          "surviving_joins": 0,
+          "total_centers": 38
+        },
+        "116": {
+          "counts": {
+            "29_R529": 398677697979456946176,
+            "2_R535": 41999334270566400,
+            "58_center_constrained": 797355395958913892352,
+            "58_frontier": 6346301369627716834122,
+            "5_R533": 104158348991004672
+          },
+          "independent_gap_floor_e12": 7758967596,
+          "landed_gap_floor_e12": 7758967596,
+          "physical_terminal_tag": 4,
+          "strict_ratio_gap_lower_bound": "31/4000",
+          "surviving_joins": 0,
+          "total_centers": 39
+        }
+      },
+      "sha256": "3c579f944769a555f47a554393740fdf582f67cc24722d35df4c9cb0c5bf047c",
+      "source_report_sha256": {
+        "R533 signed suffix ledger": "0b813500425bf64ecfe34efce9417c32c6944b5e710fdbde9f1e8d18202a86b8",
+        "R535 comparator certificate": "ea9e506f91d9de30973bf54b0f850942e299831e085b93f4b066bc273760d810",
+        "R537 finite screen": "7cf3356b50389e74351e80b8dbdfa4f92d7e104202f6b8af3cdada5794d8d41e",
+        "R539 independent audit": "dd79f2ef1f0586e695c8d6d69ddd6e761c0d6af78bd41baee03b8be53b66d833"
+      }
+    },
+    "portability": {
+      "all_three_readme_inputs_regenerated_byte_identically": true,
+      "dependency": "Requires assertions and the pinned landed source layout. The package takes three external JSON reports and pins their bytes. The historical R544 replay retains fixed evidence paths.",
+      "optimized_python_and_modified_report_rejected": true,
+      "python_tested": "3.11.2",
+      "source_commit": "ccafef7567f33b1e9e9fc793b1273d60d45e4f26",
+      "verified_layouts": [
+        "standalone --source",
+        "installed under landed supplier using default parent"
+      ]
+    },
+    "proof_chain": [
+      "Assume H_w(tau) >= T. The eligible score identity forces R in [3/4,4/3]; inclusive eligibility and early guide cuts leave the tagged length-40 suffix pair.",
+      "Transport the earlier T+m cap to the guide optimizer at tau. Curvature places the native ratio in the fixed-terminal derivative domain. Holding that ratio fixed, moving to alpha<tau raises the log score by at least (2/5)(e(tau)-e(alpha)), strictly above log T even at a tie.",
+      "The complete signed partitions give 39, 169 and 107 strictly negative cuts. Matched comparator C curvature and slope force a weak hit into closed J before the 58-suffix frontier.",
+      "At rooted depth 119 all 45-row prefixes enter odd tags. The canonical suffixes accept at tag 10 and their exchanges end at tag 9. Every forward ratio enclosure misses closed J."
+    ],
+    "report_pins_sha256": {
+      "adaptive": "05ec03ccfd267830f2e2ed0e2ddef900e36939851773904a05193e6db1f394a1",
+      "finite": "c5ae40b10c05ba2fe653cc29234240148939feee8c7eca0f6c9b8e591d847d09",
+      "original-119": "ba326c0a25f4588447dc9a75aad77b863930aaf1e78c48bee57a7ba91d802b0b",
+      "port-119": "b26dafc4f631bd0f9886ae4f0ff939a893fcfab26f66ec317aef894b724ba5d3",
+      "three-pair": "c74a75784ff12e9af872588304049eca12af416db940991d784289c0af4b84da",
+      "tight-gap": "839827be782fb9acca00b8fcda316b52470c9fee778b5cf10eccbbb721eba23c"
+    },
+    "reproduction": {
+      "commands": [
+        "python3 -EBS \"$landed/three_pair_gap.py\" > three-pair.json",
+        "python3 -EBS \"$landed/tight_gap.py\" > tight-gap.json",
+        "python3 -EBS \"$landed/../ch39-folded-pell-global-tail/replay.py\" --adaptive > adaptive.json",
+        "python3 -EBS \"$package/replay.py\" --source \"$landed\" three-pair.json tight-gap.json adaptive.json > depth-119.json",
+        "python3 -EBS \"$landed/depth-113-116/replay.py\" ../pinned/tight-gap.json ../pinned/finite.json > depth-113-116.json"
+      ],
+      "cwd": "/tmp/ch39-8453-evidence/sshx-r546-physical-closure-and-sharper-bound.yxuCor1a/strict-119-port-audit/relocated case/report work",
+      "environment": "env -i PATH=/usr/bin:/bin LC_ALL=C TMPDIR=../tmp",
+      "landed": "../supplier/ch39-folded-pell-signed-endpoint",
+      "package": "../package"
+    },
+    "scope": {
+      "113_and_116": "The inherited #3805 proof excludes H_w(tau) > 196/25 under its strict-excess localization. Its bound is H_w(tau) <= 196/25 at these two depths.",
+      "119": "Every accepted physical root-0 native word of exactly 119 rows has squared Bell score H_w(tau) < 196/25 at the full accepted fixed-strength tail crossing.",
+      "bracket_use": "The adaptive signs enclose tau. The finite ratio calculation covers the whole closed strength bracket. The score conclusion is at tau.",
+      "inherited_premises": "Inclusive native terminal eligibility and invariant box, unique and differentiable matched guides, optimizer and curvature bounds, fixed-terminal strength derivative, same-strength realization and convergence of comparators, full accepted tail maximum T at tau.",
+      "model": "Definite-sheet qq^T/10 with q=(2,1,1,-2), 64 J.5 addresses, shared retention c=1-tau, chronological pinch then trace-normalized square, fixed sheet-blind ZZ+ZX+XZ-XX readout."
+    },
+    "verdict": "approve"
+  },
+  "log_ref": "/tmp/ch39-8453-evidence/sshx-r546-physical-closure-and-sharper-bound.yxuCor1a/native-run-root/6b1f950f8336b601448717e3/attempt-1/worker.stdout.log"
+}

@@ -1,0 +1,271 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "claim": "At the archived full accepted fixed-strength depth-tail crossing tau, every accepted native root-0 word of exactly 130 chronological rows has squared Bell score strictly below 196/25. This excludes ties and strict excess.",
+    "scope": {
+      "depth": 130,
+      "threshold": "196/25",
+      "fixed_strength": "eta = tau",
+      "model": "Definite-sheet seed qq^T/10 with q=(2,1,1,-2), all 64 native J.5 addresses, chronological pinching and trace-normalized squaring, fixed sheet-blind ZZ+ZX+XZ-XX readout, and one retention c=1-eta per word.",
+      "inherited_proof_inputs": [
+        "Inclusive weak-hit localization, including the fixed-terminal-ratio comparison taking a tie at tau to a strict earlier hit, independent of exclusion at shorter depths.",
+        "The archived closed strength bracket for the full accepted depth-tail crossing, the fixed-strength all-tags closure theorem, and matched weighted transfer."
+      ],
+      "eta_bracket": [
+        "1871010966621635361442339354994812366283408444686970436993084599703193/10000000000000000000000000000000000000000000000000000000000000000000000",
+        "5846909270692610504507310484358788644635651390210188571132182599287273251789/31250000000000000000000000000000000000000000000000000000000000000000000000000"
+      ]
+    },
+    "terminal_actions": {
+      "alphabet": "123",
+      "root_tag": 0,
+      "accepting_tags": [
+        0,
+        2,
+        4,
+        10
+      ],
+      "all_48_edges_flip_parity": true,
+      "even_tags": [
+        0,
+        4,
+        5,
+        6,
+        7,
+        8,
+        14,
+        15
+      ],
+      "odd_tags": [
+        1,
+        2,
+        3,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "prefix_rows": 56,
+      "prefix_tag_counts": {
+        "0": "24019198012642646",
+        "4": "174449210312563436704533829",
+        "5": "672537544353994088",
+        "6": "672537544353994088",
+        "7": "24019198012642645",
+        "8": "24019198012642645",
+        "14": "348898420625126873409067548",
+        "15": "672537544353994032"
+      },
+      "suffix_rows": 74,
+      "suffix_pairs": 58,
+      "checked_actions": 1856,
+      "canonical": {
+        "ending": "132",
+        "from_even": 14,
+        "from_odd": 10
+      },
+      "exchange": {
+        "ending": "231",
+        "from_even": 4,
+        "from_odd": 9
+      },
+      "physical_orientation": "Each join in the 58-pair cover has the exchanged orientation because its 56-row prefix starts at 0. The canonical action from these cut tags rejects.",
+      "physical_terminal_tag": 4,
+      "distinct_rooted_join_count": "30354162715586911158383668218"
+    },
+    "closed_ratio_screen": {
+      "dyadic_denominator": "340282366920938463463374607431768211456",
+      "window_numerators": [
+        "340812054696626934419691248504601621552",
+        "340812054696626934419691248567679116636"
+      ],
+      "invariant_box": {
+        "u": [
+          "0",
+          "1/16"
+        ],
+        "t": [
+          "0",
+          "137/10000"
+        ],
+        "h": [
+          "-137/10000",
+          "137/10000"
+        ]
+      },
+      "exclusion_rule": "Disjointness requires a strictly positive gap. Endpoint equality remains in the overlap.",
+      "global_center_count_gap_numerators": {
+        "at_most_43_above": "57960078027791023449767160568983503898",
+        "at_least_45_below": "70539308166639143908171060381774526388"
+      },
+      "grouped_class_gap_numerators": {
+        "least_strictly_above": "95421856744701212091635924695343010829",
+        "least_strictly_below": "84004390566098825913225724028437350496"
+      },
+      "classes": {
+        "above": 28188,
+        "below": 54810,
+        "overlap": 1566
+      },
+      "joins": {
+        "above": "14807020246133477947975139328",
+        "below": "12241030858486671812878396410",
+        "overlap": "3306111610966761397530132480"
+      },
+      "overlapping_suffixes": 58,
+      "overlapping_total_center_counts": [
+        44
+      ]
+    },
+    "archived_E_cut": {
+      "window_denominator": "10^105",
+      "closed_window_numerators": [
+        "1001556612470053551525904210712586329285033630297478027976506884939330142265232245062368030017124148387957",
+        "1001556612470053551525904210897954427121004762783821972032070096947540872286443531530536476420000000000000"
+      ],
+      "window_containment": "The inherited exact localization window is contained in this closed comparison window, which is strictly inside the outward dyadic window.",
+      "physical_profile_admission": {
+        "root_entry": "2",
+        "loop_tag": 2,
+        "period": "32",
+        "terminal_tag": 4
+      },
+      "cut": "Each bound is the minimum of the direct and rebased log-score upper bounds for the matching suffix, transferred to the physical orientation by row exchange and h sign reversal.",
+      "strictly_negative": 29,
+      "strictly_positive": 29,
+      "zero": 0,
+      "largest_negative_upper": "-135800973864183049592/10^105",
+      "smallest_positive_upper": "23081810821943576080/10^105",
+      "joins_removed_from_necessary_overlap_ceiling": "1653055805483380698765066240",
+      "remaining_suffix_roots": 29,
+      "remaining_joins_upper_before_tree": "1653055805483380698765066240"
+    },
+    "remaining_overlap_tree": {
+      "scope": "All 29 remaining physical suffixes cover the whole closed dyadic window. Three backward-forward passes enclose every possible matched physical trajectory. The inlet gap uses every surviving prefix hull. The two-point backward secant keeps the terminal ratio difference zero and divides by uniformly positive pivots. Strict score comparisons add one matched transfer cost.",
+      "comparators": {
+        "mirrored_depth127": {
+          "root_entry": "1",
+          "loop_tag": 1,
+          "period": "31",
+          "terminal_tag": 4,
+          "guide_rows": 617,
+          "side_rows": 329,
+          "center_rows": 288,
+          "transfer_cost": "5*(5/8)^329*(17/40)^288",
+          "transfer_cost_upper": "1/10^170",
+          "signed_leaves_closed": 216,
+          "common_terminal_rows_range": [
+            70,
+            124
+          ]
+        },
+        "L": {
+          "root_entry": "",
+          "loop_tag": 0,
+          "period": "31",
+          "terminal_tag": 4,
+          "guide_rows": 424,
+          "side_rows": 232,
+          "center_rows": 192,
+          "signed_leaves_closed": 0
+        }
+      },
+      "comparator_admission": "A rooted entry followed by arbitrary repetitions of the loop and the fixed ending supplies reverse preimages for each finite suffix. Fixed-strength closure makes the tail score at the matched ratio at most 196/25 at tau. Both finite guides strictly straddle the dyadic window across the entire closed strength bracket.",
+      "nodes": 323,
+      "ternary_splits": 98,
+      "signed_leaves": 216,
+      "inlet_ratio_leaves": 9,
+      "deepest_leaf_rows": 126,
+      "raw_descendant_leaf_volume": "15177081357793455579191834109",
+      "largest_signed_upper": "-156181323209435744/10^160",
+      "smallest_pivot_lower": "812898482373/10^12",
+      "smallest_inlet_gap_lower": "2119267614338091501042834587513736108085300684118877155731312506788816199703926330629985225454716014528484949299923666008469343847061616854081266525879996598/10^160",
+      "remaining_joins_upper": 0,
+      "exact_internal_bounds": {
+        "straddle_gap_denominator": "10^179",
+        "straddle_gap_numerators": {
+          "mirrored_depth127": {
+            "below": "100146929211647710106104087158569861535647334101611784503019254390358736196849207609465832675065664891455302272865331856342143571495331211853467013359742776644109",
+            "above": "100146929211647710106089596161427921916919264115440273032159470557803962739662036462575558070791836438931366109193032740184186477307181818361078074883599075914897"
+          },
+          "L": {
+            "below": "100226888018706682634741525715095566202028349545625565761194383986039677586344256315550355593337135959603456414822918457064754948012049816359657410226543374554961",
+            "above": "100226888018706682634804014471480123725817041707463743063207766784666803928845385616859803345501723353956822948235395153385520698999854165270985326419764047500118"
+          }
+        },
+        "largest_signed_upper": {
+          "bound": "-1561813232094357443711946339193163141/10^179",
+          "physical_suffix": "111322311322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322311321321321231231"
+        },
+        "smallest_pivot_lower": {
+          "bound": "81289848237309000520487806001411111575943283805304522728557492281615918514104674915913905355525966291118520857687297913328319439226363731815594481755807563639276943411942257401702/10^179",
+          "physical_suffix": "33313231132231132231132231132232311322311322311322311322311321321321231231"
+        },
+        "smallest_inlet_gap_lower": {
+          "bound": "21192676143380915010428345875137361080853006841188771557313125067888161997039263306299852254547160145284849492999236660084693438470616168540812665258799965982056837623678298127/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "physical_suffix": "121322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322311321321321231231"
+        }
+      }
+    },
+    "verification": {
+      "pinned_manifests_verified": true,
+      "byte_identical_replays": [
+        {
+          "execution": "inputs/r556-depth129/verify_depth129.py",
+          "receipt": "inputs/r556-depth129/captures/depth129.stdout"
+        },
+        {
+          "execution": "verify_ratio130.py",
+          "receipt": "captures/ratio130.stdout"
+        },
+        {
+          "execution": "verify_signed130_fast.py 130",
+          "receipt": "captures/signed130.stdout"
+        },
+        {
+          "execution": "verify_partition.py",
+          "receipt": "captures/verification.stdout"
+        }
+      ],
+      "independent_recalculation": "Read the pinned DFA literal, recomputed the parity partition, all suffix actions and guide admission, and implemented the rational gain enclosures and combinatorial class counts separately. Checked every overlap key and both endpoints, replayed all 323 tree-node ratio counts, reconstructed disjoint leaf coverage, and verified the exact localization window containment.",
+      "signed_replay_method": "Integer outward division variant of the archived signed recurrence, with the secant and transfer argument reviewed against the pinned sources.",
+      "inherited_premises_used_at_source_scope": true,
+      "signed_internal_bounds": "An instrumented in-memory execution retained the unrounded interval margins and returned byte-identical signed output."
+    },
+    "advisories": [
+      {
+        "location": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/PROOF.md:36",
+        "finding": "State the narrower closed 10^105 terminal-ratio window for the archived E cut. Exact containment of the weak-hit localization window in that domain preserves the depth-130 conclusion. The new 29-root tree covers all of the outer dyadic window."
+      }
+    ],
+    "reasoning_discipline": "Reference frame is exhaustive exclusion of the inclusive weak-hit set by certified interval bounds and rooted language actions. The cover and exact computations align with that proof structure. No material defect found. The inherited localization, closure, and weighted transfer are used with their archived scopes, and all new depth-130 computations reproduce exactly. The finite cover closes at suffix length 126.",
+    "evidence": {
+      "proof": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/PROOF.md",
+        "sha256": "9f67c856e31cd2b23af9c38136b9ed92d2c62222658a5b13e85723db7ef52fb2"
+      },
+      "manifest": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/SHA256SUMS",
+        "sha256": "69f844c1380c1eff55e76cc6d8b40880a052a359bc1af63244aa85614d472e9c"
+      },
+      "inherited_manifest": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/inputs/r556-depth129/SHA256SUMS",
+        "sha256": "3568a5dcecdb63057e601479d31670e4d7c6af4591dd4eb84a44293d6392ed2e"
+      },
+      "ratio_receipt": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/ratio130.stdout",
+        "sha256": "358c968f1e3288e3a2840f70366c64f742bfe11ad8798dd96aafc9243a91fc03"
+      },
+      "signed_receipt": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/signed130.stdout",
+        "sha256": "081f51df1f375783596225bbbb83fa99371b237a04614259d6c78298030426e4"
+      },
+      "partition_receipt": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/verification.stdout",
+        "sha256": "b8408c886821672cca673a5ef16c4c19f56fba77328f3e7286f2a67a4d1ef1df"
+      }
+    }
+  },
+  "log_ref": "/tmp/ch39-8453-evidence/sshx-r558-registration-and-frontier.KAM12mv5/native-run-root/6b1fcc34033249f2123790a1/attempt-1/worker.stdout.log"
+}

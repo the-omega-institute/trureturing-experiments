@@ -1,0 +1,139 @@
+{
+  "conclusion": {
+    "accepted_frontier_census": {
+      "closed_overlap": 0,
+      "joins": "3372684746176323462042629802",
+      "strictly_above": "1895365818036340035873144832",
+      "strictly_below": "1477318928139983426169484970"
+    },
+    "artifact_sha256": {
+      "crosscheck_checker": "f798f503c43757c19a5ef46e02aa1932679acbc5f5b556098a125ae9b9160d7f",
+      "crosscheck_exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "crosscheck_input_map": "ce99339959a24b832495fc5347b37d447452be33ed857c84353aa71623162a7c",
+      "crosscheck_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "crosscheck_stdout": "4b3a2f04bb00f05cf63cf73d9c38cbbd10f2c0bc5e55d193f0e3a4c07d375af1",
+      "portable_checker": "cc84f68a382074ef69ebfbcd8da564b8ca48706aeebc2cc4d10a67643487c8c6",
+      "primary_exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "primary_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "primary_stdout": "79ce84480a8dbe55bb1435784dadcb787d8bc472f76c349ba61c9663ac40c377",
+      "proof": "11eca6bf066c9b847e7b5cc4e1f68565a8baf84a9f7a2ae11e5a14d2f0c294fb",
+      "reference_exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "reference_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reference_stdout": "a86ccaa78ba14ea98f035c824a7da2fec4fad3601509ec411efae623e72fc95e",
+      "verification_command": "3ef08842e1741a7914b318af55c4d2bec3027b0f619a151a6a0cd99a91b24c15",
+      "verification_exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "verification_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verification_stdout": "921dee0ae24e813d1e738befdacfb82ab47c327ac4d4608253f43592568db7b7"
+    },
+    "artifacts": {
+      "crosscheck_checker": "/tmp/ch39-8453-evidence/sshx-r555-portability-and-model.QcrTQmIy/threshold-depth128/trial_depth128.py",
+      "crosscheck_exit": "/tmp/ch39-8453-evidence/sshx-r555-portability-and-model.QcrTQmIy/threshold-depth128/trial.exit",
+      "crosscheck_input_archive": "/tmp/ch39-8453-evidence/sshx-r555-portability-and-model.QcrTQmIy/threshold-depth128/inputs/trial-archive",
+      "crosscheck_input_map": "/tmp/ch39-8453-evidence/sshx-r555-portability-and-model.QcrTQmIy/threshold-depth128/inputs/trial-origin.json",
+      "crosscheck_stderr": "/tmp/ch39-8453-evidence/sshx-r555-portability-and-model.QcrTQmIy/threshold-depth128/trial.stderr",
+      "crosscheck_stdout": "/tmp/ch39-8453-evidence/sshx-r555-portability-and-model.QcrTQmIy/threshold-depth128/trial.stdout",
+      "portable_checker": "/tmp/ch39-8453-evidence/sshx-r555-portability-and-model.QcrTQmIy/threshold-depth128/verify_depth128.py",
+      "portable_input_directory": "/tmp/ch39-8453-evidence/sshx-r555-portability-and-model.QcrTQmIy/threshold-depth128/inputs",
+      "primary_exit": "/tmp/ch39-8453-evidence/sshx-r555-portability-and-model.QcrTQmIy/threshold-depth128/depth128.exit",
+      "primary_stderr": "/tmp/ch39-8453-evidence/sshx-r555-portability-and-model.QcrTQmIy/threshold-depth128/depth128.stderr",
+      "primary_stdout": "/tmp/ch39-8453-evidence/sshx-r555-portability-and-model.QcrTQmIy/threshold-depth128/depth128.stdout",
+      "proof": "/tmp/ch39-8453-evidence/sshx-r555-portability-and-model.QcrTQmIy/threshold-depth128/PROOF.md",
+      "reference_exit": "/tmp/ch39-8453-evidence/sshx-r555-portability-and-model.QcrTQmIy/threshold-depth128/reference124.exit",
+      "reference_stderr": "/tmp/ch39-8453-evidence/sshx-r555-portability-and-model.QcrTQmIy/threshold-depth128/reference124.stderr",
+      "reference_stdout": "/tmp/ch39-8453-evidence/sshx-r555-portability-and-model.QcrTQmIy/threshold-depth128/reference124.stdout",
+      "verification_command": "/tmp/ch39-8453-evidence/sshx-r555-portability-and-model.QcrTQmIy/threshold-depth128/verify_captures.sh",
+      "verification_exit": "/tmp/ch39-8453-evidence/sshx-r555-portability-and-model.QcrTQmIy/threshold-depth128/verification.exit",
+      "verification_stderr": "/tmp/ch39-8453-evidence/sshx-r555-portability-and-model.QcrTQmIy/threshold-depth128/verification.stderr",
+      "verification_stdout": "/tmp/ch39-8453-evidence/sshx-r555-portability-and-model.QcrTQmIy/threshold-depth128/verification.stdout"
+    },
+    "claim": "At the archived full accepted fixed-strength depth-tail crossing tau, every accepted native root-0 word of exactly 128 chronological rows has squared Bell score strictly below 196/25.",
+    "closed_ratio_window": {
+      "denominator": "340282366920938463463374607431768211456",
+      "numerators": [
+        "340812054696626934419691248504601621552",
+        "340812054696626934419691248567679116636"
+      ]
+    },
+    "inherited_analytic_input": "The R552 closed weak-hit localization bounds all older histories at the cut and yields the 58 suffix pairs and J+. The native depth-128 exclusion is a fresh ratio calculation.",
+    "input_sha256": {
+      "depth124/landed-exact.json": "8ecaf15232d255f279f461099f61692ee103985b38c69ffe58ce6a0e16d8c74b",
+      "depth124/reference-L/inputs.json": "15c96d335785dcfaaa08fd0ff25ea21bf55ebc7fd47bf19bd0b0137503ff7a29",
+      "depth124/reference-L/receipt.json": "a86ccaa78ba14ea98f035c824a7da2fec4fad3601509ec411efae623e72fc95e",
+      "depth124/reference-L/sources/ch39-folded-pell-native-language.py": "f74f6971d261039df55f2c9f084964942fa3ee4aa513306ef15f9c60631d3f08",
+      "r552/depth126/depth126-exact.json": "57fc203d2a8d4b09537e713015b35d64292ecde803ba4f472c651b948a567a8a",
+      "r552/depth127/depth127-evidence.json": "34eb9da596b946d7d8eb213e3a06393075fdc2579aba3700c196f0acf7fe2f6f"
+    },
+    "model": {
+      "chart_inlet": [
+        "3/4",
+        "0",
+        "0",
+        "0"
+      ],
+      "eta_closed": [
+        "1871010966621635361442339354994812366283408444686970436993084599703193/10000000000000000000000000000000000000000000000000000000000000000000000",
+        "5846909270692610504507310484358788644635651390210188571132182599287273251789/31250000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "operation": "All 64 native J.5 addresses with chronological pinching followed by trace-normalized squaring",
+      "readout": "Fixed sheet-blind ZZ+ZX+XZ-XX",
+      "retention": "One c=1-eta fixed for the full 128-row word",
+      "seed": "qq^T/10, q=(2,1,1,-2)"
+    },
+    "native_depth": 128,
+    "physical_parity": {
+      "actions_checked": 1856,
+      "canonical_rejecting_tag": 14,
+      "reachable_tags": [
+        0,
+        4,
+        5,
+        6,
+        7,
+        8,
+        14,
+        15
+      ],
+      "side_exchanged_accepting_tag": 4,
+      "split_row": 54
+    },
+    "ratio_certificate": {
+      "arbitrary_prefix_centers_when_total_is_43": 20,
+      "arbitrary_prefix_rows": 59,
+      "centers_at_least_44_gap_below": "43066667034408346184172846342352816990",
+      "centers_at_least_44_upper": "297745387662218588235518402162248804562",
+      "centers_at_most_42_gap_above": "99738447310175417172612801891261300900",
+      "centers_at_most_42_lower": "440550502006802351592304050458940417536",
+      "centers_exactly_43_gap_above": "6138794586427638478358999070228474637",
+      "centers_exactly_43_lower": "346950849283054572898050247637907591273",
+      "common_physical_suffix": "231132231132231132231132232311322311322311322311322311321321321231231",
+      "common_suffix_centers": 23
+    },
+    "reference_124": {
+      "admitted_score_gain_over_E_e100": [
+        9629457639599,
+        9629457639600
+      ],
+      "archived_distinct_anchor_ratio_above_window": true,
+      "continuation_rows": 424,
+      "loop_tag": 0,
+      "original_ending": "3333332222222222222222222222222222222223333333333313223231132231132231132231132232311322311322311322311322311321321321231231",
+      "period": "31",
+      "scope": "The original fixed-strength steering existence is for all sufficiently large compatible even depths for the 424-row continuation. The original same-ratio gain replays byte for byte.",
+      "terminal_tag": 4
+    },
+    "status": "exact_closed_tie_exclusion",
+    "threshold": "196/25",
+    "verdict": "propose",
+    "verification": {
+      "alternate": "The R552 three-row context screen independently reconstructs the suffix cover and agrees for every suffix, with 81432 classes and zero overlap.",
+      "exit_codes": {
+        "primary": 0,
+        "reference_124": 0,
+        "three_row_crosscheck": 0,
+        "verification": 0
+      },
+      "portable": "env -i PATH=/usr/bin:/bin LC_ALL=C python3 -IBS verify_depth128.py | cmp - depth128.stdout"
+    }
+  },
+  "log_ref": "/tmp/ch39-8453-evidence/sshx-r555-portability-and-model.QcrTQmIy/native-run-root/6b1fc176a2001fa918dcbf06/attempt-1/worker.stdout.log"
+}

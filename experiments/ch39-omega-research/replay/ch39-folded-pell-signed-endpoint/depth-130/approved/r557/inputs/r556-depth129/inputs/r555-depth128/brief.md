@@ -1,0 +1,3 @@
+Seek a genuine next comparison at exact native depth128 using R552 126/127 results and original 124 reference existence. Respect physical parity, closed tie condition and fixed retention through the full word. Report exact independently reproducible certificate or concrete unsolved interval. Do not claim earlier depths transfer automatically.
+
+One of ten native SSHX tasks toward Book #8453 through 2027. Write only in the assigned directory. No local Book build/check, GitHub mutation, further delegation or same-batch peer reads. Preserve exact inputs, stdout and exit evidence. Completed pointers under /tmp/ch39-8453-evidence.

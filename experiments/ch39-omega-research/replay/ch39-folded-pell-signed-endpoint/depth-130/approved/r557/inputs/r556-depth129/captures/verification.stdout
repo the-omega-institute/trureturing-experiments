@@ -1,0 +1,3 @@
+Depth 129 reproduces its exact stdout. Three interval screens agree on all 58 suffixes and 82,998 classes.
+R555 depth 128 and the original endpoint replay match their archived stdout byte for byte.
+All four retained captures exited 0 with empty stderr. The archived input digests agree.

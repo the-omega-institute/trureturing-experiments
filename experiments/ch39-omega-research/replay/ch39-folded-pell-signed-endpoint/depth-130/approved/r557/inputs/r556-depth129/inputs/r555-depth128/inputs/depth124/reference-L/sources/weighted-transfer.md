@@ -1,0 +1,44 @@
+# R517 audit of the R516 51-row Pell suffix cut
+
+**Approve.** In the native definite-sheet Pell model with seed $(2,1,1,-2)$, 64 J.5 addresses, normalized squaring after every pinch, one retention $c=1-\eta$ per history, and fixed Bell readout $B=ZZ+ZX+XZ-XX$, the following bound holds for the two chronological suffixes below.
+
+- Canonical word `3(123)^13 11312132132`
+- Mirror obtained by exchanging rows 1 and 2
+
+For every $\eta\in[0.187101096662162,0.1871196]$, the squared-score excess $|S|^2-196/25$ is at most $-70947330\cdot10^{-21}$ for every finite native history carrying either suffix. Each suffix has 34 side rows and 17 centers. R516 gave the slightly larger upper bound $-70947309\cdot10^{-21}$. The same independent bound applies to the corresponding admissible backward profiles and to limits of fixed- or varying-strength histories carrying the same suffix and respecting the closed band. This certificate is a model calculation. It uses a definite preparation, control set, dynamics and readout and supplies no laboratory data or global critical-strength determination.
+
+## Signed transport
+
+The chart uses $R=v/u>0$ and $(s,t,h)\in[-1/4,1/4]\times[0,M]\times[-M,M]$, where $M=137/10000$. Physical states have $s\ge 0$. The auxiliary box admits both signs, and a row-1 step from $(R,s,t,h)=(10,0,0,M)$ at the upper retention face has an exactly negative $s'$. The check applies the original row recurrence over the whole box on the larger background retention interval $[16257/20000,203233/250000]$.
+
+Write $e=(1-c)/(1+c)$ and $P=R^2/(1+R^2)$. For the original plus-block multipliers $A,D$, the scaled masses are $Y=(1-s^2)PD^2$ and $Z=(1-s^2)(1-P)A^2+Y$. The rational inequalities $0\le Y\le Z$ and $3/5\le Z\le 5/3$ keep $s'=(1-Z)/(1+Z)$ in the signed range. The factors $J,G$ on side rows are bounded in magnitude by $(e+M)/(1+eM)$, whose square is at most $M$. The rules $t'=(J^2+G^2 Y)/(1+Z)$ and $|h'|=|JG|$ give the other two invariant intervals. On row 3, $J=t$ and $G=h$. Row exchange conjugates the transport by $h\mapsto-h$.
+
+The verifier rechecks the maximum norm row-sum and $\log R$ derivative bounds $(121/200,17/250)$ on a side row and $(77/200,13/100)$ on a center. The side log-ratio increment is $21/200$-Lipschitz in $h$, and the center increment is constant at fixed $c$. For two trajectories sharing terminal ratio and retention, let $D_i$ be the transverse distance at cut $i$, $W_i$ the product of step decays before it, and $K=\max_i D_i/W_i$. Backward telescoping bounds $|\Delta\log R_i|$ by $(21/200)W_iK/(1-5/8)$. The resulting transverse constants $15601/25000<5/8$ and $2107/5000<17/40$ imply that the maximum in $K$ occurs at the inlet if $K>0$. Thus $D_i\le W_i D_0$. Every pure guide hits every terminal $R>0$ because its terminal log ratio is the inlet log ratio plus a uniformly bounded continuous displacement. Two pure guides with matched terminal $R$ agree by the same estimate. A physical inlet is at most $1/4$ from the pure transverse inlet, and the arm squared score is $20$-Lipschitz at fixed $R$. This gives the single matched cost $5(5/8)^{34}(17/40)^{17}\le276377323\cdot10^{-21}$.
+
+## Closed interval coverage
+
+The independent certificate uses the full compensation interval for all guides matched to physical terminal ratios in $[3/4,4/3]$. At each cut multiply $R$ by $c^{n_3}/(1-e)^{n_s}$ for the remaining rows. The compensated ratio is fixed through row 3 and multiplied by $1\pm e h$ through a side row. The compensated inlet is therefore in
+$$
+\left[\frac{3/4}{(1+e_{\max}M)^{34}},\frac{4/3}{(1-e_{\max}M)^{34}}\right].
+$$
+Here $e_{\max}$ comes from the lower retention endpoint. The checker encloses both compensation endpoints outward and checks all adjacent leaf boundaries, including the two ends. Each of 76 closed inlet leaves per orientation begins with the full closed retention band. A rigorously signed partial derivative of guide score moves its upper bound to a retention face. If an inlet derivative has a sign at that face, the corresponding inlet edge suffices. A two-variable mean-value enclosure and the direct interval evaluation give the upper bound on the remaining cell. The arithmetic uses arbitrary-size integers rounded outward to a $10^{-90}$ grid and exact rational scalar comparisons. The maximum leaf depth is 33 in both orientations.
+
+In units of $10^{-21}$, the guide excess upper bound is $-347324652$ and the matched cost upper bound is $276377323$. The final bound rounds the exact sum outward once. For a physical ratio outside the central interval, the balance factor $4(1+R)^2/(1+R^2)$ is at most $196/25$. Physical positivity gives $Z\le1$ and the final side row gives $J\ge e_{\min}$, so $t'\ge e_{\min}^2/2$. This yields exterior excess at most $-82844354804443546643\cdot10^{-21}$. The remaining native score forms have squared bound 4. The direct cover verifies the cut independently of the maximizing-ratio bracket and log-curvature lemma. The copied R516 replay separately reproduces its curvature and certificate outputs byte for byte, including the compensated rectangle, anchor and retention derivative used in its shortcut.
+
+For an admissible backward profile, the #3772 realization theorem supplies limits of accepted finite histories at the corresponding tag and fixed retention, with the prescribed terminal ratio. The approximants eventually carry the stated 51-row suffix. Continuity passes the strict margin to these profiles and to joint limits from the same closed-band cylinders. The statement concerns trajectories carrying the suffix. Distinct itineraries can project to the same terminal payload. The local pruning argument at a strictly subthreshold profile uses $M_w+E_w\le T-\gamma+2E_w$ after matching the trailing guide to the profile for each ratio. This only needs a sufficiently long trailing block and continuity in the retention near the fixed point. Critical equality and global exhaustion remain open.
+
+## Native admission and overlap
+
+The archived generator replay checks all 64 gates, 576 frames, 36,864 frame transitions and the 16-state quotient with its signed Bell forms. The rooted checks reach all 16 entry states. The canonical suffix accepts only at terminal tag 10, from entries ${4,5,6,7,14,15}$, with shortest rooted prefix `11`. The mirror accepts only at tag 4, from ${1,3,9,10,11,12}$, with shortest prefix `1`. The bare words reach 12 and 1 respectively. The prefixes here precede an accepted full word.
+
+Every row switches the reachable terminal-component classes ${4,14}$ and ${9,10}$. The canonical suffix maps the first class to 10 and the mirror maps the second to 4. Any finite left block sends the appropriate class into the needed class by its length parity, so every backward continuation has reachable reverse preimages at every depth. The explicit continuation that successively prepends `3` followed by $k$ ones, with $k$ increasing through the positive integers, has unbounded one-runs and infinitely many centers. This proves it is aperiodic in backward order.
+
+Across the six previous pairs, the same-orientation longest common suffixes have lengths 6, 6, 7, 9, 9 and 9 in the order recorded in the comparison output. The cross-orientation lengths are zero. None reaches the length of either compared cut, so no accepted row history lies in both cylinders at any common strength. The first five earlier bands start at the new lower endpoint and the sixth at $0.187101096662163$. The additional checks compare both new words with the 26 older oriented masks and the two R515 positive orientations. Those comparisons also give zero intersections.
+
+## Exact addressed samples
+
+At $\eta=0.187101096662162$ the canonical sample with prefix `3111` reaches tag 10. Its squared excess belongs to $[-5940178386242803,-5940178386242802]\cdot10^{-21}$. The mirror sample with prefix `1` reaches tag 4 and belongs to $[-436550517704737682,-436550517704737681]\cdot10^{-21}$. Both use the central-ratio branch. The replay constructs zero-based J.5 address sequences ending at positive stabilizers of the specified Bell readout. It evaluates the exact rational recurrences with certified integer-grid enclosures through the addressed laboratory matrices and through the Pauli coordinates. The score is exact as a rational expression evaluated within the reported outward brackets. The full words, addresses and terminal ratios are preserved in [native-checks.json](native-checks.json).
+
+## Replay and sources
+
+Run `bash replay.sh` in this target using Python 3.10 or newer. The script checks the source hashes, replays the independent interval and native outputs, and runs the archived R516 replay. The R516 seat 3, R515 seats 5 and 6, R513 transport source, and native replay and prior cut inputs are under [originals](originals). The independent result files are [interval-checks.json](interval-checks.json) and [native-checks.json](native-checks.json).
