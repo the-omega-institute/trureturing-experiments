@@ -20,7 +20,7 @@ The replay loads the original interval, recurrence and DFA definitions
 by their pinned SHA-256 values and reads the archived signed suffix data.
 The [all-depth argument](asymptotic.md) states the phase identity and the compatible-parity steering result.
 
-The matched optimizer replay uses the same pinned interval arithmetic at the full accepted depth-tail crossing. It excludes the `2322…` pair and localizes the `1322…` pair to two contexts at depths 88 and greater. The audited prepend induction reduces these to one necessary class at depth 91 and greater. The even-normalized ending is `231132231132231` followed by the inherited 74 rows, with the terminal-ratio conditions from the optimizer. Finite attainment in this class remains open. [Proof and replay](residual-optimizer/README.md)
+The matched optimizer excludes the `2322…` pair from depth 74 and localizes the `1322…` pair to two contexts from depth 88. The prepend induction reduces these to one necessary class from depth 91. With the same fixed seed, one retention per word and inherited terminal-ratio conditions at the full accepted depth-tail crossing, the period-four comparison and rooted audit exclude all remaining weak hits through depth 113, including equality. From depth 114, the audit gives two necessary contexts before the length-74 suffix in each physical orientation. Finite attainment in these contexts remains open. [Proof and replay](residual-optimizer/README.md)
 
 ## Finite scope
 
