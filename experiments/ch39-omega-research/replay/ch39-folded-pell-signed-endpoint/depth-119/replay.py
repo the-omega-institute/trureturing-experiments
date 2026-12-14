@@ -1,4 +1,4 @@
-"""Verify strictness at the accepted Pell tail crossing at rooted depths 119–123, 125 and 126."""
+"""Verify strictness at the accepted Pell tail crossing at exact rooted depths."""
 import argparse
 from collections import Counter, defaultdict
 from fractions import Fraction as Q
@@ -122,8 +122,10 @@ def context_gains(native, budget, c, e):
     return gains
 
 
-def prefix_classes(rows, gains, box, prefix_rows):
+def prefix_classes(rows, gains, box, prefix_rows, layers=None):
     layer = {(0, ""): (box.make(Q(3, 4)), 1)}
+    if layers is not None:
+        layers.append(layer)
     for _ in range(prefix_rows):
         following = {}
         for (centers, context), (ratio, count) in layer.items():
@@ -137,6 +139,8 @@ def prefix_classes(rows, gains, box, prefix_rows):
                     total += earlier_count
                 following[key] = image, total
         layer = following
+        if layers is not None:
+            layers.append(layer)
     census = Counter()
     for (centers, _), (_, count) in layer.items():
         census[centers] += count
@@ -145,28 +149,35 @@ def prefix_classes(rows, gains, box, prefix_rows):
     return layer
 
 
-def screen(frontier, terminal, layer, gains, one, prefix_rows):
+def ratio_intervals(word, layer, gains, one):
+    factors = {}
+    for context in sorted({context for _, context in layer}):
+        current, factor = context, one
+        for row in word:
+            factor *= gains[current][row]
+            current = (current + row)[-MEMORY:]
+        factors[context] = factor
+    for (centers, context), (ratio, count) in layer.items():
+        yield (centers, context), ratio * factors[context], count
+
+
+def screen(frontier, terminal, layer, gains, one, prefix_rows, overlaps=None):
     per_suffix = {}
     total_centers = Counter()
     for word in frontier:
-        factors = {}
-        for context in sorted({context for _, context in layer}):
-            current, factor = context, one
-            for row in word:
-                factor *= gains[current][row]
-                current = (current + row)[-MEMORY:]
-            factors[context] = factor
-
         sides = Counter()
         nearest = None
         suffix_centers = word.count("3")
-        for (centers, context), (ratio, count) in layer.items():
-            image = ratio * factors[context]
+        for (centers, context), image, count in ratio_intervals(word, layer, gains, one):
             distance = max(terminal.lo - image.hi, image.lo - terminal.hi)
-            assert distance > 0, (word, centers, context, image)
             if nearest is None or distance < nearest[0]:
                 nearest = (distance, centers, context, image.lo, image.hi)
-            sides["below" if image.hi < terminal.lo else "above"] += count
+            if distance <= 0 and overlaps is not None:
+                overlaps.setdefault(word, set()).add((centers, context))
+                sides["overlap"] += count
+            else:
+                assert distance > 0, (word, centers, context, image)
+                sides["below" if image.hi < terminal.lo else "above"] += count
             total_centers[centers + suffix_centers] += count
         assert sum(sides.values()) == 3**prefix_rows
         per_suffix[word] = {"frontier_joins": sum(sides.values()), "nearest": nearest,
@@ -183,7 +194,7 @@ def main():
     parser.add_argument("adaptive_report", type=Path)
     parser.add_argument("--source", type=Path, default=HERE.parent,
                         help="landed ch39-folded-pell-signed-endpoint directory")
-    parser.add_argument("--depth", type=int, choices=(119, 120, 121, 122, 123, 125, 126), default=119)
+    parser.add_argument("--depth", type=int, choices=(119, 120, 121, 122, 123, 125, 126, 127), default=119)
     args = parser.parse_args()
     prefix_rows = args.depth - SUFFIX_ROWS
     source = args.source.resolve()
@@ -214,12 +225,13 @@ def main():
     e = box.make(eta_lo / (2 - eta_lo), eta_hi / (2 - eta_hi))
     terminal = box.make(*(Q(n, signed.GRID) for n in gap["application_ratio_e105"]))
     gains = context_gains(native, budget, c, e)
-    layer = prefix_classes(native.ROWS, gains, box, prefix_rows)
-    per_suffix, total_centers = screen(frontier, terminal, layer, gains, budget.ONE, prefix_rows)
+    layers, overlaps = ([], {}) if args.depth == 127 else (None, None)
+    layer = prefix_classes(native.ROWS, gains, box, prefix_rows, layers)
+    per_suffix, total_centers = screen(frontier, terminal, layer, gains, budget.ONE, prefix_rows, overlaps)
     minimum = min(row["nearest"][0] for row in per_suffix.values())
     joins = sum(total_centers.values())
     assert joins == len(frontier) * sum(counts.values())
-    print(json.dumps({
+    result = {
         "depth": args.depth,
         "physical_root": 0,
         "squared_threshold": str(budget.T),
@@ -236,7 +248,23 @@ def main():
         "minimum_terminal_gap_numerator": minimum,
         "joins_by_total_centers": total_centers,
         "per_suffix": per_suffix,
-    }, sort_keys=True, indent=2, allow_nan=False))
+    }
+    if overlaps:
+        # Isolated Python still needs the entry point's directory for this supplier.
+        sys.path.insert(0, str(HERE))
+        from depth127 import verify_overlap
+
+        assert prefix_rows == 53 and set(counts) == native.ODD
+        result["depth127_overlap_exclusion"] = verify_overlap(
+            overlaps, layers, gains, terminal, strength, gap, native, budget, ratio_intervals,
+        )
+    if minimum <= 0:
+        signed_coverage = result.get("depth127_overlap_exclusion")
+        assert signed_coverage is not None, "Closed ratio overlaps require the signed sweep"
+        overlap_joins = sum(row["joins_by_side"].get("overlap", 0) for row in per_suffix.values())
+        assert signed_coverage["overlap_joins"] == overlap_joins
+        assert signed_coverage["residual_upper"] == 0
+    print(json.dumps(result, sort_keys=True, indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":
