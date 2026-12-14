@@ -1,6 +1,7 @@
-"""Replay the fixed Pell optimizer and finite endpoint exclusions through depth 276."""
+"""Replay the fixed Pell optimizer and finite endpoint exclusions through depth 278."""
 
 import argparse
+from collections import Counter
 from contextlib import redirect_stdout
 from fractions import Fraction
 from hashlib import sha256
@@ -611,9 +612,7 @@ def compute_depth_261(manifest, archive, experiments, dominance, through_153, re
     return (json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n").encode("utf-8")
 
 
-def check_rooted_receipt(receipt, report, depths):
-    """Compare the computed partition with either historical receipt format."""
-    scope = receipt.get("scope", receipt)
+def check_rooted_scope(scope, report):
     for field, computed in (
         ("seed", "root_seed"), ("root_chart", "root_chart"), ("root_tag", "root_tag"),
         ("squared_threshold", "squared_threshold"), ("eta_closed", "eta_closed"),
@@ -623,6 +622,10 @@ def check_rooted_receipt(receipt, report, depths):
     ):
         assert scope[field] == report[computed], field
 
+
+def check_rooted_receipt(receipt, report, depths):
+    """Compare the computed partition with either historical receipt format."""
+    check_rooted_scope(receipt.get("scope", receipt), report)
     expected = receipt.get("groups", receipt.get("boundary"))
     observed = [group for group in report["groups"] if group["depth"] in depths]
     assert len(observed) == len(expected) == 4
@@ -794,8 +797,117 @@ def compute_through_276(manifest):
     return (json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n").encode("utf-8")
 
 
+def check_through_278_receipts(original, independent, report):
+    """Compare the joint certificate and the per-ending audit with the replay."""
+    scope = independent["scope"]
+    check_rooted_scope(scope, report)
+    assert all(original[key] == value for key, value in scope.items())
+    assert scope["suffix_length"] == 257
+    assert original["scope_depths"] == independent["depths"] == [277, 278]
+    assert original["issue"] == independent["issue"] == report["issue"]
+    assert original["conditional_next_possible_nonempty_depth"] == (
+        independent["conditional_next_possible_nonempty_depth"]
+    ) == report["first_possible_nonempty_depth_at_crossing"]
+    historical_grid = original["report_grid"]
+    assert historical_grid == independent["report_grid"]
+    computed_grid = report["report_grid"]
+    threshold = Fraction(report["squared_threshold"])
+    summary = {}
+    for depth, published in zip(original["scope_depths"], original["groups"], strict=True):
+        assert published["depth"] == depth
+        key = str(depth)
+        groups = [group for group in report["groups"] if group["depth"] == depth]
+        assert [group["physical_ending"] for group in groups] == published["physical_endings"]
+        rows = independent["ending_evidence"][key]
+        audit_rows = {(row["ending_head"], row["prefix_row_3_count"]): row for row in rows}
+        assert len(audit_rows) == len(rows) == 2 * len(published["classes"])
+        original_total = original["depth_totals"][key]
+        audit_total = independent["depth_totals"][key]
+        sides = Counter()
+        classes = []
+        for group, frames, audit_frames in zip(
+            groups, published["native_frame_checks_per_ending"], audit_total["parity_and_frames"],
+            strict=True,
+        ):
+            assert frames["correct_tag"] == audit_frames["correct_tag"] == group["terminal_tag"]
+            assert frames["opposite_tag"] == audit_frames["opposite_tag"] == (9 if depth % 2 else 14)
+            assert frames["terminal_frame_subsets"] == audit_frames["correct_terminal_subsets"] == 1
+            assert frames["frames_per_subset"] == audit_frames["frames_per_correct_subset"] == 96
+            assert frames["signed_linear_forms"] == audit_frames["signed_bell_forms"]
+            assert frames["positive_matching_frames_per_subset"] == (
+                frames["negative_matching_frames_per_subset"]
+            ) == audit_frames["matching_frames_per_sign"] == 4
+            for claim, computed in zip(published["classes"], group["classes"], strict=True):
+                k = computed["row_3_count"]
+                audit = audit_rows[group["physical_ending"][:3], k]
+                assert k == claim["row_3_count"]
+                routes = computed["routes"]
+                assert routes == audit["routes"] == claim["routes_per_ending"]
+                assert 2 * routes == claim["routes"]
+                assert computed["ratio_side_counts"] == {audit["side"]: routes}
+                assert audit["side"] == claim["ratio_side"]
+                tags = {str(tag): count for tag, count in computed["prefix_tag_counts"].items()}
+                assert tags == audit["prefix_tags_and_counts"] == claim["prefix_tag_counts_per_ending"]
+                published_score = Fraction(int(claim["H_upper"]), historical_grid)
+                assert Fraction(audit["H_upper_at_1e18"], historical_grid) <= published_score < threshold
+                assert Fraction(computed["H_upper"], computed_grid) <= published_score
+                for window, bound in (
+                    ("J_plus_closed", "J_plus_gap_lower"),
+                    ("R571_narrow_ratio_closed", "R571_window_gap_lower"),
+                ):
+                    published_gap = Fraction(int(claim[bound]), historical_grid)
+                    assert 0 < published_gap <= Fraction(audit["window_gap_lower_at_1e18"][window], historical_grid)
+                    assert published_gap <= Fraction(computed[bound], computed_grid)
+                sides.update(computed["ratio_side_counts"])
+                classes.append(computed)
+
+        routes = sum(sides.values())
+        assert original_total["classes"] == audit_total["published_joint_classes"] == len(published["classes"])
+        assert audit_total["physical_ending_classes"] == len(classes)
+        assert dict(sides) == original_total["ratio_side_counts"] == audit_total["ratio_side_counts"]
+        assert routes == original_total["routes"] == audit_total["routes"]
+        assert original_total["strictly_below_threshold"] == audit_total["strictly_below_threshold"] == routes
+        assert original_total["weak_hits"] == audit_total["weak_hits"] == 0
+        assert original_total["J_plus_intersections"] == audit_total["window_intersections"]["J_plus_closed"] == 0
+        assert original_total["R571_window_intersections"] == (
+            audit_total["window_intersections"]["R571_narrow_ratio_closed"]
+        ) == 0
+        summary[key] = {
+            "routes": routes, "classes": len(classes), "ratio_side_counts": dict(sides),
+            "terminal_tag": original_total["terminal_tag"],
+            "J_plus_gap_lower": min(row["J_plus_gap_lower"] for row in classes),
+            "R571_window_gap_lower": min(row["R571_window_gap_lower"] for row in classes),
+            "H_upper": max(row["H_upper"] for row in classes), "weak_hits": 0,
+        }
+        assert {group["terminal_tag"] for group in groups} == {summary[key]["terminal_tag"]}
+    assert sum(total["routes"] for total in summary.values()) == (
+        independent["total_chronological_row_words"]
+    ) == report["additional_checked_words"]
+    report["depth_totals"] = summary
+
+
+def compute_through_278(manifest):
+    """Replay depths 277–278 from the portable through-276 checkpoint."""
+    inputs = json.loads((HERE / "through-278-inputs.json").read_bytes())
+    prior = read_rooted_pin(inputs["prior"])
+    assert prior["first_possible_nonempty_depth_at_crossing"] == 277
+    original = read_rooted_pin(inputs["original"])
+    independent = read_rooted_pin(inputs["independent"])
+
+    chart, native, cut = rooted_sources(manifest)
+    report = cut["replay_rooted_extension"](
+        chart, native, prior, prior["R571_narrow_ratio_closed"], 278, None, {278: (12, 4)}
+    )
+    check_through_278_receipts(original, independent, report)
+    report["prior_tree"] = inputs["prior_tree"]
+    report["prior_receipt_sha256"] = inputs["prior"]["sha256"]
+    return (json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n").encode("utf-8")
+
+
 def replay(experiments_root, receipt="optimizer"):
     manifest = json.loads((HERE / "inputs.json").read_bytes())
+    if receipt == "through-278":
+        return compute_through_278(manifest)
     if receipt == "through-276":
         return compute_through_276(manifest)
     if receipt == "through-272":
@@ -820,7 +932,8 @@ def main():
     parser.add_argument(
         "--receipt",
         choices=("optimizer", "prepend", "audit", "depth-91", "depth-91-audit",
-                 "through-153", "depth-261", "through-264", "through-272", "through-276"),
+                 "through-153", "depth-261", "through-264", "through-272", "through-276",
+                 "through-278"),
         default="optimizer", help="receipt to emit after the corresponding verification",
     )
     args = parser.parse_args()

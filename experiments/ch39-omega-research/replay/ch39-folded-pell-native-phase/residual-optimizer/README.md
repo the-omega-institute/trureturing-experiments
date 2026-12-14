@@ -201,6 +201,53 @@ and independent receipt pairs and computes new outward bounds.
 env GIT_ALLOW_PROTOCOL= GIT_NO_LAZY_FETCH=1 python3 -IBS ch39-folded-pell-native-phase/residual-optimizer/replay.py --receipt through-276
 ```
 
+## Rooted boundary through depth 278
+
+The R582 through-276 checkpoint supplies the exact closed strength band,
+both closed ratio windows and the two normalized 257-row endings. The
+increment uses the same definite-sheet Pell seed `(2,1,1,-2)`, native root
+tag 0, chart `(3/4,0,0,0)`, sheet-blind reader `ZZ + ZX + XZ - XX` and one
+retention per word. Each chronological row pinches before trace-normalized
+squaring. Depth 277 exchanges rows 1 and 2 in each ending and accepts at
+tag 10. Depth 278 uses the normalized endings and accepts at tag 4.
+
+| Depth | Ending heads | Classes | Below both windows | Above both windows | Gap to either window, lower bound | Squared score upper bound |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 277 | `232`, `132` | 42 | 3,630,839,586 | 3,342,729,216 | 0.048585809118585740 | 7.836993836336669865 |
+| 278 | `131`, `231` | 44 | 8,352,343,398 | 12,568,363,008 | 0.022998998846374339 | 7.839557948760308631 |
+
+The two endings are distinct. Their cylinders contain 27,894,275,208
+chronological words in total. Every terminal ratio is strictly outside
+both windows and every native realization has squared Bell score
+strictly below \(196/25\) throughout the strength band. The table rounds
+the replay bounds outward to 18 decimal places.
+
+The replay takes the hull of the three row images at each prefix count of
+row 3 and propagates each ending separately. At depth 278 the classes
+with seven prefix rows labeled 3 use four closed terminal-ratio bins.
+Two backward-ratio and forward-shape sweeps over the last 12 rows
+enclose all trajectories in each bin, including at shared edges. The
+pinned R581 certificate combines both endings for each prefix count.
+The pinned R582 audit checks the separate endings with an independent
+forward recurrence. The replay checks the literal endings, tags, route
+counts and window sides. Both the audit and the replay give bounds at
+least as tight as the R581 bounds in every class.
+[Input pins](through-278-inputs.json)
+
+Suppose the inherited full accepted fixed-strength depth-tail crossing
+lies in the band and has value \(196/25\). Under the matched cover and
+accepted-tail localization, a remaining nonempty finite weak hit must
+use one of these endings and land in \(J^+\). With the earlier exclusions,
+its earliest possible depth is 279. Finite attainment and the global
+crossing remain open. The empty word has absolute score \(14/5\).
+
+Run from the extracted download root with Python 3.10 or later and
+assertions enabled.
+
+```bash
+env GIT_ALLOW_PROTOCOL= GIT_NO_LAZY_FETCH=1 python3 -IBS ch39-folded-pell-native-phase/residual-optimizer/replay.py --receipt through-278
+```
+
 ## Replay
 
 Use Python 3.10 or later with assertions enabled and Git with the blobs at the pinned commit `ee58c7288d659e0cab908bf3742f634d098b9837` available locally. Run in Bash from the experiments repository root.

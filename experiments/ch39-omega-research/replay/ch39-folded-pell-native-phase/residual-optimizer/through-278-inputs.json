@@ -1,0 +1,15 @@
+{
+  "prior_tree": "a060f5322a57197b969da18ce917cfb4aa3f834a",
+  "prior": {
+    "path": "through-278-receipts/through-276.json",
+    "sha256": "d7f9a444ecc1a1cac7f0bb7d12f46b15ac5e2b726fe13896fe2979dc858f2a08"
+  },
+  "original": {
+    "path": "through-278-receipts/r581-rooted-277-278.json",
+    "sha256": "05d188fa1e9d4157357fa71c23e1cec0d6a45bf8426f0c32b21a60df1a2a3a30"
+  },
+  "independent": {
+    "path": "through-278-receipts/r582-rooted-277-278-audit.json",
+    "sha256": "0579af3543e8852d293b241e083275067518aa197f8527d7a9469b4ca91101f4"
+  }
+}
