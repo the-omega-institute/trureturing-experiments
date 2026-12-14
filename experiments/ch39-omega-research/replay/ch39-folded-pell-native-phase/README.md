@@ -52,3 +52,9 @@ The combined bound applies at depth 124 on the archived closed strength bracket 
 Five fixed-retention native words have signed Bell score above 14/5. The
 portable replay checks the finite words and their outward score enclosures.
 [Witnesses and replay](left-limit-finite-family/README.md)
+
+## Fractional phase near full retention
+
+The least scaled length at the optimal quadratic coefficient depends on the
+limiting fractional phase. The [native witness replay](phase-envelope/README.md)
+checks both parity choices and the finite histories used in the phase analysis.

@@ -1,0 +1,467 @@
+{
+  "context_sha256": {
+    "README.md": "a5fa7d4c96bed7f88a24791325b5cc46e4faacd2eeac933ef25db6c141d56903",
+    "residual-optimizer/inputs.json": "d4364c2aea6341c4858833b099dca557c16e3899772d9539a33322f160347e1d",
+    "residual-optimizer/replay.py": "a49a06eb45e76667885b70a2240d11104687610be84ba32e6767108f873176d3"
+  },
+  "context_tree": "2d5ce89fcd48538788a5c2150c4f5d5b0545151a",
+  "exact_homogeneous_prefix_checks": 10,
+  "matrix_checks": {
+    "address_2_preserves_positive_reader": true,
+    "fine_rows": [
+      2,
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    "frame_closure_checks": 192,
+    "pair_rows": [
+      0,
+      0
+    ],
+    "parity_rows": [
+      1
+    ]
+  },
+  "model_sha256": "1e1b64fafb081f4f6103dc4b7107d801987ef81877e1703ca4e1f0e618636ad5",
+  "normalized_cubic_absolute_bound": "1/2",
+  "normalized_quadratic_coefficient": "7/32",
+  "source_commit": "33b070763fe518b562f133e8d4abe9b2ea54f734",
+  "source_sha256": {
+    "Klein64NineMatrixSquare.lean": "5f36daf71d2d4159c4a7863e8293ce9ccf014599f52e733def01335cb22fc2f7",
+    "PellLaboratoryBellGap.lean": "bed89069622733e783a577c1059476e9088f1b3fec96009a71393d1dccc8f6dc",
+    "PellLaboratoryTransport.lean": "a01b66efa2f8783028c3b0ca0effd49867dccd6ad0613a941d1869f883ed26ad"
+  },
+  "words": [
+    {
+      "central_rows": 62,
+      "cubic_residual": [
+        "0.902597868361308",
+        "0.902597868361309"
+      ],
+      "cubic_residual_without_parity_beat": [
+        "1.466233234416078",
+        "1.466233234416079"
+      ],
+      "envelope_minus_scaled_length": [
+        "0.110089818462286",
+        "0.110089818462287"
+      ],
+      "eta": "1/32",
+      "j": 31,
+      "k": 8,
+      "log_ratio_minus_prediction_over_eta_squared": [
+        "0.316302222327813",
+        "0.316302222327814"
+      ],
+      "n": 203,
+      "normalized_cubic_residual": [
+        "0.319116536701402",
+        "0.319116536701403"
+      ],
+      "normalized_quadratic_loss": [
+        "0.228722391771918",
+        "0.228722391771919"
+      ],
+      "parity_beat": 2,
+      "phase": [
+        "0.979745945593120",
+        "0.979745945593121"
+      ],
+      "phase_envelope": [
+        "6.453839818462286",
+        "6.453839818462287"
+      ],
+      "precision_bits": 1271,
+      "pullback_row_counts": {
+        "0": 140,
+        "1": 1,
+        "2": 62
+      },
+      "q": 17,
+      "retention": "31/32",
+      "rounded_log_prediction": [
+        "-0.000053238107560",
+        "-0.000053238107559"
+      ],
+      "scaled_length": "203/32",
+      "score_without_parity_beat": [
+        "2.827696347044632",
+        "2.827696347044633"
+      ],
+      "signed_score": [
+        "2.827795362424974",
+        "2.827795362424975"
+      ],
+      "terminal_log_ratio": [
+        "0.000255650781432",
+        "0.000255650781433"
+      ]
+    },
+    {
+      "central_rows": 50,
+      "cubic_residual": [
+        "1.245506610235272",
+        "1.245506610235273"
+      ],
+      "envelope_minus_scaled_length": [
+        "0.018670047777742",
+        "0.018670047777743"
+      ],
+      "eta": "1/64",
+      "j": 25,
+      "k": 18,
+      "log_ratio_minus_prediction_over_eta_squared": [
+        "0.171595461017315",
+        "0.171595461017316"
+      ],
+      "n": 186,
+      "normalized_cubic_residual": [
+        "0.440353085055015",
+        "0.440353085055016"
+      ],
+      "normalized_quadratic_loss": [
+        "0.225630516953984",
+        "0.225630516953985"
+      ],
+      "parity_beat": null,
+      "phase": [
+        "0.391592650479030",
+        "0.391592650479031"
+      ],
+      "phase_envelope": [
+        "2.924920047777742",
+        "2.924920047777743"
+      ],
+      "precision_bits": 1186,
+      "pullback_row_counts": {
+        "0": 136,
+        "2": 50
+      },
+      "q": 36,
+      "retention": "63/64",
+      "rounded_log_prediction": [
+        "0.000004492108666",
+        "0.000004492108667"
+      ],
+      "scaled_length": "93/32",
+      "signed_score": [
+        "2.828271319210466",
+        "2.828271319210467"
+      ],
+      "terminal_log_ratio": [
+        "0.000046385531766",
+        "0.000046385531767"
+      ]
+    },
+    {
+      "central_rows": 54,
+      "cubic_residual": [
+        "0.871465129798567",
+        "0.871465129798568"
+      ],
+      "cubic_residual_without_parity_beat": [
+        "4.496135394035012",
+        "4.496135394035013"
+      ],
+      "envelope_minus_scaled_length": [
+        "0.029386087479211",
+        "0.029386087479212"
+      ],
+      "eta": "1/128",
+      "j": 27,
+      "k": 36,
+      "log_ratio_minus_prediction_over_eta_squared": [
+        "0.123169603243112",
+        "0.123169603243113"
+      ],
+      "n": 235,
+      "normalized_cubic_residual": [
+        "0.308109451424090",
+        "0.308109451424091"
+      ],
+      "normalized_quadratic_loss": [
+        "0.221157105089250",
+        "0.221157105089251"
+      ],
+      "parity_beat": 2,
+      "phase": [
+        "0.214993240429275",
+        "0.214993240429276"
+      ],
+      "phase_envelope": [
+        "1.865323587479211",
+        "1.865323587479212"
+      ],
+      "precision_bits": 1431,
+      "pullback_row_counts": {
+        "0": 180,
+        "1": 1,
+        "2": 54
+      },
+      "q": 73,
+      "retention": "127/128",
+      "rounded_log_prediction": [
+        "-0.000014312027169",
+        "-0.000014312027168"
+      ],
+      "scaled_length": "235/128",
+      "score_without_parity_beat": [
+        "2.828383297235929",
+        "2.828383297235930"
+      ],
+      "signed_score": [
+        "2.828388945622968",
+        "2.828388945622969"
+      ],
+      "terminal_log_ratio": [
+        "-0.000006794351189",
+        "-0.000006794351188"
+      ]
+    },
+    {
+      "central_rows": 14,
+      "cubic_residual": [
+        "1.225216867355642",
+        "1.225216867355643"
+      ],
+      "envelope_minus_scaled_length": [
+        "0.013677699906099",
+        "0.013677699906100"
+      ],
+      "eta": "1/192",
+      "j": 7,
+      "k": 55,
+      "log_ratio_minus_prediction_over_eta_squared": [
+        "0.081047021352927",
+        "0.081047021352928"
+      ],
+      "n": 152,
+      "normalized_cubic_residual": [
+        "0.433179577665656",
+        "0.433179577665657"
+      ],
+      "normalized_quadratic_loss": [
+        "0.221006143633675",
+        "0.221006143633676"
+      ],
+      "parity_beat": null,
+      "phase": [
+        "0.038330036944867",
+        "0.038330036944868"
+      ],
+      "phase_envelope": [
+        "0.805344366572766",
+        "0.805344366572767"
+      ],
+      "precision_bits": 1016,
+      "pullback_row_counts": {
+        "0": 138,
+        "2": 14
+      },
+      "q": 110,
+      "retention": "191/192",
+      "rounded_log_prediction": [
+        "-0.000004768966133",
+        "-0.000004768966132"
+      ],
+      "scaled_length": "19/24",
+      "signed_score": [
+        "2.828410167829648",
+        "2.828410167829649"
+      ],
+      "terminal_log_ratio": [
+        "-0.000002570424973",
+        "-0.000002570424972"
+      ]
+    },
+    {
+      "central_rows": 224,
+      "cubic_residual": [
+        "0.866564977505669",
+        "0.866564977505670"
+      ],
+      "cubic_residual_without_parity_beat": [
+        "8.500763764293251",
+        "8.500763764293252"
+      ],
+      "envelope_minus_scaled_length": [
+        "0.010685840606573",
+        "0.010685840606574"
+      ],
+      "eta": "1/257",
+      "j": 112,
+      "k": 73,
+      "log_ratio_minus_prediction_over_eta_squared": [
+        "0.180459024098936",
+        "0.180459024098937"
+      ],
+      "n": 819,
+      "normalized_cubic_residual": [
+        "0.306376985966513",
+        "0.306376985966514"
+      ],
+      "normalized_quadratic_loss": [
+        "0.219942128350064",
+        "0.219942128350065"
+      ],
+      "parity_beat": 2,
+      "phase": [
+        "0.437015353953095",
+        "0.437015353953096"
+      ],
+      "phase_envelope": [
+        "3.197456268622137",
+        "3.197456268622138"
+      ],
+      "precision_bits": 4351,
+      "pullback_row_counts": {
+        "0": 594,
+        "1": 1,
+        "2": 224
+      },
+      "q": 147,
+      "retention": "256/257",
+      "rounded_log_prediction": [
+        "-0.000001547458281",
+        "-0.000001547458280"
+      ],
+      "scaled_length": "819/257",
+      "score_without_parity_beat": [
+        "2.828416340721605",
+        "2.828416340721606"
+      ],
+      "signed_score": [
+        "2.828417706128471",
+        "2.828417706128472"
+      ],
+      "terminal_log_ratio": [
+        "0.000001184740906",
+        "0.000001184740907"
+      ]
+    },
+    {
+      "central_rows": 4,
+      "cubic_residual": [
+        "0.864182706309694",
+        "0.864182706309695"
+      ],
+      "cubic_residual_without_parity_beat": [
+        "16.414179748093114",
+        "16.414179748093115"
+      ],
+      "envelope_minus_scaled_length": [
+        "0.002328453729012",
+        "0.002328453729013"
+      ],
+      "eta": "1/510",
+      "j": 2,
+      "k": 146,
+      "log_ratio_minus_prediction_over_eta_squared": [
+        "0.072391784697365",
+        "0.072391784697366"
+      ],
+      "n": 305,
+      "normalized_cubic_residual": [
+        "0.305534725907863",
+        "0.305534725907864"
+      ],
+      "normalized_quadratic_loss": [
+        "0.219349087697858",
+        "0.219349087697859"
+      ],
+      "parity_beat": 2,
+      "phase": [
+        "0.004167254085287",
+        "0.004167254085288"
+      ],
+      "phase_envelope": [
+        "0.600367669415287",
+        "0.600367669415288"
+      ],
+      "precision_bits": 1781,
+      "pullback_row_counts": {
+        "0": 300,
+        "1": 1,
+        "2": 4
+      },
+      "q": 293,
+      "retention": "509/510",
+      "rounded_log_prediction": [
+        "-0.000000239333891",
+        "-0.000000239333890"
+      ],
+      "scaled_length": "61/102",
+      "score_without_parity_beat": [
+        "2.828424395986419",
+        "2.828424395986420"
+      ],
+      "signed_score": [
+        "2.828424739460110",
+        "2.828424739460111"
+      ],
+      "terminal_log_ratio": [
+        "0.000000038989003",
+        "0.000000038989004"
+      ]
+    },
+    {
+      "central_rows": 158,
+      "cubic_residual": [
+        "1.219022931285669",
+        "1.219022931285670"
+      ],
+      "envelope_minus_scaled_length": [
+        "0.004737960740531",
+        "0.004737960740532"
+      ],
+      "eta": "1/512",
+      "j": 79,
+      "k": 147,
+      "log_ratio_minus_prediction_over_eta_squared": [
+        "0.110583832816025",
+        "0.110583832816026"
+      ],
+      "n": 768,
+      "normalized_cubic_residual": [
+        "0.430989690566999",
+        "0.430989690567000"
+      ],
+      "normalized_quadratic_loss": [
+        "0.219591776739388",
+        "0.219591776739389"
+      ],
+      "parity_beat": null,
+      "phase": [
+        "0.154895635972828",
+        "0.154895635972829"
+      ],
+      "phase_envelope": [
+        "1.504737960740531",
+        "1.504737960740532"
+      ],
+      "precision_bits": 4096,
+      "pullback_row_counts": {
+        "0": 610,
+        "2": 158
+      },
+      "q": 294,
+      "retention": "511/512",
+      "rounded_log_prediction": [
+        "-0.000000511842901",
+        "-0.000000511842900"
+      ],
+      "scaled_length": "3/2",
+      "signed_score": [
+        "2.828424755440244",
+        "2.828424755440245"
+      ],
+      "terminal_log_ratio": [
+        "-0.000000089999056",
+        "-0.000000089999055"
+      ]
+    }
+  ]
+}
