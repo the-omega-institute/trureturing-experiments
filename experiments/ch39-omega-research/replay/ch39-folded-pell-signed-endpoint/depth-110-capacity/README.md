@@ -92,6 +92,12 @@ census, signed recurrence, interval arithmetic and native transitions.
 | [Tight-gap report](input/inputs/tight-gap-3794.json) | [Experiments #3794](https://github.com/the-omega-institute/trureturing-experiments/pull/3794) |
 | [Finite-depth report](input/inputs/finite-100-3795.json) | [Experiments #3795](https://github.com/the-omega-institute/trureturing-experiments/pull/3795) |
 
+The signed-survivor report and screen scope are pinned outputs of the
+earlier two-row screen. The source paths recorded in that scope refer
+to the earlier working directory. This replay starts with the four
+reports in the table. Use the replay tree at this commit to obtain
+the depth-110 files.
+
 Run from this directory.
 
 ~~~sh
