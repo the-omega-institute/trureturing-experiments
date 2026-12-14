@@ -1,0 +1,61 @@
+# Rooted Pell equality exclusion at depth 119
+
+At the full accepted fixed-strength tail crossing \(\tau\), every accepted native word from physical root 0 with exactly 119 chronological rows has squared Bell score \(H_w(\tau)<T=196/25\). Use the definite-sheet seed \(qq^{\mathsf T}/10\), \(q=(2,1,1,-2)\), all 64 J.5 addresses, retention \(c=1-\tau\) for every row, pinching followed by trace-normalized squaring, and the sheet-blind \(ZZ+ZX+XZ-XX\) readout. The seed chart is \((R,k,t,h)=(3/4,0,0,0)\) with \(k=s^2\).
+
+## Localization from the weak score premise
+
+Suppose \(H_w(\tau)\ge T\). The eligible squared arm is \(4(1+R)^2(1-k)/((1+R^2)(1+t)^2)\). The other absolute score forms are bounded by \(2\). Nonnegative \(k,t\) and \(100(1+R)^2-196(1+R^2)=8(4R-3)(4-3R)\) force \(R\in[3/4,4/3]\). The inclusive terminal eligibility and early whole-guide cuts leave a canonical length-40 ending at tag 10 and its exchange at tag 4. At depth 119 every word extends beyond the early splits. The replay calls the landed early localization checker with the depth-119 strength pins and regenerates the early signed bounds through its producer. [#3800 inclusive localization](https://github.com/the-omega-institute/trureturing-experiments/pull/3800)
+
+Let \(F_w(\eta,x)\) be the matched log score at strength \(\eta\) and terminal \(R=\exp(x)\), with zero transverse inlet and variable positive inlet ratio. At the native terminal ratio it agrees with the native log score. Write \(e=\eta/(2-\eta)\). The guide optimizer lies in \([801/800,100193/100000]\), where the fixed-terminal bound \(\partial_e F_w\le-2/5\) transports the earlier cap \(T+m\), \(m=1.03361265\cdot10^{-47}\), from the comparison pin \(\alpha<\tau\) to the optimizer at \(\tau\). The log curvature \(F_{xx}\le-3/10\) and \((20/3)m/T<(3\cdot10^{-24})^2\) place the native log ratio within \(3\cdot10^{-24}\) of that optimizer. This puts \(R\) inside the derivative domain \([5/6,6/5]\).
+
+Hold the native \(x\) fixed and transfer to \(\alpha\). Then \(F_w(\alpha,x)\ge \log H_w(\tau)+(2/5)(e(\tau)-e(\alpha))>\log T\), including a hypothetical tie at \(\tau\). At \(\alpha\), the cap and curvature again give a \(3\cdot10^{-24}\) distance to the guide optimizer. The matched transfer bound and trial slope put the log ratio within \(3\cdot10^{-24}+9.2\cdot10^{-22}+10^{-25}<10^{-21}\) of the reference trial, inside the wide three-pair window. [#3800 transport and trial bounds](https://github.com/the-omega-institute/trureturing-experiments/pull/3800)
+
+## Signed suffix cover
+
+For a comparator \(P\) realized at strength \(\tau\) and the same terminal \(R\), the full accepted tail maximum gives \(H_P(\tau,R)\le T\). A strictly negative signed upper \(U_P\) implies \(\log(H_w(\tau)/T)\le U_P-\log(T/H_P)<0\). The three-pair ledger cuts 39 leaves against \(A\) and 169 more by direct or rebased comparison against \(C\). Three canonical length-49 cylinders and their exchanges remain. For each, a hit requires
+\[
+\frac3{20}(x-x_{*,C})^2\le \log(T/H_C(\tau,R))\le \log(H_w(\tau)/H_C(\tau,R))\le U_C .
+\]
+The ledger bounds \((20/3)\max U_C < (4.627\cdot10^{-29})^2\). Its signed slope and curvature put the log optimizer for \(C\) within \(3.4\cdot10^{-42}\) of \(\log R_0\), where \(R_0=1.00155661247005355152590421080527037820301919654065\). Thus \(R\) must lie in the closed window \(J\), obtained by rounding \([R_0/(1+2d),R_0(1+2d)]\) outward on the \(10^{-105}\) grid, with \(d=4.627\cdot10^{-29}+3.4\cdot10^{-42}\). [#3791 three-pair cover](https://github.com/the-omega-institute/trureturing-experiments/pull/3791)
+
+The complete cover on \(J\) has 107 cuts with strictly negative uppers against \(D\) and 58 canonical length-74 leaves with their exchanges. Depth 119 extends beyond every internal split. The comparison bounds hold over earlier transverse inlets at the fixed terminal ratio of the rooted word. The replay checks both partitions and verifies that the length-74 leaves are exactly the reported frontier. [#3794 tight-gap cover](https://github.com/the-omega-institute/trureturing-experiments/pull/3794)
+
+## Rooted parity and forward ratio check
+
+The 16-tag native automaton flips parity on each row. Its accepting tags are \(\{0,2,4,10\}\). All 45-row prefixes from root 0 land in the odd class. From odd cut tags, every canonical frontier word ends at 10 and every exchanged word ends at 9. From even cut tags the corresponding ends are 14 and 4. Thus there are \(58\cdot3^{45}\) tag-10 joins and zero tag-4 joins on the depth-119 frontier. Row exchange preserves \(R,k,t,H\), reverses \(h\), and exchanges the parity classes.
+
+In the shared recurrence, the row-3 gain for \(R\) is \(c\) and the side-row gain is \((1+\epsilon e h)/(1-e)\), with \(\epsilon=1\) for row 1 and \(\epsilon=-1\) for row 2. The \(h\) updates are \(th\) and \(\epsilon[(e+t)/(1+et)][(e+\epsilon h)/(1+\epsilon e h)]\), respectively. The native box has \(t\in[0,M]\), \(h\in[-M,M]\), \(M=137/10000\). Enclose each gain over the full closed strength bracket by propagating the \(h\) bound through the last three rows, allowing all \(t\) in its invariant interval at each step. Shorter contexts start from the seed \(h=0\). The replay uses the landed `row_data` \(h\) image, `gain`, native automaton and outward interval operations on a \(2^{-128}\) grid. [#3805 shared recurrence usage](https://github.com/the-omega-institute/trureturing-experiments/pull/3805)
+
+Start at \(R=3/4\) and group the 45-row prefixes by the number of row-3 symbols and their final three rows. Extend each class by each row, multiply by its gain interval, and take the hull and sum multiplicities whenever the new class agrees. Induction encloses every rooted prefix ratio. Apply the 74 subsequent gains along each suffix in chronological order, updating the context after each row. Outward rounding retains every compatible ratio, including endpoints. All 67,338 terminal intervals are disjoint from the further outward-rounded \(J\).
+
+| Check | Result |
+| --- | ---: |
+| Prefix classes | 1,161 |
+| Tag-10 joins | 171,350,136,979,948,354,521,294 |
+| Tag-4 joins | 0 |
+| Joins strictly below \(J\) | 74,113,019,428,004,807,166,158 |
+| Joins strictly above \(J\) | 97,237,117,551,943,547,355,136 |
+| Minimum terminal separation in units of \(2^{-128}\) | 1992972318287783454093779441474282381 |
+
+This contradicts \(R\in J\). The original independent replay also checked the frontier and join census against the landed backward ratio report, whose 50 closed root-ratio boxes have minimum distance \(486437626250097177331241306197673/10^{35}\) from \(3/4\). The forward proof covers all 58 canonical suffixes. [#3795 backward ratio report](https://github.com/the-omega-institute/trureturing-experiments/pull/3795)
+
+## Inherited premises and scope
+
+The proof uses the inherited native invariant box, unique positive terminal-ratio matching, differentiability, optimizer, curvature and fixed-ratio strength bounds, and the same-strength closure and realization of admitted tails with the full accepted tail maximum equal to \(T\) at \(\tau\). The replay checks root access, repeatable loops and accepting endings for \(A,B,C,D\) in both orientations. The fixed-strength realization theorem supplies positive ratio steering and convergence to the matched profiles. This permits signed comparisons uniform over the full transverse inlet box. The pinned adaptive report has a strict lower witness and strictly negative upper excesses for the inherited complement, adaptive cuts and depth-44 frontier at the strength pins. The strength interval encloses the crossing for the ratio calculation. The score conclusion is at \(\tau\) and exactly depth 119. [Landed tail and closure sources](https://github.com/the-omega-institute/trureturing-experiments/tree/ccafef7567f33b1e9e9fc793b1273d60d45e4f26/experiments/ch39-omega-research/replay)
+
+## Replay
+
+Use Python 3.10 or later with assertions enabled. Run from the repository root.
+
+~~~sh
+signed=experiments/ch39-omega-research/replay/ch39-folded-pell-signed-endpoint
+python3 -EBS "$signed/three_pair_gap.py" > three-pair.json
+python3 -EBS "$signed/tight_gap.py" > tight-gap.json
+python3 -EBS "$signed/../ch39-folded-pell-global-tail/replay.py" --adaptive > adaptive.json
+python3 -EBS "$signed/depth-119/replay.py" three-pair.json tight-gap.json adaptive.json > depth-119.json
+printf '%s\n' 'b26dafc4f631bd0f9886ae4f0ff939a893fcfab26f66ec317aef894b724ba5d3  depth-119.json' | sha256sum -c
+~~~
+
+The verifier checks the three [report digests](inputs.json). Its output contains
+the exact strength pins, the signed maxima, the rooted tag and center-count
+censuses, and the nearest terminal interval for each suffix.
