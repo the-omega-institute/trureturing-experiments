@@ -1,0 +1,302 @@
+{
+  "bell_terminal_counts": [
+    {
+      "count": 8,
+      "parity": 0,
+      "shortest_word": [
+        0,
+        12
+      ],
+      "sign": -1
+    },
+    {
+      "count": 8,
+      "parity": 1,
+      "shortest_word": [
+        4
+      ],
+      "sign": -1
+    },
+    {
+      "count": 8,
+      "parity": 0,
+      "shortest_word": [],
+      "sign": 1
+    },
+    {
+      "count": 8,
+      "parity": 1,
+      "shortest_word": [
+        2
+      ],
+      "sign": 1
+    }
+  ],
+  "block_projection_basis_checks": 15,
+  "distinct_gate_matrices": 64,
+  "distinct_pulled_readers": 72,
+  "frame_diagonalization_checks": 27,
+  "parity_contexts": 1152,
+  "pin": "33b070763fe518b562f133e8d4abe9b2ea54f734",
+  "product_edges": 36864,
+  "product_row_counts": {
+    "0": 192,
+    "1": 192,
+    "2": 192
+  },
+  "products": 576,
+  "seed_score": "14/5",
+  "signed_square_images_checked": 5184,
+  "source_sha256": {
+    "HurwitzChiralParity.lean": "e306981c47437fe3d1183b9ecc53fa9070e1b7a1f92acb3d5e1113102b2b61d0",
+    "HurwitzGateRelation.lean": "d72f1c4c19f3289cd21f894c27a54c2528ceba4180f8e53625101c854954b80e",
+    "Klein64TwoSheetPurity.lean": "7d4bf6f79bef2e61e0f5f499f3e5c3fb22d9e380911072bbd98c561145c8823e",
+    "LabelledQubit/LaboratoryFrame.lean": "e8a5f647adb1f4dc685eced665c65d23db4d0305a275c8cf04862da2a66b4f0d",
+    "NativeCyclicSpinObstruction.lean": "63c00f6206526f98b7be96059cd94eccb85c8fcd1be1feb976df63dbdba1dbd1",
+    "SheetBeat/Klein64NineMatrixSquare.lean": "5f36daf71d2d4159c4a7863e8293ce9ccf014599f52e733def01335cb22fc2f7",
+    "SheetBeat/PellLaboratoryTransport.lean": "a01b66efa2f8783028c3b0ca0effd49867dccd6ad0613a941d1869f883ed26ad"
+  },
+  "tree": "73d769caf4c5e6f478f8b8202b703f81be32292d",
+  "weighted_compression_over_L": "7/32",
+  "word_facts": [
+    {
+      "addresses": [
+        0,
+        10
+      ],
+      "n_minus_3m_parity": 0,
+      "pullback_rows": [
+        0,
+        0
+      ],
+      "pulled_reader": [
+        1,
+        1,
+        1,
+        -1,
+        1,
+        -1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      "twice_product": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "addresses": [
+        11,
+        16,
+        11,
+        16,
+        0,
+        10
+      ],
+      "n_minus_3m_parity": 0,
+      "pullback_rows": [
+        2,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "pulled_reader": [
+        1,
+        1,
+        1,
+        -1,
+        1,
+        -1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      "twice_product": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "addresses": [
+        2
+      ],
+      "n_minus_3m_parity": 1,
+      "pullback_rows": [
+        1
+      ],
+      "pulled_reader": [
+        1,
+        1,
+        1,
+        -1,
+        1,
+        -1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1
+      ],
+      "twice_product": [
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        1,
+        1,
+        -1,
+        -1
+      ]
+    },
+    {
+      "addresses": [
+        4
+      ],
+      "n_minus_3m_parity": 1,
+      "pullback_rows": [
+        1
+      ],
+      "pulled_reader": [
+        -1,
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        1,
+        -1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        -1
+      ],
+      "twice_product": [
+        1,
+        -1,
+        -1,
+        1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "addresses": [
+        0,
+        12
+      ],
+      "n_minus_3m_parity": 0,
+      "pullback_rows": [
+        0,
+        0
+      ],
+      "pulled_reader": [
+        -1,
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        1,
+        -1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        -1
+      ],
+      "twice_product": [
+        0,
+        2,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        -2,
+        0
+      ]
+    }
+  ]
+}
