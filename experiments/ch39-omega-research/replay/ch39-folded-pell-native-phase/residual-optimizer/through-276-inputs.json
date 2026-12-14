@@ -1,0 +1,42 @@
+{
+  "prior_tree": "6ef5b628e5fc97565383f75b3aabb1149dd94f20",
+  "prior": {
+    "path": "through-276-receipts/through-272.json",
+    "sha256": "8b31af8dd2e4f8696d1482e210b615dfdf8ec880cad921a8228c325d07d046c5",
+    "original": "sshx-r581-fifth-order-and-replay.O0jz3CvF/rooted-through272-port/verification/through-272.extracted.json"
+  },
+  "depth_pairs": [
+    {
+      "depths": [
+        273,
+        274
+      ],
+      "original": {
+        "path": "through-276-receipts/r579-rooted-273-274.json",
+        "sha256": "2a3491b63b8168bde289a29ab6a87cb44178da6f61c1730fa3c5545ccbf49970",
+        "original": "sshx-r579-endpoints-and-quadratic-height.HQdogYH6/rooted-273-274-analysis/rooted-273-274.json"
+      },
+      "independent": {
+        "path": "through-276-receipts/r580-rooted-273-274-audit.json",
+        "sha256": "2dbbaee9aaed84a15cae6631ccd86c26208b8fb7f7eefffc12a397e8710f2997",
+        "original": "sshx-r580-length-and-asymptotic-frontier.F1rdP6s5/rooted-273-274-independent/independent-audit.json"
+      }
+    },
+    {
+      "depths": [
+        275,
+        276
+      ],
+      "original": {
+        "path": "through-276-receipts/r580-rooted-275-276.json",
+        "sha256": "2190714d8a8f72956c7b63c7c959041bb7fc3df8f53af7a2df15b8bf9a2aeae6",
+        "original": "sshx-r580-length-and-asymptotic-frontier.F1rdP6s5/rooted-275-276-analysis/rooted-275-276.json"
+      },
+      "independent": {
+        "path": "through-276-receipts/r581-rooted-275-276-audit.json",
+        "sha256": "940581a86809bd7821d9098a604fc4d9418791fd2526606f00647abe2e1d095f",
+        "original": "sshx-r581-fifth-order-and-replay.O0jz3CvF/rooted-275-276-independent/independent-audit.json"
+      }
+    }
+  ]
+}
