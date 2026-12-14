@@ -68,6 +68,15 @@ The least scaled length at the optimal quadratic coefficient depends on the
 limiting fractional phase. The [native witness replay](phase-envelope/README.md)
 checks both parity choices and the finite histories used in the phase analysis.
 
+## Seventh-order deficit near full retention
+
+For the fixed Pell seed, fixed laboratory reader, native gates and shared
+retention, the infimum of the deficit over all finite words has seventh-order
+coefficient 8147/32768. The exact checkers reproduce the local series and the
+finite native block identities. The proof gives the uniform lower estimate
+and finite witness for every sufficiently small positive strength.
+[Proof and replay](seventh-order/README.md)
+
 ## Exact finite Pell threshold
 
 The projective recurrence gives a nonzero integer polynomial for each
