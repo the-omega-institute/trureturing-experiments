@@ -24,10 +24,18 @@ class Interval:
     lo: int
     hi: int
 
+    def __post_init__(self):
+        if type(self.lo) is not int or type(self.hi) is not int:
+            raise TypeError("Scaled interval endpoints must be integers")
+        if self.lo > self.hi:
+            raise ValueError("Interval lower endpoint exceeds upper endpoint")
+
     @classmethod
     def bounds(cls, lower, upper=None):
         lower = Fraction(lower) * SCALE
         upper = lower if upper is None else Fraction(upper) * SCALE
+        if lower > upper:
+            raise ValueError("Interval lower endpoint exceeds upper endpoint")
         return cls(lower.numerator // lower.denominator,
                    -(-upper.numerator // upper.denominator))
 
@@ -165,6 +173,14 @@ def row(z, p, retention, sign):
 
 
 def split(lo, hi, n):
+    """Cover ordered rational endpoints by n closed outward-rounded cells."""
+    if type(n) is not int:
+        raise TypeError("Subdivision count must be an integer")
+    if n < 1:
+        raise ValueError("Subdivision count must be positive")
+    lo, hi = Fraction(lo), Fraction(hi)
+    if lo > hi:
+        raise ValueError("Subdivision lower endpoint exceeds upper endpoint")
     step = (hi-lo)/n
     return [Interval.bounds(lo+step*i, lo+step*(i+1)) for i in range(n)]
 
@@ -191,9 +207,7 @@ def audit_grid(n_p, n_s, slopes, curvatures, retention):
 
 
 def intersect(left, right):
-    result = Interval(max(left.lo, right.lo), min(left.hi, right.hi))
-    assert result.lo <= result.hi
-    return result
+    return Interval(max(left.lo, right.lo), min(left.hi, right.hi))
 
 
 def ratio_factor(h, retention, sign):
@@ -204,7 +218,9 @@ def ratio_factor(h, retention, sign):
 
 
 def p_box(r):
-    # The exact map is increasing for positive r.
+    """Enclose R^2/(1+R^2) for a nonnegative ratio, including R=0."""
+    if r.lo < 0:
+        raise ValueError("Ratio interval must be nonnegative")
     lo, hi = (Fraction(n, SCALE) for n in (r.lo, r.hi))
     return Interval.bounds(fraction_to_p(lo), fraction_to_p(hi))
 
