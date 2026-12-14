@@ -62,6 +62,45 @@ Starting from the eight depth-153 suffixes, the replay covers depths 153–257 w
 
 Any finite weak hit at the crossing therefore has depth at least 261 and ends in \(\texttt{131}U^3D^2E_7\) or \(\texttt{231}U^3D^2E_7\) at even total depth. At odd total depth exchange rows 1 and 2 throughout the ending. Both even endings send all eight reachable odd-prefix tags to 4. Both reflected endings send all eight reachable even-prefix tags to 10. The cuts at 236, 210, 184, 152 and 0 rows before the terminal are linked chronologically by \(D,D,BU^4,E_6\) in the even normalization. Whether an arbitrary older prefix can realize a single physical orbit with a weak hit at the crossing remains open. [Native independent approval](archive/sshx-r572-gluing-and-publication.hMDcx8cA/native-run-root/6b1ff8262df566fa646ea15d/attempt-1/result.json)
 
+## Rooted boundary through depth 264
+
+At the same full accepted fixed-strength crossing \(\tau\), assume the inherited
+matched-profile admission and cover, so that any remaining finite weak hit has
+terminal ratio in the original closed \(J^+\) and ends in one of the two length-257
+endings above. The closed strength bracket for \(\eta=\tau\) and \(J^+\) have the
+exact rational endpoints in [depth-261-inputs.json](depth-261-inputs.json). Use
+the definite-sheet Pell seed \((2,1,1,-2)\), chart \((3/4,0,0,0)\), native root
+tag 0 and the same retention \(c=1-\eta\) for the entire chronological word.
+Exchange rows 1 and 2 throughout the physical word at odd depth. The terminal
+tags are 10 at odd depth and 4 at even depth.
+
+| Depth | Rooted words | Below \(J^+\) | Above \(J^+\) |
+| --- | ---: | ---: | ---: |
+| 261 | 162 | 66 | 96 |
+| 262 | 486 | 262 | 224 |
+| 263 | 1,458 | 946 | 512 |
+| 264 | 4,374 | 1,878 | 2,496 |
+
+For each of these 6,480 words the outward terminal ratio interval is strictly
+disjoint from \(J^+\) over the full closed strength bracket. The upper bound
+for the squared Bell score is also strictly below \(196/25\) for every word.
+This excludes nonempty weak hits, including equality, through depth 264 at
+the stated crossing. A remaining hit must have depth at least 265 and still
+satisfy the inherited ending and terminal-ratio conditions. Finite attainment
+in that residual class remains open. The empty word attains the threshold.
+
+R574 independently checked the R573 exclusions at depths 261–262. R575
+independently reviewed the R574 exclusions at depths 263–264. The portable
+replay recomputes every ratio with the inherited outward chart recurrence and
+checks the native tag at both the suffix cut and the terminal state. It checks
+each score bound directly. The digest for each group covers the rows in order
+of normalized prefix, with the normalized and physical prefixes, prefix tag,
+terminal tag, side of \(J^+\) and outward ratio endpoints in units of
+\(10^{-50}\). At depths 263–264 it also checks the digest of the outward
+squared-score bounds against the original chart receipt. The input file records
+the original receipts and their SHA-256 digests.
+[Original receipt pins and group checks](through-264-inputs.json)
+
 ## Replay
 
 Use Python 3.10 or later with assertions enabled and Git with the blobs at the pinned commit `ee58c7288d659e0cab908bf3742f634d098b9837` available locally. Run in Bash from the experiments repository root.
@@ -83,3 +122,9 @@ python3 -IBS "$package/replay.py" --receipt depth-261 | cmp - "$package/$audit/i
 ```
 
 The `depth-261` route repeats the through-153 checks and recomputes every R569 cover layer against the SHA-256 of its key-sorted JSON. It checks the original R572 native approval, recomputes all 78 intervals and emits the R572 boundary receipt byte for byte. The boundary input contains the rooted checks from the R571 gluing receipt. The receipt hashes and their original paths are recorded in the archived review pins. [Boundary input](depth-261-inputs.json) · [Original review pins](archive/sshx-r572-gluing-and-publication.hMDcx8cA/d261-cut-independent/input-pins.json)
+
+The `through-264` route verifies the original `depth-261` receipt before checking all four new depths and emitting the finite summary. The replay package can also be run from an extracted archive by passing `--experiments-root /path/to/experiments` to locate the pinned Git blobs.
+
+```bash
+python3 -IBS "$package/replay.py" --receipt through-264
+```

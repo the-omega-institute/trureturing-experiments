@@ -1,0 +1,124 @@
+{
+  "chart_grid": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+  "groups": [
+    {
+      "depth": 261,
+      "ending_head": "131",
+      "nearest_physical_prefix": "3121",
+      "ratio_records_sha256": "0adafd14f7451ef14215674cd6a72e999e649d2e4f367338cd2c6ecf7bd13019",
+      "ratio_sides": {
+        "above": 48,
+        "below": 33
+      },
+      "routes": 81
+    },
+    {
+      "depth": 261,
+      "ending_head": "231",
+      "nearest_physical_prefix": "3212",
+      "ratio_records_sha256": "fb7e0f9dbbd3977308a17309f6a6047ed1181ec1fda99f67552c31e4bb8b4f42",
+      "ratio_sides": {
+        "above": 48,
+        "below": 33
+      },
+      "routes": 81
+    },
+    {
+      "depth": 262,
+      "ending_head": "131",
+      "nearest_physical_prefix": "33111",
+      "ratio_records_sha256": "4cd3f4f0fc1f69cb70a7af70b4fc72ba8c77aadf2cc4fd9a02b42e7f2b674c84",
+      "ratio_sides": {
+        "above": 112,
+        "below": 131
+      },
+      "routes": 243
+    },
+    {
+      "depth": 262,
+      "ending_head": "231",
+      "nearest_physical_prefix": "33222",
+      "ratio_records_sha256": "f0fa3c350f9edc9b519671c424925b8366eaf0b88f9911939286abdeedda94f5",
+      "ratio_sides": {
+        "above": 112,
+        "below": 131
+      },
+      "routes": 243
+    },
+    {
+      "depth": 263,
+      "ending_head": "131",
+      "nearest_physical_prefix": "332222",
+      "ratio_records_sha256": "521ef3b42c1b3e577cbdc583e8b27f74df6b13c05941766a1cd5ce4ba9a6b807",
+      "ratio_sides": {
+        "above": 256,
+        "below": 473
+      },
+      "routes": 729,
+      "score_bounds_sha256": "f20bd18b7272089568c5187ba952056a542e326874e50a889f82ff0adfce0639"
+    },
+    {
+      "depth": 263,
+      "ending_head": "231",
+      "nearest_physical_prefix": "331111",
+      "ratio_records_sha256": "d8d831a0a8b01936021ac28c0ce73978aa02268783d92c31390b46d16b4cc6b7",
+      "ratio_sides": {
+        "above": 256,
+        "below": 473
+      },
+      "routes": 729,
+      "score_bounds_sha256": "a46d3dce7a6aa67dbfe992c417cb04bde7398ef7b38d0877eb80f953bdbd3379"
+    },
+    {
+      "depth": 264,
+      "ending_head": "131",
+      "nearest_physical_prefix": "3321212",
+      "ratio_records_sha256": "134ff1089e32becf1af8c2fc5ace34bbde80860e060380bbfd6d3c66af5dc6a5",
+      "ratio_sides": {
+        "above": 1248,
+        "below": 939
+      },
+      "routes": 2187,
+      "score_bounds_sha256": "a9a422a3efbdb4769acc581d331be93825f47920591e0767450dc0a8802c9554"
+    },
+    {
+      "depth": 264,
+      "ending_head": "231",
+      "nearest_physical_prefix": "3312121",
+      "ratio_records_sha256": "783ff748a9afbcdc141930f3581ef1c0bbe6098b87e523b29fc2debb8bde63b0",
+      "ratio_sides": {
+        "above": 1248,
+        "below": 939
+      },
+      "routes": 2187,
+      "score_bounds_sha256": "1507489ee01476ecaa83068993148820ba5b0bfe668aa94aaeff5df0035ad0e0"
+    }
+  ],
+  "original_receipts": {
+    "R573_depths_261_262": {
+      "path": "sshx-r573-phase-envelope-and-rooted-cut.8Zk6ifmh/d261-rooted-boundary/rooted-receipt.json",
+      "sha256": "6a46cd2da93cdf9f17695c3e77adcf76664b46493d54bc47eff56ac0f8f9ee37"
+    },
+    "R574_depths_263_264": {
+      "path": "sshx-r574-cubic-and-certified-frontier.Z5Nm044l/rooted-263-264-analysis/rooted-263-264.json",
+      "sha256": "9e789b862326322b96dac939f6837af5a9db40a4fd5a028b8adb9ffa82cd354c"
+    },
+    "R574_independent_depth_261": {
+      "path": "sshx-r574-cubic-and-certified-frontier.Z5Nm044l/d262-rooted-boundary-audit/independent-261.json",
+      "sha256": "7c9595deedc9613acb9b82920be4576dbde733e950b57620a1a81c03ce63eeb8"
+    },
+    "R574_independent_depth_262": {
+      "path": "sshx-r574-cubic-and-certified-frontier.Z5Nm044l/d262-rooted-boundary-audit/independent-262.json",
+      "sha256": "9b5932f8595cde94f5b5f2fb6435d8efbb8e60ee4990dd97b7217fa828b92098"
+    },
+    "R574_review_depths_261_262": {
+      "path": "sshx-r574-cubic-and-certified-frontier.Z5Nm044l/d262-rooted-boundary-audit/audit-receipt.json",
+      "sha256": "21fbd3e72e72787e4ded0267806197de8d78464fe204e2d1f770b1adceea3d8f"
+    },
+    "R575_review_depths_263_264": {
+      "path": "sshx-r575-algebraic-and-cubic-boundaries.CFLlpMqg/rooted-263-264-audit/boundary-audit.json",
+      "sha256": "39df28881e1f846d0d1da364fc573fe7eca9385671fffe7c1c7fdeb499f20441"
+    }
+  },
+  "report_grid": 100000000000000000000000000000000000000000000000000
+}
