@@ -73,7 +73,8 @@
     "archive/sshx-r572-gluing-and-publication.hMDcx8cA/native-run-root/6b1ff8262df566fa646ea15d/attempt-1/completion.sentinel": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1",
     "archive/sshx-r572-gluing-and-publication.hMDcx8cA/native-run-root/6b1ff8262df566fa646ea15d/attempt-1/result.json": "d68c8ff4e444ed4bda5f2882b323a040c826e054958833b7477f9b7f7e523462",
     "archive/sshx-r572-gluing-and-publication.hMDcx8cA/native-run-root/6b1ff8262df566fa646ea15d/attempt-1/status.json": "f670497852d0e4be9fac53a869388718d42034f8437fa6fd3eafa931026b5c9d",
-    "depth-261-inputs.json": "2585868d764be8d2f0960db56a95cb5be580d786d9faeadf23ee04e82655f727"
+    "depth-261-inputs.json": "2585868d764be8d2f0960db56a95cb5be580d786d9faeadf23ee04e82655f727",
+    "through-264-inputs.json": "dbe5a19df678350456b43656654978f014cf340f9dcbca01c796eb01450e21b8"
   },
   "audit_receipt": "archive/sshx-r564-optimizer-and-scope.mNr5Pfpo/optimizer-two-context-audit/audit-receipt.json",
   "depth_113_to_153": {
@@ -124,6 +125,7 @@
     "R563": "archive/sshx-r563-real-gap-and-residual.KvAWDBmK/native-run-root/6b1fdc4a925dea042bed2c08/attempt-1/result.json",
     "R564": "archive/sshx-r564-optimizer-and-scope.mNr5Pfpo/native-run-root/6b1fdee5c66b32fe7f5b2302/attempt-1/result.json"
   },
+  "through_264_inputs": "through-264-inputs.json",
   "visit_induction": {
     "approval_result": "archive/sshx-r566-final-context-and-proof.QdsaAD8b/native-run-root/6b1fe2d78c0e645412a01e67/attempt-1/result.json",
     "audit_source": "archive/sshx-r566-final-context-and-proof.QdsaAD8b/prepend-visit-induction-audit/audit.py",

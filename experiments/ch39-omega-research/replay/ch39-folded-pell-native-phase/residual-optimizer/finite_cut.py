@@ -163,3 +163,103 @@ def replay_boundary(independent, glue, edges, suffixes, routes, pairs, prefix_ta
         "necessary_even_suffixes": suffixes,
         "necessary_odd_suffixes": [word.translate(MIRROR) for word in suffixes],
     }
+
+
+def replay_rooted_cut(kernel, native, prior, original):
+    """Check the exact finite prepends of the inherited length-257 endings."""
+    eta = prior["strength_eta_closed"]
+    window = prior["terminal_ratio_J_plus_closed"]
+    left, right = map(Fraction, window)
+    endings = prior["necessary_even_suffixes"]
+    grid = original["report_grid"]
+    threshold = Fraction(196, 25)
+    assert native["SEED"] == (2, 1, 1, -2)
+    assert native["CENTER_SCORE_STATES"] == {4, 10}
+    assert len(set(endings)) == 2 and all(len(ending) == LAST_DEPTH for ending in endings)
+
+    # Match the R573/R574 outward chart arithmetic and restore the caller's grid.
+    arithmetic = kernel.Interval.__init__.__globals__
+    saved_grid = arithmetic["GRID"]
+    arithmetic["GRID"] = original["chart_grid"]
+    groups = []
+    try:
+        enclosure = kernel.Enclosure(tuple(map(Fraction, eta)), (left, right), (left, right))
+        for depth in range(261, 265):
+            for ending in endings:
+                expected = original["groups"][len(groups)]
+                assert (depth, ending[:3]) == (expected["depth"], expected["ending_head"])
+                groups.append(replay_rooted_group(
+                    kernel, enclosure, native["follow"], depth, ending, (left, right),
+                    grid, threshold, expected))
+    finally:
+        arithmetic["GRID"] = saved_grid
+    assert len(groups) == len(original["groups"])
+
+    return {
+        "issue": 8453,
+        "root_seed": list(native["SEED"]),
+        "root_tag": 0,
+        "root_chart": ["3/4", "0", "0", "0"],
+        "eta_closed": eta,
+        "J_plus_closed": window,
+        "squared_threshold": str(threshold),
+        "necessary_even_suffixes": endings,
+        "necessary_odd_suffixes": prior["necessary_odd_suffixes"],
+        "report_grid": grid,
+        "groups": groups,
+        "additional_checked_words": sum(group["routes"] for group in groups),
+        "last_excluded_nonempty_depth_at_crossing": 264,
+        "first_possible_nonempty_depth_at_crossing": 265,
+    }
+
+
+def replay_rooted_group(kernel, enclosure, follow, depth, ending, window, grid, threshold, expected):
+    left, right = window
+    physical_ending = ending.translate(MIRROR) if depth % 2 else ending
+    required_tag = 10 if depth % 2 else 4
+    rows, score_bounds, gaps = [], [], []
+    sides = {"above": 0, "below": 0}
+    for letters in product(ROWS, repeat=depth - LAST_DEPTH):
+        prefix = "".join(letters)
+        physical_prefix = prefix.translate(MIRROR) if depth % 2 else prefix
+        prefix_tag = follow(physical_prefix)
+        tag = follow(physical_ending, prefix_tag)
+        assert tag == required_tag
+        word = physical_prefix + physical_ending
+        state = kernel.trace(word, kernel.Interval(Fraction(3, 4)), enclosure.c, enclosure.e)[-1]
+        ratio = state[0].grid_pair(grid)
+        lo, hi = (Fraction(endpoint, grid) for endpoint in ratio)
+        if hi < left:
+            side, gap = "below", (left - hi, left - lo)
+        else:
+            assert lo > right, (word, ratio)
+            side, gap = "above", (lo - right, hi - right)
+        sides[side] += 1
+        gaps.append((gap, physical_prefix))
+        rows.append([prefix, physical_prefix, prefix_tag, tag, side, ratio])
+
+        # In either accepting tag, the extra absolute branch |x+z| is at most 2.
+        bell_lo, bell_hi = kernel.score(state).grid_pair(grid)
+        score = (bell_lo, max(bell_hi, 4 * grid))
+        assert Fraction(score[1], grid) < threshold, word
+        score_bounds.append(score)
+
+    assert len(rows) == expected["routes"] == 3 ** (depth - LAST_DEPTH)
+    assert sides == expected["ratio_sides"]
+    ratio_digest = sha256(json.dumps(rows, separators=(",", ":")).encode("utf-8")).hexdigest()
+    assert ratio_digest == expected["ratio_records_sha256"], (depth, ending[:3], ratio_digest)
+    if "score_bounds_sha256" in expected:
+        score_digest = sha256(json.dumps(score_bounds, separators=(",", ":")).encode("utf-8")).hexdigest()
+        assert score_digest == expected["score_bounds_sha256"], (depth, ending[:3], score_digest)
+
+    nearest, second = sorted(gaps)[:2]
+    assert nearest[0][1] < second[0][0]
+    assert nearest[1] == expected["nearest_physical_prefix"]
+    return {
+        "depth": depth, "ending_head": ending[:3], "physical_ending_head": physical_ending[:3],
+        "routes": len(rows), "terminal_tag": required_tag, "ratio_sides": sides,
+        "nearest_physical_prefix": nearest[1],
+        "minimum_gap_to_J_plus": list(map(str, nearest[0])),
+        "maximum_H_upper_times_grid": max(hi for _, hi in score_bounds),
+        "ratio_records_sha256": ratio_digest,
+    }

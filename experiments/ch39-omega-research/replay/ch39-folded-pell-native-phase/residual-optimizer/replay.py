@@ -1,4 +1,4 @@
-"""Replay the fixed Pell optimizer and finite endpoint exclusions through depth 260."""
+"""Replay the fixed Pell optimizer and finite endpoint exclusions through depth 264."""
 
 import argparse
 from contextlib import redirect_stdout
@@ -446,8 +446,9 @@ def compute_depth_91(manifest, archive, experiments, optimizer, prepend, receipt
         "through-153 independent audit",
     )
     check_depth_113_overlap(report, json.loads(original_receipt), json.loads(independent_receipt), approval)
-    if receipt == "depth-261":
-        return compute_depth_261(manifest, archive, experiments, dominance, json.loads(independent_receipt))
+    if receipt in ("depth-261", "through-264"):
+        return compute_depth_261(manifest, archive, experiments, dominance,
+                                 json.loads(independent_receipt), receipt)
     return independent_receipt
 
 
@@ -491,7 +492,7 @@ def check_depth_113_overlap(entry, proposal, audit, approval):
     assert residual["accepting_cut_tags"] == audit["surviving_suffixes_required_cut_tags"]
 
 
-def compute_depth_261(manifest, archive, experiments, dominance, through_153):
+def compute_depth_261(manifest, archive, experiments, dominance, through_153, receipt):
     entry = manifest["depth_261"]
     source = Path(entry["review_source"])
     attempt = Path(entry["review_attempt"])
@@ -597,8 +598,16 @@ def compute_depth_261(manifest, archive, experiments, dominance, through_153):
     assert [len(word) for word in cut_tails] == residual["cut_lengths_before_terminal"] == [236, 210, 184, 152, 0]
     assert all(word.endswith(tail) for word in suffixes for tail in cut_tails)
     report = cut["replay_boundary"](independent, glue, edges, suffixes, routes, pairs, prefix_tags, permanent, roots)
-    return exact_stdout(lambda: print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False)),
-                        expected, "R572 independent depth-261 boundary")
+    verified = exact_stdout(
+        lambda: print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False)),
+        expected, "R572 independent depth-261 boundary",
+    )
+    if receipt == "depth-261":
+        return verified
+
+    rooted_inputs = json.loads(archive[Path(manifest["through_264_inputs"])])
+    report = cut["replay_rooted_cut"](a, native, report, rooted_inputs)
+    return (json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n").encode("utf-8")
 
 
 def replay(experiments_root, receipt="optimizer"):
@@ -622,8 +631,9 @@ def main():
     )
     parser.add_argument(
         "--receipt",
-        choices=("optimizer", "prepend", "audit", "depth-91", "depth-91-audit", "through-153", "depth-261"),
-        default="optimizer", help="original receipt to emit after the corresponding verification",
+        choices=("optimizer", "prepend", "audit", "depth-91", "depth-91-audit",
+                 "through-153", "depth-261", "through-264"),
+        default="optimizer", help="receipt to emit after the corresponding verification",
     )
     args = parser.parse_args()
     if sys.version_info < (3, 10) or not __debug__:
