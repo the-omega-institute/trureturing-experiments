@@ -77,6 +77,14 @@ finite native block identities. The proof gives the uniform lower estimate
 and finite witness for every sufficiently small positive strength.
 [Proof and replay](seventh-order/README.md)
 
+## Eighth-order deficit near full retention
+
+For the same fixed Pell laboratory and shared retention, the signed and
+absolute infima have eighth-order coefficient 1436639/4194304. The lower
+bound holds at all depths. The positive-reader construction uses finite
+words of length O(1/η) for every sufficiently small η > 0.
+[Derivation and replay](eighth-order/README.md)
+
 ## Exact finite Pell threshold
 
 The projective recurrence gives a nonzero integer polynomial for each
