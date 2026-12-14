@@ -301,13 +301,13 @@ def rooted_score_upper(enc, state):
     return max(4, balance * shape)
 
 
-def rooted_binned_score_upper(enc, ratio, ending):
-    """Use the R578 terminal-ratio refinement over the last 16 rows."""
-    ending = ending[-16:]
+def rooted_binned_score_upper(enc, ratio, ending, tail_length, bins):
+    """Enclose the score on each closed terminal-ratio bin."""
+    ending = ending[-tail_length:]
     lo, hi = (Fraction(value, enc.grid) for value in ratio.grid_pair(enc.grid))
-    width = (hi - lo) / 64
+    width = (hi - lo) / bins
     upper = Fraction(0)
-    for bin_index in range(64):
+    for bin_index in range(bins):
         terminal = enc.I(lo + bin_index * width, lo + (bin_index + 1) * width)
         shapes = [enc.box] * (len(ending) + 1)
         # Each sweep keeps every trajectory in the bin. The gain depends on
@@ -326,7 +326,7 @@ def rooted_binned_score_upper(enc, ratio, ending):
     return upper
 
 
-def replay_rooted_class(enc, inlet, length, k, ending, windows, threshold, refine):
+def replay_rooted_class(enc, inlet, length, k, ending, windows, threshold, refine, terminal_bins):
     state = inlet
     for row in ending:
         state = enc.step(state, row)
@@ -336,14 +336,16 @@ def replay_rooted_class(enc, inlet, length, k, ending, windows, threshold, refin
         side = "below" if hi < left else "above"
         gaps = tuple(a - hi if side == "below" else lo - b for a, b in windows)
         upper = rooted_score_upper(enc, state)
-        if upper >= threshold and length == 15:
-            upper = rooted_binned_score_upper(enc, state[0], ending)
+        if upper >= threshold and terminal_bins is not None:
+            upper = rooted_binned_score_upper(enc, state[0], ending, *terminal_bins)
         if upper < threshold:
             return [(side, gaps, upper, comb(length, k) * 2**(length - k), 1)]
+    if refine is None:
+        raise ValueError(f"Unresolved rooted class: depth {length + LAST_DEPTH}, {ending[:3]=}, {k=}")
     return refine(length, k, ending, windows, threshold)
 
 
-def replay_rooted_extension(kernel, native, prior, narrow, last_depth, refine):
+def replay_rooted_extension(kernel, native, prior, narrow, last_depth, refine, terminal_bins):
     """Continue the pinned rooted frontier using exhaustive prefix partitions."""
     eta = tuple(map(Fraction, prior["eta_closed"]))
     wide = tuple(map(Fraction, prior["J_plus_closed"]))
@@ -355,7 +357,8 @@ def replay_rooted_extension(kernel, native, prior, narrow, last_depth, refine):
     threshold = Fraction(prior["squared_threshold"])
     assert threshold == Fraction(196, 25)
     first_depth = prior["first_possible_nonempty_depth_at_crossing"]
-    assert first_depth == prior["last_excluded_nonempty_depth_at_crossing"] + 1 == 265
+    assert first_depth == prior["last_excluded_nonempty_depth_at_crossing"] + 1
+    assert LAST_DEPTH < first_depth <= last_depth
     endings = prior["necessary_even_suffixes"]
     assert len(set(endings)) == 2 and all(len(ending) == LAST_DEPTH for ending in endings)
     reflected = [ending.translate(MIRROR) for ending in endings]
@@ -374,7 +377,8 @@ def replay_rooted_extension(kernel, native, prior, narrow, last_depth, refine):
             for k, tags in sorted(layers[length][1].items()):
                 assert {native["follow"](physical, tag) for tag in tags} == {terminal}
                 blocks = replay_rooted_class(
-                    enc, layers[length][0][k], length, k, physical, (wide, narrow), threshold, refine
+                    enc, layers[length][0][k], length, k, physical, (wide, narrow), threshold,
+                    refine, terminal_bins.get(depth),
                 )
                 side_counts = Counter()
                 for side, _, _, count, _ in blocks:

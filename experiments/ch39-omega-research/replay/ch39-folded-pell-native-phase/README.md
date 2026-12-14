@@ -23,13 +23,13 @@ The [all-depth argument](asymptotic.md) states the phase identity and the compat
 The matched optimizer excludes the `2322…` pair from depth 74 and localizes the `1322…` pair to two contexts from depth 88. The prepend induction reduces these to one necessary class from depth 91. With the same fixed seed, one retention per word and inherited closed physical-ratio window at the full accepted depth-tail crossing, matched dominance and rooted ratio tests exclude all remaining weak hits through depth 153, including equality. From depth 154, a weak hit must end in one of eight length-153 suffixes in even normalization. Odd words exchange rows 1 and 2. Finite attainment remains open. [Proof and replay](residual-optimizer/README.md#matched-dominance-through-depth-153)
 
 The inherited matched cover then leaves two parity-correct length-257 endings.
-The rooted replay covers the added depths 265–272 with the fixed Pell seed,
+The rooted replay covers depths 265–276 with the fixed Pell seed,
 native root 0, sheet-blind Bell reader and one retention per word. All
-43,040,160 added words stay strictly below the squared threshold across the
+3,486,777,840 words at those depths stay strictly below the squared threshold across the
 closed band and have terminal ratios outside both closed windows. At the
 inherited full accepted fixed-strength depth-tail crossing under the matched
 cover and localization hypotheses, a remaining nonempty weak hit needs depth
-at least 273. [Rooted exclusions and incremental replay](residual-optimizer/README.md#rooted-boundary-through-depth-272)
+at least 277. [Rooted exclusions and incremental replay](residual-optimizer/README.md#rooted-boundary-through-depth-276)
 
 ## Finite scope
 

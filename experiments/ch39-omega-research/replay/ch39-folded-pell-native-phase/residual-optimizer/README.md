@@ -149,6 +149,58 @@ scope, depth, ending, native tags and route counts by side of the windows. At
 depths 271–272 it compares these counts in each row-3 class. Its outward bounds
 come from the portable computation. [Receipt pins](through-272-inputs.json)
 
+## Rooted boundary through depth 276
+
+Continue from the frozen through-272 output with the same seed, root tag,
+chart, reader, three chronological rows and shared retention. Both literal
+endings have length 257. At odd depth, exchange rows 1 and 2 in each ending
+and use terminal tag 10. At even depth, use the normalized endings and tag 4.
+
+| Depth | Prefix length | Classes | Below both windows | Above both windows |
+| --- | ---: | ---: | ---: | ---: |
+| 273 | 16 | 34 | 39,005,826 | 47,087,616 |
+| 274 | 17 | 36 | 134,908,806 | 123,371,520 |
+| 275 | 18 | 38 | 303,342,226 | 471,498,752 |
+| 276 | 19 | 40 | 1,062,102,966 | 1,262,419,968 |
+
+For each of these 3,443,737,680 words the terminal ratio is strictly outside
+both closed windows and every native realization has squared Bell score
+strictly below \(196/25\) across the closed strength band. The replay forms
+one hull per prefix length and row-3 count \(k\) by taking all three row
+images of the preceding hulls. Induction encloses every fixed-strength
+trajectory. There are exactly \(\binom{n}{k}2^{n-k}\) prefixes per class and
+ending. The independent audits verify the accepting tags and signed reader
+forms. The absolute reader maximum is bounded by the larger of
+\(2x+a+b\) and \(x+z\).
+
+Positivity and trace normalization give \((x+z)^2\le4\). The other squared
+branch is \(4(1+R)^2(1-s^2)/((1+R^2)(1+t)^2)\). Its balance factor
+has derivative \(8(1-R^2)/(1+R^2)^2\), so the ratio nearest 1 maximizes it.
+The lower endpoints of \(s^2\) and \(t\) bound the remaining factor from
+above. The two tight classes at depth 275 have \(k=6\). Each splits its
+terminal ratio into 32 closed bins. Two backward-ratio and forward-shape
+sweeps over the last 12 rows retain every trajectory ending in each bin.
+The backward step divides by positive gains enclosed with the incoming
+shape boxes. The forward step evaluates the outward chart using those
+ratio boxes. The maximum score bound over the bins covers the class.
+
+Suppose the full accepted fixed-strength depth-tail crossing lies in the
+band and its tail supremum is \(196/25\). Under the inherited matched
+cover and accepted-tail localization, every remaining nonempty finite weak
+hit must use one of the parity-correct endings and land in \(J^+\).
+The earliest remaining depth is 277 under those premises. Finite
+attainment and the global crossing remain open. The empty word has
+absolute score \(14/5\).
+
+From the extracted download root, run the Python 3.10+ replay with
+assertions enabled. It verifies the pinned checkpoint and both original
+and independent receipt pairs and computes new outward bounds.
+[Input pins](through-276-inputs.json)
+
+```bash
+env GIT_ALLOW_PROTOCOL= GIT_NO_LAZY_FETCH=1 python3 -IBS ch39-folded-pell-native-phase/residual-optimizer/replay.py --receipt through-276
+```
+
 ## Replay
 
 Use Python 3.10 or later with assertions enabled and Git with the blobs at the pinned commit `ee58c7288d659e0cab908bf3742f634d098b9837` available locally. Run in Bash from the experiments repository root.
