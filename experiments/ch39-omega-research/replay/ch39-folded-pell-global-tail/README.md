@@ -177,3 +177,134 @@ trials and short-word interval endpoints. The checker verifies its
 SHA-256 against the original report. The separate additional checks
 record the direct replay for the other depths.
 An observed Python 3.11.2 run took 71.274 seconds wall clock.
+
+## Three to six consecutive blocks at the crossing
+
+The R523 seat 3 result concerns every maximizing tagged backward itinerary at
+the unique full accepted depth-tail crossing. At tag 10 its terminal word is
+`12312312132132`, immediately preceded by three through six right-aligned
+copies of `113223`. The tag-4 words are `21321321231231` and `223113`,
+respectively. Words are written in chronological order, with the newest row
+on the right.
+
+```sh
+python3 -EB experiments/ch39-omega-research/replay/ch39-folded-pell-global-tail/seven_blocks.py
+```
+
+This runs on the #3781 tree with the patch applied, using Python 3.10 or
+later and the standard library. It uses the landed guide, matched transverse
+transfer, DFA, and 62-pair certificate. The arithmetic grid has spacing
+`1e-120`. The landed trial inlet encoding still has denominator `10^60`,
+and the regenerated 62-pair report is checked against its original hash.
+All new inlets come from a rational secant search. The proof of their
+score bounds uses only the final outward intervals.
+
+### Exact bracket and mathematical inputs
+
+Let `T = 196/25` and let `eta_T` denote the full depth-tail crossing.
+The open interval for this replay is `(a,b)`, where
+
+```text
+a = 0.1871010966621635361442339354994812366283408444686970436993084599703193
+b = 0.187101096662163536144233935499481236628346385448
+```
+
+Here `a` is the R522 block separator verified by R523 seat 3. It
+replaces the R521 lower endpoint ending in `844468618` with a larger
+strict lower endpoint. The replay uses the R521 upper endpoint `b`.
+It regenerates the global upper sign at `b` by closing the landed
+62-pair cover there, with all three prepends at each split. The
+complement is already strictly below threshold at the landed lower
+endpoint and stays below by transport or terminal separation.
+
+The mathematical inputs are the fixed definite-sheet seed `(2,1,1,-2)`,
+the 64 J.5 addresses, normalized squaring after common retention
+`c=1-eta`, and the fixed sheet-blind Bell readout. Use the band
+`16257/20000 <= c <= 203233/250000` and the signed box
+`[-1/4,1/4] x [0,M] x [-M,M]`, with `M=137/10000`. At terminal
+ratio `R>0`, the squared score is
+`H=4(1+R)^2(1-s^2)/((1+R^2)(1+t)^2)`.
+The all-tag theorem identifies the positive fixed-strength and joint depth
+tails with the same admissible tagged profiles and gives the uniform
+matched-guide score error `5(7/10)^n` after `n` rows. It gives
+fixed-strength approximation and joint profile continuity. The finite
+DFA uses accepting tags `{0,2,4,10}`. The terminal separation theorem
+leaves `132` at tags 2 or 10 and `231` at tags 0 or 4 as the only
+threshold-eligible terminal triples. The optimizer for these profiles
+lies in `[801/800,100193/100000]`, inside the common ratio range
+`[5/6,6/5]` for the matched strength bound. The proof uses the guide
+graph slope caps `(23/100,9/500,1/200)` in log ratio and the upper
+curvature `-3/10` for the guide log score on `[3/4,4/3]`.
+[Signed box](../ch39-folded-pell-fixed-retention.md) ·
+[All-tag theorem](../ch39-folded-pell-all-tags-closure.md) ·
+[Terminal separation](../ch39-folded-pell-periodic-attainment.md) ·
+[Curvature and optimizer](../ch39-folded-pell-profile-curvature.md) ·
+[Strength theorem](../ch39-folded-pell-retention-slope.md)
+
+### Proof of the lower and upper block bounds
+
+The verified landed cover at its lower endpoint includes every
+threshold-reaching itinerary at every later strength in the comparison
+band. Indeed, the strict cuts in the eligible terminal triples stay
+strict under matched-strength transport, and terminal separation
+applies throughout the band. Each of the 62 distinct canonical
+length-38 words at tag 10 ends in the 32-row word
+`(113223)^3 12312312132132`. The replay checks the right alignment in
+every word and the swapped alignment at tag 4. Sixty-one pairs have
+three copies visible in the cover and one pair has four. Thus every
+maximizer at `eta_T` has at least three consecutive copies in its own
+orientation.
+
+At `a` a rooted edited itinerary has squared excess in
+`[2092,2093] × 10^-65` in each orientation. At tag 10 it is a
+left-infinite repetition of `113223` followed by
+`323 (113223)^6 12312312132132`. The seed route `1112` reaches
+the period's loop entry 14. At tag 4 the mirrored suffix is
+`313 (223113)^6 21321321231231` and the route `111` reaches loop
+entry 9. Each loop returns to its entry and each suffix reaches
+its stated accepting tag. Thus every finite suffix of the itinerary
+can be embedded in an accepted rooted word. The all-tag theorem then
+realizes the profile at the trial ratio with the same strength.
+The uninterrupted repeats have squared excess in
+`[-781,-780] × 10^-65` at `a` and strict positive excess at the
+earlier R521 lower endpoint. Their root routes are `111` to 9 at
+tag 10 and `1112` to 14 at tag 4. The strict positive edited excess
+and continuity imply `eta_T > a`.
+
+For the seven-block upper bound, start with `(113223)^7 12312312132132`
+and its mirror. The replay bounds the best score for each cylinder
+at `a` over all older transverse states and the full optimizer
+window. If the guide trial has upper score `G` and absolute log-ratio
+slope bounded by `D`, curvature bounds the log score gain by
+`5D^2/3`. Hence `G/(1-5D^2/3)` bounds the guide score throughout
+the window. To bound the difference from a profile, the replay pulls
+the ratio window back through positive row multipliers, propagates
+componentwise differences from the pure guide using the signed-box
+Jacobian, and applies the terminal score gradient. In the side-row
+column for `h` it adds the guide graph slope times the absolute
+log-multiplier derivative to rematch the output ratio.
+
+Each of eight split nodes considers all three chronological
+prepends. The 17 strict leaves cover all 27 three-row extensions
+in each orientation without overlap. The exact cut tags agree under
+the DFA mirror and the two closed-component parity classes
+`{4,14}` and `{9,10}` swap at every row, making a compatible cut
+available for each older prefix. The remainder of any older history
+is covered by the uniform transverse error. The largest outward
+leaf excess at `a` is at most `-540 × 10^-65`. At any greater
+strength in the band, with `e(eta)=eta/(2-eta)`, the matched-strength
+inequality bounds the score by the bound at `a` divided by
+`1+(2/5)(e(eta)-e(a))`. It holds for the same itinerary and ratio,
+and taking maxima preserves the bound. Thus the seven-block cylinders
+stay strictly below threshold at `eta_T`, and every longer aligned
+run contains one of those cylinders.
+
+### Scope
+
+The finite strict-excess supremum `eta_fin` is the supremum over
+strengths admitting an accepted finite native word with `H>T`.
+Fixed-strength approximation gives `eta_fin >= eta_T`.
+Equality requires a finite-word upper bound for every allowed
+`eta > eta_T`. Within the tail result the actual run length of
+each maximizer remains open in `{3,4,5,6}), as do the maximizing
+backward itineraries, ties and eventual periodicity after an edit.
