@@ -1,0 +1,71 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "issue": "trureturing-books #8453",
+    "scope": "R589 finite positive-reader upper construction in the pinned Pell laboratory",
+    "statement": "For every sufficiently small real eta > 0 a native word of length O(eta^-1) has positive reader and signed and absolute loss P8(eta) + (19062249/33554432)*eta^9 + O(eta^10), uniformly over fractional phases.",
+    "ninth_coefficient": "19062249/33554432",
+    "native": {
+      "model_commit": "33b070763fe518b562f133e8d4abe9b2ea54f734",
+      "model_sha256": {
+        "Klein64NineMatrixSquare.lean": "5f36daf71d2d4159c4a7863e8293ce9ccf014599f52e733def01335cb22fc2f7",
+        "PellLaboratoryTransport.lean": "a01b66efa2f8783028c3b0ca0effd49867dccd6ad0613a941d1869f883ed26ad"
+      },
+      "seed": "[2,1,1,-2]^T [2,1,1,-2]/10",
+      "reader": "E02+E21+E20-E12",
+      "shared_retention": "c=1-eta",
+      "tail_addresses": [
+        60,
+        12,
+        10,
+        8,
+        11,
+        19,
+        16,
+        55,
+        19
+      ],
+      "tail_rows": "000101021",
+      "last_eight_rows": "00101021",
+      "terminal_reader_identity": "P^T B P = B and S=2(u+v)>0",
+      "prefix_blocks": "Exact chronological products are identity for A, F, joined and split gadgets, the odd-cluster family, and each medium and fine variant."
+    },
+    "phase_discretization": {
+      "count_selection": "Q=floor(log(4/3)/ell), theta=log(4/3)/ell-Q, X=(4+theta)*ell/d, m in {floor(X),floor(X)+1} selected by n=Q-4+3m odd. The same bound |m-X|<=1 includes all ties and resets.",
+      "coarse": "J=2h-4j+g+7+8K, with one unit per step including gadget rollover. Actual phase mesh eta^3/8+O(eta^4), with strict uniform endpoint brackets.",
+      "medium": "Mesh eta^4/4+O(eta^5), total span (5/32)*eta^3+O(eta^4).",
+      "fine": "Mesh 256*w*(1-w)*eta^5+O(eta^6), total span at least (16/51)*eta^4-O(eta^5).",
+      "terminal_phase": "y=(3/16)*eta^3+(15/64)*eta^4+O(eta^5), with first-crossing residual at most 64*eta^5+O(eta^6).",
+      "cell_coverage": "The fixed-length block Taylor bounds, bounded scaled word length, and positive span margins are uniform for 0<=theta<1, including parity count changes and both reserve floor changes."
+    },
+    "uniform_error": {
+      "common_suffix_transfer": "Mass derivatives O(eta), O(eta^2) and phase-increment derivatives O(eta), O(eta^3) in mass and angle propagate medium and fine increments with errors O(eta^5) and O(eta^6).",
+      "terminal_matching": "The pure reference at the actual terminal angle contracts the O(eta^2) mass discrepancy by O(eta) eight times. The resulting loss error is O(eta^10).",
+      "reference_coefficients": "At y=(3/16)*eta^3+lambda*eta^4 the eighth surplus is (lambda-15/64)^2/8 and the ninth coefficient is 19351209/33554432-(301/8192)*lambda. The tuned lambda=15/64+O(eta) gives the stated remainder."
+    },
+    "controls": {
+      "reversed_tail": "Fails P^T B P = B.",
+      "eighth_last_center": "Raises the phase-matched ninth coefficient by 384/33554432.",
+      "unshifted_phase": "Raises the eighth coefficient by 225/32768.",
+      "replayed_finite_samples": "Twelve native matrix folds exercise resets, near-reset phases, and both sides of center-count changes."
+    },
+    "verification": {
+      "exact_exit": 0,
+      "prior_replay_exit": 0,
+      "prior_output_comparison_exit": 0,
+      "prior_input_entries": 58,
+      "preserved_initial_assertion": "The independent check initially exited 1 on a mistyped uncentered numerator. Correcting 19333149 to 19351209 produced an exact pass. The first input and raw streams are retained.",
+      "review_ref": "/tmp/ch39-8453-evidence/sshx-r590-ninth-and-modular-review.NOFmjHfQ/ninth-upper-independent/REVIEW.md",
+      "exact_ref": "/tmp/ch39-8453-evidence/sshx-r590-ninth-and-modular-review.NOFmjHfQ/ninth-upper-independent/exact/final.stdout.json",
+      "finite_ref": "/tmp/ch39-8453-evidence/sshx-r590-ninth-and-modular-review.NOFmjHfQ/ninth-upper-independent/replay-r589/r588-upper-finite.stdout",
+      "evidence_manifest_ref": "/tmp/ch39-8453-evidence/sshx-r590-ninth-and-modular-review.NOFmjHfQ/ninth-upper-independent/evidence.sha256"
+    },
+    "scope_limits": [
+      "Explicit retention cutoff",
+      "Exact ninth-order budget",
+      "Global crossing"
+    ],
+    "book_verification": "Hosted CI only. Root owns publication."
+  },
+  "log_ref": "/tmp/ch39-8453-evidence/sshx-r590-ninth-and-modular-review.NOFmjHfQ/native-run-root/6b2037ef0d3b572156a6fd8e/attempt-1/worker.stdout.log"
+}

@@ -1,0 +1,73 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "issue": "trureturing-books #8453",
+    "reviewed_claim": "R589 all-depth ninth-order lower bound and its matching finite witness under the pinned shared-retention Pell laboratory",
+    "summary": "For both signed and absolute loss the infimum over all finite native words is P8(eta) + (19062249/33554432)*eta^9 + O(eta^10) as eta tends to zero through positive values. The lower remainder is uniform in depth and the finite positive-reader witnesses are uniform in fractional phase.",
+    "model": {
+      "native_commit": "33b070763fe518b562f133e8d4abe9b2ea54f734",
+      "retention": "c=1-eta shared across rows",
+      "address_count": 64
+    },
+    "proof_checks": {
+      "localized_final_six": [
+        "001021",
+        "010120",
+        "101021",
+        "110120"
+      ],
+      "eight_row_candidates": 36,
+      "eighth_order_minimizers": 12,
+      "minimizing_last_eight": [
+        "00101021",
+        "01010120",
+        "10101021",
+        "11010120"
+      ],
+      "prefix_transfer": "Exact terminal-angle matching contracts mass errors by O(eta) per row. An initial O(eta^2) discrepancy gives O(eta^10) loss error over eight rows. The seven-row mixed-inlet countercheck has nonzero eta^9 coefficient 1/20480.",
+      "shifted_phase": "y = (3/16)*eta^3 + (15/64)*eta^4 + (301/2048)*eta^5 + O(eta^6) for the pure comparison minimum. The native witnesses have y = (3/16)*eta^3 + (15/64)*eta^4 + O(eta^5), sufficient at order nine.",
+      "strict_eighth_budget_margin": "D(w,eta)-P8(eta) >= (19062249/67108864)*eta^9 for all finite words for sufficiently small positive eta",
+      "uniform_remainder": "Uniform analytic Taylor bound on a compact shifted-phase interval and a finite suffix set, combined with the eight-row terminal-matched comparison. Positive eighth-order gaps cover the remaining suffixes and the complement of the localization window.",
+      "witness_tail": [
+        60,
+        12,
+        10,
+        8,
+        11,
+        19,
+        16,
+        55,
+        19
+      ],
+      "witness_length": "O(eta^-1)"
+    },
+    "verification": {
+      "symbolic": "Independent trace-normalized mass recurrence over rational polynomial series reproduced all 36 full coefficient polynomials",
+      "original_replays": "R587 exact, R588 lower, R588 exact upper, R588 finite upper, and R589 ninth-order all returned zero and reproduced mathematical stdout byte for byte.",
+      "finite_witnesses": 12,
+      "address_word_hashes_match": true,
+      "archive_checks_passed": true,
+      "book_verification": "Hosted CI only. This isolated review ran mathematical checks.",
+      "publication_owner": "Root"
+    },
+    "gaps": [],
+    "open_scope": [
+      "Exact ninth-order budget",
+      "Explicit retention cutoff",
+      "Tenth-order coefficient",
+      "Fixed-retention infimum attainment",
+      "Global crossing"
+    ],
+    "evidence": {
+      "review": "/tmp/ch39-8453-evidence/sshx-r590-ninth-and-modular-review.NOFmjHfQ/ninth-lower-independent/REVIEW.md",
+      "independent_checker": "/tmp/ch39-8453-evidence/sshx-r590-ninth-and-modular-review.NOFmjHfQ/ninth-lower-independent/audit_ninth_lower.py",
+      "independent_output": "/tmp/ch39-8453-evidence/sshx-r590-ninth-and-modular-review.NOFmjHfQ/ninth-lower-independent/replay/independent.stdout.json",
+      "input_retention": "/tmp/ch39-8453-evidence/sshx-r590-ninth-and-modular-review.NOFmjHfQ/ninth-lower-independent/replay/retained-inputs.stdout.json",
+      "archived_inputs_and_exits": "/tmp/ch39-8453-evidence/sshx-r590-ninth-and-modular-review.NOFmjHfQ/ninth-lower-independent/originals",
+      "original_replays": "/tmp/ch39-8453-evidence/sshx-r590-ninth-and-modular-review.NOFmjHfQ/ninth-lower-independent/replay/original-checkers",
+      "retained_witnesses": "/tmp/ch39-8453-evidence/sshx-r590-ninth-and-modular-review.NOFmjHfQ/ninth-lower-independent/replay/witnesses.stdout.json",
+      "checksums": "/tmp/ch39-8453-evidence/sshx-r590-ninth-and-modular-review.NOFmjHfQ/ninth-lower-independent/evidence.sha256"
+    }
+  },
+  "log_ref": "/tmp/ch39-8453-evidence/sshx-r590-ninth-and-modular-review.NOFmjHfQ/native-run-root/6b2037ef97115f6179b71c05/attempt-1/worker.stdout.log"
+}
