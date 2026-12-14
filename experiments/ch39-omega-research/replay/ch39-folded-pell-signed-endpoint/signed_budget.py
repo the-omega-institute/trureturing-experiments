@@ -117,7 +117,15 @@ def gain(row, h, c, e):
     return c if row == "3" else (1 + (1 if row == "1" else -1) * e * h) / (1 - e)
 
 
-def matched(word, terminal, inlet, c, e, passes=5):
+def configure_grid(grid):
+    """Choose the grid before constructing boxes for a signed replay."""
+    global GRID, ONE, BROAD
+    numbers["configure_grid"](grid)
+    GRID, ONE = grid, I.make(1)
+    BROAD = (I.make(0, Q(1, 16)), I.make(0, M), I.make(-M, M))
+
+
+def matched_path(word, terminal, inlet, c, e, passes=5):
     """Enclose trajectories with the given terminal R and inlet state."""
     states = [inlet] + [BROAD] * len(word)
     for _ in range(passes):
@@ -129,6 +137,11 @@ def matched(word, terminal, inlet, c, e, passes=5):
             _, image, fx, cols, gamma = row_data(row, ratios[j], states[j], c, e)
             states[j+1] = tuple(intersect(a, b) for a, b in zip(image, states[j+1], strict=True))
             tables.append((fx, cols, gamma))
+    return ratios, states, tables
+
+
+def matched(word, terminal, inlet, c, e, passes=5):
+    ratios, states, tables = matched_path(word, terminal, inlet, c, e, passes)
     return ratios[0], states[-1], tables
 
 
