@@ -29,4 +29,4 @@ Seven backward and forward chart sweeps enclose each necessary suffix inlet. The
 
 The scan accounts for 221,142,327,064,623 joins. All 1,047 terminal intervals miss `J`, with 402 below and 645 above. The minimum certified gap on the `2^48` grid is `7639677/281474976710656`. The 448-bit chart enclosure stays inside the coarse interval for each of the 1,047 words and also gives a strict terminal gap.
 
-A signed upper of zero excludes strict excess because comparator E has score at most the threshold. Touching prefix or terminal intervals count as overlaps. The original scope leaves the following question open. Does any physical root-0 depth-101 word ending at tag 10 attain `H_w(τ) = 196/25`?
+A signed upper of zero excludes strict excess because comparator E has score at most the threshold. Touching prefix or terminal intervals count as overlaps. The equality follow-up proves `H_w(τ) < 196/25` under the same native and matched comparison hypotheses. [Equality proof and replay](equality.md)
