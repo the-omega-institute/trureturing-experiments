@@ -1,0 +1,297 @@
+{
+  "census": [
+    {
+      "cut_tags": {
+        "14": 745984,
+        "4": 269824
+      },
+      "diagnostic_row50_inlet_counts": {
+        "above": 0,
+        "below": 1015808,
+        "inside": 0
+      },
+      "full": 3237888,
+      "last_three": [
+        "111",
+        "113",
+        "131",
+        "132",
+        "222",
+        "223",
+        "231",
+        "232",
+        "311",
+        "313",
+        "322",
+        "323",
+        "331",
+        "332"
+      ],
+      "prior_33": 2222080,
+      "ratio": {
+        "above": {
+          "example": "-",
+          "joins": 0,
+          "minimum_gap_numerator": 0
+        },
+        "below": {
+          "example": "11111111111111111111111111111113133333333333333332",
+          "joins": 1015808,
+          "landed_terminal_ratio_e35": [
+            100072731759768512217152547082355813,
+            100072731759768512217152547082355814
+          ],
+          "minimum_gap_numerator": 59756993250649,
+          "tags_0_50_124": [
+            0,
+            14,
+            4
+          ]
+        },
+        "overlap": {
+          "example": "-",
+          "joins": 0,
+          "minimum_gap_numerator": 0
+        }
+      },
+      "residual": 1015808,
+      "u": 30,
+      "z": 30
+    },
+    {
+      "cut_tags": {
+        "14": 3136,
+        "4": 1088
+      },
+      "diagnostic_row50_inlet_counts": {
+        "above": 0,
+        "below": 3984,
+        "inside": 240
+      },
+      "full": 19584,
+      "last_three": [
+        "111",
+        "113",
+        "131",
+        "132",
+        "222",
+        "223",
+        "231",
+        "232",
+        "311",
+        "313",
+        "322",
+        "323",
+        "331",
+        "332"
+      ],
+      "prior_33": 15360,
+      "ratio": {
+        "above": {
+          "example": "11111111111111111111111113333333333333333322222222",
+          "joins": 42,
+          "landed_terminal_ratio_e35": [
+            100156353271642008667374783820097110,
+            100156353271642008667374783820097111
+          ],
+          "minimum_gap_numerator": 498656303046,
+          "tags_0_50_124": [
+            0,
+            14,
+            4
+          ]
+        },
+        "below": {
+          "example": "33111111111111111111111111111133333333333333322222",
+          "joins": 4182,
+          "landed_terminal_ratio_e35": [
+            100155017802522236853206605633689336,
+            100155017802522236853206605633689337
+          ],
+          "minimum_gap_numerator": 463650613275,
+          "tags_0_50_124": [
+            0,
+            14,
+            4
+          ]
+        },
+        "overlap": {
+          "example": "-",
+          "joins": 0,
+          "minimum_gap_numerator": 0
+        }
+      },
+      "residual": 4224,
+      "u": 31,
+      "z": 31
+    },
+    {
+      "cut_tags": {
+        "14": 96,
+        "4": 32
+      },
+      "diagnostic_row50_inlet_counts": {
+        "above": 0,
+        "below": 128,
+        "inside": 0
+      },
+      "full": 1152,
+      "last_three": [
+        "111",
+        "112",
+        "113",
+        "122",
+        "123",
+        "211",
+        "213",
+        "221",
+        "222",
+        "223"
+      ],
+      "prior_33": 1024,
+      "ratio": {
+        "above": {
+          "example": "-",
+          "joins": 0,
+          "minimum_gap_numerator": 0
+        },
+        "below": {
+          "example": "33333333333333333122222222222222222222222222222222",
+          "joins": 128,
+          "landed_terminal_ratio_e35": [
+            99906757861097907364557040191969416,
+            99906757861097907364557040191969417
+          ],
+          "minimum_gap_numerator": 179353791363344,
+          "tags_0_50_124": [
+            0,
+            14,
+            4
+          ]
+        },
+        "overlap": {
+          "example": "-",
+          "joins": 0,
+          "minimum_gap_numerator": 0
+        }
+      },
+      "residual": 128,
+      "u": 31,
+      "z": 32
+    }
+  ],
+  "center_count": 42,
+  "closed_strength_bracket": [
+    "1871010966621635361442339354994812366283408444686970436993084599703193/10000000000000000000000000000000000000000000000000000000000000000000000",
+    "5846909270692610504507310484358788644635651390210188571132182599287273251789/31250000000000000000000000000000000000000000000000000000000000000000000000000"
+  ],
+  "conditional_ledger": {
+    "after": 3258624,
+    "before": 4278784,
+    "newly_excluded": 1020160,
+    "remaining_phase_cells": [
+      [
+        "13223231132231132231132231132232311322311322311322311322311321321321231231",
+        30,
+        30,
+        3237888
+      ],
+      [
+        "13223231132231132231132231132232311322311322311322311322311321321321231231",
+        31,
+        31,
+        19584
+      ],
+      [
+        "13223231132231132231132231132232311322311322311322311322311321321321231231",
+        32,
+        31,
+        1152
+      ]
+    ]
+  },
+  "cut_row": 50,
+  "depth": 124,
+  "dfa": {
+    "cut_tag_counts": {
+      "14": 749216,
+      "4": 270944
+    },
+    "exchange_terminal": 14,
+    "physical_terminal": 4,
+    "reachable_cut_tags": [
+      0,
+      4,
+      5,
+      6,
+      7,
+      8,
+      14,
+      15
+    ],
+    "root": 0
+  },
+  "diagnostic_row50_inlet_counts": {
+    "above": 0,
+    "below": 1019920,
+    "inside": 240
+  },
+  "disjointness": {
+    "earlier_charged_prefix_context": "33",
+    "earlier_full_phase_and_suffix_intersection": [],
+    "new_maximum_trailing_centers": 1,
+    "parallel_coarse_screen_context_intersection": [],
+    "parallel_coarse_screen_excluded_contexts_e128": {
+      "121": [
+        314107143617378511742370092731304693291,
+        340307361078428798299602925571053435132
+      ],
+      "321": [
+        314428938310147466216031227371310215254,
+        340684965994588488405016191236269031585
+      ]
+    },
+    "prior_ledger_overlap": 0,
+    "r541_sample_intersection": [],
+    "same_suffix_previously_charged_33_joins": 2238464
+  },
+  "exchange_suffix": "13113132231132231132231132231131322311322311322311322311322312312312132132",
+  "minimum_certified_gap_numerator": 463650613275,
+  "native_grid_denominator": 72057594037927936,
+  "native_terminal_window": [
+    72169759787369431,
+    72169759787369432
+  ],
+  "physical_suffix": "23223231132231132231132231132232311322311322311322311322311321321321231231",
+  "prefix_centers": 17,
+  "ratio_window": {
+    "denominator": 340282366920938463463374607431768211456,
+    "numerators": [
+      340812054696626934419691248504601621552,
+      340812054696626934419691248567679116636
+    ]
+  },
+  "source_sha256": {
+    "landed_dfa": "f74f6971d261039df55f2c9f084964942fa3ee4aa513306ef15f9c60631d3f08",
+    "landed_phase": {
+      "inputs.json": "a996853af7e7af1d3f606ac59eb8aac704b81db01d796332ea209f690807e0e4",
+      "replay.py": "0a2da5cea52c65d1f6085f40dd65ee677550c444d13fc3c893f65bcb1d1e1a8a"
+    },
+    "landed_recurrence": "15fc2fec09828a1aecacfe8eb98601c1641ae959751b8a8537db52cb6bf1d472",
+    "local": {
+      "census.cpp": "c23c498a07a7796b24a7b597494cfc8f1950c358f0f0a1bcf64d67f1fd27df48",
+      "r549-ratio-receipt.json": "763ea49a40c8efe3778522e2b37260f66f65cc9a995ef490ddb84f143243d16d",
+      "r550-audit-receipt.json": "722ff462de0efba3b21b5b10bd76a6b3361bdb55686d0dfdd6f011b60e79ae7e"
+    },
+    "tie_124": {
+      "matched.py": "b4779a22a5ca6df81534a7297a3e8f5cc9fb31cd08bbbb23cfb5fc4af3bb6d95",
+      "receipt.json": "c5a9425080f1a49f986c4874da5c7f8f42431ed524b6f86b86e06c84698b2420",
+      "replay.py": "1e8100f1e556501659c2a6fe31900e7e691a65608dae49a45866283dc992ca79"
+    }
+  },
+  "terminal_ratio_counts": {
+    "above": 42,
+    "below": 1020118,
+    "overlap": 0
+  }
+}
