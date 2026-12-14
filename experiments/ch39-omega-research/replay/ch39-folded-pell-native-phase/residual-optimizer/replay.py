@@ -1,4 +1,4 @@
-"""Replay the fixed Pell endpoint optimizer, prepend induction, and depth-91 audit."""
+"""Replay the fixed Pell optimizer and finite endpoint exclusions through depth 153."""
 
 import argparse
 from contextlib import redirect_stdout
@@ -306,7 +306,7 @@ def compute_visits(manifest, archive, optimizer_receipt, optimizer):
     return {"prepend": prepend_receipt, "audit": audit_receipt}, prepend
 
 
-def compute_depth_91(manifest, archive, experiments, optimizer, prepend):
+def compute_depth_91(manifest, archive, experiments, optimizer, prepend, receipt):
     endpoint = manifest["depth_91_endpoint"]
     source = Path(endpoint["comparison_source"])
     audit_source = Path(endpoint["audit_source"])
@@ -321,6 +321,8 @@ def compute_depth_91(manifest, archive, experiments, optimizer, prepend):
     def original_bytes(path):
         if path.is_relative_to(theory):
             return experiments[REPOSITORY_REPLAY / path.relative_to(theory)]
+        if receipt == "through-153" and path == localization:
+            return (HERE.parents[1] / manifest["depth_113_to_153"]["localization_source"]).read_bytes()
         return archive[Path("archive") / path.relative_to(evidence)]
 
     def native_attempt(attempt, target, stage, verdict):
@@ -364,6 +366,7 @@ def compute_depth_91(manifest, archive, experiments, optimizer, prepend):
         if native is proposal:
             assert pin["sha256"] == approved_proposal["source_artifacts_sha256"][artifact.name]
 
+    localization = None
     # Bind only the archived workers' I/O. Paths keep their original spelling
     # in the verification checks and in the emitted provenance fields.
     class EvidencePath(type(Path())):
@@ -398,7 +401,92 @@ def compute_depth_91(manifest, archive, experiments, optimizer, prepend):
     assert report["depth_113_boundary_ratio_checks"] == residual["depth_113_boundary_checks"]
     assert report["minimum_depth_113_ratio_separation"] == residual["minimum_depth_113_ratio_separation"]
     assert residual["audited_minimum_depth"] == max(report["strict_depths"]) + 2 == 114
-    return {"depth-91": compared, "depth-91-audit": audited}
+    if receipt != "through-153":
+        return {"depth-91": compared, "depth-91-audit": audited}[receipt]
+
+    endpoint = manifest["depth_113_to_153"]
+    proposal_source = Path(endpoint["proposal_source"])
+    review_source = Path(endpoint["review_source"])
+    dominance = load_module(archive[proposal_source], HERE / proposal_source)
+    independent = load_module(archive[review_source], HERE / review_source)
+    localization = independent["TIGHT"]
+    proposal_attempt = Path(endpoint["proposal_attempt"])
+    review_attempt = Path(endpoint["review_attempt"])
+    proposal = native_attempt(proposal_attempt, proposal_source.parent, "thinking", "propose")
+    approval = native_attempt(review_attempt, review_source.parent, "review", "approve")
+    approved_proposal = approval["verification"]["original_native_stage"]
+    assert approved_proposal["attempt"] == str(original(proposal_attempt))
+    for name in ("result.json", "status.json", "carrier.exit", "completion.sentinel"):
+        checked(archive[proposal_attempt / name], approved_proposal["receipt_sha256"][name], name)
+    for worker_source, proof, expected, native in (
+        (proposal_source, "proof.md", "dominance-receipt.json", proposal),
+        (review_source, "REVIEW.md", "independent-receipt.json", approval),
+    ):
+        for name in (worker_source.name, proof, expected):
+            artifact = worker_source.with_name(name)
+            pin = native["verification"]["artifacts"][name]
+            assert pin["path"] == str(original(artifact))
+            checked(archive[artifact], pin["sha256"], artifact)
+
+    for worker, path_names in (
+        (dominance, ("ATTEMPT", "SEAT")),
+        (independent, ("NATIVE", "ENTRY", "TARGET", "TIGHT", "ENDPOINT", "DFA")),
+    ):
+        for name in path_names:
+            worker[name] = EvidencePath(worker[name])
+        worker["PINS"] = {EvidencePath(path): digest for path, digest in worker["PINS"].items()}
+    dominance["run_path"] = {str(original(source)): comparison}.__getitem__
+    # The proposal refines the grid of its own instance of the matched kernel.
+    # Run it after the depth-91 workers, which use the original grid.
+    original_receipt = archive[proposal_source.with_name("dominance-receipt.json")]
+    exact_stdout(lambda: emit(dominance["certificate"]), original_receipt, "through-153 proposal")
+    independent_receipt = exact_stdout(
+        lambda: emit(independent["audit"]),
+        archive[review_source.with_name("independent-receipt.json")],
+        "through-153 independent audit",
+    )
+    check_depth_113_overlap(report, json.loads(original_receipt), json.loads(independent_receipt), approval)
+    return independent_receipt
+
+
+def check_depth_113_overlap(entry, proposal, audit, approval):
+    assert proposal["contexts_even"] == [item["even_before_S"] for item in entry["necessary_contexts"]]
+    assert proposal["contexts_odd"] == [item["odd_before_exchanged_S"] for item in entry["necessary_contexts"]]
+    assert proposal["range"]["terminal_ratio"] == audit["closed_physical_ratio"]
+    original = entry["depth_113_boundary_ratio_checks"]
+    visits = audit["layers"]["113"]
+    assert len(original) == len(visits) == 6
+    window_lo, window_hi = map(Fraction, audit["closed_physical_ratio"])
+    grid = int(audit["grid"])
+    for older, visit in zip(original, visits, strict=True):
+        assert older["normalized_prepend"] == visit["prepend"]
+        assert older["even_context_before_S"] == proposal["contexts_even"][("A", "B").index(visit["stem"])]
+        if visit["stem"] == "B" or visit["prepend"] == "3":
+            assert visit["score_difference"][1] < 0 and "stop" not in visit
+            continue
+        stop = visit["stop"]
+        assert stop["tag"] == older["exchanged_literal_root_tag"] == 10
+        old_lo, old_hi = (Fraction(n, 10**12) for n in older["both_literal_ratios_times_1e12"])
+        lo, hi = (Fraction(n, grid) for n in stop["ratio"])
+        if older["relative_to_closed_window"] == "above":
+            assert window_hi < old_lo <= lo <= hi <= old_hi
+        else:
+            assert older["relative_to_closed_window"] == "below"
+            assert old_lo <= lo <= hi <= old_hi < window_lo
+
+    results = approval["results"]
+    assert results["finite_depth_exclusion_inclusive"] == [113, 153]
+    assert results["comparison_count"] == audit["comparisons"] == 239
+    assert results["permanent_exclusions"] == audit["permanent_exclusions"] == 152
+    assert results["ratio_disjoint_rooted_stops"] == audit["rooted_stops"] == 87
+    assert results["ratio_disjoint_rooted_stops_at_depth_112"] == sum(
+        "stop" in item for item in audit["layers"]["112"]
+    ) == 2
+    residual = results["residual"]
+    assert residual["minimum_depth"] == audit["first_possible_depth"] == 154
+    assert residual["necessary_even_suffixes"] == audit["even_suffixes"]
+    assert residual["necessary_odd_suffixes"] == audit["odd_suffixes"]
+    assert residual["accepting_cut_tags"] == audit["surviving_suffixes_required_cut_tags"]
 
 
 def replay(experiments_root, receipt="optimizer"):
@@ -411,7 +499,7 @@ def replay(experiments_root, receipt="optimizer"):
     visits, prepend = compute_visits(manifest, archive, optimizer_receipt, optimizer)
     if receipt in visits:
         return visits[receipt]
-    return compute_depth_91(manifest, archive, experiments, optimizer, prepend)[receipt]
+    return compute_depth_91(manifest, archive, experiments, optimizer, prepend, receipt)
 
 
 def main():
@@ -421,7 +509,7 @@ def main():
         help="Git checkout or bare repository containing the pinned experiments commit",
     )
     parser.add_argument(
-        "--receipt", choices=("optimizer", "prepend", "audit", "depth-91", "depth-91-audit"),
+        "--receipt", choices=("optimizer", "prepend", "audit", "depth-91", "depth-91-audit", "through-153"),
         default="optimizer", help="original receipt to emit after the corresponding verification",
     )
     args = parser.parse_args()

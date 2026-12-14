@@ -1,0 +1,199 @@
+{
+  "conclusion": {
+    "issue": 8453,
+    "results": {
+      "comparison_count": 239,
+      "depth_153_repeat_step_obstruction": {
+        "candidate_minus_profile_times_grid": [
+          "42081511652212755021624282475391324997364434900",
+          "94604200753345156104976884808495007329378632840"
+        ],
+        "even_suffix": "113132231132231132231132231131322311322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322311321321321231231",
+        "reference": "P4",
+        "rooted_ratio_outward_bounds": [
+          "0.983798096166",
+          "0.983798096167"
+        ],
+        "rooted_stop_excluded": true
+      },
+      "finite_depth_exclusion_inclusive": [
+        113,
+        153
+      ],
+      "minimum_rooted_ratio_separation": {
+        "depth": 130,
+        "gap": "11261672679180243414877059785508830580734152652164204080381160201407093831638664731579689875239440022374623052495675642485681187317475638535168090503645281412170325557331212546456977610744751692008668776382264084777/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "prepend": "223113132231132231",
+        "stem": "A"
+      },
+      "permanent_exclusions": 152,
+      "ratio_disjoint_rooted_stops": 87,
+      "ratio_disjoint_rooted_stops_at_depth_112": 2,
+      "residual": {
+        "accepting_cut_tags": {
+          "even": [
+            1,
+            2,
+            3,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "odd": [
+            0,
+            4,
+            5,
+            6,
+            7,
+            8,
+            14,
+            15
+          ]
+        },
+        "even_common_ending": "132231132231132231132231131322311322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322311321321321231231",
+        "even_heads": [
+          "131",
+          "231",
+          "113",
+          "213",
+          "313",
+          "123",
+          "223",
+          "323"
+        ],
+        "finite_attainment": "open",
+        "minimum_depth": 154,
+        "necessary_even_suffixes": [
+          "131132231132231132231132231131322311322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322311321321321231231",
+          "231132231132231132231132231131322311322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322311321321321231231",
+          "113132231132231132231132231131322311322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322311321321321231231",
+          "213132231132231132231132231131322311322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322311321321321231231",
+          "313132231132231132231132231131322311322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322311321321321231231",
+          "123132231132231132231132231131322311322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322311321321321231231",
+          "223132231132231132231132231131322311322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322311321321321231231",
+          "323132231132231132231132231131322311322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322311321321321231231"
+        ],
+        "necessary_odd_suffixes": [
+          "232231132231132231132231132232311322311322311322311322323113223113223113223113223113132231132231132231132231131322311322311322311322311322312312312132132",
+          "132231132231132231132231132232311322311322311322311322323113223113223113223113223113132231132231132231132231131322311322311322311322311322312312312132132",
+          "223231132231132231132231132232311322311322311322311322323113223113223113223113223113132231132231132231132231131322311322311322311322311322312312312132132",
+          "123231132231132231132231132232311322311322311322311322323113223113223113223113223113132231132231132231132231131322311322311322311322311322312312312132132",
+          "323231132231132231132231132232311322311322311322311322323113223113223113223113223113132231132231132231132231131322311322311322311322311322312312312132132",
+          "213231132231132231132231132232311322311322311322311322323113223113223113223113223113132231132231132231132231131322311322311322311322311322312312312132132",
+          "113231132231132231132231132232311322311322311322311322323113223113223113223113223113132231132231132231132231131322311322311322311322311322312312312132132",
+          "313231132231132231132231132232311322311322311322311322323113223113223113223113223113132231132231132231132231131322311322311322311322311322312312312132132"
+        ]
+      },
+      "second_context_all_depths_in_scope": {
+        "comparison_profile": "P2",
+        "reason": "The three first prepends partition every nonempty older prefix and strict negativity is absorbing under prepend.",
+        "score_upper_strict_bounds_by_first_prepend": {
+          "1": "-2.93e-129",
+          "2": "-4.53e-129",
+          "3": "-4.97e-129"
+        }
+      },
+      "strict_profile_chain": [
+        "W",
+        "P0",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ]
+    },
+    "scope": {
+      "closed_eta": [
+        "1871010966621635361442339354994812366283408444686970436993084599703193/10000000000000000000000000000000000000000000000000000000000000000000000",
+        "5846909270692610504507310484358788644635651390210188571132182599287273251789/31250000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "closed_retention": [
+        "25403090729307389495492689515641211355364348609789811428867817400712726748211/31250000000000000000000000000000000000000000000000000000000000000000000000000",
+        "8128989033378364638557660645005187633716591555313029563006915400296807/10000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "crossing": "Full accepted fixed-strength depth-tail maximum equals 196/25.",
+      "inherited_premises": [
+        "R566 weak-hit reduction to two length-112 suffixes at depths at least 113.",
+        "Matched terminal guides and 7/10 common-suffix contraction.",
+        "Exact-tag fixed-strength steering and depth-tail profile admission.",
+        "Earlier inclusive, physical-ratio localization from R529."
+      ],
+      "inlet_R_s_squared_t_h": [
+        "3/4",
+        "0",
+        "0",
+        "0"
+      ],
+      "native_target_tags": {
+        "even": 4,
+        "odd": 10
+      },
+      "physical_ratio": "R = v/u = (a+b)/(2x) in the native Pauli coordinates",
+      "readout": "fixed sheet-blind Bell squared score",
+      "retention": "one common retention c = 1 - eta per history",
+      "root_tag": 0,
+      "seed": [
+        2,
+        1,
+        1,
+        -2
+      ],
+      "squared_weak_threshold": "196/25",
+      "terminal_ratio_window": {
+        "boundary_tests": "Both endpoint singletons overlap; singletons one dyadic tick outside are disjoint.",
+        "closed": true,
+        "derived_by": "floor and ceiling of the R529 closed ratio localization, matched to R547",
+        "dyadic_denominator": "340282366920938463463374607431768211456",
+        "numerators": [
+          "340812054696626934419691248504601621552",
+          "340812054696626934419691248567679116636"
+        ]
+      }
+    },
+    "stage": "review",
+    "statement": "At the full accepted fixed-strength depth-tail crossing, there is no finite weak hit in the two inherited contexts at depths 113 through 153 inclusive. The second context is excluded at every depth in scope. At depth 154 or greater a weak hit must end in one of the eight listed suffixes. Finite attainment remains open.",
+    "verdict": "approve",
+    "verification": {
+      "artifacts": {
+        "REVIEW.md": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r569-eight-suffixes-and-formal.V57uJ6Li/through153-and-eight-residual-audit/REVIEW.md",
+          "sha256": "308a980ee0239db21a0bd61e4aa9f2b7f3751444c2411c51a2ae5e38aae4787d"
+        },
+        "independent-receipt.json": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r569-eight-suffixes-and-formal.V57uJ6Li/through153-and-eight-residual-audit/independent-receipt.json",
+          "sha256": "b8bf795791a282a7269fc1488735d3f66313b93d166a86ae16eb72e05bdae9f0"
+        },
+        "verify_independent.py": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r569-eight-suffixes-and-formal.V57uJ6Li/through153-and-eight-residual-audit/verify_independent.py",
+          "sha256": "dc4e2f582ccced2db77522f37ca9656c51e8cc4d74e1fa781e1862237d6fd532"
+        }
+      },
+      "independent_command": "set -o pipefail\npython3 -IBS verify_independent.py | cmp - independent-receipt.json",
+      "method": "Independent integer-grid bounds, exact secants, paired Pauli/chart checks at both strength endpoints, and reconstruction of all prepend visits. Original classifications and bounds were compared after the computations.",
+      "original_command": "set -o pipefail\n/home/heca/.local/bin/python3.13 -IBS verify_dominance.py | cmp - dominance-receipt.json",
+      "original_native_stage": {
+        "attempt": "/tmp/ch39-8453-evidence/sshx-r567-prepare-and-endpoint.SmtgFsMZ/native-run-root/6b1fe6ab287bbcf8ad0fb3a7/attempt-1",
+        "carrier_exit": 0,
+        "receipt_sha256": {
+          "carrier.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "completion.sentinel": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1",
+          "result.json": "3285d8b04bca6cb060af06a3edb7bfb7fb76365783b9d4404194d07de713b036",
+          "status.json": "9fe12ccd9f1135b01d82396a6a63c333909c6f7798a6d36a29645ee72783d87b"
+        },
+        "stage": "thinking",
+        "verdict": "propose"
+      },
+      "original_working_directory": "/tmp/ch39-8453-evidence/sshx-r567-prepare-and-endpoint.SmtgFsMZ/post112-context-dominance",
+      "outward_grid": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "physical_chart_endpoint_word_checks": 162,
+      "working_directory": "/tmp/ch39-8453-evidence/sshx-r569-eight-suffixes-and-formal.V57uJ6Li/through153-and-eight-residual-audit",
+      "independent_replay_byte_identical": true,
+      "original_replay_byte_identical": true
+    },
+    "workstream": "through153-and-eight-residual-audit"
+  },
+  "log_ref": "/tmp/ch39-8453-evidence/sshx-r569-eight-suffixes-and-formal.V57uJ6Li/native-run-root/6b1febee51a4b6505e748455/attempt-1/worker.stdout.log"
+}
