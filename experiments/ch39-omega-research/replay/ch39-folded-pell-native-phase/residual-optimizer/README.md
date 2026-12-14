@@ -32,25 +32,31 @@ The independent audit reruns the matched comparisons with exchanged rows and com
 | Odd | 10 | `2311` | `23113223113223231132231132231132231132` |
 | Odd | 10 | `2311` | `13113223113223231132231132231132231132` |
 
+## Matched dominance through depth 153
+
+At the same crossing, let \(A\) and \(B\) be the two even-normalized length-112 endings in the table, including \(S\). The condition on retention is that a single \(\eta\) in the original closed bracket applies to the entire history, with \(c=1-\eta\). At the crossing the full accepted fixed-strength depth-tail maximum of \(H\) is \(196/25\). The chart uses the physical ratio \(R=(a+b)/(2x)\) in Pauli coordinates \((x,a,b,z)\), with squared score
+\[
+H=\frac{4(1+R)^2(1-s^2)}{(1+R^2)(1+t)^2}.
+\]
+The inherited closed ratio window has denominator \(2^{128}\) and endpoint numerators \(340812054696626934419691248504601621552\) and \(340812054696626934419691248567679116636\). The independent replay recovers both outward endpoints from the tighter localization. The exact strength and retention brackets are under `closed_eta` and `closed_retention` in the independent receipt. The proof uses the inherited terminal matching, \(7/10\) transverse contraction at matched terminal ratio, and fixed-strength exact-tag steering and profile admission. [Terminal matching](../../ch39-folded-pell-fixed-retention.md#recurrence-and-terminal-matching) · [Exact-tag admission](../../ch39-folded-pell-all-tags-closure.md) · [Independent receipt](archive/sshx-r569-eight-suffixes-and-formal.V57uJ6Li/through153-and-eight-residual-audit/independent-receipt.json)
+
+In both orientations the admitted profiles satisfy \(W<P_0<P_1<P_2<P_3<P_4<P_5\) pointwise in squared score at matched \((\eta,R)\) in the closed rectangle. At each visited suffix, a strict negative upper bound against the chosen admitted profile excludes the entire cylinder. Every older prepend retains the suffix and changes its inlet only within \(0\le s^2\le 1/16,\ 0\le t\le137/10000,\ |h|\le137/10000,\ R>0\). For a suffix retained by the score test, a rooted ratio disjoint from the closed window excludes the stop at that depth. Taking all three prepends of every retained suffix covers every longer continuation. The replay performs 239 comparisons over depths 112–153, discards 152 cylinders, and excludes all 87 tested rooted stops by strict ratio separation. The counts include two depth-112 entry checks. It compares its depth-113 tests to the earlier six-stop audit and discards all three one-row prepends of \(B\) permanently. It follows that no finite weak hit, including an equality at \(196/25\), remains through depth 153. [Original proof](archive/sshx-r567-prepare-and-endpoint.SmtgFsMZ/post112-context-dominance/proof.md) · [Independent review](archive/sshx-r569-eight-suffixes-and-formal.V57uJ6Li/through153-and-eight-residual-audit/REVIEW.md)
+
+At depth \(d\ge154\), a finite weak hit must end in one of eight depth-153 suffixes. In even normalization, put \(X=\texttt{3113132231132231}\,A\) and \(V=\texttt{1322}\,X\). Each suffix is \(rU^3V\) with
+\[
+ r\in\{\texttt{131},\texttt{231},\texttt{113},\texttt{213},\texttt{313},\texttt{123},\texttt{223},\texttt{323}\}.
+\]
+The native root is 0. Use these suffixes at even depth with terminal tag 4, and exchange every 1 and 2 at odd depth with terminal tag 10. Each suffix reaches its required terminal tag from every parity-compatible cut tag. The cylinder \(\texttt{113}U^3V\) beats \(P_4\) by more than \(4.2\times10^{-174}\) at matched parameters even though its depth-153 rooted ratio lies in \([0.983798096166,0.983798096167]\), below the closed window. Finite endpoint attainment in the eight remaining cylinders is open. [Original receipt](archive/sshx-r567-prepare-and-endpoint.SmtgFsMZ/post112-context-dominance/dominance-receipt.json) · [Native independent approval](archive/sshx-r569-eight-suffixes-and-formal.V57uJ6Li/native-run-root/6b1febee51a4b6505e748455/attempt-1/result.json)
+
 ## Replay
 
-Use Python 3.10 or later with assertions enabled and Git with the blobs at the pinned commit `ee58c7288d659e0cab908bf3742f634d098b9837` available locally. Run the commands in Bash from the experiments repository root.
+Use Python 3.10 or later with assertions enabled and Git with the blobs at the pinned commit `ee58c7288d659e0cab908bf3742f634d098b9837` available locally. Run in Bash from the experiments repository root.
 
 ```bash
 set -o pipefail
 package=experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/residual-optimizer
-prepend=archive/sshx-r564-optimizer-and-scope.mNr5Pfpo/alternating-period-dominance
-audit=archive/sshx-r566-final-context-and-proof.QdsaAD8b/prepend-visit-induction-audit
-comparison=archive/sshx-r566-final-context-and-proof.QdsaAD8b/remaining-depth91-endpoint
-endpoint_audit=archive/sshx-r567-prepare-and-endpoint.SmtgFsMZ/remaining-depth91-audit
-python3 -IBS "$package/replay.py" --receipt prepend | cmp - "$package/$prepend/prepend-receipt.json"
-python3 -IBS "$package/replay.py" --receipt audit | cmp - "$package/$audit/audit-receipt.json"
-python3 -IBS "$package/replay.py" --receipt depth-91 | cmp - "$package/$comparison/comparison-receipt.json"
-python3 -IBS "$package/replay.py" --receipt depth-91-audit | cmp - "$package/$endpoint_audit/audit-receipt.json"
+audit=archive/sshx-r569-eight-suffixes-and-formal.V57uJ6Li/through153-and-eight-residual-audit
+python3 -IBS "$package/replay.py" --receipt through-153 | cmp - "$package/$audit/independent-receipt.json"
 ```
 
-Either visit-induction command checks the input hashes and native approval, recomputes the frontier, residual, optimizer, prepend and independent audit receipts byte for byte, then checks that the two visit graphs agree and that the 18 cylinder intervals overlap. The replay emits the selected original receipt. Running the same entry point without `--receipt` emits the archived optimizer receipt after checking the frontier, residual and optimizer receipts.
-
-Either depth-91 command also checks the original proposal and approval against their archived native status records and artifact hashes. It reproduces both depth-91 receipts byte for byte and checks the six depth-113 exclusions against the approved record.
-
-For an extracted package, pass `--experiments-root` with the path to a local checkout or bare Git repository containing the pinned objects. The archived worker paths record provenance. [Input pins](inputs.json) · [Replay](replay.py)
+This recomputes the inherited frontier, prepend and depth-91 receipts and both through-153 receipts byte for byte. It checks the archived native results and joins the two proofs at the depth-113 boundary. The new proposal and independent replay stdout SHA-256 digests respectively are `d3e10795d840dd85c9547b39294d46b2c7b5613144586927b0c833da890c1c1a` and `b8bf795791a282a7269fc1488735d3f66313b93d166a86ae16eb72e05bdae9f0`. For an extracted package, use its residual-optimizer path and pass `--experiments-root` with the path to the local checkout or bare Git repository containing the pinned objects. [Input pins](inputs.json) · [Replay](replay.py)
