@@ -1,0 +1,653 @@
+{
+  "display": {
+    "PROOF.md": "sshx-r593-eleventh-and-certificate.j8atwwxg/eleventh-order-obstruction/PROOF.md",
+    "REVIEW-lower.md": "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/REVIEW.md",
+    "REVIEW-upper.md": "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/REVIEW.md"
+  },
+  "originals": {
+    "sshx-r591-tenth-and-global-bound.WgKCsfPD/tenth-order-obstruction/PROOF.md": {
+      "bytes": 14294,
+      "sha256": "6540507e652f5047eeee5dc54696fd9ca7c6a784809775310c398282f7bee6d5"
+    },
+    "sshx-r591-tenth-and-global-bound.WgKCsfPD/tenth-order-obstruction/originals/r590/lower/audit_ninth_lower.py": {
+      "bytes": 7461,
+      "sha256": "b1aa24866289275645c9f3f146711f0d9434110195430e153e61079121213001"
+    },
+    "sshx-r591-tenth-and-global-bound.WgKCsfPD/tenth-order-obstruction/replay/tenth.stdout": {
+      "bytes": 2672,
+      "sha256": "749df0d16ad70cdc058e65beb162feb63e3f3c584caccb265f3c4543c87a1d89"
+    },
+    "sshx-r592-tenth-proof-and-model-structure.hgCpAW7v/tenth-order-lower-independent/REVIEW.md": {
+      "bytes": 13245,
+      "sha256": "bb54720cf90b8412bfaea88e55ad2038093b182b5b81b62cd06f09bfb92c0f53"
+    },
+    "sshx-r592-tenth-proof-and-model-structure.hgCpAW7v/tenth-order-upper-independent/REVIEW.md": {
+      "bytes": 16176,
+      "sha256": "9acab49cf062074be741c3a8294af82e3dc380bdc2fafa9a55c46bfa0a2fcaa8"
+    },
+    "sshx-r593-eleventh-and-certificate.j8atwwxg/eleventh-order-obstruction/PROOF.md": {
+      "bytes": 9673,
+      "sha256": "5872427fd8a827f54735894d422f20c65d3347fa035604f38e3a2bc40e3a8e71"
+    },
+    "sshx-r593-eleventh-and-certificate.j8atwwxg/eleventh-order-obstruction/brief.md": {
+      "bytes": 661,
+      "sha256": "37b6c811226f61a0cb2a6559099062bf9fa7795dc8356da496fd324aae3ff7c3"
+    },
+    "sshx-r593-eleventh-and-certificate.j8atwwxg/eleventh-order-obstruction/evidence.json": {
+      "bytes": 9261,
+      "sha256": "17a7206c2c5520489d5a9af4e61158deb4680415f166ca7f2b8ec447151da248"
+    },
+    "sshx-r593-eleventh-and-certificate.j8atwwxg/eleventh-order-obstruction/replay/jets.command.json": {
+      "bytes": 604,
+      "sha256": "c1d00e4076813382d7d6d666152818653b6e7c74d2b6bf2cd0d205383f7d47b8"
+    },
+    "sshx-r593-eleventh-and-certificate.j8atwwxg/eleventh-order-obstruction/replay/jets.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "sshx-r593-eleventh-and-certificate.j8atwwxg/eleventh-order-obstruction/replay/jets.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r593-eleventh-and-certificate.j8atwwxg/eleventh-order-obstruction/replay/jets.stdout": {
+      "bytes": 2977,
+      "sha256": "40080590201111d3ea6b420243388e47c23fbf0946f528e683c5c19e6bc48c14"
+    },
+    "sshx-r593-eleventh-and-certificate.j8atwwxg/eleventh-order-obstruction/replay/native.command.json": {
+      "bytes": 535,
+      "sha256": "ec9954b2d64653b5b48326365e76169d7fd579c331f295578d11668745fbfd8c"
+    },
+    "sshx-r593-eleventh-and-certificate.j8atwwxg/eleventh-order-obstruction/replay/native.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "sshx-r593-eleventh-and-certificate.j8atwwxg/eleventh-order-obstruction/replay/native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r593-eleventh-and-certificate.j8atwwxg/eleventh-order-obstruction/replay/native.stdout": {
+      "bytes": 13386,
+      "sha256": "17907295a30350887d84d402ddd9e1ad5488f45ecf8d7afd26d4c143ad9efd28"
+    },
+    "sshx-r593-eleventh-and-certificate.j8atwwxg/eleventh-order-obstruction/result-ready.json": {
+      "bytes": 3974,
+      "sha256": "ed7d38e1ba2fd209d21d0be4bb35ea82cc72fd816b07cde04f618abeb84c518e"
+    },
+    "sshx-r593-eleventh-and-certificate.j8atwwxg/eleventh-order-obstruction/verify_eleventh.py": {
+      "bytes": 4478,
+      "sha256": "593fede474327fc740dcbf81d3475429a65d32d3301e601c49ffea2696022671"
+    },
+    "sshx-r593-eleventh-and-certificate.j8atwwxg/eleventh-order-obstruction/verify_native.py": {
+      "bytes": 3778,
+      "sha256": "cd13a29c7e6185082950700218dbac5c4501712a5f125535c102fed9b8564744"
+    },
+    "sshx-r593-eleventh-and-certificate.j8atwwxg/goal.json": {
+      "bytes": 1211,
+      "sha256": "d9f754ce6eba62c33fa89e2a5739570c748d98b4c7fabb47d6f72d9afc750809"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/REVIEW.md": {
+      "bytes": 13442,
+      "sha256": "68bbeea6e664cb4cd36fa35a78f99260f4ad81e75c59d41c20006900e71c4198"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/audit.py": {
+      "bytes": 11642,
+      "sha256": "f9863a6766aa2f659a1330ef5749a37d514cfbf46c5b36afbdce589370d76de0"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/brief.md": {
+      "bytes": 686,
+      "sha256": "b353cd66be1a900fffb995610eb51f91dce5173ba831c4d34a5a7e4bdff6bd29"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/capture.py": {
+      "bytes": 1054,
+      "sha256": "9c834acf9facec872464182a845a01093dab28921e474f2441a7a6339ab2c70d"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/evidence-index.json": {
+      "bytes": 14054,
+      "sha256": "1ddd273197b2a1318bcc025124be1e350e96dfe3ed0c3e13bf1dfe6423e9944d"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r591/PROOF.md": {
+      "bytes": 14294,
+      "sha256": "6540507e652f5047eeee5dc54696fd9ca7c6a784809775310c398282f7bee6d5"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r591/audit_ninth_lower.py": {
+      "bytes": 7461,
+      "sha256": "b1aa24866289275645c9f3f146711f0d9434110195430e153e61079121213001"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r591/tenth.stdout": {
+      "bytes": 2672,
+      "sha256": "749df0d16ad70cdc058e65beb162feb63e3f3c584caccb265f3c4543c87a1d89"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r592/Klein64NineMatrixSquare.lean": {
+      "bytes": 20554,
+      "sha256": "5f36daf71d2d4159c4a7863e8293ce9ccf014599f52e733def01335cb22fc2f7"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r592/PellLaboratoryTransport.lean": {
+      "bytes": 26360,
+      "sha256": "a01b66efa2f8783028c3b0ca0effd49867dccd6ad0613a941d1869f883ed26ad"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r592/lower.md": {
+      "bytes": 13245,
+      "sha256": "bb54720cf90b8412bfaea88e55ad2038093b182b5b81b62cd06f09bfb92c0f53"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r592/native/finite-inputs.json": {
+      "bytes": 231,
+      "sha256": "a9fba9d3ce352cab7027723b7c8b401b8c165c5797c8eed232713e92406772ec"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r592/native/finite.py": {
+      "bytes": 10298,
+      "sha256": "27e786c975313f63e4cc7e162b13686d8af6f686a79509230f7386bc8c01ce5e"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r592/native/jets.py": {
+      "bytes": 4986,
+      "sha256": "1330255449e1e8f7c4055e419c5c9ea6b9a0f53ed2e8bb30ec2f639276883376"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r592/native/native.py": {
+      "bytes": 7344,
+      "sha256": "5d3fc187022224149b0a3e7713cf49b86f9935f343b548868db8955fda70c1f9"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r592/native/runs/finite-parallel.stdout": {
+      "bytes": 53881,
+      "sha256": "f3d7654b548909b0594e413693922de1fbc6340b2e91d5bedce0ae24ea63682b"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r592/native/runs/words-parallel/q1440-before-reset.bin": {
+      "bytes": 76589,
+      "sha256": "feacfadb74ff0ae814b77cc8e54034513075f0c86d0690e8ce3f2a3f9982e7c4"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r592/native/runs/words-parallel/q1440-center-jump-above.bin": {
+      "bytes": 61523,
+      "sha256": "78287bfa6e622e032e58790169255f09747d9fa19b4b65001ce3ac987154dd52"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r592/native/runs/words-parallel/q1440-center-jump-below.bin": {
+      "bytes": 61517,
+      "sha256": "c2698f8cd2e893e55c99e738bd01371c4224dba7029ac4061092781a7206fee8"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r592/native/runs/words-parallel/q1440-reset.bin": {
+      "bytes": 61517,
+      "sha256": "056617b033e409d87fbfb536a1ed445291f1c1e4ef476d1677037d736188a3b6"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r592/native/runs/words-parallel/simultaneous-switch-above.bin": {
+      "bytes": 99997,
+      "sha256": "ea0fd41174a3a760af105c2cf4e4c9d53a3e3429176a1f737ce05624d4092298"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r592/native/runs/words-parallel/simultaneous-switch-below.bin": {
+      "bytes": 99997,
+      "sha256": "2528fd6bfb1c4544f9912acdc0728ba51d18fc9a399644568f39e0394fd80b9f"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r592/native/runs/words-parallel/simultaneous-switch-exact.bin": {
+      "bytes": 99997,
+      "sha256": "2528fd6bfb1c4544f9912acdc0728ba51d18fc9a399644568f39e0394fd80b9f"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r592/r581-phase-proof.md": {
+      "bytes": 12707,
+      "sha256": "d1fdee7cb787d6eb55a74a171d167cbd210c8d30517c4bf1d1d1e362546b422d"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r592/r590-review.md": {
+      "bytes": 13325,
+      "sha256": "32b129b6b9083028b7d2c4a8255aec1a0b9e3b0e49346b61d9fc71cfa1b28690"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r592/upper.md": {
+      "bytes": 16176,
+      "sha256": "9acab49cf062074be741c3a8294af82e3dc380bdc2fafa9a55c46bfa0a2fcaa8"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r593/PROOF.md": {
+      "bytes": 9673,
+      "sha256": "5872427fd8a827f54735894d422f20c65d3347fa035604f38e3a2bc40e3a8e71"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r593/brief.md": {
+      "bytes": 661,
+      "sha256": "37b6c811226f61a0cb2a6559099062bf9fa7795dc8356da496fd324aae3ff7c3"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r593/evidence.json": {
+      "bytes": 9261,
+      "sha256": "17a7206c2c5520489d5a9af4e61158deb4680415f166ca7f2b8ec447151da248"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r593/goal.json": {
+      "bytes": 1211,
+      "sha256": "d9f754ce6eba62c33fa89e2a5739570c748d98b4c7fabb47d6f72d9afc750809"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r593/replay/jets.command.json": {
+      "bytes": 604,
+      "sha256": "c1d00e4076813382d7d6d666152818653b6e7c74d2b6bf2cd0d205383f7d47b8"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r593/replay/jets.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r593/replay/jets.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r593/replay/jets.stdout": {
+      "bytes": 2977,
+      "sha256": "40080590201111d3ea6b420243388e47c23fbf0946f528e683c5c19e6bc48c14"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r593/replay/native.command.json": {
+      "bytes": 535,
+      "sha256": "ec9954b2d64653b5b48326365e76169d7fd579c331f295578d11668745fbfd8c"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r593/replay/native.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r593/replay/native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r593/replay/native.stdout": {
+      "bytes": 13386,
+      "sha256": "17907295a30350887d84d402ddd9e1ad5488f45ecf8d7afd26d4c143ad9efd28"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r593/result-ready.json": {
+      "bytes": 3974,
+      "sha256": "ed7d38e1ba2fd209d21d0be4bb35ea82cc72fd816b07cde04f618abeb84c518e"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r593/verify_eleventh.py": {
+      "bytes": 4478,
+      "sha256": "593fede474327fc740dcbf81d3475429a65d32d3301e601c49ffea2696022671"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r593/verify_native.py": {
+      "bytes": 3778,
+      "sha256": "cd13a29c7e6185082950700218dbac5c4501712a5f125535c102fed9b8564744"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r594/brief.md": {
+      "bytes": 686,
+      "sha256": "b353cd66be1a900fffb995610eb51f91dce5173ba831c4d34a5a7e4bdff6bd29"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/originals/r594/goal.json": {
+      "bytes": 1214,
+      "sha256": "89d4d531a6a76f14b74b0cd415b209c20f691d1e08a20b30a704e55ef32b9b57"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/result-ready.json": {
+      "bytes": 4699,
+      "sha256": "032c136b158069d4105a1a170c7d6faaea086524dd6864d0530b95ebd4d7d8bb"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/runs/independent.command.json": {
+      "bytes": 213,
+      "sha256": "423fa9f75d79aec97a3be9ac1ecd1b14ba32e150662a8f228aa89e1a0359518b"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/runs/independent.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/runs/independent.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/runs/independent.stdout": {
+      "bytes": 2910,
+      "sha256": "b028d9f0cd4c25a8b2f6e1696f8c569867be5ebd6ce48ece15897a9f8a0b47f9"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/runs/r593-jets.command.json": {
+      "bytes": 618,
+      "sha256": "acb8743c13b19626e44a3a660d85cd6271f17a0c05db3a25f4c1dd9c0076fa3f"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/runs/r593-jets.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/runs/r593-jets.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/runs/r593-jets.stdout": {
+      "bytes": 2977,
+      "sha256": "40080590201111d3ea6b420243388e47c23fbf0946f528e683c5c19e6bc48c14"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/runs/r593-native.command.json": {
+      "bytes": 549,
+      "sha256": "874ae9706a22543d94ebb04d8d5d6f21a7f87c5fdb77749f13d16352163af368"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/runs/r593-native.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/runs/r593-native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/runs/r593-native.stdout": {
+      "bytes": 13386,
+      "sha256": "17907295a30350887d84d402ddd9e1ad5488f45ecf8d7afd26d4c143ad9efd28"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-lower-independent/verify_evidence.py": {
+      "bytes": 7089,
+      "sha256": "fd7ed5b6172b2e400987c89a6dbdee5ddf447cabb851641aeb92b165bad1d243"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/REVIEW.md": {
+      "bytes": 12977,
+      "sha256": "9358313e6f37ede53aaa793e19f2b5a2a3312247136cc69f131750f4c8b8f173"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/artifacts.sha256": {
+      "bytes": 8407,
+      "sha256": "4ae28779ac9b79e06de76a6c315fd6a5dcf78542ee26603b7c5eddc14f28b408"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/brief.md": {
+      "bytes": 672,
+      "sha256": "5abc97e2abca34bc4badb4c47dbc63fbec1dee71c75d3632041e69a513635104"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/capture.py": {
+      "bytes": 664,
+      "sha256": "9bf3c45e5802663c63da106a421cd292deb9aef854c00ae1bf682f612ffb4eb3"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/exact.py": {
+      "bytes": 5244,
+      "sha256": "ad78ed8aca2dc4023495daa5a09195bc0ceb3d75942986520e9fb04f21b3d2e4"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/native_check.py": {
+      "bytes": 13023,
+      "sha256": "f6228f0bad03dbe0783452351b90781bd5c42e3267826be0e3c8b1134cb4c3a2"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/prior/sshx-r591-tenth-and-global-bound.WgKCsfPD/tenth-order-obstruction/PROOF.md": {
+      "bytes": 14294,
+      "sha256": "6540507e652f5047eeee5dc54696fd9ca7c6a784809775310c398282f7bee6d5"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/prior/sshx-r592-tenth-proof-and-model-structure.hgCpAW7v/tenth-order-lower-independent/REVIEW.md": {
+      "bytes": 13245,
+      "sha256": "bb54720cf90b8412bfaea88e55ad2038093b182b5b81b62cd06f09bfb92c0f53"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/prior/sshx-r593-eleventh-and-certificate.j8atwwxg/eleventh-order-obstruction/brief.md": {
+      "bytes": 661,
+      "sha256": "37b6c811226f61a0cb2a6559099062bf9fa7795dc8356da496fd324aae3ff7c3"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/prior/sshx-r593-eleventh-and-certificate.j8atwwxg/goal.json": {
+      "bytes": 1211,
+      "sha256": "d9f754ce6eba62c33fa89e2a5739570c748d98b4c7fabb47d6f72d9afc750809"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r590/audit_ninth_lower.py": {
+      "bytes": 7461,
+      "sha256": "b1aa24866289275645c9f3f146711f0d9434110195430e153e61079121213001"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r591/tenth.stdout": {
+      "bytes": 2672,
+      "sha256": "749df0d16ad70cdc058e65beb162feb63e3f3c584caccb265f3c4543c87a1d89"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/REVIEW.md": {
+      "bytes": 16176,
+      "sha256": "9acab49cf062074be741c3a8294af82e3dc380bdc2fafa9a55c46bfa0a2fcaa8"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/finite-inputs.json": {
+      "bytes": 231,
+      "sha256": "a9fba9d3ce352cab7027723b7c8b401b8c165c5797c8eed232713e92406772ec"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/finite.py": {
+      "bytes": 10298,
+      "sha256": "27e786c975313f63e4cc7e162b13686d8af6f686a79509230f7386bc8c01ce5e"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/jets.py": {
+      "bytes": 4986,
+      "sha256": "1330255449e1e8f7c4055e419c5c9ea6b9a0f53ed2e8bb30ec2f639276883376"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/native.py": {
+      "bytes": 7344,
+      "sha256": "5d3fc187022224149b0a3e7713cf49b86f9935f343b548868db8955fda70c1f9"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/originals/Klein64NineMatrixSquare.lean": {
+      "bytes": 20554,
+      "sha256": "5f36daf71d2d4159c4a7863e8293ce9ccf014599f52e733def01335cb22fc2f7"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/originals/PellLaboratoryTransport.lean": {
+      "bytes": 26360,
+      "sha256": "a01b66efa2f8783028c3b0ca0effd49867dccd6ad0613a941d1869f883ed26ad"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/finite-parallel.argv.json": {
+      "bytes": 274,
+      "sha256": "b4251f65ae3f4192e65fc6810c44a65cf1ed0c5e59e24551616d835dac14eadd"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/finite-parallel.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/finite-parallel.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/finite-parallel.stdout": {
+      "bytes": 53881,
+      "sha256": "f3d7654b548909b0594e413693922de1fbc6340b2e91d5bedce0ae24ea63682b"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/words-parallel/fine-switch-above.bin": {
+      "bytes": 104593,
+      "sha256": "c725d88b8693f7c97aeaf5542c9ddbad1d6a6d51a6dc50ab9b575ca94271154b"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/words-parallel/fine-switch-below.bin": {
+      "bytes": 104593,
+      "sha256": "82ddda1dad8a61f96e05dc4513a2f9cb36dbeeaf102a487557214b3ed17fe2d5"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/words-parallel/fine-switch-exact.bin": {
+      "bytes": 104593,
+      "sha256": "82ddda1dad8a61f96e05dc4513a2f9cb36dbeeaf102a487557214b3ed17fe2d5"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/words-parallel/medium-switch-above.bin": {
+      "bytes": 98525,
+      "sha256": "7ce246c04ad3738c8332d81914d4f1febe8eec4f6c533f1764a7773c2b8c8b8a"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/words-parallel/medium-switch-below.bin": {
+      "bytes": 98525,
+      "sha256": "dfe385362fb86bd7c215f461a983e9dab52360f2df429c4fd7e290ebe128a92c"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/words-parallel/medium-switch-exact.bin": {
+      "bytes": 98525,
+      "sha256": "dfe385362fb86bd7c215f461a983e9dab52360f2df429c4fd7e290ebe128a92c"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/words-parallel/q1440-before-reset.bin": {
+      "bytes": 76589,
+      "sha256": "feacfadb74ff0ae814b77cc8e54034513075f0c86d0690e8ce3f2a3f9982e7c4"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/words-parallel/q1440-center-jump-above.bin": {
+      "bytes": 61523,
+      "sha256": "78287bfa6e622e032e58790169255f09747d9fa19b4b65001ce3ac987154dd52"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/words-parallel/q1440-center-jump-below.bin": {
+      "bytes": 61517,
+      "sha256": "c2698f8cd2e893e55c99e738bd01371c4224dba7029ac4061092781a7206fee8"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/words-parallel/q1440-center-no-jump-above.bin": {
+      "bytes": 61517,
+      "sha256": "06726d0a07321e0e145d2ec01d64f6ccf152944b5000bda29963a07206e60f89"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/words-parallel/q1440-center-no-jump-below.bin": {
+      "bytes": 61517,
+      "sha256": "06726d0a07321e0e145d2ec01d64f6ccf152944b5000bda29963a07206e60f89"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/words-parallel/q1440-interior.bin": {
+      "bytes": 68009,
+      "sha256": "8b8d9212352661bfbf0b2681c7f3bf473b2aacbb8cf45209665187b021d8b922"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/words-parallel/q1440-reset.bin": {
+      "bytes": 61517,
+      "sha256": "056617b033e409d87fbfb536a1ed445291f1c1e4ef476d1677037d736188a3b6"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/words-parallel/q1441-before-reset.bin": {
+      "bytes": 76641,
+      "sha256": "42895201acc310fc90f96a512131c12d8cc57057826ca041c425aa9a2a2829d7"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/words-parallel/q1441-center-jump-above.bin": {
+      "bytes": 61563,
+      "sha256": "552f373930e5d058811f534f2553f3328d81521a29bcdbe55c75bf5455aec839"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/words-parallel/q1441-center-jump-below.bin": {
+      "bytes": 61557,
+      "sha256": "bca2067294cc9304974a6bc737b3d3074a716d2e9de64c0ca7b3a3ca69c6f068"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/words-parallel/q1441-center-no-jump-above.bin": {
+      "bytes": 61563,
+      "sha256": "393940446f91848827013c67769b4faf89f5774b1509044077a544f9a9db89ac"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/words-parallel/q1441-center-no-jump-below.bin": {
+      "bytes": 61563,
+      "sha256": "393940446f91848827013c67769b4faf89f5774b1509044077a544f9a9db89ac"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/words-parallel/q1441-interior.bin": {
+      "bytes": 68055,
+      "sha256": "dfed1545f5fb6c07b6529d4b682eb719b00cda8619c905c4fcc49ef205aeaaff"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/words-parallel/q1441-reset.bin": {
+      "bytes": 61557,
+      "sha256": "3c93a266fc282291b4a98d96db03e20f041ee196ce49864c6ea48e373ff9a24f"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/words-parallel/simultaneous-switch-above.bin": {
+      "bytes": 99997,
+      "sha256": "ea0fd41174a3a760af105c2cf4e4c9d53a3e3429176a1f737ce05624d4092298"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/words-parallel/simultaneous-switch-below.bin": {
+      "bytes": 99997,
+      "sha256": "2528fd6bfb1c4544f9912acdc0728ba51d18fc9a399644568f39e0394fd80b9f"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r592/runs/words-parallel/simultaneous-switch-exact.bin": {
+      "bytes": 99997,
+      "sha256": "2528fd6bfb1c4544f9912acdc0728ba51d18fc9a399644568f39e0394fd80b9f"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r593/PROOF.md": {
+      "bytes": 9673,
+      "sha256": "5872427fd8a827f54735894d422f20c65d3347fa035604f38e3a2bc40e3a8e71"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r593/evidence.json": {
+      "bytes": 9261,
+      "sha256": "17a7206c2c5520489d5a9af4e61158deb4680415f166ca7f2b8ec447151da248"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r593/replay/jets.command.json": {
+      "bytes": 604,
+      "sha256": "c1d00e4076813382d7d6d666152818653b6e7c74d2b6bf2cd0d205383f7d47b8"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r593/replay/jets.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r593/replay/jets.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r593/replay/jets.stdout": {
+      "bytes": 2977,
+      "sha256": "40080590201111d3ea6b420243388e47c23fbf0946f528e683c5c19e6bc48c14"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r593/replay/native.command.json": {
+      "bytes": 535,
+      "sha256": "ec9954b2d64653b5b48326365e76169d7fd579c331f295578d11668745fbfd8c"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r593/replay/native.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r593/replay/native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r593/replay/native.stdout": {
+      "bytes": 13386,
+      "sha256": "17907295a30350887d84d402ddd9e1ad5488f45ecf8d7afd26d4c143ad9efd28"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r593/result-ready.json": {
+      "bytes": 3974,
+      "sha256": "ed7d38e1ba2fd209d21d0be4bb35ea82cc72fd816b07cde04f618abeb84c518e"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r593/verify_eleventh.py": {
+      "bytes": 4478,
+      "sha256": "593fede474327fc740dcbf81d3475429a65d32d3301e601c49ffea2696022671"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r593/verify_native.py": {
+      "bytes": 3778,
+      "sha256": "cd13a29c7e6185082950700218dbac5c4501712a5f125535c102fed9b8564744"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/originals/r594/goal.json": {
+      "bytes": 1214,
+      "sha256": "89d4d531a6a76f14b74b0cd415b209c20f691d1e08a20b30a704e55ef32b9b57"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/prepare.py": {
+      "bytes": 3334,
+      "sha256": "9a4bd53c7ce9eefd47430ffb6043e4c754d8da51469424bf776d56ad575974ad"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/result-ready.json": {
+      "bytes": 5829,
+      "sha256": "975593c2e93792c834db1d139ed4ce55957686a3c89adc52dbaaefa394717bd8"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/runs/exact-input.py": {
+      "bytes": 5244,
+      "sha256": "ad78ed8aca2dc4023495daa5a09195bc0ceb3d75942986520e9fb04f21b3d2e4"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/runs/exact.command.json": {
+      "bytes": 295,
+      "sha256": "5cf8c95812572094a6cd0dfa0598ae2c755ad033f7cf55b9f31387f21b59d871"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/runs/exact.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/runs/exact.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/runs/exact.stdout": {
+      "bytes": 1341,
+      "sha256": "634f2b384a9736c786fd5a728c3bb78032e19ffde8161bb11a5b1f683afe87ba"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/runs/native-input.py": {
+      "bytes": 13023,
+      "sha256": "f6228f0bad03dbe0783452351b90781bd5c42e3267826be0e3c8b1134cb4c3a2"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/runs/native.command.json": {
+      "bytes": 284,
+      "sha256": "68f0b8f9f9f7735201886bb8a8925ae947f5da5344aa17932d1671a4a362cacc"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/runs/native.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/runs/native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/runs/native.stdout": {
+      "bytes": 46274,
+      "sha256": "86e70c1de541a46366ed1617ba6b82b1e197785d28c8b0042285f18344a25f2a"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/runs/provenance-final-input.py": {
+      "bytes": 3334,
+      "sha256": "9a4bd53c7ce9eefd47430ffb6043e4c754d8da51469424bf776d56ad575974ad"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/runs/provenance-final.command.json": {
+      "bytes": 279,
+      "sha256": "f5fd1b53b63b9e9753e5cc18d70eb50abdb53191edbc767dd1166a3ec0b20192"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/runs/provenance-final.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/runs/provenance-final.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/runs/provenance-final.stdout": {
+      "bytes": 22654,
+      "sha256": "b138eec3e65647a331c05256800db179ed80597f76c17ae3afbc910bdf881fd7"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/runs/provenance-input.py": {
+      "bytes": 3094,
+      "sha256": "b72c89cce04072aca9ef5df18f80c8c6054143e3b474aaf18165ee450c739e31"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/runs/provenance.command.json": {
+      "bytes": 279,
+      "sha256": "f5fd1b53b63b9e9753e5cc18d70eb50abdb53191edbc767dd1166a3ec0b20192"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/runs/provenance.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/runs/provenance.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/eleventh-order-upper-independent/runs/provenance.stdout": {
+      "bytes": 20652,
+      "sha256": "c2071b181ff7b24659a31195cba2ea59f17b9a9f9423d29f45f19204ce316a08"
+    },
+    "sshx-r594-eleventh-audit-and-native-bridge.4L8dZLHv/goal.json": {
+      "bytes": 1214,
+      "sha256": "89d4d531a6a76f14b74b0cd415b209c20f691d1e08a20b30a704e55ef32b9b57"
+    }
+  },
+  "shared_model": {
+    "path": "../phase-envelope/model.json",
+    "sha256": "1e1b64fafb081f4f6103dc4b7107d801987ef81877e1703ca4e1f0e618636ad5"
+  }
+}

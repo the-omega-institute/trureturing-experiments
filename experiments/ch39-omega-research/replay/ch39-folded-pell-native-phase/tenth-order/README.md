@@ -10,8 +10,10 @@ The lower estimate is uniform in finite depth. Every finite word exceeds the
 exact \(P_9\) budget for sufficiently small positive \(\eta\). For each such
 \(\eta\), a positive-reader word of length \(O(\eta^{-1})\) gives the matching
 upper estimate, uniformly across fractional-phase and reserve-count switches.
-The exact tenth-order budget, an explicit retention cutoff, fixed-retention
-attainment, shortest passing lengths and the global crossing remain open.
+The eleventh-order bound excludes the exact tenth-order budget for
+sufficiently small positive \(\eta\). An explicit retention cutoff,
+fixed-retention attainment, shortest passing lengths and the global
+crossing remain open. [Eleventh-order proof and replay](../eleventh-order/README.md)
 [Proof](PROOF.md) · [Independent lower review](REVIEW-lower.md) · [Independent upper review](REVIEW-upper.md)
 
 ## Replay

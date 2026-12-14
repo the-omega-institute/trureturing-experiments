@@ -108,5 +108,14 @@ For \(\eta=1-c\) the signed and absolute infima are
 Every finite word exceeds the exact ninth-order budget for sufficiently small
 positive \(\eta\). Positive-reader witnesses of length \(O(\eta^{-1})\) give
 the matching estimate uniformly across fractional phase and count switches.
-The exact tenth-order budget and the global crossing remain open.
 [Proof, independent reviews and replay](tenth-order/README.md)
+
+## Eleventh-order deficit near full retention
+
+Under the same laboratory assumptions the signed and absolute infima are
+\(P_{10}(\eta)+(908470699/536870912)\eta^{11}+O(\eta^{12})\).
+For sufficiently small positive \(\eta\), every finite word exceeds the exact
+tenth-order budget. Positive-reader words of length \(O(\eta^{-1})\) give the
+matching upper estimate uniformly across phase and count switches. The global
+crossing remains open.
+[Proof, independent reviews and replay](eleventh-order/README.md)
