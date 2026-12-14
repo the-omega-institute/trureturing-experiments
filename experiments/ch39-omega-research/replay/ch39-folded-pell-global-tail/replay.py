@@ -2,6 +2,7 @@
 """Replay the exact closed cover for the Pell accepted depth tail."""
 from argparse import ArgumentParser
 from collections import Counter
+from contextlib import contextmanager
 from decimal import Decimal, localcontext
 from fractions import Fraction as F
 from hashlib import sha256
@@ -9,6 +10,7 @@ import json
 from pathlib import Path
 from runpy import run_path
 
+import interval_guide as arithmetic
 from interval_guide import Box as I, Jet, GRID, ONE, ZERO, terminal, audit_grid
 
 HERE = Path(__file__).resolve().parent
@@ -125,8 +127,8 @@ def decimal(value):
         return format(Decimal(value.numerator) / Decimal(value.denominator), "f")
 
 
-def score_report(score):
-    return ((score - T) * REPORT).__ceil__()
+def score_report(score, scale=REPORT):
+    return ((score - T) * scale).__ceil__()
 
 
 def transport(value, source, target):
@@ -162,7 +164,10 @@ def mirrored_preimages(preimage, mirror):
             for tag, cuts in preimage.items()}
 
 
-def replay_stage(eta, depth, roots, inlets, follow, mirror, *, collect=None):
+def replay_stage(eta, depth, roots, inlets, follow, mirror, *, collect=None,
+                 trial_for_word=None, digits=50, window=None):
+    scale = 10**digits
+    upper_key = f"profile_upper_excess_e{digits}"
     pending = list(roots)
     nodes, leaves = {}, []
     counts = Counter()
@@ -176,11 +181,12 @@ def replay_stage(eta, depth, roots, inlets, follow, mirror, *, collect=None):
         if not adm:
             decision = "inadmissible"
         else:
-            inlet = F(int(next(inlets)), INLET_SCALE)
+            inlet = (F(int(next(inlets)), INLET_SCALE) if trial_for_word is None
+                     else trial_for_word(word))
             assert F(1, 2) < inlet < 2
-            low, high = checked_guide(word, eta, inlet)
+            low, high = checked_guide(word, eta, inlet, window=window)
             error = local_error(word, eta)
-            upper_report = score_report(high + error)
+            upper_report = score_report(high + error, scale)
             if upper_report < 0:
                 decision = "excluded"
             elif len(word) < depth:
@@ -189,19 +195,19 @@ def replay_stage(eta, depth, roots, inlets, follow, mirror, *, collect=None):
             else:
                 decision = "survives"
                 leaves.append(node)
-            node.update(preimages=adm,
-                        transfer_upper_e50=(error * REPORT).__ceil__(),
-                        guide_lower_excess_e50=((low - T) * REPORT).__floor__(),
-                        guide_upper_excess_e50=score_report(high),
-                        profile_upper_excess_e50=upper_report,
-                        guide_compensated_inlet=str(inlet))
+            node.update({"preimages": adm,
+                         f"transfer_upper_e{digits}": (error * scale).__ceil__(),
+                         f"guide_lower_excess_e{digits}": ((low - T) * scale).__floor__(),
+                         f"guide_upper_excess_e{digits}": score_report(high, scale),
+                         upper_key: upper_report,
+                         "guide_compensated_inlet": str(inlet)})
         node["classification"] = decision
         counts[decision] += 1
     ordered_rows = [nodes[word] for word in sorted(nodes)]
     canonical = json.dumps(ordered_rows, sort_keys=True, separators=(",", ":")).encode()
     if collect is not None:
         collect(eta, ordered_rows)
-    excluded_upper = max((row["profile_upper_excess_e50"] for row in ordered_rows
+    excluded_upper = max((row[upper_key] for row in ordered_rows
                           if row["classification"] == "excluded"), default=None)
     return (sorted(leaves, key=lambda row: row["word"]), dict(counts),
             sha256(canonical).hexdigest(), excluded_upper)
@@ -333,7 +339,7 @@ def replay(config, inlets, native, *, include_cover=False, collect=None):
     return report
 
 
-def refine(config, parent, leaves, complement_upper, follow, mirror):
+def refine(config, parent, leaves, complement_upper, follow, mirror, *, include_cover=False):
     pin, old_upper = map(F, parent["open_eta_bracket"])
     lower = F(config["lower_eta"])
     assert pin < lower < old_upper
@@ -386,7 +392,7 @@ def refine(config, parent, leaves, complement_upper, follow, mirror):
         else:
             survivors.append(row)
 
-    return {"open_eta_bracket": [decimal(lower), decimal(upper)],
+    report = {"open_eta_bracket": [decimal(lower), decimal(upper)],
             "width": decimal(upper - lower),
             "width_reduction_exact": str((old_upper - pin) / (upper - lower)),
             "periodic_excess_at_lower_e51": margins,
@@ -399,13 +405,116 @@ def refine(config, parent, leaves, complement_upper, follow, mirror):
             "conservative_pairs": len(conservative),
             "extra_transport_exclusions": transport_cuts,
             "survivors": survivors}
+    if include_cover:
+        excluded = refined_cuts + [row["word"] for row in transport_cuts]
+        refined_complement = max(complement_at_lower, *(bounds[word] for word in excluded))
+        assert refined_complement < T
+        return report, refined_complement
+    return report
+
+
+@contextmanager
+def adaptive_grid():
+    """Use the R525 grid for the adaptive stage after the legacy replays."""
+    global GRID, ONE, SIGNED, SLOPES, R_WINDOW
+    saved = GRID, ONE, SIGNED, SLOPES, R_WINDOW
+    factor = 10**120 // GRID
+
+    def rescale(box):
+        return I(box.lo * factor, box.hi * factor)
+
+    try:
+        GRID *= factor
+        arithmetic.configure_grid(GRID)
+        ONE = arithmetic.ONE
+        SIGNED = tuple(map(rescale, SIGNED))
+        SLOPES = tuple(map(rescale, SLOPES))
+        R_WINDOW = rescale(R_WINDOW)
+        arithmetic.parameters.cache_clear()
+        audit_grid()
+        yield
+    finally:
+        GRID, ONE, SIGNED, SLOPES, R_WINDOW = saved
+        arithmetic.configure_grid(GRID)
+        arithmetic.parameters.cache_clear()
+
+
+def adaptive(config, refined, complement, follow, mirror):
+    lower, upper = map(F, config["open_eta_bracket"])
+    parent_pin, parent_upper = map(F, refined["open_eta_bracket"])
+    assert parent_pin < lower < upper < parent_upper
+    assert upper - lower < F("1.803e-47")
+    roots = [row["word"] for row in refined["survivors"]]
+    assert len(roots) == len(set(roots)) == 33 and all(len(word) == 38 for word in roots)
+    children = [row + word for word in roots for row in ROWS]
+    depth = 44
+    digits = 80
+    scale = 10**digits
+    trials = dict(config["physical_ratio_inlets"])
+    c, e = 1 - lower, lower / (2 - lower)
+
+    def compensated_inlet(word, physical_inlet):
+        centers = word.count("3")
+        nominal = c**centers / (1-e)**(len(word)-centers)
+        return F(physical_inlet) * nominal
+
+    def trial_for_word(word):
+        return compensated_inlet(word, trials.pop(word))
+
+    all_rows = []
+    with adaptive_grid():
+        leaves, counts, digest, cut = replay_stage(
+            lower, depth, children, None, follow, mirror,
+            collect=lambda _, rows: all_rows.extend(rows), trial_for_word=trial_for_word,
+            digits=digits, window=R_WINDOW)
+        assert not trials and "inadmissible" not in counts and cut < 0
+        witness = dict(config["edited_witness"])
+        period, suffix = witness["period"], witness["suffix"]
+        entry = witness["entry"]
+        assert follow(period, entry) == entry
+        assert follow(period.translate(SWAP), mirror[entry]) == mirror[entry]
+        guide = period * witness["repetitions"] + suffix
+        witness["inlet"] = compensated_inlet(guide, witness.pop("physical_ratio_inlet"))
+        witness_lower, _, _ = witness_bounds(follow, mirror, lower, witness, window=R_WINDOW)
+    lower_margin = ((witness_lower - T) * scale).__floor__()
+    assert lower_margin > 0
+
+    census = {}
+    for length in range(39, depth + 1):
+        rows = [row for row in all_rows if len(row["word"]) == length]
+        cut_count = sum(row["classification"] == "excluded" for row in rows)
+        census[str(length)] = {"tested": len(rows), "cut": cut_count, "kept": len(rows) - cut_count}
+    assert census == config["census"]
+    cuts = {row["word"] for row in all_rows if row["classification"] == "excluded"}
+    assert all(not any(word[i:] in cuts for i in range(1, len(word)-38)) for word in cuts)
+    assert len(leaves) + sum(3**(depth-len(word)) for word in cuts) == len(roots)*3**(depth-38)
+    largest = max(row["profile_upper_excess_e80"] for row in leaves)
+    caps = {
+        "inherited_complement": transport(complement, parent_pin, upper),
+        "adaptive_cuts": transport(T + F(cut, scale), lower, upper),
+        "depth44_frontier": transport(T + F(largest, scale), lower, upper),
+    }
+    margins = {name: score_report(bound, scale) for name, bound in caps.items()}
+    assert max(margins.values()) < 0, margins
+    survivors = [{"word": row["word"], "mirror": row["word"].translate(SWAP),
+                  "tag_preimages": row["preimages"],
+                  "mirror_tag_preimages": mirrored_preimages(row["preimages"], mirror)}
+                 for row in leaves]
+    assert all(set(row["tag_preimages"]) == {"10"} and set(row["mirror_tag_preimages"]) == {"4"}
+               and len(row["tag_preimages"]["10"]) == len(row["mirror_tag_preimages"]["4"]) == 8
+               for row in survivors)
+    return {"open_eta_bracket": config["open_eta_bracket"], "width_exact": str(upper - lower),
+            "witness_lower_excess_e80": lower_margin, "upper_excess_e80": margins,
+            "census": census, "rows_sha256": digest, "survivors": survivors}
 
 
 def main():
     if not __debug__:
         raise SystemExit("Run the certificate with Python assertions enabled.")
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--refined", action="store_true", help="replay the narrower bracket and cover")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--refined", action="store_true", help="replay the narrower bracket and cover")
+    modes.add_argument("--adaptive", action="store_true", help="replay the R525 depth-44 cover")
     args = parser.parse_args()
     audit_grid()
     config = json.loads((HERE / "inputs.json").read_text())
@@ -414,11 +523,16 @@ def main():
         baseline, leaves, complement_upper = replay(config, inlets, native, include_cover=True)
     report = json.dumps(baseline, indent=2) + "\n"
     assert sha256(report.encode()).hexdigest() == config["report_sha256"]
-    if args.refined:
+    if args.refined or args.adaptive:
         refinement = json.loads((HERE / "refined-inputs.json").read_text())
-        refined = refine(refinement, baseline, leaves, complement_upper,
-                         native["follow"], config["mirror"])
+        refined, complement = refine(refinement, baseline, leaves, complement_upper,
+                                     native["follow"], config["mirror"], include_cover=True)
         report = json.dumps(refined, indent=2) + "\n"
+        if args.adaptive:
+            inputs = json.loads((HERE / "adaptive-inputs.json").read_text())
+            assert sha256(report.encode()).hexdigest() == inputs["parent_report_sha256"]
+            advanced = adaptive(inputs, refined, complement, native["follow"], config["mirror"])
+            report = json.dumps(advanced, indent=2) + "\n"
     print(report, end="")
 
 
