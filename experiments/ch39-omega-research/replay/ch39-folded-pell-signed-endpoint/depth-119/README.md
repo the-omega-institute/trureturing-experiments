@@ -110,3 +110,21 @@ sha256sum depth-125.json
 The expected digest is `906ca1a2eb0ee21e7968bcae267de83fd1324ec31cc580bab91b9dffb18f2df7`. The result uses the same fixed Pell seed,
 common retention, accepted root-0 language, and matching and realization
 hypotheses as the depth-119 proof.
+
+## Depth 126
+
+The same inclusive weak-score transfer applies at depth 126. The 52-row
+root-0 prefix ends at an even inlet tag. The exchange of each of the 58
+canonical suffixes reaches accepting tag 4. Each canonical orientation
+instead reaches rejecting tag 14. Side-exchange equivariance transfers the
+ratio separation for the canonical intervals to the physical exchanges.
+
+All 78,300 classes are strictly outside the closed terminal-ratio window.
+There are 51,678 below and 26,622 above. The minimum gap is
+`29096353062299160854745423032649403900 / 2^128`. The independent
+center-count and terminal-tag certificate agrees on the exact word counts
+on each side. With the same fixed-strength tail matching and realization
+hypotheses, every accepted depth-126 word satisfies a strict squared Bell
+bound below 196/25 at the crossing.
+
+Run the same replay with `--depth 126`. The output SHA-256 is `a048f69d2a043b7e5ee5a8c920031a6beb289c156048f86c8f77e54054fdcebc`.
