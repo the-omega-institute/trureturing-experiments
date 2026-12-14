@@ -1198,8 +1198,159 @@ def compute_through_282(manifest):
     return (json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n").encode("utf-8")
 
 
+def check_through_284_receipts(original, independent, report, native):
+    """Bind both archived partitions to the same rooted model and exact cut."""
+    model = independent["verified_scope"]
+    check_rooted_scope(original, report)
+    check_rooted_scope(model, report)
+    assert report["issue"] == original["issue"] == independent["issue"] == 8453
+    assert original["scope_depths"] == [283, 284]
+    assert original["unresolved_classes"] == independent["unresolved_classes"] == []
+    assert all(model[key] == value for key, value in original["model"].items())
+    assert original["suffix_length"] == model["suffix_length"] == 257
+    assert model["reader"] == "ZZ+ZX+XZ-XX" and model["row_alphabet"] == list("123")
+    assert model["row_step"] == "Pinch, then square and normalize by the trace."
+    assert model["shared_retention"] == "One c=1-eta is used for the whole chronological word."
+    assert original["conditional_next_possible_nonempty_depth"] == (
+        report["first_possible_nonempty_depth_at_crossing"]
+    ) == 285
+    normalization = independent["score_normalization"]
+    assert Fraction(normalization["seed_signed_numerator"], normalization["seed_trace"]) == Fraction(14, 5)
+    assert original["empty_word_absolute_score"] == original["full_retention_absolute_score"] == "14/5"
+    assert independent["native_source_checks"] == original["native_checks"]
+
+    grid = report["report_grid"]
+    original_grid = original["report_grid"]
+    assert original_grid == 10**18
+    threshold = Fraction(report["squared_threshold"])
+    windows = {"J_plus_closed": "J_plus_gap_lower", "R571_narrow_ratio_closed": "R571_window_gap_lower"}
+    summary = {}
+    for depth, joint in zip(original["scope_depths"], original["groups"], strict=True):
+        key = str(depth)
+        length = depth - original["suffix_length"]
+        assert (joint["depth"], joint["prefix_length"]) == (depth, length)
+        groups = [group for group in report["groups"] if group["depth"] == depth]
+        endings = [group["physical_ending"] for group in groups]
+        assert endings == joint["physical_endings"] and len(set(endings)) == 2
+        opposite_endings = report["necessary_even_suffixes" if depth % 2 else "necessary_odd_suffixes"]
+        parity = independent["native_parity"][key]
+        assert parity["reachable_prefix_tags"] == joint["reachable_prefix_tags"]
+        terminal, opposite = (10, 9) if depth % 2 else (4, 14)
+        split = 8 if depth % 2 else 9
+        expected_subclasses = {}
+        sides, classes = Counter(), []
+        for group, old_frames, audited_frames, opposite_ending in zip(
+            groups, joint["native_frame_checks_per_ending"], parity["ending_checks"],
+            opposite_endings, strict=True
+        ):
+            head = group["physical_ending"][:3]
+            assert head == audited_frames["ending_head"]
+            tags = {tag for row in group["classes"] for tag in row["prefix_tag_counts"]}
+            assert sorted(tags) == parity["reachable_prefix_tags"]
+            assert {native["follow"](opposite_ending, tag) for tag in tags} == {opposite}
+            assert group["terminal_tag"] == old_frames["correct_tag"] == audited_frames["correct_tag"] == terminal
+            assert old_frames["opposite_tag"] == audited_frames["opposite_tag"] == opposite
+            assert old_frames["terminal_frame_subsets"] == 1
+            assert old_frames["frames_per_subset"] == audited_frames["terminal_frames"] == 96
+            assert old_frames["signed_linear_forms"] == audited_frames["signed_forms"]
+            assert [
+                old_frames[f"{sign}_matching_frames_per_subset"] for sign in ("positive", "negative")
+            ] == audited_frames["full_retention_matches_by_sign"] == [4, 4]
+
+            for archived, row in zip(joint["classes"], group["classes"], strict=True):
+                k, routes = row["row_3_count"], row["routes"]
+                side = "above" if k <= split else "below"
+                assert k == archived["row_3_count"]
+                assert routes == archived["routes_per_ending"] and 2 * routes == archived["routes"]
+                assert row["ratio_side_counts"] == {side: routes}
+                assert {str(tag): n for tag, n in row["prefix_tag_counts"].items()} == (
+                    archived["prefix_tag_counts_per_ending"]
+                )
+                assert archived["score_status"] == "strictly_below"
+                assert Fraction(row["H_upper"], grid) <= Fraction(int(archived["H_upper"]), original_grid) < threshold
+                for window, field in windows.items():
+                    bound = archived["windows"][window]
+                    assert bound["side"] == side
+                    assert 0 < Fraction(int(bound["gap_lower"]), original_grid) <= Fraction(row[field], grid)
+                sides.update(row["ratio_side_counts"])
+                classes.append(row)
+                if k < length:
+                    count = comb(length - 1, k) * 2**(length - 1 - k)
+                    expected_subclasses[head, k, "1"] = expected_subclasses[head, k, "2"] = count
+                if k:
+                    expected_subclasses[head, k, "3"] = comb(length - 1, k - 1) * 2**(length - k)
+
+        routes = sum(sides.values())
+        total, audit_total = original["depth_totals"][key], independent["depth_totals"][key]
+        assert routes == total["routes"] == total["strictly_below_threshold"] == audit_total["words"] == 2 * 3**length
+        assert total["classes"] == audit_total["classes"] == length + 1
+        assert total["terminal_tag"] == terminal
+        assert total["score_undecided_routes"] == total["weak_hits"] == audit_total["weak_hits"] == 0
+        assert all(bound["route_counts"] == dict(sides) for bound in total["windows"].values())
+        assert audit_total["window_side_counts"] == dict(sides)
+
+        subclass_counts, audit_sides = {}, Counter()
+        for audit in independent["subclasses"][key]:
+            head, k, last = (audit[field] for field in ("ending_head", "row_3_count", "prefix_last_row"))
+            subclass = (head, k, last)
+            assert subclass in expected_subclasses and subclass not in subclass_counts
+            lo, hi = map(Fraction, audit["terminal_R_P_t_h"][0])
+            side = "above" if k <= split else "below"
+            archived = joint["classes"][k]
+            assert Fraction(audit["squared_score_upper"]) <= Fraction(int(archived["H_upper"]), original_grid)
+            assert Fraction(audit["squared_score_upper"]) <= Fraction(
+                audit_total["squared_score_upper_grid_1e18"], original_grid
+            ) < threshold
+            for window in windows:
+                left, right = map(Fraction, report[window])
+                gap = lo - right if side == "above" else left - hi
+                assert audit["windows"][window]["side"] == side
+                assert gap == Fraction(audit["windows"][window]["exact_gap"])
+                assert gap >= Fraction(int(archived["windows"][window]["gap_lower"]), original_grid) > 0
+            subclass_counts[subclass] = audit["words"]
+            audit_sides[side] += audit["words"]
+        assert subclass_counts == expected_subclasses and audit_sides == sides
+        assert len(subclass_counts) == audit_total["subclasses"]
+        summary[key] = {
+            "routes": routes, "classes": total["classes"], "ratio_side_counts": dict(sides),
+            "ending_and_count_classes": len(classes), "independent_subclasses": len(subclass_counts),
+            "terminal_tag": terminal, "opposite_phase_tag": opposite, "weak_hits": 0,
+            **{field: min(row[field] for row in classes) for field in windows.values()},
+            "H_upper": max(row["H_upper"] for row in classes),
+        }
+    assert sum(row["routes"] for row in summary.values()) == report["additional_checked_words"]
+    report["depth_totals"] = summary
+
+
+def compute_through_284(manifest):
+    """Replay depths 283–284 from the portable through-282 checkpoint."""
+    inputs = json.loads((HERE / "through-284-inputs.json").read_bytes())
+    prior, original, independent = (read_rooted_pin(inputs[key]) for key in ("prior", "original", "independent"))
+    for key in ("original_source", "independent_source"):
+        read_rooted_bytes(inputs[key])
+    assert prior["first_possible_nonempty_depth_at_crossing"] == 283
+    refinement = original["refinement"]
+    assert refinement == {"bins": 16, "passes": 2, "tail_length": 12}
+    chart, native, cut = rooted_sources(manifest)
+    report = cut["replay_rooted_extension"](
+        chart, native, prior, prior["R571_narrow_ratio_closed"], 284, None,
+        {283: (refinement["tail_length"], refinement["bins"])},
+    )
+    check_through_284_receipts(original, independent, report, native)
+    report["prior_tree"] = inputs["prior_tree"]
+    report["prior_receipt_sha256"] = inputs["prior"]["sha256"]
+    report["model"] = original["model"]
+    report["pinned_native_gate_commit"] = original["pinned_native_gate_commit"]
+    report["empty_word_absolute_score"] = original["empty_word_absolute_score"]
+    report["full_retention_absolute_score"] = original["full_retention_absolute_score"]
+    report["terminal_ratio_refinement"] = {"depth": 283, **refinement}
+    return (json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n").encode("utf-8")
+
+
 def replay(experiments_root, receipt="optimizer"):
     manifest = json.loads((HERE / "inputs.json").read_bytes())
+    if receipt == "through-284":
+        return compute_through_284(manifest)
     if receipt == "through-282":
         return compute_through_282(manifest)
     if receipt == "through-280":
@@ -1231,7 +1382,7 @@ def main():
         "--receipt",
         choices=("optimizer", "prepend", "audit", "depth-91", "depth-91-audit",
                  "through-153", "depth-261", "through-264", "through-272", "through-276",
-                 "through-278", "through-280", "through-282"),
+                 "through-278", "through-280", "through-282", "through-284"),
         default="optimizer", help="receipt to emit after the corresponding verification",
     )
     args = parser.parse_args()
