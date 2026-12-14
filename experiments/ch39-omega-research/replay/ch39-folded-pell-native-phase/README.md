@@ -100,3 +100,13 @@ The projective recurrence gives a nonzero integer polynomial for each
 nonempty word's equality at squared score 196/25. The replay verifies four
 prime restrictions on any root's minimal polynomial.
 [Derivation and exact replay](projective-threshold/README.md)
+
+## Tenth-order deficit near full retention
+
+For \(\eta=1-c\) the signed and absolute infima are
+\(P_9(\eta)+(131665715/134217728)\eta^{10}+O(\eta^{11})\).
+Every finite word exceeds the exact ninth-order budget for sufficiently small
+positive \(\eta\). Positive-reader witnesses of length \(O(\eta^{-1})\) give
+the matching estimate uniformly across fractional phase and count switches.
+The exact tenth-order budget and the global crossing remain open.
+[Proof, independent reviews and replay](tenth-order/README.md)
