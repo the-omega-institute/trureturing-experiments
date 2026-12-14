@@ -1,4 +1,4 @@
-"""Verify strictness at the accepted Pell tail crossing at rooted depths 119–123 and 125."""
+"""Verify strictness at the accepted Pell tail crossing at rooted depths 119–123, 125 and 126."""
 import argparse
 from collections import Counter, defaultdict
 from fractions import Fraction as Q
@@ -183,7 +183,7 @@ def main():
     parser.add_argument("adaptive_report", type=Path)
     parser.add_argument("--source", type=Path, default=HERE.parent,
                         help="landed ch39-folded-pell-signed-endpoint directory")
-    parser.add_argument("--depth", type=int, choices=(119, 120, 121, 122, 123, 125), default=119)
+    parser.add_argument("--depth", type=int, choices=(119, 120, 121, 122, 123, 125, 126), default=119)
     args = parser.parse_args()
     prefix_rows = args.depth - SUFFIX_ROWS
     source = args.source.resolve()
