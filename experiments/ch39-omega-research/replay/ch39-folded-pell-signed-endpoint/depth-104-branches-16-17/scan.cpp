@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <array>
 #include <cassert>
+#include <charconv>
 #include <cstdint>
 #include <iostream>
 #include <limits>
@@ -302,9 +303,9 @@ struct Scan {
 constexpr unsigned outer_depth = 5;
 constexpr unsigned midpoint = 18;
 constexpr unsigned parts = 243;
-constexpr unsigned first = 16;
-constexpr unsigned end = 18;
-using Weights = std::array<Count, end-first>;
+constexpr unsigned prior_first = 16;
+constexpr unsigned max_selected_branches = 2;
+using Weights = std::array<Count, max_selected_branches>;
 
 struct Counts {
     Count old_ratio = 0;
@@ -338,8 +339,14 @@ bool clip(State& state, const State& bound) {
 struct Audit {
     Scan prior{}, tighter{};
     std::array<std::string,parts> closed;
-    std::array<std::array<Weights,23>,23> ownership{};
-    std::array<Counts,end-first> counts{};
+    std::array<std::array<Weights,prefix_length+1>,prefix_length+1> ownership{};
+    std::array<Counts,max_selected_branches> counts{};
+    struct Candidate {
+        unsigned branch;
+        std::string word;
+        Box ratio;
+    };
+    std::vector<Candidate> candidates;
     std::array<Count,midpoint+1> histogram{};
     unsigned part = 0;
     Count passed_cells = 0;
@@ -347,11 +354,9 @@ struct Audit {
 
     void read(const char* closed_path, const char* cuts_path) {
         prior.read();
-        prior.from = first;
+        prior.from = prior_first;
         prior.to = prior.branches.size();
         prior.cover();
-        tighter.from = first;
-        tighter.to = end;
         tighter.chart = prior.chart;
         tighter.branches = prior.branches;
         tighter.moves = prior.moves;
@@ -366,27 +371,27 @@ struct Audit {
         assert(!(cells >> extra));
 
         std::ifstream cuts(cuts_path);
-        unsigned begin, stop;
-        cuts >> begin >> stop;
-        assert(cuts && begin == first && stop == end);
+        cuts >> tighter.from >> tighter.to;
+        assert(cuts && ((tighter.from == 16 && tighter.to == 18) ||
+                        (tighter.from == 18 && tighter.to == 19)));
         auto read_interval = [&cuts]() {
             Box b;
             cuts >> b.lo >> b.hi;
             assert(cuts && b.lo <= b.hi);
             return b;
         };
-        for (unsigned id = first; id < end; ++id) {
+        for (unsigned id = tighter.from; id < tighter.to; ++id) {
             unsigned label, length;
             cuts >> label >> length;
             auto& branch = tighter.branches[id];
-            assert(cuts && label == id && length == branch.word.size() && branch.n == 22);
+            assert(cuts && label == id && length == branch.word.size() && branch.n >= midpoint);
             for (unsigned context = 13; context < contexts; ++context)
                 for (unsigned i = 0; i <= length; ++i)
                     branch.tight[context].push_back(
                         {read_interval(),read_interval(),read_interval(),read_interval()});
             for (unsigned depth = outer_depth; depth <= branch.n; ++depth)
                 for (unsigned centers = 0; centers <= branch.centers; ++centers)
-                    ownership[depth][centers][id-first] =
+                    ownership[depth][centers][id-tighter.from] =
                         mass(branch.n-depth,branch.centers-centers);
         }
         assert(!(cuts >> extra));
@@ -398,7 +403,9 @@ struct Audit {
             counts[i].*field += weights[i];
     }
 
-    void verify_suffix(State state, unsigned context, const Branch& branch, Counts& tally) const {
+    void verify_suffix(State state, unsigned context, unsigned id, const std::string& prefix) {
+        const auto& branch = tighter.branches[id];
+        auto& tally = counts[id-tighter.from];
         if (!clip(state,branch.cut)) {
             ++tally.new_branch_cut;
             return;
@@ -414,11 +421,15 @@ struct Audit {
         }
         if (separation(state.ratio,tighter.chart.terminal) > 0)
             ++tally.new_terminal;
-        else
+        else {
             ++tally.unresolved;
+            candidates.push_back({id, prefix + branch.word, state.ratio});
+        }
     }
 
-    void extend(State state, unsigned context, unsigned centers, unsigned depth) {
+    void extend(State state, unsigned context, unsigned centers, std::string& word) {
+        const unsigned depth = word.size();
+        auto remaining = ownership[depth][centers];
         const auto& weights = ownership[depth][centers];
         if (weights[0] + weights[1] == 0)
             return;
@@ -427,25 +438,27 @@ struct Audit {
             add(weights,&Counts::new_after_midpoint);
             return;
         }
-        if (depth == 22) {
-            for (unsigned i = 0; i < weights.size(); ++i) {
-                if (!weights[i])
-                    continue;
-                assert(weights[i] == 1);
-                const auto& branch = tighter.branches[first+i];
-                const auto leaf = std::find_if(cell.leaves.begin(),cell.leaves.end(),
-                                               [i](const Entry& item) { return item.id == first+i; });
-                if (leaf == cell.leaves.end() || disjoint(leaf->inlet,state.ratio)) {
-                    ++counts[i].new_after_midpoint;
-                    continue;
-                }
-                verify_suffix(state,context,branch,counts[i]);
-            }
-            return;
+        for (unsigned id = tighter.from; id < tighter.to; ++id) {
+            const unsigned i = id - tighter.from;
+            if (!weights[i] || depth != tighter.branches[id].n)
+                continue;
+            assert(weights[i] == 1);
+            remaining[i] = 0;
+            const auto leaf = std::find_if(cell.leaves.begin(),cell.leaves.end(),
+                                           [id](const Entry& item) { return item.id == id; });
+            if (leaf == cell.leaves.end() || disjoint(leaf->inlet,state.ratio))
+                ++counts[i].new_after_midpoint;
+            else
+                verify_suffix(state,context,id,word);
         }
-        for (unsigned row = 0; row < 3; ++row)
+        if (remaining[0] + remaining[1] == 0)
+            return;
+        for (unsigned row = 0; row < 3; ++row) {
+            word.push_back('1'+row);
             extend(tighter.chart.step(state,row),tighter.moves[context][row].next,
-                   centers+(row == 2),depth+1);
+                   centers+(row == 2),word);
+            word.pop_back();
+        }
     }
 
     void midpoint_walk(State state, unsigned context, unsigned centers,
@@ -466,7 +479,7 @@ struct Audit {
             }
             ++histogram[centers];
             if (passes_new)
-                extend(state,context,centers,depth);
+                extend(state,context,centers,word);
             else
                 add(ownership[depth][centers],&Counts::new_through_midpoint);
             return;
@@ -479,9 +492,11 @@ struct Audit {
         }
     }
 
-    void run() {
-        for (part = 0; part < parts; ++part) {
+    void run(const std::vector<unsigned>& groups) {
+        for (const unsigned group : groups) {
+            part = group;
             counts = {};
+            candidates.clear();
             histogram = {};
             passed_cells = 0;
             matched_closed = 0;
@@ -505,28 +520,48 @@ struct Audit {
             for (const Count bin : histogram)
                 std::cout << ' ' << bin;
             std::cout << '\n';
-            for (unsigned i = 0; i < counts.size(); ++i) {
+            for (unsigned id = tighter.from; id < tighter.to; ++id) {
+                const unsigned i = id - tighter.from;
                 const auto& result = counts[i];
                 assert(result.sum() == ownership[outer_depth][centers][i]);
-                assert(result.unresolved == 0);
                 Count residual = 0;
                 for (unsigned j = 0; j <= midpoint; ++j)
                     residual += histogram[j]*ownership[midpoint][j][i];
                 assert(result.old_ratio+result.old_cell+residual == result.sum());
-                std::cout << "branch " << first+i << ' ' << result.sum()
+                std::cout << "branch " << id << ' ' << result.sum()
                           << ' ' << result.old_ratio << ' ' << result.old_cell << ' ' << residual
                           << ' ' << result.new_through_midpoint << ' ' << result.new_after_midpoint
                           << ' ' << result.new_branch_cut << ' ' << result.new_fixed_suffix
                           << ' ' << result.new_terminal << ' ' << result.unresolved << '\n';
             }
+            for (const auto& candidate : candidates)
+                std::cout << "candidate " << candidate.branch << ' ' << candidate.word
+                          << ' ' << candidate.ratio.lo << ' ' << candidate.ratio.hi << '\n';
         }
-        std::cout << "complete " << parts << '\n';
+        std::cout << "complete " << groups.size() << '\n';
     }
 };
 
+unsigned read_part(std::string_view value) {
+    unsigned part;
+    const auto [end, error] = std::from_chars(value.data(), value.data()+value.size(), part);
+    assert(error == std::errc{} && end == value.data()+value.size());
+    return part;
+}
+
 int main(int argc,char** argv) {
-    assert(argc == 3);
+    assert(argc >= 3);
+    std::vector<unsigned> groups;
+    if (argc == 3) {
+        for (unsigned part = 0; part < parts; ++part)
+            groups.push_back(part);
+    }
+    for (int i = 3; i < argc; ++i) {
+        const unsigned part = read_part(argv[i]);
+        assert(part < parts && (groups.empty() || groups.back() < part));
+        groups.push_back(part);
+    }
     Audit audit;
     audit.read(argv[1],argv[2]);
-    audit.run();
+    audit.run(groups);
 }

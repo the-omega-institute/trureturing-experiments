@@ -124,7 +124,8 @@ def depth104_language(gap, finite, chart):
     return bounds, sorted(physical), count
 
 
-def scan_inputs(chart, bounds, target, suffixes, count, ledger):
+def scan_inputs(chart, bounds, target, suffixes, count, ledger, selected=BRANCHES,
+                inherited_context=None):
     lower, upper = bounds
     c = chart.I.make(1 - upper, 1 - lower)
     e = chart.I.make(lower / (2 - lower), upper / (2 - upper))
@@ -135,27 +136,30 @@ def scan_inputs(chart, bounds, target, suffixes, count, ledger):
     def emit(output, *values):
         output.append(" ".join(map(str, values)))
 
-    emit(branches, *on_scan_grid(c), *on_scan_grid(e))
-    emit(branches, *on_scan_grid(target), count)
-    k, t, h_domain = chart.BROAD
-    for history in contexts:
-        h = h_domain if history else chart.I.make(0)
-        for row in history:
-            _, image, *_ = chart.row_data(row, chart.ONE, (k, t, h), c, e)
-            h = chart.intersect(image[2], h_domain)
-        for row in ROWS:
-            emit(branches, contexts.index((history + row)[-3:]),
-                 *on_scan_grid(chart.gain(row, h, c, e)))
-
-    for suffix in suffixes:
-        mask = sum(1 << tag for tag in range(len(chart.native["TRANSITIONS"]))
-                   if chart.follow(suffix, tag) == 4)
-        emit(branches, suffix, mask)
+    if inherited_context is None:
+        emit(branches, *on_scan_grid(c), *on_scan_grid(e))
+        emit(branches, *on_scan_grid(target), count)
+        k, t, h_domain = chart.BROAD
         for history in contexts:
-            ratios, _, _ = chart.matched_path(history + suffix, target, chart.BROAD, c, e, passes=7)
-            emit(branches, *on_scan_grid(ratios[len(history)]))
+            h = h_domain if history else chart.I.make(0)
+            for row in history:
+                _, image, *_ = chart.row_data(row, chart.ONE, (k, t, h), c, e)
+                h = chart.intersect(image[2], h_domain)
+            for row in ROWS:
+                emit(branches, contexts.index((history + row)[-3:]),
+                     *on_scan_grid(chart.gain(row, h, c, e)))
 
-    emit(tight, BRANCHES[0], BRANCHES[-1] + 1)
+        for suffix in suffixes:
+            mask = sum(1 << tag for tag in range(len(chart.native["TRANSITIONS"]))
+                       if chart.follow(suffix, tag) == 4)
+            emit(branches, suffix, mask)
+            for history in contexts:
+                ratios, _, _ = chart.matched_path(history + suffix, target, chart.BROAD, c, e, passes=7)
+                emit(branches, *on_scan_grid(ratios[len(history)]))
+        inherited_context = ("\n".join(branches) + "\n").encode("ascii")
+
+    assert selected == tuple(range(selected[0], selected[-1] + 1))
+    emit(tight, selected[0], selected[-1] + 1)
     ledger_lines = ledger.decode("ascii").splitlines()
     assert int(ledger_lines[0]) == 7068 and len(ledger_lines) == 1 + 5 * 7068
     words = []
@@ -166,7 +170,7 @@ def scan_inputs(chart, bounds, target, suffixes, count, ledger):
         assert word[-TAIL:] in suffixes and centers + word.count("3") == 35
         assert mass == comb(free, centers) * 2**(free-centers)
         words.append(word)
-    for branch in BRANCHES:
+    for branch in selected:
         word = words[branch]
         # Suffix ownership must be disjoint from all other pending branches.
         assert all(not (word.endswith(other) or other.endswith(word))
@@ -177,10 +181,14 @@ def scan_inputs(chart, bounds, target, suffixes, count, ledger):
             for ratio, state in zip(ratios[3:], states[3:], strict=True):
                 emit(tight, *(end for box in (ratio, *state) for end in on_scan_grid(box)))
 
-    return ("\n".join(branches) + "\n").encode("ascii") + ledger, ("\n".join(tight) + "\n").encode("ascii")
+    return inherited_context + ledger, ("\n".join(tight) + "\n").encode("ascii")
 
 
-def run_scans(branches, tight, compiler):
+OPTIMIZED = ("-O3",)
+UBSAN = ("-O2", "-fsanitize=undefined", "-fno-sanitize-recover=all")
+
+
+def scan_trace(branches, tight, compiler, modes, groups=()):
     source = HERE / "scan.cpp"
     closed = HERE / "closed-cells.txt"
     pinned(closed.read_bytes(), APPROVED["closed_cells"], closed.name)
@@ -191,12 +199,17 @@ def run_scans(branches, tight, compiler):
         executable = Path(directory) / "scan"
         flags = ["-std=c++20", "-Wall", "-Wextra", "-Werror", "-UNDEBUG"]
         env = dict(os.environ, TMPDIR=directory)
-        for mode in (["-O3"], ["-O2", "-fsanitize=undefined", "-fno-sanitize-recover=all"]):
+        for mode in modes:
             subprocess.run([compiler, *flags, *mode, source, "-o", executable], env=env, check=True)
-            output = subprocess.check_output([executable, closed, cuts], input=branches, env=env)
-            outputs.append(pinned(output, APPROVED["partition"], "partition trace"))
-    assert outputs[0] == outputs[1]
+            command = [executable, closed, cuts, *map(str, groups)]
+            outputs.append(subprocess.check_output(command, input=branches, env=env))
+    assert all(output == outputs[0] for output in outputs)
     return outputs[0]
+
+
+def run_scans(branches, tight, compiler):
+    output = scan_trace(branches, tight, compiler, (OPTIMIZED, UBSAN))
+    return pinned(output, APPROVED["partition"], "partition trace")
 
 
 def totals(output):
