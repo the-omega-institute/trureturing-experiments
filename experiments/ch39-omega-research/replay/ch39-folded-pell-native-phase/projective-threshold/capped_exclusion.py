@@ -226,13 +226,14 @@ def negative_one_identities(frames, reader, seed):
 
     axes = [tuple(int(j == i) for j in range(5)) for i in range(5)]
     for x,y in product(axes, repeat=2):
-        raw = from_block(tuple(a+b for a,b in zip(x,y,strict=True)))
+        raw = from_block(tuple(a+b for a,b in zip(x,y)))
         u,v,z,h,k = block(raw)
         assert pair(reader,expand(raw)) == 2*(u-v+2*z)
         assert sum(expand(raw)[0::5]) == u+v+h+k
         assert block(square(raw)) == (u*u+z*z,v*v+z*z,z*(u+v),h*h,k*k)
         actions = ((h,k,-z,u,v),(k,h,-z,v,u),(v,u,z,k,h))
-        for frame, expected in zip(frames,actions,strict=True):
+        assert len(frames) == len(actions)
+        for frame, expected in zip(frames, actions):
             rotated = conjugate(transpose(frame),expand(raw))
             pinched = tuple(entry if i%5 == 0 else -entry for i,entry in enumerate(rotated))
             lifted = conjugate(frame,pinched)
@@ -342,14 +343,26 @@ def product_lifts(gates, frames, reader, states, edges, raw_quotient):
     return products, [bin(mask).count("1") for mask in subsets], transitions, matches
 
 
-def closed_graph(modulus, residue, seed, edges, columns, endpoint_edges, matches):
-    assert modulus >= 3 and all(modulus % q for q in range(2, isqrt(modulus) + 1))
+def closed_graph(modulus, residue, seed, edges, columns, endpoint_edges, matches,
+                 prime_power=None):
+    prime, exponent = (modulus, 1) if prime_power is None else prime_power
+    assert prime >= 3 and prime % 2 and all(prime % q for q in range(2, isqrt(prime) + 1))
+    assert exponent >= 1 and modulus == prime**exponent
 
     def unit_representative(vector):
-        first = next((x for x in vector if x), 0)
-        if not first:
-            return vector
-        inverse = pow(first, -1, modulus)
+        if exponent == 1:
+            pivot = next((x for x in vector if x), 0)
+            if pivot == 0:
+                return vector
+            inverse = pow(pivot, -1, modulus)
+        else:
+            # Retain the common p-adic content, including the zero state.
+            content = reduce(gcd, vector, modulus)
+            if content == modulus:
+                return vector
+            reduced_modulus = modulus // content
+            pivot = next(x // content for x in vector if (x // content) % prime)
+            inverse = pow(pivot, -1, reduced_modulus)
         return tuple(x * inverse % modulus for x in vector)
 
     operators = [
@@ -376,7 +389,8 @@ def closed_graph(modulus, residue, seed, edges, columns, endpoint_edges, matches
     return len(states)
 
 
-def check_capped_exclusion(model, degree_drop, raw_quotient, expected_inputs_sha256):
+def check_capped_exclusion(model, degree_drop, raw_quotient, expected_inputs_sha256, *,
+                           include_context=False):
     directory = Path(__file__).resolve().parent
     raw = (directory / "capped-exclusion-inputs.json").read_bytes()
     assert sha256(raw).hexdigest() == expected_inputs_sha256
@@ -459,4 +473,8 @@ def check_capped_exclusion(model, degree_drop, raw_quotient, expected_inputs_sha
     assert used_graphs == set(graph_counts)
     for (modulus, residue), count in graph_counts.items():
         assert closed_graph(modulus, residue, seed, edges, columns, endpoint_edges, matches) == count
-    return len(polynomials), len(graph_counts), sum(graph_counts.values())
+    summary = len(polynomials), len(graph_counts), sum(graph_counts.values())
+    if include_context:
+        context = (products, reader, w, seed, edges, columns, endpoint_edges, matches)
+        return (*summary, context)
+    return summary
