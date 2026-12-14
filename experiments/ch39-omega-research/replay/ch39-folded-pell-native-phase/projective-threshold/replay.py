@@ -1,4 +1,4 @@
-"""Replay the fixed Pell threshold and its four-prime restriction."""
+"""Replay the fixed Pell threshold and its arithmetic restrictions."""
 
 from collections import Counter, deque
 from fractions import Fraction
@@ -13,6 +13,7 @@ AXES = range(4)
 SEED = (2, 1, 1, -2)
 BELL = ((1, 1, 1, -1), (1, -1, -1, -1), (1, -1, -1, -1), (-1, -1, -1, 1))
 PRIMES = (5, 13, 29, 31)
+PHASE_MODEL_SHA256 = "1e1b64fafb081f4f6103dc4b7107d801987ef81877e1703ca4e1f0e618636ad5"
 
 
 def dot(left, right):
@@ -85,7 +86,7 @@ def evaluate(poly, c):
     return value
 
 
-def polynomial_step(state, gate):
+def polynomial_step(state, gate, retention=(0, 1), terms=None):
     conjugate = tuple(
         tuple(
             add(*(scale(state[k][l], gate[i][k] * gate[j][l])
@@ -93,9 +94,9 @@ def polynomial_step(state, gate):
             for j in AXES
         ) for i in AXES
     )
-    pinch = tuple(tuple(entry if i == j else (0, *entry)
+    pinch = tuple(tuple(entry if i == j else multiply(entry, retention)
                         for j, entry in enumerate(row)) for i, row in enumerate(conjugate))
-    return tuple(tuple(add(*(multiply(pinch[i][k], pinch[k][j]) for k in AXES))
+    return tuple(tuple(add(*(multiply(pinch[i][k], pinch[k][j]) for k in AXES))[:terms]
                        for j in AXES) for i in AXES)
 
 
@@ -202,6 +203,127 @@ def rational_roots(poly):
     return {Fraction(-linear + sign * root, 2 * quadratic) for sign in (-1, 1)}
 
 
+def row_key(matrix):
+    return frozenset(min(row, tuple(-entry for entry in row)) for row in matrix)
+
+
+def endpoint_coefficients(word, sign, central, gates):
+    # The integer projective recurrence in eta = 1 - c, truncated after eta^2.
+    state = tuple(tuple((x,) for x in row) for row in outer(SEED))
+    for address in word:
+        state = polynomial_step(state, gates[address], retention=(1, -1), terms=3)
+    t = add(*(state[i][i] for i in AXES))
+    n = add(*(scale(state[i][j], BELL[j][i]) for i, j in product(AXES, repeat=2)))
+    n = (*scale(n, sign), 0, 0)
+    t = (*t, 0, 0)
+    coeffs = []
+    for degree in range(3):
+        residual = n[degree] - sum(coeffs[j] * t[degree - j] for j in range(degree))
+        coeffs.append(Fraction(residual, t[0]))
+
+    depth = len(word)
+    imbalance = depth - 3 * central
+    factor = 160**(2**depth - 1)
+    assert t[0] == 10 * factor
+    assert coeffs[0] == Fraction(14, 5)
+    assert coeffs[1] == Fraction(12, 125) * imbalance
+    assert 5 * n[0] == 14 * t[0]
+    if imbalance:
+        assert 5 * n[1] - 14 * t[1] == 24 * (factor // 5) * imbalance
+    else:
+        quadratic = 300 * central - 3871
+        assert coeffs[2] == Fraction(quadratic, 6250)
+        assert 5 * n[1] == 14 * t[1]
+        assert 5 * n[2] - 14 * t[2] == (factor // 125) * quadratic != 0
+    return list(map(str, coeffs))
+
+
+def endpoint_replay(gates, source_commit, source_hashes):
+    path = Path(__file__).resolve().parents[1] / "phase-envelope" / "model.json"
+    raw = path.read_bytes()
+    assert sha256(raw).hexdigest() == PHASE_MODEL_SHA256
+    model = json.loads(raw)
+    assert tuple(model["seed_vector"]) == SEED
+    assert tuple(map(tuple, model["bell"])) == BELL
+    assert tuple(tuple(map(tuple, gate)) for gate in model["gates_twice"]) == gates
+    frames = tuple(tuple(map(tuple, frame)) for frame in model["frames_twice"])
+    rows = {row_key(tuple(zip(*frame))): row for row, frame in enumerate(frames)}
+    assert len(rows) == 3
+
+    # Products are encoded as 2U, with the 64 successors in address order.
+    identity = frames[0]
+    edges = {}
+
+    def successors(current):
+        matrices = tuple(matmul(gate, current) for gate in gates)
+        assert all(x % 2 == 0 for matrix in matrices for row in matrix for x in row)
+        edges[current] = tuple(tuple(tuple(x // 2 for x in row) for row in matrix)
+                               for matrix in matrices)
+        return edges[current]
+
+    products = closure((identity,), successors)
+    assert len(products) == 576
+    row_by_product = {matrix: rows[row_key(matrix)] for matrix in products}
+    endpoint_rows, matching, rays, numerators = Counter(), {}, set(), set()
+    for matrix in products:
+        doubled_ray = tuple(dot(row, SEED) for row in matrix)
+        assert all(x % 2 == 0 for x in doubled_ray)
+        ray = tuple(x // 2 for x in doubled_ray)
+        assert dot(ray, ray) == 10
+        rays.add(ray)
+        numerator = sum(x * dot(row, ray) for x, row in zip(ray, BELL))
+        numerators.add(numerator)
+        if abs(numerator) == 28:
+            sign = numerator // 28
+            row = row_by_product[matrix]
+            assert row in (0, 1)
+            assert matmul(matmul(tuple(zip(*matrix)), BELL), matrix) == tuple(
+                tuple(4 * sign * x for x in row) for row in BELL
+            )
+            endpoint_rows[sign, row] += 1
+            matching[matrix] = sign
+    assert len(rays) == 144
+    assert numerators == {-28, -18, -16, -14, -4, -2, 0, 2, 4, 14, 16, 18, 28}
+    assert {abs(n - 28*s) for n in numerators for s in (-1, 1) if n != 28*s} == {
+        56, 46, 44, 42, 32, 30, 28, 26, 24, 14, 12, 10
+    }
+    assert endpoint_rows == {(sign, row): 4 for sign in (-1, 1) for row in (0, 1)}
+
+    # Keep the original first BFS representative of each context.
+    initial = (identity, 0, 0, -1)
+    seen = {initial}
+    pending = deque([(*initial, ())])
+    examples = {}
+    cases = Counter()
+    while pending:
+        current, depth, central, row, word = pending.popleft()
+        if depth and current in matching:
+            sign = matching[current]
+            key = depth, central, row, sign
+            if key not in examples:
+                examples[key] = {"word": list(word),
+                                 "coefficients": endpoint_coefficients(word, sign, central, gates)}
+            cases["balanced_side" if depth == 3 * central else "unbalanced"] += 1
+        if depth == 6:
+            continue
+        for address, successor in enumerate(edges[current]):
+            next_row = row_by_product[successor]
+            key = successor, depth + 1, central + (next_row == 2), next_row
+            if key not in seen:
+                seen.add(key)
+                pending.append((*key, word + (address,)))
+
+    return {
+        "source_commit": source_commit, "source_hashes": source_hashes,
+        "states": len(seen), "product_orbit": len(products),
+        "matching_endpoint_rows": [[sign, row, count]
+                                   for (sign, row), count in sorted(endpoint_rows.items())],
+        "matching_by_case": dict(cases),
+        "samples": [dict(depth=d, central=m, terminal_row=row, sign=s, **sample)
+                    for (d, m, row, s), sample in sorted(examples.items())],
+    }
+
+
 def main():
     if not __debug__:
         raise SystemExit("Run this replay with assertions enabled.")
@@ -287,6 +409,11 @@ def main():
     assert endpoints == algebraic["depth1_full_retention_hits"]
     assert interior == algebraic["depth1_rational_interior_hits"]
     print("Pell threshold replay matched the original polynomial and four-prime evidence.")
+    matched = endpoint_replay(gates, root["source_commit"], source_hashes)
+    assert matched == originals["root_endpoint_congruences"]
+    replay_bytes = (json.dumps(matched, indent=2, sort_keys=True) + "\n").encode()
+    assert sha256(replay_bytes).hexdigest() == evidence["root_endpoint_congruences"]["sha256"]
+    print("Endpoint replay matched all 576 products and the original depth-six Taylor evidence.")
 
 
 if __name__ == "__main__":
