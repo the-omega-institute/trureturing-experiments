@@ -3,7 +3,7 @@
 from collections import Counter, deque
 from fractions import Fraction
 from hashlib import sha256
-from itertools import product, zip_longest
+from itertools import combinations, product, zip_longest
 import json
 from math import gcd, isqrt, prod
 from pathlib import Path
@@ -14,6 +14,16 @@ SEED = (2, 1, 1, -2)
 BELL = ((1, 1, 1, -1), (1, -1, -1, -1), (1, -1, -1, -1), (-1, -1, -1, 1))
 PRIMES = (5, 13, 29, 31)
 PHASE_MODEL_SHA256 = "1e1b64fafb081f4f6103dc4b7107d801987ef81877e1703ca4e1f0e618636ad5"
+QUADRATIC_INPUTS_SHA256 = "d2bf7d25bddf8584d0357246ec57d20db348d998c9be6eafae5ff011c282371f"
+HEIGHT_CAP = 10**16
+VALUATION_CAPS = {3: 2, 7: 1, 19: 1}
+COEFFICIENT_BASIS = (
+    (-1096110447654234, -1446890528507977, 1900490579439453),
+    (1474193728450505, -2313421647819805, 906423883545704),
+    (5524361914556662, -1970660612514873, -2048576063861592),
+)
+QUADRATIC_PRIMES = (5, 31, 79, 239, 419, 773, 4831, 6911, 9835393,
+                    329146109, 692951621, 1321457251, 153671991206141)
 
 
 def dot(left, right):
@@ -120,16 +130,16 @@ def closure(initial, successors):
 
 def squaring_orbit(start, prime):
     orbit = []
+    seen = set()
     residue = start % prime
-    while residue not in orbit:
+    while residue not in seen:
         orbit.append(residue)
+        seen.add(residue)
         residue = residue**2 % prime
     return orbit
 
 
-def prime_replay(prime, first, gates):
-    row_squares = [tuple(tuple(x*x for x in row) for row in gate) for gate in gates]
-
+def prime_replay(prime, first, row_squares):
     def successors(diagonal):
         return (tuple(dot(row, diagonal)**2 % prime for row in gate) for gate in row_squares)
 
@@ -238,7 +248,7 @@ def endpoint_coefficients(word, sign, central, gates):
     return list(map(str, coeffs))
 
 
-def endpoint_replay(gates, source_commit, source_hashes):
+def load_phase_model(gates):
     path = Path(__file__).resolve().parents[1] / "phase-envelope" / "model.json"
     raw = path.read_bytes()
     assert sha256(raw).hexdigest() == PHASE_MODEL_SHA256
@@ -246,6 +256,10 @@ def endpoint_replay(gates, source_commit, source_hashes):
     assert tuple(model["seed_vector"]) == SEED
     assert tuple(map(tuple, model["bell"])) == BELL
     assert tuple(tuple(map(tuple, gate)) for gate in model["gates_twice"]) == gates
+    return model
+
+
+def endpoint_replay(gates, model, source_commit, source_hashes):
     frames = tuple(tuple(map(tuple, frame)) for frame in model["frames_twice"])
     rows = {row_key(tuple(zip(*frame))): row for row, frame in enumerate(frames)}
     assert len(rows) == 3
@@ -324,6 +338,185 @@ def endpoint_replay(gates, source_commit, source_hashes):
     }
 
 
+def columns_of_adjugate(rows):
+    def cross(left, right):
+        x, y, z = left
+        u, v, w = right
+        return y*w - z*v, z*u - x*w, x*v - y*u
+
+    a, b, c = rows
+    return cross(b, c), cross(c, a), cross(a, b)
+
+
+def has_quadratic_root(coefficients, lower, upper):
+    a, b, d = coefficients
+    discriminant = b*b - 4*a*d
+    if discriminant <= 0 or isqrt(discriminant)**2 == discriminant:
+        return False
+    left, right = (evaluate((d, b, a), x) for x in (lower, upper))
+    return left*right < 0 or (left > 0 and right > 0 and lower < Fraction(-b, 2*a) < upper)
+
+
+def enumerate_quadratics(lower, upper):
+    midpoint = (lower + upper) / 2
+    scale = round(1 / (upper - lower))
+    r2, r1 = round(scale * midpoint**2), round(scale * midpoint)
+    rows = tuple((a, b, r2*a + r1*b + scale*d) for a, b, d in COEFFICIENT_BASIS)
+    coefficient_adjugate = columns_of_adjugate(COEFFICIENT_BASIS)
+    assert abs(dot(COEFFICIENT_BASIS[0], coefficient_adjugate[0])) == 1
+    adjugate = columns_of_adjugate(rows)
+    determinant = abs(dot(rows[0], adjugate[0]))
+    assert determinant == scale
+    third_bound = 1 + scale * (upper - lower) * (upper + midpoint + 1) / 2
+    bounds = tuple(int(HEIGHT_CAP * (abs(x) + abs(y) + third_bound*abs(z)) / determinant)
+                   for x, y, z in adjugate)
+
+    candidates = []
+    for coordinates in product(*(range(-bound, bound + 1) for bound in bounds)):
+        coefficients = tuple(dot(coordinates, column) for column in zip(*COEFFICIENT_BASIS))
+        a, b, d = coefficients
+        height = max(a, abs(b), abs(d))
+        if (a > 0 and height <= HEIGHT_CAP and gcd(gcd(a, b), d) == 1
+                and has_quadratic_root(coefficients, lower, upper)):
+            candidates.append((height, coefficients, coordinates))
+    return bounds, sorted(candidates)
+
+
+def trial_prime(prime):
+    return prime >= 2 and all(prime % k for k in range(2, isqrt(prime) + 1))
+
+
+def check_excluding_prime(prime):
+    assert prime % 2 and prime not in VALUATION_CAPS
+    if prime == 153671991206141:
+        factor = 9838155647
+        assert trial_prime(factor) and factor**2 > prime and (prime - 1) % factor == 0
+        assert pow(2, prime - 1, prime) == 1
+        assert gcd(pow(2, (prime - 1)//factor, prime) - 1, prime) == 1
+    else:
+        assert trial_prime(prime)
+
+    target = -19 * pow(9, -1, prime) % prime
+    starts = (16, 81)
+    if prime == 153671991206141:
+        assert prime % 8 != 1 and (prime - 1) % 5 == 0
+        exponent = (prime - 1)//5
+        assert pow(target, exponent, prime) == 1
+        assert all(pow(base, exponent, prime) != 1 for base in starts)
+        return "projection to order five"
+    if prime == 9835393:
+        assert (prime - 1) % 256 == 128
+        for base, exponent in zip(starts, (1229424, 409808)):
+            assert pow(base, 128, prime) != 1
+            assert pow(base, exponent, prime) == 1 and pow(target, exponent, prime) != 1
+        return "subgroup membership"
+    if prime % 8 != 1 and pow(target, (prime - 1)//gcd(4, prime - 1), prime) != 1:
+        return "fourth powers"
+
+    forbidden = {prime - 1, target, pow(target, -1, prime)}
+    assert all(forbidden.isdisjoint(squaring_orbit(start, prime)) for start in starts)
+    return "full squaring orbits"
+
+
+def valuation(value, prime):
+    assert value
+    count = 0
+    while value % prime == 0:
+        value //= prime
+        count += 1
+    return count
+
+
+def check_valuation_caps(first, actions, signs):
+    receipts = {}
+    for prime, bound in VALUATION_CAPS.items():
+        modulus = prime**(bound + 1)
+
+        def project(state):
+            assert sum(state) % prime
+            unit = next(x for x in state if x % prime)
+            inverse = pow(unit, -1, modulus)
+            return tuple(x * inverse % modulus for x in state)
+
+        def successors(state):
+            return (project(tuple(dot(row, state)**2 % modulus for row in action))
+                    for action in actions)
+
+        seen = closure((project(state) for state in first), successors)
+        maxima = [max(valuation((5*dot(signs, state) + sign*14*sum(state)) % modulus, prime)
+                      for state in seen) for sign in (-1, 1)]
+        assert maxima == [bound, bound]
+        receipts[prime] = {"modulus": modulus, "states": len(seen), "signed_maxima": maxima}
+    return receipts
+
+
+def quadratic_replay(vectors, first, gates, row_squares, source_commit, source_hashes):
+    directory = Path(__file__).resolve().parent
+    raw_inputs = (directory / "quadratic-inputs.json").read_bytes()
+    assert sha256(raw_inputs).hexdigest() == QUADRATIC_INPUTS_SHA256
+    inputs = json.loads(raw_inputs)
+    bands = inputs["band_receipt_extracts"]
+    earlier, later = bands["r576"], bands["r577"]
+    assert earlier["retention_c_closed"] == later["retention_c_closed"]
+    assert earlier["eta_closed"] == later["eta_closed"]
+    lower, upper = map(Fraction, earlier["retention_c_closed"])
+    assert 0 < lower < upper < 1
+    assert (1 - upper, 1 - lower) == tuple(map(Fraction, earlier["eta_closed"]))
+
+    assert source_commit == "33b070763fe518b562f133e8d4abe9b2ea54f734"
+    lean_names = ("Klein64NineMatrixSquare", "PellLaboratoryTransport", "PellLaboratoryBellGap")
+    lean_hashes = {name: source_hashes[f"SheetBeat/{name}.lean"] for name in lean_names}
+
+    signs = tuple(BELL[i][i] for i in AXES)
+    assert signs == (1, -1, -1, 1)
+    pairs = set(combinations(AXES, 2))
+    same = {pair for pair in pairs if signs[pair[0]] == signs[pair[1]]}
+    split = pairs - same
+    dense = {tuple(i for i in AXES if abs(v[i]) == 4) for v in vectors if all(v)}
+    sparse = {tuple(i for i in AXES if v[i]) for v in vectors if not all(v)}
+    assert dense == pairs and sparse == same
+    permutations = {tuple(next(i for i in AXES if row[i]) for row in gate)
+                    for gate in gates if any(abs(x) == 2 for x in gate[0])}
+    assert len(permutations) == 8
+    for placements, expected in ((same, split), (split, pairs), (pairs, pairs)):
+        assert {tuple(i for i in AXES if perm[i] in pair)
+                for perm in permutations for pair in placements} == expected
+
+    off_diagonal = tuple(tuple(BELL[i][j] if i != j else 0 for j in AXES) for i in AXES)
+    square = matmul(off_diagonal, off_diagonal)
+    fourth = matmul(square, square)
+    assert trace(square) == 12
+    assert all(fourth[i][j] - 6*square[i][j] + 5*(i == j) == 0 for i, j in product(AXES, repeat=2))
+    conjugate_limit = Fraction(7, 25)
+    assert 3 * conjugate_limit**2 < 1 and 5 < Fraction(9, 4)**2
+    bound = (6*conjugate_limit + Fraction(9, 4)*3*conjugate_limit**2) / (1 + 3*conjugate_limit**2)
+    assert bound == Fraction(5523, 3088) < Fraction(9, 5)
+
+    valuations = check_valuation_caps(first, set(row_squares), signs)
+    primes = {p: check_excluding_prime(p) for p in QUADRATIC_PRIMES}
+    bounds, candidates = enumerate_quadratics(lower, upper)
+    assert len(candidates) == 20
+    result = []
+    for height, coefficients, coordinates in candidates:
+        a, b, d = coefficients
+        exclusions = [{"prime": p, "constant_valuation": valuation(d, p)}
+                      for p, cap in VALUATION_CAPS.items() if d % p**(cap + 1) == 0]
+        excluding_primes = [p for p in primes if d % p == 0]
+        conjugate = (Fraction(-b, a) - upper, Fraction(-b, a) - lower)
+        conjugate_excluded = -conjugate_limit <= conjugate[0] <= conjugate[1] <= conjugate_limit
+        assert exclusions or excluding_primes or conjugate_excluded, coefficients
+        result.append({"height": height, "coefficients": coefficients, "basis_coordinates": coordinates,
+                       "valuation_exclusions": exclusions, "uniform_excluding_primes": excluding_primes,
+                       "conjugate_excluded": conjugate_excluded})
+    certificate = {"retention_closed": [str(lower), str(upper)], "height_cap_inclusive": HEIGHT_CAP,
+                   "basis_coordinates_absolute_bounds": bounds, "pinned_model_sha256": PHASE_MODEL_SHA256,
+                   "pinned_lean_sources_sha256": lean_hashes, "signed_valuation_closures": valuations,
+                   "uniform_prime_checks": primes, "candidates": result}
+    expected = (directory / "quadratic-certificate.json").read_bytes()
+    assert sha256(expected).hexdigest() == inputs["r578_original"]["certificate"]["sha256"]
+    assert (json.dumps(certificate, indent=2) + "\n").encode("utf-8") == expected
+
+
 def main():
     if not __debug__:
         raise SystemExit("Run this replay with assertions enabled.")
@@ -357,8 +550,9 @@ def main():
     assert signatures == prior["first_gate_absolute_signatures"] == audit["first_gate_absolute_signatures"]
     assert prod(PRIMES) == audit["prime_product"] == 58435
     first = [tuple(x**4 for x in v) for v in vectors]
+    row_squares = [tuple(tuple(x*x for x in row) for row in gate) for gate in gates]
     for prime in PRIMES:
-        projective, raw = prime_replay(prime, first, gates)
+        projective, raw = prime_replay(prime, first, row_squares)
         assert projective == prior["prime_certificates"][str(prime)]
         assert raw == audit["checks"][str(prime)]
 
@@ -409,11 +603,14 @@ def main():
     assert endpoints == algebraic["depth1_full_retention_hits"]
     assert interior == algebraic["depth1_rational_interior_hits"]
     print("Pell threshold replay matched the original polynomial and four-prime evidence.")
-    matched = endpoint_replay(gates, root["source_commit"], source_hashes)
+    model = load_phase_model(gates)
+    matched = endpoint_replay(gates, model, root["source_commit"], source_hashes)
     assert matched == originals["root_endpoint_congruences"]
     replay_bytes = (json.dumps(matched, indent=2, sort_keys=True) + "\n").encode()
     assert sha256(replay_bytes).hexdigest() == evidence["root_endpoint_congruences"]["sha256"]
     print("Endpoint replay matched all 576 products and the original depth-six Taylor evidence.")
+    quadratic_replay(vectors, first, gates, row_squares, root["source_commit"], source_hashes)
+    print("Quadratic replay matched the original R578 certificate byte for byte for all 20 candidates.")
 
 
 if __name__ == "__main__":
