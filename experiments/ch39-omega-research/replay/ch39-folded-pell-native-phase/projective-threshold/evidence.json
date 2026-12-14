@@ -496,5 +496,749 @@
       "staged_model_sha256": "1e1b64fafb081f4f6103dc4b7107d801987ef81877e1703ca4e1f0e618636ad5"
     }
   },
-  "address_ordered_doubled_gates_sha256": "37ffdf36f7a548c0b22b8421be885beab374a80d620f9a8b1f7ef490968e4a07"
+  "address_ordered_doubled_gates_sha256": "37ffdf36f7a548c0b22b8421be885beab374a80d620f9a8b1f7ef490968e4a07",
+  "root_endpoint_congruences": {
+    "sha256": "02d368fa631891c28d202d4be97b8cbc30b3f6c8443521215f2c97754ce63e23",
+    "original": {
+      "matching_by_case": {
+        "balanced_side": 16,
+        "unbalanced": 140
+      },
+      "matching_endpoint_rows": [
+        [
+          -1,
+          0,
+          4
+        ],
+        [
+          -1,
+          1,
+          4
+        ],
+        [
+          1,
+          0,
+          4
+        ],
+        [
+          1,
+          1,
+          4
+        ]
+      ],
+      "product_orbit": 576,
+      "samples": [
+        {
+          "central": 0,
+          "coefficients": [
+            "14/5",
+            "12/125",
+            "-3883/6250"
+          ],
+          "depth": 1,
+          "sign": -1,
+          "terminal_row": 1,
+          "word": [
+            4
+          ]
+        },
+        {
+          "central": 0,
+          "coefficients": [
+            "14/5",
+            "12/125",
+            "-3883/6250"
+          ],
+          "depth": 1,
+          "sign": 1,
+          "terminal_row": 1,
+          "word": [
+            2
+          ]
+        },
+        {
+          "central": 0,
+          "coefficients": [
+            "14/5",
+            "24/125",
+            "-4819/6250"
+          ],
+          "depth": 2,
+          "sign": -1,
+          "terminal_row": 0,
+          "word": [
+            0,
+            12
+          ]
+        },
+        {
+          "central": 0,
+          "coefficients": [
+            "14/5",
+            "24/125",
+            "-4819/6250"
+          ],
+          "depth": 2,
+          "sign": 1,
+          "terminal_row": 0,
+          "word": [
+            0,
+            10
+          ]
+        },
+        {
+          "central": 1,
+          "coefficients": [
+            "14/5",
+            "-12/125",
+            "-4483/6250"
+          ],
+          "depth": 2,
+          "sign": -1,
+          "terminal_row": 0,
+          "word": [
+            8,
+            13
+          ]
+        },
+        {
+          "central": 1,
+          "coefficients": [
+            "14/5",
+            "-12/125",
+            "-4483/6250"
+          ],
+          "depth": 2,
+          "sign": 1,
+          "terminal_row": 0,
+          "word": [
+            8,
+            8
+          ]
+        },
+        {
+          "central": 0,
+          "coefficients": [
+            "14/5",
+            "36/125",
+            "-6679/6250"
+          ],
+          "depth": 3,
+          "sign": -1,
+          "terminal_row": 1,
+          "word": [
+            0,
+            8,
+            12
+          ]
+        },
+        {
+          "central": 0,
+          "coefficients": [
+            "14/5",
+            "36/125",
+            "-6679/6250"
+          ],
+          "depth": 3,
+          "sign": 1,
+          "terminal_row": 1,
+          "word": [
+            0,
+            8,
+            10
+          ]
+        },
+        {
+          "central": 1,
+          "coefficients": [
+            "14/5",
+            "0",
+            "-3571/6250"
+          ],
+          "depth": 3,
+          "sign": -1,
+          "terminal_row": 1,
+          "word": [
+            1,
+            8,
+            11
+          ]
+        },
+        {
+          "central": 1,
+          "coefficients": [
+            "14/5",
+            "0",
+            "-3571/6250"
+          ],
+          "depth": 3,
+          "sign": 1,
+          "terminal_row": 1,
+          "word": [
+            1,
+            8,
+            14
+          ]
+        },
+        {
+          "central": 0,
+          "coefficients": [
+            "14/5",
+            "48/125",
+            "-9463/6250"
+          ],
+          "depth": 4,
+          "sign": -1,
+          "terminal_row": 0,
+          "word": [
+            0,
+            0,
+            9,
+            34
+          ]
+        },
+        {
+          "central": 0,
+          "coefficients": [
+            "14/5",
+            "48/125",
+            "-9463/6250"
+          ],
+          "depth": 4,
+          "sign": 1,
+          "terminal_row": 0,
+          "word": [
+            0,
+            0,
+            9,
+            36
+          ]
+        },
+        {
+          "central": 1,
+          "coefficients": [
+            "14/5",
+            "12/125",
+            "-3583/6250"
+          ],
+          "depth": 4,
+          "sign": -1,
+          "terminal_row": 0,
+          "word": [
+            0,
+            1,
+            1,
+            33
+          ]
+        },
+        {
+          "central": 1,
+          "coefficients": [
+            "14/5",
+            "12/125",
+            "-3583/6250"
+          ],
+          "depth": 4,
+          "sign": 1,
+          "terminal_row": 0,
+          "word": [
+            0,
+            1,
+            1,
+            39
+          ]
+        },
+        {
+          "central": 2,
+          "coefficients": [
+            "14/5",
+            "-24/125",
+            "-6019/6250"
+          ],
+          "depth": 4,
+          "sign": -1,
+          "terminal_row": 0,
+          "word": [
+            0,
+            1,
+            9,
+            38
+          ]
+        },
+        {
+          "central": 2,
+          "coefficients": [
+            "14/5",
+            "-24/125",
+            "-6019/6250"
+          ],
+          "depth": 4,
+          "sign": 1,
+          "terminal_row": 0,
+          "word": [
+            0,
+            1,
+            9,
+            35
+          ]
+        },
+        {
+          "central": 3,
+          "coefficients": [
+            "14/5",
+            "-12/25",
+            "-16771/6250"
+          ],
+          "depth": 4,
+          "sign": -1,
+          "terminal_row": 0,
+          "word": [
+            8,
+            0,
+            9,
+            32
+          ]
+        },
+        {
+          "central": 3,
+          "coefficients": [
+            "14/5",
+            "-12/25",
+            "-16771/6250"
+          ],
+          "depth": 4,
+          "sign": 1,
+          "terminal_row": 0,
+          "word": [
+            8,
+            0,
+            9,
+            37
+          ]
+        },
+        {
+          "central": 0,
+          "coefficients": [
+            "14/5",
+            "12/25",
+            "-13171/6250"
+          ],
+          "depth": 5,
+          "sign": -1,
+          "terminal_row": 1,
+          "word": [
+            0,
+            0,
+            1,
+            9,
+            39
+          ]
+        },
+        {
+          "central": 0,
+          "coefficients": [
+            "14/5",
+            "12/25",
+            "-13171/6250"
+          ],
+          "depth": 5,
+          "sign": 1,
+          "terminal_row": 1,
+          "word": [
+            0,
+            0,
+            1,
+            9,
+            33
+          ]
+        },
+        {
+          "central": 1,
+          "coefficients": [
+            "14/5",
+            "24/125",
+            "-4519/6250"
+          ],
+          "depth": 5,
+          "sign": -1,
+          "terminal_row": 1,
+          "word": [
+            0,
+            0,
+            0,
+            1,
+            32
+          ]
+        },
+        {
+          "central": 1,
+          "coefficients": [
+            "14/5",
+            "24/125",
+            "-4519/6250"
+          ],
+          "depth": 5,
+          "sign": 1,
+          "terminal_row": 1,
+          "word": [
+            0,
+            0,
+            0,
+            1,
+            37
+          ]
+        },
+        {
+          "central": 2,
+          "coefficients": [
+            "14/5",
+            "-12/125",
+            "-4183/6250"
+          ],
+          "depth": 5,
+          "sign": -1,
+          "terminal_row": 1,
+          "word": [
+            0,
+            0,
+            8,
+            0,
+            13
+          ]
+        },
+        {
+          "central": 2,
+          "coefficients": [
+            "14/5",
+            "-12/125",
+            "-4183/6250"
+          ],
+          "depth": 5,
+          "sign": 1,
+          "terminal_row": 1,
+          "word": [
+            0,
+            0,
+            8,
+            0,
+            8
+          ]
+        },
+        {
+          "central": 3,
+          "coefficients": [
+            "14/5",
+            "-48/125",
+            "-12163/6250"
+          ],
+          "depth": 5,
+          "sign": -1,
+          "terminal_row": 1,
+          "word": [
+            0,
+            1,
+            0,
+            0,
+            37
+          ]
+        },
+        {
+          "central": 3,
+          "coefficients": [
+            "14/5",
+            "-48/125",
+            "-12163/6250"
+          ],
+          "depth": 5,
+          "sign": 1,
+          "terminal_row": 1,
+          "word": [
+            0,
+            1,
+            0,
+            0,
+            32
+          ]
+        },
+        {
+          "central": 4,
+          "coefficients": [
+            "14/5",
+            "-84/125",
+            "-28459/6250"
+          ],
+          "depth": 5,
+          "sign": -1,
+          "terminal_row": 1,
+          "word": [
+            8,
+            0,
+            0,
+            0,
+            13
+          ]
+        },
+        {
+          "central": 4,
+          "coefficients": [
+            "14/5",
+            "-84/125",
+            "-28459/6250"
+          ],
+          "depth": 5,
+          "sign": 1,
+          "terminal_row": 1,
+          "word": [
+            8,
+            0,
+            0,
+            0,
+            8
+          ]
+        },
+        {
+          "central": 0,
+          "coefficients": [
+            "14/5",
+            "72/125",
+            "-17803/6250"
+          ],
+          "depth": 6,
+          "sign": -1,
+          "terminal_row": 0,
+          "word": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5
+          ]
+        },
+        {
+          "central": 0,
+          "coefficients": [
+            "14/5",
+            "72/125",
+            "-17803/6250"
+          ],
+          "depth": 6,
+          "sign": 1,
+          "terminal_row": 0,
+          "word": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "central": 1,
+          "coefficients": [
+            "14/5",
+            "36/125",
+            "-6379/6250"
+          ],
+          "depth": 6,
+          "sign": -1,
+          "terminal_row": 0,
+          "word": [
+            0,
+            0,
+            0,
+            1,
+            8,
+            1
+          ]
+        },
+        {
+          "central": 1,
+          "coefficients": [
+            "14/5",
+            "36/125",
+            "-6379/6250"
+          ],
+          "depth": 6,
+          "sign": 1,
+          "terminal_row": 0,
+          "word": [
+            0,
+            0,
+            0,
+            1,
+            8,
+            7
+          ]
+        },
+        {
+          "central": 2,
+          "coefficients": [
+            "14/5",
+            "0",
+            "-3271/6250"
+          ],
+          "depth": 6,
+          "sign": -1,
+          "terminal_row": 0,
+          "word": [
+            0,
+            0,
+            1,
+            8,
+            0,
+            32
+          ]
+        },
+        {
+          "central": 2,
+          "coefficients": [
+            "14/5",
+            "0",
+            "-3271/6250"
+          ],
+          "depth": 6,
+          "sign": 1,
+          "terminal_row": 0,
+          "word": [
+            0,
+            0,
+            1,
+            8,
+            0,
+            37
+          ]
+        },
+        {
+          "central": 3,
+          "coefficients": [
+            "14/5",
+            "-36/125",
+            "-8479/6250"
+          ],
+          "depth": 6,
+          "sign": -1,
+          "terminal_row": 0,
+          "word": [
+            0,
+            0,
+            8,
+            9,
+            9,
+            38
+          ]
+        },
+        {
+          "central": 3,
+          "coefficients": [
+            "14/5",
+            "-36/125",
+            "-8479/6250"
+          ],
+          "depth": 6,
+          "sign": 1,
+          "terminal_row": 0,
+          "word": [
+            0,
+            0,
+            8,
+            9,
+            9,
+            35
+          ]
+        },
+        {
+          "central": 4,
+          "coefficients": [
+            "14/5",
+            "-72/125",
+            "-22003/6250"
+          ],
+          "depth": 6,
+          "sign": -1,
+          "terminal_row": 0,
+          "word": [
+            0,
+            1,
+            0,
+            9,
+            9,
+            32
+          ]
+        },
+        {
+          "central": 4,
+          "coefficients": [
+            "14/5",
+            "-72/125",
+            "-22003/6250"
+          ],
+          "depth": 6,
+          "sign": 1,
+          "terminal_row": 0,
+          "word": [
+            0,
+            1,
+            0,
+            9,
+            9,
+            37
+          ]
+        },
+        {
+          "central": 5,
+          "coefficients": [
+            "14/5",
+            "-108/125",
+            "-43843/6250"
+          ],
+          "depth": 6,
+          "sign": -1,
+          "terminal_row": 0,
+          "word": [
+            8,
+            0,
+            0,
+            9,
+            9,
+            38
+          ]
+        },
+        {
+          "central": 5,
+          "coefficients": [
+            "14/5",
+            "-108/125",
+            "-43843/6250"
+          ],
+          "depth": 6,
+          "sign": 1,
+          "terminal_row": 0,
+          "word": [
+            8,
+            0,
+            0,
+            9,
+            9,
+            35
+          ]
+        }
+      ],
+      "source_commit": "33b070763fe518b562f133e8d4abe9b2ea54f734",
+      "source_hashes": {
+        "HurwitzChiralParity.lean": "e306981c47437fe3d1183b9ecc53fa9070e1b7a1f92acb3d5e1113102b2b61d0",
+        "HurwitzGateRelation.lean": "d72f1c4c19f3289cd21f894c27a54c2528ceba4180f8e53625101c854954b80e",
+        "Klein64TwoSheetPurity.lean": "7d4bf6f79bef2e61e0f5f499f3e5c3fb22d9e380911072bbd98c561145c8823e",
+        "LabelledQubit/LaboratoryFrame.lean": "e8a5f647adb1f4dc685eced665c65d23db4d0305a275c8cf04862da2a66b4f0d",
+        "LabelledQubit/PhysicalMatrix.lean": "f212414e989e4983fc96f0543e3b434c27c9d00aa53eb4dc16692c141cc35846",
+        "NativeCyclicSpinObstruction.lean": "63c00f6206526f98b7be96059cd94eccb85c8fcd1be1feb976df63dbdba1dbd1",
+        "SheetBeat/Klein64NineMatrixSquare.lean": "5f36daf71d2d4159c4a7863e8293ce9ccf014599f52e733def01335cb22fc2f7",
+        "SheetBeat/PellBellReadoutCap.lean": "fcce9ad2fbd25797c81e247ab8b11796bda269ed18c8129762c74149c0cc79d3",
+        "SheetBeat/PellLaboratoryBellGap.lean": "bed89069622733e783a577c1059476e9088f1b3fec96009a71393d1dccc8f6dc",
+        "SheetBeat/PellLaboratoryTransport.lean": "a01b66efa2f8783028c3b0ca0effd49867dccd6ad0613a941d1869f883ed26ad"
+      },
+      "states": 5567
+    }
+  }
 }
