@@ -1,0 +1,24 @@
+{
+  "inputs": {
+    "gap": {
+      "supplier": "#3794 tight_gap.py",
+      "revision": "3703242d7c7615bffbb90c96483311d8b7e7e1b6",
+      "sha256": "839827be782fb9acca00b8fcda316b52470c9fee778b5cf10eccbbb721eba23c"
+    },
+    "finite": {
+      "supplier": "#3795 finite-100/replay.py",
+      "revision": "3858041384af2470a3afe9316a183cd5c7fe404d",
+      "sha256": "c5ae40b10c05ba2fe653cc29234240148939feee8c7eca0f6c9b8e591d847d09"
+    }
+  },
+  "suppliers": {
+    "../signed_budget.py": "1d95208e0cdf1b2bc7c0696d2f7b6f4a114b0604b554953e64adf18ca6104521",
+    "../../ch39-folded-pell-global-tail/interval_guide.py": "1540bf02e492ff2891c5358b995bc21b76b5722bb746de943263193a74cb7c5d",
+    "../../ch39-folded-pell-native-language.py": "f74f6971d261039df55f2c9f084964942fa3ee4aa513306ef15f9c60631d3f08"
+  },
+  "original_scan": {
+    "source": "327d7ff4f1bdb61c5e01db3f7c06293f4a8a9e19690de058cbe334d640fb0cf2",
+    "input": "aa04c3769f0f3097a5288ecc0c4f6855f4f7129c7eec2579c5342cba6cdf4427",
+    "output": "36084395c2a48609908587cfa8e4ceb053e8b84aa9931b0fbc3d18ac96b8df91"
+  }
+}
