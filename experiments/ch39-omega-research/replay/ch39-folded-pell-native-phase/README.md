@@ -46,3 +46,9 @@ The four-run audit covers every allocation of centers and side signs in its clas
 
 
 The combined bound applies at depth 124 on the archived closed strength bracket and assumes the archived depth-tail crossing at \(196/25\) together with the R528/R529 coverage and necessary cuts. The remaining joins may include ratio-window hits. Strict Bell excess at the crossing remains open.
+
+## Finite laboratory witnesses near full retention
+
+Five fixed-retention native words have signed Bell score above 14/5. The
+portable replay checks the finite words and their outward score enclosures.
+[Witnesses and replay](left-limit-finite-family/README.md)
