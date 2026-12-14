@@ -236,3 +236,20 @@ printf '%s\n' '1db13e7a931febb4c9cb2e3d066c5b28b0df1a2aa3301441b6cb9754d7ccd35a 
 Use the three reports pinned in [inputs.json](inputs.json). The committed
 [depth-129 receipt](depth-129.json) records the rooted parity, the exact
 strength bracket and the positive minimum separation from the closed window.
+
+## Depth 131
+
+Apply the same fixed Pell seed, root 0, shared retention and inclusive
+terminal-ratio localization. Fifty-seven prefix rows give odd cut tags.
+The canonical suffixes end at accepting tag 10. Their row exchanges end at
+rejecting tag 9. All 86,130 terminal interval classes are disjoint from the
+closed necessary window for a tie or excess. The smallest witnessed gap
+is 13759477202624784864710017726917336411 over 2^128.
+
+~~~sh
+python3 -IBS "$signed/depth-119/replay.py" --depth 131 three-pair.json tight-gap.json adaptive.json > depth-131.json
+printf '%s\n' '2070d0e4b983a239a45fe9b0adecd1c44903789e76b6446089024f44bf91865f  depth-131.json' | sha256sum -c
+~~~
+
+Use the reports fixed in [inputs.json](inputs.json). The committed
+[exact receipt](depth-131.json) counts 58 × 3^57 physical joins.
