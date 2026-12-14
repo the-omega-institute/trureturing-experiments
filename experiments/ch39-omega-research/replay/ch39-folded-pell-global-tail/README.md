@@ -21,6 +21,47 @@ or one of their 62 mirrors at tag 4. The backward itineraries attaining
 the maximum and equality with the finite-word strict-excess supremum remain
 open.
 
+## Refined interval and cover
+
+```sh
+python3 -EB experiments/ch39-omega-research/replay/ch39-folded-pell-global-tail/replay.py --refined
+```
+
+The refined full accepted depth-tail threshold lies in the strict open interval
+
+```text
+(0.187101096662163536144233935499481236628340844468618,
+ 0.187101096662163536144233935499481236628346385448)
+```
+
+The exact width is `5.540979382e-42`. At the lower endpoint the periodic
+profile with `223` prepended to the original suffix has squared excess in
+`[149, 150] × 10^-51`. The original periodic profile has excess in
+`[-2, -1] × 10^-51` there. At the upper endpoint the squared excess of
+every eligible depth-tail profile is at most `-327 × 10^-50`. The interval
+uses the same continuity and strict decrease of the depth-tail maximum.
+Fixed-strength approximation gives a finite accepted word wherever the
+depth tail has strict excess. The finite-word strict-excess supremum is
+therefore at least the depth-tail crossing, and equality remains open.
+
+The replay first verifies the original report hash and reuses the 62 root
+bounds and the bound on their complement. It checks 26 reverse subtrees at
+the original pin or the refined lower endpoint. Of those, 24 close by
+strict upper bounds, leaving the conservative 38-pair cover. Transport to
+the refined lower endpoint puts five of the untouched pairs strictly below
+threshold, leaving 33 canonical length-38 cylinders at tag 10 and their
+mirrors at tag 4. Each pair in the output includes both words and their
+cut preimages. The five additional exclusions carry exact transported
+margins. The surviving cylinders cover every maximizing backward itinerary
+at the crossing, including any ties.
+
+The supplement uses the R521 rational trials and the independent R522
+seat 0 audit (flight `6b1f38323e3e38606512df71`, attempt 1). The audited
+cover ledger has SHA-256
+`e67763f7d33f5e45490290185117d52593324f95fb585ec257ddc3a2f1368564`.
+The trial inlets use the same grid and traversal order as the original
+replay. [Refinement trial inputs](refined-inputs.json)
+
 ## Inputs and traversal
 
 - [inputs.json](inputs.json) records the exact checkpoints, witness inlets
@@ -59,3 +100,80 @@ separate archived proof dependencies at the staging base.
 [Fixed retention](../ch39-folded-pell-fixed-retention.md) ·
 [All-tag closure](../ch39-folded-pell-all-tags-closure.md) ·
 [Terminal separation](../ch39-folded-pell-periodic-attainment.md)
+
+## Rooted finite words at the closed upper endpoint
+
+Write \(T=196/25\), \(B=0.187101096662163536144233935499481236628394184\)
+and \(C=0.1871196\). No native word has squared Bell score greater
+than \(T\) for \(B\le\eta\le1\). The empty word ties. The
+calculation below covers the closed band \([B,C]\), equivalently
+\(1-C\le c\le1-B\). The uniform ceiling covers \([C,1]\).
+If \(\tau\) is the full accepted depth-tail threshold and \(\sigma\)
+is the finite strict-excess supremum, fixed-strength approximation
+and the finite exclusion give \(\tau\le\sigma\le B\). Whether
+\(\sigma=\tau\) remains open.
+[Uniform ceiling](../ch39-folded-pell-threshold.md#revised-uniform-ceiling)
+
+~~~sh
+python3 -EBS experiments/ch39-omega-research/replay/ch39-folded-pell-global-tail/finite.py
+~~~
+
+The structural comparison excludes depths 1 and 2 and confines any
+threshold-reaching positive-depth word to suffix 132 at tag 2 or 10,
+or 231 at tag 0 or 4. Vary the inlet ratio of a word over the positive
+reals with zero inlet transverse coordinates. The resulting finite pure
+guide contains the physical trajectory at inlet \(R=3/4\). Each row
+acts on the guide's log ratio by a smooth increasing bijection. The
+shape and derivative bounds apply to finite guides by induction from
+the zero inlet, so for either suffix the optimizer lies in the common
+window \([1.00125,1.00193]\).
+[Structural comparison](../ch39-folded-pell-threshold.md) ·
+[Guide curvature and optimizer](../ch39-folded-pell-profile-curvature.md)
+
+The reverse cover is rebuilt from the five checked row sequences.
+Each split contains every child with a nonempty native preimage. For a
+suffix \(v\), the full guide and the pure \(v\)-guide are compared at a
+common terminal ratio. Backward ratio intervals enclose the
+predecessors of every ratio in the next interval for either guide.
+Forward state bounds therefore hold for both guides throughout these
+intervals. At the cut before \(v\) the componentwise difference is
+bounded by \((1/4,M,M)\), with \(M=137/10000\). At each row, bound the
+transverse Jacobian at the full guide's input ratio and use the pure
+suffix guide's output log-ratio slopes to match the output ratio.
+The side-row correction is bounded by \(e/(1\pm eh)\) times the
+corresponding graph slope cap, where \(e=\eta/(2-\eta)\). The terminal
+score gradient gives the error added to the pure guide's upper bound.
+
+At fixed terminal ratio the log-score derivative in \(e\) is at most
+\(-2/5\). Integrating and then maximizing on the common ratio window
+transports an upper bound \(U\) at strength \(a\) to
+\(U/[1+(2/5)(e(\eta)-e(a))]\) for \(\eta\ge a\) in the band. The
+canonical complement has 3,151 leaves with transported upper excess
+at most \(-10358425013\cdot10^{-50}\) at \(B\). Recompute the 62
+remaining length-38 suffixes at \(B\) using rational trial inlets and
+the same matched comparison on the \(10^{-60}\) grid. Their largest
+upper excess is \(-226536882\cdot10^{-50}\). The row and DFA
+conjugacies carry these bounds to the mirrored leaves. Every eligible
+word of depth at least 38 reaches a closed leaf.
+[Signed state bounds](../ch39-folded-pell-fixed-retention.md) ·
+[Matched strength slope](../ch39-folded-pell-retention-slope.md)
+
+At depths 3 through 37 the search permits a word to end at an internal
+node, where its own pure-guide bound also applies. It tests both
+orientations from native root 0. For each remaining word with bound
+\(U>T\) at \(B\), strict excess requires
+\(e(\eta)\le e(B)+(5/2)(U/T-1)\). Invert this bound and intersect
+with \([B,C]\). The chart and homogeneous Pauli recurrences both
+exclude strict excess on the resulting closed interval, including
+at \(B\). The direct traversal covers all these depths using the
+same reverse cover. Both recurrences check 137 rooted words, with
+largest upper excess \(-1444632349\cdot10^{-15}\). The original R522
+subset contains 2, 2, 2 and 6 words at depths 20, 23, 26 and 29,
+respectively.
+
+The JSON field named “r522_replay” reproduces the original R522 raw
+report, including the original census metadata and all exact rational
+trials and short-word interval endpoints. The checker verifies its
+SHA-256 against the original report. The separate additional checks
+record the direct replay for the other depths.
+An observed Python 3.11.2 run took 71.274 seconds wall clock.
