@@ -1,0 +1,4 @@
+c in [819203700,819203862] / 1000000000
+empty and bare 31: one box each
+21: 98673 boxes, depth 33
+nonbare 31: 2555 boxes, depth 53

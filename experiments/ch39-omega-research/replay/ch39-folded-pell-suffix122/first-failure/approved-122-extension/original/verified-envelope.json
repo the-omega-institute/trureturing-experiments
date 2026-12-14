@@ -1,0 +1,131 @@
+{
+  "conclusion": {
+    "verdict": "propose",
+    "summary": "A share-dependent lower bound on the minus trace after row 3 of every nonbare tag-0 return ending in 31 extends strict safety through 0.819203862 and shrinks the rooted suffix-122 first-failure bracket.",
+    "prior_bracket": [
+      "0.8192037",
+      "0.8192038750"
+    ],
+    "first_failure_interval": {
+      "lower": "0.819203862",
+      "upper": "0.8192038750",
+      "width": "0.0000000130"
+    },
+    "scope": {
+      "seed": [
+        2,
+        1,
+        1,
+        -2
+      ],
+      "root_tag": 0,
+      "prefix": "Every finite native prefix reaching tag 0, including the empty prefix.",
+      "suffix": "122",
+      "suffix_tag_path": [
+        0,
+        1,
+        5,
+        10
+      ],
+      "strict_bound": "|S_lab| < 2799/1000",
+      "retention": "One fixed c throughout the prefix and suffix. Real c in the coefficient chart. Rational c in native pinches with integer weights (denominator, numerator).",
+      "first_failure": "Infimum within the studied band beginning at 0.819160 at which some history in scope has |S_lab| >= 2799/1000.",
+      "inherit_lower_band": [
+        "0.819160",
+        "0.8192037"
+      ],
+      "new_certified_band": [
+        "0.8192037",
+        "0.819203862"
+      ],
+      "upper_endpoint_evidence": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r542-reachable-122-and-tail-sign.pQpV5o4J/refine-122-native-boundary/witness-replay.json",
+        "prefix_length": 160,
+        "retention": "0.8192038750",
+        "score_minus_cap": [
+          "0.0000000000318366",
+          "0.0000000000318367"
+        ]
+      }
+    },
+    "new_constraint": {
+      "entry": "Nonbare tag-0 returns ending in 31. Row 3 is preceded by a side row.",
+      "definitions": [
+        "e=(1-c)/(1+c), M=3/200, phi(z)=(e+z)/(1+ez), F(s)=4s/(1+s)^2.",
+        "eta and t0 are share and minus trace after row 3. y=eta/(c^2+(1-c^2)*eta) is the share before row 3.",
+        "L=min(1,1/((1-y)/(1-e)^2+y/(1+e*M)^2)) and q=F(L)/(1+(c^(-2)-1)*eta) are the prior upper squared pinch radii for the preceding side row and row 3.",
+        "g=phi(-M), T=(e^2+L*g^2*y)/(1+L)."
+      ],
+      "inequality": "t0 >= (T^2+q*(e*g)^2*eta)/(1+q)",
+      "exact_proof": "The preceding side pinch has aligned minus coordinates J>=e and G>=g>0, squared radius s<=L, and share y. Its square has t_s=(J^2+s*G^2*y)/(1+s)>=T by g^2*y<=e^2 and |h_s|=J*G>=e*g. Since L<=1, T>=(e^2+g^2*y)/2>=e*g*sqrt(y)>=e*g*sqrt(eta). Row 3 preserves the pinch minus coordinates. Its output minus trace is (t_s^2+s3*h_s^2*eta)/(1+s3), with s3<=q. The lower bound (T^2+s3*(e*g)^2*eta)/(1+s3) decreases with s3, yielding the inequality."
+    },
+    "obstruction_to_prior_relaxation": {
+      "c": "0.819203862",
+      "x": "0.34829124",
+      "h0": "-1/50000",
+      "t0": "e^4/8",
+      "r": "F(q)/((1+e*t0)^2*((1-x)/(1-e)^2+x/(1+e*h0)^2))",
+      "score_minus_cap_enclosure": [
+        "0.0000000024581",
+        "0.0000000024582"
+      ],
+      "meaning": "The exact rational point satisfies the prior nonbare-31 entry constraints and the minus PSD determinant condition before the final prefix row 1. It exceeds the cap in the old relaxation and violates the new trace bound."
+    },
+    "verification": {
+      "arithmetic": "Closed interval subdivision at integer scale 10^12 with outward rounding and 128-bit products. A centered interval derivative bound supplements the inherited positive-arm evaluation. The center readout uses the inherited PSD bound of 2.",
+      "entries": {
+        "empty": {
+          "boxes": 1,
+          "depth": 0
+        },
+        "bare_31": {
+          "boxes": 1,
+          "depth": 0
+        },
+        "ending_21": {
+          "boxes": 98673,
+          "depth": 33
+        },
+        "nonbare_31": {
+          "boxes": 2555,
+          "depth": 53
+        }
+      },
+      "ubsan_replay_matches": true
+    },
+    "reproduction": {
+      "cwd": "/tmp/ch39-8453-evidence/sshx-r543-native-transition-and-tail-audit.bbLIeCwF/native-122-first-failure",
+      "commands": [
+        "prior=/tmp/ch39-8453-evidence/sshx-r542-reachable-122-and-tail-sign.pQpV5o4J/refine-122-native-boundary/certify_nonbare31.cpp",
+        "sed -n '/^bool test(/q;p' \"$prior\" > interval_primitives.inc",
+        "TMPDIR=\"$PWD\" g++ -O3 -Wall -Wextra -std=c++17 certify_centered.cpp -o certify_centered",
+        "./certify_centered 819203862",
+        "TMPDIR=\"$PWD\" g++ -O3 -Wall -Wextra -std=c++17 -fsanitize=undefined -fno-sanitize-recover=undefined certify_centered.cpp -o certify_centered_ubsan",
+        "./certify_centered_ubsan 819203862",
+        "python3 -B check_prior_obstruction.py"
+      ]
+    },
+    "prior_refinement": "/tmp/ch39-8453-evidence/sshx-r542-reachable-122-and-tail-sign.pQpV5o4J/refine-122-native-boundary/boundary-refinement.md",
+    "artifacts": {
+      "predecessor-bound.md": "/tmp/ch39-8453-evidence/sshx-r543-native-transition-and-tail-audit.bbLIeCwF/native-122-first-failure/predecessor-bound.md",
+      "certify_centered.cpp": "/tmp/ch39-8453-evidence/sshx-r543-native-transition-and-tail-audit.bbLIeCwF/native-122-first-failure/certify_centered.cpp",
+      "centered_score.inc": "/tmp/ch39-8453-evidence/sshx-r543-native-transition-and-tail-audit.bbLIeCwF/native-122-first-failure/centered_score.inc",
+      "interval_primitives.inc": "/tmp/ch39-8453-evidence/sshx-r543-native-transition-and-tail-audit.bbLIeCwF/native-122-first-failure/interval_primitives.inc",
+      "check_prior_obstruction.py": "/tmp/ch39-8453-evidence/sshx-r543-native-transition-and-tail-audit.bbLIeCwF/native-122-first-failure/check_prior_obstruction.py",
+      "increment-replay.txt": "/tmp/ch39-8453-evidence/sshx-r543-native-transition-and-tail-audit.bbLIeCwF/native-122-first-failure/increment-replay.txt",
+      "increment-ubsan-replay.txt": "/tmp/ch39-8453-evidence/sshx-r543-native-transition-and-tail-audit.bbLIeCwF/native-122-first-failure/increment-ubsan-replay.txt",
+      "prior-obstruction.json": "/tmp/ch39-8453-evidence/sshx-r543-native-transition-and-tail-audit.bbLIeCwF/native-122-first-failure/prior-obstruction.json"
+    },
+    "artifact_sha256": {
+      "predecessor-bound.md": "35a54796b90bee6118af5585a5f87b7da74783c064e360478d6cf10eff841df6",
+      "certify_centered.cpp": "46100b60e7b56e85a4ab3ad73df5e485c15e1d221813ab9e3518eca63f7a7194",
+      "centered_score.inc": "f82d72ca670849e91f397ece37793e2161eb592782b4f057fda6cf581888cdc4",
+      "interval_primitives.inc": "4a8a4aa73d9de5fddb864d15b6c9aa26a663d6d8c91f063db0f3b94bacd99c83",
+      "check_prior_obstruction.py": "56fc437205553fb3460641e2dc1e8b3456d834511a1f27335955eb289c6b0b3e",
+      "increment-replay.txt": "4e7dc3bc1805c73906b694d87d2d8cefc765b8247db9822af8a8e8f82cde58bb",
+      "increment-ubsan-replay.txt": "4e7dc3bc1805c73906b694d87d2d8cefc765b8247db9822af8a8e8f82cde58bb",
+      "prior-obstruction.json": "71f385e4aa7fa66c4e285f80ecbdcf7cc08ad86bf36b11c62872fd325cca87b8"
+    }
+  },
+  "log_ref": "/tmp/ch39-8453-evidence/sshx-r543-native-transition-and-tail-audit.bbLIeCwF/native-run-root/6b1f8a916588615607bd4ac4/attempt-1/worker.stdout.log"
+}

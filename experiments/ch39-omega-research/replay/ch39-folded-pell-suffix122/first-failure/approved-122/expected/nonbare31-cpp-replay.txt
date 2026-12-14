@@ -1,0 +1,1 @@
+nonbare 31 up to numerator 8192037 6034783 boxes, depth 48

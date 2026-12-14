@@ -1,0 +1,4 @@
+Certified retention target [20479/25000, 512/625]
+Empty prefix: 1 boxes, depth 0
+Ending 21: 1590897 boxes, depth 36
+Ending 31: 62523 boxes, depth 33

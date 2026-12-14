@@ -88,3 +88,5 @@ The expected SHA-256 of stdout is `7930b7bde9ef83bdb06c00e58e0900b4b8f2be092d62d
 [Ordered side-pair experiment](https://github.com/the-omega-institute/trureturing-experiments/pull/3799) · [Coefficient and chart step](https://github.com/the-omega-institute/trureturing/blob/8f0c38f4625661439dff61c924aad0a95b9e48e3/D5/S3/Quantum/AURICOmega/SheetBeat/PellRelativeMinusCap.lean) · [Native language and transport](../ch39-folded-pell-native-language.py)
 
 The [retention boundary certificate](boundary.md) extends the universal bound through `c=0.81916` and gives explicit relaxed-chart and native examples above the score cap.
+
+[First-failure bracket for finite rooted suffix 122](first-failure/README.md)
