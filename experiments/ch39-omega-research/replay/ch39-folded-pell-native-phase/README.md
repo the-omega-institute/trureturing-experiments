@@ -128,3 +128,13 @@ fine blocks tune the positive-reader witness to phase accuracy
 \(O(\eta^{20/3})\). The witness has length \(O(\eta^{-1})\) for every
 sufficiently small positive \(\eta\).
 [Proofs, independent audits and replay](twelfth-order/README.md)
+
+## Thirteenth-order deficit near full retention
+
+The signed and absolute finite-word infima extend to
+\(P_{12}(\eta)+(173804898101/34359738368)\eta^{13}+O(\eta^{40/3})\).
+The lower estimate is uniform over all finite words, and the R597 upper
+review verifies the positive-reader construction at every sufficiently
+small positive defect, including count switches and phase resets.
+The fixed-strength global crossing and finite attainment remain open.
+[Proof, both R597 reviews and replay](thirteenth-order/README.md)
