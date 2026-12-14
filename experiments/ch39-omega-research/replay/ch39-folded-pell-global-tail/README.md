@@ -89,6 +89,73 @@ The witness computation uses the archived weighted transfer bound and
 checks both rooted period loops. The program checks each regenerated row
 sequence and the final report hash before emitting the report.
 
+## R525 adaptive cover through depth 44
+
+```sh
+python3 -EBS experiments/ch39-omega-research/replay/ch39-folded-pell-global-tail/replay.py --adaptive
+```
+
+The full accepted depth-tail crossing lies in this strict open strength interval.
+
+```text
+(0.1871010966621635361442339354994812366283408444686970436993084599703193,
+ 0.187101096662163536144233935499481236628340844486726034276229843177192744057248)
+```
+
+Its width is strictly below `1.803e-47`. The model uses the fresh seed
+`wwᵀ/10` for `w = (2,1,1,-2)` on the definite sheet, the 64 native J.5
+addresses, common fixed retention `c = 1 - eta` per history, and pinching
+followed by trace-normalized squaring. The DFA starts at tag 0 and accepts
+0, 2, 4 and 10. The sheet-blind Bell readout is `ZZ + ZX + XZ - XX` and
+the squared comparison level is `196/25`. The strength is an external
+parameter of this protocol.
+
+The replay uses the proof dependencies below, the common guide optimizer
+window `[1.00125, 1.00193]`, log-score curvature at most `−3/10` in
+`log(R)` on `R ∈ [3/4, 4/3]`, and matched-strength log decay at most `−2/5`
+in `e = eta/(2−eta)` on the relevant band. The signed transverse rectangle is
+`[−1/4, 1/4] × [0, 137/10000] × [−137/10000, 137/10000]` and its graph
+slope caps are `(23/100, 9/500, 1/200)`. Terminal separation limits
+threshold-reaching profiles to the two reflected terminal classes. All-tag
+realization and closure supply the fixed-strength lower witness and the
+continuity and strict decrease of the full maximum near the crossing.
+
+At the lower pin the guide has 38 remote copies of `113223`, then `323`,
+then six further copies of `113223`, then `12312312132132`. The entry
+`1112` reaches tag 14, where `113223` is a loop. The edited suffix finishes
+at tag 10. The side-exchanged history enters tag 9 from `111` and finishes
+at tag 4. Subtracting the weighted transfer bound
+`5(5/8)^m(17/40)^n` for `m` side rows and `n` center rows gives a strict
+positive lower excess. The witness is the resulting backward tail profile
+with a periodic remote past and a finite edit.
+
+The mode rebuilds both earlier covers at their original precision and
+checks their report digests. It transports the strict complement of the
+33 surviving pairs from the refined pin. At the new lower pin it reuses
+the 708 R525 seat 3 rational trials, converting physical inlet ratios to
+the compensated inlet coordinate by multiplying by `c^n / (1−e)^m`.
+The existing guide, matched transfer and DFA traversal use a `10^-120`
+outward grid for this stage. Strict cuts and the frontier together partition
+all depth-44 prepends of the 33 inherited length-38 pairs. Every split
+checks all three prepends, both orientations and all eligible cut tags.
+
+| Depth | Pairs tested | Strict cuts | Pairs retained |
+| ---: | ---: | ---: | ---: |
+| 39 | 99 | 84 | 15 |
+| 40 | 45 | 27 | 18 |
+| 41 | 54 | 2 | 52 |
+| 42 | 156 | 92 | 64 |
+| 43 | 192 | 138 | 54 |
+| 44 | 162 | 73 | 89 |
+
+At the upper pin the inherited complement, adaptive cuts and depth-44
+frontier all have strict negative transported upper excess. At the crossing
+every maximum and every tie lies in the 89 surviving canonical/mirror
+pairs at tags 10 and 4. The identity of the maximizing itineraries and
+equality between the full tail crossing and the finite-word strict-excess
+supremum remain open. The finite-word ceilings use their own endpoints
+and replays. [R525 trial inputs](adaptive-inputs.json)
+
 ## Proof dependencies
 
 The arithmetic replay consumes the archived mathematical bounds for the
