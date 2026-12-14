@@ -329,6 +329,46 @@ assertions enabled.
 python3 -IBS ch39-folded-pell-native-phase/residual-optimizer/replay.py --receipt through-282
 ```
 
+## Rooted boundary through depth 284
+
+For the fixed definite-sheet seed `wwᵀ/10` with `w=(2,1,1,-2)`, reader
+`ZZ + ZX + XZ - XX`, 64 native gates and chronological row alphabet
+`123`, the two phase-correct 257-row endings give the following finite
+exclusions throughout the inherited closed strength band. Each row
+pinches, squares and normalizes by its positive trace. One retention
+`c=1−eta` is shared through the whole word. The root has tag 0 and chart
+`(3/4,0,0,0)`.
+
+| Depth | Physical ending heads | Correct / opposite tag | Row-3 count classes | Above both windows | Below both windows | Squared score upper bound | Gap to either window, lower bound |
+| ---: | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 283 | 232, 132 | 10 / 9 | 27 | 2,449,378,639,872 | 2,634,353,016,786 | 7.839134545531994496 | 0.022484721509744401 |
+| 284 | 131, 231 | 4 / 14 | 28 | 8,986,299,990,016 | 6,264,894,979,958 | 7.839956002662602998 | 0.039297716760496367 |
+
+The bounds round outward at 18 decimal places. The portable recurrence
+recomputes both strict ratio exclusions and the squared score comparison
+with `196/25` for all 20,334,926,626,632 words. At depth 283 both
+endings with nine row-3 prefix steps need score refinement. Split the
+terminal ratio into sixteen closed bins and perform two backward ratio
+and forward shape sweeps over the last twelve rows. The replay checks the
+word and native tag counts against the joint certificate and checks the
+strict results and coverage of the independent 156 and 162 subclasses.
+[Exact input pins](through-284-inputs.json)
+
+If the global crossing lies in the closed band, its full accepted
+fixed-strength depth-tail supremum is `196/25`, and the inherited
+matched cover and accepted-tail localization apply, the accumulated
+exclusions put any nonempty finite weak hit at depth 285 or deeper.
+The global crossing, finite attainment and strict finite excess at the
+crossing remain open. The empty word attains absolute score `14/5`
+throughout the band.
+
+From the root of the extracted replay ZIP, run with Python 3.10 or later
+and assertions enabled.
+
+```bash
+python3 -IBS ch39-folded-pell-native-phase/residual-optimizer/replay.py --receipt through-284
+```
+
 ## Replay
 
 Use Python 3.10 or later with assertions enabled and Git with the blobs at the pinned commit `ee58c7288d659e0cab908bf3742f634d098b9837` available locally. Run in Bash from the experiments repository root.
