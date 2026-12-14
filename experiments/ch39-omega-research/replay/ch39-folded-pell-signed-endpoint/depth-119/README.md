@@ -128,3 +128,51 @@ hypotheses, every accepted depth-126 word satisfies a strict squared Bell
 bound below 196/25 at the crossing.
 
 Run the same replay with `--depth 126`. The output SHA-256 is `a048f69d2a043b7e5ee5a8c920031a6beb289c156048f86c8f77e54054fdcebc`.
+
+## Depth 127
+
+Under the inherited fixed-strength, matching, invariant-box and accepted-tail
+realization premises, every accepted root-0 word of exactly 127 rows has
+squared Bell score strictly below `196/25` at the crossing. The first 53 rows
+reach the odd tags. The 58 canonical suffixes reach accepting tag 10 and their
+exchanges reach rejecting tag 9. The same three-row context recurrence checks
+all 79,866 frontier intervals, representing 1,124,228,248,725,441,154,014,209,934
+accepted joins. The closed window overlaps 1,566 classes, representing
+125,609,517,437,690,499,553,034,240 joins with 43 center rows each.
+
+The replay sends those classes to the signed verifier. It regenerates the
+direct and rebased comparisons against the admitted profile `E`, which
+exclude 29 suffixes. The remaining classes use the admitted matched guide
+with root entry `32`, loop tag 8 and ending tag 10. The verifier checks a
+terminal-ratio straddle over the closed strength bracket and adds the
+weighted finite-guide transfer to each score interval. Backward ratio and
+forward transverse intersections can exclude an inlet. Otherwise, backward
+elimination of the ratio difference at the common terminal ratio gives an
+upper bound on the score difference. At each split, prepending one row
+partitions the remaining joins and the verifier checks their multiplicities.
+
+The resulting tree has 191 nodes with 54 splits, 126 strict score leaves
+and 11 inlet-ratio leaves. The weakest score upper including the transfer is
+`-61736496790756490789709490170565743999655086 / 10^160`. A second backward
+secant gives `-61875022956668077616183955603621420242873468 / 10^160` at the
+same leaf. The total residual is zero.
+
+Generate the same three reports as above and run from the repository root.
+
+```sh
+python3 -IBS "$signed/depth-119/replay.py" --depth 127 three-pair.json tight-gap.json adaptive.json > depth-127.json
+printf '%s\n' '9c1427da5702ae6f3a4e4d14c2077d476db56900ee0be74c48e5927959e67a5e  depth-127.json' | sha256sum -c
+```
+
+The three generated reports use the existing [input pins](inputs.json).
+The verifier also checks the SHA-256 of each source below before use.
+
+| Input | Provenance | SHA-256 |
+| --- | --- | --- |
+| [Finite-100 report](../depth-110-capacity/input/inputs/finite-100-3795.json) | Landed `#3795` receipt already used by the depth-110 capacity verifier | `c5ae40b10c05ba2fe653cc29234240148939feee8c7eca0f6c9b8e591d847d09` |
+| [R544 secant supplier](depth127-inputs/r544-secant.py) | Original `portable-L-tail-proof-audit/independent.py` bytes | `8a43dc3181e6acef9aa0bef41b31829c3e6b545e5746746749edbdb189a71588` |
+| [R552 receipt](depth127-inputs/r552-receipt.json) | Original `depth127-evidence.json` bytes used by the R556 replay | `34eb9da596b946d7d8eb213e3a06393075fdc2579aba3700c196f0acf7fe2f6f` |
+
+The pre-port ratio-only replay fails at the first closed overlap.
+The depth-127 replay requires the signed sweep to account for every
+overlapping join before it emits a successful receipt.
