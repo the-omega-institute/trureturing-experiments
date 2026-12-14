@@ -1,0 +1,3 @@
+Primary depth 128, original reference 124, and the three-row replay matched original stdout byte for byte.
+All 58 per-suffix counts agree. All 81,432 context classes are strictly separated.
+Copied trial inputs pass SHA-256. Each capture exited 0 with empty stderr.

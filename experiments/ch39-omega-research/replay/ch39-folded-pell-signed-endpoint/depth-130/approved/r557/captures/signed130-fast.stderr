@@ -1,0 +1,16 @@
+20 79 27 {'signed': 14, 'split': 6}
+40 85 31 {'signed': 26, 'split': 14}
+60 91 38 {'signed': 37, 'split': 23}
+80 97 45 {'signed': 48, 'split': 32}
+100 105 52 {'signed': 59, 'split': 41}
+120 110 56 {'signed': 71, 'split': 49}
+140 116 66 {'signed': 81, 'split': 59}
+160 123 70 {'signed': 92, 'split': 67, 'inlet': 1}
+180 123 68 {'signed': 99, 'split': 73, 'inlet': 8}
+200 114 60 {'signed': 114, 'split': 77, 'inlet': 9}
+220 104 49 {'signed': 131, 'split': 80, 'inlet': 9}
+240 99 44 {'signed': 146, 'split': 85, 'inlet': 9}
+260 94 39 {'signed': 161, 'split': 90, 'inlet': 9}
+280 83 28 {'signed': 178, 'split': 93, 'inlet': 9}
+300 74 17 {'signed': 195, 'split': 96, 'inlet': 9}
+320 74 3 {'signed': 213, 'split': 98, 'inlet': 9}

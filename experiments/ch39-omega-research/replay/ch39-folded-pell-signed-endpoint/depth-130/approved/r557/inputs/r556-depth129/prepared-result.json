@@ -1,0 +1,175 @@
+{
+  "conclusion": {
+    "accepted_frontier_census": {
+      "closed_overlap": 0,
+      "joins": "10118054238528970386127889406",
+      "strictly_above": "5309268901795948608960331776",
+      "strictly_below": "4808785336733021777167557630",
+      "suffix_pairs": 58
+    },
+    "artifact_sha256": {
+      "capture_checker": "267b2a6823fda20e114700f3408fe150d489f7800aa3cd05fb25ea02372577aa",
+      "original_endpoint_receipt": "7c8937dc2f3df2acef8ea6678dc950e057eed5ab77b8e56a883899f738d35d27",
+      "original_endpoint_source": "76d89ef6b0e43da95f2645333f15147f43fc2511abbeb2373b2ff1ee6d526f48",
+      "portable_checker": "9dcb3d6a0f18fb990b3dc01fd28d6959d16c23d4edc052f2658b3b7bbd63e48e",
+      "prior_r555_exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "prior_r555_proof": "11eca6bf066c9b847e7b5cc4e1f68565a8baf84a9f7a2ae11e5a14d2f0c294fb",
+      "prior_r555_stdout": "79ce84480a8dbe55bb1435784dadcb787d8bc472f76c349ba61c9663ac40c377",
+      "proof": "a02dc197689923e49fda83485591b57ab5d6447450b9997ff429eded8784dcb0",
+      "sha256_manifest": "3568a5dcecdb63057e601479d31670e4d7c6af4591dd4eb84a44293d6392ed2e"
+    },
+    "artifacts": {
+      "capture_checker": "/tmp/ch39-8453-evidence/sshx-r556-spectral-and-freeze.BZSGvy5r/next-native-strict-endpoint-depth129/verify_captures.sh",
+      "original_endpoint_receipt": "/tmp/ch39-8453-evidence/sshx-r556-spectral-and-freeze.BZSGvy5r/next-native-strict-endpoint-depth129/inputs/original-endpoint/endpoint-data.json",
+      "original_endpoint_source": "/tmp/ch39-8453-evidence/sshx-r556-spectral-and-freeze.BZSGvy5r/next-native-strict-endpoint-depth129/inputs/original-endpoint/replay_endpoint.py",
+      "portable_checker": "/tmp/ch39-8453-evidence/sshx-r556-spectral-and-freeze.BZSGvy5r/next-native-strict-endpoint-depth129/verify_depth129.py",
+      "prior_r555_exit": "/tmp/ch39-8453-evidence/sshx-r556-spectral-and-freeze.BZSGvy5r/next-native-strict-endpoint-depth129/inputs/r555-depth128/depth128.exit",
+      "prior_r555_proof": "/tmp/ch39-8453-evidence/sshx-r556-spectral-and-freeze.BZSGvy5r/next-native-strict-endpoint-depth129/inputs/r555-depth128/PROOF.md",
+      "prior_r555_stdout": "/tmp/ch39-8453-evidence/sshx-r556-spectral-and-freeze.BZSGvy5r/next-native-strict-endpoint-depth129/inputs/r555-depth128/depth128.stdout",
+      "proof": "/tmp/ch39-8453-evidence/sshx-r556-spectral-and-freeze.BZSGvy5r/next-native-strict-endpoint-depth129/PROOF.md",
+      "sha256_manifest": "/tmp/ch39-8453-evidence/sshx-r556-spectral-and-freeze.BZSGvy5r/next-native-strict-endpoint-depth129/SHA256SUMS"
+    },
+    "candidate_disposition": {
+      "interpretation": "An interval overlap or a positive signed upper alone would retain a candidate. Both exact depth-129 screens separate all classes from the necessary closed window.",
+      "strict_counterexamples": 0,
+      "ties": 0,
+      "unmatched_terminal_ratio_candidates": 0
+    },
+    "captures": {
+      "depth129": {
+        "exit_code": 0,
+        "paths": {
+          "exit": "/tmp/ch39-8453-evidence/sshx-r556-spectral-and-freeze.BZSGvy5r/next-native-strict-endpoint-depth129/captures/depth129.exit",
+          "stderr": "/tmp/ch39-8453-evidence/sshx-r556-spectral-and-freeze.BZSGvy5r/next-native-strict-endpoint-depth129/captures/depth129.stderr",
+          "stdout": "/tmp/ch39-8453-evidence/sshx-r556-spectral-and-freeze.BZSGvy5r/next-native-strict-endpoint-depth129/captures/depth129.stdout"
+        },
+        "sha256": {
+          "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "bdb0cfd6428b984d212bc97c9195f25eb268cf8b00727f29beca91f959320eff"
+        }
+      },
+      "initial": {
+        "exit_code": 0,
+        "paths": {
+          "exit": "/tmp/ch39-8453-evidence/sshx-r556-spectral-and-freeze.BZSGvy5r/next-native-strict-endpoint-depth129/captures/initial.exit",
+          "stderr": "/tmp/ch39-8453-evidence/sshx-r556-spectral-and-freeze.BZSGvy5r/next-native-strict-endpoint-depth129/captures/initial.stderr",
+          "stdout": "/tmp/ch39-8453-evidence/sshx-r556-spectral-and-freeze.BZSGvy5r/next-native-strict-endpoint-depth129/captures/initial.stdout"
+        },
+        "sha256": {
+          "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "007f1e38ca49bf218acc8a601bda1e373b1ee7a174212628e392f290d6860908"
+        }
+      },
+      "original-endpoint": {
+        "exit_code": 0,
+        "paths": {
+          "exit": "/tmp/ch39-8453-evidence/sshx-r556-spectral-and-freeze.BZSGvy5r/next-native-strict-endpoint-depth129/captures/original-endpoint.exit",
+          "stderr": "/tmp/ch39-8453-evidence/sshx-r556-spectral-and-freeze.BZSGvy5r/next-native-strict-endpoint-depth129/captures/original-endpoint.stderr",
+          "stdout": "/tmp/ch39-8453-evidence/sshx-r556-spectral-and-freeze.BZSGvy5r/next-native-strict-endpoint-depth129/captures/original-endpoint.stdout"
+        },
+        "sha256": {
+          "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "7c8937dc2f3df2acef8ea6678dc950e057eed5ab77b8e56a883899f738d35d27"
+        }
+      },
+      "r555-verification": {
+        "exit_code": 0,
+        "paths": {
+          "exit": "/tmp/ch39-8453-evidence/sshx-r556-spectral-and-freeze.BZSGvy5r/next-native-strict-endpoint-depth129/captures/r555-verification.exit",
+          "stderr": "/tmp/ch39-8453-evidence/sshx-r556-spectral-and-freeze.BZSGvy5r/next-native-strict-endpoint-depth129/captures/r555-verification.stderr",
+          "stdout": "/tmp/ch39-8453-evidence/sshx-r556-spectral-and-freeze.BZSGvy5r/next-native-strict-endpoint-depth129/captures/r555-verification.stdout"
+        },
+        "sha256": {
+          "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "921dee0ae24e813d1e738befdacfb82ab47c327ac4d4608253f43592568db7b7"
+        }
+      },
+      "verification": {
+        "exit_code": 0,
+        "paths": {
+          "exit": "/tmp/ch39-8453-evidence/sshx-r556-spectral-and-freeze.BZSGvy5r/next-native-strict-endpoint-depth129/captures/verification.exit",
+          "stderr": "/tmp/ch39-8453-evidence/sshx-r556-spectral-and-freeze.BZSGvy5r/next-native-strict-endpoint-depth129/captures/verification.stderr",
+          "stdout": "/tmp/ch39-8453-evidence/sshx-r556-spectral-and-freeze.BZSGvy5r/next-native-strict-endpoint-depth129/captures/verification.stdout"
+        },
+        "sha256": {
+          "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "7d06f0dd60a7fa95045f111096dbd0223169ff51f6897b426978097dee355c1e"
+        }
+      }
+    },
+    "center_count_certificate": {
+      "at_least_44_gap_below_numerator": "8331908124619721990981069633884469022",
+      "at_least_44_upper_numerator": "332480146572007212428710178870717152530",
+      "at_most_43_gap_above_numerator": "17310965249636019475373695010965755864",
+      "at_most_43_lower_numerator": "358123019946262953895064943578644872500",
+      "range_applies_to_all_row_words": true,
+      "scope": "Uniform over the whole closed strength bracket. Both bounds use denominator 2^128."
+    },
+    "claim": "At the archived full accepted fixed-strength depth-tail crossing tau, every accepted native root-0 word of exactly 129 chronological rows has squared Bell score strictly below 196/25.",
+    "closed_ratio_window": {
+      "denominator": "340282366920938463463374607431768211456",
+      "numerators": [
+        "340812054696626934419691248504601621552",
+        "340812054696626934419691248567679116636"
+      ]
+    },
+    "inherited_input": "The depth-independent R555 inclusive localization for H_w(tau) >= 196/25 supplies J+ and the 58 length-74 pairs over the unchanged exact strength bracket.",
+    "model": {
+      "chart_inlet": [
+        "3/4",
+        "0",
+        "0",
+        "0"
+      ],
+      "eta_closed": [
+        "1871010966621635361442339354994812366283408444686970436993084599703193/10000000000000000000000000000000000000000000000000000000000000000000000",
+        "5846909270692610504507310484358788644635651390210188571132182599287273251789/31250000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "geometry": "All 64 native J.5 addresses with chronological pinching and trace-normalized squaring",
+      "readout": "Fixed sheet-blind ZZ+ZX+XZ-XX",
+      "retention": "One c=1-eta fixed across the full word",
+      "seed": "qq^T/10 with q=(2,1,1,-2)"
+    },
+    "native_depth": 129,
+    "native_parity": {
+      "canonical_accepting_tag": 10,
+      "canonical_ending": "132",
+      "exchanged_ending": "231",
+      "exchanged_rejecting_tag": 9,
+      "prefix_tag_counts": {
+        "1": "330263972673836410",
+        "10": "58149736660766488010232491",
+        "11": "330263972673836355",
+        "12": "330263972673836355",
+        "13": "12009599006321322",
+        "2": "12009599006321323",
+        "3": "12009599006321323",
+        "9": "116299473321532976020464928"
+      },
+      "root": 0,
+      "split_row": 55,
+      "tag_actions_checked": 1856
+    },
+    "original_endpoint_replay": {
+      "class_intervals": 82998,
+      "classes_by_position": {
+        "above": 28188,
+        "below": 54810
+      },
+      "depth123_control_matches_archive": true,
+      "direct_minimum_gap_numerator": "24896184868223182510926397632283000169",
+      "grouped_minimum_gap_numerator": "24896184868223182510926397632283000193",
+      "overlap_classes": 0,
+      "per_suffix_agreement": true
+    },
+    "status": "exact_closed_tie_exclusion",
+    "threshold": "196/25",
+    "verdict": "propose"
+  },
+  "log_ref": "/tmp/ch39-8453-evidence/sshx-r556-spectral-and-freeze.BZSGvy5r/native-run-root/6b1fc4cc2bab24e0b4229940/attempt-1/worker.stdout.log"
+}
