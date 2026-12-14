@@ -1,0 +1,425 @@
+{
+  "retention_closed": [
+    "25403090729307389495492689515641211355364348609789811428867817400712726748211/31250000000000000000000000000000000000000000000000000000000000000000000000000",
+    "8128989033378364638557660645005187633716591555313029563006915400296807/10000000000000000000000000000000000000000000000000000000000000000000000"
+  ],
+  "height_cap_inclusive": 10000000000000000,
+  "basis_coordinates_absolute_bounds": [
+    10,
+    7,
+    3
+  ],
+  "pinned_model_sha256": "1e1b64fafb081f4f6103dc4b7107d801987ef81877e1703ca4e1f0e618636ad5",
+  "pinned_lean_sources_sha256": {
+    "Klein64NineMatrixSquare": "5f36daf71d2d4159c4a7863e8293ce9ccf014599f52e733def01335cb22fc2f7",
+    "PellLaboratoryTransport": "a01b66efa2f8783028c3b0ca0effd49867dccd6ad0613a941d1869f883ed26ad",
+    "PellLaboratoryBellGap": "bed89069622733e783a577c1059476e9088f1b3fec96009a71393d1dccc8f6dc"
+  },
+  "signed_valuation_closures": {
+    "3": {
+      "modulus": 27,
+      "states": 23,
+      "signed_maxima": [
+        2,
+        2
+      ]
+    },
+    "7": {
+      "modulus": 49,
+      "states": 109,
+      "signed_maxima": [
+        1,
+        1
+      ]
+    },
+    "19": {
+      "modulus": 361,
+      "states": 163,
+      "signed_maxima": [
+        1,
+        1
+      ]
+    }
+  },
+  "uniform_prime_checks": {
+    "5": "fourth powers",
+    "31": "fourth powers",
+    "79": "fourth powers",
+    "239": "full squaring orbits",
+    "419": "full squaring orbits",
+    "773": "fourth powers",
+    "4831": "full squaring orbits",
+    "6911": "fourth powers",
+    "9835393": "subgroup membership",
+    "329146109": "fourth powers",
+    "692951621": "fourth powers",
+    "1321457251": "fourth powers",
+    "153671991206141": "projection to order five"
+  },
+  "candidates": [
+    {
+      "height": 1900490579439453,
+      "coefficients": [
+        1096110447654234,
+        1446890528507977,
+        -1900490579439453
+      ],
+      "basis_coordinates": [
+        -1,
+        0,
+        0
+      ],
+      "valuation_exclusions": [
+        {
+          "prime": 3,
+          "constant_valuation": 3
+        }
+      ],
+      "uniform_excluding_primes": [],
+      "conjugate_excluded": false
+    },
+    {
+      "height": 5146278633760391,
+      "coefficients": [
+        5146278633760391,
+        1789651563812909,
+        -4855490526846749
+      ],
+      "basis_coordinates": [
+        -1,
+        -1,
+        1
+      ],
+      "valuation_exclusions": [],
+      "uniform_excluding_primes": [
+        692951621
+      ],
+      "conjugate_excluded": false
+    },
+    {
+      "height": 5207202704835759,
+      "coefficients": [
+        718027166857963,
+        5207202704835759,
+        -4707405042424610
+      ],
+      "basis_coordinates": [
+        -2,
+        -1,
+        0
+      ],
+      "valuation_exclusions": [],
+      "uniform_excluding_primes": [
+        5
+      ],
+      "conjugate_excluded": false
+    },
+    {
+      "height": 5524361914556662,
+      "coefficients": [
+        5524361914556662,
+        -1970660612514873,
+        -2048576063861592
+      ],
+      "basis_coordinates": [
+        0,
+        0,
+        1
+      ],
+      "valuation_exclusions": [],
+      "uniform_excluding_primes": [
+        6911
+      ],
+      "conjugate_excluded": false
+    },
+    {
+      "height": 5902445195352933,
+      "coefficients": [
+        5902445195352933,
+        -5730972788842655,
+        758338399123565
+      ],
+      "basis_coordinates": [
+        1,
+        1,
+        1
+      ],
+      "valuation_exclusions": [],
+      "uniform_excluding_primes": [
+        5
+      ],
+      "conjugate_excluded": true
+    },
+    {
+      "height": 6620472362210896,
+      "coefficients": [
+        6620472362210896,
+        -523770084006896,
+        -3949066643301045
+      ],
+      "basis_coordinates": [
+        -1,
+        0,
+        1
+      ],
+      "valuation_exclusions": [],
+      "uniform_excluding_primes": [
+        5
+      ],
+      "conjugate_excluded": false
+    },
+    {
+      "height": 6654093233343736,
+      "coefficients": [
+        1814137614512197,
+        6654093233343736,
+        -6607895621864063
+      ],
+      "basis_coordinates": [
+        -3,
+        -1,
+        0
+      ],
+      "valuation_exclusions": [],
+      "uniform_excluding_primes": [
+        153671991206141
+      ],
+      "conjugate_excluded": false
+    },
+    {
+      "height": 6755981106286202,
+      "coefficients": [
+        6242389081414625,
+        3236542092320886,
+        -6755981106286202
+      ],
+      "basis_coordinates": [
+        -2,
+        -1,
+        1
+      ],
+      "valuation_exclusions": [],
+      "uniform_excluding_primes": [
+        79
+      ],
+      "conjugate_excluded": false
+    },
+    {
+      "height": 6998555643007167,
+      "coefficients": [
+        6998555643007167,
+        -4284082260334678,
+        -1142152180315888
+      ],
+      "basis_coordinates": [
+        0,
+        1,
+        1
+      ],
+      "valuation_exclusions": [
+        {
+          "prime": 7,
+          "constant_valuation": 2
+        }
+      ],
+      "uniform_excluding_primes": [],
+      "conjugate_excluded": true
+    },
+    {
+      "height": 7716582809865130,
+      "coefficients": [
+        7716582809865130,
+        923120444501081,
+        -5849557222740498
+      ],
+      "basis_coordinates": [
+        -2,
+        0,
+        1
+      ],
+      "valuation_exclusions": [],
+      "uniform_excluding_primes": [
+        239
+      ],
+      "conjugate_excluded": false
+    },
+    {
+      "height": 8094666090661401,
+      "coefficients": [
+        8094666090661401,
+        -2837191731826701,
+        -3042642759755341
+      ],
+      "basis_coordinates": [
+        -1,
+        1,
+        1
+      ],
+      "valuation_exclusions": [],
+      "uniform_excluding_primes": [
+        329146109
+      ],
+      "conjugate_excluded": false
+    },
+    {
+      "height": 8508386201303516,
+      "coefficients": [
+        2910248062166431,
+        8100983761851713,
+        -8508386201303516
+      ],
+      "basis_coordinates": [
+        -4,
+        -1,
+        0
+      ],
+      "valuation_exclusions": [],
+      "uniform_excluding_primes": [
+        773
+      ],
+      "conjugate_excluded": false
+    },
+    {
+      "height": 8624753845858609,
+      "coefficients": [
+        3710224300044465,
+        -8624753845858609,
+        4559319558002471
+      ],
+      "basis_coordinates": [
+        3,
+        1,
+        1
+      ],
+      "valuation_exclusions": [],
+      "uniform_excluding_primes": [
+        1321457251
+      ],
+      "conjugate_excluded": false
+    },
+    {
+      "height": 8656471685725655,
+      "coefficients": [
+        7338499529068859,
+        4683432620828863,
+        -8656471685725655
+      ],
+      "basis_coordinates": [
+        -3,
+        -1,
+        1
+      ],
+      "valuation_exclusions": [],
+      "uniform_excluding_primes": [
+        5
+      ],
+      "conjugate_excluded": false
+    },
+    {
+      "height": 8812693257519364,
+      "coefficients": [
+        8812693257519364,
+        2370010973009058,
+        -7750047802179951
+      ],
+      "basis_coordinates": [
+        -3,
+        0,
+        1
+      ],
+      "valuation_exclusions": [],
+      "uniform_excluding_primes": [
+        9835393
+      ],
+      "conjugate_excluded": false
+    },
+    {
+      "height": 9190776538315635,
+      "coefficients": [
+        9190776538315635,
+        -1390301203318724,
+        -4943133339194794
+      ],
+      "basis_coordinates": [
+        -2,
+        1,
+        1
+      ],
+      "valuation_exclusions": [],
+      "uniform_excluding_primes": [
+        31
+      ],
+      "conjugate_excluded": false
+    },
+    {
+      "height": 9562895569271359,
+      "coefficients": [
+        5864305800618354,
+        6996854268648668,
+        -9562895569271359
+      ],
+      "basis_coordinates": [
+        -3,
+        -2,
+        1
+      ],
+      "valuation_exclusions": [],
+      "uniform_excluding_primes": [
+        773
+      ],
+      "conjugate_excluded": false
+    },
+    {
+      "height": 9574530100662819,
+      "coefficients": [
+        9574530100662819,
+        -1627899577209941,
+        -5003576011268888
+      ],
+      "basis_coordinates": [
+        0,
+        -1,
+        2
+      ],
+      "valuation_exclusions": [],
+      "uniform_excluding_primes": [
+        4831
+      ],
+      "conjugate_excluded": false
+    },
+    {
+      "height": 9908803705173598,
+      "coefficients": [
+        9908803705173598,
+        3816901501517035,
+        -9650538381619404
+      ],
+      "basis_coordinates": [
+        -4,
+        0,
+        1
+      ],
+      "valuation_exclusions": [],
+      "uniform_excluding_primes": [
+        419
+      ],
+      "conjugate_excluded": false
+    },
+    {
+      "height": 9952613381459090,
+      "coefficients": [
+        9952613381459090,
+        -5388211753537723,
+        -2196661548283731
+      ],
+      "basis_coordinates": [
+        1,
+        0,
+        2
+      ],
+      "valuation_exclusions": [],
+      "uniform_excluding_primes": [],
+      "conjugate_excluded": true
+    }
+  ]
+}
