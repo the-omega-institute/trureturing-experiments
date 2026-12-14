@@ -1,0 +1,23 @@
+{
+  "gap81_evidence_sha256": "839827be782fb9acca00b8fcda316b52470c9fee778b5cf10eccbbb721eba23c",
+  "sign_census_supplier_landing": "5c23001785120f54a08e19c32180ecbc2b232aeb",
+  "suppliers": {
+    "../../ch39-folded-pell-global-tail/interval_guide.py": {
+      "local_sha256": "1540bf02e492ff2891c5358b995bc21b76b5722bb746de943263193a74cb7c5d"
+    },
+    "../../ch39-folded-pell-native-language.py": {
+      "local_sha256": "f74f6971d261039df55f2c9f084964942fa3ee4aa513306ef15f9c60631d3f08"
+    },
+    "../native_census.py": {
+      "local_sha256": "c420204800002d9f220ce73ee2891b7df5acb06a77a7d0908694266bb7d65680"
+    },
+    "../signed_budget.py": {
+      "local_sha256": "1d95208e0cdf1b2bc7c0696d2f7b6f4a114b0604b554953e64adf18ca6104521"
+    },
+    "../three_pair_gap.py": {
+      "local_sha256": "526a53614cb07c65ad4a1743f91259339498ed3099754228db70c9c5e8cc2715"
+    }
+  },
+  "three_pair_supplier_landing": "9b0aab48bb5fb7519ddbe2e4e5d9e17ef72e7c48",
+  "tight_gap_supplier_landing": "3703242d7c7615bffbb90c96483311d8b7e7e1b6"
+}
