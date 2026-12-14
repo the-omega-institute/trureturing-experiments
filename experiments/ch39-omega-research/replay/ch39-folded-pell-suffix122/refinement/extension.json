@@ -1,0 +1,27 @@
+{
+  "covers": [
+    {
+      "grid_bits": 61,
+      "lower_numerator": "819203874918221100",
+      "upper_numerator": "819203874918221200",
+      "retention_denominator": 1000000000000000000,
+      "stdout_sha256": "207f3a7d1ec52a1efce54c80c43c86cc8edec0b5f2b911a7365e89d8f019c4d5"
+    },
+    {
+      "grid_bits": 61,
+      "lower_numerator": "819203874918221200",
+      "upper_numerator": "819203874918221250",
+      "retention_denominator": 1000000000000000000,
+      "stdout_sha256": "11b84de3685712fb8d840403ea727a24ecd990dcc4b82756e5b384c9e8801a84"
+    }
+  ],
+  "first_failure_bracket": [
+    "0.819203874918221250",
+    "0.8192038749182213398"
+  ],
+  "bracket_width": "0.0000000000000000898",
+  "sources_sha256": {
+    "cover.cpp": "53f1b9753745385fbfac15f8747ec463998fc444a7338173b0b4f21f6ff61657",
+    "joint.inc": "4bd35c95fbaf27ec4391a939e04711bc8a02e0b5644890171aaa2cd82429fe8d"
+  }
+}

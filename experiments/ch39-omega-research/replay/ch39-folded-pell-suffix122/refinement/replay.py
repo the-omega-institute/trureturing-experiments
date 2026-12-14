@@ -12,6 +12,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 import native_audit
+from extend_cover import write_extended_cover
 
 HERE = Path(__file__).resolve().parent
 SUFFIX_DIR = HERE.parent
@@ -153,26 +154,29 @@ def check_report(output, band):
     return reports
 
 
+def check_cover_bands(compiler, bands, configs, source_dir, work, env):
+    for mode, options in (("ordinary", ()), ("UBSan", UBSAN)):
+        for bits, (source, definitions) in configs.items():
+            binary = work / f"{mode}-{bits}"
+            subprocess.run([compiler, *FLAGS, *options, *definitions,
+                            str(source_dir / source), "-o", str(binary)], check=True, env=env)
+            for band in bands:
+                if band["grid_bits"] == bits:
+                    lo, hi = band["lower_numerator"], band["upper_numerator"]
+                    output = subprocess.check_output([str(binary), lo, hi])
+                    stats = check_report(output, band)
+                    boxes = sum(branch["boxes"] for branch in stats.values())
+                    depth = max(branch["depth"] for branch in stats.values())
+                    print(f"{mode} 2^{bits} [{lo}, {hi}]/{band['retention_denominator']} "
+                          f"matches {band['stdout_sha256']} ({boxes} boxes, depth {depth}).",
+                          flush=True)
+
+
 def check_covers(compiler, certificate):
-    bands = certificate["covers"]
     with TemporaryDirectory(prefix="rooted-122-", dir=Path.cwd()) as directory:
         work = Path(directory)
         env = dict(os.environ, TMPDIR=directory)
-        for mode, options in (("ordinary", ()), ("UBSan", UBSAN)):
-            for bits, (source, definitions) in CONFIGS.items():
-                binary = work / f"{mode}-{bits}"
-                subprocess.run([compiler, *FLAGS, *options, *definitions,
-                                str(HERE / source), "-o", str(binary)], check=True, env=env)
-                for band in bands:
-                    if band["grid_bits"] == bits:
-                        lo, hi = band["lower_numerator"], band["upper_numerator"]
-                        output = subprocess.check_output([str(binary), lo, hi])
-                        stats = check_report(output, band)
-                        boxes = sum(branch["boxes"] for branch in stats.values())
-                        depth = max(branch["depth"] for branch in stats.values())
-                        print(f"{mode} 2^{bits} [{lo}, {hi}]/{band['retention_denominator']} "
-                              f"matches {band['stdout_sha256']} ({boxes} boxes, depth {depth}).",
-                              flush=True)
+        check_cover_bands(compiler, certificate["covers"], CONFIGS, HERE, work, env)
 
         # Regenerate the alternative quotient implementation in the temporary directory.
         for name in ("cover.cpp", "joint.inc"):
@@ -181,7 +185,7 @@ def check_covers(compiler, certificate):
         binary = work / "instrumented"
         subprocess.run([compiler, *FLAGS, *UBSAN, *CONFIGS[60][1],
                         str(work / "instrumented.cpp"), "-o", str(binary)], check=True, env=env)
-        final = bands[-1]
+        final = certificate["covers"][-1]
         audited = subprocess.run([str(binary), final["lower_numerator"], final["upper_numerator"]],
                                  capture_output=True, check=True)
         critical = check_report(audited.stdout, final)["tag8_from3_via0"]
@@ -195,6 +199,38 @@ def check_covers(compiler, certificate):
         print(audited.stderr.decode("ascii"), end="", flush=True)
 
 
+def check_extended_endpoint(compiler, certificate):
+    extension = json.loads((HERE / "extension.json").read_bytes())
+    lower, upper = extension["first_failure_bracket"]
+    landed_lower, landed_upper = certificate["first_failure_bracket"]
+    assert upper == landed_upper
+    join = Fraction(landed_lower)
+    for band in extension["covers"]:
+        assert band["grid_bits"] == 61
+        lo, hi = band_bounds(band)
+        assert lo == join < hi
+        join = hi
+    assert join == Fraction(lower) < Fraction(upper)
+    assert Fraction(upper) - join == Fraction(extension["bracket_width"])
+
+    with TemporaryDirectory(prefix="rooted-122-extension-", dir=Path.cwd()) as directory:
+        work = Path(directory)
+        write_extended_cover(HERE, work)
+        for name, digest in extension["sources_sha256"].items():
+            assert sha256((work / name).read_bytes()).hexdigest() == digest, name
+        configs = {61: ("cover.cpp", ("-DGRID_BITS=61", "-DTAIL_HORIZON=19"))}
+        check_cover_bands(compiler, extension["covers"], configs, work, work,
+                          dict(os.environ, TMPDIR=directory))
+
+    print(f"Extended strict rooted safety on [{certificate['baseline']['closed_band'][0]}, {lower}].")
+    print(f"Extended first-failure infimum in [{lower}, {upper}], width {extension['bracket_width']}.")
+
+
+def band_bounds(band):
+    return tuple(Fraction(int(band[key]), band["retention_denominator"])
+                 for key in ("lower_numerator", "upper_numerator"))
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Run with Python assertions enabled.")
@@ -202,14 +238,15 @@ def main():
     parser.add_argument("--cxx", default="g++", help="C++ compiler executable (default: g++)")
     parser.add_argument("--baseline-receipt", type=Path,
                         help="verify an existing exact baseline stdout instead of rerunning it")
+    parser.add_argument("--extend-lower-endpoint", action="store_true",
+                        help="also verify the two closed bands beyond the landed lower endpoint")
     args = parser.parse_args()
     certificate = json.loads((HERE / "certificate.json").read_bytes())
     verify_sources(certificate)
     low, high = certificate["first_failure_bracket"]
     start, join = map(Fraction, certificate["baseline"]["closed_band"])
     for band in certificate["covers"]:
-        lo, hi = (Fraction(int(band[key]), band["retention_denominator"])
-                  for key in ("lower_numerator", "upper_numerator"))
+        lo, hi = band_bounds(band)
         assert lo == join < hi
         join = hi
     assert join == Fraction(low)
@@ -219,6 +256,8 @@ def main():
     check_baseline(certificate["baseline"], args.baseline_receipt)
     print(f"Strict rooted safety on [{certificate['baseline']['closed_band'][0]}, {low}].")
     print(f"First-failure infimum in [{low}, {high}], width {certificate['bracket_width']}.")
+    if args.extend_lower_endpoint:
+        check_extended_endpoint(args.cxx, certificate)
 
 
 if __name__ == "__main__":
