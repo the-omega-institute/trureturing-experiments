@@ -285,6 +285,50 @@ assertions enabled.
 python3 -IBS ch39-folded-pell-native-phase/residual-optimizer/replay.py --receipt through-280
 ```
 
+## Rooted boundary through depth 282
+
+The fixed seed is \(ww^{\mathsf T}/10\) for \(w=(2,1,1,-2)\), with native root
+tag 0 and root chart \((3/4,0,0,0)\). Each row from `123` pinches, squares
+and normalizes by the trace. Each chronological word uses one retention
+\(c=1-\eta\) and the sheet-blind reader `ZZ + ZX + XZ - XX`. In the inherited
+closed strength band, both phase-correct 257-row endings yield the
+following strict exclusions. The score bounds are rounded up and the
+lower bounds on the gaps to either closed ratio window are rounded down
+at 18 decimal places.
+
+| Depth | Physical ending heads | Terminal tag | Prefix row-3 classes | Covered words | Squared score upper bound | Gap to either window |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 281 | 232, 132 | 10 | 25 | 564,859,072,962 | 7.838809497097585845 | 0.031121281618628861 |
+| 282 | 131, 231 | 4 | 26 | 1,694,577,218,886 | 7.807471737727841889 | 0.124743043665810014 |
+
+The existing finite-cut recurrence propagates each count class and each
+ending. At depth 281 with eight prefix rows equal to 3, it divides the
+terminal ratio into four closed bins. In each bin, two backward ratio
+and forward shape sweeps over the last twelve rows enclose the squared
+score. All 2,259,436,291,848 covered words have squared score strictly
+below \(196/25\). Counts through eight lie strictly above both windows.
+Counts from nine onward lie strictly below both windows.
+
+The portable replay checks the literal endings, both phase tags, prefix
+tag counts and bounds against the pinned R583 certificate, and checks the
+R584 audit counts and bounds in all 294 subclasses indexed by ending,
+row-3 count and final prefix row. The original scripts are archived
+byte for byte. The portable command uses their pinned receipts and the
+through-280 checkpoint. [Exact input pins](through-282-inputs.json)
+
+If the global crossing lies in the band and its full accepted
+fixed-strength depth-tail supremum is \(196/25\), the inherited matched
+cover and localization put any nonempty finite weak hit at depth 283 or
+later. The global crossing and finite attainment remain open. The empty
+word has absolute score \(14/5\) throughout the band.
+
+From the extracted download root, run with Python 3.10 or later and
+assertions enabled.
+
+```bash
+python3 -IBS ch39-folded-pell-native-phase/residual-optimizer/replay.py --receipt through-282
+```
+
 ## Replay
 
 Use Python 3.10 or later with assertions enabled and Git with the blobs at the pinned commit `ee58c7288d659e0cab908bf3742f634d098b9837` available locally. Run in Bash from the experiments repository root.
