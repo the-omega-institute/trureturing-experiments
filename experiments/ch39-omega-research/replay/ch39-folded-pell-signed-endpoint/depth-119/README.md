@@ -213,3 +213,26 @@ python3 -EBS "$signed/depth-119/replay.py" --depth 128 three-pair.json tight-gap
 The expected SHA-256 is
 `baf563f505ee754a4fc2fed0d326f9b7fabcb33f7c9befcc2d32f187d0ba0874`.
 [Exact depth-128 replay receipt](depth-128.json)
+
+## Depth 129
+
+Use the fixed Pell seed, native physical root 0, a common retention for each
+word, and the same inclusive localization at the full accepted depth-tail
+crossing. A depth-129 word has 55 rows before one of the 58 surviving
+length-74 suffixes. The cut tags are odd. The canonical orientation ends at
+accepting tag 10, and the exchanged orientation ends at rejecting tag 9.
+
+The shared solver verifies exactly 10,118,054,238,528,970,386,127,889,406
+physical joins in 82,998 terminal interval classes. All classes are disjoint
+from the closed ratio window needed for a tie or excess. Thus every accepted
+root-0 word of depth 129 has squared score strictly below 196/25 at the
+crossing.
+
+~~~sh
+python3 -IBS "$signed/depth-119/replay.py" --depth 129 three-pair.json tight-gap.json adaptive.json > depth-129.json
+printf '%s\n' '1db13e7a931febb4c9cb2e3d066c5b28b0df1a2aa3301441b6cb9754d7ccd35a  depth-129.json' | sha256sum -c
+~~~
+
+Use the three reports pinned in [inputs.json](inputs.json). The committed
+[depth-129 receipt](depth-129.json) records the rooted parity, the exact
+strength bracket and the positive minimum separation from the closed window.
