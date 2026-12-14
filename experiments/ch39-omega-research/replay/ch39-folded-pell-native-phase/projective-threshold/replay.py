@@ -7,6 +7,7 @@ from itertools import combinations, product, zip_longest
 import json
 from math import gcd, isqrt, prod
 from pathlib import Path
+from runpy import run_path
 
 
 AXES = range(4)
@@ -17,6 +18,7 @@ PHASE_MODEL_SHA256 = "1e1b64fafb081f4f6103dc4b7107d801987ef81877e1703ca4e1f0e618
 QUADRATIC_INPUTS_SHA256 = "d2bf7d25bddf8584d0357246ec57d20db348d998c9be6eafae5ff011c282371f"
 ENDPOINT_LENGTH_INPUTS_SHA256 = "fdf2ab0bb86a82edba674911bd02efb36e3e2299934fc5635de1ecdc55c0a716"
 DEGREE_DROP_INPUTS_SHA256 = "2c244118cf2e805843342053fc3f249bad74344a6ecfda78a8e05a7e61441626"
+CAPPED_EXCLUSION_INPUTS_SHA256 = "16c7b1121bc3e94c56c2dcf0845d016946bf57dc06744ac02595462602f473e5"
 HEIGHT_CAP = 10**16
 VALUATION_CAPS = {3: 2, 7: 1, 19: 1}
 COEFFICIENT_BASIS = (
@@ -988,6 +990,7 @@ def degree_drop_replay(gates, source_hashes, lengths):
         "records": records,
     }
     assert (json.dumps(combined, indent=2) + "\n").encode("utf-8") == load_receipt("mandatory_degree_drop")
+    return combined, quotient
 
 
 def main():
@@ -1088,8 +1091,12 @@ def main():
     print("Quadratic replay matched the original R578 certificate byte for byte for all 20 candidates.")
     lengths = endpoint_length_replay(matched, numerators, quadratic_inputs, quadratic)
     print("Endpoint length replay matched all 265 original R579 rows and the R580 branch minima.")
-    degree_drop_replay(gates, source_hashes, lengths)
+    degree_drop, quotient = degree_drop_replay(gates, source_hashes, lengths)
     print("Degree-drop replay matched all 6,400 leading transitions and excluded all 66 no-drop candidates.")
+    capped_check = run_path(str(Path(__file__).with_name("capped_exclusion.py")))["check_capped_exclusion"]
+    candidates, graphs, states = capped_check(model, degree_drop, quotient, CAPPED_EXCLUSION_INPUTS_SHA256)
+    print(f"Capped exclusion replay covered all {candidates} candidates using {graphs} prime graphs "
+          f"({states:,} states), squaring-orbit certificates and raw modulo-9 closures.")
 
 
 if __name__ == "__main__":
