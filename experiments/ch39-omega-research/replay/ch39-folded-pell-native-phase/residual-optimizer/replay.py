@@ -1,4 +1,4 @@
-"""Replay the fixed Pell optimizer and finite endpoint exclusions through depth 153."""
+"""Replay the fixed Pell optimizer and finite endpoint exclusions through depth 260."""
 
 import argparse
 from contextlib import redirect_stdout
@@ -321,7 +321,7 @@ def compute_depth_91(manifest, archive, experiments, optimizer, prepend, receipt
     def original_bytes(path):
         if path.is_relative_to(theory):
             return experiments[REPOSITORY_REPLAY / path.relative_to(theory)]
-        if receipt == "through-153" and path == localization:
+        if path == localization:
             return (HERE.parents[1] / manifest["depth_113_to_153"]["localization_source"]).read_bytes()
         return archive[Path("archive") / path.relative_to(evidence)]
 
@@ -401,7 +401,7 @@ def compute_depth_91(manifest, archive, experiments, optimizer, prepend, receipt
     assert report["depth_113_boundary_ratio_checks"] == residual["depth_113_boundary_checks"]
     assert report["minimum_depth_113_ratio_separation"] == residual["minimum_depth_113_ratio_separation"]
     assert residual["audited_minimum_depth"] == max(report["strict_depths"]) + 2 == 114
-    if receipt != "through-153":
+    if receipt in ("depth-91", "depth-91-audit"):
         return {"depth-91": compared, "depth-91-audit": audited}[receipt]
 
     endpoint = manifest["depth_113_to_153"]
@@ -446,6 +446,8 @@ def compute_depth_91(manifest, archive, experiments, optimizer, prepend, receipt
         "through-153 independent audit",
     )
     check_depth_113_overlap(report, json.loads(original_receipt), json.loads(independent_receipt), approval)
+    if receipt == "depth-261":
+        return compute_depth_261(manifest, archive, experiments, dominance, json.loads(independent_receipt))
     return independent_receipt
 
 
@@ -489,6 +491,116 @@ def check_depth_113_overlap(entry, proposal, audit, approval):
     assert residual["accepting_cut_tags"] == audit["surviving_suffixes_required_cut_tags"]
 
 
+def compute_depth_261(manifest, archive, experiments, dominance, through_153):
+    entry = manifest["depth_261"]
+    source = Path(entry["review_source"])
+    attempt = Path(entry["review_attempt"])
+    result = json.loads(archive[attempt / "result.json"])
+    status = json.loads(archive[attempt / "status.json"])
+    assert set(result) == {"conclusion", "log_ref"}
+    assert isinstance(result["log_ref"], str) and result["log_ref"]
+    approval = result["conclusion"]
+    assert (approval["issue"], approval["stage"], approval["verdict"]) == (8453, "review", "approve")
+    assert (status["status"], status["carrier_exit"], status["stage"], status["verdict"]) == (
+        "COMPLETE", 0, "review", "approve",
+    )
+    assert Path(status["run_dir"]).parts[-2:] == attempt.parts[-2:]
+    assert status["result_ref"] == str(Path(status["run_dir"]) / "result.json")
+    assert status["completion_sentinel_ref"] == str(Path(status["run_dir"]) / "completion.sentinel")
+    assert archive[attempt / "carrier.exit"] == b"0\n"
+    assert archive[attempt / "completion.sentinel"] == b"complete\n"
+    original_target = Path(status["work_target"])
+    assert original_target.parts[-2:] == source.parent.parts[-2:]
+    for name, pin in approval["independent_path"]["artifacts"].items():
+        assert pin["path"] == str(original_target / name)
+        checked(archive[source.with_name(name)], pin["sha256"], name)
+
+    independent = load_module(archive[source], HERE / source)
+    expected = archive[source.with_name("independent-boundary.json")]
+    reviewed = json.loads(expected)
+    glue = json.loads(archive[Path(entry["finite_inputs"])])
+    pins = json.loads(archive[source.with_name("input-pins.json")])
+    for name in glue["original_source_paths"].values():
+        original_pin = {"path": str(original_target.parents[1] / name), "sha256": pins[name]}
+        assert any(
+            original_pin in (item["original_script"], item["original_receipt"])
+            and item["rerun_exit"] == 0 and item["receipt_byte_identical"]
+            for item in approval["original_replays"].values()
+        )
+
+    # The inherited replay supplies the already verified chart kernel and inputs.
+    a, edges, eta, window, _, _, prior, _ = dominance["inputs"]()
+    native_source = REPOSITORY_REPLAY / "ch39-folded-pell-native-language.py"
+    native = load_module(experiments[native_source], native_source)
+    assumptions = approval["hypotheses"]
+    assert list(map(tuple, edges)) == list(native["TRANSITIONS"])
+    assert tuple(assumptions["seed"]) == native["SEED"]
+    assert native["SEED_COORDINATES"] == tuple(map(Fraction, ("4/5", "3/5", "3/5", "1")))
+    assert assumptions["root_tag"] == 0
+    assert assumptions["inlet_R_s_squared_t_h"] == ["3/4", "0", "0", "0"]
+    assert through_153["squared_threshold"] == "196/25"
+    assert assumptions["accepting_terminal_tags"] == {"even": 4, "odd": 10}
+    assert set(assumptions["accepting_terminal_tags"].values()) == native["CENTER_SCORE_STATES"]
+    assert list(map(str, eta)) == glue["eta"] == assumptions["eta_closed"] == through_153["closed_eta"]
+    assert list(map(str, window)) == glue["terminal_ratio"] == assumptions["terminal_ratio_J_plus_closed"]
+    assert glue["terminal_ratio"] == through_153["closed_physical_ratio"]
+    assert through_153["first_possible_depth"] == 154
+    eight = through_153["even_suffixes"]
+    assert eight == assumptions["eight_even_suffixes"] and len(set(eight)) == 8
+    assert through_153["odd_suffixes"] == assumptions["eight_odd_suffixes"]
+    common = eight[0][3:]
+    assert len(common) == 150 and all(word[3:] == common for word in eight)
+
+    cut = load_module((HERE / "finite_cut.py").read_bytes(), HERE / "finite_cut.py")
+    follow = independent["follow"]
+    mirror = independent["MIRROR"]
+    u, b, d = (cut[name] for name in ("U", "B", "D"))
+    e6 = "13" + common
+    e7 = b + u * 4 + e6
+    routes = reviewed["validated_profile_routes"]
+    pairs = independent["reachable_pairs"](edges)
+    assert len(pairs) == 16
+    prefix_tags = {}
+    for parity, (orientation, target) in enumerate((("even", 4), ("odd", 10))):
+        prefix_tags[orientation] = sorted(tag for tag, p in pairs if p == 1 - parity)
+        p9_period, p9_ending = (d.translate(mirror), e7.translate(mirror)) if parity else (d, e7)
+        assert (routes["P9"][orientation]["period"], routes["P9"][orientation]["ending"]) == (p9_period, p9_ending)
+        for profile_routes in routes.values():
+            route = profile_routes[orientation]
+            connector, period, ending = (route[name] for name in ("root_connector", "period", "ending"))
+            tag = route["cut_tag"]
+            assert follow(edges, connector) == tag
+            assert period and len(period) % 2 == 0 and (len(connector) + len(ending)) % 2 == parity
+            assert follow(edges, period, tag) == tag and follow(edges, ending, tag) == route["terminal_tag"] == target
+
+    # R569 uses the same kernel on its original grid, with three path passes.
+    arithmetic = a.Interval.__init__.__globals__
+    saved_grid, saved_class_grid, saved_passes = a.GRID, arithmetic["GRID"], a.PASSES
+    try:
+        a.GRID = arithmetic["GRID"] = cut["GRID"]
+        a.PASSES = cut["PASSES"]
+        comparison = cut["Comparison"](a, prior, edges, eta, window, e7, follow)
+        suffixes, permanent, roots = cut["replay_cover"](comparison, eight, glue["r569_layers_sha256"])
+    finally:
+        a.GRID, arithmetic["GRID"], a.PASSES = saved_grid, saved_class_grid, saved_passes
+
+    residual = approval["residual"]
+    assert residual["minimum_depth"] == cut["LAST_DEPTH"] + 4 == 261
+    assert suffixes == residual["even_literal_suffixes"] == [head + u * 3 + d * 2 + e7 for head in ("131", "231")]
+    assert all(len(word) == residual["necessary_suffix_length"] == 257 for word in suffixes)
+    reflected = [word.translate(mirror) for word in suffixes]
+    assert reflected == residual["odd_literal_suffixes"]
+    assert prefix_tags == residual["older_prefix_tags_by_total_depth_parity"]
+    for endings, orientation, target in ((suffixes, "even", 4), (reflected, "odd", 10)):
+        assert all(follow(edges, word, tag) == target for word in endings for tag in prefix_tags[orientation])
+    cut_tails = (d * 2 + e7, d + e7, e7, e6, "")
+    assert [len(word) for word in cut_tails] == residual["cut_lengths_before_terminal"] == [236, 210, 184, 152, 0]
+    assert all(word.endswith(tail) for word in suffixes for tail in cut_tails)
+    report = cut["replay_boundary"](independent, glue, edges, suffixes, routes, pairs, prefix_tags, permanent, roots)
+    return exact_stdout(lambda: print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False)),
+                        expected, "R572 independent depth-261 boundary")
+
+
 def replay(experiments_root, receipt="optimizer"):
     manifest = json.loads((HERE / "inputs.json").read_bytes())
     archive = read_archive(manifest)
@@ -509,7 +621,8 @@ def main():
         help="Git checkout or bare repository containing the pinned experiments commit",
     )
     parser.add_argument(
-        "--receipt", choices=("optimizer", "prepend", "audit", "depth-91", "depth-91-audit", "through-153"),
+        "--receipt",
+        choices=("optimizer", "prepend", "audit", "depth-91", "depth-91-audit", "through-153", "depth-261"),
         default="optimizer", help="original receipt to emit after the corresponding verification",
     )
     args = parser.parse_args()

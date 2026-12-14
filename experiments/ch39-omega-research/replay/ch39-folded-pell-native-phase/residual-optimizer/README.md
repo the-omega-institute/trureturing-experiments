@@ -1,4 +1,4 @@
-# Matched Pell optimizer and depth-113 exclusion at the fixed-strength crossing
+# Matched Pell optimizer and finite exclusions at the fixed-strength crossing
 
 For Book #8453, fix the definite-sheet Pell seed \((2,1,1,-2)\) with chart \((R,s^2,t,h)=(3/4,0,0,0)\), the native root tag 0, one retention over the whole word, and the sheet-blind Bell readout \(ZZ+ZX+XZ-XX\). At the full accepted depth-tail crossing \(\tau\), a weak hit requires squared score \(H_w(\tau)\ge196/25\), including equality. The replay uses the exact closed strength bracket and the inherited inclusive localization and tail admission. [Optimizer proof](archive/sshx-r562-structural-and-delivery.AOheYuGZ/residual-tail-optimizer-derivative/proof.md) · [Prerequisite proof](archive/sshx-r561-freeze-and-structure.9wk3sANQ/two-residual-suffix-pairs/proof.md)
 
@@ -46,7 +46,21 @@ At depth \(d\ge154\), a finite weak hit must end in one of eight depth-153 suffi
 \[
  r\in\{\texttt{131},\texttt{231},\texttt{113},\texttt{213},\texttt{313},\texttt{123},\texttt{223},\texttt{323}\}.
 \]
-The native root is 0. Use these suffixes at even depth with terminal tag 4, and exchange every 1 and 2 at odd depth with terminal tag 10. Each suffix reaches its required terminal tag from every parity-compatible cut tag. The cylinder \(\texttt{113}U^3V\) beats \(P_4\) by more than \(4.2\times10^{-174}\) at matched parameters even though its depth-153 rooted ratio lies in \([0.983798096166,0.983798096167]\), below the closed window. Finite endpoint attainment in the eight remaining cylinders is open. [Original receipt](archive/sshx-r567-prepare-and-endpoint.SmtgFsMZ/post112-context-dominance/dominance-receipt.json) · [Native independent approval](archive/sshx-r569-eight-suffixes-and-formal.V57uJ6Li/native-run-root/6b1febee51a4b6505e748455/attempt-1/result.json)
+The native root is 0. Use these suffixes at even depth with terminal tag 4, and exchange every 1 and 2 at odd depth with terminal tag 10. Each suffix reaches its required terminal tag from every parity-compatible cut tag. The cylinder \(\texttt{113}U^3V\) beats \(P_4\) by more than \(4.2\times10^{-174}\) at matched parameters even though its depth-153 rooted ratio lies in \([0.983798096166,0.983798096167]\), below the closed window. [Original receipt](archive/sshx-r567-prepare-and-endpoint.SmtgFsMZ/post112-context-dominance/dominance-receipt.json) · [Native independent approval](archive/sshx-r569-eight-suffixes-and-formal.V57uJ6Li/native-run-root/6b1febee51a4b6505e748455/attempt-1/result.json)
+
+## Rooted exclusion through depth 260
+
+Use the same seed, root tag, fixed retention, inclusive threshold and crossing as above. The comparison and rooted interval bounds use the full inherited rectangle, with the exact rational endpoints under `strength_eta_closed` and `terminal_ratio_J_plus_closed` in the independent receipt. Write \(F=U^3V\), \(B=\texttt{13223231}\), \(D=BU^3\), \(E_6=\texttt{13}F\) and \(E_7=BU^4E_6\). The admitted profile \(P_9=D^\infty E_7\) repeats \(D\) to the left. Its period fixes the cut tag after the connector `11` at even depth, and the reflected period fixes the cut tag after `112` at odd depth. The corresponding endings reach tags 4 and 10. The admitted-profile cap is \(196/25\) at \(\tau\).
+
+Starting from the eight depth-153 suffixes, the replay covers depths 153–257 with 578 matched comparisons. Strict upper bounds below \(P_9\) discard 386 suffix cylinders at every older depth. The other 192 comparisons require rooted ratio exclusions and retain all three prepends for the next layer. Two length-257 endings survive the cover. The independent Pauli interval replay explicitly reflects odd physical words and encloses the terminal ratio for each of the 78 rooted prepends over the entire strength bracket. All 78 reach the required tag and have ratios strictly outside \(J^+\). [Independent review](archive/sshx-r572-gluing-and-publication.hMDcx8cA/d261-cut-independent/review.md) · [Original boundary receipt](archive/sshx-r572-gluing-and-publication.hMDcx8cA/d261-cut-independent/independent-boundary.json)
+
+| Depth | Rooted stops | Strict lower bound on separation from \(J^+\) |
+| --- | ---: | ---: |
+| 258 | 6 | 0.07746788 |
+| 259 | 18 | 0.12241840 |
+| 260 | 54 | 0.020002625 |
+
+Any finite weak hit at the crossing therefore has depth at least 261 and ends in \(\texttt{131}U^3D^2E_7\) or \(\texttt{231}U^3D^2E_7\) at even total depth. At odd total depth exchange rows 1 and 2 throughout the ending. Both even endings send all eight reachable odd-prefix tags to 4. Both reflected endings send all eight reachable even-prefix tags to 10. The cuts at 236, 210, 184, 152 and 0 rows before the terminal are linked chronologically by \(D,D,BU^4,E_6\) in the even normalization. Whether an arbitrary older prefix can realize a single physical orbit with a weak hit at the crossing remains open. [Native independent approval](archive/sshx-r572-gluing-and-publication.hMDcx8cA/native-run-root/6b1ff8262df566fa646ea15d/attempt-1/result.json)
 
 ## Replay
 
@@ -60,3 +74,12 @@ python3 -IBS "$package/replay.py" --receipt through-153 | cmp - "$package/$audit
 ```
 
 This recomputes the inherited frontier, prepend and depth-91 receipts and both through-153 receipts byte for byte. It checks the archived native results and joins the two proofs at the depth-113 boundary. The new proposal and independent replay stdout SHA-256 digests respectively are `d3e10795d840dd85c9547b39294d46b2c7b5613144586927b0c833da890c1c1a` and `b8bf795791a282a7269fc1488735d3f66313b93d166a86ae16eb72e05bdae9f0`. For an extracted package, use its residual-optimizer path and pass `--experiments-root` with the path to the local checkout or bare Git repository containing the pinned objects. [Input pins](inputs.json) · [Replay](replay.py)
+
+```bash
+set -o pipefail
+package=experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/residual-optimizer
+audit=archive/sshx-r572-gluing-and-publication.hMDcx8cA/d261-cut-independent
+python3 -IBS "$package/replay.py" --receipt depth-261 | cmp - "$package/$audit/independent-boundary.json"
+```
+
+The `depth-261` route repeats the through-153 checks and recomputes every R569 cover layer against the SHA-256 of its key-sorted JSON. It checks the original R572 native approval, recomputes all 78 intervals and emits the R572 boundary receipt byte for byte. The boundary input contains the rooted checks from the R571 gluing receipt. The receipt hashes and their original paths are recorded in the archived review pins. [Boundary input](depth-261-inputs.json) · [Original review pins](archive/sshx-r572-gluing-and-publication.hMDcx8cA/d261-cut-independent/input-pins.json)

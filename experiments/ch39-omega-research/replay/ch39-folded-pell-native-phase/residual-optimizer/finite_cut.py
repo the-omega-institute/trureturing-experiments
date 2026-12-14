@@ -1,0 +1,165 @@
+"""Recompute the R569 P9 cover and the reviewed R572 rooted boundary."""
+
+from fractions import Fraction
+from hashlib import sha256
+from itertools import product
+import json
+
+
+GRID = 10**90
+SCORE_SCALE = 16
+PASSES = 3
+ROWS = "123"
+MIRROR = str.maketrans("12", "21")
+U = "132231"
+B = "13223231"
+D = B + U * 3
+LAST_DEPTH = 257
+
+
+class Comparison:
+    """The R569 matched pullback at fixed strength and terminal ratio."""
+
+    def __init__(self, kernel, prior, edges, eta, window, ending, follow):
+        self.a = kernel
+        self.edges = edges
+        self.follow = follow
+        self.old = prior
+        self.enc = kernel.Enclosure(eta, window, window)
+        # Match the original P9 guide length and enclose its invariant inlet.
+        extension = max(48, LAST_DEPTH - len(ending) + 36)
+        self.guide = D * ((extension + len(D) - 1) // len(D)) + ending
+        self.guide_path = prior.path_for(kernel, self.enc, self.guide, False)
+
+    def contrast(self, cylinder):
+        path = self.old.path_for(self.a, self.enc, cylinder, False)
+        shared = self.a.trailing_word(self.guide, cylinder)
+        count = len(shared)
+        gap, divisor = self.scaled_pullback(shared, self.guide_path[-count-1:], path[-count-1:])
+        assert divisor * 10000 > 8128 * GRID
+        return {"shared": count, "scaled_gap": [gap.lo, gap.hi], "minimum_divisor": divisor}
+
+    def scaled_pullback(self, shared, guide, candidate):
+        # This is the pinned pullback with a positive scaling of the score row.
+        a = self.a
+        left_ss, left_t = guide[-1][1:3]
+        right_t = candidate[-1][2]
+        left_norm, right_norm = (1+left_t)*(1+left_t), (1+right_t)*(1+right_t)
+        score = (-1/right_norm, -(1-left_ss)*(2+left_t+right_t)/(left_norm*right_norm), a.Interval(0))
+        ratio = (a.Interval(0),)*3
+        lower = GRID
+        rows = list(zip(shared, guide[:-1], candidate[:-1], strict=True))
+        for row, left, right in reversed(rows):
+            ratio_row, *other_rows = a.matrix(row, left, right, self.enc.c, self.enc.e)
+            m, affine = ratio_row[0], ratio_row[1:]
+            b = tuple(entries[0] for entries in other_rows)
+            columns = tuple(zip(*(entries[1:] for entries in other_rows), strict=True))
+            denominator = m-a.dot(ratio, b)
+            assert denominator.lo > 0
+            lower = min(lower, denominator.lo)
+            ratio = tuple((a.dot(ratio, col)-term)/denominator
+                          for col, term in zip(columns, affine, strict=True))
+            score_b = a.dot(score, b)
+            score = tuple(SCORE_SCALE*(a.dot(score, col) + score_b*slope)
+                          for col, slope in zip(columns, ratio, strict=True))
+        delta = tuple(y-x for x, y in zip(guide[0][1:], candidate[0][1:], strict=True))
+        return a.balance(self.enc.window)*a.dot(score, delta), lower
+
+    def rooted_stop(self, word):
+        depth = len(word)
+        physical = word.translate(MIRROR) if depth % 2 else word
+        tag = self.follow(self.edges, physical)
+        required = 10 if depth % 2 else 4
+        ratio = self.a.trace(word, self.enc.I(Fraction(3, 4)), self.enc.c, self.enc.e)[-1][0]
+        disjoint = ratio.hi < self.enc.window.lo or ratio.lo > self.enc.window.hi
+        return {'tag': tag, 'required_tag': required, 'ratio_times_grid': [ratio.lo, ratio.hi],
+                'ratio_disjoint': disjoint, 'excluded': disjoint or tag != required}
+
+
+def replay_cover(comparison, eight, layers_sha256):
+    live = eight
+    layers = []
+    permanent = rooted = 0
+    for depth in range(153, LAST_DEPTH + 1):
+        records, remaining = [], []
+        for word in live:
+            assert len(word) == depth
+            bound = comparison.contrast(word)
+            record = {"word_even": word, "bound": bound}
+            if bound["scaled_gap"][1] < 0:
+                permanent += 1
+            else:
+                stop = comparison.rooted_stop(word)
+                assert stop["ratio_disjoint"] and stop["tag"] == stop["required_tag"]
+                record["rooted_stop"] = stop
+                rooted += 1
+                remaining.append(word)
+            records.append(record)
+        layers.append({"depth": depth, "records": records, "remaining_even": remaining})
+        live = [row + word for word in remaining for row in ROWS]
+    digest = sha256(json.dumps(layers, sort_keys=True).encode("utf-8")).hexdigest()
+    if digest != layers_sha256:
+        raise ValueError("Recomputed P9 cover differs from the original R569 layers")
+    assert (permanent, rooted) == (386, 192)
+    return remaining, permanent, rooted
+
+
+def replay_boundary(independent, glue, edges, suffixes, routes, pairs, prefix_tags, permanent, roots):
+    # These are the R572 checks, with the original Pauli arithmetic supplied by its verifier.
+    interval = independent["Interval"]
+    follow = independent["follow"]
+    rooted_ratio = independent["rooted_ratio"]
+    report_grid = independent["REPORT_GRID"]
+    eta = tuple(map(Fraction, glue["eta"]))
+    j_lo, j_hi = (interval.point(v) for v in glue["terminal_ratio"])
+    original_grid = glue["grid"]
+    records = []
+    for added, reported, lower, upper in zip(
+            (1, 2, 3), glue["boundary_rooted_stops"],
+            ("0.07746788", "0.12241840", "0.020002625"),
+            ("0.07746789", "0.12241841", "0.020002626"), strict=True):
+        depth = 257+added
+        stops = []
+        for head in product("123", repeat=added):
+            for suffix in suffixes:
+                word = "".join(head)+suffix
+                physical = word.translate(MIRROR) if depth % 2 else word
+                tag = follow(edges, physical)
+                assert tag == (10 if depth % 2 else 4)
+                ratio = rooted_ratio(physical, eta)
+                if ratio.hi < j_lo.lo:
+                    gap = j_lo-ratio
+                else:
+                    assert ratio.lo > j_hi.hi
+                    gap = ratio-j_hi
+                stops.append({"normalized_word": word, "physical_word": physical,
+                              "tag": tag, "ratio": ratio.report(), "separation_from_J_plus": gap.report()})
+        assert len(stops) == len({item["physical_word"] for item in stops}) == reported["root_stops"]
+        assert depth == reported["depth"]
+        smallest = min(stops, key=lambda item: item["separation_from_J_plus"][0])
+        assert smallest["normalized_word"] == reported["nearest_word_even_normalized"]
+        minimum = smallest["separation_from_J_plus"][0]
+        minimum_upper = min(item["separation_from_J_plus"][1] for item in stops)
+        original = Fraction(reported["minimum_separation_times_grid"], original_grid)
+        assert Fraction(lower) < Fraction(minimum, report_grid)
+        assert Fraction(minimum_upper, report_grid) < Fraction(upper)
+        assert Fraction(lower) < original < Fraction(upper)
+        records.append({"depth": depth, "count": len(stops), "minimum_separation_strict_lower": lower,
+                        "minimum_separation_strict_upper": upper,
+                        "minimum_enclosure": [minimum, minimum_upper], "checks": stops})
+
+    return {
+        "issue": 8453,
+        "strength_eta_closed": glue["eta"],
+        "terminal_ratio_J_plus_closed": glue["terminal_ratio"],
+        "grid": report_grid,
+        "arithmetic_grid": independent["GRID"],
+        "jacobian_block_size": independent["BLOCK"],
+        "reachable_tag_parity_pairs": len(pairs),
+        "compatible_older_prefix_tags_by_total_depth_parity": prefix_tags,
+        "validated_profile_routes": routes,
+        "r569_cover": {"permanent_comparisons": permanent, "root_checks": roots, "last_depth": 257},
+        "boundary": records,
+        "necessary_even_suffixes": suffixes,
+        "necessary_odd_suffixes": [word.translate(MIRROR) for word in suffixes],
+    }
