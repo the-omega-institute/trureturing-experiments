@@ -1,4 +1,4 @@
-"""Replay the fixed Pell optimizer and finite endpoint exclusions through depth 278."""
+"""Replay the fixed Pell optimizer and finite endpoint exclusions through depth 280."""
 
 import argparse
 from collections import Counter
@@ -7,6 +7,7 @@ from fractions import Fraction
 from hashlib import sha256
 from io import StringIO
 import json
+from math import comb
 import os
 from pathlib import Path
 from subprocess import PIPE, run
@@ -904,8 +905,154 @@ def compute_through_278(manifest):
     return (json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n").encode("utf-8")
 
 
+def check_through_280_receipts(original, independent, report, native):
+    """Match the two archived partitions to the computed per-ending classes."""
+    check_rooted_scope(original, report)
+    depths = [279, 280]
+    assert report["issue"] == original["issue"] == independent["issue"] == 8453
+    assert original["scope_depths"] == independent["depths"] == depths
+    assert original["suffix_length"] == 257 and independent["original_comparison_classes_recomputed"] == 47
+    assert original["model"]["reader"] == "ZZ+ZX+XZ-XX"
+    assert original["model"]["row_alphabet"] == ["1", "2", "3"]
+    assert original["empty_word_absolute_score"] == (
+        independent["empty_and_full_retention_matched_absolute_score"]
+    ) == "14/5"
+    assert original["conditional_next_possible_nonempty_depth"] == (
+        report["first_possible_nonempty_depth_at_crossing"]
+    ) == 281
+    windows = ["J_plus_closed", "R571_narrow_ratio_closed"]
+    assert independent["windows"] == [report[window] for window in windows]
+    assert original["squared_threshold"] == independent["squared_threshold"] == "196/25"
+    threshold = Fraction(report["squared_threshold"])
+    old_grid, grid = original["report_grid"], report["report_grid"]
+    bands = independent["closed_band_and_endpoints"]
+    eta = report["eta_closed"]
+    assert set(bands) == {"closed_band", "eta_lower_endpoint", "eta_upper_endpoint"}
+    assert bands["closed_band"]["eta_closed"] == eta
+    assert bands["closed_band"]["retention_closed"] == report["retention_c_closed"]
+    for name, strength in zip(("eta_lower_endpoint", "eta_upper_endpoint"), eta, strict=True):
+        assert bands[name]["eta_closed"] == [strength, strength]
+        assert list(map(Fraction, bands[name]["retention_closed"])) == [1 - Fraction(strength)] * 2
+
+    summary = {}
+    for depth, joint in zip(depths, original["groups"], strict=True):
+        key = str(depth)
+        length = depth - original["suffix_length"]
+        assert (joint["depth"], joint["prefix_length"]) == (depth, length)
+        groups = [group for group in report["groups"] if group["depth"] == depth]
+        endings = [group["physical_ending"] for group in groups]
+        assert endings == joint["physical_endings"] == independent["physical_endings"][key]
+        assert len(endings) == len(set(endings)) == 2
+        heads = {ending[:3] for ending in endings}
+        opposite_endings = report["necessary_even_suffixes" if depth % 2 else "necessary_odd_suffixes"]
+        audit_native = independent["native"][key]
+        assert audit_native["prefix_tags"] == joint["reachable_prefix_tags"]
+        sides, classes = Counter(), []
+        for group, archived_frames, audited_frames, opposite_ending in zip(
+            groups, joint["native_frame_checks_per_ending"], audit_native["endings"], opposite_endings,
+            strict=True
+        ):
+            physical = group["physical_ending"]
+            head = physical[:3]
+            opposite = 9 if depth % 2 else 14
+            assert head == audited_frames["head"]
+            assert archived_frames["correct_tag"] == audited_frames["terminal_tag"] == group["terminal_tag"]
+            assert archived_frames["opposite_tag"] == audited_frames["opposite_phase_tag"] == opposite
+            prefix_tags = {tag for row in group["classes"] for tag in row["prefix_tag_counts"]}
+            assert sorted(prefix_tags) == audit_native["prefix_tags"]
+            assert {native["follow"](opposite_ending, tag) for tag in prefix_tags} == {opposite}
+            assert archived_frames["terminal_frame_subsets"] == 1
+            assert archived_frames["frames_per_subset"] == audited_frames["frames"] == 96
+            assert archived_frames["signed_linear_forms"] == audited_frames["signed_linear_forms"]
+            for sign in ("positive", "negative"):
+                assert archived_frames[f"{sign}_matching_frames_per_subset"] == audited_frames[f"{sign}_matching"] == 4
+
+            for archived, row in zip(joint["classes"], group["classes"], strict=True):
+                k, routes = row["row_3_count"], row["routes"]
+                side = "above" if k <= 7 else "below"
+                assert k == archived["row_3_count"]
+                assert routes == archived["routes_per_ending"] and 2 * routes == archived["routes"]
+                assert row["ratio_side_counts"] == {side: routes} and archived["ratio_side"] == side
+                assert {str(tag): n for tag, n in row["prefix_tag_counts"].items()} == (
+                    archived["prefix_tag_counts_per_ending"]
+                )
+                archived_score = Fraction(int(archived["H_upper"]), old_grid)
+                archived_gaps = [Fraction(int(archived[field]), old_grid)
+                                 for field in ("J_plus_gap_lower", "R571_window_gap_lower")]
+                assert Fraction(row["H_upper"], grid) <= archived_score < threshold
+                assert 0 < archived_gaps[0] <= Fraction(row["J_plus_gap_lower"], grid)
+                assert 0 < archived_gaps[1] <= Fraction(row["R571_window_gap_lower"], grid)
+                sides.update(row["ratio_side_counts"])
+                classes.append(row)
+
+        routes = sum(sides.values())
+        total = original["depth_totals"][key]
+        assert routes == total["routes"] == total["strictly_below_threshold"] == 2 * 3**length
+        assert dict(sides) == total["ratio_side_counts"]
+        assert total["classes"] == length + 1
+        assert {group["terminal_tag"] for group in groups} == {total["terminal_tag"]}
+        assert all(total[field] == 0 for field in (
+            "J_plus_intersections", "R571_window_intersections", "weak_hits", "unclassified_routes"
+        ))
+        expected = {}
+        for head in heads:
+            for k in range(length + 1):
+                if k < length:
+                    count = comb(length - 1, k) * 2**(length - 1 - k)
+                    expected[head, k, "1"] = expected[head, k, "2"] = count
+                if k > 0:
+                    expected[head, k, "3"] = comb(length - 1, k - 1) * 2**(length - k)
+        for band in bands.values():
+            audit_total = band["totals"][key]
+            assert audit_total["routes"] == routes and audit_total["ratio_side_counts"] == dict(sides)
+            assert audit_total["classes"] == length + 1 and audit_total["weak_hits"] == 0
+            subclasses = band["subclasses"][key]
+            subclass_counts = {}
+            for audit in subclasses:
+                k, last = audit["prefix_centers"], audit["prefix_last_row"]
+                head = audit["ending_head"]
+                subclass = (head, k, last)
+                assert subclass in expected and subclass not in subclass_counts
+                archived = joint["classes"][k]
+                assert k == archived["row_3_count"]
+                assert Fraction(audit["score_squared_upper"]) <= Fraction(int(archived["H_upper"]), old_grid)
+                for gap, field in zip(audit["window_gap_lower"],
+                                      ("J_plus_gap_lower", "R571_window_gap_lower"), strict=True):
+                    assert Fraction(gap) >= Fraction(int(archived[field]), old_grid) > 0
+                subclass_counts[subclass] = audit["routes"]
+            assert subclass_counts == expected
+            assert len(subclasses) == audit_total["ending_and_last_row_subclasses"] == len(expected)
+
+        summary[key] = {
+            "routes": routes, "classes": len(classes), "ratio_side_counts": dict(sides),
+            "terminal_tag": total["terminal_tag"], "weak_hits": 0,
+            "J_plus_gap_lower": min(row["J_plus_gap_lower"] for row in classes),
+            "R571_window_gap_lower": min(row["R571_window_gap_lower"] for row in classes),
+            "H_upper": max(row["H_upper"] for row in classes),
+        }
+    assert sum(row["routes"] for row in summary.values()) == report["additional_checked_words"]
+    report["depth_totals"] = summary
+
+
+def compute_through_280(manifest):
+    """Replay depths 279–280 from the portable through-278 checkpoint."""
+    inputs = json.loads((HERE / "through-280-inputs.json").read_bytes())
+    prior, original, independent = (read_rooted_pin(inputs[key]) for key in ("prior", "original", "independent"))
+    assert prior["first_possible_nonempty_depth_at_crossing"] == 279
+    chart, native, cut = rooted_sources(manifest)
+    report = cut["replay_rooted_extension"](
+        chart, native, prior, prior["R571_narrow_ratio_closed"], 280, None, {}
+    )
+    check_through_280_receipts(original, independent, report, native)
+    report["prior_tree"] = inputs["prior_tree"]
+    report["prior_receipt_sha256"] = inputs["prior"]["sha256"]
+    return (json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n").encode("utf-8")
+
+
 def replay(experiments_root, receipt="optimizer"):
     manifest = json.loads((HERE / "inputs.json").read_bytes())
+    if receipt == "through-280":
+        return compute_through_280(manifest)
     if receipt == "through-278":
         return compute_through_278(manifest)
     if receipt == "through-276":
@@ -933,7 +1080,7 @@ def main():
         "--receipt",
         choices=("optimizer", "prepend", "audit", "depth-91", "depth-91-audit",
                  "through-153", "depth-261", "through-264", "through-272", "through-276",
-                 "through-278"),
+                 "through-278", "through-280"),
         default="optimizer", help="receipt to emit after the corresponding verification",
     )
     args = parser.parse_args()
