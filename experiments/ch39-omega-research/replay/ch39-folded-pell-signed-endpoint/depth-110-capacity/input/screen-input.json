@@ -1,0 +1,114 @@
+{
+  "inherited_conditions": [
+    "The tested excess is the strict rooted squared-score excess over 196/25 at the full accepted tail crossing tau.",
+    "The native trajectories obey the inherited seed and transverse invariant box over the closed eta bracket.",
+    "Any strict excess in scope has terminal ratio in the closed interval J and reaches the archived length-74 frontier.",
+    "The matched terminal-ratio comparison against admitted tail E applies at the same terminal ratio, with the inherited upper bounds against D and the lower bound for E over D."
+  ],
+  "model": {
+    "admitted_tails": {
+      "D": [
+        {
+          "ending": "1132231131322311322311322311322311322312312312132132",
+          "loop_tag": 9,
+          "period": "113223",
+          "root_entry": "111",
+          "terminal_tag": 10
+        },
+        {
+          "ending": "2231132232311322311322311322311322311321321321231231",
+          "loop_tag": 14,
+          "period": "223113",
+          "root_entry": "1112",
+          "terminal_tag": 4
+        }
+      ],
+      "E": [
+        {
+          "ending": "13132231132231132231132231131322311322311322311322311322312312312132132",
+          "loop_tag": 0,
+          "period": "31",
+          "root_entry": "",
+          "terminal_tag": 10
+        },
+        {
+          "ending": "23231132231132231132231132232311322311322311322311322311321321321231231",
+          "loop_tag": 2,
+          "period": "32",
+          "root_entry": "2",
+          "terminal_tag": 4
+        }
+      ]
+    },
+    "baseline_frontier_size": 58,
+    "canonical_root_to_physical_terminal_tag": {
+      "0": 10,
+      "2": 4
+    },
+    "canonical_terminal_tag": 10,
+    "center_row": "3",
+    "native_seed_coordinates": [
+      "4/5",
+      "3/5",
+      "3/5",
+      "1"
+    ],
+    "prefix_ratio_grid_denominator": 100000000000000000000000000000000000,
+    "prefix_ratio_seed": "3/4",
+    "reference_repeats": {
+      "D": 36,
+      "E": 45
+    },
+    "row_alphabet": "123",
+    "row_interchange": {
+      "1": "2",
+      "2": "1",
+      "3": "3"
+    },
+    "signed_grid_denominator": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+    "trailing_context_length": 3,
+    "transverse_box": [
+      [
+        "0",
+        "1/16"
+      ],
+      [
+        "0",
+        "137/10000"
+      ],
+      [
+        "-137/10000",
+        "137/10000"
+      ]
+    ],
+    "transverse_seed": [
+      "0",
+      "0",
+      "0"
+    ]
+  },
+  "schema_version": 1,
+  "scope": {
+    "baseline_suffix_length": 74,
+    "closed_eta_bracket": [
+      "1871010966621635361442339354994812366283408444686970436993084599703193/10000000000000000000000000000000000000000000000000000000000000000000000",
+      "5846909270692610504507310484358788644635651390210188571132182599287273251789/31250000000000000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "depth": 110,
+    "physical_root": 0,
+    "refinement_max_suffix_length": 76,
+    "strict_excess_threshold": "196/25",
+    "terminal_ratio_e105": [
+      1001556612470053551525904210712586329285033630297478027976506884939330142265232245062368030017124148387957,
+      1001556612470053551525904210897954427121004762783821972032070096947540872286443531530536476420000000000000
+    ]
+  },
+  "sources": {
+    "finite_100_report": "inputs/finite-100-3795.json",
+    "pins": "previous/sources.json",
+    "previous_replay": "previous/replay.py",
+    "previous_report": "previous/report.json",
+    "signed_endpoint_supplier": "suppliers/ch39-folded-pell-signed-endpoint",
+    "tight_gap_report": "inputs/tight-gap-3794.json"
+  }
+}
