@@ -22,6 +22,15 @@ The [all-depth argument](asymptotic.md) states the phase identity and the compat
 
 The matched optimizer excludes the `2322…` pair from depth 74 and localizes the `1322…` pair to two contexts from depth 88. The prepend induction reduces these to one necessary class from depth 91. With the same fixed seed, one retention per word and inherited closed physical-ratio window at the full accepted depth-tail crossing, matched dominance and rooted ratio tests exclude all remaining weak hits through depth 153, including equality. From depth 154, a weak hit must end in one of eight length-153 suffixes in even normalization. Odd words exchange rows 1 and 2. Finite attainment remains open. [Proof and replay](residual-optimizer/README.md#matched-dominance-through-depth-153)
 
+The inherited matched cover then leaves two parity-correct length-257 endings.
+The rooted replay covers the added depths 265–272 with the fixed Pell seed,
+native root 0, sheet-blind Bell reader and one retention per word. All
+43,040,160 added words stay strictly below the squared threshold across the
+closed band and have terminal ratios outside both closed windows. At the
+inherited full accepted fixed-strength depth-tail crossing under the matched
+cover and localization hypotheses, a remaining nonempty weak hit needs depth
+at least 273. [Rooted exclusions and incremental replay](residual-optimizer/README.md#rooted-boundary-through-depth-272)
+
 ## Finite scope
 
 The ratio window is \(J=[R_0/(1+2r),R_0(1+2r)]\) with the exact \(R_0,r\) in the inputs. The experiment uses the native definite-sheet seed and positive-arm chart, a fixed strength over each word, and the physical DFA start tag 0. The depth-124 candidate bound assumes the R528/R529 cover of the possible strict Bell excesses at the crossing by 58 canonical length-74 suffixes and their mirrors. It uses the R529 signed pair exclusions and outward necessary inlet cuts as supplied certificates. The replay checks that the exact terminal window is contained in the archived outward window and that all even-depth candidates in this cover use the mirrored suffix and terminal tag 4. The analytic proof of the phase rule and the eventual compatible-depth construction is in a separate note. [Proof](asymptotic.md)

@@ -101,6 +101,54 @@ squared-score bounds against the original chart receipt. The input file records
 the original receipts and their SHA-256 digests.
 [Original receipt pins and group checks](through-264-inputs.json)
 
+## Rooted boundary through depth 272
+
+Continue from the published through-264 candidate #3835. Use its definite-sheet
+Pell seed `(2,1,1,-2)`, rooted chart `(3/4,0,0,0)`, native root tag 0 and the
+sheet-blind Bell reader `ZZ + ZX + XZ - XX`. Use the three native rows
+chronologically with pinching before trace-normalized squaring and a single
+retention \(c=1-\eta\) for the word. The two even-normalized length-257 endings
+remain \(\texttt{131}U^3D^2E_7\) and \(\texttt{231}U^3D^2E_7\). Exchange rows 1
+and 2 for the odd physical endings. The native terminal tags are 10 at odd
+depth and 4 at even depth.
+
+| Depth | Rooted words | Below both windows | Above both windows |
+| --- | ---: | ---: | ---: |
+| 265 | 13,122 | 6,978 | 6,144 |
+| 266 | 39,366 | 21,449 | 17,917 |
+| 267 | 118,098 | 52,050 | 66,048 |
+| 268 | 354,294 | 186,870 | 167,424 |
+| 269 | 1,062,882 | 391,650 | 671,232 |
+| 270 | 3,188,646 | 1,428,390 | 1,760,256 |
+| 271 | 9,565,938 | 5,017,330 | 4,548,608 |
+| 272 | 28,697,814 | 10,951,894 | 17,745,920 |
+
+For each of the 43,040,160 words, the terminal ratio stays strictly outside
+both the inherited closed \(J^+\) and the narrower R571 window throughout the
+closed strength band. The squared Bell score stays strictly below \(196/25\),
+including the extra branch in tags 4 and 10. The replay forms outward chart
+hulls by prefix length and row-3 count, and propagates the exact counts by
+native tag. When a hull is inconclusive at depths 266 and 269, the compiled
+outward checker partitions the class into disjoint blocks by fixing the last
+row of the free prefix. Its binary grid is \(2^{58}\). The depth-272 score check also uses
+closed terminal-ratio bins and backward and forward shape enclosures over the
+last 16 rows. Each certified class reports a lower gap bound to each window and
+an upper squared-score bound on the stated report grid.
+
+At the inherited full accepted fixed-strength depth-tail crossing \(\eta=\tau\),
+assume \(\tau\) lies in that band, the accepted tail supremum there is
+\(196/25\), and the inherited matched cover and tail localization force any
+remaining finite weak hit into these two ending classes and \(J^+\). The
+conditional minimum nonempty depth is then 273. Finite attainment from depth
+273 and the global crossing questions remain open. The empty word attains the
+absolute threshold \(14/5\).
+
+The replay checks the archived through-264 output, the R571 window source and
+all four pairs of original and independent receipts by SHA-256. It compares
+scope, depth, ending, native tags and route counts by side of the windows. At
+depths 271–272 it compares these counts in each row-3 class. Its outward bounds
+come from the portable computation. [Receipt pins](through-272-inputs.json)
+
 ## Replay
 
 Use Python 3.10 or later with assertions enabled and Git with the blobs at the pinned commit `ee58c7288d659e0cab908bf3742f634d098b9837` available locally. Run in Bash from the experiments repository root.
@@ -127,4 +175,16 @@ The `through-264` route verifies the original `depth-261` receipt before checkin
 
 ```bash
 python3 -IBS "$package/replay.py" --receipt through-264
+```
+
+
+Run the incremental route from a checkout or an extracted replay tree with
+Python 3.10 or newer, assertions enabled, and a C++17 compiler named `c++` with
+signed 128-bit integer support. The script compiles the refinement in a
+temporary directory. From the replay root, use the command below. The incremental route uses the through-264 receipt as its
+checkpoint. The earlier commands can replay that checkpoint with the pinned
+Git objects and localization input.
+
+```bash
+python3 -IBS ch39-folded-pell-native-phase/residual-optimizer/replay.py --receipt through-272
 ```

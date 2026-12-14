@@ -1,4 +1,4 @@
-"""Replay the fixed Pell optimizer and finite endpoint exclusions through depth 264."""
+"""Replay the fixed Pell optimizer and finite endpoint exclusions through depth 272."""
 
 import argparse
 from contextlib import redirect_stdout
@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 from subprocess import PIPE, run
 import sys
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
 
@@ -610,8 +611,132 @@ def compute_depth_261(manifest, archive, experiments, dominance, through_153, re
     return (json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n").encode("utf-8")
 
 
+def check_rooted_receipt(receipt, report, depths):
+    """Compare the computed partition with either historical receipt format."""
+    scope = receipt.get("scope", receipt)
+    for field, computed in (
+        ("seed", "root_seed"), ("root_chart", "root_chart"), ("root_tag", "root_tag"),
+        ("squared_threshold", "squared_threshold"), ("eta_closed", "eta_closed"),
+        ("retention_c_closed", "retention_c_closed"), ("J_plus_closed", "J_plus_closed"),
+        ("R571_narrow_ratio_closed", "R571_narrow_ratio_closed"),
+        ("normalized_endings", "necessary_even_suffixes"),
+    ):
+        assert scope[field] == report[computed], field
+
+    expected = receipt.get("groups", receipt.get("boundary"))
+    observed = [group for group in report["groups"] if group["depth"] in depths]
+    assert len(observed) == len(expected) == 4
+    for old, new in zip(expected, observed, strict=True):
+        head = old.get("normalized_ending_head", old.get("normalized_head"))
+        assert (old["depth"], head) == (new["depth"], new["ending_head"])
+        if "physical_ending" in old:
+            assert old["physical_ending"] == new["physical_ending"]
+
+        sides, tags = {"below": 0, "above": 0}, {}
+        routes = 0
+        for row in new["classes"]:
+            routes += row["routes"]
+            for side, count in row["ratio_side_counts"].items():
+                sides[side] += count
+            for tag, count in row["prefix_tag_counts"].items():
+                tags[str(tag)] = tags.get(str(tag), 0) + count
+        if "classes" in old:
+            assert old["terminal_tag"] == new["terminal_tag"]
+            for a, b in zip(old["classes"], new["classes"], strict=True):
+                assert all(a[key] == b[key] for key in ("routes", "row_3_count"))
+                assert b["ratio_side_counts"] == {a["ratio_side"]: a["routes"]}
+                assert a["prefix_tag_counts"] == {str(tag): n for tag, n in b["prefix_tag_counts"].items()}
+            continue
+
+        assert all(old[key] == 0 for key in ("J_plus_intersections", "R571_window_intersections", "weak_hits"))
+        assert old["routes"] == routes
+        side_counts = old.get("ratio_side_counts", old.get("side_counts"))
+        if side_counts is None:
+            side_counts = {side: record["routes"] for side, record in old["sides"].items()}
+        assert side_counts == sides
+        assert old.get("prefix_tag_counts", old.get("cut_tag_counts", old.get("prefix_tags"))) == tags
+        tag_counts = old.get("terminal_tag_counts", old.get("accepted_terminal_tag_counts", old.get("terminal_tags")))
+        if tag_counts is None:
+            tag_counts = {str(old["terminal_tag"]): routes}
+        assert tag_counts == {str(new["terminal_tag"]): routes}
+
+
+def refine_rooted_prefix(binary, eta, length, k, ending, windows, threshold):
+    grid = 2**58
+    a, b = map(Fraction, eta)
+
+    def floor(value):
+        return value * grid // 1
+
+    def ceil(value):
+        return -floor(-value)
+
+    left, right = windows[0]
+    arguments = (
+        floor(1-b), ceil(1-a), floor(a/(2-a)), ceil(b/(2-b)),
+        floor(left), ceil(right), floor(threshold), length, k, ending,
+    )
+    data = " ".join(map(str, arguments)) + "\n"
+    output = run([binary], input=data, stdout=PIPE, text=True, check=True).stdout
+    blocks = []
+    for side, line in zip(("below", "above"), output.splitlines(), strict=True):
+        edge, score, routes, count = map(int, line.split())
+        if routes:
+            ratio = Fraction(edge, grid)
+            gaps = tuple(a - ratio if side == "below" else ratio - b for a, b in windows)
+            upper = Fraction(score, grid)
+            assert min(gaps) > 0 and upper < threshold and 0 < count <= routes
+            blocks.append((side, gaps, upper, routes, count))
+    return blocks
+
+
+def compute_through_272(manifest):
+    """Replay the increment from the frozen #3835 receipt and extracted sources."""
+    inputs = json.loads((HERE / "through-272-inputs.json").read_bytes())
+
+    def read_pin(pin):
+        name = pin["path"]
+        return json.loads(checked((HERE / name).read_bytes(), pin["sha256"], name))
+
+    def source(name):
+        path = HERE.parents[1] / name
+        key = str(REPOSITORY_REPLAY / name)
+        return load_module(checked(path.read_bytes(), manifest["experiments"]["sha256"][key], key), path)
+
+    prior = read_pin(inputs["prior"])
+    gluing = read_pin(inputs["narrow_window"])
+    narrow = gluing["curvature_anchor"]["terminal_ratio_window"]
+    assert gluing["eta"] == prior["eta_closed"] and gluing["terminal_ratio"] == prior["J_plus_closed"]
+    assert gluing["residual_even_suffixes"] == prior["necessary_even_suffixes"]
+    source_receipts = []
+    for pair, first in zip(inputs["depth_pairs"], range(265, 272, 2), strict=True):
+        assert pair["depths"] == [first, first + 1]
+        for provenance in ("original", "independent"):
+            source_receipts.append((read_pin(pair[provenance]), pair["depths"]))
+
+    chart = source("ch39-folded-pell-native-phase/tie-124/matched.py")
+    native = source("ch39-folded-pell-native-language.py")
+    cut = load_module((HERE / "finite_cut.py").read_bytes(), HERE / "finite_cut.py")
+    with TemporaryDirectory(prefix="pell-rooted-") as build:
+        binary = Path(build) / "rooted-refine"
+        run(["c++", "-O3", "-std=c++17", "-Wall", "-Wextra", "-Werror",
+             HERE / "rooted_refine.cpp", "-o", binary], check=True)
+
+        def refine(length, k, ending, windows, threshold):
+            return refine_rooted_prefix(binary, prior["eta_closed"], length, k, ending, windows, threshold)
+
+        report = cut["replay_rooted_extension"](SimpleNamespace(**chart), native, prior, narrow, 272, refine)
+    for historical, depths in source_receipts:
+        check_rooted_receipt(historical, report, depths)
+    report["prior_candidate"] = inputs["candidate"]
+    report["prior_receipt_sha256"] = inputs["prior"]["sha256"]
+    return (json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n").encode("utf-8")
+
+
 def replay(experiments_root, receipt="optimizer"):
     manifest = json.loads((HERE / "inputs.json").read_bytes())
+    if receipt == "through-272":
+        return compute_through_272(manifest)
     archive = read_archive(manifest)
     experiments = read_experiments(experiments_root, manifest["experiments"])
     optimizer_receipt, optimizer = compute_optimizer(experiments, manifest, archive)
@@ -632,7 +757,7 @@ def main():
     parser.add_argument(
         "--receipt",
         choices=("optimizer", "prepend", "audit", "depth-91", "depth-91-audit",
-                 "through-153", "depth-261", "through-264"),
+                 "through-153", "depth-261", "through-264", "through-272"),
         default="optimizer", help="receipt to emit after the corresponding verification",
     )
     args = parser.parse_args()
