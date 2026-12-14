@@ -373,7 +373,8 @@ struct Audit {
         std::ifstream cuts(cuts_path);
         cuts >> tighter.from >> tighter.to;
         assert(cuts && ((tighter.from == 16 && tighter.to == 18) ||
-                        (tighter.from == 18 && tighter.to == 19)));
+                        (tighter.from == 18 && tighter.to == 19) ||
+                        (tighter.from == 19 && tighter.to == 20)));
         auto read_interval = [&cuts]() {
             Box b;
             cuts >> b.lo >> b.hi;
