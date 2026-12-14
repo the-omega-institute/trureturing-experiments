@@ -88,3 +88,25 @@ done
 | 121 | 10 | 70,470 | f5f20e44bcc16346d12c5ed3d6118e5d96cbbeeda11c4afb2b012e9f12235343 |
 | 122 | 4 | 72,036 | cfce27c85dbeb3ba39acc3bd529080909af9868402bf07eb5e63cdcc9f145618 |
 | 123 | 10 | 73,602 | 18ec6c23a3fec09f2cf63e6f3bd0a85be1def7850fed421bf6fbb4f80c9946a9 |
+
+## Depth 125
+
+At the full accepted tail crossing, the inclusive transfer also excludes
+squared Bell scores at or above 196/25 for every accepted root-0 word of
+depth 125. The 51-row prefix ends at an odd inlet tag. Each of the 58
+canonical depth-74 suffixes reaches accepting tag 10, and each exchanged
+suffix reaches rejecting tag 9. The exact frontier has 76,734 prefix classes.
+The replay puts 50,112 terminal ratio intervals below the closed window and
+26,622 above it. The minimum gap is
+`7826588559456600485330636453580766679 / 2^128`.
+
+Use the three generated inputs with the same replay entry.
+
+```sh
+python3 -EBS "$signed/depth-119/replay.py" --depth 125 three-pair.json tight-gap.json adaptive.json > depth-125.json
+sha256sum depth-125.json
+```
+
+The expected digest is `906ca1a2eb0ee21e7968bcae267de83fd1324ec31cc580bab91b9dffb18f2df7`. The result uses the same fixed Pell seed,
+common retention, accepted root-0 language, and matching and realization
+hypotheses as the depth-119 proof.
