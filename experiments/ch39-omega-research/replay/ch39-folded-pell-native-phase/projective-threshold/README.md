@@ -57,6 +57,10 @@ For degree-two retention in the closed R576–R577 band, any nonempty finite equ
 
 For the fixed model and shared retention above, the endpoint congruences bound the length of any nonempty exact hit in the same closed band. Through reduced rational denominator `4145757130570247651795916`, the lower bound is `498239397201043227488` gates. Through primitive quadratic coefficient height `20000000000000000`, it is `8993896728390` gates. Both are necessary arithmetic bounds. [Endpoint word-length proof and replay](endpoint-length.md)
 
+## Leading coefficients and mandatory degree drops
+
+The exact 100-state leading-matrix quotient controls words whose matrix degree reaches \(2d+2\) at every step of input degree \(d\). A minimal polynomial of an exact hit along such a word has leading coefficient supported on 39 primes and squarefree away from \(2,3,5\). This restriction excludes all 29 rational and 37 quadratic candidates left by the prior arithmetic tests. Any nonempty exact hit under the two endpoint-length caps must therefore contain a step of degree \(2d\), and the endpoint length bounds still apply. [Proof, full quotient and candidate exclusions](degree-drop.md)
+
 ## Portable replay and original evidence
 
 From this directory run `python3 -IBS replay.py` with Python 3.8 or newer. The script uses the standard library and reads the sibling phase-envelope model to check the gate order and classify endpoint frames. It succeeds with exit zero after comparing the exact results with the original receipts. [Replay](replay.py) · [Phase envelope model](../phase-envelope/model.json) · [Original receipts and SHA-256 digests](evidence.json) · [Quadratic inputs and provenance](quadratic-inputs.json)

@@ -16,6 +16,7 @@ PRIMES = (5, 13, 29, 31)
 PHASE_MODEL_SHA256 = "1e1b64fafb081f4f6103dc4b7107d801987ef81877e1703ca4e1f0e618636ad5"
 QUADRATIC_INPUTS_SHA256 = "d2bf7d25bddf8584d0357246ec57d20db348d998c9be6eafae5ff011c282371f"
 ENDPOINT_LENGTH_INPUTS_SHA256 = "fdf2ab0bb86a82edba674911bd02efb36e3e2299934fc5635de1ecdc55c0a716"
+DEGREE_DROP_INPUTS_SHA256 = "2c244118cf2e805843342053fc3f249bad74344a6ecfda78a8e05a7e61441626"
 HEIGHT_CAP = 10**16
 VALUATION_CAPS = {3: 2, 7: 1, 19: 1}
 COEFFICIENT_BASIS = (
@@ -780,6 +781,213 @@ def endpoint_length_replay(matched, numerators, quadratic_inputs, quadratic):
                       "coordinate_bounds": bounds, **summarize_lengths(quadratic_rows, review["quadratic"])},
     }
     assert (json.dumps(receipt, indent=2) + "\n").encode("utf-8") == expected
+    return receipt
+
+
+def small_factorization(value):
+    assert value > 0
+    factors = {}
+    divisor = 2
+    while divisor * divisor <= value:
+        if value % divisor == 0:
+            exponent = valuation(value, divisor)
+            factors[divisor] = exponent
+            value //= divisor**exponent
+        divisor += 1
+    if value > 1:
+        factors[value] = 1
+    return factors
+
+
+def leading_matrix_quotient(gates, archive):
+    seed = outer(SEED)
+    states = [seed]
+    indices = {seed: 0}
+    words = [()]
+    contents = set()
+    first_contents = set()
+    drops = 0
+    layers = Counter()
+    # Insertion order gives breadth-first state IDs and the first shortest word.
+    for state_id, state in enumerate(states):
+        assert state_id < len(archive["states"])
+        transitions = []
+        for address, gate in enumerate(gates):
+            image = square_step(state, gate, 0, 1)
+            content = 0
+            for row in image:
+                for entry in row:
+                    content = gcd(content, entry)
+            if not content:
+                drops += 1
+                transitions.append(None)
+                continue
+            target = tuple(tuple(entry // content for entry in row) for row in image)
+            if target not in indices:
+                indices[target] = len(states)
+                states.append(target)
+                words.append(words[state_id] + (address,))
+            assert indices[target] != 0
+            contents.add(content)
+            if state_id == 0:
+                first_contents.add(content)
+            transitions.append([indices[target], content])
+        assert archive["states"][state_id] == {
+            "primitive_matrix": [entry for row in state for entry in row],
+            "shortest_word": list(words[state_id]),
+            "transitions_by_gate": transitions,
+        }
+        layers[len(words[state_id])] += 1
+    assert len(states) == len(archive["states"]) == 100
+    assert drops == archive["zero_edges"] == 896
+    assert dict(layers) == {0: 1, 1: 26, 2: 45, 3: 24, 4: 4}
+    assert {str(n): count for n, count in layers.items()} == archive["state_layers_from_seed"]
+
+    edge_factors = {content: small_factorization(content) for content in contents}
+    assert json.loads(json.dumps(edge_factors)) == archive["edge_content_factorizations"]
+    edge_primes = {prime for factors in edge_factors.values() for prime in factors}
+    assert edge_primes == {2, 3, 5}
+    for key, values in (("edge_valuation_maxima", contents),
+                        ("first_edge_valuation_maxima", first_contents)):
+        assert {str(p): max(edge_factors[e].get(p, 0) for e in values)
+                for p in edge_primes} == archive[key]
+
+    terminal = {1: set(), -1: set()}
+    max_score = Fraction(0)
+    for state in states[1:]:
+        total = trace(state)
+        assert total > 0
+        numerator = trace(matmul(BELL, state))
+        max_score = max(max_score, abs(Fraction(numerator, total)))
+        for sign, values in terminal.items():
+            values.add(abs(5*numerator - 14*sign*total))
+    assert max_score == Fraction(5, 3)
+    assert str(max_score) == archive["maximum_limit_absolute_score"]
+    assert {str(sign): sorted(values) for sign, values in terminal.items()} == (
+        archive["signed_abs_terminal_values"]
+    )
+    terminal_factors = {}
+    for sign, values in terminal.items():
+        assert len(values) == 41 and min(values) > 0
+        powers = {}
+        # The lcm valuations are the maxima over the individual values.
+        for value in values:
+            for prime, exponent in small_factorization(value).items():
+                powers[prime] = max(powers.get(prime, 0), exponent)
+        terminal_factors[sign] = powers
+    assert json.loads(json.dumps(terminal_factors)) == archive["terminal_lcm_factorizations"]
+    assert terminal_factors[1] == terminal_factors[-1]
+    outside_edge_primes = set(terminal_factors[1]) - edge_primes
+    assert len(outside_edge_primes) == 36
+    assert all(terminal_factors[1][p] == 1 for p in outside_edge_primes)
+    allowed = sorted(edge_primes | outside_edge_primes)
+    assert allowed == archive["allowed_primes"]
+    return allowed, edge_primes, terminal_factors[1]
+
+
+def leading_obstruction(leading, allowed, edge_primes, terminal_powers):
+    residue = leading
+    assert residue > 0
+    for prime in allowed:
+        exponent = valuation(residue, prime)
+        if prime not in edge_primes and exponent > terminal_powers[prime]:
+            return {"repeated_terminal_prime": prime, "valuation": exponent}
+        residue //= prime**exponent
+    return {} if residue == 1 else {"factor_outside_allowed_primes": residue}
+
+
+def degree_drop_replay(gates, source_hashes, lengths):
+    directory = Path(__file__).resolve().parent
+    raw_inputs = (directory / "degree-drop-inputs.json").read_bytes()
+    assert sha256(raw_inputs).hexdigest() == DEGREE_DROP_INPUTS_SHA256
+    manifest = json.loads(raw_inputs)
+    assert manifest["r581_leading_review"]["verdict"] == "approve"
+    assert manifest["mandatory_degree_drop_review"]["verdict"] == "approve"
+
+    def load_receipt(key):
+        record = manifest[key]["receipt"]
+        raw = (directory / record["portable_file"]).read_bytes()
+        assert sha256(raw).hexdigest() == record["sha256"]
+        return raw
+
+    original = json.loads(load_receipt("r580_leading"))
+    original_inputs = original["inputs"]
+    band = lengths["retention_closed"]
+    pin = lengths["source_commit"]
+    assert original_inputs["formalization_commit"] == pin
+    assert original_inputs["inherited_retention_band"] == band
+    assert original_inputs["alphabet_size"] == len(gates) == 64
+    assert tuple(original_inputs["seed"]) == SEED
+    assert tuple(map(tuple, original_inputs["reader"])) == BELL
+    assert set(map(Fraction, original_inputs["signed_thresholds"])) == {Fraction(14, 5), Fraction(-14, 5)}
+    assert all(source_hashes[f"SheetBeat/{name}.lean"] == digest
+               for name, digest in original_inputs["pinned_source_sha256"].items())
+    transcribed = original_inputs["r578_envelope_band_transcription"]
+    assert transcribed[0] == band[0]
+    assert Fraction(transcribed[1]) == 1000 * Fraction(band[1])
+
+    quotient = original["leading_matrix_closure"]
+    allowed, edge_primes, terminal_powers = leading_matrix_quotient(gates, quotient)
+    leading_hash = manifest["r580_leading"]["receipt"]["sha256"]
+    length_hash = sha256((directory / "endpoint-length-r579.json").read_bytes()).hexdigest()
+    length_review_hash = sha256((directory / "endpoint-length-r580.json").read_bytes()).hexdigest()
+    independent = json.loads(load_receipt("mandatory_degree_drop_review"))
+    assert independent["source_commit"] == pin and independent["retention_closed"] == band
+    assert independent["input_sha256"] == {
+        "leading": leading_hash, "length": length_hash, "length_independent": length_review_hash,
+        "root": manifest["mandatory_degree_drop"]["receipt"]["sha256"],
+    }
+    assert independent["leading"] == {
+        "allowed_primes": allowed,
+        "drop_transitions": quotient["zero_edges"],
+        "gates_per_state": len(gates),
+        "states": len(quotient["states"]),
+        "terminal_lcm_factors_for_either_sign": {str(p): e for p, e in terminal_powers.items()},
+    }
+
+    records = {}
+    for family, cap_key, metadata in (
+        ("rational", "denominator_cap", {"numerator", "denominator", "parent_coefficients"}),
+        ("quadratic", "height_cap", {"coefficients", "height", "basis_coordinates"}),
+    ):
+        table = lengths[family]
+        exclusions = Counter()
+        prior_counts = Counter(" ".join(sorted(row.keys() - metadata)) for row in table["rows"])
+        rows = []
+        for row in table["rows"]:
+            if "lengths" not in row:
+                continue
+            assert row["lengths"]["nonmatching_minimum"] is None
+            if family == "rational":
+                identity = [row["numerator"], row["denominator"]]
+                leading = identity[1]
+            else:
+                identity = row["coefficients"]
+                leading = identity[0]
+            obstruction = leading_obstruction(leading, allowed, edge_primes, terminal_powers)
+            exclusions.update(obstruction.keys() & {"repeated_terminal_prime", "factor_outside_allowed_primes"})
+            rows.append({"candidate": identity, "leading_coefficient": leading, "obstruction": obstruction})
+        remaining = sum(not row["obstruction"] for row in rows)
+        assert remaining == 0 and len(rows) == table["arithmetic_survivors"]
+        assert independent["candidates"][family] == {
+            "cap": table[cap_key],
+            "prior_row_counts": dict(prior_counts),
+            "leading_obstructions": dict(exclusions),
+            "remaining": remaining,
+            "minimum_length_if_hit": table["minimizers"]["minimum"]["lengths"]["minimum"],
+        }
+        records[family] = {
+            "survivors_of_prior_filters": len(rows),
+            "survivors_after_leading_filter": remaining,
+            "rows": rows,
+        }
+    combined = {
+        "inputs": {"leading": leading_hash, "length": length_hash},
+        "allowed_primes": allowed,
+        "retention_closed": band,
+        "records": records,
+    }
+    assert (json.dumps(combined, indent=2) + "\n").encode("utf-8") == load_receipt("mandatory_degree_drop")
 
 
 def main():
@@ -878,8 +1086,10 @@ def main():
         vectors, first, gates, row_squares, root["source_commit"], source_hashes
     )
     print("Quadratic replay matched the original R578 certificate byte for byte for all 20 candidates.")
-    endpoint_length_replay(matched, numerators, quadratic_inputs, quadratic)
+    lengths = endpoint_length_replay(matched, numerators, quadratic_inputs, quadratic)
     print("Endpoint length replay matched all 265 original R579 rows and the R580 branch minima.")
+    degree_drop_replay(gates, source_hashes, lengths)
+    print("Degree-drop replay matched all 6,400 leading transitions and excluded all 66 no-drop candidates.")
 
 
 if __name__ == "__main__":
