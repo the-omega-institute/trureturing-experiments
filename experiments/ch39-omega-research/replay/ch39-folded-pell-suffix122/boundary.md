@@ -65,3 +65,5 @@ cat interval.txt boundary.txt | sha256sum
 Expected SHA-256 is `a0344846968f2f6c7cac0f993e52495ccda2b829fe3dba3473969b4d71cb5119`.
 The verifier uses rational interval arithmetic and the standard library.
 The native witness replay uses the same matrix operations as the original suffix certificate.
+
+The [reachable tag-0 certificate](reachable.md) extends the proven native retention range through `c=0.819200` and gives a native counterexample at `c=0.819206`.
