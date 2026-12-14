@@ -1,0 +1,328 @@
+{
+  "issue": 8453,
+  "source_commit": "33b070763fe518b562f133e8d4abe9b2ea54f734",
+  "retention_closed": [
+    "25403090729307389495492689515641211355364348609789811428867817400712726748211/31250000000000000000000000000000000000000000000000000000000000000000000000000",
+    "8128989033378364638557660645005187633716591555313029563006915400296807/10000000000000000000000000000000000000000000000000000000000000000000000"
+  ],
+  "input_sha256": {
+    "sshx-r577-cover-and-exact-roots.FKZ2oPlH/odd-prime-extension-example/replay.json": "2c4049ef0c71d9467881a5230c19c2cf3d9af7a2978e2fdf9fd55827cd8cc159",
+    "sshx-r578-algebraic-and-rooted-frontier.X2Kgso0S/algebraic-root-next-obstruction/quadratic-certificate.json": "2dadd12b934a45d59df79f1673adc368773923246ad129069466ea708fe6cea6",
+    "8453-endpoint-congruence-root.yJp2AyGc/matching.stdout": "02d368fa631891c28d202d4be97b8cbc30b3f6c8443521215f2c97754ce63e23",
+    "sshx-r579-endpoints-and-quadratic-height.HQdogYH6/endpoint-congruence-length-bound/replay.json": "b7bd3301dc0cec3db52f667730f7f65287588aec80733c5f3dc4855936e2c94c",
+    "sshx-r577-cover-and-exact-roots.FKZ2oPlH/all-prime-criterion-audit/independent-replay.json": "6126b3be93aef9a320bd7ac8dd92036bfd38a7985c1946595605fa77a523de82",
+    "sshx-r578-algebraic-and-rooted-frontier.X2Kgso0S/rooted-271-272-analysis/rooted-271-272.json": "4aefcf0f7d26155998ac1edfd1b707cdc5db0fbf8a995caa37fe1f0627033daf",
+    "sshx-r577-cover-and-exact-roots.FKZ2oPlH/rooted-269-270-analysis/rooted-269-270.json": "3560de2267bf8b56028778fdd656c1aa6939e21f381162bf4a1eb2deda1b74aa",
+    "8453-phase-envelope-root.xUgbMzfc/candidate-archive/experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/phase-envelope/model.json": "1e1b64fafb081f4f6103dc4b7107d801987ef81877e1703ca4e1f0e618636ad5",
+    "sshx-r578-algebraic-and-rooted-frontier.X2Kgso0S/algebraic-root-next-obstruction/verify_quadratic.py": "9776703b1922845b0589c00099f1cbc138e21f2d7eefb546f0bab53b3fcdcded",
+    "sshx-r577-cover-and-exact-roots.FKZ2oPlH/odd-prime-extension-example/replay.py": "0fed2887fd6a5493150abbae100a918059e47087bf7e9399d9fd77aab3763980",
+    "sshx-r579-endpoints-and-quadratic-height.HQdogYH6/endpoint-congruence-length-bound/replay.py": "a0761452995237698839fa767b4ae3076b0729af99007dd7dbb18a900f28fec6",
+    "sshx-r579-endpoints-and-quadratic-height.HQdogYH6/endpoint-congruence-length-bound/proof.md": "5c81db45693963bd212ba1f45061747f68559a6b19c87a4370284a7cdcbe8cd5",
+    "8453-endpoint-congruence-root.yJp2AyGc/proof.md": "ea8247025d6aefb57b7b72b7e7d3aa0ea3895c6a5d67e9c4c7459c077c33b3ed",
+    "sshx-r580-length-and-asymptotic-frontier.F1rdP6s5/goal.json": "6e2678829a6384b1dd5d7398768fb649f67dc50752b903b2efd13f65c9ebdb18"
+  },
+  "pinned_lean_source_sha256": {
+    "HurwitzChiralParity.lean": "e306981c47437fe3d1183b9ecc53fa9070e1b7a1f92acb3d5e1113102b2b61d0",
+    "HurwitzGateRelation.lean": "d72f1c4c19f3289cd21f894c27a54c2528ceba4180f8e53625101c854954b80e",
+    "Klein64TwoSheetPurity.lean": "7d4bf6f79bef2e61e0f5f499f3e5c3fb22d9e380911072bbd98c561145c8823e",
+    "LabelledQubit/LaboratoryFrame.lean": "e8a5f647adb1f4dc685eced665c65d23db4d0305a275c8cf04862da2a66b4f0d",
+    "LabelledQubit/PhysicalMatrix.lean": "f212414e989e4983fc96f0543e3b434c27c9d00aa53eb4dc16692c141cc35846",
+    "NativeCyclicSpinObstruction.lean": "63c00f6206526f98b7be96059cd94eccb85c8fcd1be1feb976df63dbdba1dbd1",
+    "SheetBeat/Klein64NineMatrixSquare.lean": "5f36daf71d2d4159c4a7863e8293ce9ccf014599f52e733def01335cb22fc2f7",
+    "SheetBeat/PellBellReadoutCap.lean": "fcce9ad2fbd25797c81e247ab8b11796bda269ed18c8129762c74149c0cc79d3",
+    "SheetBeat/PellLaboratoryBellGap.lean": "bed89069622733e783a577c1059476e9088f1b3fec96009a71393d1dccc8f6dc",
+    "SheetBeat/PellLaboratoryTransport.lean": "a01b66efa2f8783028c3b0ca0effd49867dccd6ad0613a941d1869f883ed26ad"
+  },
+  "endpoints": {
+    "products": 576,
+    "rays": 144,
+    "numerators": [
+      -28,
+      -18,
+      -16,
+      -14,
+      -4,
+      -2,
+      0,
+      2,
+      4,
+      14,
+      16,
+      18,
+      28
+    ],
+    "matching_rows": [
+      [
+        -1,
+        0,
+        4
+      ],
+      [
+        -1,
+        1,
+        4
+      ],
+      [
+        1,
+        0,
+        4
+      ],
+      [
+        1,
+        1,
+        4
+      ]
+    ],
+    "contexts": 5567,
+    "matching_by_case": {
+      "unbalanced": 140,
+      "balanced_side": 16
+    },
+    "taylor_samples_reproduced": 40,
+    "tangent_score_slope": "4/5",
+    "linear_imbalance_coefficient": "12/125",
+    "balanced_coefficient_per_central": "6/125",
+    "balanced_side_offset": "-3871/6250",
+    "jet_rows": [
+      [
+        "3/25",
+        "7/50",
+        "123/1250",
+        [
+          "-1239/250",
+          "-7/10",
+          "-1911/250"
+        ]
+      ],
+      [
+        "3/25",
+        "7/50",
+        "123/1250",
+        [
+          "-1239/250",
+          "-7/10",
+          "-1911/250"
+        ]
+      ],
+      [
+        "-6/25",
+        "-7/25",
+        "-54/625",
+        [
+          "-1099/125",
+          "-63/125",
+          "-427/125"
+        ]
+      ]
+    ]
+  },
+  "mismatch_coprime_to_ten_parts": [
+    1,
+    3,
+    7,
+    11,
+    13,
+    21,
+    23
+  ],
+  "signed_constant_term_valuations": {
+    "3": {
+      "modulus": 27,
+      "states": 23,
+      "signed_maxima": [
+        2,
+        2
+      ]
+    },
+    "7": {
+      "modulus": 49,
+      "states": 109,
+      "signed_maxima": [
+        1,
+        1
+      ]
+    },
+    "19": {
+      "modulus": 361,
+      "states": 163,
+      "signed_maxima": [
+        1,
+        1
+      ]
+    }
+  },
+  "small_excluding_prime_count": 1028,
+  "uniform_prime_pool_size": 1044,
+  "inherited_prime_certificate_checks": {
+    "5": "squaring orbits",
+    "13": "squaring orbits",
+    "29": "squaring orbits",
+    "31": "squaring orbits",
+    "37": "squaring orbits",
+    "53": "squaring orbits",
+    "79": "squaring orbits",
+    "113": "squaring orbits",
+    "127": "squaring orbits",
+    "239": "squaring orbits",
+    "317": "squaring orbits",
+    "419": "squaring orbits",
+    "463": "squaring orbits",
+    "773": "squaring orbits",
+    "1459": "squaring orbits",
+    "1973": "squaring orbits",
+    "4099": "squaring orbits",
+    "4831": "squaring orbits",
+    "6911": "squaring orbits",
+    "94781": "subgroup membership",
+    "375511": "subgroup membership",
+    "5080241": "subgroup membership",
+    "5892839": "subgroup membership",
+    "9835393": "subgroup membership",
+    "329146109": "subgroup membership",
+    "592484533": "subgroup membership",
+    "692951621": "subgroup membership",
+    "1321457251": "subgroup membership",
+    "40875440367953": "subgroup membership",
+    "153671991206141": "projection to order five",
+    "1459151454089052569": "subgroup membership",
+    "1930090659466259959": "subgroup membership",
+    "8764795566591513203": "projected logarithms",
+    "870338784994158732323119": "subgroup membership",
+    "1540923604208555935011883": "subgroup membership"
+  },
+  "quadratic_coordinate_bounds": [
+    20,
+    14,
+    6
+  ],
+  "rational": {
+    "denominator_cap": 4145757130570247651795916,
+    "candidate_count": 95,
+    "survivors": 29,
+    "minima": {
+      "nonmatching": null,
+      "simple": {
+        "row": {
+          "numerator": 2770819527606285420676841,
+          "denominator": 3408565956023620751859561,
+          "parent_coefficients": [
+            19,
+            6
+          ],
+          "lengths": {
+            "minimal_polynomial_at_one": 637746428417335331182720,
+            "modulus": 996478794402086454973,
+            "imbalance_divisor": 996478794402086454973,
+            "nonmatching_minimum": null,
+            "simple_minimum": 498239397201043227488,
+            "double_minimum": 1723908314315609567142,
+            "minimum": 498239397201043227488
+          }
+        },
+        "full_endpoint_divisibility": {
+          "length": 498239397201043227488,
+          "row_2_count": 498239397201043227487,
+          "v2_at_one": 7,
+          "v5_at_one": 1
+        }
+      },
+      "double": {
+        "row": {
+          "numerator": 2770819527606285420676841,
+          "denominator": 3408565956023620751859561,
+          "parent_coefficients": [
+            19,
+            6
+          ],
+          "lengths": {
+            "minimal_polynomial_at_one": 637746428417335331182720,
+            "modulus": 996478794402086454973,
+            "imbalance_divisor": 996478794402086454973,
+            "nonmatching_minimum": null,
+            "simple_minimum": 498239397201043227488,
+            "double_minimum": 1723908314315609567142,
+            "minimum": 498239397201043227488
+          }
+        },
+        "full_endpoint_divisibility": {
+          "length": 1723908314315609567142,
+          "row_2_count": 574636104771869855714,
+          "v2_at_one": 7,
+          "v5_at_one": 1
+        }
+      }
+    },
+    "overall_minimum": 498239397201043227488,
+    "all_rows_match_r579": true
+  },
+  "quadratic": {
+    "height_cap": 20000000000000000,
+    "candidate_count": 170,
+    "survivors": 37,
+    "minima": {
+      "nonmatching": null,
+      "simple": {
+        "row": {
+          "height": 15093221733668568,
+          "coefficients": [
+            15093221733668568,
+            -7121273992161379,
+            -4184794940071229
+          ],
+          "basis_coordinates": [
+            -1,
+            2,
+            2
+          ],
+          "lengths": {
+            "minimal_polynomial_at_one": 3787152801435960,
+            "modulus": 94678820035899,
+            "imbalance_divisor": 31559606678633,
+            "nonmatching_minimum": null,
+            "simple_minimum": 15779803339318,
+            "double_minimum": null,
+            "minimum": 15779803339318
+          }
+        },
+        "full_endpoint_divisibility": {
+          "length": 15779803339318,
+          "row_2_count": 15779803339317,
+          "v2_at_one": 3,
+          "v5_at_one": 1
+        }
+      },
+      "double": {
+        "row": {
+          "height": 18759636357427541,
+          "coefficients": [
+            18759636357427541,
+            -6540914582965230,
+            -7079352215404431
+          ],
+          "basis_coordinates": [
+            -3,
+            3,
+            2
+          ],
+          "lengths": {
+            "minimal_polynomial_at_one": 5139369559057880,
+            "modulus": 128484238976447,
+            "imbalance_divisor": 128484238976447,
+            "nonmatching_minimum": null,
+            "simple_minimum": 64242119488225,
+            "double_minimum": 8993896728390,
+            "minimum": 8993896728390
+          }
+        },
+        "full_endpoint_divisibility": {
+          "length": 8993896728390,
+          "row_2_count": 2997965576130,
+          "v2_at_one": 3,
+          "v5_at_one": 1
+        }
+      }
+    },
+    "overall_minimum": 8993896728390,
+    "all_rows_match_r579": true
+  }
+}

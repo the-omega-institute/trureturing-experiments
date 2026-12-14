@@ -1,0 +1,8 @@
+Pell threshold replay matched the original polynomial and four-prime evidence.
+Endpoint replay matched all 576 products and the original depth-six Taylor evidence.
+Quadratic replay matched the original R578 certificate byte for byte for all 20 candidates.
+Endpoint length replay matched all 265 original R579 rows and the R580 branch minima.
+Degree-drop replay matched all 6,400 leading transitions and excluded all 66 no-drop candidates.
+Capped exclusion replay covered all 66 candidates using 23 prime graphs (44,159 states), squaring-orbit certificates and raw modulo-9 closures.
+Doubled-cap enumeration matched 378 rational and 1,342 quadratic rows (119 and 364 arithmetic survivors).
+Larger-cap replay excluded all 417 shell survivors using 310 prime-graph witnesses, 97 minus-one orbits, 7 prime-power graph witnesses and 3 residual proofs.

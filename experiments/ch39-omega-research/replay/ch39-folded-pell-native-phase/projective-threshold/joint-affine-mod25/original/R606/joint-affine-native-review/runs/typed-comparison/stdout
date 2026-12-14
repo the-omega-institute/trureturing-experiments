@@ -1,0 +1,11 @@
+ReviewTypes.lean:63:17: error(lean.unknownIdentifier): Unknown identifier `liftIO`
+PellJointAffine.side_for_successful_point (r : Residue)
+  (hr : r = 2 ∨ r = 7 ∨ r = 12 ∨ r = 17 ∨ r = 9 ∨ r = 14 ∨ r = 19 ∨ r = 24) : SideCertificate r
+PellJointAffine.no_hit_at_successful_point (r : Residue)
+  (hr : r = 2 ∨ r = 7 ∨ r = 12 ∨ r = 17 ∨ r = 9 ∨ r = 14 ∨ r = 19 ∨ r = 24) : ¬HasHitAtRoot r
+JointAffineReview.exact_side_domain (r : Residue) (h : ZMod.val r % 5 = 2 ∨ ZMod.val r % 5 = 4) :
+  SideCertificate r ↔ Certified r
+theorem JointAffineReview.old_condition_at_twelve : HasHitAtRoot 12 ↔ has_hit_at_mod25_root :=
+Iff.rfl
+'JointAffineReview.exact_side_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointAffineReview.old_consequence_from_joint' depends on axioms: [propext, Classical.choice, Quot.sound]

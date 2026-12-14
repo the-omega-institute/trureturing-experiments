@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "flight_id": "6b205f5cc25a0f5f2b708ec1",
+  "attempt": 1,
+  "stage": "thinking",
+  "status": "COMPLETE",
+  "reason_code": "COMPLETE",
+  "execution_failure": null,
+  "carrier_exit": 0,
+  "run_dir": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5cc25a0f5f2b708ec1/attempt-1",
+  "result_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5cc25a0f5f2b708ec1/attempt-1/result.json",
+  "completion_sentinel_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5cc25a0f5f2b708ec1/attempt-1/completion.sentinel",
+  "log_refs": {
+    "stdout": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5cc25a0f5f2b708ec1/attempt-1/worker.stdout.log",
+    "stderr": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5cc25a0f5f2b708ec1/attempt-1/worker.stderr.log",
+    "last_message": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5cc25a0f5f2b708ec1/attempt-1/last-message.txt"
+  },
+  "verdict": "propose",
+  "started_at": "2026-12-14T21:27:56Z",
+  "finished_at": "2026-12-14T21:36:34Z",
+  "duration_seconds": 518,
+  "work_target": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor",
+  "sandbox": "danger-full-access",
+  "brief_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5cc25a0f5f2b708ec1/attempt-1/brief.md"
+}

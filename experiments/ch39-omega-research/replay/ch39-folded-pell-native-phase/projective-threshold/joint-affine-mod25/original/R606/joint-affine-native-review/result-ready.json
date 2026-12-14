@@ -1,0 +1,472 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "issue": "trureturing-books #8453",
+    "summary": "The unchanged R605 side certificate and full native theorem compile and exclude the finite squared Bell threshold under the stated point-root hypotheses at eight residues modulo 25.",
+    "theorems": {
+      "side": "PellJointAffine.side_for_successful_point",
+      "full": "PellJointAffine.no_hit_at_successful_point",
+      "exact_side_domain": "JointAffineReview.exact_side_domain",
+      "first_submission_comparison": "JointAffineReview.old_condition_at_twelve"
+    },
+    "certified_points_mod25": [
+      2,
+      7,
+      12,
+      17,
+      9,
+      14,
+      19,
+      24
+    ],
+    "arithmetic": {
+      "r605_snapshots_verified": 108,
+      "root_report_byte_identical": true,
+      "one_point_source_sha256": "3d60d943709ea55c307b5f016cdb7bd7de1a714bf91adbb7cb0c0c7623964e20",
+      "classes": [
+        {
+          "base": 2,
+          "states": 285,
+          "edges": 855,
+          "lane_edges": 4275,
+          "unit_scaling_checks": 85500,
+          "points": [
+            {
+              "point": 2,
+              "raw_states": 760,
+              "projected_states": 285,
+              "zero_side_edges": 0,
+              "shortest_side_word": null,
+              "witness_state": null,
+              "witness_read": null
+            },
+            {
+              "point": 7,
+              "raw_states": 764,
+              "projected_states": 285,
+              "zero_side_edges": 0,
+              "shortest_side_word": null,
+              "witness_state": null,
+              "witness_read": null
+            },
+            {
+              "point": 12,
+              "raw_states": 792,
+              "projected_states": 221,
+              "zero_side_edges": 0,
+              "shortest_side_word": null,
+              "witness_state": null,
+              "witness_read": null
+            },
+            {
+              "point": 17,
+              "raw_states": 792,
+              "projected_states": 285,
+              "zero_side_edges": 0,
+              "shortest_side_word": null,
+              "witness_state": null,
+              "witness_read": null
+            },
+            {
+              "point": 22,
+              "raw_states": 376,
+              "projected_states": 189,
+              "zero_side_edges": 16,
+              "shortest_side_word": [
+                3,
+                1
+              ],
+              "witness_state": [
+                14,
+                9,
+                5,
+                11,
+                16
+              ],
+              "witness_read": 0
+            }
+          ]
+        },
+        {
+          "base": 4,
+          "states": 313,
+          "edges": 939,
+          "lane_edges": 4695,
+          "unit_scaling_checks": 93900,
+          "points": [
+            {
+              "point": 4,
+              "raw_states": 557,
+              "projected_states": 193,
+              "zero_side_edges": 12,
+              "shortest_side_word": [
+                3,
+                1
+              ],
+              "witness_state": [
+                16,
+                11,
+                10,
+                9,
+                14
+              ],
+              "witness_read": 0
+            },
+            {
+              "point": 9,
+              "raw_states": 955,
+              "projected_states": 313,
+              "zero_side_edges": 0,
+              "shortest_side_word": null,
+              "witness_state": null,
+              "witness_read": null
+            },
+            {
+              "point": 14,
+              "raw_states": 1061,
+              "projected_states": 313,
+              "zero_side_edges": 0,
+              "shortest_side_word": null,
+              "witness_state": null,
+              "witness_read": null
+            },
+            {
+              "point": 19,
+              "raw_states": 1093,
+              "projected_states": 313,
+              "zero_side_edges": 0,
+              "shortest_side_word": null,
+              "witness_state": null,
+              "witness_read": null
+            },
+            {
+              "point": 24,
+              "raw_states": 965,
+              "projected_states": 313,
+              "zero_side_edges": 0,
+              "shortest_side_word": null,
+              "witness_state": null,
+              "witness_read": null
+            }
+          ]
+        }
+      ]
+    },
+    "exception_addressed_witness": {
+      "points": [
+        4,
+        22
+      ],
+      "chronological_rows": [
+        3,
+        1
+      ],
+      "addresses_zero_based": [
+        8,
+        8
+      ],
+      "terminal_sign": 1,
+      "comparison_mod25": 0,
+      "receipt": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/addressed-audit-retry/stdout"
+    },
+    "unit_semantics": "A unit has nonzero reduction modulo 5. The affine increments vanish pairwise on multiplication modulo 25, and a common pivot index across the five lifts gives an affine inverse. Each checked edge has a unit factor f. Raw scale u propagates as u^2*f and is cancelled with its inverse in the linear side read. The independent audit also exercised every unit on every lane edge.",
+    "model_dependencies": {
+      "seed": "ww^T/10 with w=(2,1,1,-2), block coordinates (4,1,2,0,0)",
+      "reader_and_words": "Fixed laboratory Bell reader and chronological List (Fin 64), nonempty. Any of the three rows may occur in the prefix, and only labels 1 and 2 are signed matching terminal rows.",
+      "retention": "One shared real c in [0,1], with X=(1-c)/2 at every row.",
+      "algebraic_hypothesis": "The same primitive Q in Z[X], irreducible after rational base change, vanishes at the real X and at a certified point r in ZMod 25.",
+      "native_transfer": "Positive trace, the real bound for nonmatching readers, the signed matching identity and integral divisibility of the comparison by Q."
+    },
+    "first_submitted_condition": "The registered one-point condition is definitionally equal to HasHitAtRoot 12. The joint theorem adds seven possible roots. The same primitive polynomial, rational irreducibility, real retention, nonempty word and threshold conditions apply. The earlier R597 mathematical writeup separately treats transcendental X.",
+    "exact_dependency_consumption": {
+      "lean_version": "4.35.0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "direct_proof_dependencies": [
+        "PellJointAffine.side_for_successful_point",
+        "PellLaboratoryDyadicThreshold.no_hit_of_side_certificate"
+      ],
+      "bridge_object": {
+        "path": "/tmp/ch39-8453-evidence/43990-mod25-unit-quotient.oMgxBYM4/bridge-objects/D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryDyadicThreshold.olean",
+        "bytes": 3283304,
+        "sha256": "e494b42df7f9ad385729a9167474cd865a3edf16545ae235789bf336b38ae18e"
+      },
+      "transport_object": {
+        "path": "/tmp/ch39-8453-evidence/43990-mod25-unit-quotient.oMgxBYM4/bridge-objects/D5/S3/Quantum/AURICOmega/SheetBeat/PellLaboratoryDyadicBlockTransport.olean",
+        "bytes": 5693040,
+        "sha256": "910b63006bdffaecdb1af05bd684764ed5bb582b76b83c15feb01e4fd586c4d1"
+      },
+      "record": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/typed-comparison-retry/stdout",
+      "rebuild": "JointAffine, the shared overlay bridge and the registered one-point module each rebuilt to byte-identical objects."
+    },
+    "unresolved": [
+      "Real equality at the exceptional or other uncovered point classes remains outside this certificate. A modulo-5 root in these classes alone need not lift to a point root modulo 25.",
+      "The modulo-5 root-3 and R603/R604 quadratic quotient obstructions retain their separate hypotheses.",
+      "The global crossing, its arithmetic type, finite attainment and strict finite overshoot remain open."
+    ],
+    "verification_scope": "Native Lean certificates and arithmetic replay in the assigned target. Book validation is hosted CI only.",
+    "artifacts": {
+      "review": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/REVIEW.md",
+      "evidence": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/evidence.json",
+      "side_compile": {
+        "exit_code": 0,
+        "invocation.json": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/side/invocation.json",
+          "bytes": 1430,
+          "sha256": "076032223b2c54f4272465fe0afc1a160e477bdefaf48ce68816de61ef5275fe"
+        },
+        "stdout": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/side/stdout",
+          "bytes": 346,
+          "sha256": "d6a9c156db464eb95f8fd839fdd3a0d49712e2bd15223478cd3ddb8432078953"
+        },
+        "stderr": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/side/stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exit": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/side/exit",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      },
+      "full_compile": {
+        "exit_code": 0,
+        "invocation.json": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/full/invocation.json",
+          "bytes": 1436,
+          "sha256": "7b811cbfa5ab606b8b6a5bc5c061a3f1b9a05b4c85d582437bdb40f31a5dd3fc"
+        },
+        "stdout": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/full/stdout",
+          "bytes": 104,
+          "sha256": "db43b1163b90f71275ccf434a7f45f630587e2deaedea84895dd36024952525f"
+        },
+        "stderr": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/full/stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exit": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/full/exit",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      },
+      "typed_comparison": {
+        "exit_code": 0,
+        "invocation.json": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/typed-comparison-retry/invocation.json",
+          "bytes": 1430,
+          "sha256": "1b4c26d10eba4f6b32a628f9ffef6a6ed16753e584084f31732e703d7467534d"
+        },
+        "stdout": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/typed-comparison-retry/stdout",
+          "bytes": 1767,
+          "sha256": "f622a6d2568ad178a495ee50a0be748a7ac94b7aa3bc82b550bd64ea423e649c"
+        },
+        "stderr": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/typed-comparison-retry/stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exit": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/typed-comparison-retry/exit",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      },
+      "independent_replay": {
+        "exit_code": 0,
+        "invocation.json": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/table-audit/invocation.json",
+          "bytes": 302,
+          "sha256": "bea90591cf8af8f2599d87fffb6f4b38228c7737db139aaac08fb6ab9a8077e4"
+        },
+        "stdout": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/table-audit/stdout",
+          "bytes": 3170,
+          "sha256": "9b494c46d8662e9808fc48d786888417df31c50e8e6df019db293664e619ffae"
+        },
+        "stderr": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/table-audit/stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exit": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/table-audit/exit",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      },
+      "root_replay": {
+        "exit_code": 0,
+        "invocation.json": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/root-original/invocation.json",
+          "bytes": 378,
+          "sha256": "bb4b9f38288b495c3ce50a48c71a5cc890930bff8c51cac13676826873fd4e57"
+        },
+        "stdout": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/root-original/stdout",
+          "bytes": 308,
+          "sha256": "19875114637f84bbbc761bf29c94bd634f4a3a9b8822b7bceee3e36eb0d8ddb7"
+        },
+        "stderr": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/root-original/stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exit": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/root-original/exit",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      },
+      "addressed_replay": {
+        "exit_code": 0,
+        "invocation.json": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/addressed-audit-retry/invocation.json",
+          "bytes": 396,
+          "sha256": "94916d07a26927cc28c9d52853ef5b5c721b72f77b586e324286a7424db35d0d"
+        },
+        "stdout": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/addressed-audit-retry/stdout",
+          "bytes": 31351,
+          "sha256": "a1f390a43935437e384f525c14d01724a009582941a6431074e7f9f35d3ab286"
+        },
+        "stderr": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/addressed-audit-retry/stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exit": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/addressed-audit-retry/exit",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      }
+    },
+    "retained_failed_attempts": {
+      "full-deps": {
+        "exit_code": 1,
+        "invocation.json": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/full-deps/invocation.json",
+          "bytes": 1412,
+          "sha256": "8f0654487bd8893a3863491810a285785f0a3e80cc2c31a6fa8a8fbd581fba7f"
+        },
+        "stdout": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/full-deps/stdout",
+          "bytes": 166,
+          "sha256": "ab6133d288d271e6ff8312e8d477693d739d59a9aaf845f1c69324d496d9490c"
+        },
+        "stderr": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/full-deps/stderr",
+          "bytes": 1205,
+          "sha256": "f89aeb4919516834c5a528d557859e7f0c6abf879092997bade538ae7acc0f60"
+        },
+        "exit": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/full-deps/exit",
+          "bytes": 2,
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        }
+      },
+      "bridge": {
+        "exit_code": 1,
+        "invocation.json": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/bridge/invocation.json",
+          "bytes": 1566,
+          "sha256": "8c100c9658ac6510418582305fba546b9940da116bbd83f4e42459ef0137008c"
+        },
+        "stdout": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/bridge/stdout",
+          "bytes": 365,
+          "sha256": "175104189906fc991d5b8dedf29cbe00081f9664afc4559546f4ca9dd4144e46"
+        },
+        "stderr": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/bridge/stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exit": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/bridge/exit",
+          "bytes": 2,
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        }
+      },
+      "one-point": {
+        "exit_code": 1,
+        "invocation.json": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/one-point/invocation.json",
+          "bytes": 1564,
+          "sha256": "2c871049b71c990e9c3cc23a4a9ba717217d2e1f3f2cd212354622ec7488f13e"
+        },
+        "stdout": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/one-point/stdout",
+          "bytes": 354,
+          "sha256": "9836d0de11c2ba3074ec19410ab20ae3eae758f3ac2f8feb6df5509656c87e2e"
+        },
+        "stderr": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/one-point/stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exit": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/one-point/exit",
+          "bytes": 2,
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        }
+      },
+      "typed-comparison": {
+        "exit_code": 1,
+        "invocation.json": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/typed-comparison/invocation.json",
+          "bytes": 1430,
+          "sha256": "1b4c26d10eba4f6b32a628f9ffef6a6ed16753e584084f31732e703d7467534d"
+        },
+        "stdout": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/typed-comparison/stdout",
+          "bytes": 859,
+          "sha256": "54ba864fef53a3c5585f1b9103b7bf6e0b195b3d6fa243db62aecb482c5bc883"
+        },
+        "stderr": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/typed-comparison/stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exit": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/typed-comparison/exit",
+          "bytes": 2,
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        }
+      },
+      "addressed-audit": {
+        "exit_code": 1,
+        "invocation.json": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/addressed-audit/invocation.json",
+          "bytes": 386,
+          "sha256": "d901641cbae806d34f5d4797ba922234e61a40af2ea6fa9ba13b8639a9485ff2"
+        },
+        "stdout": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/addressed-audit/stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/addressed-audit/stderr",
+          "bytes": 1222,
+          "sha256": "4dc858b8511a12203390e884c1cdd30a3ad427b6ab2b9a0441e01dd525d91e05"
+        },
+        "exit": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/joint-affine-native-review/runs/addressed-audit/exit",
+          "bytes": 2,
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        }
+      }
+    }
+  },
+  "log_ref": "/tmp/ch39-8453-evidence/sshx-r606-c19-next-certificates.zkdIcOXV/native-run-root/6b206dcf58d046452c0aa7d5/attempt-1/worker.stdout.log"
+}

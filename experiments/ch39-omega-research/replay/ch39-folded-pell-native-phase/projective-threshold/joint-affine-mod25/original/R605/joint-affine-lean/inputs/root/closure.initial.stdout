@@ -1,0 +1,263 @@
+/tmp/ch39-8453-evidence/43990-mod25-unit-quotient.oMgxBYM4/Mod25UnitClosure.lean:29:32: error: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+/tmp/ch39-8453-evidence/43990-mod25-unit-quotient.oMgxBYM4/Mod25UnitClosure.lean:32:36: error: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+/tmp/ch39-8453-evidence/43990-mod25-unit-quotient.oMgxBYM4/Mod25UnitClosure.lean:32:46: error: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/tmp/ch39-8453-evidence/43990-mod25-unit-quotient.oMgxBYM4/Mod25UnitClosure.lean:32:2: error: unsolved goals
+case pos.e_u
+t unit : Residue
+row : Fin 3
+u v z h k : Residue
+h0 : ¬row = 0
+h1 : row = 1
+⊢ (if 1 = 0 then
+            { u := -(t * unit * u) + t * unit * h + unit * u, v := -(t * unit * v) + t * unit * k + unit * v,
+              z := -(t * unit * z * 2) + unit * z, h := t * unit * u - t * unit * h + unit * h,
+              k := t * unit * v - t * unit * k + unit * k }
+          else
+            { u := -(t * unit * u) + t * unit * k + unit * u, v := t * unit * h - t * unit * v + unit * v,
+              z := -(t * unit * z * 2) + unit * z, h := -(t * unit * h) + t * unit * v + unit * h,
+              k := t * unit * u - t * unit * k + unit * k }).u ^
+        2 +
+      (if 1 = 0 then
+            { u := -(t * unit * u) + t * unit * h + unit * u, v := -(t * unit * v) + t * unit * k + unit * v,
+              z := -(t * unit * z * 2) + unit * z, h := t * unit * u - t * unit * h + unit * h,
+              k := t * unit * v - t * unit * k + unit * k }
+          else
+            { u := -(t * unit * u) + t * unit * k + unit * u, v := t * unit * h - t * unit * v + unit * v,
+              z := -(t * unit * z * 2) + unit * z, h := -(t * unit * h) + t * unit * v + unit * h,
+              k := t * unit * u - t * unit * k + unit * k }).z ^
+        2 =
+    unit ^ 2 *
+        (if 1 = 0 then
+              { u := -(t * u) + t * h + u, v := -(t * v) + t * k + v, z := -(t * z * 2) + z, h := t * u - t * h + h,
+                k := t * v - t * k + k }
+            else
+              { u := -(t * u) + t * k + u, v := t * h - t * v + v, z := -(t * z * 2) + z, h := -(t * h) + t * v + h,
+                k := t * u - t * k + k }).u ^
+          2 +
+      unit ^ 2 *
+        (if 1 = 0 then
+              { u := -(t * u) + t * h + u, v := -(t * v) + t * k + v, z := -(t * z * 2) + z, h := t * u - t * h + h,
+                k := t * v - t * k + k }
+            else
+              { u := -(t * u) + t * k + u, v := t * h - t * v + v, z := -(t * z * 2) + z, h := -(t * h) + t * v + h,
+                k := t * u - t * k + k }).z ^
+          2
+
+case pos.e_v
+t unit : Residue
+row : Fin 3
+u v z h k : Residue
+h0 : ¬row = 0
+h1 : row = 1
+⊢ (if 1 = 0 then
+            { u := -(t * unit * u) + t * unit * h + unit * u, v := -(t * unit * v) + t * unit * k + unit * v,
+              z := -(t * unit * z * 2) + unit * z, h := t * unit * u - t * unit * h + unit * h,
+              k := t * unit * v - t * unit * k + unit * k }
+          else
+            { u := -(t * unit * u) + t * unit * k + unit * u, v := t * unit * h - t * unit * v + unit * v,
+              z := -(t * unit * z * 2) + unit * z, h := -(t * unit * h) + t * unit * v + unit * h,
+              k := t * unit * u - t * unit * k + unit * k }).v ^
+        2 +
+      (if 1 = 0 then
+            { u := -(t * unit * u) + t * unit * h + unit * u, v := -(t * unit * v) + t * unit * k + unit * v,
+              z := -(t * unit * z * 2) + unit * z, h := t * unit * u - t * unit * h + unit * h,
+              k := t * unit * v - t * unit * k + unit * k }
+          else
+            { u := -(t * unit * u) + t * unit * k + unit * u, v := t * unit * h - t * unit * v + unit * v,
+              z := -(t * unit * z * 2) + unit * z, h := -(t * unit * h) + t * unit * v + unit * h,
+              k := t * unit * u - t * unit * k + unit * k }).z ^
+        2 =
+    unit ^ 2 *
+        (if 1 = 0 then
+              { u := -(t * u) + t * h + u, v := -(t * v) + t * k + v, z := -(t * z * 2) + z, h := t * u - t * h + h,
+                k := t * v - t * k + k }
+            else
+              { u := -(t * u) + t * k + u, v := t * h - t * v + v, z := -(t * z * 2) + z, h := -(t * h) + t * v + h,
+                k := t * u - t * k + k }).v ^
+          2 +
+      unit ^ 2 *
+        (if 1 = 0 then
+              { u := -(t * u) + t * h + u, v := -(t * v) + t * k + v, z := -(t * z * 2) + z, h := t * u - t * h + h,
+                k := t * v - t * k + k }
+            else
+              { u := -(t * u) + t * k + u, v := t * h - t * v + v, z := -(t * z * 2) + z, h := -(t * h) + t * v + h,
+                k := t * u - t * k + k }).z ^
+          2
+
+case pos.e_z
+t unit : Residue
+row : Fin 3
+u v z h k : Residue
+h0 : ¬row = 0
+h1 : row = 1
+⊢ (if 1 = 0 then
+            { u := -(t * unit * u) + t * unit * h + unit * u, v := -(t * unit * v) + t * unit * k + unit * v,
+              z := -(t * unit * z * 2) + unit * z, h := t * unit * u - t * unit * h + unit * h,
+              k := t * unit * v - t * unit * k + unit * k }
+          else
+            { u := -(t * unit * u) + t * unit * k + unit * u, v := t * unit * h - t * unit * v + unit * v,
+              z := -(t * unit * z * 2) + unit * z, h := -(t * unit * h) + t * unit * v + unit * h,
+              k := t * unit * u - t * unit * k + unit * k }).z *
+        (if 1 = 0 then
+            { u := -(t * unit * u) + t * unit * h + unit * u, v := -(t * unit * v) + t * unit * k + unit * v,
+              z := -(t * unit * z * 2) + unit * z, h := t * unit * u - t * unit * h + unit * h,
+              k := t * unit * v - t * unit * k + unit * k }
+          else
+            { u := -(t * unit * u) + t * unit * k + unit * u, v := t * unit * h - t * unit * v + unit * v,
+              z := -(t * unit * z * 2) + unit * z, h := -(t * unit * h) + t * unit * v + unit * h,
+              k := t * unit * u - t * unit * k + unit * k }).u +
+      (if 1 = 0 then
+            { u := -(t * unit * u) + t * unit * h + unit * u, v := -(t * unit * v) + t * unit * k + unit * v,
+              z := -(t * unit * z * 2) + unit * z, h := t * unit * u - t * unit * h + unit * h,
+              k := t * unit * v - t * unit * k + unit * k }
+          else
+            { u := -(t * unit * u) + t * unit * k + unit * u, v := t * unit * h - t * unit * v + unit * v,
+              z := -(t * unit * z * 2) + unit * z, h := -(t * unit * h) + t * unit * v + unit * h,
+              k := t * unit * u - t * unit * k + unit * k }).z *
+        (if 1 = 0 then
+            { u := -(t * unit * u) + t * unit * h + unit * u, v := -(t * unit * v) + t * unit * k + unit * v,
+              z := -(t * unit * z * 2) + unit * z, h := t * unit * u - t * unit * h + unit * h,
+              k := t * unit * v - t * unit * k + unit * k }
+          else
+            { u := -(t * unit * u) + t * unit * k + unit * u, v := t * unit * h - t * unit * v + unit * v,
+              z := -(t * unit * z * 2) + unit * z, h := -(t * unit * h) + t * unit * v + unit * h,
+              k := t * unit * u - t * unit * k + unit * k }).v =
+    unit ^ 2 *
+          (if 1 = 0 then
+              { u := -(t * u) + t * h + u, v := -(t * v) + t * k + v, z := -(t * z * 2) + z, h := t * u - t * h + h,
+                k := t * v - t * k + k }
+            else
+              { u := -(t * u) + t * k + u, v := t * h - t * v + v, z := -(t * z * 2) + z, h := -(t * h) + t * v + h,
+                k := t * u - t * k + k }).z *
+        (if 1 = 0 then
+            { u := -(t * u) + t * h + u, v := -(t * v) + t * k + v, z := -(t * z * 2) + z, h := t * u - t * h + h,
+              k := t * v - t * k + k }
+          else
+            { u := -(t * u) + t * k + u, v := t * h - t * v + v, z := -(t * z * 2) + z, h := -(t * h) + t * v + h,
+              k := t * u - t * k + k }).u +
+      unit ^ 2 *
+          (if 1 = 0 then
+              { u := -(t * u) + t * h + u, v := -(t * v) + t * k + v, z := -(t * z * 2) + z, h := t * u - t * h + h,
+                k := t * v - t * k + k }
+            else
+              { u := -(t * u) + t * k + u, v := t * h - t * v + v, z := -(t * z * 2) + z, h := -(t * h) + t * v + h,
+                k := t * u - t * k + k }).z *
+        (if 1 = 0 then
+            { u := -(t * u) + t * h + u, v := -(t * v) + t * k + v, z := -(t * z * 2) + z, h := t * u - t * h + h,
+              k := t * v - t * k + k }
+          else
+            { u := -(t * u) + t * k + u, v := t * h - t * v + v, z := -(t * z * 2) + z, h := -(t * h) + t * v + h,
+              k := t * u - t * k + k }).v
+
+case pos.e_h
+t unit : Residue
+row : Fin 3
+u v z h k : Residue
+h0 : ¬row = 0
+h1 : row = 1
+⊢ (if 1 = 0 then
+          { u := -(t * unit * u) + t * unit * h + unit * u, v := -(t * unit * v) + t * unit * k + unit * v,
+            z := -(t * unit * z * 2) + unit * z, h := t * unit * u - t * unit * h + unit * h,
+            k := t * unit * v - t * unit * k + unit * k }
+        else
+          { u := -(t * unit * u) + t * unit * k + unit * u, v := t * unit * h - t * unit * v + unit * v,
+            z := -(t * unit * z * 2) + unit * z, h := -(t * unit * h) + t * unit * v + unit * h,
+            k := t * unit * u - t * unit * k + unit * k }).h ^
+      2 =
+    unit ^ 2 *
+      (if 1 = 0 then
+            { u := -(t * u) + t * h + u, v := -(t * v) + t * k + v, z := -(t * z * 2) + z, h := t * u - t * h + h,
+              k := t * v - t * k + k }
+          else
+            { u := -(t * u) + t * k + u, v := t * h - t * v + v, z := -(t * z * 2) + z, h := -(t * h) + t * v + h,
+              k := t * u - t * k + k }).h ^
+        2
+
+case pos.e_k
+t unit : Residue
+row : Fin 3
+u v z h k : Residue
+h0 : ¬row = 0
+h1 : row = 1
+⊢ (if 1 = 0 then
+          { u := -(t * unit * u) + t * unit * h + unit * u, v := -(t * unit * v) + t * unit * k + unit * v,
+            z := -(t * unit * z * 2) + unit * z, h := t * unit * u - t * unit * h + unit * h,
+            k := t * unit * v - t * unit * k + unit * k }
+        else
+          { u := -(t * unit * u) + t * unit * k + unit * u, v := t * unit * h - t * unit * v + unit * v,
+            z := -(t * unit * z * 2) + unit * z, h := -(t * unit * h) + t * unit * v + unit * h,
+            k := t * unit * u - t * unit * k + unit * k }).k ^
+      2 =
+    unit ^ 2 *
+      (if 1 = 0 then
+            { u := -(t * u) + t * h + u, v := -(t * v) + t * k + v, z := -(t * z * 2) + z, h := t * u - t * h + h,
+              k := t * v - t * k + k }
+          else
+            { u := -(t * u) + t * k + u, v := t * h - t * v + v, z := -(t * z * 2) + z, h := -(t * h) + t * v + h,
+              k := t * u - t * k + k }).k ^
+        2
+/tmp/ch39-8453-evidence/43990-mod25-unit-quotient.oMgxBYM4/Mod25UnitClosure.lean:34:36: error: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+/tmp/ch39-8453-evidence/43990-mod25-unit-quotient.oMgxBYM4/Mod25UnitClosure.lean:32:28: error: This simp argument is unused:
+  h0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [step, pinch, h1, if_false, if_true, square, scale]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/ch39-8453-evidence/43990-mod25-unit-quotient.oMgxBYM4/Mod25UnitClosure.lean:32:36: error: This simp argument is unused:
+  if_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [step, pinch, h0, h1, if_true, square, scale]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/ch39-8453-evidence/43990-mod25-unit-quotient.oMgxBYM4/Mod25UnitClosure.lean:40:13: error: Ambiguous term
+  read
+Possible interpretations:
+  BlockCoordinates.read : BlockCoordinates ?m.30 → ?m.30
+  
+  MonadReader.read : ?m.31 ?m.30
+/tmp/ch39-8453-evidence/43990-mod25-unit-quotient.oMgxBYM4/Mod25UnitClosure.lean:41:2: error: `ring_nf` made no progress on the goal
+'PellMod25UnitClosure.side_read_ne_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

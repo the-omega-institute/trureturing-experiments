@@ -1,0 +1,4 @@
+'PellJointAffine.unit_iff_mod5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PellJointAffine.affine_inverse' depends on axioms: [propext, Quot.sound]
+'PellJointAffine.side_for_successful_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PellJointAffine.exceptions_word_31' depends on axioms: [propext, Quot.sound]

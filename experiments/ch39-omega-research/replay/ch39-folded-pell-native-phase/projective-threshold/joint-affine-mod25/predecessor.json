@@ -1,0 +1,16 @@
+{
+  "pr-3836": {
+    "all_landed_owned_paths_verified": 4,
+    "landed_blobs_verified": 5,
+    "merge_commit": "85d52bd966b2fbd3d5c3f29a7a8c898290ca0f8d",
+    "owner_path": "experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/projective-threshold",
+    "pr": "https://github.com/the-omega-institute/trureturing-experiments/pull/3836"
+  },
+  "pr-3848": {
+    "all_landed_owned_paths_verified": 11,
+    "landed_blobs_verified": 29,
+    "merge_commit": "76a0a146cd3084db24137be86db5e93526f67f8b",
+    "owner_path": "experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/projective-threshold",
+    "pr": "https://github.com/the-omega-institute/trureturing-experiments/pull/3848"
+  }
+}

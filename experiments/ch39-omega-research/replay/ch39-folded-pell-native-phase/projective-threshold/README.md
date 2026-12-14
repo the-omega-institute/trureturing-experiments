@@ -73,6 +73,10 @@ In the inherited closed band, every nonempty word avoids squared score 196/25 th
 
 The same all-length exact exclusion holds in the inherited closed band through reduced rational denominator `8291514261140495303591832` and primitive real quadratic coefficient height `40000000000000000`. The replay enumerates 378 rational and 1,342 quadratic polynomials, then checks all 417 new arithmetic survivors after the smaller-cap proof. [Doubled-cap proof and replay](larger-cap.md)
 
+## Joint affine point residues modulo 25
+
+For the fixed model above, a nonempty finite word cannot attain squared score 196/25 when a primitive integral polynomial with irreducible rational image vanishes at \(X=(1-c)/2\) and has a root in \(\{2,7,9,12,14,17,19,24\}\) modulo 25. Lifts 4 and 22 and the global crossing remain open. [Proof, original receipts and replay](joint-affine-mod25/README.md)
+
 ## Portable replay and original evidence
 
 From this directory run `python3 -IBS replay.py` with Python 3.8 or newer. The script uses the standard library and reads the sibling phase-envelope model to check the gate order and classify endpoint frames. It succeeds with exit zero after comparing the exact results with the original receipts. [Replay](replay.py) · [Phase envelope model](../phase-envelope/model.json) · [Original receipts and SHA-256 digests](evidence.json) · [Quadratic inputs and provenance](quadratic-inputs.json)

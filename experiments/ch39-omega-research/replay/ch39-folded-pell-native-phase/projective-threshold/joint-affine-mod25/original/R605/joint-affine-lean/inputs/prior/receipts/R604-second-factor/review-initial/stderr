@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/review.py", line 517, in <module>
+    main()
+  File "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/review.py", line 507, in main
+    compare_summaries(prime, lifts, archive["summary"])
+  File "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/review.py", line 472, in compare_summaries
+    assert lifts["root_lifts"] == summary["root_lifts"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

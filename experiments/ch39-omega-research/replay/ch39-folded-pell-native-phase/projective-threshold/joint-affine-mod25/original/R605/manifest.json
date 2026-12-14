@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "workers": [
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/degree18-lower-review",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/degree18-lower-review/brief.md",
+      "stage": "review"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/degree18-mesh-review",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/degree18-mesh-review/brief.md",
+      "stage": "review"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/depth304-retained",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/depth304-retained/brief.md",
+      "stage": "implementation"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/actual179-review",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/actual179-review/brief.md",
+      "stage": "review"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/actual180",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/actual180/brief.md",
+      "stage": "implementation"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/point-residue-audit",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/point-residue-audit/brief.md",
+      "stage": "review"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/joint-affine-lean",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/joint-affine-lean/brief.md",
+      "stage": "thinking"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/quadratic-first-factor-review",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/quadratic-first-factor-review/brief.md",
+      "stage": "review"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/periodic-competitive-frontier",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/periodic-competitive-frontier/brief.md",
+      "stage": "thinking"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/archive13-consumer",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/archive13-consumer/brief.md",
+      "stage": "review"
+    }
+  ]
+}

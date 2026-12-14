@@ -1,0 +1,10684 @@
+{
+  "lift_hypotheses": {
+    "repeated": {
+      "coefficients": [
+        -1,
+        16,
+        20,
+        8,
+        1
+      ],
+      "monic_lift_digits": []
+    },
+    "simple_nonmonic": {
+      "coefficients": [
+        -3,
+        4,
+        1,
+        10
+      ],
+      "monic_lift_digits": [
+        [
+          3,
+          0
+        ]
+      ]
+    }
+  },
+  "lifts": {
+    "addressed_group_shortest_checked": 55,
+    "excluded_lifts": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "residual_classes_per_root_lift": 2509,
+    "residual_total": 27599,
+    "root_lifts": [
+      {
+        "digits": [
+          0,
+          0
+        ],
+        "polynomial_ascending": [
+          2,
+          4,
+          1
+        ],
+        "terminal_rows": [
+          "2"
+        ]
+      },
+      {
+        "digits": [
+          0,
+          3
+        ],
+        "polynomial_ascending": [
+          17,
+          4,
+          1
+        ],
+        "terminal_rows": [
+          "2"
+        ]
+      },
+      {
+        "digits": [
+          0,
+          4
+        ],
+        "polynomial_ascending": [
+          22,
+          4,
+          1
+        ],
+        "terminal_rows": [
+          "1"
+        ]
+      },
+      {
+        "digits": [
+          1,
+          1
+        ],
+        "polynomial_ascending": [
+          7,
+          9,
+          1
+        ],
+        "terminal_rows": [
+          "1"
+        ]
+      },
+      {
+        "digits": [
+          2,
+          0
+        ],
+        "polynomial_ascending": [
+          2,
+          14,
+          1
+        ],
+        "terminal_rows": [
+          "2"
+        ]
+      },
+      {
+        "digits": [
+          2,
+          1
+        ],
+        "polynomial_ascending": [
+          7,
+          14,
+          1
+        ],
+        "terminal_rows": [
+          "2"
+        ]
+      },
+      {
+        "digits": [
+          2,
+          3
+        ],
+        "polynomial_ascending": [
+          17,
+          14,
+          1
+        ],
+        "terminal_rows": [
+          "1"
+        ]
+      },
+      {
+        "digits": [
+          3,
+          0
+        ],
+        "polynomial_ascending": [
+          2,
+          19,
+          1
+        ],
+        "terminal_rows": [
+          "1"
+        ]
+      },
+      {
+        "digits": [
+          3,
+          2
+        ],
+        "polynomial_ascending": [
+          12,
+          19,
+          1
+        ],
+        "terminal_rows": [
+          "2"
+        ]
+      },
+      {
+        "digits": [
+          3,
+          3
+        ],
+        "polynomial_ascending": [
+          17,
+          19,
+          1
+        ],
+        "terminal_rows": [
+          "2"
+        ]
+      },
+      {
+        "digits": [
+          4,
+          2
+        ],
+        "polynomial_ascending": [
+          12,
+          24,
+          1
+        ],
+        "terminal_rows": [
+          "1"
+        ]
+      }
+    ],
+    "shortest_by_suffix": {
+      "1": [
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            8,
+            11
+          ],
+          "digits": [
+            0,
+            4
+          ],
+          "sign": -1,
+          "tag": 4,
+          "word": "1111111131"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            8
+          ],
+          "digits": [
+            1,
+            1
+          ],
+          "sign": 1,
+          "tag": 4,
+          "word": "11111131"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            8
+          ],
+          "digits": [
+            2,
+            3
+          ],
+          "sign": 1,
+          "tag": 4,
+          "word": "11111111111131"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            9,
+            9,
+            8,
+            35
+          ],
+          "digits": [
+            3,
+            0
+          ],
+          "sign": 1,
+          "tag": 4,
+          "word": "111131"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            9,
+            8,
+            35
+          ],
+          "digits": [
+            4,
+            2
+          ],
+          "sign": 1,
+          "tag": 4,
+          "word": "111111111131"
+        }
+      ],
+      "11": [],
+      "1132": [
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            1,
+            32
+          ],
+          "digits": [
+            0,
+            0
+          ],
+          "sign": 1,
+          "tag": 10,
+          "word": "1111111111132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            9,
+            1,
+            32
+          ],
+          "digits": [
+            0,
+            3
+          ],
+          "sign": 1,
+          "tag": 10,
+          "word": "1111132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            9,
+            1,
+            32
+          ],
+          "digits": [
+            2,
+            0
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "111111111111132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            9,
+            1,
+            32
+          ],
+          "digits": [
+            2,
+            1
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "111111132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            32
+          ],
+          "digits": [
+            3,
+            2
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "11111111132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            1,
+            32
+          ],
+          "digits": [
+            3,
+            3
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "11132"
+        }
+      ],
+      "12": [],
+      "1231": [
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            9,
+            8,
+            1,
+            32
+          ],
+          "digits": [
+            0,
+            4
+          ],
+          "sign": -1,
+          "tag": 4,
+          "word": "1111111231"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            9,
+            8,
+            1,
+            32
+          ],
+          "digits": [
+            1,
+            1
+          ],
+          "sign": 1,
+          "tag": 4,
+          "word": "11111231"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            8,
+            1,
+            32
+          ],
+          "digits": [
+            2,
+            3
+          ],
+          "sign": 1,
+          "tag": 4,
+          "word": "11111111111231"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            8,
+            1,
+            32
+          ],
+          "digits": [
+            3,
+            0
+          ],
+          "sign": -1,
+          "tag": 4,
+          "word": "111231"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            1,
+            32
+          ],
+          "digits": [
+            4,
+            2
+          ],
+          "sign": -1,
+          "tag": 4,
+          "word": "111111111231"
+        }
+      ],
+      "131": [
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            8,
+            11
+          ],
+          "digits": [
+            0,
+            4
+          ],
+          "sign": -1,
+          "tag": 4,
+          "word": "1111111131"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            8
+          ],
+          "digits": [
+            1,
+            1
+          ],
+          "sign": 1,
+          "tag": 4,
+          "word": "11111131"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            8
+          ],
+          "digits": [
+            2,
+            3
+          ],
+          "sign": 1,
+          "tag": 4,
+          "word": "11111111111131"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            9,
+            9,
+            8,
+            35
+          ],
+          "digits": [
+            3,
+            0
+          ],
+          "sign": 1,
+          "tag": 4,
+          "word": "111131"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            9,
+            8,
+            35
+          ],
+          "digits": [
+            4,
+            2
+          ],
+          "sign": 1,
+          "tag": 4,
+          "word": "111111111131"
+        }
+      ],
+      "132": [
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            1,
+            32
+          ],
+          "digits": [
+            0,
+            0
+          ],
+          "sign": 1,
+          "tag": 10,
+          "word": "1111111111132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            9,
+            1,
+            32
+          ],
+          "digits": [
+            0,
+            3
+          ],
+          "sign": 1,
+          "tag": 10,
+          "word": "1111132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            9,
+            1,
+            32
+          ],
+          "digits": [
+            2,
+            0
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "111111111111132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            9,
+            1,
+            32
+          ],
+          "digits": [
+            2,
+            1
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "111111132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            32
+          ],
+          "digits": [
+            3,
+            2
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "11111111132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            1,
+            32
+          ],
+          "digits": [
+            3,
+            3
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "11132"
+        }
+      ],
+      "2": [
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            1,
+            32
+          ],
+          "digits": [
+            0,
+            0
+          ],
+          "sign": 1,
+          "tag": 10,
+          "word": "1111111111132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            9,
+            1,
+            32
+          ],
+          "digits": [
+            0,
+            3
+          ],
+          "sign": 1,
+          "tag": 10,
+          "word": "1111132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            9,
+            1,
+            32
+          ],
+          "digits": [
+            2,
+            0
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "111111111111132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            9,
+            1,
+            32
+          ],
+          "digits": [
+            2,
+            1
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "111111132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            32
+          ],
+          "digits": [
+            3,
+            2
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "11111111132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            1,
+            32
+          ],
+          "digits": [
+            3,
+            3
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "11132"
+        }
+      ],
+      "21": [],
+      "2132": [
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            8,
+            1,
+            32
+          ],
+          "digits": [
+            0,
+            0
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "1111111112132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            8,
+            8,
+            1,
+            32
+          ],
+          "digits": [
+            0,
+            3
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "1112132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            8,
+            8,
+            1,
+            32
+          ],
+          "digits": [
+            2,
+            0
+          ],
+          "sign": 1,
+          "tag": 10,
+          "word": "111111111112132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            9,
+            8,
+            8,
+            1,
+            32
+          ],
+          "digits": [
+            2,
+            1
+          ],
+          "sign": 1,
+          "tag": 10,
+          "word": "111112132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            9,
+            8,
+            8,
+            1,
+            32
+          ],
+          "digits": [
+            3,
+            2
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "11111112132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            9,
+            8,
+            8,
+            1,
+            32
+          ],
+          "digits": [
+            3,
+            3
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "11111111111112132"
+        }
+      ],
+      "22": [],
+      "2231": [
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            1,
+            9,
+            1,
+            32
+          ],
+          "digits": [
+            0,
+            4
+          ],
+          "sign": 1,
+          "tag": 4,
+          "word": "1111112231"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            9,
+            1,
+            32
+          ],
+          "digits": [
+            1,
+            1
+          ],
+          "sign": -1,
+          "tag": 4,
+          "word": "11112231"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            9,
+            1,
+            32
+          ],
+          "digits": [
+            2,
+            3
+          ],
+          "sign": -1,
+          "tag": 4,
+          "word": "11111111112231"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            8
+          ],
+          "digits": [
+            3,
+            0
+          ],
+          "sign": 1,
+          "tag": 4,
+          "word": "112231"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            8
+          ],
+          "digits": [
+            4,
+            2
+          ],
+          "sign": 1,
+          "tag": 4,
+          "word": "111111112231"
+        }
+      ],
+      "231": [
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            9,
+            8,
+            1,
+            32
+          ],
+          "digits": [
+            0,
+            4
+          ],
+          "sign": -1,
+          "tag": 4,
+          "word": "1111111231"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            9,
+            8,
+            1,
+            32
+          ],
+          "digits": [
+            1,
+            1
+          ],
+          "sign": 1,
+          "tag": 4,
+          "word": "11111231"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            8,
+            1,
+            32
+          ],
+          "digits": [
+            2,
+            3
+          ],
+          "sign": 1,
+          "tag": 4,
+          "word": "11111111111231"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            8,
+            1,
+            32
+          ],
+          "digits": [
+            3,
+            0
+          ],
+          "sign": -1,
+          "tag": 4,
+          "word": "111231"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            1,
+            32
+          ],
+          "digits": [
+            4,
+            2
+          ],
+          "sign": -1,
+          "tag": 4,
+          "word": "111111111231"
+        }
+      ],
+      "232": [
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            9,
+            1,
+            8,
+            32
+          ],
+          "digits": [
+            0,
+            0
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "1111111111232"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            9,
+            9,
+            1,
+            8,
+            32
+          ],
+          "digits": [
+            0,
+            3
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "1111232"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            8,
+            11
+          ],
+          "digits": [
+            2,
+            0
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "111111111111232"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            8,
+            11
+          ],
+          "digits": [
+            2,
+            1
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "111111232"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            1,
+            8,
+            35
+          ],
+          "digits": [
+            3,
+            2
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "11111111232"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            9,
+            1,
+            8,
+            35
+          ],
+          "digits": [
+            3,
+            3
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "11232"
+        }
+      ],
+      "3": [],
+      "31": [
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            8,
+            11
+          ],
+          "digits": [
+            0,
+            4
+          ],
+          "sign": -1,
+          "tag": 4,
+          "word": "1111111131"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            8
+          ],
+          "digits": [
+            1,
+            1
+          ],
+          "sign": 1,
+          "tag": 4,
+          "word": "11111131"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            8
+          ],
+          "digits": [
+            2,
+            3
+          ],
+          "sign": 1,
+          "tag": 4,
+          "word": "11111111111131"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            9,
+            9,
+            8,
+            35
+          ],
+          "digits": [
+            3,
+            0
+          ],
+          "sign": 1,
+          "tag": 4,
+          "word": "111131"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            9,
+            8,
+            35
+          ],
+          "digits": [
+            4,
+            2
+          ],
+          "sign": 1,
+          "tag": 4,
+          "word": "111111111131"
+        }
+      ],
+      "31231": [],
+      "3132": [],
+      "32": [
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            1,
+            32
+          ],
+          "digits": [
+            0,
+            0
+          ],
+          "sign": 1,
+          "tag": 10,
+          "word": "1111111111132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            9,
+            1,
+            32
+          ],
+          "digits": [
+            0,
+            3
+          ],
+          "sign": 1,
+          "tag": 10,
+          "word": "1111132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            9,
+            1,
+            32
+          ],
+          "digits": [
+            2,
+            0
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "111111111111132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            9,
+            1,
+            32
+          ],
+          "digits": [
+            2,
+            1
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "111111132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            32
+          ],
+          "digits": [
+            3,
+            2
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "11111111132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            1,
+            32
+          ],
+          "digits": [
+            3,
+            3
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "11132"
+        }
+      ],
+      "32132": [],
+      "3231": []
+    },
+    "side_edges_per_lift": 64910,
+    "states_per_lift": 32455
+  },
+  "native": {
+    "accepted_tags": [
+      0,
+      2,
+      4,
+      10
+    ],
+    "addressed_edges": 36864,
+    "frames": 576,
+    "gates": 64,
+    "subset_edges": 72,
+    "subsets": 24,
+    "tags": 16
+  },
+  "prime": {
+    "accepted_shape_nonzero": {
+      "remainder": [
+        3,
+        0
+      ],
+      "tag": 0,
+      "word": "31"
+    },
+    "augmented_edges": 2217,
+    "augmented_states": 739,
+    "raw_states": 315,
+    "suffixes": {
+      "1": {
+        "eligible": 101,
+        "readouts": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            6
+          ],
+          [
+            1,
+            1,
+            28
+          ],
+          [
+            2,
+            0,
+            25
+          ],
+          [
+            2,
+            2,
+            12
+          ],
+          [
+            2,
+            3,
+            2
+          ],
+          [
+            3,
+            0,
+            5
+          ],
+          [
+            3,
+            2,
+            4
+          ],
+          [
+            3,
+            3,
+            9
+          ],
+          [
+            4,
+            0,
+            8
+          ]
+        ],
+        "rejected_zeros": 4,
+        "shortest": "1131",
+        "shortest_rejected": "1231",
+        "zeros": 2
+      },
+      "11": {
+        "eligible": 127,
+        "readouts": [
+          [
+            1,
+            1,
+            35
+          ],
+          [
+            2,
+            0,
+            31
+          ],
+          [
+            2,
+            2,
+            24
+          ],
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            0,
+            5
+          ],
+          [
+            3,
+            2,
+            7
+          ],
+          [
+            3,
+            3,
+            1
+          ],
+          [
+            4,
+            0,
+            23
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "111": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            52
+          ],
+          [
+            2,
+            0,
+            46
+          ],
+          [
+            2,
+            2,
+            26
+          ],
+          [
+            3,
+            0,
+            3
+          ],
+          [
+            3,
+            2,
+            6
+          ],
+          [
+            4,
+            0,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "1111": {
+        "eligible": 160,
+        "readouts": [
+          [
+            1,
+            1,
+            47
+          ],
+          [
+            2,
+            0,
+            46
+          ],
+          [
+            2,
+            2,
+            30
+          ],
+          [
+            3,
+            2,
+            8
+          ],
+          [
+            4,
+            0,
+            29
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "11111": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            52
+          ],
+          [
+            2,
+            0,
+            49
+          ],
+          [
+            2,
+            2,
+            26
+          ],
+          [
+            3,
+            2,
+            6
+          ],
+          [
+            4,
+            0,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "11112": {
+        "eligible": 160,
+        "readouts": [
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            2,
+            0,
+            51
+          ],
+          [
+            2,
+            4,
+            54
+          ],
+          [
+            4,
+            0,
+            24
+          ],
+          [
+            4,
+            3,
+            23
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "11113": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "1112": {
+        "eligible": 155,
+        "readouts": [
+          [
+            0,
+            2,
+            6
+          ],
+          [
+            2,
+            0,
+            42
+          ],
+          [
+            2,
+            4,
+            50
+          ],
+          [
+            4,
+            0,
+            29
+          ],
+          [
+            4,
+            3,
+            28
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "11121": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            52
+          ],
+          [
+            2,
+            0,
+            49
+          ],
+          [
+            2,
+            2,
+            26
+          ],
+          [
+            3,
+            2,
+            6
+          ],
+          [
+            4,
+            0,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "11122": {
+        "eligible": 160,
+        "readouts": [
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            2,
+            0,
+            51
+          ],
+          [
+            2,
+            4,
+            54
+          ],
+          [
+            4,
+            0,
+            24
+          ],
+          [
+            4,
+            3,
+            23
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "11123": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "1113": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "11131": {
+        "eligible": 155,
+        "readouts": [
+          [
+            0,
+            0,
+            6
+          ],
+          [
+            1,
+            0,
+            29
+          ],
+          [
+            1,
+            1,
+            50
+          ],
+          [
+            2,
+            0,
+            42
+          ],
+          [
+            3,
+            3,
+            28
+          ]
+        ],
+        "rejected_zeros": 8,
+        "shortest": "111131",
+        "shortest_rejected": "11131",
+        "zeros": 6
+      },
+      "11132": {
+        "eligible": 160,
+        "readouts": [
+          [
+            0,
+            0,
+            8
+          ],
+          [
+            1,
+            0,
+            29
+          ],
+          [
+            1,
+            2,
+            30
+          ],
+          [
+            2,
+            0,
+            46
+          ],
+          [
+            2,
+            4,
+            47
+          ]
+        ],
+        "rejected_zeros": 6,
+        "shortest": "11132",
+        "shortest_rejected": "111132",
+        "zeros": 8
+      },
+      "11133": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "112": {
+        "eligible": 127,
+        "readouts": [
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            2,
+            0,
+            40
+          ],
+          [
+            2,
+            4,
+            40
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            4,
+            0,
+            19
+          ],
+          [
+            4,
+            3,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "1121": {
+        "eligible": 127,
+        "readouts": [
+          [
+            1,
+            1,
+            37
+          ],
+          [
+            2,
+            0,
+            36
+          ],
+          [
+            2,
+            2,
+            23
+          ],
+          [
+            3,
+            2,
+            8
+          ],
+          [
+            4,
+            0,
+            23
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "11211": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            52
+          ],
+          [
+            2,
+            0,
+            49
+          ],
+          [
+            2,
+            2,
+            26
+          ],
+          [
+            3,
+            2,
+            6
+          ],
+          [
+            4,
+            0,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "11212": {
+        "eligible": 127,
+        "readouts": [
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            2,
+            0,
+            40
+          ],
+          [
+            2,
+            4,
+            42
+          ],
+          [
+            4,
+            0,
+            19
+          ],
+          [
+            4,
+            3,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "11213": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "1122": {
+        "eligible": 155,
+        "readouts": [
+          [
+            0,
+            2,
+            6
+          ],
+          [
+            2,
+            0,
+            42
+          ],
+          [
+            2,
+            4,
+            50
+          ],
+          [
+            4,
+            0,
+            29
+          ],
+          [
+            4,
+            3,
+            28
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "11221": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            52
+          ],
+          [
+            2,
+            0,
+            49
+          ],
+          [
+            2,
+            2,
+            26
+          ],
+          [
+            3,
+            2,
+            6
+          ],
+          [
+            4,
+            0,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "11222": {
+        "eligible": 160,
+        "readouts": [
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            2,
+            0,
+            51
+          ],
+          [
+            2,
+            4,
+            54
+          ],
+          [
+            4,
+            0,
+            24
+          ],
+          [
+            4,
+            3,
+            23
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "11223": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "1123": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "11231": {
+        "eligible": 121,
+        "readouts": [
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            1,
+            0,
+            22
+          ],
+          [
+            1,
+            1,
+            40
+          ],
+          [
+            2,
+            0,
+            33
+          ],
+          [
+            3,
+            3,
+            22
+          ]
+        ],
+        "rejected_zeros": 10,
+        "shortest": "111231",
+        "shortest_rejected": "11231",
+        "zeros": 4
+      },
+      "11232": {
+        "eligible": 127,
+        "readouts": [
+          [
+            0,
+            0,
+            8
+          ],
+          [
+            1,
+            0,
+            23
+          ],
+          [
+            1,
+            2,
+            23
+          ],
+          [
+            2,
+            0,
+            36
+          ],
+          [
+            2,
+            4,
+            37
+          ]
+        ],
+        "rejected_zeros": 6,
+        "shortest": "11232",
+        "shortest_rejected": "111232",
+        "zeros": 8
+      },
+      "11233": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "113": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "1131": {
+        "eligible": 127,
+        "readouts": [
+          [
+            0,
+            0,
+            8
+          ],
+          [
+            1,
+            0,
+            19
+          ],
+          [
+            1,
+            1,
+            42
+          ],
+          [
+            2,
+            0,
+            40
+          ],
+          [
+            3,
+            3,
+            18
+          ]
+        ],
+        "rejected_zeros": 6,
+        "shortest": "1131",
+        "shortest_rejected": "11131",
+        "zeros": 8
+      },
+      "11311": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            50
+          ],
+          [
+            2,
+            0,
+            42
+          ],
+          [
+            2,
+            2,
+            34
+          ],
+          [
+            4,
+            0,
+            29
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "11312": {
+        "eligible": 127,
+        "readouts": [
+          [
+            2,
+            0,
+            36
+          ],
+          [
+            2,
+            4,
+            37
+          ],
+          [
+            4,
+            0,
+            31
+          ],
+          [
+            4,
+            3,
+            23
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "11313": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "1132": {
+        "eligible": 121,
+        "readouts": [
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            1,
+            0,
+            18
+          ],
+          [
+            1,
+            2,
+            21
+          ],
+          [
+            2,
+            0,
+            37
+          ],
+          [
+            2,
+            4,
+            41
+          ]
+        ],
+        "rejected_zeros": 10,
+        "shortest": "11132",
+        "shortest_rejected": "1132",
+        "zeros": 4
+      },
+      "11321": {
+        "eligible": 121,
+        "readouts": [
+          [
+            1,
+            1,
+            40
+          ],
+          [
+            2,
+            0,
+            33
+          ],
+          [
+            2,
+            2,
+            26
+          ],
+          [
+            4,
+            0,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "11322": {
+        "eligible": 160,
+        "readouts": [
+          [
+            2,
+            0,
+            46
+          ],
+          [
+            2,
+            4,
+            47
+          ],
+          [
+            4,
+            0,
+            37
+          ],
+          [
+            4,
+            3,
+            30
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "11323": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "1133": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "11331": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            0,
+            22
+          ],
+          [
+            1,
+            1,
+            52
+          ],
+          [
+            2,
+            0,
+            49
+          ],
+          [
+            3,
+            3,
+            32
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "11332": {
+        "eligible": 160,
+        "readouts": [
+          [
+            1,
+            0,
+            32
+          ],
+          [
+            1,
+            2,
+            23
+          ],
+          [
+            2,
+            0,
+            51
+          ],
+          [
+            2,
+            4,
+            54
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "11333": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "12": {
+        "eligible": 101,
+        "readouts": [
+          [
+            0,
+            2,
+            6
+          ],
+          [
+            2,
+            0,
+            25
+          ],
+          [
+            2,
+            4,
+            26
+          ],
+          [
+            3,
+            1,
+            5
+          ],
+          [
+            4,
+            0,
+            21
+          ],
+          [
+            4,
+            3,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "121": {
+        "eligible": 101,
+        "readouts": [
+          [
+            1,
+            1,
+            33
+          ],
+          [
+            2,
+            0,
+            30
+          ],
+          [
+            2,
+            2,
+            16
+          ],
+          [
+            3,
+            0,
+            2
+          ],
+          [
+            3,
+            2,
+            6
+          ],
+          [
+            4,
+            0,
+            14
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "1211": {
+        "eligible": 127,
+        "readouts": [
+          [
+            1,
+            1,
+            37
+          ],
+          [
+            2,
+            0,
+            36
+          ],
+          [
+            2,
+            2,
+            23
+          ],
+          [
+            3,
+            2,
+            8
+          ],
+          [
+            4,
+            0,
+            23
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "12111": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            52
+          ],
+          [
+            2,
+            0,
+            49
+          ],
+          [
+            2,
+            2,
+            26
+          ],
+          [
+            3,
+            2,
+            6
+          ],
+          [
+            4,
+            0,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "12112": {
+        "eligible": 127,
+        "readouts": [
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            2,
+            0,
+            40
+          ],
+          [
+            2,
+            4,
+            42
+          ],
+          [
+            4,
+            0,
+            19
+          ],
+          [
+            4,
+            3,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "12113": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "1212": {
+        "eligible": 101,
+        "readouts": [
+          [
+            0,
+            2,
+            6
+          ],
+          [
+            2,
+            0,
+            27
+          ],
+          [
+            2,
+            4,
+            31
+          ],
+          [
+            4,
+            0,
+            19
+          ],
+          [
+            4,
+            3,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "12121": {
+        "eligible": 101,
+        "readouts": [
+          [
+            1,
+            1,
+            33
+          ],
+          [
+            2,
+            0,
+            32
+          ],
+          [
+            2,
+            2,
+            16
+          ],
+          [
+            3,
+            2,
+            6
+          ],
+          [
+            4,
+            0,
+            14
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "12122": {
+        "eligible": 127,
+        "readouts": [
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            2,
+            0,
+            40
+          ],
+          [
+            2,
+            4,
+            42
+          ],
+          [
+            4,
+            0,
+            19
+          ],
+          [
+            4,
+            3,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "12123": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "1213": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "12131": {
+        "eligible": 101,
+        "readouts": [
+          [
+            0,
+            0,
+            6
+          ],
+          [
+            1,
+            0,
+            19
+          ],
+          [
+            1,
+            1,
+            31
+          ],
+          [
+            2,
+            0,
+            27
+          ],
+          [
+            3,
+            3,
+            18
+          ]
+        ],
+        "rejected_zeros": 8,
+        "shortest": "112131",
+        "shortest_rejected": "12131",
+        "zeros": 6
+      },
+      "12132": {
+        "eligible": 100,
+        "readouts": [
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            1,
+            0,
+            18
+          ],
+          [
+            1,
+            2,
+            19
+          ],
+          [
+            2,
+            0,
+            29
+          ],
+          [
+            2,
+            4,
+            31
+          ]
+        ],
+        "rejected_zeros": 11,
+        "shortest": "1112132",
+        "shortest_rejected": "12132",
+        "zeros": 3
+      },
+      "12133": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "122": {
+        "eligible": 127,
+        "readouts": [
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            2,
+            0,
+            40
+          ],
+          [
+            2,
+            4,
+            40
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            4,
+            0,
+            19
+          ],
+          [
+            4,
+            3,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "1221": {
+        "eligible": 127,
+        "readouts": [
+          [
+            1,
+            1,
+            37
+          ],
+          [
+            2,
+            0,
+            36
+          ],
+          [
+            2,
+            2,
+            23
+          ],
+          [
+            3,
+            2,
+            8
+          ],
+          [
+            4,
+            0,
+            23
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "12211": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            52
+          ],
+          [
+            2,
+            0,
+            49
+          ],
+          [
+            2,
+            2,
+            26
+          ],
+          [
+            3,
+            2,
+            6
+          ],
+          [
+            4,
+            0,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "12212": {
+        "eligible": 127,
+        "readouts": [
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            2,
+            0,
+            40
+          ],
+          [
+            2,
+            4,
+            42
+          ],
+          [
+            4,
+            0,
+            19
+          ],
+          [
+            4,
+            3,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "12213": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "1222": {
+        "eligible": 155,
+        "readouts": [
+          [
+            0,
+            2,
+            6
+          ],
+          [
+            2,
+            0,
+            42
+          ],
+          [
+            2,
+            4,
+            50
+          ],
+          [
+            4,
+            0,
+            29
+          ],
+          [
+            4,
+            3,
+            28
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "12221": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            52
+          ],
+          [
+            2,
+            0,
+            49
+          ],
+          [
+            2,
+            2,
+            26
+          ],
+          [
+            3,
+            2,
+            6
+          ],
+          [
+            4,
+            0,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "12222": {
+        "eligible": 160,
+        "readouts": [
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            2,
+            0,
+            51
+          ],
+          [
+            2,
+            4,
+            54
+          ],
+          [
+            4,
+            0,
+            24
+          ],
+          [
+            4,
+            3,
+            23
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "12223": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "1223": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "12231": {
+        "eligible": 121,
+        "readouts": [
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            1,
+            0,
+            22
+          ],
+          [
+            1,
+            1,
+            40
+          ],
+          [
+            2,
+            0,
+            33
+          ],
+          [
+            3,
+            3,
+            22
+          ]
+        ],
+        "rejected_zeros": 10,
+        "shortest": "112231",
+        "shortest_rejected": "12231",
+        "zeros": 4
+      },
+      "12232": {
+        "eligible": 127,
+        "readouts": [
+          [
+            0,
+            0,
+            8
+          ],
+          [
+            1,
+            0,
+            23
+          ],
+          [
+            1,
+            2,
+            23
+          ],
+          [
+            2,
+            0,
+            36
+          ],
+          [
+            2,
+            4,
+            37
+          ]
+        ],
+        "rejected_zeros": 6,
+        "shortest": "12232",
+        "shortest_rejected": "112232",
+        "zeros": 8
+      },
+      "12233": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "123": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "1231": {
+        "eligible": 100,
+        "readouts": [
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            1,
+            0,
+            15
+          ],
+          [
+            1,
+            1,
+            35
+          ],
+          [
+            2,
+            0,
+            32
+          ],
+          [
+            3,
+            3,
+            15
+          ]
+        ],
+        "rejected_zeros": 11,
+        "shortest": "111231",
+        "shortest_rejected": "1231",
+        "zeros": 3
+      },
+      "12311": {
+        "eligible": 121,
+        "readouts": [
+          [
+            1,
+            1,
+            40
+          ],
+          [
+            2,
+            0,
+            33
+          ],
+          [
+            2,
+            2,
+            26
+          ],
+          [
+            4,
+            0,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "12312": {
+        "eligible": 100,
+        "readouts": [
+          [
+            2,
+            0,
+            29
+          ],
+          [
+            2,
+            4,
+            31
+          ],
+          [
+            4,
+            0,
+            21
+          ],
+          [
+            4,
+            3,
+            19
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "12313": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "1232": {
+        "eligible": 101,
+        "readouts": [
+          [
+            0,
+            0,
+            6
+          ],
+          [
+            1,
+            0,
+            14
+          ],
+          [
+            1,
+            2,
+            16
+          ],
+          [
+            2,
+            0,
+            32
+          ],
+          [
+            2,
+            4,
+            33
+          ]
+        ],
+        "rejected_zeros": 8,
+        "shortest": "11232",
+        "shortest_rejected": "1232",
+        "zeros": 6
+      },
+      "12321": {
+        "eligible": 101,
+        "readouts": [
+          [
+            1,
+            1,
+            31
+          ],
+          [
+            2,
+            0,
+            27
+          ],
+          [
+            2,
+            2,
+            24
+          ],
+          [
+            4,
+            0,
+            19
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "12322": {
+        "eligible": 127,
+        "readouts": [
+          [
+            2,
+            0,
+            36
+          ],
+          [
+            2,
+            4,
+            37
+          ],
+          [
+            4,
+            0,
+            31
+          ],
+          [
+            4,
+            3,
+            23
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "12323": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "1233": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "12331": {
+        "eligible": 121,
+        "readouts": [
+          [
+            1,
+            0,
+            18
+          ],
+          [
+            1,
+            1,
+            41
+          ],
+          [
+            2,
+            0,
+            37
+          ],
+          [
+            3,
+            3,
+            25
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "12332": {
+        "eligible": 127,
+        "readouts": [
+          [
+            1,
+            0,
+            27
+          ],
+          [
+            1,
+            2,
+            18
+          ],
+          [
+            2,
+            0,
+            40
+          ],
+          [
+            2,
+            4,
+            42
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "12333": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "131": {
+        "eligible": 101,
+        "readouts": [
+          [
+            0,
+            0,
+            6
+          ],
+          [
+            1,
+            0,
+            19
+          ],
+          [
+            1,
+            1,
+            31
+          ],
+          [
+            2,
+            0,
+            27
+          ],
+          [
+            3,
+            3,
+            18
+          ]
+        ],
+        "rejected_zeros": 7,
+        "shortest": "1131",
+        "shortest_rejected": "11131",
+        "zeros": 6
+      },
+      "1311": {
+        "eligible": 127,
+        "readouts": [
+          [
+            1,
+            1,
+            42
+          ],
+          [
+            2,
+            0,
+            40
+          ],
+          [
+            2,
+            2,
+            25
+          ],
+          [
+            3,
+            3,
+            1
+          ],
+          [
+            4,
+            0,
+            19
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13111": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            50
+          ],
+          [
+            2,
+            0,
+            42
+          ],
+          [
+            2,
+            2,
+            28
+          ],
+          [
+            3,
+            0,
+            6
+          ],
+          [
+            4,
+            0,
+            29
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13112": {
+        "eligible": 127,
+        "readouts": [
+          [
+            2,
+            0,
+            36
+          ],
+          [
+            2,
+            4,
+            38
+          ],
+          [
+            3,
+            1,
+            7
+          ],
+          [
+            4,
+            0,
+            23
+          ],
+          [
+            4,
+            3,
+            23
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13113": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "1312": {
+        "eligible": 101,
+        "readouts": [
+          [
+            2,
+            0,
+            32
+          ],
+          [
+            2,
+            4,
+            33
+          ],
+          [
+            4,
+            0,
+            20
+          ],
+          [
+            4,
+            3,
+            16
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13121": {
+        "eligible": 101,
+        "readouts": [
+          [
+            1,
+            1,
+            31
+          ],
+          [
+            2,
+            0,
+            27
+          ],
+          [
+            2,
+            2,
+            18
+          ],
+          [
+            3,
+            0,
+            6
+          ],
+          [
+            4,
+            0,
+            19
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13122": {
+        "eligible": 127,
+        "readouts": [
+          [
+            2,
+            0,
+            36
+          ],
+          [
+            2,
+            4,
+            38
+          ],
+          [
+            3,
+            1,
+            7
+          ],
+          [
+            4,
+            0,
+            23
+          ],
+          [
+            4,
+            3,
+            23
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13123": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "1313": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13131": {
+        "eligible": 101,
+        "readouts": [
+          [
+            1,
+            0,
+            14
+          ],
+          [
+            1,
+            1,
+            33
+          ],
+          [
+            2,
+            0,
+            38
+          ],
+          [
+            3,
+            3,
+            16
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13132": {
+        "eligible": 100,
+        "readouts": [
+          [
+            1,
+            0,
+            15
+          ],
+          [
+            1,
+            2,
+            15
+          ],
+          [
+            2,
+            0,
+            32
+          ],
+          [
+            2,
+            4,
+            38
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13133": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "132": {
+        "eligible": 100,
+        "readouts": [
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            1,
+            0,
+            18
+          ],
+          [
+            1,
+            2,
+            19
+          ],
+          [
+            2,
+            0,
+            29
+          ],
+          [
+            2,
+            4,
+            31
+          ]
+        ],
+        "rejected_zeros": 10,
+        "shortest": "11132",
+        "shortest_rejected": "1132",
+        "zeros": 3
+      },
+      "1321": {
+        "eligible": 100,
+        "readouts": [
+          [
+            1,
+            1,
+            35
+          ],
+          [
+            2,
+            0,
+            32
+          ],
+          [
+            2,
+            2,
+            18
+          ],
+          [
+            4,
+            0,
+            15
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13211": {
+        "eligible": 121,
+        "readouts": [
+          [
+            1,
+            1,
+            40
+          ],
+          [
+            2,
+            0,
+            33
+          ],
+          [
+            2,
+            2,
+            22
+          ],
+          [
+            3,
+            0,
+            4
+          ],
+          [
+            4,
+            0,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13212": {
+        "eligible": 100,
+        "readouts": [
+          [
+            2,
+            0,
+            29
+          ],
+          [
+            2,
+            4,
+            31
+          ],
+          [
+            3,
+            1,
+            3
+          ],
+          [
+            4,
+            0,
+            18
+          ],
+          [
+            4,
+            3,
+            19
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13213": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "1322": {
+        "eligible": 121,
+        "readouts": [
+          [
+            2,
+            0,
+            37
+          ],
+          [
+            2,
+            4,
+            41
+          ],
+          [
+            4,
+            0,
+            22
+          ],
+          [
+            4,
+            3,
+            21
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13221": {
+        "eligible": 121,
+        "readouts": [
+          [
+            1,
+            1,
+            40
+          ],
+          [
+            2,
+            0,
+            33
+          ],
+          [
+            2,
+            2,
+            22
+          ],
+          [
+            3,
+            0,
+            4
+          ],
+          [
+            4,
+            0,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13222": {
+        "eligible": 160,
+        "readouts": [
+          [
+            2,
+            0,
+            46
+          ],
+          [
+            2,
+            4,
+            48
+          ],
+          [
+            3,
+            1,
+            7
+          ],
+          [
+            4,
+            0,
+            29
+          ],
+          [
+            4,
+            3,
+            30
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13223": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "1323": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13231": {
+        "eligible": 101,
+        "readouts": [
+          [
+            1,
+            0,
+            14
+          ],
+          [
+            1,
+            1,
+            33
+          ],
+          [
+            2,
+            0,
+            38
+          ],
+          [
+            3,
+            3,
+            16
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13232": {
+        "eligible": 100,
+        "readouts": [
+          [
+            1,
+            0,
+            15
+          ],
+          [
+            1,
+            2,
+            15
+          ],
+          [
+            2,
+            0,
+            32
+          ],
+          [
+            2,
+            4,
+            38
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13233": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "133": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 1,
+        "shortest": "-",
+        "shortest_rejected": "133",
+        "zeros": 0
+      },
+      "1331": {
+        "eligible": 127,
+        "readouts": [
+          [
+            1,
+            0,
+            23
+          ],
+          [
+            1,
+            1,
+            37
+          ],
+          [
+            2,
+            0,
+            36
+          ],
+          [
+            3,
+            3,
+            31
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13311": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            52
+          ],
+          [
+            2,
+            0,
+            55
+          ],
+          [
+            2,
+            2,
+            26
+          ],
+          [
+            4,
+            0,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13312": {
+        "eligible": 127,
+        "readouts": [
+          [
+            2,
+            0,
+            40
+          ],
+          [
+            2,
+            4,
+            49
+          ],
+          [
+            3,
+            1,
+            1
+          ],
+          [
+            4,
+            0,
+            19
+          ],
+          [
+            4,
+            3,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13313": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "1332": {
+        "eligible": 121,
+        "readouts": [
+          [
+            1,
+            0,
+            26
+          ],
+          [
+            1,
+            2,
+            22
+          ],
+          [
+            2,
+            0,
+            33
+          ],
+          [
+            2,
+            4,
+            40
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13321": {
+        "eligible": 121,
+        "readouts": [
+          [
+            1,
+            1,
+            41
+          ],
+          [
+            2,
+            0,
+            41
+          ],
+          [
+            2,
+            2,
+            21
+          ],
+          [
+            4,
+            0,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13322": {
+        "eligible": 160,
+        "readouts": [
+          [
+            2,
+            0,
+            51
+          ],
+          [
+            2,
+            4,
+            61
+          ],
+          [
+            3,
+            1,
+            1
+          ],
+          [
+            4,
+            0,
+            24
+          ],
+          [
+            4,
+            3,
+            23
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13323": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "1333": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13331": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            0,
+            35
+          ],
+          [
+            1,
+            1,
+            50
+          ],
+          [
+            2,
+            0,
+            42
+          ],
+          [
+            3,
+            3,
+            28
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13332": {
+        "eligible": 160,
+        "readouts": [
+          [
+            1,
+            0,
+            29
+          ],
+          [
+            1,
+            2,
+            37
+          ],
+          [
+            2,
+            0,
+            46
+          ],
+          [
+            2,
+            4,
+            48
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "13333": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "2": {
+        "eligible": 105,
+        "readouts": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            2,
+            7
+          ],
+          [
+            1,
+            0,
+            6
+          ],
+          [
+            1,
+            2,
+            8
+          ],
+          [
+            2,
+            0,
+            28
+          ],
+          [
+            2,
+            4,
+            25
+          ],
+          [
+            3,
+            1,
+            7
+          ],
+          [
+            4,
+            0,
+            14
+          ],
+          [
+            4,
+            3,
+            8
+          ]
+        ],
+        "rejected_zeros": 4,
+        "shortest": "11132",
+        "shortest_rejected": "1132",
+        "zeros": 2
+      },
+      "21": {
+        "eligible": 105,
+        "readouts": [
+          [
+            1,
+            1,
+            29
+          ],
+          [
+            2,
+            0,
+            25
+          ],
+          [
+            2,
+            2,
+            20
+          ],
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            0,
+            4
+          ],
+          [
+            3,
+            2,
+            7
+          ],
+          [
+            3,
+            3,
+            1
+          ],
+          [
+            4,
+            0,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "211": {
+        "eligible": 123,
+        "readouts": [
+          [
+            1,
+            1,
+            41
+          ],
+          [
+            2,
+            0,
+            35
+          ],
+          [
+            2,
+            2,
+            21
+          ],
+          [
+            3,
+            0,
+            2
+          ],
+          [
+            3,
+            2,
+            6
+          ],
+          [
+            4,
+            0,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "2111": {
+        "eligible": 160,
+        "readouts": [
+          [
+            1,
+            1,
+            47
+          ],
+          [
+            2,
+            0,
+            46
+          ],
+          [
+            2,
+            2,
+            30
+          ],
+          [
+            3,
+            2,
+            8
+          ],
+          [
+            4,
+            0,
+            29
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "21111": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            52
+          ],
+          [
+            2,
+            0,
+            49
+          ],
+          [
+            2,
+            2,
+            26
+          ],
+          [
+            3,
+            2,
+            6
+          ],
+          [
+            4,
+            0,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "21112": {
+        "eligible": 160,
+        "readouts": [
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            2,
+            0,
+            51
+          ],
+          [
+            2,
+            4,
+            54
+          ],
+          [
+            4,
+            0,
+            24
+          ],
+          [
+            4,
+            3,
+            23
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "21113": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "2112": {
+        "eligible": 123,
+        "readouts": [
+          [
+            0,
+            2,
+            6
+          ],
+          [
+            2,
+            0,
+            33
+          ],
+          [
+            2,
+            4,
+            40
+          ],
+          [
+            4,
+            0,
+            22
+          ],
+          [
+            4,
+            3,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "21121": {
+        "eligible": 123,
+        "readouts": [
+          [
+            1,
+            1,
+            41
+          ],
+          [
+            2,
+            0,
+            37
+          ],
+          [
+            2,
+            2,
+            21
+          ],
+          [
+            3,
+            2,
+            6
+          ],
+          [
+            4,
+            0,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "21122": {
+        "eligible": 160,
+        "readouts": [
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            2,
+            0,
+            51
+          ],
+          [
+            2,
+            4,
+            54
+          ],
+          [
+            4,
+            0,
+            24
+          ],
+          [
+            4,
+            3,
+            23
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "21123": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "2113": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "21131": {
+        "eligible": 123,
+        "readouts": [
+          [
+            0,
+            0,
+            6
+          ],
+          [
+            1,
+            0,
+            22
+          ],
+          [
+            1,
+            1,
+            40
+          ],
+          [
+            2,
+            0,
+            33
+          ],
+          [
+            3,
+            3,
+            22
+          ]
+        ],
+        "rejected_zeros": 8,
+        "shortest": "121131",
+        "shortest_rejected": "21131",
+        "zeros": 6
+      },
+      "21132": {
+        "eligible": 124,
+        "readouts": [
+          [
+            0,
+            0,
+            5
+          ],
+          [
+            1,
+            0,
+            23
+          ],
+          [
+            1,
+            2,
+            23
+          ],
+          [
+            2,
+            0,
+            36
+          ],
+          [
+            2,
+            4,
+            37
+          ]
+        ],
+        "rejected_zeros": 9,
+        "shortest": "1121132",
+        "shortest_rejected": "21132",
+        "zeros": 5
+      },
+      "21133": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "212": {
+        "eligible": 105,
+        "readouts": [
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            2,
+            0,
+            32
+          ],
+          [
+            2,
+            4,
+            33
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            4,
+            0,
+            15
+          ],
+          [
+            4,
+            3,
+            15
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "2121": {
+        "eligible": 105,
+        "readouts": [
+          [
+            1,
+            1,
+            31
+          ],
+          [
+            2,
+            0,
+            29
+          ],
+          [
+            2,
+            2,
+            19
+          ],
+          [
+            3,
+            2,
+            8
+          ],
+          [
+            4,
+            0,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "21211": {
+        "eligible": 123,
+        "readouts": [
+          [
+            1,
+            1,
+            41
+          ],
+          [
+            2,
+            0,
+            37
+          ],
+          [
+            2,
+            2,
+            21
+          ],
+          [
+            3,
+            2,
+            6
+          ],
+          [
+            4,
+            0,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "21212": {
+        "eligible": 105,
+        "readouts": [
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            2,
+            0,
+            32
+          ],
+          [
+            2,
+            4,
+            35
+          ],
+          [
+            4,
+            0,
+            15
+          ],
+          [
+            4,
+            3,
+            15
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "21213": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "2122": {
+        "eligible": 123,
+        "readouts": [
+          [
+            0,
+            2,
+            6
+          ],
+          [
+            2,
+            0,
+            33
+          ],
+          [
+            2,
+            4,
+            40
+          ],
+          [
+            4,
+            0,
+            22
+          ],
+          [
+            4,
+            3,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "21221": {
+        "eligible": 123,
+        "readouts": [
+          [
+            1,
+            1,
+            41
+          ],
+          [
+            2,
+            0,
+            37
+          ],
+          [
+            2,
+            2,
+            21
+          ],
+          [
+            3,
+            2,
+            6
+          ],
+          [
+            4,
+            0,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "21222": {
+        "eligible": 160,
+        "readouts": [
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            2,
+            0,
+            51
+          ],
+          [
+            2,
+            4,
+            54
+          ],
+          [
+            4,
+            0,
+            24
+          ],
+          [
+            4,
+            3,
+            23
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "21223": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "2123": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "21231": {
+        "eligible": 97,
+        "readouts": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            19
+          ],
+          [
+            1,
+            1,
+            31
+          ],
+          [
+            2,
+            0,
+            27
+          ],
+          [
+            3,
+            3,
+            18
+          ]
+        ],
+        "rejected_zeros": 12,
+        "shortest": "11121231",
+        "shortest_rejected": "21231",
+        "zeros": 2
+      },
+      "21232": {
+        "eligible": 105,
+        "readouts": [
+          [
+            0,
+            0,
+            8
+          ],
+          [
+            1,
+            0,
+            18
+          ],
+          [
+            1,
+            2,
+            19
+          ],
+          [
+            2,
+            0,
+            29
+          ],
+          [
+            2,
+            4,
+            31
+          ]
+        ],
+        "rejected_zeros": 6,
+        "shortest": "21232",
+        "shortest_rejected": "121232",
+        "zeros": 8
+      },
+      "21233": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "213": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "2131": {
+        "eligible": 105,
+        "readouts": [
+          [
+            0,
+            0,
+            8
+          ],
+          [
+            1,
+            0,
+            15
+          ],
+          [
+            1,
+            1,
+            35
+          ],
+          [
+            2,
+            0,
+            32
+          ],
+          [
+            3,
+            3,
+            15
+          ]
+        ],
+        "rejected_zeros": 6,
+        "shortest": "2131",
+        "shortest_rejected": "12131",
+        "zeros": 8
+      },
+      "21311": {
+        "eligible": 123,
+        "readouts": [
+          [
+            1,
+            1,
+            40
+          ],
+          [
+            2,
+            0,
+            33
+          ],
+          [
+            2,
+            2,
+            28
+          ],
+          [
+            4,
+            0,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "21312": {
+        "eligible": 105,
+        "readouts": [
+          [
+            2,
+            0,
+            29
+          ],
+          [
+            2,
+            4,
+            31
+          ],
+          [
+            4,
+            0,
+            26
+          ],
+          [
+            4,
+            3,
+            19
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "21313": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "2132": {
+        "eligible": 97,
+        "readouts": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            14
+          ],
+          [
+            1,
+            2,
+            16
+          ],
+          [
+            2,
+            0,
+            32
+          ],
+          [
+            2,
+            4,
+            33
+          ]
+        ],
+        "rejected_zeros": 12,
+        "shortest": "1112132",
+        "shortest_rejected": "2132",
+        "zeros": 2
+      },
+      "21321": {
+        "eligible": 97,
+        "readouts": [
+          [
+            1,
+            1,
+            31
+          ],
+          [
+            2,
+            0,
+            27
+          ],
+          [
+            2,
+            2,
+            20
+          ],
+          [
+            4,
+            0,
+            19
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "21322": {
+        "eligible": 124,
+        "readouts": [
+          [
+            2,
+            0,
+            36
+          ],
+          [
+            2,
+            4,
+            37
+          ],
+          [
+            4,
+            0,
+            28
+          ],
+          [
+            4,
+            3,
+            23
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "21323": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "2133": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "21331": {
+        "eligible": 123,
+        "readouts": [
+          [
+            1,
+            0,
+            18
+          ],
+          [
+            1,
+            1,
+            41
+          ],
+          [
+            2,
+            0,
+            37
+          ],
+          [
+            3,
+            3,
+            27
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "21332": {
+        "eligible": 124,
+        "readouts": [
+          [
+            1,
+            0,
+            24
+          ],
+          [
+            1,
+            2,
+            18
+          ],
+          [
+            2,
+            0,
+            40
+          ],
+          [
+            2,
+            4,
+            42
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "21333": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "22": {
+        "eligible": 123,
+        "readouts": [
+          [
+            0,
+            2,
+            6
+          ],
+          [
+            2,
+            0,
+            31
+          ],
+          [
+            2,
+            4,
+            33
+          ],
+          [
+            3,
+            1,
+            7
+          ],
+          [
+            4,
+            0,
+            24
+          ],
+          [
+            4,
+            3,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "221": {
+        "eligible": 123,
+        "readouts": [
+          [
+            1,
+            1,
+            41
+          ],
+          [
+            2,
+            0,
+            35
+          ],
+          [
+            2,
+            2,
+            21
+          ],
+          [
+            3,
+            0,
+            2
+          ],
+          [
+            3,
+            2,
+            6
+          ],
+          [
+            4,
+            0,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "2211": {
+        "eligible": 160,
+        "readouts": [
+          [
+            1,
+            1,
+            47
+          ],
+          [
+            2,
+            0,
+            46
+          ],
+          [
+            2,
+            2,
+            30
+          ],
+          [
+            3,
+            2,
+            8
+          ],
+          [
+            4,
+            0,
+            29
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "22111": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            52
+          ],
+          [
+            2,
+            0,
+            49
+          ],
+          [
+            2,
+            2,
+            26
+          ],
+          [
+            3,
+            2,
+            6
+          ],
+          [
+            4,
+            0,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "22112": {
+        "eligible": 160,
+        "readouts": [
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            2,
+            0,
+            51
+          ],
+          [
+            2,
+            4,
+            54
+          ],
+          [
+            4,
+            0,
+            24
+          ],
+          [
+            4,
+            3,
+            23
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "22113": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "2212": {
+        "eligible": 123,
+        "readouts": [
+          [
+            0,
+            2,
+            6
+          ],
+          [
+            2,
+            0,
+            33
+          ],
+          [
+            2,
+            4,
+            40
+          ],
+          [
+            4,
+            0,
+            22
+          ],
+          [
+            4,
+            3,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "22121": {
+        "eligible": 123,
+        "readouts": [
+          [
+            1,
+            1,
+            41
+          ],
+          [
+            2,
+            0,
+            37
+          ],
+          [
+            2,
+            2,
+            21
+          ],
+          [
+            3,
+            2,
+            6
+          ],
+          [
+            4,
+            0,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "22122": {
+        "eligible": 160,
+        "readouts": [
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            2,
+            0,
+            51
+          ],
+          [
+            2,
+            4,
+            54
+          ],
+          [
+            4,
+            0,
+            24
+          ],
+          [
+            4,
+            3,
+            23
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "22123": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "2213": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "22131": {
+        "eligible": 123,
+        "readouts": [
+          [
+            0,
+            0,
+            6
+          ],
+          [
+            1,
+            0,
+            22
+          ],
+          [
+            1,
+            1,
+            40
+          ],
+          [
+            2,
+            0,
+            33
+          ],
+          [
+            3,
+            3,
+            22
+          ]
+        ],
+        "rejected_zeros": 8,
+        "shortest": "122131",
+        "shortest_rejected": "22131",
+        "zeros": 6
+      },
+      "22132": {
+        "eligible": 124,
+        "readouts": [
+          [
+            0,
+            0,
+            5
+          ],
+          [
+            1,
+            0,
+            23
+          ],
+          [
+            1,
+            2,
+            23
+          ],
+          [
+            2,
+            0,
+            36
+          ],
+          [
+            2,
+            4,
+            37
+          ]
+        ],
+        "rejected_zeros": 9,
+        "shortest": "1122132",
+        "shortest_rejected": "22132",
+        "zeros": 5
+      },
+      "22133": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "222": {
+        "eligible": 160,
+        "readouts": [
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            2,
+            0,
+            51
+          ],
+          [
+            2,
+            4,
+            51
+          ],
+          [
+            3,
+            1,
+            3
+          ],
+          [
+            4,
+            0,
+            24
+          ],
+          [
+            4,
+            3,
+            23
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "2221": {
+        "eligible": 160,
+        "readouts": [
+          [
+            1,
+            1,
+            47
+          ],
+          [
+            2,
+            0,
+            46
+          ],
+          [
+            2,
+            2,
+            30
+          ],
+          [
+            3,
+            2,
+            8
+          ],
+          [
+            4,
+            0,
+            29
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "22211": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            52
+          ],
+          [
+            2,
+            0,
+            49
+          ],
+          [
+            2,
+            2,
+            26
+          ],
+          [
+            3,
+            2,
+            6
+          ],
+          [
+            4,
+            0,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "22212": {
+        "eligible": 160,
+        "readouts": [
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            2,
+            0,
+            51
+          ],
+          [
+            2,
+            4,
+            54
+          ],
+          [
+            4,
+            0,
+            24
+          ],
+          [
+            4,
+            3,
+            23
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "22213": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "2222": {
+        "eligible": 155,
+        "readouts": [
+          [
+            0,
+            2,
+            6
+          ],
+          [
+            2,
+            0,
+            42
+          ],
+          [
+            2,
+            4,
+            50
+          ],
+          [
+            4,
+            0,
+            29
+          ],
+          [
+            4,
+            3,
+            28
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "22221": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            52
+          ],
+          [
+            2,
+            0,
+            49
+          ],
+          [
+            2,
+            2,
+            26
+          ],
+          [
+            3,
+            2,
+            6
+          ],
+          [
+            4,
+            0,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "22222": {
+        "eligible": 160,
+        "readouts": [
+          [
+            0,
+            2,
+            8
+          ],
+          [
+            2,
+            0,
+            51
+          ],
+          [
+            2,
+            4,
+            54
+          ],
+          [
+            4,
+            0,
+            24
+          ],
+          [
+            4,
+            3,
+            23
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "22223": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "2223": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "22231": {
+        "eligible": 155,
+        "readouts": [
+          [
+            0,
+            0,
+            6
+          ],
+          [
+            1,
+            0,
+            29
+          ],
+          [
+            1,
+            1,
+            50
+          ],
+          [
+            2,
+            0,
+            42
+          ],
+          [
+            3,
+            3,
+            28
+          ]
+        ],
+        "rejected_zeros": 8,
+        "shortest": "122231",
+        "shortest_rejected": "22231",
+        "zeros": 6
+      },
+      "22232": {
+        "eligible": 160,
+        "readouts": [
+          [
+            0,
+            0,
+            8
+          ],
+          [
+            1,
+            0,
+            29
+          ],
+          [
+            1,
+            2,
+            30
+          ],
+          [
+            2,
+            0,
+            46
+          ],
+          [
+            2,
+            4,
+            47
+          ]
+        ],
+        "rejected_zeros": 6,
+        "shortest": "22232",
+        "shortest_rejected": "122232",
+        "zeros": 8
+      },
+      "22233": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "223": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "2231": {
+        "eligible": 124,
+        "readouts": [
+          [
+            0,
+            0,
+            5
+          ],
+          [
+            1,
+            0,
+            19
+          ],
+          [
+            1,
+            1,
+            42
+          ],
+          [
+            2,
+            0,
+            40
+          ],
+          [
+            3,
+            3,
+            18
+          ]
+        ],
+        "rejected_zeros": 9,
+        "shortest": "112231",
+        "shortest_rejected": "2231",
+        "zeros": 5
+      },
+      "22311": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            50
+          ],
+          [
+            2,
+            0,
+            42
+          ],
+          [
+            2,
+            2,
+            34
+          ],
+          [
+            4,
+            0,
+            29
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "22312": {
+        "eligible": 124,
+        "readouts": [
+          [
+            2,
+            0,
+            36
+          ],
+          [
+            2,
+            4,
+            37
+          ],
+          [
+            4,
+            0,
+            28
+          ],
+          [
+            4,
+            3,
+            23
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "22313": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "2232": {
+        "eligible": 123,
+        "readouts": [
+          [
+            0,
+            0,
+            6
+          ],
+          [
+            1,
+            0,
+            18
+          ],
+          [
+            1,
+            2,
+            21
+          ],
+          [
+            2,
+            0,
+            37
+          ],
+          [
+            2,
+            4,
+            41
+          ]
+        ],
+        "rejected_zeros": 8,
+        "shortest": "12232",
+        "shortest_rejected": "2232",
+        "zeros": 6
+      },
+      "22321": {
+        "eligible": 123,
+        "readouts": [
+          [
+            1,
+            1,
+            40
+          ],
+          [
+            2,
+            0,
+            33
+          ],
+          [
+            2,
+            2,
+            28
+          ],
+          [
+            4,
+            0,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "22322": {
+        "eligible": 160,
+        "readouts": [
+          [
+            2,
+            0,
+            46
+          ],
+          [
+            2,
+            4,
+            47
+          ],
+          [
+            4,
+            0,
+            37
+          ],
+          [
+            4,
+            3,
+            30
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "22323": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "2233": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "22331": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            0,
+            22
+          ],
+          [
+            1,
+            1,
+            52
+          ],
+          [
+            2,
+            0,
+            49
+          ],
+          [
+            3,
+            3,
+            32
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "22332": {
+        "eligible": 160,
+        "readouts": [
+          [
+            1,
+            0,
+            32
+          ],
+          [
+            1,
+            2,
+            23
+          ],
+          [
+            2,
+            0,
+            51
+          ],
+          [
+            2,
+            4,
+            54
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "22333": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "231": {
+        "eligible": 97,
+        "readouts": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            19
+          ],
+          [
+            1,
+            1,
+            31
+          ],
+          [
+            2,
+            0,
+            27
+          ],
+          [
+            3,
+            3,
+            18
+          ]
+        ],
+        "rejected_zeros": 11,
+        "shortest": "111231",
+        "shortest_rejected": "1231",
+        "zeros": 2
+      },
+      "2311": {
+        "eligible": 124,
+        "readouts": [
+          [
+            1,
+            1,
+            42
+          ],
+          [
+            2,
+            0,
+            40
+          ],
+          [
+            2,
+            2,
+            23
+          ],
+          [
+            4,
+            0,
+            19
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23111": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            50
+          ],
+          [
+            2,
+            0,
+            42
+          ],
+          [
+            2,
+            2,
+            28
+          ],
+          [
+            3,
+            0,
+            6
+          ],
+          [
+            4,
+            0,
+            29
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23112": {
+        "eligible": 124,
+        "readouts": [
+          [
+            2,
+            0,
+            36
+          ],
+          [
+            2,
+            4,
+            37
+          ],
+          [
+            3,
+            1,
+            5
+          ],
+          [
+            4,
+            0,
+            23
+          ],
+          [
+            4,
+            3,
+            23
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23113": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "2312": {
+        "eligible": 97,
+        "readouts": [
+          [
+            2,
+            0,
+            32
+          ],
+          [
+            2,
+            4,
+            33
+          ],
+          [
+            4,
+            0,
+            16
+          ],
+          [
+            4,
+            3,
+            16
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23121": {
+        "eligible": 97,
+        "readouts": [
+          [
+            1,
+            1,
+            31
+          ],
+          [
+            2,
+            0,
+            27
+          ],
+          [
+            2,
+            2,
+            18
+          ],
+          [
+            3,
+            0,
+            2
+          ],
+          [
+            4,
+            0,
+            19
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23122": {
+        "eligible": 124,
+        "readouts": [
+          [
+            2,
+            0,
+            36
+          ],
+          [
+            2,
+            4,
+            37
+          ],
+          [
+            3,
+            1,
+            5
+          ],
+          [
+            4,
+            0,
+            23
+          ],
+          [
+            4,
+            3,
+            23
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23123": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "2313": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23131": {
+        "eligible": 97,
+        "readouts": [
+          [
+            1,
+            0,
+            14
+          ],
+          [
+            1,
+            1,
+            33
+          ],
+          [
+            2,
+            0,
+            34
+          ],
+          [
+            3,
+            3,
+            16
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23132": {
+        "eligible": 105,
+        "readouts": [
+          [
+            1,
+            0,
+            15
+          ],
+          [
+            1,
+            2,
+            16
+          ],
+          [
+            2,
+            0,
+            32
+          ],
+          [
+            2,
+            4,
+            42
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23133": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "232": {
+        "eligible": 105,
+        "readouts": [
+          [
+            0,
+            0,
+            7
+          ],
+          [
+            1,
+            0,
+            18
+          ],
+          [
+            1,
+            2,
+            20
+          ],
+          [
+            2,
+            0,
+            29
+          ],
+          [
+            2,
+            4,
+            31
+          ]
+        ],
+        "rejected_zeros": 6,
+        "shortest": "11232",
+        "shortest_rejected": "1232",
+        "zeros": 7
+      },
+      "2321": {
+        "eligible": 105,
+        "readouts": [
+          [
+            1,
+            1,
+            35
+          ],
+          [
+            2,
+            0,
+            32
+          ],
+          [
+            2,
+            2,
+            22
+          ],
+          [
+            3,
+            3,
+            1
+          ],
+          [
+            4,
+            0,
+            15
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23211": {
+        "eligible": 123,
+        "readouts": [
+          [
+            1,
+            1,
+            40
+          ],
+          [
+            2,
+            0,
+            33
+          ],
+          [
+            2,
+            2,
+            22
+          ],
+          [
+            3,
+            0,
+            6
+          ],
+          [
+            4,
+            0,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23212": {
+        "eligible": 105,
+        "readouts": [
+          [
+            2,
+            0,
+            29
+          ],
+          [
+            2,
+            4,
+            32
+          ],
+          [
+            3,
+            1,
+            7
+          ],
+          [
+            4,
+            0,
+            18
+          ],
+          [
+            4,
+            3,
+            19
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23213": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "2322": {
+        "eligible": 123,
+        "readouts": [
+          [
+            2,
+            0,
+            37
+          ],
+          [
+            2,
+            4,
+            41
+          ],
+          [
+            4,
+            0,
+            24
+          ],
+          [
+            4,
+            3,
+            21
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23221": {
+        "eligible": 123,
+        "readouts": [
+          [
+            1,
+            1,
+            40
+          ],
+          [
+            2,
+            0,
+            33
+          ],
+          [
+            2,
+            2,
+            22
+          ],
+          [
+            3,
+            0,
+            6
+          ],
+          [
+            4,
+            0,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23222": {
+        "eligible": 160,
+        "readouts": [
+          [
+            2,
+            0,
+            46
+          ],
+          [
+            2,
+            4,
+            48
+          ],
+          [
+            3,
+            1,
+            7
+          ],
+          [
+            4,
+            0,
+            29
+          ],
+          [
+            4,
+            3,
+            30
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23223": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "2323": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23231": {
+        "eligible": 97,
+        "readouts": [
+          [
+            1,
+            0,
+            14
+          ],
+          [
+            1,
+            1,
+            33
+          ],
+          [
+            2,
+            0,
+            34
+          ],
+          [
+            3,
+            3,
+            16
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23232": {
+        "eligible": 105,
+        "readouts": [
+          [
+            1,
+            0,
+            15
+          ],
+          [
+            1,
+            2,
+            16
+          ],
+          [
+            2,
+            0,
+            32
+          ],
+          [
+            2,
+            4,
+            42
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23233": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "233": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 1,
+        "shortest": "-",
+        "shortest_rejected": "233",
+        "zeros": 0
+      },
+      "2331": {
+        "eligible": 124,
+        "readouts": [
+          [
+            1,
+            0,
+            23
+          ],
+          [
+            1,
+            1,
+            37
+          ],
+          [
+            2,
+            0,
+            36
+          ],
+          [
+            3,
+            3,
+            28
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23311": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            52
+          ],
+          [
+            2,
+            0,
+            55
+          ],
+          [
+            2,
+            2,
+            26
+          ],
+          [
+            4,
+            0,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23312": {
+        "eligible": 124,
+        "readouts": [
+          [
+            2,
+            0,
+            40
+          ],
+          [
+            2,
+            4,
+            47
+          ],
+          [
+            4,
+            0,
+            19
+          ],
+          [
+            4,
+            3,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23313": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "2332": {
+        "eligible": 123,
+        "readouts": [
+          [
+            1,
+            0,
+            28
+          ],
+          [
+            1,
+            2,
+            22
+          ],
+          [
+            2,
+            0,
+            33
+          ],
+          [
+            2,
+            4,
+            40
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23321": {
+        "eligible": 123,
+        "readouts": [
+          [
+            1,
+            1,
+            41
+          ],
+          [
+            2,
+            0,
+            43
+          ],
+          [
+            2,
+            2,
+            21
+          ],
+          [
+            4,
+            0,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23322": {
+        "eligible": 160,
+        "readouts": [
+          [
+            2,
+            0,
+            51
+          ],
+          [
+            2,
+            4,
+            61
+          ],
+          [
+            3,
+            1,
+            1
+          ],
+          [
+            4,
+            0,
+            24
+          ],
+          [
+            4,
+            3,
+            23
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23323": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "2333": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23331": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            0,
+            35
+          ],
+          [
+            1,
+            1,
+            50
+          ],
+          [
+            2,
+            0,
+            42
+          ],
+          [
+            3,
+            3,
+            28
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23332": {
+        "eligible": 160,
+        "readouts": [
+          [
+            1,
+            0,
+            29
+          ],
+          [
+            1,
+            2,
+            37
+          ],
+          [
+            2,
+            0,
+            46
+          ],
+          [
+            2,
+            4,
+            48
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "23333": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 2,
+        "shortest": "-",
+        "shortest_rejected": "133",
+        "zeros": 0
+      },
+      "31": {
+        "eligible": 107,
+        "readouts": [
+          [
+            0,
+            0,
+            5
+          ],
+          [
+            1,
+            0,
+            18
+          ],
+          [
+            1,
+            1,
+            31
+          ],
+          [
+            2,
+            0,
+            33
+          ],
+          [
+            3,
+            0,
+            1
+          ],
+          [
+            3,
+            3,
+            19
+          ]
+        ],
+        "rejected_zeros": 6,
+        "shortest": "1131",
+        "shortest_rejected": "1231",
+        "zeros": 5
+      },
+      "311": {
+        "eligible": 117,
+        "readouts": [
+          [
+            1,
+            1,
+            38
+          ],
+          [
+            2,
+            0,
+            34
+          ],
+          [
+            2,
+            2,
+            23
+          ],
+          [
+            3,
+            3,
+            1
+          ],
+          [
+            4,
+            0,
+            21
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3111": {
+        "eligible": 160,
+        "readouts": [
+          [
+            1,
+            1,
+            51
+          ],
+          [
+            2,
+            0,
+            52
+          ],
+          [
+            2,
+            2,
+            26
+          ],
+          [
+            3,
+            0,
+            7
+          ],
+          [
+            4,
+            0,
+            24
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31111": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            54
+          ],
+          [
+            2,
+            0,
+            42
+          ],
+          [
+            2,
+            2,
+            30
+          ],
+          [
+            4,
+            0,
+            29
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31112": {
+        "eligible": 160,
+        "readouts": [
+          [
+            2,
+            0,
+            53
+          ],
+          [
+            2,
+            4,
+            49
+          ],
+          [
+            4,
+            0,
+            30
+          ],
+          [
+            4,
+            3,
+            28
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31113": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3112": {
+        "eligible": 117,
+        "readouts": [
+          [
+            2,
+            0,
+            34
+          ],
+          [
+            2,
+            4,
+            39
+          ],
+          [
+            3,
+            1,
+            3
+          ],
+          [
+            4,
+            0,
+            21
+          ],
+          [
+            4,
+            3,
+            20
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31121": {
+        "eligible": 117,
+        "readouts": [
+          [
+            1,
+            1,
+            41
+          ],
+          [
+            2,
+            0,
+            34
+          ],
+          [
+            2,
+            2,
+            21
+          ],
+          [
+            4,
+            0,
+            21
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31122": {
+        "eligible": 160,
+        "readouts": [
+          [
+            2,
+            0,
+            53
+          ],
+          [
+            2,
+            4,
+            49
+          ],
+          [
+            4,
+            0,
+            30
+          ],
+          [
+            4,
+            3,
+            28
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31123": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3113": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31131": {
+        "eligible": 117,
+        "readouts": [
+          [
+            1,
+            0,
+            21
+          ],
+          [
+            1,
+            1,
+            42
+          ],
+          [
+            2,
+            0,
+            34
+          ],
+          [
+            3,
+            3,
+            20
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31132": {
+        "eligible": 121,
+        "readouts": [
+          [
+            1,
+            0,
+            18
+          ],
+          [
+            1,
+            2,
+            22
+          ],
+          [
+            2,
+            0,
+            42
+          ],
+          [
+            2,
+            4,
+            39
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31133": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "312": {
+        "eligible": 107,
+        "readouts": [
+          [
+            2,
+            0,
+            32
+          ],
+          [
+            2,
+            4,
+            31
+          ],
+          [
+            3,
+            1,
+            1
+          ],
+          [
+            4,
+            0,
+            25
+          ],
+          [
+            4,
+            3,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3121": {
+        "eligible": 107,
+        "readouts": [
+          [
+            1,
+            1,
+            32
+          ],
+          [
+            2,
+            0,
+            34
+          ],
+          [
+            2,
+            2,
+            18
+          ],
+          [
+            3,
+            0,
+            5
+          ],
+          [
+            4,
+            0,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31211": {
+        "eligible": 117,
+        "readouts": [
+          [
+            1,
+            1,
+            41
+          ],
+          [
+            2,
+            0,
+            34
+          ],
+          [
+            2,
+            2,
+            21
+          ],
+          [
+            4,
+            0,
+            21
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31212": {
+        "eligible": 107,
+        "readouts": [
+          [
+            2,
+            0,
+            37
+          ],
+          [
+            2,
+            4,
+            32
+          ],
+          [
+            4,
+            0,
+            20
+          ],
+          [
+            4,
+            3,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31213": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3122": {
+        "eligible": 117,
+        "readouts": [
+          [
+            2,
+            0,
+            34
+          ],
+          [
+            2,
+            4,
+            39
+          ],
+          [
+            3,
+            1,
+            3
+          ],
+          [
+            4,
+            0,
+            21
+          ],
+          [
+            4,
+            3,
+            20
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31221": {
+        "eligible": 117,
+        "readouts": [
+          [
+            1,
+            1,
+            41
+          ],
+          [
+            2,
+            0,
+            34
+          ],
+          [
+            2,
+            2,
+            21
+          ],
+          [
+            4,
+            0,
+            21
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31222": {
+        "eligible": 160,
+        "readouts": [
+          [
+            2,
+            0,
+            53
+          ],
+          [
+            2,
+            4,
+            49
+          ],
+          [
+            4,
+            0,
+            30
+          ],
+          [
+            4,
+            3,
+            28
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31223": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3123": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31231": {
+        "eligible": 103,
+        "readouts": [
+          [
+            1,
+            0,
+            18
+          ],
+          [
+            1,
+            1,
+            38
+          ],
+          [
+            2,
+            0,
+            29
+          ],
+          [
+            3,
+            3,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31232": {
+        "eligible": 107,
+        "readouts": [
+          [
+            1,
+            0,
+            18
+          ],
+          [
+            1,
+            2,
+            18
+          ],
+          [
+            2,
+            0,
+            39
+          ],
+          [
+            2,
+            4,
+            32
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31233": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "313": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3131": {
+        "eligible": 107,
+        "readouts": [
+          [
+            1,
+            0,
+            20
+          ],
+          [
+            1,
+            1,
+            32
+          ],
+          [
+            2,
+            0,
+            37
+          ],
+          [
+            3,
+            3,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31311": {
+        "eligible": 117,
+        "readouts": [
+          [
+            1,
+            1,
+            42
+          ],
+          [
+            2,
+            0,
+            34
+          ],
+          [
+            2,
+            2,
+            20
+          ],
+          [
+            4,
+            0,
+            21
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31312": {
+        "eligible": 107,
+        "readouts": [
+          [
+            2,
+            0,
+            39
+          ],
+          [
+            2,
+            4,
+            32
+          ],
+          [
+            4,
+            0,
+            18
+          ],
+          [
+            4,
+            3,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31313": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3132": {
+        "eligible": 103,
+        "readouts": [
+          [
+            1,
+            0,
+            18
+          ],
+          [
+            1,
+            2,
+            19
+          ],
+          [
+            2,
+            0,
+            29
+          ],
+          [
+            2,
+            4,
+            37
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31321": {
+        "eligible": 103,
+        "readouts": [
+          [
+            1,
+            1,
+            38
+          ],
+          [
+            2,
+            0,
+            29
+          ],
+          [
+            2,
+            2,
+            18
+          ],
+          [
+            4,
+            0,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31322": {
+        "eligible": 121,
+        "readouts": [
+          [
+            2,
+            0,
+            42
+          ],
+          [
+            2,
+            4,
+            39
+          ],
+          [
+            4,
+            0,
+            18
+          ],
+          [
+            4,
+            3,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31323": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3133": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31331": {
+        "eligible": 117,
+        "readouts": [
+          [
+            1,
+            0,
+            21
+          ],
+          [
+            1,
+            1,
+            41
+          ],
+          [
+            2,
+            0,
+            34
+          ],
+          [
+            3,
+            3,
+            21
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31332": {
+        "eligible": 121,
+        "readouts": [
+          [
+            1,
+            0,
+            21
+          ],
+          [
+            1,
+            2,
+            20
+          ],
+          [
+            2,
+            0,
+            39
+          ],
+          [
+            2,
+            4,
+            41
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "31333": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32": {
+        "eligible": 103,
+        "readouts": [
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            1,
+            0,
+            18
+          ],
+          [
+            1,
+            2,
+            19
+          ],
+          [
+            2,
+            0,
+            29
+          ],
+          [
+            2,
+            4,
+            34
+          ]
+        ],
+        "rejected_zeros": 8,
+        "shortest": "11132",
+        "shortest_rejected": "1132",
+        "zeros": 3
+      },
+      "321": {
+        "eligible": 103,
+        "readouts": [
+          [
+            1,
+            1,
+            34
+          ],
+          [
+            2,
+            0,
+            29
+          ],
+          [
+            2,
+            2,
+            21
+          ],
+          [
+            3,
+            3,
+            1
+          ],
+          [
+            4,
+            0,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3211": {
+        "eligible": 121,
+        "readouts": [
+          [
+            1,
+            1,
+            39
+          ],
+          [
+            2,
+            0,
+            37
+          ],
+          [
+            2,
+            2,
+            22
+          ],
+          [
+            3,
+            0,
+            5
+          ],
+          [
+            4,
+            0,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32111": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            54
+          ],
+          [
+            2,
+            0,
+            42
+          ],
+          [
+            2,
+            2,
+            30
+          ],
+          [
+            4,
+            0,
+            29
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32112": {
+        "eligible": 121,
+        "readouts": [
+          [
+            2,
+            0,
+            39
+          ],
+          [
+            2,
+            4,
+            41
+          ],
+          [
+            4,
+            0,
+            21
+          ],
+          [
+            4,
+            3,
+            20
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32113": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3212": {
+        "eligible": 103,
+        "readouts": [
+          [
+            2,
+            0,
+            29
+          ],
+          [
+            2,
+            4,
+            35
+          ],
+          [
+            3,
+            1,
+            3
+          ],
+          [
+            4,
+            0,
+            18
+          ],
+          [
+            4,
+            3,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32121": {
+        "eligible": 103,
+        "readouts": [
+          [
+            1,
+            1,
+            37
+          ],
+          [
+            2,
+            0,
+            29
+          ],
+          [
+            2,
+            2,
+            19
+          ],
+          [
+            4,
+            0,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32122": {
+        "eligible": 121,
+        "readouts": [
+          [
+            2,
+            0,
+            39
+          ],
+          [
+            2,
+            4,
+            41
+          ],
+          [
+            4,
+            0,
+            21
+          ],
+          [
+            4,
+            3,
+            20
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32123": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3213": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32131": {
+        "eligible": 103,
+        "readouts": [
+          [
+            1,
+            0,
+            18
+          ],
+          [
+            1,
+            1,
+            38
+          ],
+          [
+            2,
+            0,
+            29
+          ],
+          [
+            3,
+            3,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32132": {
+        "eligible": 107,
+        "readouts": [
+          [
+            1,
+            0,
+            18
+          ],
+          [
+            1,
+            2,
+            18
+          ],
+          [
+            2,
+            0,
+            39
+          ],
+          [
+            2,
+            4,
+            32
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32133": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "322": {
+        "eligible": 121,
+        "readouts": [
+          [
+            2,
+            0,
+            34
+          ],
+          [
+            2,
+            4,
+            39
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            4,
+            0,
+            26
+          ],
+          [
+            4,
+            3,
+            20
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3221": {
+        "eligible": 121,
+        "readouts": [
+          [
+            1,
+            1,
+            39
+          ],
+          [
+            2,
+            0,
+            37
+          ],
+          [
+            2,
+            2,
+            22
+          ],
+          [
+            3,
+            0,
+            5
+          ],
+          [
+            4,
+            0,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32211": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            54
+          ],
+          [
+            2,
+            0,
+            42
+          ],
+          [
+            2,
+            2,
+            30
+          ],
+          [
+            4,
+            0,
+            29
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32212": {
+        "eligible": 121,
+        "readouts": [
+          [
+            2,
+            0,
+            39
+          ],
+          [
+            2,
+            4,
+            41
+          ],
+          [
+            4,
+            0,
+            21
+          ],
+          [
+            4,
+            3,
+            20
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32213": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3222": {
+        "eligible": 155,
+        "readouts": [
+          [
+            2,
+            0,
+            46
+          ],
+          [
+            2,
+            4,
+            54
+          ],
+          [
+            3,
+            1,
+            4
+          ],
+          [
+            4,
+            0,
+            25
+          ],
+          [
+            4,
+            3,
+            26
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32221": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            54
+          ],
+          [
+            2,
+            0,
+            42
+          ],
+          [
+            2,
+            2,
+            30
+          ],
+          [
+            4,
+            0,
+            29
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32222": {
+        "eligible": 160,
+        "readouts": [
+          [
+            2,
+            0,
+            53
+          ],
+          [
+            2,
+            4,
+            49
+          ],
+          [
+            4,
+            0,
+            30
+          ],
+          [
+            4,
+            3,
+            28
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32223": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3223": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32231": {
+        "eligible": 117,
+        "readouts": [
+          [
+            1,
+            0,
+            21
+          ],
+          [
+            1,
+            1,
+            42
+          ],
+          [
+            2,
+            0,
+            34
+          ],
+          [
+            3,
+            3,
+            20
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32232": {
+        "eligible": 121,
+        "readouts": [
+          [
+            1,
+            0,
+            18
+          ],
+          [
+            1,
+            2,
+            22
+          ],
+          [
+            2,
+            0,
+            42
+          ],
+          [
+            2,
+            4,
+            39
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32233": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "323": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3231": {
+        "eligible": 107,
+        "readouts": [
+          [
+            1,
+            0,
+            20
+          ],
+          [
+            1,
+            1,
+            32
+          ],
+          [
+            2,
+            0,
+            37
+          ],
+          [
+            3,
+            3,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32311": {
+        "eligible": 117,
+        "readouts": [
+          [
+            1,
+            1,
+            42
+          ],
+          [
+            2,
+            0,
+            34
+          ],
+          [
+            2,
+            2,
+            20
+          ],
+          [
+            4,
+            0,
+            21
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32312": {
+        "eligible": 107,
+        "readouts": [
+          [
+            2,
+            0,
+            39
+          ],
+          [
+            2,
+            4,
+            32
+          ],
+          [
+            4,
+            0,
+            18
+          ],
+          [
+            4,
+            3,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32313": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3232": {
+        "eligible": 103,
+        "readouts": [
+          [
+            1,
+            0,
+            18
+          ],
+          [
+            1,
+            2,
+            19
+          ],
+          [
+            2,
+            0,
+            29
+          ],
+          [
+            2,
+            4,
+            37
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32321": {
+        "eligible": 103,
+        "readouts": [
+          [
+            1,
+            1,
+            38
+          ],
+          [
+            2,
+            0,
+            29
+          ],
+          [
+            2,
+            2,
+            18
+          ],
+          [
+            4,
+            0,
+            18
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32322": {
+        "eligible": 121,
+        "readouts": [
+          [
+            2,
+            0,
+            42
+          ],
+          [
+            2,
+            4,
+            39
+          ],
+          [
+            4,
+            0,
+            18
+          ],
+          [
+            4,
+            3,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32323": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3233": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32331": {
+        "eligible": 117,
+        "readouts": [
+          [
+            1,
+            0,
+            21
+          ],
+          [
+            1,
+            1,
+            41
+          ],
+          [
+            2,
+            0,
+            34
+          ],
+          [
+            3,
+            3,
+            21
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32332": {
+        "eligible": 121,
+        "readouts": [
+          [
+            1,
+            0,
+            21
+          ],
+          [
+            1,
+            2,
+            20
+          ],
+          [
+            2,
+            0,
+            39
+          ],
+          [
+            2,
+            4,
+            41
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "32333": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 2,
+        "shortest": "-",
+        "shortest_rejected": "133",
+        "zeros": 0
+      },
+      "331": {
+        "eligible": 117,
+        "readouts": [
+          [
+            1,
+            0,
+            21
+          ],
+          [
+            1,
+            1,
+            38
+          ],
+          [
+            2,
+            0,
+            34
+          ],
+          [
+            3,
+            3,
+            24
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3311": {
+        "eligible": 160,
+        "readouts": [
+          [
+            1,
+            1,
+            49
+          ],
+          [
+            2,
+            0,
+            53
+          ],
+          [
+            2,
+            2,
+            28
+          ],
+          [
+            4,
+            0,
+            30
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33111": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            54
+          ],
+          [
+            2,
+            0,
+            46
+          ],
+          [
+            2,
+            2,
+            30
+          ],
+          [
+            4,
+            0,
+            25
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33112": {
+        "eligible": 160,
+        "readouts": [
+          [
+            2,
+            0,
+            52
+          ],
+          [
+            2,
+            4,
+            51
+          ],
+          [
+            4,
+            0,
+            31
+          ],
+          [
+            4,
+            3,
+            26
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33113": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3312": {
+        "eligible": 117,
+        "readouts": [
+          [
+            2,
+            0,
+            34
+          ],
+          [
+            2,
+            4,
+            41
+          ],
+          [
+            3,
+            1,
+            1
+          ],
+          [
+            4,
+            0,
+            21
+          ],
+          [
+            4,
+            3,
+            20
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33121": {
+        "eligible": 117,
+        "readouts": [
+          [
+            1,
+            1,
+            39
+          ],
+          [
+            2,
+            0,
+            34
+          ],
+          [
+            2,
+            2,
+            23
+          ],
+          [
+            4,
+            0,
+            21
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33122": {
+        "eligible": 160,
+        "readouts": [
+          [
+            2,
+            0,
+            52
+          ],
+          [
+            2,
+            4,
+            51
+          ],
+          [
+            4,
+            0,
+            31
+          ],
+          [
+            4,
+            3,
+            26
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33123": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3313": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33131": {
+        "eligible": 117,
+        "readouts": [
+          [
+            1,
+            0,
+            21
+          ],
+          [
+            1,
+            1,
+            42
+          ],
+          [
+            2,
+            0,
+            34
+          ],
+          [
+            3,
+            3,
+            20
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33132": {
+        "eligible": 121,
+        "readouts": [
+          [
+            1,
+            0,
+            21
+          ],
+          [
+            1,
+            2,
+            20
+          ],
+          [
+            2,
+            0,
+            39
+          ],
+          [
+            2,
+            4,
+            41
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33133": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "332": {
+        "eligible": 121,
+        "readouts": [
+          [
+            1,
+            0,
+            23
+          ],
+          [
+            1,
+            2,
+            22
+          ],
+          [
+            2,
+            0,
+            37
+          ],
+          [
+            2,
+            4,
+            39
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3321": {
+        "eligible": 121,
+        "readouts": [
+          [
+            1,
+            1,
+            41
+          ],
+          [
+            2,
+            0,
+            39
+          ],
+          [
+            2,
+            2,
+            20
+          ],
+          [
+            4,
+            0,
+            21
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33211": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            54
+          ],
+          [
+            2,
+            0,
+            46
+          ],
+          [
+            2,
+            2,
+            30
+          ],
+          [
+            4,
+            0,
+            25
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33212": {
+        "eligible": 121,
+        "readouts": [
+          [
+            2,
+            0,
+            37
+          ],
+          [
+            2,
+            4,
+            39
+          ],
+          [
+            4,
+            0,
+            23
+          ],
+          [
+            4,
+            3,
+            22
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33213": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3322": {
+        "eligible": 155,
+        "readouts": [
+          [
+            2,
+            0,
+            42
+          ],
+          [
+            2,
+            4,
+            54
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            4,
+            0,
+            29
+          ],
+          [
+            4,
+            3,
+            28
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33221": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            54
+          ],
+          [
+            2,
+            0,
+            46
+          ],
+          [
+            2,
+            2,
+            30
+          ],
+          [
+            4,
+            0,
+            25
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33222": {
+        "eligible": 160,
+        "readouts": [
+          [
+            2,
+            0,
+            52
+          ],
+          [
+            2,
+            4,
+            51
+          ],
+          [
+            4,
+            0,
+            31
+          ],
+          [
+            4,
+            3,
+            26
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33223": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3323": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33231": {
+        "eligible": 117,
+        "readouts": [
+          [
+            1,
+            0,
+            21
+          ],
+          [
+            1,
+            1,
+            42
+          ],
+          [
+            2,
+            0,
+            34
+          ],
+          [
+            3,
+            3,
+            20
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33232": {
+        "eligible": 121,
+        "readouts": [
+          [
+            1,
+            0,
+            21
+          ],
+          [
+            1,
+            2,
+            20
+          ],
+          [
+            2,
+            0,
+            39
+          ],
+          [
+            2,
+            4,
+            41
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33233": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "333": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3331": {
+        "eligible": 160,
+        "readouts": [
+          [
+            1,
+            0,
+            31
+          ],
+          [
+            1,
+            1,
+            51
+          ],
+          [
+            2,
+            0,
+            52
+          ],
+          [
+            3,
+            3,
+            26
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33311": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            56
+          ],
+          [
+            2,
+            0,
+            42
+          ],
+          [
+            2,
+            2,
+            28
+          ],
+          [
+            4,
+            0,
+            29
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33312": {
+        "eligible": 160,
+        "readouts": [
+          [
+            2,
+            0,
+            53
+          ],
+          [
+            2,
+            4,
+            49
+          ],
+          [
+            4,
+            0,
+            30
+          ],
+          [
+            4,
+            3,
+            28
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33313": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3332": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            0,
+            25
+          ],
+          [
+            1,
+            2,
+            30
+          ],
+          [
+            2,
+            0,
+            46
+          ],
+          [
+            2,
+            4,
+            54
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33321": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            1,
+            56
+          ],
+          [
+            2,
+            0,
+            42
+          ],
+          [
+            2,
+            2,
+            28
+          ],
+          [
+            4,
+            0,
+            29
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33322": {
+        "eligible": 160,
+        "readouts": [
+          [
+            2,
+            0,
+            53
+          ],
+          [
+            2,
+            4,
+            49
+          ],
+          [
+            4,
+            0,
+            30
+          ],
+          [
+            4,
+            3,
+            28
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33323": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "3333": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33331": {
+        "eligible": 155,
+        "readouts": [
+          [
+            1,
+            0,
+            25
+          ],
+          [
+            1,
+            1,
+            54
+          ],
+          [
+            2,
+            0,
+            46
+          ],
+          [
+            3,
+            3,
+            30
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33332": {
+        "eligible": 160,
+        "readouts": [
+          [
+            1,
+            0,
+            31
+          ],
+          [
+            1,
+            2,
+            26
+          ],
+          [
+            2,
+            0,
+            52
+          ],
+          [
+            2,
+            4,
+            51
+          ]
+        ],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      },
+      "33333": {
+        "eligible": 0,
+        "readouts": [],
+        "rejected_zeros": 0,
+        "shortest": "-",
+        "shortest_rejected": "-",
+        "zeros": 0
+      }
+    },
+    "tag_rejected_zero": {
+      "remainder": [
+        0,
+        0
+      ],
+      "tag": 9,
+      "word": "133"
+    },
+    "zero_classes": [
+      {
+        "centers_capped_at_two": 0,
+        "payload": [
+          [
+            4,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "tag": 0,
+        "tail": "",
+        "word": ""
+      },
+      {
+        "centers_capped_at_two": 1,
+        "payload": [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "tag": 4,
+        "tail": "31",
+        "word": "1131"
+      },
+      {
+        "centers_capped_at_two": 1,
+        "payload": [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "tag": 0,
+        "tail": "31",
+        "word": "2131"
+      },
+      {
+        "centers_capped_at_two": 1,
+        "payload": [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "tag": 10,
+        "tail": "32",
+        "word": "11132"
+      },
+      {
+        "centers_capped_at_two": 1,
+        "payload": [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "tag": 2,
+        "tail": "32",
+        "word": "21232"
+      }
+    ]
+  },
+  "primitivity": {
+    "endpoint": {
+      "addresses_zero_based": [
+        0,
+        10
+      ],
+      "c": 1,
+      "comparison_mod25": [
+        22,
+        23
+      ],
+      "excluded_lift": [
+        7,
+        4,
+        1
+      ],
+      "relations": {
+        "imprimitive_irreducible_over_Q": [
+          0,
+          25
+        ],
+        "minimal": [
+          0,
+          1
+        ],
+        "primitive_reducible_repeated": [
+          0,
+          4,
+          16,
+          20,
+          8,
+          1
+        ],
+        "primitive_reducible_simple": [
+          0,
+          7,
+          4,
+          1
+        ]
+      },
+      "score": "14/5",
+      "word": "11"
+    },
+    "interior": {
+      "address": 2,
+      "c": "163/187",
+      "comparison_mod5": [
+        4,
+        0
+      ],
+      "imprimitive_relation_mod25": [
+        -300,
+        4675
+      ],
+      "imprimitive_relation_mod5": [
+        -60,
+        935
+      ],
+      "minimal_polynomial": [
+        -12,
+        187
+      ],
+      "primitive_reducible_relation": [
+        -24,
+        326,
+        736,
+        187
+      ],
+      "score": "14/5",
+      "word": "2"
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "dyadic.py": {
+    "bytes": 11483,
+    "identical_sources": [
+      "/tmp/ch39-8453-evidence/sshx-r601-sixteenth-and-residues.FRVzowkO/quadratic-mod25-lift-audit/inputs/r599/dyadic.py",
+      "/tmp/ch39-8453-evidence/sshx-r602-16-independent-and-tail.BZsFse7v/quadratic-lift-suffix-cover/inputs/r599/dyadic.py"
+    ],
+    "sha256": "191f93941094a17a5bf2cbb099ae878b17c53fbb7ff91ccea7892f81b9517e15",
+    "source": "/tmp/ch39-8453-evidence/sshx-r598-fourteenth-and-residues.ouST1U97/mod25-certificate-portable/candidate/experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/projective-threshold/dyadic.py"
+  },
+  "frame-model.json": {
+    "bytes": 3241,
+    "identical_sources": [
+      "/tmp/ch39-8453-evidence/sshx-r601-sixteenth-and-residues.FRVzowkO/quadratic-mod25-lift-audit/inputs/r599/frame-model.json"
+    ],
+    "sha256": "1e1b64fafb081f4f6103dc4b7107d801987ef81877e1703ca4e1f0e618636ad5",
+    "source": "/tmp/ch39-8453-evidence/sshx-r598-fourteenth-and-residues.ouST1U97/mod25-certificate-portable/candidate/experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/phase-envelope/model.json"
+  },
+  "goal.json": {
+    "bytes": 1261,
+    "identical_sources": [],
+    "sha256": "8629ee34441c05d7c1b8f6d37d9818ae59cda90d0f938aeb39c21f8890bbacf7",
+    "source": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/goal.json"
+  },
+  "native.py": {
+    "bytes": 13592,
+    "identical_sources": [
+      "/tmp/ch39-8453-evidence/sshx-r601-sixteenth-and-residues.FRVzowkO/quadratic-mod25-lift-audit/inputs/r599/native.py",
+      "/tmp/ch39-8453-evidence/sshx-r602-16-independent-and-tail.BZsFse7v/quadratic-lift-suffix-cover/inputs/r599/native.py"
+    ],
+    "sha256": "f74f6971d261039df55f2c9f084964942fa3ee4aa513306ef15f9c60631d3f08",
+    "source": "/tmp/ch39-8453-evidence/sshx-r598-fourteenth-and-residues.ouST1U97/rooted-292-next-cut/inputs/native.py"
+  },
+  "r597-primitive.md": {
+    "bytes": 8956,
+    "identical_sources": [
+      "/tmp/ch39-8453-evidence/sshx-r601-sixteenth-and-residues.FRVzowkO/quadratic-mod25-lift-audit/inputs/r599/r597-primitive.md",
+      "/tmp/ch39-8453-evidence/sshx-r602-16-independent-and-tail.BZsFse7v/quadratic-lift-suffix-cover/inputs/r599/r597-primitive.md"
+    ],
+    "sha256": "412866e71fc365eef6fb13cb212f99e07c143a5fb3ec3b76b6db0920427245c9",
+    "source": "/tmp/ch39-8453-evidence/sshx-r597-thirteenth-and-native.TonxuZZo/mod25-primitive-transfer/PROOF.md"
+  },
+  "r601/REVIEW.md": {
+    "bytes": 4603,
+    "identical_sources": [
+      "/tmp/ch39-8453-evidence/sshx-r602-16-independent-and-tail.BZsFse7v/quadratic-lift-suffix-cover/inputs/r601/REVIEW.md"
+    ],
+    "sha256": "e29830019348469d2a61d08cc1e623e4cae60ff64083c29755e48c6af81bb7e7",
+    "source": "/tmp/ch39-8453-evidence/sshx-r601-sixteenth-and-residues.FRVzowkO/quadratic-mod25-lift-audit/REVIEW.md"
+  },
+  "r601/native/argv.json": {
+    "bytes": 48,
+    "identical_sources": [],
+    "sha256": "2033ee4821e458a29e022dff81c4f4a2f11808959df4c3a5f6b4d513b06eb2f3",
+    "source": "/tmp/ch39-8453-evidence/sshx-r601-sixteenth-and-residues.FRVzowkO/quadratic-mod25-lift-audit/runs/native/argv.json"
+  },
+  "r601/native/cwd": {
+    "bytes": 93,
+    "identical_sources": [],
+    "sha256": "440386f4172d7c98397de9a097ee25ba1f0fd4926fe68358d6e3d817fb6f17bd",
+    "source": "/tmp/ch39-8453-evidence/sshx-r601-sixteenth-and-residues.FRVzowkO/quadratic-mod25-lift-audit/runs/native/cwd"
+  },
+  "r601/native/exit": {
+    "bytes": 2,
+    "identical_sources": [],
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "source": "/tmp/ch39-8453-evidence/sshx-r601-sixteenth-and-residues.FRVzowkO/quadratic-mod25-lift-audit/runs/native/exit"
+  },
+  "r601/native/stderr": {
+    "bytes": 0,
+    "identical_sources": [],
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source": "/tmp/ch39-8453-evidence/sshx-r601-sixteenth-and-residues.FRVzowkO/quadratic-mod25-lift-audit/runs/native/stderr"
+  },
+  "r601/native/stdout": {
+    "bytes": 955,
+    "identical_sources": [],
+    "sha256": "12469434024f2dfba7fe9a6eb2d25321c6e970a723abbde2153fc4f13374d259",
+    "source": "/tmp/ch39-8453-evidence/sshx-r601-sixteenth-and-residues.FRVzowkO/quadratic-mod25-lift-audit/runs/native/stdout"
+  },
+  "r602/PROOF.md": {
+    "bytes": 6050,
+    "identical_sources": [],
+    "sha256": "7d03ee174ce09339b48540c0f377296534aea55d802e711d2d9b6053dfc05dee",
+    "source": "/tmp/ch39-8453-evidence/sshx-r602-16-independent-and-tail.BZsFse7v/quadratic-lift-suffix-cover/PROOF.md"
+  },
+  "r602/final-repeat/argv.json": {
+    "bytes": 33,
+    "identical_sources": [],
+    "sha256": "eae62170f3c09345e5bde1048e7f8d4de6cbd618ef13fb52db643c2d608baf12",
+    "source": "/tmp/ch39-8453-evidence/sshx-r602-16-independent-and-tail.BZsFse7v/quadratic-lift-suffix-cover/runs/final-repeat/argv.json"
+  },
+  "r602/final-repeat/cwd": {
+    "bytes": 95,
+    "identical_sources": [],
+    "sha256": "4067ffac566f49f47a48d7be84a622d32e170fcb4cd1e8fe4e8137899cc4d884",
+    "source": "/tmp/ch39-8453-evidence/sshx-r602-16-independent-and-tail.BZsFse7v/quadratic-lift-suffix-cover/runs/final-repeat/cwd"
+  },
+  "r602/final-repeat/exit": {
+    "bytes": 2,
+    "identical_sources": [],
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "source": "/tmp/ch39-8453-evidence/sshx-r602-16-independent-and-tail.BZsFse7v/quadratic-lift-suffix-cover/runs/final-repeat/exit"
+  },
+  "r602/final-repeat/stderr": {
+    "bytes": 0,
+    "identical_sources": [],
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source": "/tmp/ch39-8453-evidence/sshx-r602-16-independent-and-tail.BZsFse7v/quadratic-lift-suffix-cover/runs/final-repeat/stderr"
+  },
+  "r602/final-repeat/stdout": {
+    "bytes": 43768,
+    "identical_sources": [],
+    "sha256": "f806a91647a096e212fa94003c0e8a64fe66f792694ed989140cc1cdcd40bece",
+    "source": "/tmp/ch39-8453-evidence/sshx-r602-16-independent-and-tail.BZsFse7v/quadratic-lift-suffix-cover/runs/final-repeat/stdout"
+  },
+  "r602/final/argv.json": {
+    "bytes": 33,
+    "identical_sources": [],
+    "sha256": "eae62170f3c09345e5bde1048e7f8d4de6cbd618ef13fb52db643c2d608baf12",
+    "source": "/tmp/ch39-8453-evidence/sshx-r602-16-independent-and-tail.BZsFse7v/quadratic-lift-suffix-cover/runs/final/argv.json"
+  },
+  "r602/final/cwd": {
+    "bytes": 95,
+    "identical_sources": [],
+    "sha256": "4067ffac566f49f47a48d7be84a622d32e170fcb4cd1e8fe4e8137899cc4d884",
+    "source": "/tmp/ch39-8453-evidence/sshx-r602-16-independent-and-tail.BZsFse7v/quadratic-lift-suffix-cover/runs/final/cwd"
+  },
+  "r602/final/exit": {
+    "bytes": 2,
+    "identical_sources": [],
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "source": "/tmp/ch39-8453-evidence/sshx-r602-16-independent-and-tail.BZsFse7v/quadratic-lift-suffix-cover/runs/final/exit"
+  },
+  "r602/final/stderr": {
+    "bytes": 0,
+    "identical_sources": [],
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source": "/tmp/ch39-8453-evidence/sshx-r602-16-independent-and-tail.BZsFse7v/quadratic-lift-suffix-cover/runs/final/stderr"
+  },
+  "r602/final/stdout": {
+    "bytes": 43768,
+    "identical_sources": [],
+    "sha256": "f806a91647a096e212fa94003c0e8a64fe66f792694ed989140cc1cdcd40bece",
+    "source": "/tmp/ch39-8453-evidence/sshx-r602-16-independent-and-tail.BZsFse7v/quadratic-lift-suffix-cover/runs/final/stdout"
+  },
+  "r602/inputs/manifest.json": {
+    "bytes": 8551,
+    "identical_sources": [],
+    "sha256": "a2e3073d74bab871f8551aba4188e6a2879f5675ed398732cfc1cfe7e4f5d0bf",
+    "source": "/tmp/ch39-8453-evidence/sshx-r602-16-independent-and-tail.BZsFse7v/quadratic-lift-suffix-cover/inputs/manifest.json"
+  },
+  "r602/result-ready.json": {
+    "bytes": 7907,
+    "identical_sources": [],
+    "sha256": "a310b5947601e69720014a96528f73a76f78b47dc464784230ac6562873461e3",
+    "source": "/tmp/ch39-8453-evidence/sshx-r602-16-independent-and-tail.BZsFse7v/quadratic-lift-suffix-cover/result-ready.json"
+  },
+  "r602/verify.py": {
+    "bytes": 9295,
+    "identical_sources": [],
+    "sha256": "ac2b99c9ac9cf5ba0c42ff66e9beb0486731ed4dc0244e8653cec23cffa22433",
+    "source": "/tmp/ch39-8453-evidence/sshx-r602-16-independent-and-tail.BZsFse7v/quadratic-lift-suffix-cover/verify.py"
+  }
+}

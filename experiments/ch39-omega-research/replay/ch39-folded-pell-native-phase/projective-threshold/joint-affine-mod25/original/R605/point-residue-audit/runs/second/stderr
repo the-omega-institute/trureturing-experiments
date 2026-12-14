@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/point-residue-audit/check.py", line 394, in <module>
+    main()
+  File "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/point-residue-audit/check.py", line 371, in main
+    witness = lab.replay(modulus, point, word, lab.addresses(word))
+                                               ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ch39-8453-evidence/sshx-r605-c18-residue-followup.qjrvdkLH/point-residue-audit/check.py", line 247, in addresses
+    return min(prefix for frame, prefix in prefixes.items() if frame in self.matching_signs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: min() arg is an empty sequence

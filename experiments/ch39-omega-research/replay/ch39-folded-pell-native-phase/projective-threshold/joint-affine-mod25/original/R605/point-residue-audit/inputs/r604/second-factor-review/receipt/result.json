@@ -1,0 +1,1549 @@
+{
+  "conclusion": {
+    "algebraic_transfer": {
+      "explicit_lifting_and_nonlifting_examples": {
+        "repeated": {
+          "coefficients": [
+            -1,
+            16,
+            20,
+            8,
+            1
+          ],
+          "monic_lift_digits": []
+        },
+        "simple_nonmonic": {
+          "coefficients": [
+            -3,
+            4,
+            1,
+            10
+          ],
+          "monic_lift_digits": [
+            [
+              3,
+              0
+            ]
+          ]
+        }
+      },
+      "hypothesis": "Primitive integer minimal polynomial in X, equivalently a primitive irreducible rational relation vanishing at X.",
+      "real_tie_counterexamples_with_weakened_hypotheses": {
+        "endpoint": {
+          "addresses_zero_based": [
+            0,
+            10
+          ],
+          "c": 1,
+          "comparison_mod25": [
+            22,
+            23
+          ],
+          "excluded_lift": [
+            7,
+            4,
+            1
+          ],
+          "relations": {
+            "imprimitive_irreducible_over_Q": [
+              0,
+              25
+            ],
+            "minimal": [
+              0,
+              1
+            ],
+            "primitive_reducible_repeated": [
+              0,
+              4,
+              16,
+              20,
+              8,
+              1
+            ],
+            "primitive_reducible_simple": [
+              0,
+              7,
+              4,
+              1
+            ]
+          },
+          "score": "14/5",
+          "word": "11"
+        },
+        "interior": {
+          "address": 2,
+          "c": "163/187",
+          "comparison_mod5": [
+            4,
+            0
+          ],
+          "imprimitive_relation_mod25": [
+            -300,
+            4675
+          ],
+          "imprimitive_relation_mod5": [
+            -60,
+            935
+          ],
+          "minimal_polynomial": [
+            -12,
+            187
+          ],
+          "primitive_reducible_relation": [
+            -24,
+            326,
+            736,
+            187
+          ],
+          "score": "14/5",
+          "word": "2"
+        }
+      },
+      "repeated_g": "Modulo-5 exclusions still apply. A modulo-25 transfer uses actual divisibility by a lift.",
+      "simple_g": "Unique monic lift modulo 25 even if the leading coefficient is a nonunit."
+    },
+    "artifacts": {
+      "book_validation": "Hosted CI only. This review ran standalone arithmetic checks.",
+      "independent_receipts": {
+        "build": {
+          "argv.json": {
+            "bytes": 105,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/build/argv.json",
+            "sha256": "faa3885850db728de6ee849994a005fb77edea3f138ed727751d189f595e2860"
+          },
+          "cwd": {
+            "bytes": 85,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/build/cwd",
+            "sha256": "b77255aed815b448acbfe664a498091daadf433a9ab21121a152e4c757ad69fa"
+          },
+          "exit": {
+            "bytes": 2,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/build/exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "exit_code": 0,
+          "stderr": {
+            "bytes": 0,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/build/stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdin.json": {
+            "bytes": 5,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/build/stdin.json",
+            "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          },
+          "stdout": {
+            "bytes": 0,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/build/stdout",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "closure": {
+          "argv.json": {
+            "bytes": 14,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/closure/argv.json",
+            "sha256": "e71384724d94af16ddecffcca44c17fe66bbe13c4ae4cc0baebcf30fd6496ac3"
+          },
+          "cwd": {
+            "bytes": 85,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/closure/cwd",
+            "sha256": "b77255aed815b448acbfe664a498091daadf433a9ab21121a152e4c757ad69fa"
+          },
+          "exit": {
+            "bytes": 2,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/closure/exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "exit_code": 0,
+          "stderr": {
+            "bytes": 0,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/closure/stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdin.json": {
+            "bytes": 19,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/closure/stdin.json",
+            "sha256": "3cb4b91bb07813c396f4ba564b5312af144ab49d82a0f8ddaea3bb529e1a1cb2"
+          },
+          "stdout": {
+            "bytes": 1042707,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/closure/stdout",
+            "sha256": "d717acfd205a667cc21352e3f1cda9b640fb7ec8010996b3194ee095442578a0"
+          }
+        },
+        "closure-repeat": {
+          "argv.json": {
+            "bytes": 14,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/closure-repeat/argv.json",
+            "sha256": "e71384724d94af16ddecffcca44c17fe66bbe13c4ae4cc0baebcf30fd6496ac3"
+          },
+          "cwd": {
+            "bytes": 85,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/closure-repeat/cwd",
+            "sha256": "b77255aed815b448acbfe664a498091daadf433a9ab21121a152e4c757ad69fa"
+          },
+          "exit": {
+            "bytes": 2,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/closure-repeat/exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "exit_code": 0,
+          "stderr": {
+            "bytes": 0,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/closure-repeat/stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdin.json": {
+            "bytes": 26,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/closure-repeat/stdin.json",
+            "sha256": "70a2fca087e592535b531fe65e61fa0598e0e2263e439f1610a7ab5d3e8a28cd"
+          },
+          "stdout": {
+            "bytes": 1042707,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/closure-repeat/stdout",
+            "sha256": "d717acfd205a667cc21352e3f1cda9b640fb7ec8010996b3194ee095442578a0"
+          }
+        },
+        "compiler-version": {
+          "argv.json": {
+            "bytes": 21,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/compiler-version/argv.json",
+            "sha256": "bb17996bd1d48f16c541a0a213971ff0452b7d161f39b152b9db3b62f1c369b7"
+          },
+          "cwd": {
+            "bytes": 85,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/compiler-version/cwd",
+            "sha256": "b77255aed815b448acbfe664a498091daadf433a9ab21121a152e4c757ad69fa"
+          },
+          "exit": {
+            "bytes": 2,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/compiler-version/exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "exit_code": 0,
+          "stderr": {
+            "bytes": 0,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/compiler-version/stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdin.json": {
+            "bytes": 5,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/compiler-version/stdin.json",
+            "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          },
+          "stdout": {
+            "bytes": 240,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/compiler-version/stdout",
+            "sha256": "8854612eaf6fea7cbba6da95264f0cc26bf09d0a9b8bbc09e20e16cde2ef31eb"
+          }
+        },
+        "final": {
+          "argv.json": {
+            "bytes": 56,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/final/argv.json",
+            "sha256": "035897a0db17ff5ac5fffed94833e7dba5e5ce54a6e1f38528cbdeb834a919d3"
+          },
+          "cwd": {
+            "bytes": 85,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/final/cwd",
+            "sha256": "b77255aed815b448acbfe664a498091daadf433a9ab21121a152e4c757ad69fa"
+          },
+          "exit": {
+            "bytes": 2,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/final/exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "exit_code": 0,
+          "stderr": {
+            "bytes": 0,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/final/stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdin.json": {
+            "bytes": 5,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/final/stdin.json",
+            "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          },
+          "stdout": {
+            "bytes": 176938,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/final/stdout",
+            "sha256": "f634aa94db28344f23836d5c70c7bf679bd30f9cc4d520a1a76081c434ba7624"
+          }
+        },
+        "final-audit": {
+          "argv.json": {
+            "bytes": 63,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/final-audit/argv.json",
+            "sha256": "3471dfcf7f487511318565dd5b2b74036b58f2d92d2a7e173762b8e636bd5a8d"
+          },
+          "cwd": {
+            "bytes": 85,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/final-audit/cwd",
+            "sha256": "b77255aed815b448acbfe664a498091daadf433a9ab21121a152e4c757ad69fa"
+          },
+          "exit": {
+            "bytes": 2,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/final-audit/exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "exit_code": 0,
+          "stderr": {
+            "bytes": 0,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/final-audit/stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdin.json": {
+            "bytes": 5,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/final-audit/stdin.json",
+            "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          },
+          "stdout": {
+            "bytes": 177686,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/final-audit/stdout",
+            "sha256": "f3861aad02a333efc44b4d68adc3bf3f186e4c24c40dde4f6cc749cae2d81e5c"
+          }
+        },
+        "final-audit-repeat": {
+          "argv.json": {
+            "bytes": 56,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/final-audit-repeat/argv.json",
+            "sha256": "035897a0db17ff5ac5fffed94833e7dba5e5ce54a6e1f38528cbdeb834a919d3"
+          },
+          "cwd": {
+            "bytes": 85,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/final-audit-repeat/cwd",
+            "sha256": "b77255aed815b448acbfe664a498091daadf433a9ab21121a152e4c757ad69fa"
+          },
+          "exit": {
+            "bytes": 2,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/final-audit-repeat/exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "exit_code": 0,
+          "stderr": {
+            "bytes": 0,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/final-audit-repeat/stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdin.json": {
+            "bytes": 5,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/final-audit-repeat/stdin.json",
+            "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          },
+          "stdout": {
+            "bytes": 177686,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/final-audit-repeat/stdout",
+            "sha256": "f3861aad02a333efc44b4d68adc3bf3f186e4c24c40dde4f6cc749cae2d81e5c"
+          }
+        },
+        "python-version": {
+          "argv.json": {
+            "bytes": 25,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/python-version/argv.json",
+            "sha256": "237d14dea4fe7dd759661c01ebe9dde9fe750df9689a35e12ad132a6564b6b83"
+          },
+          "cwd": {
+            "bytes": 85,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/python-version/cwd",
+            "sha256": "b77255aed815b448acbfe664a498091daadf433a9ab21121a152e4c757ad69fa"
+          },
+          "exit": {
+            "bytes": 2,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/python-version/exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "exit_code": 0,
+          "stderr": {
+            "bytes": 0,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/python-version/stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdin.json": {
+            "bytes": 5,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/python-version/stdin.json",
+            "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          },
+          "stdout": {
+            "bytes": 14,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/python-version/stdout",
+            "sha256": "cb64a3a0ddcaff0ce013ea3612beda0be4a4d3537087505bd8850d8f8476f4f8"
+          }
+        },
+        "review": {
+          "argv.json": {
+            "bytes": 56,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/review/argv.json",
+            "sha256": "035897a0db17ff5ac5fffed94833e7dba5e5ce54a6e1f38528cbdeb834a919d3"
+          },
+          "cwd": {
+            "bytes": 85,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/review/cwd",
+            "sha256": "b77255aed815b448acbfe664a498091daadf433a9ab21121a152e4c757ad69fa"
+          },
+          "exit": {
+            "bytes": 2,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/review/exit",
+            "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+          },
+          "exit_code": 1,
+          "stderr": {
+            "bytes": 755,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/review/stderr",
+            "sha256": "f699a31847726dce135c3c704b03b26fbacb8b7a8d19f48c89b32bcd29dd9b0a"
+          },
+          "stdin.json": {
+            "bytes": 5,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/review/stdin.json",
+            "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          },
+          "stdout": {
+            "bytes": 0,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/review/stdout",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "review-initial": {
+          "argv.json": {
+            "bytes": 56,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/review-initial/argv.json",
+            "sha256": "035897a0db17ff5ac5fffed94833e7dba5e5ce54a6e1f38528cbdeb834a919d3"
+          },
+          "cwd": {
+            "bytes": 85,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/review-initial/cwd",
+            "sha256": "b77255aed815b448acbfe664a498091daadf433a9ab21121a152e4c757ad69fa"
+          },
+          "exit": {
+            "bytes": 2,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/review-initial/exit",
+            "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+          },
+          "exit_code": 1,
+          "stderr": {
+            "bytes": 615,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/review-initial/stderr",
+            "sha256": "65c07b969b9b4bd638f7ed8acedf476e769876fc66a962e44e2d1dfdf94e9d84"
+          },
+          "stdin.json": {
+            "bytes": 5,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/review-initial/stdin.json",
+            "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          },
+          "stdout": {
+            "bytes": 0,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/review-initial/stdout",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "tags": {
+          "argv.json": {
+            "bytes": 43,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/tags/argv.json",
+            "sha256": "0222bcd05f47f0889f2536081cfbee326b75e220040f423c0caa8b549554d6ae"
+          },
+          "cwd": {
+            "bytes": 85,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/tags/cwd",
+            "sha256": "b77255aed815b448acbfe664a498091daadf433a9ab21121a152e4c757ad69fa"
+          },
+          "exit": {
+            "bytes": 2,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/tags/exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "exit_code": 0,
+          "stderr": {
+            "bytes": 0,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/tags/stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdin.json": {
+            "bytes": 5,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/tags/stdin.json",
+            "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          },
+          "stdout": {
+            "bytes": 148,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/tags/stdout",
+            "sha256": "2d33cf2c3265b9b745e9cc3973d5f4a33ba44cd4ce1df5fef9b250443fe8351b"
+          }
+        },
+        "tags-repeat": {
+          "argv.json": {
+            "bytes": 43,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/tags-repeat/argv.json",
+            "sha256": "0222bcd05f47f0889f2536081cfbee326b75e220040f423c0caa8b549554d6ae"
+          },
+          "cwd": {
+            "bytes": 85,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/tags-repeat/cwd",
+            "sha256": "b77255aed815b448acbfe664a498091daadf433a9ab21121a152e4c757ad69fa"
+          },
+          "exit": {
+            "bytes": 2,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/tags-repeat/exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "exit_code": 0,
+          "stderr": {
+            "bytes": 0,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/tags-repeat/stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdin.json": {
+            "bytes": 5,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/tags-repeat/stdin.json",
+            "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+          },
+          "stdout": {
+            "bytes": 148,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/tags-repeat/stdout",
+            "sha256": "2d33cf2c3265b9b745e9cc3973d5f4a33ba44cd4ce1df5fef9b250443fe8351b"
+          }
+        }
+      },
+      "original_r603_checker": {
+        "bytes": 13989,
+        "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/certify.py",
+        "sha256": "088f9f18795b9019e20d1a33605f6de0c7e53c0821f4a7f8cc0b87a381800be4"
+      },
+      "original_r603_native_matrices": {
+        "bytes": 3241,
+        "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/inputs/audit/inputs/r599/frame-model.json",
+        "sha256": "1e1b64fafb081f4f6103dc4b7107d801987ef81877e1703ca4e1f0e618636ad5"
+      },
+      "original_r603_proof": {
+        "bytes": 6469,
+        "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/PROOF.md",
+        "sha256": "56fbfae98ba75d4e0d6a04b293ffc77efda0f3a15923197ff47eac2a4b73cfe7"
+      },
+      "original_receipts": {
+        "r602_final": {
+          "argv.json": {
+            "bytes": 33,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r602/runs/final/argv.json",
+            "sha256": "eae62170f3c09345e5bde1048e7f8d4de6cbd618ef13fb52db643c2d608baf12"
+          },
+          "exit": {
+            "bytes": 2,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r602/runs/final/exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "exit_code": 0,
+          "stderr": {
+            "bytes": 0,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r602/runs/final/stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 43768,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r602/runs/final/stdout",
+            "sha256": "f806a91647a096e212fa94003c0e8a64fe66f792694ed989140cc1cdcd40bece"
+          }
+        },
+        "r603_final": {
+          "argv.json": {
+            "bytes": 34,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/runs/final/argv.json",
+            "sha256": "f139b654d61e5b49e1f54722b7454af4fb8da2524d492efb3eb3b37529e3785d"
+          },
+          "cwd": {
+            "bytes": 80,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/runs/final/cwd",
+            "sha256": "25f34bfa1fdaf44117362c9b2d8f7a2755274bed6872e20cebe2d4b900a8ec62"
+          },
+          "exit": {
+            "bytes": 2,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/runs/final/exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "exit_code": 0,
+          "stderr": {
+            "bytes": 0,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/runs/final/stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 1048561,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/runs/final/stdout",
+            "sha256": "66c8cdfa18acfd93d678ad8571e0e5f8980c962e96da61fb62837f8984dd9b8b"
+          }
+        },
+        "r603_independent": {
+          "argv.json": {
+            "bytes": 51,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/runs/independent/argv.json",
+            "sha256": "b5e3a811000ae87dff7eecdd8cc2cc946275c7f0f0fd2173cac5d4cf58914295"
+          },
+          "cwd": {
+            "bytes": 80,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/runs/independent/cwd",
+            "sha256": "25f34bfa1fdaf44117362c9b2d8f7a2755274bed6872e20cebe2d4b900a8ec62"
+          },
+          "exit": {
+            "bytes": 2,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/runs/independent/exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "exit_code": 0,
+          "stderr": {
+            "bytes": 0,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/runs/independent/stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 1048561,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/runs/independent/stdout",
+            "sha256": "66c8cdfa18acfd93d678ad8571e0e5f8980c962e96da61fb62837f8984dd9b8b"
+          }
+        },
+        "r603_initial": {
+          "argv.json": {
+            "bytes": 34,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/runs/initial/argv.json",
+            "sha256": "f139b654d61e5b49e1f54722b7454af4fb8da2524d492efb3eb3b37529e3785d"
+          },
+          "cwd": {
+            "bytes": 80,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/runs/initial/cwd",
+            "sha256": "25f34bfa1fdaf44117362c9b2d8f7a2755274bed6872e20cebe2d4b900a8ec62"
+          },
+          "exit": {
+            "bytes": 2,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/runs/initial/exit",
+            "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+          },
+          "exit_code": 1,
+          "stderr": {
+            "bytes": 674,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/runs/initial/stderr",
+            "sha256": "0107ef434687ac39ab246e56ea633e0a48942eccd778096e4303836d41ff92cf"
+          },
+          "stdout": {
+            "bytes": 0,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/runs/initial/stdout",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "r603_probe": {
+          "argv.json": {
+            "bytes": 28,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/runs/probe/argv.json",
+            "sha256": "689a411cabfefe452118486e08a1458018fcef61eea000fa66ecf08b248e68e1"
+          },
+          "cwd": {
+            "bytes": 80,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/runs/probe/cwd",
+            "sha256": "25f34bfa1fdaf44117362c9b2d8f7a2755274bed6872e20cebe2d4b900a8ec62"
+          },
+          "exit": {
+            "bytes": 2,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/runs/probe/exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "exit_code": 0,
+          "stderr": {
+            "bytes": 0,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/runs/probe/stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 3596,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/runs/probe/stdout",
+            "sha256": "5cfe46a9508ca8e9b97172ae903d187043ba55fedf2bef2409a704b54671a42d"
+          }
+        },
+        "r603_raw-probe": {
+          "argv.json": {
+            "bytes": 32,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/runs/raw-probe/argv.json",
+            "sha256": "79920b2407d115ea761376e28a0fbfe9260547a41fc14a3691249a03bbe48f44"
+          },
+          "cwd": {
+            "bytes": 80,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/runs/raw-probe/cwd",
+            "sha256": "25f34bfa1fdaf44117362c9b2d8f7a2755274bed6872e20cebe2d4b900a8ec62"
+          },
+          "exit": {
+            "bytes": 2,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/runs/raw-probe/exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "exit_code": 0,
+          "stderr": {
+            "bytes": 0,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/runs/raw-probe/stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 1788,
+            "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/sources/r603/runs/raw-probe/stdout",
+            "sha256": "5a4354579e8ea59a5c94c08c3107d8427f3d22687e608ded5def46c8c804d5db"
+          }
+        }
+      },
+      "review": {
+        "bytes": 10758,
+        "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/REVIEW.md",
+        "sha256": "1dfaf9a5f67a4a3a291471b566194bd7284c49f9dffcf790ada76041b2b45645"
+      },
+      "runnable_sources": [
+        {
+          "bytes": 8884,
+          "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/closure.cpp",
+          "sha256": "180ba7e332f44bd25e052571610083a1c657fa2ee33353a3cd709816f40643c7"
+        },
+        {
+          "bytes": 24754,
+          "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/review.py",
+          "sha256": "7752379b84a40643b42313a48746fdfa9bb2a9f9fbe304d71ae9c7287e972e80"
+        },
+        {
+          "bytes": 889,
+          "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/capture.py",
+          "sha256": "a206bd6198798d17a4a246fdb858a7e37cdb67d618a1529f97a2095fc2092682"
+        }
+      ],
+      "source_manifest": {
+        "bytes": 15092,
+        "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/source-manifest.json",
+        "sha256": "6888a2cd88f8807a667418bbd0a588edd290bfa006197a46d6979d2878b948ca"
+      }
+    },
+    "classification": {
+      "augmented_edges": 2217,
+      "augmented_states": 739,
+      "matching_zero_classes_including_empty": [
+        {
+          "centers_capped_at_two": 0,
+          "payload": [
+            [
+              4,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "tag": 0,
+          "tail": "",
+          "word": ""
+        },
+        {
+          "centers_capped_at_two": 1,
+          "payload": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "tag": 4,
+          "tail": "31",
+          "word": "1131"
+        },
+        {
+          "centers_capped_at_two": 1,
+          "payload": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "tag": 0,
+          "tail": "31",
+          "word": "2131"
+        },
+        {
+          "centers_capped_at_two": 1,
+          "payload": [
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "tag": 10,
+          "tail": "32",
+          "word": "11132"
+        },
+        {
+          "centers_capped_at_two": 1,
+          "payload": [
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "tag": 2,
+          "tail": "32",
+          "word": "21232"
+        }
+      ],
+      "nonempty_signed_matching_zero_mod_5": "P31 or P32 with P over rows 1 and 2",
+      "raw_tagged_states": 315
+    },
+    "factor_ascending": [
+      2,
+      4,
+      1
+    ],
+    "modulo_25": {
+      "addressed_group_shortest_rechecked": 55,
+      "compatible_lifts": [
+        {
+          "digits": [
+            0,
+            0
+          ],
+          "polynomial_ascending": [
+            2,
+            4,
+            1
+          ],
+          "terminal_rows": [
+            "2"
+          ]
+        },
+        {
+          "digits": [
+            0,
+            3
+          ],
+          "polynomial_ascending": [
+            17,
+            4,
+            1
+          ],
+          "terminal_rows": [
+            "2"
+          ]
+        },
+        {
+          "digits": [
+            0,
+            4
+          ],
+          "polynomial_ascending": [
+            22,
+            4,
+            1
+          ],
+          "terminal_rows": [
+            "1"
+          ]
+        },
+        {
+          "digits": [
+            1,
+            1
+          ],
+          "polynomial_ascending": [
+            7,
+            9,
+            1
+          ],
+          "terminal_rows": [
+            "1"
+          ]
+        },
+        {
+          "digits": [
+            2,
+            0
+          ],
+          "polynomial_ascending": [
+            2,
+            14,
+            1
+          ],
+          "terminal_rows": [
+            "2"
+          ]
+        },
+        {
+          "digits": [
+            2,
+            1
+          ],
+          "polynomial_ascending": [
+            7,
+            14,
+            1
+          ],
+          "terminal_rows": [
+            "2"
+          ]
+        },
+        {
+          "digits": [
+            2,
+            3
+          ],
+          "polynomial_ascending": [
+            17,
+            14,
+            1
+          ],
+          "terminal_rows": [
+            "1"
+          ]
+        },
+        {
+          "digits": [
+            3,
+            0
+          ],
+          "polynomial_ascending": [
+            2,
+            19,
+            1
+          ],
+          "terminal_rows": [
+            "1"
+          ]
+        },
+        {
+          "digits": [
+            3,
+            2
+          ],
+          "polynomial_ascending": [
+            12,
+            19,
+            1
+          ],
+          "terminal_rows": [
+            "2"
+          ]
+        },
+        {
+          "digits": [
+            3,
+            3
+          ],
+          "polynomial_ascending": [
+            17,
+            19,
+            1
+          ],
+          "terminal_rows": [
+            "2"
+          ]
+        },
+        {
+          "digits": [
+            4,
+            2
+          ],
+          "polynomial_ascending": [
+            12,
+            24,
+            1
+          ],
+          "terminal_rows": [
+            "1"
+          ]
+        }
+      ],
+      "excluded_lifts": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "full_residual_ledger": {
+        "bytes": 1042707,
+        "path": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/runs/closure-repeat/stdout",
+        "sha256": "d717acfd205a667cc21352e3f1cda9b640fb7ec8010996b3194ee095442578a0"
+      },
+      "residual_classes_per_compatible_lift": 2509,
+      "residual_total": 27599,
+      "shortest_word_by_compatible_lift": [
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            1,
+            32
+          ],
+          "digits": [
+            0,
+            0
+          ],
+          "sign": 1,
+          "tag": 10,
+          "word": "1111111111132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            9,
+            1,
+            32
+          ],
+          "digits": [
+            0,
+            3
+          ],
+          "sign": 1,
+          "tag": 10,
+          "word": "1111132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            8,
+            11
+          ],
+          "digits": [
+            0,
+            4
+          ],
+          "sign": -1,
+          "tag": 4,
+          "word": "1111111131"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            8
+          ],
+          "digits": [
+            1,
+            1
+          ],
+          "sign": 1,
+          "tag": 4,
+          "word": "11111131"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            9,
+            1,
+            32
+          ],
+          "digits": [
+            2,
+            0
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "111111111111132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            9,
+            1,
+            32
+          ],
+          "digits": [
+            2,
+            1
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "111111132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            8
+          ],
+          "digits": [
+            2,
+            3
+          ],
+          "sign": 1,
+          "tag": 4,
+          "word": "11111111111131"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            9,
+            9,
+            8,
+            35
+          ],
+          "digits": [
+            3,
+            0
+          ],
+          "sign": 1,
+          "tag": 4,
+          "word": "111131"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            32
+          ],
+          "digits": [
+            3,
+            2
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "11111111132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            1,
+            32
+          ],
+          "digits": [
+            3,
+            3
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "11132"
+        },
+        {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            9,
+            9,
+            8,
+            35
+          ],
+          "digits": [
+            4,
+            2
+          ],
+          "sign": 1,
+          "tag": 4,
+          "word": "111111111131"
+        }
+      ],
+      "side_edges_per_lift": 64910,
+      "states_per_lift": 32455
+    },
+    "native_acceptance": {
+      "accepted_shape_with_nonzero_readout": {
+        "remainder": [
+          3,
+          0
+        ],
+        "tag": 0,
+        "word": "31"
+      },
+      "accepted_tags": [
+        0,
+        2,
+        4,
+        10
+      ],
+      "addressed_edges": 36864,
+      "frames": 576,
+      "gates": 64,
+      "rejected_raw_comparison_zero": {
+        "remainder": [
+          0,
+          0
+        ],
+        "tag": 9,
+        "word": "133"
+      },
+      "subset_edges": 72,
+      "subsets": 24,
+      "tags": 16
+    },
+    "review_run_notes": [
+      "Two early comparison commands exited 1 on local reporting errors, first a tuple/list comparison and then a suffix-map initializer.",
+      "Both were corrected and their original scripts and streams are preserved in the isolated runs directory."
+    ],
+    "scope": "Independent review of R603 mod25-second-factor for trureturing-books #8453",
+    "shortest_all_lift_exclusions": {
+      "eligible_and_zero_inlets": {
+        "11": {
+          "eligible": 127,
+          "zeros": 0
+        },
+        "12": {
+          "eligible": 101,
+          "zeros": 0
+        },
+        "21": {
+          "eligible": 105,
+          "zeros": 0
+        },
+        "22": {
+          "eligible": 123,
+          "zeros": 0
+        },
+        "31231": {
+          "eligible": 103,
+          "zeros": 0
+        },
+        "3132": {
+          "eligible": 103,
+          "zeros": 0
+        },
+        "32132": {
+          "eligible": 107,
+          "zeros": 0
+        },
+        "3231": {
+          "eligible": 107,
+          "zeros": 0
+        }
+      },
+      "nonvacuous_two_row": [
+        "11",
+        "12",
+        "21",
+        "22"
+      ],
+      "over_132": "3132",
+      "over_231": "3231",
+      "vacuous_one_row": "3",
+      "verified_obstructions": {
+        "1": {
+          "addresses_zero_based": [
+            0,
+            0,
+            9,
+            9,
+            8,
+            35
+          ],
+          "digits": [
+            3,
+            0
+          ],
+          "sign": 1,
+          "tag": 4,
+          "word": "111131"
+        },
+        "1132": {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            1,
+            32
+          ],
+          "digits": [
+            3,
+            3
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "11132"
+        },
+        "1231": {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            8,
+            1,
+            32
+          ],
+          "digits": [
+            3,
+            0
+          ],
+          "sign": -1,
+          "tag": 4,
+          "word": "111231"
+        },
+        "132": {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            1,
+            32
+          ],
+          "digits": [
+            3,
+            3
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "11132"
+        },
+        "2": {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            1,
+            32
+          ],
+          "digits": [
+            3,
+            3
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "11132"
+        },
+        "2132": {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            8,
+            8,
+            1,
+            32
+          ],
+          "digits": [
+            0,
+            3
+          ],
+          "sign": -1,
+          "tag": 10,
+          "word": "1112132"
+        },
+        "2231": {
+          "addresses_zero_based": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            8
+          ],
+          "digits": [
+            3,
+            0
+          ],
+          "sign": 1,
+          "tag": 4,
+          "word": "112231"
+        },
+        "231": {
+          "addresses_zero_based": [
+            0,
+            0,
+            0,
+            8,
+            1,
+            32
+          ],
+          "digits": [
+            3,
+            0
+          ],
+          "sign": -1,
+          "tag": 4,
+          "word": "111231"
+        }
+      }
+    },
+    "unresolved": [
+      "Whether any modular-compatible word realizes a real tie for those lifts.",
+      "Arithmetic type of the global crossing, finite attainment there, and strict finite overshoot."
+    ],
+    "verdict": "approve"
+  },
+  "log_ref": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a1433d549c6c8bc40f/attempt-1/worker.stdout.log"
+}

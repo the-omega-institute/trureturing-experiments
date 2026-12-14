@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "all_workers_waited": true,
+  "interrupted": false,
+  "workers": [
+    {
+      "flight_id": "6b205f5caf4687a7bc3ec87c",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5caf4687a7bc3ec87c/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5caf4687a7bc3ec87c/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b205f5cc73f4424509033fc",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5cc73f4424509033fc/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5cc73f4424509033fc/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b205f5c2c9ca994cc9f4d5d",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5c2c9ca994cc9f4d5d/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5c2c9ca994cc9f4d5d/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b205f5ca9031d0fb6fea1ac",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5ca9031d0fb6fea1ac/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5ca9031d0fb6fea1ac/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b205f5c60eaef5466f87d4f",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5c60eaef5466f87d4f/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5c60eaef5466f87d4f/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b205f5c4f8fadec764ce482",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5c4f8fadec764ce482/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5c4f8fadec764ce482/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b205f5c36faa98244ce625e",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5c36faa98244ce625e/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5c36faa98244ce625e/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b205f5cc25a0f5f2b708ec1",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5cc25a0f5f2b708ec1/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5cc25a0f5f2b708ec1/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b205f5ce590ab2e74a5a0cc",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5ce590ab2e74a5a0cc/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5ce590ab2e74a5a0cc/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b205f5c9c1bf7c091616754",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5c9c1bf7c091616754/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5c9c1bf7c091616754/attempt-1/status.json",
+      "receipt_error": null
+    }
+  ],
+  "resolved_manifest": {
+    "schema_version": 1,
+    "workers": [
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/c17-independent",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/c17-independent/brief.md",
+        "stage": "review",
+        "flight_id": "6b205f5caf4687a7bc3ec87c",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/c17-physical-phase",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/c17-physical-phase/brief.md",
+        "stage": "thinking",
+        "flight_id": "6b205f5cc73f4424509033fc",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/rooted-303-independent",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/rooted-303-independent/brief.md",
+        "stage": "review",
+        "flight_id": "6b205f5c2c9ca994cc9f4d5d",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/actual-177-independent",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/actual-177-independent/brief.md",
+        "stage": "review",
+        "flight_id": "6b205f5ca9031d0fb6fea1ac",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/rooted-304-window",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/rooted-304-window/brief.md",
+        "stage": "implementation",
+        "flight_id": "6b205f5c60eaef5466f87d4f",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/actual-178-window",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/actual-178-window/brief.md",
+        "stage": "implementation",
+        "flight_id": "6b205f5c4f8fadec764ce482",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-suffix-independent",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-suffix-independent/brief.md",
+        "stage": "review",
+        "flight_id": "6b205f5c36faa98244ce625e",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/brief.md",
+        "stage": "thinking",
+        "flight_id": "6b205f5cc25a0f5f2b708ec1",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/periodic-gap-profiles",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/periodic-gap-profiles/brief.md",
+        "stage": "thinking",
+        "flight_id": "6b205f5ce590ab2e74a5a0cc",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/archive-11-manifest-audit",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/archive-11-manifest-audit/brief.md",
+        "stage": "review",
+        "flight_id": "6b205f5c9c1bf7c091616754",
+        "attempt": 1
+      }
+    ]
+  }
+}

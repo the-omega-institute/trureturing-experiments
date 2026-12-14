@@ -1,0 +1,322 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "issue": "trureturing-books #8453",
+    "source": "R602 quadratic-lift-suffix-cover",
+    "claim": "Every signed matching word with an arbitrary rooted prefix followed by 1231 or 2132 has nonzero integral comparison in all 25 quadratic quotients modulo 25 lifting g = X^2 + 4X + 1.",
+    "scope": {
+      "variable": "X=(1-c)/2 with one shared retention and fixed native seed, reader, and alphabet",
+      "raw_inlet": "All modulo-25 digits are allowed over each reachable tagged modulo-5 inlet. The leaf test does not extend to all unrooted raw inlets.",
+      "global_crossing": "Arithmetic type, finite attainment, and strict finite overshoot remain open.",
+      "book_validation": "Hosted CI only."
+    },
+    "certificate": {
+      "method": "Rebuilt native edges from the pinned matrices, saturated the exact raw tagged reduction, and computed four-row integer polynomials and remainders by monic long division. R602 arithmetic code was not executed or imported.",
+      "native": {
+        "addressed_edges": 36864,
+        "addressed_witnesses": {
+          "111231": {
+            "addresses_zero_based": [
+              0,
+              0,
+              0,
+              8,
+              1,
+              32
+            ],
+            "bell_sign": -1
+          },
+          "1332132": {
+            "addresses_zero_based": [
+              0,
+              1,
+              9,
+              1,
+              8,
+              1,
+              11
+            ],
+            "bell_sign": 1
+          }
+        },
+        "frames": 576,
+        "matching_frames": 16,
+        "subset_edges": 72,
+        "subsets": 24,
+        "tags": 16
+      },
+      "closure_size": 627,
+      "closure_edges": 1881,
+      "quadratic_lifts": 25,
+      "digit_columns": {
+        "inlet": 10,
+        "quadratic": 2,
+        "all_zero_on_every_prime_zero_inlet": true
+      },
+      "suffixes": {
+        "1231": {
+          "eligible": 200,
+          "histogram": [
+            [
+              0,
+              20,
+              3
+            ],
+            [
+              5,
+              0,
+              2
+            ],
+            [
+              20,
+              5,
+              2
+            ]
+          ],
+          "mod5_witness": "111231",
+          "mod5_witness_terminal_tag": 4,
+          "zero_lifts": [],
+          "zero_payloads": 7,
+          "zero_tagged_inlets": 13
+        },
+        "2132": {
+          "eligible": 202,
+          "histogram": [
+            [
+              0,
+              20,
+              2
+            ],
+            [
+              5,
+              0,
+              2
+            ],
+            [
+              20,
+              5,
+              2
+            ]
+          ],
+          "mod5_witness": "1332132",
+          "mod5_witness_terminal_tag": 10,
+          "zero_lifts": [],
+          "zero_payloads": 6,
+          "zero_tagged_inlets": 12
+        }
+      },
+      "exact_R602_zero_ledger_match": true,
+      "unrooted_raw_counterexample": {
+        "lift_constant_slope": [
+          1,
+          4
+        ],
+        "state_mod25": [
+          [
+            22,
+            2
+          ],
+          [
+            3,
+            23
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            4,
+            23
+          ],
+          [
+            21,
+            2
+          ]
+        ],
+        "state_mod5": [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "suffix": "1231",
+        "tag": 4
+      }
+    },
+    "transfer": {
+      "explicit_factor": "At a tie the primitive minimal polynomial Q divides H_W in Z[X]. Any monic lift of g dividing Q modulo 25 is therefore excluded.",
+      "Hensel": "A simple factor g of Q modulo 5 yields a unique monic quadratic lift by solving a linear congruence in F_5[X]/(g). The leading coefficient of Q need not be a unit. A repeated factor requires explicit lift divisibility.",
+      "primitive_relation": "A residue factor of a reducible primitive relation R=QS transfers when it belongs to the minimal Q, for example when S is coprime to g modulo 5. At c=1 the matching word 111231 ties with Q=X while R=Xg has a simple g factor.",
+      "examples": {
+        "coefficient_order": "ascending",
+        "repeated_all_lifts": [
+          1,
+          8,
+          18,
+          8,
+          1
+        ],
+        "repeated_no_lift": [
+          -4,
+          8,
+          18,
+          8,
+          1
+        ],
+        "simple_nonmonic": [
+          11,
+          4,
+          1,
+          5
+        ],
+        "unique_lift_constant_slope": [
+          6,
+          4
+        ]
+      },
+      "relation_counterexample": {
+        "X": 0,
+        "minimal_polynomial": [
+          0,
+          1
+        ],
+        "primitive_relation": [
+          0,
+          1,
+          4,
+          1
+        ],
+        "retention": 1,
+        "word": "111231"
+      }
+    },
+    "artifacts": {
+      "review": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-suffix-independent/REVIEW.md",
+        "bytes": 5748,
+        "sha256": "5a1d217c21a789c8edce7031d880c9f4bd45cb43f6997c8f5c9fe10ac870e28c"
+      },
+      "checker": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-suffix-independent/check.py",
+        "bytes": 15665,
+        "sha256": "84430c806008485e4599555b73c25942ae1d1ad35ab938bb4115a40f2074e51d"
+      },
+      "capture": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-suffix-independent/capture.py",
+        "bytes": 643,
+        "sha256": "ffba76fd4ee5f1fcfac03312f023e0d72c70827900fdf610571630efe9bf8814"
+      },
+      "sources": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-suffix-independent/inputs/manifest.json",
+        "bytes": 8367,
+        "sha256": "c06d032e8f9d313a32efad8e99e7cbf8a237d3a17c35b8f90f011219748c1a0d"
+      },
+      "original_R602_proof": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-suffix-independent/inputs/r602/PROOF.md",
+        "bytes": 6050,
+        "sha256": "7d03ee174ce09339b48540c0f377296534aea55d802e711d2d9b6053dfc05dee"
+      },
+      "original_R602_run": {
+        "argv.json": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-suffix-independent/inputs/r602/final/argv.json",
+          "bytes": 33,
+          "sha256": "eae62170f3c09345e5bde1048e7f8d4de6cbd618ef13fb52db643c2d608baf12"
+        },
+        "cwd": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-suffix-independent/inputs/r602/final/cwd",
+          "bytes": 95,
+          "sha256": "4067ffac566f49f47a48d7be84a622d32e170fcb4cd1e8fe4e8137899cc4d884"
+        },
+        "stdout": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-suffix-independent/inputs/r602/final/stdout",
+          "bytes": 43768,
+          "sha256": "f806a91647a096e212fa94003c0e8a64fe66f792694ed989140cc1cdcd40bece"
+        },
+        "stderr": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-suffix-independent/inputs/r602/final/stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "exit": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-suffix-independent/inputs/r602/final/exit",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        }
+      },
+      "replay": {
+        "final": {
+          "argv.json": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-suffix-independent/runs/final/argv.json",
+            "bytes": 32,
+            "sha256": "486b5ed8f3f24fbed1f65b3395bedf04bd4c01564a7652bb049d1025ec1cf871"
+          },
+          "cwd": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-suffix-independent/runs/final/cwd",
+            "bytes": 85,
+            "sha256": "d605d3676ab2a0425b7b276138b45702c43af0c56b22ecfe0b76c51b58555fbd"
+          },
+          "stdout": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-suffix-independent/runs/final/stdout",
+            "bytes": 134810,
+            "sha256": "7d16004627fd6c6c8565ae6df8b2cdb0c409012c09b6ecce744c387760b47909"
+          },
+          "stderr": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-suffix-independent/runs/final/stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "exit": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-suffix-independent/runs/final/exit",
+            "bytes": 2,
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          }
+        },
+        "repeat": {
+          "argv.json": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-suffix-independent/runs/repeat/argv.json",
+            "bytes": 32,
+            "sha256": "486b5ed8f3f24fbed1f65b3395bedf04bd4c01564a7652bb049d1025ec1cf871"
+          },
+          "cwd": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-suffix-independent/runs/repeat/cwd",
+            "bytes": 85,
+            "sha256": "d605d3676ab2a0425b7b276138b45702c43af0c56b22ecfe0b76c51b58555fbd"
+          },
+          "stdout": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-suffix-independent/runs/repeat/stdout",
+            "bytes": 134810,
+            "sha256": "7d16004627fd6c6c8565ae6df8b2cdb0c409012c09b6ecce744c387760b47909"
+          },
+          "stderr": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-suffix-independent/runs/repeat/stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "exit": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-suffix-independent/runs/repeat/exit",
+            "bytes": 2,
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          }
+        }
+      },
+      "replays_byte_identical": true
+    }
+  },
+  "log_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/native-run-root/6b205f5c36faa98244ce625e/attempt-1/worker.stdout.log"
+}
