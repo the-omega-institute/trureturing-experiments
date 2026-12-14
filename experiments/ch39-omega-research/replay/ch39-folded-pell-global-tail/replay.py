@@ -24,6 +24,7 @@ R_WINDOW = I.make("1.00125", "1.00193")
 ALPHA = F("0.1871010966621635361442339354994")
 CEILING = F("0.1871196")
 REPORT = 10**50
+INLET_SCALE = 10**60
 
 
 def endpoints(box):
@@ -175,7 +176,7 @@ def replay_stage(eta, depth, roots, inlets, follow, mirror, *, collect=None):
         if not adm:
             decision = "inadmissible"
         else:
-            inlet = F(int(next(inlets)), GRID)
+            inlet = F(int(next(inlets)), INLET_SCALE)
             assert F(1, 2) < inlet < 2
             low, high = checked_guide(word, eta, inlet)
             error = local_error(word, eta)

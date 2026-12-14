@@ -73,6 +73,13 @@ class Box:
 
 ZERO, ONE = Box(0, 0), Box(GRID, GRID)
 
+def configure_grid(grid):
+    """Set precision before loading a replay that constructs interval constants."""
+    global GRID, ONE
+    GRID = grid
+    ONE = Box.make(1)
+
+
 
 @dataclass(frozen=True, slots=True)
 class Jet:
