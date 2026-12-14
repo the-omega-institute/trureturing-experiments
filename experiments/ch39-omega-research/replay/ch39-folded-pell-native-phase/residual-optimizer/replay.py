@@ -1,4 +1,4 @@
-"""Replay the fixed Pell endpoint optimizer and prepend visit induction."""
+"""Replay the fixed Pell endpoint optimizer, prepend induction, and depth-91 audit."""
 
 import argparse
 from contextlib import redirect_stdout
@@ -62,8 +62,7 @@ def read_archive(manifest):
     }
 
 
-def compute_prerequisites(experiments_root, manifest, archive):
-    experiments = read_experiments(experiments_root, manifest["experiments"])
+def compute_prerequisites(experiments, manifest, archive):
     residual_path = Path(manifest["residual_source"])
     residual = load_module(archive[residual_path], HERE / residual_path)
 
@@ -129,11 +128,11 @@ def compute_prerequisites(experiments_root, manifest, archive):
     )
 
 
-def compute_optimizer(experiments_root, manifest, archive):
+def compute_optimizer(experiments, manifest, archive):
     source = Path(manifest["optimizer_source"])
     expected = archive[source.with_name("optimizer-receipt.json")]
     optimizer = load_module(archive[source], HERE / source)
-    prerequisite = compute_prerequisites(experiments_root, manifest, archive)
+    prerequisite = compute_prerequisites(experiments, manifest, archive)
     frontier_report = prerequisite.frontier_report
     residual_report = prerequisite.residual_report
 
@@ -304,16 +303,115 @@ def compute_visits(manifest, archive, optimizer_receipt, optimizer):
     prepend_receipt = exact_stdout(prepend["main"], archive[source.with_name("prepend-receipt.json")], "prepend")
     audit_receipt = exact_stdout(audit["main"], archive[audit_source.with_name("audit-receipt.json")], "visit audit")
     compare_visit_receipts(json.loads(prepend_receipt), json.loads(audit_receipt))
-    return {"prepend": prepend_receipt, "audit": audit_receipt}
+    return {"prepend": prepend_receipt, "audit": audit_receipt}, prepend
+
+
+def compute_depth_91(manifest, archive, experiments, optimizer, prepend):
+    endpoint = manifest["depth_91_endpoint"]
+    source = Path(endpoint["comparison_source"])
+    audit_source = Path(endpoint["audit_source"])
+    comparison = load_module(archive[source], HERE / source)
+    audit = load_module(archive[audit_source], HERE / audit_source)
+    evidence = audit["SOURCE"].parent
+    theory = audit["REPLAY"]
+
+    def original(path):
+        return evidence / path.relative_to("archive")
+
+    def original_bytes(path):
+        if path.is_relative_to(theory):
+            return experiments[REPOSITORY_REPLAY / path.relative_to(theory)]
+        return archive[Path("archive") / path.relative_to(evidence)]
+
+    def native_attempt(attempt, target, stage, verdict):
+        result = json.loads(archive[attempt / "result.json"])
+        status = json.loads(archive[attempt / "status.json"])
+        assert set(result) == {"conclusion", "log_ref"}
+        assert isinstance(result["log_ref"], str) and result["log_ref"]
+        conclusion = result["conclusion"]
+        assert status["status"] == "COMPLETE" and status["carrier_exit"] == 0
+        assert status["stage"] == conclusion["stage"] == stage
+        assert status["verdict"] == conclusion["verdict"] == verdict
+        assert status["work_target"] == str(original(target))
+        assert status["result_ref"] == str(original(attempt / "result.json"))
+        assert status["completion_sentinel_ref"] == str(original(attempt / "completion.sentinel"))
+        assert archive[attempt / "carrier.exit"] == b"0\n"
+        assert archive[attempt / "completion.sentinel"] == b"complete\n"
+        assert conclusion["issue"] == 8453
+        return conclusion
+
+    proposal_attempt = Path(endpoint["proposal_attempt"])
+    review_attempt = Path(endpoint["review_attempt"])
+    proposal = native_attempt(proposal_attempt, source.parent, "thinking", "propose")
+    approval = native_attempt(review_attempt, audit_source.parent, "review", "approve")
+    approved_proposal = approval["audited_original_native_attempt"]
+    assert approved_proposal["path"] == str(original(proposal_attempt))
+    for name in ("result.json", "status.json"):
+        checked(archive[proposal_attempt / name], approved_proposal["source_sha256"][name], name)
+
+    comparison_receipt = source.with_name("comparison-receipt.json")
+    audit_receipt = audit_source.with_name("audit-receipt.json")
+    for artifact, native in (
+        (source, proposal),
+        (comparison_receipt, proposal),
+        (source.with_name("proof.md"), proposal),
+        (audit_source, approval),
+        (audit_receipt, approval),
+    ):
+        pin = native["verification"]["artifacts"][artifact.name]
+        assert pin["path"] == str(original(artifact))
+        checked(archive[artifact], pin["sha256"], artifact)
+        if native is proposal:
+            assert pin["sha256"] == approved_proposal["source_artifacts_sha256"][artifact.name]
+
+    # Bind only the archived workers' I/O. Paths keep their original spelling
+    # in the verification checks and in the emitted provenance fields.
+    class EvidencePath(type(Path())):
+        def read_bytes(self):
+            return original_bytes(self)
+
+        def read_text(self):
+            return self.read_bytes().decode("utf-8")
+
+    comparison["Path"] = EvidencePath
+    for name in ("PINNED", "ATTEMPT"):
+        comparison[name] = EvidencePath(comparison[name])
+    comparison["PINS"] = {EvidencePath(path): digest for path, digest in comparison["PINS"].items()}
+    comparison["run_path"] = {
+        str(comparison["PINNED"] / "prepend_automaton.py"): prepend,
+        str(prepend["SEAT"] / "optimizer.py"): vars(optimizer),
+    }.__getitem__
+    audit["Path"] = EvidencePath
+    for name in ("NATIVE", "TARGET"):
+        audit[name] = EvidencePath(audit[name])
+    audit["run_path"] = {str(original(source)): comparison}.__getitem__
+
+    def emit(record):
+        print(json.dumps(record(), indent=2, sort_keys=True, allow_nan=False))
+
+    compared = exact_stdout(lambda: emit(comparison["certificate"]), archive[comparison_receipt], "depth-91 comparison")
+    audited = exact_stdout(lambda: emit(audit["audit"]), archive[audit_receipt], "depth-91 audit")
+    report = json.loads(audited)
+    residual = approval["residual"]
+    assert report["strict_depth_counts"] == approval["findings"]["strict_depth_counts"]
+    assert report["necessary_contexts"] == residual["necessary_contexts"]
+    assert report["depth_113_boundary_ratio_checks"] == residual["depth_113_boundary_checks"]
+    assert report["minimum_depth_113_ratio_separation"] == residual["minimum_depth_113_ratio_separation"]
+    assert residual["audited_minimum_depth"] == max(report["strict_depths"]) + 2 == 114
+    return {"depth-91": compared, "depth-91-audit": audited}
 
 
 def replay(experiments_root, receipt="optimizer"):
     manifest = json.loads((HERE / "inputs.json").read_bytes())
     archive = read_archive(manifest)
-    optimizer_receipt, optimizer = compute_optimizer(experiments_root, manifest, archive)
+    experiments = read_experiments(experiments_root, manifest["experiments"])
+    optimizer_receipt, optimizer = compute_optimizer(experiments, manifest, archive)
     if receipt == "optimizer":
         return optimizer_receipt
-    return compute_visits(manifest, archive, optimizer_receipt, optimizer)[receipt]
+    visits, prepend = compute_visits(manifest, archive, optimizer_receipt, optimizer)
+    if receipt in visits:
+        return visits[receipt]
+    return compute_depth_91(manifest, archive, experiments, optimizer, prepend)[receipt]
 
 
 def main():
@@ -323,8 +421,8 @@ def main():
         help="Git checkout or bare repository containing the pinned experiments commit",
     )
     parser.add_argument(
-        "--receipt", choices=("optimizer", "prepend", "audit"), default="optimizer",
-        help="original receipt to emit (prepend and audit also verify each other)",
+        "--receipt", choices=("optimizer", "prepend", "audit", "depth-91", "depth-91-audit"),
+        default="optimizer", help="original receipt to emit after the corresponding verification",
     )
     args = parser.parse_args()
     if sys.version_info < (3, 10) or not __debug__:
