@@ -45,6 +45,18 @@ On \(S\oplus(V\otimes\mathbb C^2)\), place each point \(q\in S^3\) as identity o
 \]
 where the complex matrix trace of a unit quaternion is twice its real part. The complex span of the point operators is the full commutant, because \((1,I_2)\) and \((1,-I_2)\) separate off the scalar summand and the four quaternion basis matrices span \(M_2(\mathbb C)\) over \(\mathbb C\).
 
+## Localizing the point algebra in a four-dimensional factor
+
+Use one of the qualifying finite diagonal groups. Write \(S=\operatorname{Sym}^3 V\), so \(H=S\oplus(V\otimes\mathbb C^2)\), and let \(P=\operatorname{End}_G(H)\) be the full point algebra. Seek a factorization \(H=A\otimes B\) with \(\dim A=4\), \(\dim B=2\), \(P\subseteq\operatorname{End}(A)\otimes I_B\), and each common gate acting by a tensor product. A phase of the entire gate can be absorbed into the first factor.
+
+The two central projections of \(P\) have rank four on \(H\), so they induce two rank-two orthogonal planes \(A_S,A_V\) on \(A\). All of \(M_2(\mathbb C)\) acts on \(A_V\). Since the common gate commutes with \(P\), its first factor acts on \(A_V\) as a scalar \(\lambda(g)\). The restriction of the full representation to \(A_V\otimes B\) is the tensor product of the multiplicity identity and the defining doublet. Fix an identification of \(B\) with that doublet. The second gate factor is then \(\lambda(g)^{-1}V(g)\). Absorb its scalar into the first factor. The new first factor is a representation because the full gate and \(V\) are representations and the second factor is now fixed as \(V\).
+
+The quaternion \(-1\) acts by \(-I\) on both \(H\) and \(B\). It therefore acts by \(I\) on \(A\). On \(A_S\), the first factor must be a two-dimensional representation \(E\) of the rotation image \(K=G/\{\pm1\}\) with \(S\cong E\otimes V\). Conversely, such an \(E\) yields the required factorization \(H\cong(E\oplus\mathbb C^2)\otimes V\). In it the point algebra acts on the first factor.
+
+For the octahedral rotation group \(K\cong S_4\), let \(E\) be the standard two-dimensional representation of \(S_3\) pulled back along the action on the three partitions of the four body diagonals into pairs. At the identity, rotations of order three and rotations of order four, its trace is respectively \(2,-1,0\). These are \(t^2-2\) at the three types, where \(t\) is the defining doublet trace. Half-turns have \(t=0\). Thus the character of \(E\otimes V\) equals \(t^3-2t\) at every lift. This also recovers the order-48 example.
+
+For the icosahedral rotation group \(K\cong A_5\), a nontrivial two-dimensional complex representation would be faithful by simplicity, with determinant one by perfectness. A faithful homomorphism \(A_5\to SU(2)\) is impossible since \(A_5\) has more than one involution and \(SU(2)\) has exactly one. Hence \(E\) would be trivial, and \(E\otimes V\) would consist of two doublets, whereas \(S\) is irreducible. The icosahedral diagonal example has the full point algebra and mother trace pairing. It cannot confine that algebra to a four-dimensional factor while preserving factorwise gates.
+
 ## Replay
 
 From the experiments repository root, run
@@ -53,4 +65,4 @@ From the experiments repository root, run
 python3 -EBS experiments/ch39-omega-research/replay/ch39-finite-diagonal-gates.py
 ~~~
 
-The scope is a single finite group acting through the same defining doublet on each factor. Further cases include distinct projective factor actions and rearrangements that place the entire point algebra on a four-dimensional factor. [Connected classification and octahedral example](https://github.com/the-omega-institute/trureturing-books/blob/da6635c59a888bd844aa4a8778fc366acca456f4/books/quantum-geometry/en/appendix-e-s08-s03-orbits-and-structure.md#appe-composition-gates)
+The scope is a single finite group acting through the same defining doublet on each factor. The remaining finite cases allow distinct projective actions on the factors. [Connected classification and octahedral example](https://github.com/the-omega-institute/trureturing-books/blob/da6635c59a888bd844aa4a8778fc366acca456f4/books/quantum-geometry/en/appendix-e-s08-s03-orbits-and-structure.md#appe-composition-gates)
