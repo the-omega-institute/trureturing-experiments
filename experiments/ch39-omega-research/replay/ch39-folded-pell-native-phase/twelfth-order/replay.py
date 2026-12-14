@@ -28,9 +28,9 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def unpack(output, index):
+def unpack_archive(output, index, source):
     members = index["members"]
-    with ZipFile(HERE / "originals.zip") as archive:
+    with ZipFile(source) as archive:
         require(archive.namelist() == sorted(members), "Original archive member list differs")
         for info in archive.infolist():
             name = info.filename
@@ -46,6 +46,9 @@ def unpack(output, index):
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_bytes(raw)
 
+
+def unpack(output, index):
+    unpack_archive(output, index, HERE / "originals.zip")
     for name, original in index["documents"].items():
         require((HERE / name).read_bytes() == (output / original).read_bytes(), name)
 

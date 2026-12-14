@@ -138,3 +138,14 @@ review verifies the positive-reader construction at every sufficiently
 small positive defect, including count switches and phase resets.
 The fixed-strength global crossing and finite attainment remain open.
 [Proof, both R597 reviews and replay](thirteenth-order/README.md)
+
+## Fourteenth-order deficit near full retention
+
+In the same fixed Pell model both finite-word loss infima extend to
+\(P_{13}(\eta)+(4882184322501/549755813888)\eta^{14}+O(\eta^{57/4})\).
+The R598 lower review covers every finite word with a uniform
+\(O(\eta^{15})\) lower error. The R598 upper review verifies the
+positive finite witness using the inherited compact-box estimates and
+initial bracket. The fixed-retention global crossing and finite
+attainment remain open.
+[Both reviews and exact replay](fourteenth-order/README.md)
