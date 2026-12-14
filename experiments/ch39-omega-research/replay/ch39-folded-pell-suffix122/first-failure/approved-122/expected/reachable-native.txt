@@ -1,0 +1,11 @@
+Seed, PSD block identities and homogeneous square verified coefficientwise.
+64 native generators, 576 frames and 36,864 generator transitions verified.
+Terminal pullback cases: {'common sign': 16, 'distinct center': 512, 'opposite arm pairs': 16, 'opposite x signs': 32}
+24 reachable subsets, 72 quotient transitions and 120 distinguishable state pairs verified.
+Accepted-word score forms verified, including x+z in states 4 and 10.
+Old PSD witness exceeds the cap by (0.0000014, 0.0000015) at c=0.81917.
+Both nonempty native branches have t > 0.004 and h > 0. The seed has v=3/5.
+Native prefix (58 beats) 2323212312123231323132121313132323232323212121321232312131, then 122
+Native chronological address pairs ((1, 0), (0, 1), (0, 1), (0, 1), (0, 1), (1, 0), (1, 0), (0, 1), (1, 0), (0, 1), (0, 1), (0, 1), (1, 0), (1, 0), (1, 0), (0, 1), (0, 1), (1, 0), (1, 0), (0, 1), (0, 1), (1, 0), (0, 1), (0, 1), (0, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 0), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (1, 0), (1, 0), (1, 0), (1, 0), (1, 0), (0, 1), (1, 0), (0, 1), (0, 1), (1, 0), (1, 0), (1, 0), (0, 1), (1, 0), (1, 0), (0, 1), (0, 1), (0, 0), (0, 1), (1, 7))
+At c=0.819205, laboratory score minus cap in (-0.00000039, -0.00000038)
+At c=0.819206, laboratory score minus cap in (0.00000000011, 0.00000000012)
