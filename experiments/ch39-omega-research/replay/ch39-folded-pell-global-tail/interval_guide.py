@@ -13,63 +13,67 @@ def ceil_div(numerator, denominator):
 @dataclass(frozen=True, slots=True)
 class Box:
     """Endpoints are grid numerators. The constructor accepts raw integers."""
+    scale = GRID
     lo: int
     hi: int
 
-    @staticmethod
-    def make(lo, hi=None):
+    @classmethod
+    def make(cls, lo, hi=None):
         lo, hi = F(lo), F(lo if hi is None else hi)
         assert lo <= hi
-        return Box(lo.numerator * GRID // lo.denominator,
-                   ceil_div(hi.numerator * GRID, hi.denominator))
+        return cls(lo.numerator * cls.scale // lo.denominator,
+                   ceil_div(hi.numerator * cls.scale, hi.denominator))
 
-    @staticmethod
-    def wrap(value):
-        return value if isinstance(value, Box) else Box.make(value)
+    @classmethod
+    def wrap(cls, value):
+        if isinstance(value, Box):
+            assert type(value) is cls
+            return value
+        return cls.make(value)
 
     def __add__(self, other):
-        b = Box.wrap(other)
-        return Box(self.lo + b.lo, self.hi + b.hi)
+        b = self.wrap(other)
+        return type(self)(self.lo + b.lo, self.hi + b.hi)
 
     __radd__ = __add__
 
     def __neg__(self):
-        return Box(-self.hi, -self.lo)
+        return type(self)(-self.hi, -self.lo)
 
     def __sub__(self, other):
-        return self + -Box.wrap(other)
+        return self + -self.wrap(other)
 
     def __rsub__(self, other):
-        return Box.wrap(other) + -self
+        return self.wrap(other) + -self
 
     def __mul__(self, other):
-        b = Box.wrap(other)
+        b = self.wrap(other)
         products = (self.lo * b.lo, self.lo * b.hi, self.hi * b.lo, self.hi * b.hi)
-        return Box(min(products) // GRID, ceil_div(max(products), GRID))
+        return type(self)(min(products) // self.scale, ceil_div(max(products), self.scale))
 
     __rmul__ = __mul__
 
     def __truediv__(self, other):
-        b = Box.wrap(other)
+        b = self.wrap(other)
         assert b.lo > 0
         # For each numerator endpoint, use the denominator that extremizes it.
         low_den = b.hi if self.lo >= 0 else b.lo
         high_den = b.lo if self.hi >= 0 else b.hi
-        return Box(self.lo * GRID // low_den, ceil_div(self.hi * GRID, high_den))
+        return type(self)(self.lo * self.scale // low_den, ceil_div(self.hi * self.scale, high_den))
 
     def sq(self):
         end_squares = self.lo**2, self.hi**2
         low = 0 if self.lo <= 0 <= self.hi else min(end_squares)
-        return Box(low // GRID, ceil_div(max(end_squares), GRID))
+        return type(self)(low // self.scale, ceil_div(max(end_squares), self.scale))
 
     def probability(self):
         assert self.lo >= 0
-        return Box(self.lo * GRID // (GRID + self.lo),
-                   ceil_div(self.hi * GRID, GRID + self.hi))
+        return type(self)(self.lo * self.scale // (self.scale + self.lo),
+                          ceil_div(self.hi * self.scale, self.scale + self.hi))
 
     def midpoint(self):
         middle = (self.lo + self.hi) // 2
-        return Box(middle, middle)
+        return type(self)(middle, middle)
 
 ZERO, ONE = Box(0, 0), Box(GRID, GRID)
 
@@ -77,6 +81,7 @@ def configure_grid(grid):
     """Set precision before loading a replay that constructs interval constants."""
     global GRID, ONE
     GRID = grid
+    Box.scale = grid
     ONE = Box.make(1)
 
 
@@ -129,24 +134,25 @@ class Jet:
         return Jet(self.value.probability(), factor * self.dx, factor * self.dc)
 
 
-def audit_grid():
+def audit_grid(box_type=Box):
     points = [-F(10, 3), -F(1, 7), F(0), F(1, 9), F(5, 2)]
+    scale = box_type.scale
 
     def contains(box, *values):
         assert box.lo <= box.hi
-        assert all(F(box.lo, GRID) <= value <= F(box.hi, GRID) for value in values)
+        assert all(F(box.lo, scale) <= value <= F(box.hi, scale) for value in values)
 
     for lo in points:
         for hi in (p for p in points if p >= lo):
-            a = Box.make(lo, hi)
-            assert 0 <= lo - F(a.lo, GRID) < F(1, GRID)
-            assert 0 <= F(a.hi, GRID) - hi < F(1, GRID)
+            a = box_type.make(lo, hi)
+            assert 0 <= lo - F(a.lo, scale) < F(1, scale)
+            assert 0 <= F(a.hi, scale) - hi < F(1, scale)
             contains(a.sq(), lo**2, hi**2, (0 if lo <= 0 <= hi else lo**2))
             if lo >= 0:
                 contains(a.probability(), lo / (1 + lo), hi / (1 + hi))
             for left in points:
                 for right in (p for p in points if p >= left):
-                    b = Box.make(left, right)
+                    b = box_type.make(left, right)
                     contains(a + b, lo + left, hi + right)
                     contains(a - b, lo - right, hi - left)
                     contains(a * b, *(p * q for p in (lo, hi) for q in (left, right)))

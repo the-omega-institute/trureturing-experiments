@@ -308,3 +308,86 @@ Equality requires a finite-word upper bound for every allowed
 `eta > eta_T`. Within the tail result the actual run length of
 each maximizer remains open in `{3,4,5,6}), as do the maximizing
 backward itineraries, ties and eventual periodicity after an edit.
+
+## Rooted finite words at the refined upper endpoint
+
+The R524 seat 3 supplement proves
+\(S_w(\eta)^2<196/25\) for every nonempty finite native word \(w\)
+and every \(\eta\in[B',1]\), where
+\(B'=0.187101096662163536144233935499481236628346385448\).
+The empty word attains \(196/25\) throughout. This calculation assumes the
+same definite-sheet seed, 64 J.5 addresses, native pinching and normalized
+squaring, and fixed sheet-blind \(ZZ+ZX+XZ-XX\) readout. Each word uses
+one strength, with the physical inlet \(R=3/4\), \((s,t,h)=(0,0,0)\)
+and chronological DFA root 0 accepting tags 0, 2, 4 and 10.
+
+~~~sh
+python3 -EBS experiments/ch39-omega-research/replay/ch39-folded-pell-global-tail/finite.py --refined
+~~~
+
+On the closed comparison band \([B',C]\), the common retention
+\(c=1-\eta\) stays in \([16257/20000,203233/250000]\).
+The structural restriction applies to equality as well as strict excess.
+It excludes depths 1 and 2 and leaves the suffix/tag combinations
+\(132\) at 2 or 10 and \(231\) at 0 or 4. Rejected DFA words have
+\(|S|\le2\). The uniform ceiling is strict for nonempty words on \([C,1]\).
+[Structural restriction and ceiling](../ch39-folded-pell-threshold.md)
+
+The two finite modes use the same checkpoint arithmetic, reverse search and
+guide comparison. The comparison uses the signed box
+\([-1/4,1/4]\times[0,M]\times[-M,M]\), \(M=137/10000\), and the
+matched guide log-ratio slope caps \((23/100,9/500,1/200)\).
+The optimizer window is \([1.00125,1.00193]\). At the checked rational
+inlets the terminal ratio is in \([3/4,4/3]\), where the log-score
+curvature is at most \(-3/10\). An outward log-slope cap \(D\)
+gives a log-score gain bound \(5D^2/3\). The fixed-terminal log-score
+derivative in \(e=\eta/(2-\eta)\) is at most \(-2/5\) on
+\(R\in[5/6,6/5]\), covering the common optimizer window.
+[Signed state bounds](../ch39-folded-pell-fixed-retention.md) ·
+[Curvature](../ch39-folded-pell-profile-curvature.md) ·
+[Strength derivative](../ch39-folded-pell-retention-slope.md)
+
+The refined mode verifies the archived bracket before using its upper
+endpoint. It transports the five checkpoint trees to \(B'\) and
+recomputes any unclosed depth-38 survivor and its unclosed descendants
+using the shared guide and local Jacobian. Each open node splits into
+every child with a nonempty native preimage. The mirrors exchange rows 1
+and 2 and send \(h\) to \(-h\). The replay visits 2,254 canonical nodes,
+closing 1,443 archived leaves and 60 new depth-39 leaves. Their upper
+squared excesses are at most \(-327\cdot10^{-50}\) and
+\(-2622685\cdot10^{-50}\), respectively. Independent forward counts
+verify coverage at depth 39 from root 0 and from all cut tags. Every
+longer eligible word has a depth-39 suffix in the checked partition.
+
+Below depth 39, the search also allows a word to end at an internal
+node and checks both orientations from root 0. A guide upper
+\(U\ge196/25\) at \(B'\) confines a threshold-reaching strength to
+\(e\le e(B')+(5/2)(U/(196/25)-1)\). The replay evaluates the resulting
+closed strength interval from the physical seed in Pauli coordinates
+\((x,a+b,a-b,z)\) on the \(10^{-75}\) grid. It checks 137 words in
+137 rational cells. The largest upper squared excess is
+\(-1444632349843104978909096\cdot10^{-30}\). Eighteen exact sample
+trajectories check the Pauli recurrence against the native squaring
+identities.
+
+Writing \(L'\) for the refined lower endpoint, fixed-strength tail
+approximation and the finite upper bound give
+\(L'<\tau\le\sigma\le B'\) and
+\(0\le\sigma-\tau<5.540979382\times10^{-42}\).
+Equality \(\sigma=\tau\) remains open. A finite strict excess at
+strength greater than \(\tau\) must occur in \((\tau,B')\).
+[Fixed-strength approximation](../ch39-folded-pell-all-tags-closure.md)
+
+The archived outputs have these SHA-256 hashes.
+
+| Invocation | SHA-256 |
+| --- | --- |
+| `replay.py` | `08b6185fad1db60abfe55642ab7d49b110503a22ead4182c0efa0192ae9fb4b7` |
+| `replay.py --refined` | `8f51c3b5a016d151cd4361b5fe523f8863144c236ca5c73fc0dace4ca82da333` |
+| `finite.py` | `73cbe798192bdc6ce455e04113bdc80170e4da0fa1e0ce7a106a920c175de8c2` |
+
+The comparison with the original R524 ledger removes its
+`summary.r523_finite_original_result` field, which recorded a local
+R523 result path. All mathematical rows and summary data have the same
+serialization as the R524 ledger. R524 seat 3 joined batch flight
+`6b1f3de4793501de6d9fdcc7`, attempt 1, supplied that ledger.
