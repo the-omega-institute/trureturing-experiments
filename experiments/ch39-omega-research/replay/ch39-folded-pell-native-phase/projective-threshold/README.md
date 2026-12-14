@@ -53,6 +53,10 @@ At a signed exact hit with \(c<1\), the primitive integer minimal polynomial als
 
 For degree-two retention in the closed R576–R577 band, any nonempty finite equality requires primitive minimal-polynomial height greater than \(10^{16}\). The replay excludes all 20 candidates through that inclusive height. At any height, equality also requires \(v_3(m(0))\le2\), \(v_7(m(0))\le1\), \(v_{19}(m(0))\le1\), and a real conjugate outside \([-7/25,7/25]\). The result is a written proof with exact replay. [Proof](quadratic-height.md) · [Original R578 certificate](quadratic-certificate.json)
 
+## Endpoint word lengths in the closed band
+
+For the fixed model and shared retention above, the endpoint congruences bound the length of any nonempty exact hit in the same closed band. Through reduced rational denominator `4145757130570247651795916`, the lower bound is `498239397201043227488` gates. Through primitive quadratic coefficient height `20000000000000000`, it is `8993896728390` gates. Both are necessary arithmetic bounds. [Endpoint word-length proof and replay](endpoint-length.md)
+
 ## Portable replay and original evidence
 
 From this directory run `python3 -IBS replay.py` with Python 3.8 or newer. The script uses the standard library and reads the sibling phase-envelope model to check the gate order and classify endpoint frames. It succeeds with exit zero after comparing the exact results with the original receipts. [Replay](replay.py) · [Phase envelope model](../phase-envelope/model.json) · [Original receipts and SHA-256 digests](evidence.json) · [Quadratic inputs and provenance](quadratic-inputs.json)

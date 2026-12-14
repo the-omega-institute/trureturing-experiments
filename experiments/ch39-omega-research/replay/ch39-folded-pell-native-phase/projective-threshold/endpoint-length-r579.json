@@ -1,0 +1,3974 @@
+{
+  "source_commit": "33b070763fe518b562f133e8d4abe9b2ea54f734",
+  "retention_closed": [
+    "25403090729307389495492689515641211355364348609789811428867817400712726748211/31250000000000000000000000000000000000000000000000000000000000000000000000000",
+    "8128989033378364638557660645005187633716591555313029563006915400296807/10000000000000000000000000000000000000000000000000000000000000000000000"
+  ],
+  "original_sha256": {
+    "8453-endpoint-congruence-root.yJp2AyGc/proof.md": "ea8247025d6aefb57b7b72b7e7d3aa0ea3895c6a5d67e9c4c7459c077c33b3ed",
+    "8453-endpoint-congruence-root.yJp2AyGc/matching.stdout": "02d368fa631891c28d202d4be97b8cbc30b3f6c8443521215f2c97754ce63e23",
+    "sshx-r577-cover-and-exact-roots.FKZ2oPlH/odd-prime-extension-example/replay.json": "2c4049ef0c71d9467881a5230c19c2cf3d9af7a2978e2fdf9fd55827cd8cc159",
+    "sshx-r578-algebraic-and-rooted-frontier.X2Kgso0S/algebraic-root-next-obstruction/quadratic-certificate.json": "2dadd12b934a45d59df79f1673adc368773923246ad129069466ea708fe6cea6",
+    "sshx-r577-cover-and-exact-roots.FKZ2oPlH/all-prime-criterion-audit/independent-replay.json": "6126b3be93aef9a320bd7ac8dd92036bfd38a7985c1946595605fa77a523de82",
+    "sshx-r578-algebraic-and-rooted-frontier.X2Kgso0S/rooted-271-272-analysis/rooted-271-272.json": "4aefcf0f7d26155998ac1edfd1b707cdc5db0fbf8a995caa37fe1f0627033daf"
+  },
+  "rooted_baseline_under_inherited_hypotheses": 273,
+  "endpoint_numerators": [
+    -28,
+    -18,
+    -16,
+    -14,
+    -4,
+    -2,
+    0,
+    2,
+    4,
+    14,
+    16,
+    18,
+    28
+  ],
+  "nonmatching_modulus_divides_one_of": [
+    1,
+    3,
+    7,
+    11,
+    13,
+    21,
+    23
+  ],
+  "uniform_prime_pool_size": 1044,
+  "rational": {
+    "old_denominator_cap": 2072878565285123825897958,
+    "denominator_cap": 4145757130570247651795916,
+    "candidate_count": 95,
+    "arithmetic_survivors": 29,
+    "minimizers": {
+      "minimum": {
+        "numerator": 2770819527606285420676841,
+        "denominator": 3408565956023620751859561,
+        "parent_coefficients": [
+          19,
+          6
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 637746428417335331182720,
+          "modulus": 996478794402086454973,
+          "imbalance_divisor": 996478794402086454973,
+          "nonmatching_minimum": null,
+          "simple_minimum": 498239397201043227488,
+          "double_minimum": 1723908314315609567142,
+          "minimum": 498239397201043227488
+        }
+      },
+      "nonmatching_minimum": null,
+      "simple_minimum": {
+        "numerator": 2770819527606285420676841,
+        "denominator": 3408565956023620751859561,
+        "parent_coefficients": [
+          19,
+          6
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 637746428417335331182720,
+          "modulus": 996478794402086454973,
+          "imbalance_divisor": 996478794402086454973,
+          "nonmatching_minimum": null,
+          "simple_minimum": 498239397201043227488,
+          "double_minimum": 1723908314315609567142,
+          "minimum": 498239397201043227488
+        }
+      },
+      "double_minimum": {
+        "numerator": 2770819527606285420676841,
+        "denominator": 3408565956023620751859561,
+        "parent_coefficients": [
+          19,
+          6
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 637746428417335331182720,
+          "modulus": 996478794402086454973,
+          "imbalance_divisor": 996478794402086454973,
+          "nonmatching_minimum": null,
+          "simple_minimum": 498239397201043227488,
+          "double_minimum": 1723908314315609567142,
+          "minimum": 498239397201043227488
+        }
+      }
+    },
+    "rows": [
+      {
+        "numerator": 375243202763150907271253,
+        "denominator": 461611156347201795319120,
+        "parent_coefficients": [
+          1,
+          1
+        ],
+        "uniform_excluding_prime": 375511
+      },
+      {
+        "numerator": 415193995919103213198124,
+        "denominator": 510757234650310255314877,
+        "parent_coefficients": [
+          2,
+          1
+        ],
+        "uniform_excluding_prime": 113
+      },
+      {
+        "numerator": 455144789075055519124995,
+        "denominator": 559903312953418715310634,
+        "parent_coefficients": [
+          3,
+          1
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "numerator": 495095582231007825051866,
+        "denominator": 609049391256527175306391,
+        "parent_coefficients": [
+          4,
+          1
+        ],
+        "uniform_excluding_prime": 5892839
+      },
+      {
+        "numerator": 535046375386960130978737,
+        "denominator": 658195469559635635302148,
+        "parent_coefficients": [
+          5,
+          1
+        ],
+        "uniform_excluding_prime": 463
+      },
+      {
+        "numerator": 574997168542912436905608,
+        "denominator": 707341547862744095297905,
+        "parent_coefficients": [
+          6,
+          1
+        ],
+        "uniform_excluding_prime": 1930090659466259959
+      },
+      {
+        "numerator": 614947961698864742832479,
+        "denominator": 756487626165852555293662,
+        "parent_coefficients": [
+          7,
+          1
+        ],
+        "uniform_excluding_prime": 592484533
+      },
+      {
+        "numerator": 790437198682254120469377,
+        "denominator": 972368390997512050633997,
+        "parent_coefficients": [
+          3,
+          2
+        ],
+        "uniform_excluding_prime": 4099
+      },
+      {
+        "numerator": 870338784994158732323119,
+        "denominator": 1070660547603728970625511,
+        "parent_coefficients": [
+          5,
+          2
+        ],
+        "uniform_excluding_prime": 870338784994158732323119
+      },
+      {
+        "numerator": 950240371306063344176861,
+        "denominator": 1168952704209945890617025,
+        "parent_coefficients": [
+          7,
+          2
+        ],
+        "uniform_excluding_prime": 5080241
+      },
+      {
+        "numerator": 1030141957617967956030603,
+        "denominator": 1267244860816162810608539,
+        "parent_coefficients": [
+          9,
+          2
+        ],
+        "uniform_excluding_prime": 1459151454089052569
+      },
+      {
+        "numerator": 1110043543929872567884345,
+        "denominator": 1365537017422379730600053,
+        "parent_coefficients": [
+          11,
+          2
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "numerator": 1165680401445405027740630,
+        "denominator": 1433979547344713845953117,
+        "parent_coefficients": [
+          4,
+          3
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "numerator": 1189945130241777179738087,
+        "denominator": 1463829174028596650591567,
+        "parent_coefficients": [
+          13,
+          2
+        ],
+        "uniform_excluding_prime": 1973
+      },
+      {
+        "numerator": 1205631194601357333667501,
+        "denominator": 1483125625647822305948874,
+        "parent_coefficients": [
+          5,
+          3
+        ],
+        "uniform_excluding_prime": 53
+      },
+      {
+        "numerator": 1285532780913261945521243,
+        "denominator": 1581417782254039225940388,
+        "parent_coefficients": [
+          7,
+          3
+        ],
+        "uniform_excluding_prime": 1459
+      },
+      {
+        "numerator": 1325483574069214251448114,
+        "denominator": 1630563860557147685936145,
+        "parent_coefficients": [
+          8,
+          3
+        ],
+        "uniform_excluding_prime": 37
+      },
+      {
+        "numerator": 1405385160381118863301856,
+        "denominator": 1728856017163364605927659,
+        "parent_coefficients": [
+          10,
+          3
+        ],
+        "uniform_excluding_prime": 40875440367953
+      },
+      {
+        "numerator": 1445335953537071169228727,
+        "denominator": 1778002095466473065923416,
+        "parent_coefficients": [
+          11,
+          3
+        ],
+        "uniform_excluding_prime": 317
+      },
+      {
+        "numerator": 1525237539848975781082469,
+        "denominator": 1876294252072689985914930,
+        "parent_coefficients": [
+          13,
+          3
+        ],
+        "uniform_excluding_prime": 127
+      },
+      {
+        "numerator": 1540923604208555935011883,
+        "denominator": 1895590703691915641272237,
+        "parent_coefficients": [
+          5,
+          4
+        ],
+        "uniform_excluding_prime": 1540923604208555935011883
+      },
+      {
+        "numerator": 1565188333004928087009340,
+        "denominator": 1925440330375798445910687,
+        "parent_coefficients": [
+          14,
+          3
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "numerator": 1620825190520460546865625,
+        "denominator": 1993882860298132561263751,
+        "parent_coefficients": [
+          7,
+          4
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "numerator": 1645089919316832698863082,
+        "denominator": 2023732486982015365902201,
+        "parent_coefficients": [
+          16,
+          3
+        ],
+        "uniform_excluding_prime": 94781
+      },
+      {
+        "numerator": 1685040712472785004789953,
+        "denominator": 2072878565285123825897958,
+        "parent_coefficients": [
+          17,
+          3
+        ],
+        "uniform_excluding_prime": 8764795566591513203
+      },
+      {
+        "numerator": 1700726776832365158719367,
+        "denominator": 2092175016904349481255265,
+        "parent_coefficients": [
+          9,
+          4
+        ],
+        "prime": 3,
+        "valuation_above": 2
+      },
+      {
+        "numerator": 1764942298784689616643695,
+        "denominator": 2171170721891340745889472,
+        "parent_coefficients": [
+          19,
+          3
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "numerator": 1780628363144269770573109,
+        "denominator": 2190467173510566401246779,
+        "parent_coefficients": [
+          11,
+          4
+        ],
+        "uniform_excluding_prime": 223
+      },
+      {
+        "numerator": 1804893091940641922570566,
+        "denominator": 2220316800194449205885229,
+        "parent_coefficients": [
+          20,
+          3
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 415423708253807283314663,
+          "modulus": 415423708253807283314663,
+          "imbalance_divisor": 415423708253807283314663,
+          "nonmatching_minimum": null,
+          "simple_minimum": 207711854126903641657333,
+          "double_minimum": 1175649094358274611780535,
+          "minimum": 207711854126903641657333
+        }
+      },
+      {
+        "numerator": 1860529949456174382426851,
+        "denominator": 2288759330116783321238293,
+        "parent_coefficients": [
+          13,
+          4
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 428229380660608938811442,
+          "modulus": 214114690330304469405721,
+          "imbalance_divisor": 214114690330304469405721,
+          "nonmatching_minimum": null,
+          "simple_minimum": 107057345165152234702862,
+          "double_minimum": 319030888592153659414563,
+          "minimum": 107057345165152234702862
+        }
+      },
+      {
+        "numerator": 1884794678252546534424308,
+        "denominator": 2318608956800666125876743,
+        "parent_coefficients": [
+          22,
+          3
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 433814278548119591452435,
+          "modulus": 86762855709623918290487,
+          "imbalance_divisor": 86762855709623918290487,
+          "nonmatching_minimum": null,
+          "simple_minimum": 43381427854811959145245,
+          "double_minimum": 58131113325448025254665,
+          "minimum": 43381427854811959145245
+        }
+      },
+      {
+        "numerator": 1916166806971706842283136,
+        "denominator": 2357201860039117436591357,
+        "parent_coefficients": [
+          6,
+          5
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 441035053067410594308221,
+          "modulus": 441035053067410594308221,
+          "imbalance_divisor": 441035053067410594308221,
+          "nonmatching_minimum": null,
+          "simple_minimum": 220517526533705297154112,
+          "double_minimum": 216107176003031191211067,
+          "minimum": 216107176003031191211067
+        }
+      },
+      {
+        "numerator": 1940431535768078994280593,
+        "denominator": 2387051486723000241229807,
+        "parent_coefficients": [
+          15,
+          4
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 446619950954921246949214,
+          "modulus": 223309975477460623474607,
+          "imbalance_divisor": 223309975477460623474607,
+          "nonmatching_minimum": null,
+          "simple_minimum": 111654987738730311737305,
+          "double_minimum": 551575639429327739982318,
+          "minimum": 111654987738730311737305
+        }
+      },
+      {
+        "numerator": 1956117600127659148210007,
+        "denominator": 2406347938342225896587114,
+        "parent_coefficients": [
+          7,
+          5
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 450230338214566748377107,
+          "modulus": 450230338214566748377107,
+          "imbalance_divisor": 150076779404855582792369,
+          "nonmatching_minimum": null,
+          "simple_minimum": 75038389702427791396186,
+          "double_minimum": null,
+          "minimum": 75038389702427791396186
+        }
+      },
+      {
+        "numerator": 1996068393283611454136878,
+        "denominator": 2455494016645334356582871,
+        "parent_coefficients": [
+          8,
+          5
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 459425623361722902445993,
+          "modulus": 459425623361722902445993,
+          "imbalance_divisor": 459425623361722902445993,
+          "nonmatching_minimum": null,
+          "simple_minimum": 229712811680861451222998,
+          "double_minimum": 243495580381713138296415,
+          "minimum": 229712811680861451222998
+        }
+      },
+      {
+        "numerator": 2020333122079983606134335,
+        "denominator": 2485343643329217161221321,
+        "parent_coefficients": [
+          17,
+          4
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "numerator": 2036019186439563760063749,
+        "denominator": 2504640094948442816578628,
+        "parent_coefficients": [
+          9,
+          5
+        ],
+        "uniform_excluding_prime": 79
+      },
+      {
+        "numerator": 2100234708391888217988077,
+        "denominator": 2583635799935434081212835,
+        "parent_coefficients": [
+          19,
+          4
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 483401091543545863224758,
+          "modulus": 241700545771772931612379,
+          "imbalance_divisor": 241700545771772931612379,
+          "nonmatching_minimum": null,
+          "simple_minimum": 120850272885886465806191,
+          "double_minimum": 606668369887150058347110,
+          "minimum": 120850272885886465806191
+        }
+      },
+      {
+        "numerator": 2115920772751468371917491,
+        "denominator": 2602932251554659736570142,
+        "parent_coefficients": [
+          11,
+          5
+        ],
+        "uniform_excluding_prime": 1187
+      },
+      {
+        "numerator": 2155871565907420677844362,
+        "denominator": 2652078329857768196565899,
+        "parent_coefficients": [
+          12,
+          5
+        ],
+        "uniform_excluding_prime": 31
+      },
+      {
+        "numerator": 2180136294703792829841819,
+        "denominator": 2681927956541651001204349,
+        "parent_coefficients": [
+          21,
+          4
+        ],
+        "uniform_excluding_prime": 59
+      },
+      {
+        "numerator": 2195822359063372983771233,
+        "denominator": 2701224408160876656561656,
+        "parent_coefficients": [
+          13,
+          5
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 505402049097503672790423,
+          "modulus": 505402049097503672790423,
+          "imbalance_divisor": 168467349699167890930141,
+          "nonmatching_minimum": null,
+          "simple_minimum": 84233674849583945465072,
+          "double_minimum": null,
+          "minimum": 84233674849583945465072
+        }
+      },
+      {
+        "numerator": 2235773152219325289698104,
+        "denominator": 2750370486463985116557413,
+        "parent_coefficients": [
+          14,
+          5
+        ],
+        "uniform_excluding_prime": 2129
+      },
+      {
+        "numerator": 2260037881015697441695561,
+        "denominator": 2780220113147867921195863,
+        "parent_coefficients": [
+          23,
+          4
+        ],
+        "prime": 7,
+        "valuation_above": 1
+      },
+      {
+        "numerator": 2291410009734857749554389,
+        "denominator": 2818813016386319231910477,
+        "parent_coefficients": [
+          7,
+          6
+        ],
+        "uniform_excluding_prime": 89
+      },
+      {
+        "numerator": 2315674738531229901551846,
+        "denominator": 2848662643070202036548927,
+        "parent_coefficients": [
+          16,
+          5
+        ],
+        "uniform_excluding_prime": 1063
+      },
+      {
+        "numerator": 2339939467327602053549303,
+        "denominator": 2878512269754084841187377,
+        "parent_coefficients": [
+          25,
+          4
+        ],
+        "uniform_excluding_prime": 601
+      },
+      {
+        "numerator": 2355625531687182207478717,
+        "denominator": 2897808721373310496544684,
+        "parent_coefficients": [
+          17,
+          5
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 542183189686128289065967,
+          "modulus": 542183189686128289065967,
+          "imbalance_divisor": 542183189686128289065967,
+          "nonmatching_minimum": null,
+          "simple_minimum": 271091594843064144532985,
+          "double_minimum": 1556065754399188189619364,
+          "minimum": 271091594843064144532985
+        }
+      },
+      {
+        "numerator": 2395576324843134513405588,
+        "denominator": 2946954799676418956540441,
+        "parent_coefficients": [
+          18,
+          5
+        ],
+        "prime": 3,
+        "valuation_above": 2
+      },
+      {
+        "numerator": 2419841053639506665403045,
+        "denominator": 2976804426360301761178891,
+        "parent_coefficients": [
+          27,
+          4
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "numerator": 2435527117999086819332459,
+        "denominator": 2996100877979527416536198,
+        "parent_coefficients": [
+          19,
+          5
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 560573759980440597203739,
+          "modulus": 560573759980440597203739,
+          "imbalance_divisor": 186857919993480199067913,
+          "nonmatching_minimum": null,
+          "simple_minimum": 93428959996740099533958,
+          "double_minimum": null,
+          "minimum": 93428959996740099533958
+        }
+      },
+      {
+        "numerator": 2451213182358666973261873,
+        "denominator": 3015397329598753071893505,
+        "parent_coefficients": [
+          11,
+          6
+        ],
+        "uniform_excluding_prime": 1301
+      },
+      {
+        "numerator": 2499742639951411277256787,
+        "denominator": 3075096582966518681170405,
+        "parent_coefficients": [
+          29,
+          4
+        ],
+        "uniform_excluding_prime": 2741
+      },
+      {
+        "numerator": 2515428704310991431186201,
+        "denominator": 3094393034585744336527712,
+        "parent_coefficients": [
+          21,
+          5
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 578964330274752905341511,
+          "modulus": 578964330274752905341511,
+          "imbalance_divisor": 578964330274752905341511,
+          "nonmatching_minimum": null,
+          "simple_minimum": 289482165137376452670757,
+          "double_minimum": 804760419081906538424739,
+          "minimum": 289482165137376452670757
+        }
+      },
+      {
+        "numerator": 2531114768670571585115615,
+        "denominator": 3113689486204969991885019,
+        "parent_coefficients": [
+          13,
+          6
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "numerator": 2555379497466943737113072,
+        "denominator": 3143539112888852796523469,
+        "parent_coefficients": [
+          22,
+          5
+        ],
+        "uniform_excluding_prime": 109
+      },
+      {
+        "numerator": 2595330290622896043039943,
+        "denominator": 3192685191191961256519226,
+        "parent_coefficients": [
+          23,
+          5
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 597354900569065213479283,
+          "modulus": 597354900569065213479283,
+          "imbalance_divisor": 597354900569065213479283,
+          "nonmatching_minimum": null,
+          "simple_minimum": 298677450284532606739643,
+          "double_minimum": 1571043388496641511450553,
+          "minimum": 298677450284532606739643
+        }
+      },
+      {
+        "numerator": 2635281083778848348966814,
+        "denominator": 3241831269495069716514983,
+        "parent_coefficients": [
+          24,
+          5
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 606550185716221367548169,
+          "modulus": 606550185716221367548169,
+          "imbalance_divisor": 606550185716221367548169,
+          "nonmatching_minimum": null,
+          "simple_minimum": 303275092858110683774086,
+          "double_minimum": 1461785947576093495791126,
+          "minimum": 303275092858110683774086
+        }
+      },
+      {
+        "numerator": 2666653212498008656825642,
+        "denominator": 3280424172733521027229597,
+        "parent_coefficients": [
+          8,
+          7
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 613770960235512370403955,
+          "modulus": 122754192047102474080791,
+          "imbalance_divisor": 40918064015700824693597,
+          "nonmatching_minimum": null,
+          "simple_minimum": 20459032007850412346800,
+          "double_minimum": null,
+          "minimum": 20459032007850412346800
+        }
+      },
+      {
+        "numerator": 2690917941294380808823099,
+        "denominator": 3310273799417403831868047,
+        "parent_coefficients": [
+          17,
+          6
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 619355858123023023044948,
+          "modulus": 154838964530755755761237,
+          "imbalance_divisor": 154838964530755755761237,
+          "nonmatching_minimum": null,
+          "simple_minimum": 77419482265377877880620,
+          "double_minimum": 336000553031739990001923,
+          "minimum": 77419482265377877880620
+        }
+      },
+      {
+        "numerator": 2706604005653960962752513,
+        "denominator": 3329570251036629487225354,
+        "parent_coefficients": [
+          9,
+          7
+        ],
+        "prime": 3,
+        "valuation_above": 2
+      },
+      {
+        "numerator": 2715182670090752960820556,
+        "denominator": 3340123426101286636506497,
+        "parent_coefficients": [
+          26,
+          5
+        ],
+        "uniform_excluding_prime": 53
+      },
+      {
+        "numerator": 2746554798809913268679384,
+        "denominator": 3378716329339737947221111,
+        "parent_coefficients": [
+          10,
+          7
+        ],
+        "uniform_excluding_prime": 67
+      },
+      {
+        "numerator": 2755133463246705266747427,
+        "denominator": 3389269504404395096502254,
+        "parent_coefficients": [
+          27,
+          5
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 634136041157689829754827,
+          "modulus": 634136041157689829754827,
+          "imbalance_divisor": 634136041157689829754827,
+          "nonmatching_minimum": null,
+          "simple_minimum": 317068020578844914877415,
+          "double_minimum": 805352772270266083788669,
+          "minimum": 317068020578844914877415
+        }
+      },
+      {
+        "numerator": 2770819527606285420676841,
+        "denominator": 3408565956023620751859561,
+        "parent_coefficients": [
+          19,
+          6
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 637746428417335331182720,
+          "modulus": 996478794402086454973,
+          "imbalance_divisor": 996478794402086454973,
+          "nonmatching_minimum": null,
+          "simple_minimum": 498239397201043227488,
+          "double_minimum": 1723908314315609567142,
+          "minimum": 498239397201043227488
+        }
+      },
+      {
+        "numerator": 2786505591965865574606255,
+        "denominator": 3427862407642846407216868,
+        "parent_coefficients": [
+          11,
+          7
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "numerator": 2795084256402657572674298,
+        "denominator": 3438415582707503556498011,
+        "parent_coefficients": [
+          28,
+          5
+        ],
+        "uniform_excluding_prime": 7753
+      },
+      {
+        "numerator": 2826456385121817880533126,
+        "denominator": 3477008485945954867212625,
+        "parent_coefficients": [
+          12,
+          7
+        ],
+        "uniform_excluding_prime": 71
+      },
+      {
+        "numerator": 2835035049558609878601169,
+        "denominator": 3487561661010612016493768,
+        "parent_coefficients": [
+          29,
+          5
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 652526611452002137892599,
+          "modulus": 652526611452002137892599,
+          "imbalance_divisor": 652526611452002137892599,
+          "nonmatching_minimum": null,
+          "simple_minimum": 326263305726001068946301,
+          "double_minimum": 463293894130921517903784,
+          "minimum": 326263305726001068946301
+        }
+      },
+      {
+        "numerator": 2866407178277770186459997,
+        "denominator": 3526154564249063327208382,
+        "parent_coefficients": [
+          13,
+          7
+        ],
+        "uniform_excluding_prime": 4657
+      },
+      {
+        "numerator": 2914936635870514490454911,
+        "denominator": 3585853817616828936485282,
+        "parent_coefficients": [
+          31,
+          5
+        ],
+        "uniform_excluding_prime": 173
+      },
+      {
+        "numerator": 2930622700230094644384325,
+        "denominator": 3605150269236054591842589,
+        "parent_coefficients": [
+          23,
+          6
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "numerator": 2946308764589674798313739,
+        "denominator": 3624446720855280247199896,
+        "parent_coefficients": [
+          15,
+          7
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 678137956265605448886157,
+          "modulus": 678137956265605448886157,
+          "imbalance_divisor": 678137956265605448886157,
+          "nonmatching_minimum": null,
+          "simple_minimum": 339068978132802724443080,
+          "double_minimum": 1335931773843242734305768,
+          "minimum": 339068978132802724443080
+        }
+      },
+      {
+        "numerator": 2954887429026466796381782,
+        "denominator": 3634999895919937396481039,
+        "parent_coefficients": [
+          32,
+          5
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 680112466893470600099257,
+          "modulus": 680112466893470600099257,
+          "imbalance_divisor": 680112466893470600099257,
+          "nonmatching_minimum": null,
+          "simple_minimum": 340056233446735300049630,
+          "double_minimum": 1339821559780137082195575,
+          "minimum": 340056233446735300049630
+        }
+      },
+      {
+        "numerator": 2986259557745627104240610,
+        "denominator": 3673592799158388707195653,
+        "parent_coefficients": [
+          16,
+          7
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "numerator": 2994838222182419102308653,
+        "denominator": 3684145974223045856476796,
+        "parent_coefficients": [
+          33,
+          5
+        ],
+        "uniform_excluding_prime": 29
+      },
+      {
+        "numerator": 3010524286541999256238067,
+        "denominator": 3703442425842271511834103,
+        "parent_coefficients": [
+          25,
+          6
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 692918139300272255596036,
+          "modulus": 173229534825068063899009,
+          "imbalance_divisor": 173229534825068063899009,
+          "nonmatching_minimum": null,
+          "simple_minimum": 86614767412534031949506,
+          "double_minimum": 486774992858441259556254,
+          "minimum": 86614767412534031949506
+        }
+      },
+      {
+        "numerator": 3026210350901579410167481,
+        "denominator": 3722738877461497167191410,
+        "parent_coefficients": [
+          17,
+          7
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 696528526559917757023929,
+          "modulus": 696528526559917757023929,
+          "imbalance_divisor": 232176175519972585674643,
+          "nonmatching_minimum": null,
+          "simple_minimum": 116088087759986292837323,
+          "double_minimum": null,
+          "minimum": 116088087759986292837323
+        }
+      },
+      {
+        "numerator": 3034789015338371408235524,
+        "denominator": 3733292052526154316472553,
+        "parent_coefficients": [
+          34,
+          5
+        ],
+        "uniform_excluding_prime": 97
+      },
+      {
+        "numerator": 3041896415261159564096895,
+        "denominator": 3742035329080722822548717,
+        "parent_coefficients": [
+          9,
+          8
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "numerator": 3066161144057531716094352,
+        "denominator": 3771884955764605627187167,
+        "parent_coefficients": [
+          18,
+          7
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 705723811707073911092815,
+          "modulus": 141144762341414782218563,
+          "imbalance_divisor": 141144762341414782218563,
+          "nonmatching_minimum": null,
+          "simple_minimum": 70572381170707391109283,
+          "double_minimum": 399439677426203833678572,
+          "minimum": 70572381170707391109283
+        }
+      },
+      {
+        "numerator": 3106111937213484022021223,
+        "denominator": 3821031034067714087182924,
+        "parent_coefficients": [
+          19,
+          7
+        ],
+        "uniform_excluding_prime": 3529
+      },
+      {
+        "numerator": 3114690601650276020089266,
+        "denominator": 3831584209132371236464067,
+        "parent_coefficients": [
+          36,
+          5
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 716893607482095216374801,
+          "modulus": 716893607482095216374801,
+          "imbalance_divisor": 716893607482095216374801,
+          "nonmatching_minimum": null,
+          "simple_minimum": 358446803741047608187402,
+          "double_minimum": 1641686361133998045498333,
+          "minimum": 358446803741047608187402
+        }
+      },
+      {
+        "numerator": 3121798001573064175950637,
+        "denominator": 3840327485686939742540231,
+        "parent_coefficients": [
+          11,
+          8
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 718529484113875566589594,
+          "modulus": 359264742056937783294797,
+          "imbalance_divisor": 359264742056937783294797,
+          "nonmatching_minimum": null,
+          "simple_minimum": 179632371028468891647400,
+          "double_minimum": 564045645029392319772870,
+          "minimum": 179632371028468891647400
+        }
+      },
+      {
+        "numerator": 3146062730369436327948094,
+        "denominator": 3870177112370822547178681,
+        "parent_coefficients": [
+          20,
+          7
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 724114382001386219230587,
+          "modulus": 724114382001386219230587,
+          "imbalance_divisor": 241371460667128739743529,
+          "nonmatching_minimum": null,
+          "simple_minimum": 120685730333564369871766,
+          "double_minimum": null,
+          "minimum": 120685730333564369871766
+        }
+      },
+      {
+        "numerator": 3154641394806228326016137,
+        "denominator": 3880730287435479696459824,
+        "parent_coefficients": [
+          37,
+          5
+        ],
+        "uniform_excluding_prime": 1259
+      },
+      {
+        "numerator": 3170327459165808479945551,
+        "denominator": 3900026739054705351817131,
+        "parent_coefficients": [
+          29,
+          6
+        ],
+        "uniform_excluding_prime": 151
+      },
+      {
+        "numerator": 3201699587884968787804379,
+        "denominator": 3938619642293156662531745,
+        "parent_coefficients": [
+          13,
+          8
+        ],
+        "uniform_excluding_prime": 31
+      },
+      {
+        "numerator": 3225964316681340939801836,
+        "denominator": 3968469268977039467170195,
+        "parent_coefficients": [
+          22,
+          7
+        ],
+        "uniform_excluding_prime": 59
+      },
+      {
+        "numerator": 3250229045477713091799293,
+        "denominator": 3998318895660922271808645,
+        "parent_coefficients": [
+          31,
+          6
+        ],
+        "uniform_excluding_prime": 331
+      },
+      {
+        "numerator": 3265915109837293245728707,
+        "denominator": 4017615347280147927165952,
+        "parent_coefficients": [
+          23,
+          7
+        ],
+        "uniform_excluding_prime": 29
+      },
+      {
+        "numerator": 3281601174196873399658121,
+        "denominator": 4036911798899373582523259,
+        "parent_coefficients": [
+          15,
+          8
+        ],
+        "uniform_excluding_prime": 173
+      },
+      {
+        "numerator": 3305865902993245551655578,
+        "denominator": 4066761425583256387161709,
+        "parent_coefficients": [
+          24,
+          7
+        ],
+        "uniform_excluding_prime": 8101
+      },
+      {
+        "numerator": 3345816696149197857582449,
+        "denominator": 4115907503886364847157466,
+        "parent_coefficients": [
+          25,
+          7
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 770090807737166989575017,
+          "modulus": 770090807737166989575017,
+          "imbalance_divisor": 770090807737166989575017,
+          "nonmatching_minimum": null,
+          "simple_minimum": 385045403868583494787510,
+          "double_minimum": 284933598862751786142795,
+          "minimum": 284933598862751786142795
+        }
+      },
+      {
+        "numerator": 3361502760508778011511863,
+        "denominator": 4135203955505590502514773,
+        "parent_coefficients": [
+          17,
+          8
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 773701194996812491002910,
+          "modulus": 77370119499681249100291,
+          "imbalance_divisor": 77370119499681249100291,
+          "nonmatching_minimum": null,
+          "simple_minimum": 38685059749840624550147,
+          "double_minimum": 92070442204620686429385,
+          "minimum": 38685059749840624550147
+        }
+      }
+    ]
+  },
+  "quadratic": {
+    "old_height_cap": 10000000000000000,
+    "height_cap": 20000000000000000,
+    "coordinate_bounds": [
+      20,
+      14,
+      6
+    ],
+    "candidate_count": 170,
+    "arithmetic_survivors": 37,
+    "minimizers": {
+      "minimum": {
+        "height": 18759636357427541,
+        "coefficients": [
+          18759636357427541,
+          -6540914582965230,
+          -7079352215404431
+        ],
+        "basis_coordinates": [
+          -3,
+          3,
+          2
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 5139369559057880,
+          "modulus": 128484238976447,
+          "imbalance_divisor": 128484238976447,
+          "nonmatching_minimum": null,
+          "simple_minimum": 64242119488225,
+          "double_minimum": 8993896728390,
+          "minimum": 8993896728390
+        }
+      },
+      "nonmatching_minimum": null,
+      "simple_minimum": {
+        "height": 15093221733668568,
+        "coefficients": [
+          15093221733668568,
+          -7121273992161379,
+          -4184794940071229
+        ],
+        "basis_coordinates": [
+          -1,
+          2,
+          2
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 3787152801435960,
+          "modulus": 94678820035899,
+          "imbalance_divisor": 31559606678633,
+          "nonmatching_minimum": null,
+          "simple_minimum": 15779803339318,
+          "double_minimum": null,
+          "minimum": 15779803339318
+        }
+      },
+      "double_minimum": {
+        "height": 18759636357427541,
+        "coefficients": [
+          18759636357427541,
+          -6540914582965230,
+          -7079352215404431
+        ],
+        "basis_coordinates": [
+          -3,
+          3,
+          2
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 5139369559057880,
+          "modulus": 128484238976447,
+          "imbalance_divisor": 128484238976447,
+          "nonmatching_minimum": null,
+          "simple_minimum": 64242119488225,
+          "double_minimum": 8993896728390,
+          "minimum": 8993896728390
+        }
+      }
+    },
+    "rows": [
+      {
+        "height": 1900490579439453,
+        "coefficients": [
+          1096110447654234,
+          1446890528507977,
+          -1900490579439453
+        ],
+        "basis_coordinates": [
+          -1,
+          0,
+          0
+        ],
+        "prime": 3,
+        "valuation_above": 2
+      },
+      {
+        "height": 5146278633760391,
+        "coefficients": [
+          5146278633760391,
+          1789651563812909,
+          -4855490526846749
+        ],
+        "basis_coordinates": [
+          -1,
+          -1,
+          1
+        ],
+        "uniform_excluding_prime": 692951621
+      },
+      {
+        "height": 5207202704835759,
+        "coefficients": [
+          718027166857963,
+          5207202704835759,
+          -4707405042424610
+        ],
+        "basis_coordinates": [
+          -2,
+          -1,
+          0
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 5524361914556662,
+        "coefficients": [
+          5524361914556662,
+          -1970660612514873,
+          -2048576063861592
+        ],
+        "basis_coordinates": [
+          0,
+          0,
+          1
+        ],
+        "uniform_excluding_prime": 6911
+      },
+      {
+        "height": 5902445195352933,
+        "coefficients": [
+          5902445195352933,
+          -5730972788842655,
+          758338399123565
+        ],
+        "basis_coordinates": [
+          1,
+          1,
+          1
+        ],
+        "conjugate_excluded": true,
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 6620472362210896,
+        "coefficients": [
+          6620472362210896,
+          -523770084006896,
+          -3949066643301045
+        ],
+        "basis_coordinates": [
+          -1,
+          0,
+          1
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 6654093233343736,
+        "coefficients": [
+          1814137614512197,
+          6654093233343736,
+          -6607895621864063
+        ],
+        "basis_coordinates": [
+          -3,
+          -1,
+          0
+        ],
+        "uniform_excluding_prime": 153671991206141
+      },
+      {
+        "height": 6755981106286202,
+        "coefficients": [
+          6242389081414625,
+          3236542092320886,
+          -6755981106286202
+        ],
+        "basis_coordinates": [
+          -2,
+          -1,
+          1
+        ],
+        "uniform_excluding_prime": 79
+      },
+      {
+        "height": 6998555643007167,
+        "coefficients": [
+          6998555643007167,
+          -4284082260334678,
+          -1142152180315888
+        ],
+        "basis_coordinates": [
+          0,
+          1,
+          1
+        ],
+        "conjugate_excluded": true,
+        "prime": 7,
+        "valuation_above": 1
+      },
+      {
+        "height": 7716582809865130,
+        "coefficients": [
+          7716582809865130,
+          923120444501081,
+          -5849557222740498
+        ],
+        "basis_coordinates": [
+          -2,
+          0,
+          1
+        ],
+        "uniform_excluding_prime": 239
+      },
+      {
+        "height": 8094666090661401,
+        "coefficients": [
+          8094666090661401,
+          -2837191731826701,
+          -3042642759755341
+        ],
+        "basis_coordinates": [
+          -1,
+          1,
+          1
+        ],
+        "uniform_excluding_prime": 329146109
+      },
+      {
+        "height": 8508386201303516,
+        "coefficients": [
+          2910248062166431,
+          8100983761851713,
+          -8508386201303516
+        ],
+        "basis_coordinates": [
+          -4,
+          -1,
+          0
+        ],
+        "uniform_excluding_prime": 773
+      },
+      {
+        "height": 8624753845858609,
+        "coefficients": [
+          3710224300044465,
+          -8624753845858609,
+          4559319558002471
+        ],
+        "basis_coordinates": [
+          3,
+          1,
+          1
+        ],
+        "uniform_excluding_prime": 1321457251
+      },
+      {
+        "height": 8656471685725655,
+        "coefficients": [
+          7338499529068859,
+          4683432620828863,
+          -8656471685725655
+        ],
+        "basis_coordinates": [
+          -3,
+          -1,
+          1
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 8812693257519364,
+        "coefficients": [
+          8812693257519364,
+          2370010973009058,
+          -7750047802179951
+        ],
+        "basis_coordinates": [
+          -3,
+          0,
+          1
+        ],
+        "uniform_excluding_prime": 9835393
+      },
+      {
+        "height": 9190776538315635,
+        "coefficients": [
+          9190776538315635,
+          -1390301203318724,
+          -4943133339194794
+        ],
+        "basis_coordinates": [
+          -2,
+          1,
+          1
+        ],
+        "uniform_excluding_prime": 31
+      },
+      {
+        "height": 9562895569271359,
+        "coefficients": [
+          5864305800618354,
+          6996854268648668,
+          -9562895569271359
+        ],
+        "basis_coordinates": [
+          -3,
+          -2,
+          1
+        ],
+        "uniform_excluding_prime": 773
+      },
+      {
+        "height": 9574530100662819,
+        "coefficients": [
+          9574530100662819,
+          -1627899577209941,
+          -5003576011268888
+        ],
+        "basis_coordinates": [
+          0,
+          -1,
+          2
+        ],
+        "uniform_excluding_prime": 4831
+      },
+      {
+        "height": 9908803705173598,
+        "coefficients": [
+          9908803705173598,
+          3816901501517035,
+          -9650538381619404
+        ],
+        "basis_coordinates": [
+          -4,
+          0,
+          1
+        ],
+        "uniform_excluding_prime": 419
+      },
+      {
+        "height": 9952613381459090,
+        "coefficients": [
+          9952613381459090,
+          -5388211753537723,
+          -2196661548283731
+        ],
+        "basis_coordinates": [
+          1,
+          0,
+          2
+        ],
+        "conjugate_excluded": true
+      },
+      {
+        "height": 10071644374366586,
+        "coefficients": [
+          2614113852390231,
+          -10071644374366586,
+          6459810137441924
+        ],
+        "basis_coordinates": [
+          4,
+          1,
+          1
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": -997720384534431,
+          "modulus": 997720384534431,
+          "imbalance_divisor": 332573461511477,
+          "nonmatching_minimum": null,
+          "simple_minimum": 166286730755740,
+          "double_minimum": null,
+          "minimum": 166286730755740
+        }
+      },
+      {
+        "height": 10286886985969869,
+        "coefficients": [
+          10286886985969869,
+          56589325189253,
+          -6843623918634247
+        ],
+        "basis_coordinates": [
+          -3,
+          1,
+          1
+        ],
+        "uniform_excluding_prime": 29
+      },
+      {
+        "height": 10330696662255361,
+        "coefficients": [
+          10330696662255361,
+          -9148523929865505,
+          610252914701426
+        ],
+        "basis_coordinates": [
+          2,
+          1,
+          2
+        ],
+        "conjugate_excluded": true,
+        "uniform_excluding_prime": 271
+      },
+      {
+        "height": 10408876780742969,
+        "coefficients": [
+          4006358509820665,
+          9547874290359690,
+          -10408876780742969
+        ],
+        "basis_coordinates": [
+          -5,
+          -1,
+          0
+        ],
+        "uniform_excluding_prime": 29
+      },
+      {
+        "height": 10496519593091014,
+        "coefficients": [
+          8050856414375909,
+          6367921523228057,
+          -10496519593091014
+        ],
+        "basis_coordinates": [
+          -6,
+          1,
+          0
+        ],
+        "prime": 7,
+        "valuation_above": 1
+      },
+      {
+        "height": 10556962265165108,
+        "coefficients": [
+          8434609976723093,
+          6130323149336840,
+          -10556962265165108
+        ],
+        "basis_coordinates": [
+          -4,
+          -1,
+          1
+        ],
+        "uniform_excluding_prime": 13
+      },
+      {
+        "height": 10595414458373482,
+        "coefficients": [
+          9234586214601127,
+          -10595414458373482,
+          2510743494140879
+        ],
+        "basis_coordinates": [
+          3,
+          1,
+          2
+        ],
+        "uniform_excluding_prime": 769
+      },
+      {
+        "height": 10670640548317053,
+        "coefficients": [
+          10670640548317053,
+          -181009048701964,
+          -6904066590708341
+        ],
+        "basis_coordinates": [
+          -1,
+          -1,
+          2
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 3585564908906748,
+          "modulus": 896391227226687,
+          "imbalance_divisor": 298797075742229,
+          "nonmatching_minimum": null,
+          "simple_minimum": 149398537871116,
+          "double_minimum": null,
+          "minimum": 149398537871116
+        }
+      },
+      {
+        "height": 11382997433624103,
+        "coefficients": [
+          11382997433624103,
+          1503479853697230,
+          -8744114498073700
+        ],
+        "basis_coordinates": [
+          -4,
+          1,
+          1
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 11426807109909595,
+        "coefficients": [
+          11426807109909595,
+          -7701633401357528,
+          -1290237664738027
+        ],
+        "basis_coordinates": [
+          1,
+          1,
+          2
+        ],
+        "conjugate_excluded": true,
+        "uniform_excluding_prime": 3911
+      },
+      {
+        "height": 11463386148710812,
+        "coefficients": [
+          6960416248272588,
+          8443744797156645,
+          -11463386148710812
+        ],
+        "basis_coordinates": [
+          -4,
+          -2,
+          1
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 3940774896718421,
+          "modulus": 3940774896718421,
+          "imbalance_divisor": 3940774896718421,
+          "nonmatching_minimum": null,
+          "simple_minimum": 1970387448359212,
+          "double_minimum": 1930979699392065,
+          "minimum": 1930979699392065
+        }
+      },
+      {
+        "height": 11518534902874563,
+        "coefficients": [
+          1518003404735997,
+          -11518534902874563,
+          8360300716881377
+        ],
+        "basis_coordinates": [
+          5,
+          1,
+          1
+        ],
+        "uniform_excluding_prime": 157
+      },
+      {
+        "height": 11551028961058857,
+        "coefficients": [
+          11004914152827832,
+          5263792030025012,
+          -11551028961058857
+        ],
+        "basis_coordinates": [
+          -5,
+          0,
+          1
+        ],
+        "uniform_excluding_prime": 211
+      },
+      {
+        "height": 11611471633132951,
+        "coefficients": [
+          11388667715175016,
+          5026193656133795,
+          -11611471633132951
+        ],
+        "basis_coordinates": [
+          -3,
+          -2,
+          2
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 4803389738175860,
+          "modulus": 240169486908793,
+          "imbalance_divisor": 240169486908793,
+          "nonmatching_minimum": null,
+          "simple_minimum": 120084743454398,
+          "double_minimum": 127289828061699,
+          "minimum": 120084743454398
+        }
+      },
+      {
+        "height": 11766750995971287,
+        "coefficients": [
+          11766750995971287,
+          1265881479806013,
+          -8804557170147794
+        ],
+        "basis_coordinates": [
+          -2,
+          -1,
+          2
+        ],
+        "uniform_excluding_prime": 31
+      },
+      {
+        "height": 11861295938179495,
+        "coefficients": [
+          2532164781370160,
+          11861295938179495,
+          -11315300664288673
+        ],
+        "basis_coordinates": [
+          -5,
+          -2,
+          0
+        ],
+        "uniform_excluding_prime": 13
+      },
+      {
+        "height": 12144834276767558,
+        "coefficients": [
+          12144834276767558,
+          -2494430696521769,
+          -5997642707162637
+        ],
+        "basis_coordinates": [
+          -1,
+          0,
+          2
+        ],
+        "uniform_excluding_prime": 5003
+      },
+      {
+        "height": 12309367360182422,
+        "coefficients": [
+          5102468957474899,
+          10994764818867667,
+          -12309367360182422
+        ],
+        "basis_coordinates": [
+          -6,
+          -1,
+          0
+        ],
+        "uniform_excluding_prime": 2027
+      },
+      {
+        "height": 12369810032256516,
+        "coefficients": [
+          5486222519822083,
+          10757166444976450,
+          -12369810032256516
+        ],
+        "basis_coordinates": [
+          -4,
+          -3,
+          1
+        ],
+        "uniform_excluding_prime": 2399
+      },
+      {
+        "height": 12385066022186391,
+        "coefficients": [
+          4088307580840736,
+          -12385066022186391,
+          7366234020987628
+        ],
+        "basis_coordinates": [
+          4,
+          2,
+          1
+        ],
+        "uniform_excluding_prime": 113
+      },
+      {
+        "height": 12397010172530467,
+        "coefficients": [
+          9146966862030143,
+          7814812051736034,
+          -12397010172530467
+        ],
+        "basis_coordinates": [
+          -7,
+          1,
+          0
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 4564768741235710,
+          "modulus": 456476874123571,
+          "imbalance_divisor": 456476874123571,
+          "nonmatching_minimum": null,
+          "simple_minimum": 228238437061787,
+          "double_minimum": 1364865853629516,
+          "minimum": 228238437061787
+        }
+      },
+      {
+        "height": 12457452844604561,
+        "coefficients": [
+          9530720424377327,
+          7577213677844817,
+          -12457452844604561
+        ],
+        "basis_coordinates": [
+          -5,
+          -1,
+          1
+        ],
+        "uniform_excluding_prime": 631
+      },
+      {
+        "height": 12479107881278337,
+        "coefficients": [
+          12479107881278337,
+          2950370382205207,
+          -10644605077513153
+        ],
+        "basis_coordinates": [
+          -5,
+          1,
+          1
+        ],
+        "uniform_excluding_prime": 1493
+      },
+      {
+        "height": 12522917557563829,
+        "coefficients": [
+          12522917557563829,
+          -6254742872849551,
+          -3190728244177480
+        ],
+        "basis_coordinates": [
+          0,
+          1,
+          2
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 12862861443625521,
+        "coefficients": [
+          12862861443625521,
+          2712772008313990,
+          -10705047749587247
+        ],
+        "basis_coordinates": [
+          -3,
+          -1,
+          2
+        ],
+        "uniform_excluding_prime": 5503
+      },
+      {
+        "height": 12901000838360100,
+        "coefficients": [
+          12901000838360100,
+          -10015055049177333,
+          -383813781192323
+        ],
+        "basis_coordinates": [
+          1,
+          2,
+          2
+        ],
+        "conjugate_excluded": true
+      },
+      {
+        "height": 12965425431382540,
+        "coefficients": [
+          421892957081763,
+          -12965425431382540,
+          10260791296320830
+        ],
+        "basis_coordinates": [
+          6,
+          1,
+          1
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 13363876728150265,
+        "coefficients": [
+          8056526695926822,
+          9890635325664622,
+          -13363876728150265
+        ],
+        "basis_coordinates": [
+          -5,
+          -2,
+          1
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 13451519540498310,
+        "coefficients": [
+          12101024600482066,
+          6710682558532989,
+          -13451519540498310
+        ],
+        "basis_coordinates": [
+          -6,
+          0,
+          1
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 13545784840578689,
+        "coefficients": [
+          3244521666677210,
+          13545784840578689,
+          -13155348571654032
+        ],
+        "basis_coordinates": [
+          -8,
+          0,
+          -1
+        ],
+        "uniform_excluding_prime": 179
+      },
+      {
+        "height": 13575218328932571,
+        "coefficients": [
+          13575218328932571,
+          4397260910713184,
+          -12545095656952606
+        ],
+        "basis_coordinates": [
+          -6,
+          1,
+          1
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 5427383582693149,
+          "modulus": 5427383582693149,
+          "imbalance_divisor": 5427383582693149,
+          "nonmatching_minimum": null,
+          "simple_minimum": 2713691791346576,
+          "double_minimum": 11994517717751898,
+          "minimum": 2713691791346576
+        }
+      },
+      {
+        "height": 13619028005218063,
+        "coefficients": [
+          13619028005218063,
+          -4807852344341574,
+          -5091218823616933
+        ],
+        "basis_coordinates": [
+          -1,
+          1,
+          2
+        ],
+        "uniform_excluding_prime": 67
+      },
+      {
+        "height": 13831956550694368,
+        "coefficients": [
+          2992197133186502,
+          -13831956550694368,
+          9266724600427081
+        ],
+        "basis_coordinates": [
+          5,
+          2,
+          1
+        ],
+        "uniform_excluding_prime": 131
+      },
+      {
+        "height": 13953301609728842,
+        "coefficients": [
+          13953301609728842,
+          636948734385402,
+          -9738181193967449
+        ],
+        "basis_coordinates": [
+          -5,
+          2,
+          1
+        ],
+        "uniform_excluding_prime": 109
+      },
+      {
+        "height": 13958971891279755,
+        "coefficients": [
+          13958971891279755,
+          4159662536821967,
+          -12605538329026700
+        ],
+        "basis_coordinates": [
+          -4,
+          -1,
+          2
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 14012965599396332,
+        "coefficients": [
+          13662837681503555,
+          -14012965599396332,
+          2362658009718740
+        ],
+        "basis_coordinates": [
+          4,
+          1,
+          3
+        ],
+        "conjugate_excluded": true,
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 14174717585999300,
+        "coefficients": [
+          1057971052919655,
+          14174717585999300,
+          -12221724547834377
+        ],
+        "basis_coordinates": [
+          -5,
+          -3,
+          0
+        ],
+        "uniform_excluding_prime": 127
+      },
+      {
+        "height": 14209857939621875,
+        "coefficients": [
+          6198579405129133,
+          12441655347375644,
+          -14209857939621875
+        ],
+        "basis_coordinates": [
+          -7,
+          -1,
+          0
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 14270300611695969,
+        "coefficients": [
+          6582332967476317,
+          12204056973484427,
+          -14270300611695969
+        ],
+        "basis_coordinates": [
+          -5,
+          -3,
+          1
+        ],
+        "uniform_excluding_prime": 179
+      },
+      {
+        "height": 14297500751969920,
+        "coefficients": [
+          10243077309684377,
+          9261702580244011,
+          -14297500751969920
+        ],
+        "basis_coordinates": [
+          -8,
+          1,
+          0
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 14337055172076026,
+        "coefficients": [
+          14337055172076026,
+          399350360494185,
+          -9798623866041543
+        ],
+        "basis_coordinates": [
+          -3,
+          0,
+          2
+        ],
+        "uniform_excluding_prime": 13
+      },
+      {
+        "height": 14357943424044014,
+        "coefficients": [
+          10626830872031561,
+          9024104206352794,
+          -14357943424044014
+        ],
+        "basis_coordinates": [
+          -6,
+          -1,
+          1
+        ],
+        "uniform_excluding_prime": 113
+      },
+      {
+        "height": 14380864848361518,
+        "coefficients": [
+          14380864848361518,
+          -8805762894560573,
+          -2344747032705870
+        ],
+        "basis_coordinates": [
+          2,
+          0,
+          3
+        ],
+        "conjugate_excluded": true,
+        "prime": 3,
+        "valuation_above": 2
+      },
+      {
+        "height": 14412315959890517,
+        "coefficients": [
+          674217490572471,
+          14412315959890517,
+          -12161281875760283
+        ],
+        "basis_coordinates": [
+          -7,
+          -1,
+          -1
+        ],
+        "uniform_excluding_prime": 8641
+      },
+      {
+        "height": 14418386096118108,
+        "coefficients": [
+          11010584434378745,
+          8786505832461577,
+          -14418386096118108
+        ],
+        "basis_coordinates": [
+          -4,
+          -3,
+          2
+        ],
+        "uniform_excluding_prime": 13
+      },
+      {
+        "height": 14671328776586805,
+        "coefficients": [
+          14671328776586805,
+          5844151439221161,
+          -14445586236392059
+        ],
+        "basis_coordinates": [
+          -7,
+          1,
+          1
+        ],
+        "uniform_excluding_prime": 2339
+      },
+      {
+        "height": 14715138452872297,
+        "coefficients": [
+          14715138452872297,
+          -3360961815833597,
+          -6991709403056386
+        ],
+        "basis_coordinates": [
+          -2,
+          1,
+          2
+        ],
+        "uniform_excluding_prime": 113
+      },
+      {
+        "height": 14720808734423210,
+        "coefficients": [
+          14720808734423210,
+          161751986602968,
+          -9859066538115637
+        ],
+        "basis_coordinates": [
+          -1,
+          -2,
+          3
+        ],
+        "uniform_excluding_prime": 307
+      },
+      {
+        "height": 14758948129157789,
+        "coefficients": [
+          14758948129157789,
+          -12566075070888355,
+          462167430279287
+        ],
+        "basis_coordinates": [
+          3,
+          1,
+          3
+        ],
+        "conjugate_excluded": true
+      },
+      {
+        "height": 15049412057383076,
+        "coefficients": [
+          15049412057383076,
+          2083839262893379,
+          -11638671773406902
+        ],
+        "basis_coordinates": [
+          -6,
+          2,
+          1
+        ],
+        "prime": 7,
+        "valuation_above": 1
+      },
+      {
+        "height": 15055082338933989,
+        "coefficients": [
+          15055082338933989,
+          5606553065329944,
+          -14506028908466153
+        ],
+        "basis_coordinates": [
+          -5,
+          -1,
+          2
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 6155606495797780,
+          "modulus": 307780324789889,
+          "imbalance_divisor": 307780324789889,
+          "nonmatching_minimum": null,
+          "simple_minimum": 153890162394946,
+          "double_minimum": 187745998121871,
+          "minimum": 153890162394946
+        }
+      },
+      {
+        "height": 15055839151093485,
+        "coefficients": [
+          4340632114331444,
+          14992675369086666,
+          -15055839151093485
+        ],
+        "basis_coordinates": [
+          -9,
+          0,
+          -1
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 15093221733668568,
+        "coefficients": [
+          15093221733668568,
+          -7121273992161379,
+          -4184794940071229
+        ],
+        "basis_coordinates": [
+          -1,
+          2,
+          2
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 3787152801435960,
+          "modulus": 94678820035899,
+          "imbalance_divisor": 31559606678633,
+          "nonmatching_minimum": null,
+          "simple_minimum": 15779803339318,
+          "double_minimum": null,
+          "minimum": 15779803339318
+        }
+      },
+      {
+        "height": 15098892015219481,
+        "coefficients": [
+          15098892015219481,
+          -3598560189724814,
+          -7052152075130480
+        ],
+        "basis_coordinates": [
+          0,
+          -1,
+          3
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 15116281823167579,
+        "coefficients": [
+          4724385676678628,
+          14755076995195449,
+          -15116281823167579
+        ],
+        "basis_coordinates": [
+          -7,
+          -2,
+          0
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 4363180848706498,
+          "modulus": 2181590424353249,
+          "imbalance_divisor": 2181590424353249,
+          "nonmatching_minimum": null,
+          "simple_minimum": 1090795212176626,
+          "double_minimum": 2639724413467470,
+          "minimum": 1090795212176626
+        }
+      },
+      {
+        "height": 15264367307589718,
+        "coefficients": [
+          9152637143581056,
+          11337525854172599,
+          -15264367307589718
+        ],
+        "basis_coordinates": [
+          -6,
+          -2,
+          1
+        ],
+        "uniform_excluding_prime": 3119
+      },
+      {
+        "height": 15278847079202345,
+        "coefficients": [
+          1896086685532268,
+          -15278847079202345,
+          11167215179866534
+        ],
+        "basis_coordinates": [
+          6,
+          2,
+          1
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": -2215545213803543,
+          "modulus": 2215545213803543,
+          "imbalance_divisor": 2215545213803543,
+          "nonmatching_minimum": null,
+          "simple_minimum": 1107772606901773,
+          "double_minimum": 2282011570217688,
+          "minimum": 1107772606901773
+        }
+      },
+      {
+        "height": 15352010119937763,
+        "coefficients": [
+          13197135048136300,
+          8157573087040966,
+          -15352010119937763
+        ],
+        "basis_coordinates": [
+          -7,
+          0,
+          1
+        ],
+        "uniform_excluding_prime": 1327
+      },
+      {
+        "height": 15412452792011857,
+        "coefficients": [
+          13580888610483484,
+          7919974713149749,
+          -15412452792011857
+        ],
+        "basis_coordinates": [
+          -5,
+          -2,
+          2
+        ],
+        "uniform_excluding_prime": 3259
+      },
+      {
+        "height": 15476975296015752,
+        "coefficients": [
+          15476975296015752,
+          -7358872366052596,
+          -4245237612145323
+        ],
+        "basis_coordinates": [
+          1,
+          0,
+          3
+        ],
+        "prime": 3,
+        "valuation_above": 2
+      },
+      {
+        "height": 15802617163209241,
+        "coefficients": [
+          8516559047743164,
+          -15802617163209241,
+          7218148536565489
+        ],
+        "basis_coordinates": [
+          5,
+          2,
+          2
+        ],
+        "uniform_excluding_prime": 3457
+      },
+      {
+        "height": 15811248900526531,
+        "coefficients": [
+          15811248900526531,
+          -1914071287325620,
+          -8892199982495839
+        ],
+        "basis_coordinates": [
+          -3,
+          1,
+          2
+        ],
+        "uniform_excluding_prime": 839
+      },
+      {
+        "height": 15816919182077444,
+        "coefficients": [
+          15816919182077444,
+          1608642515110945,
+          -11759557117555090
+        ],
+        "basis_coordinates": [
+          -2,
+          -2,
+          3
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 15855058576812023,
+        "coefficients": [
+          15855058576812023,
+          -11119184542380378,
+          -1438323149160166
+        ],
+        "basis_coordinates": [
+          2,
+          1,
+          3
+        ],
+        "conjugate_excluded": true,
+        "uniform_excluding_prime": 431
+      },
+      {
+        "height": 15859206488398494,
+        "coefficients": [
+          1770327938226705,
+          15859206488398494,
+          -14061772455199736
+        ],
+        "basis_coordinates": [
+          -8,
+          -1,
+          -1
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 3567761971425463,
+          "modulus": 3567761971425463,
+          "imbalance_divisor": 3567761971425463,
+          "nonmatching_minimum": null,
+          "simple_minimum": 1783880985712733,
+          "double_minimum": 2961242436283173,
+          "minimum": 1783880985712733
+        }
+      },
+      {
+        "height": 16110348519061328,
+        "coefficients": [
+          7294689852783367,
+          13888545875883621,
+          -16110348519061328
+        ],
+        "basis_coordinates": [
+          -8,
+          -1,
+          0
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 5072887209605660,
+          "modulus": 253644360480283,
+          "imbalance_divisor": 253644360480283,
+          "nonmatching_minimum": null,
+          "simple_minimum": 126822180240143,
+          "double_minimum": 667084668063183,
+          "minimum": 126822180240143
+        }
+      },
+      {
+        "height": 16145522505037310,
+        "coefficients": [
+          16145522505037310,
+          3530729791401356,
+          -13539162352846355
+        ],
+        "basis_coordinates": [
+          -7,
+          2,
+          1
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 16170791191135422,
+        "coefficients": [
+          7678443415130551,
+          13650947501992404,
+          -16170791191135422
+        ],
+        "basis_coordinates": [
+          -6,
+          -3,
+          1
+        ],
+        "uniform_excluding_prime": 5419
+      },
+      {
+        "height": 16195002462873715,
+        "coefficients": [
+          16195002462873715,
+          -2151669661216837,
+          -8952642654569933
+        ],
+        "basis_coordinates": [
+          -1,
+          -1,
+          3
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 5090690147086945,
+          "modulus": 1018138029417389,
+          "imbalance_divisor": 1018138029417389,
+          "nonmatching_minimum": null,
+          "simple_minimum": 509069014708696,
+          "double_minimum": 621064197944646,
+          "minimum": 509069014708696
+        }
+      },
+      {
+        "height": 16197991331409373,
+        "coefficients": [
+          11339187757338611,
+          10708593108751988,
+          -16197991331409373
+        ],
+        "basis_coordinates": [
+          -9,
+          1,
+          0
+        ],
+        "uniform_excluding_prime": 151
+      },
+      {
+        "height": 16233141857608294,
+        "coefficients": [
+          16233141857608294,
+          -14879496718708160,
+          1368591313824991
+        ],
+        "basis_coordinates": [
+          3,
+          2,
+          3
+        ],
+        "conjugate_excluded": true,
+        "uniform_excluding_prime": 79
+      },
+      {
+        "height": 16258434003483467,
+        "coefficients": [
+          11722941319685795,
+          10470994734860771,
+          -16258434003483467
+        ],
+        "basis_coordinates": [
+          -7,
+          -1,
+          1
+        ],
+        "uniform_excluding_prime": 71
+      },
+      {
+        "height": 16318876675557561,
+        "coefficients": [
+          12106694882032979,
+          10233396360969554,
+          -16318876675557561
+        ],
+        "basis_coordinates": [
+          -5,
+          -3,
+          2
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 6021214567444972,
+          "modulus": 1505303641861243,
+          "imbalance_divisor": 1505303641861243,
+          "nonmatching_minimum": null,
+          "simple_minimum": 752651820930623,
+          "double_minimum": 3055766392978362,
+          "minimum": 752651820930623
+        }
+      },
+      {
+        "height": 16326387247216137,
+        "coefficients": [
+          15137031409954060,
+          -16326387247216137,
+          3269081893264444
+        ],
+        "basis_coordinates": [
+          4,
+          2,
+          3
+        ],
+        "conjugate_excluded": true
+      },
+      {
+        "height": 16346076815831512,
+        "coefficients": [
+          15767439224241039,
+          7291041967729138,
+          -16346076815831512
+        ],
+        "basis_coordinates": [
+          -8,
+          1,
+          1
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 6712404376138665,
+          "modulus": 1342480875227733,
+          "imbalance_divisor": 447493625075911,
+          "nonmatching_minimum": null,
+          "simple_minimum": 223746812537957,
+          "double_minimum": null,
+          "minimum": 223746812537957
+        }
+      },
+      {
+        "height": 16406519487905606,
+        "coefficients": [
+          16151192786588223,
+          7053443593837921,
+          -16406519487905606
+        ],
+        "basis_coordinates": [
+          -6,
+          -1,
+          2
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 6798116892520538,
+          "modulus": 3399058446260269,
+          "imbalance_divisor": 3399058446260269,
+          "nonmatching_minimum": null,
+          "simple_minimum": 1699529223130136,
+          "double_minimum": 1393613962966749,
+          "minimum": 1393613962966749
+        }
+      },
+      {
+        "height": 16529276067384494,
+        "coefficients": [
+          16529276067384494,
+          3293131417510139,
+          -13599605024920449
+        ],
+        "basis_coordinates": [
+          -5,
+          0,
+          2
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 6222802459974184,
+          "modulus": 777850307496773,
+          "imbalance_divisor": 777850307496773,
+          "nonmatching_minimum": null,
+          "simple_minimum": 388925153748388,
+          "double_minimum": 567830724472683,
+          "minimum": 388925153748388
+        }
+      },
+      {
+        "height": 16534946348935407,
+        "coefficients": [
+          16534946348935407,
+          6815845219946704,
+          -16466962159979700
+        ],
+        "basis_coordinates": [
+          -4,
+          -3,
+          3
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 16725737607710322,
+        "coefficients": [
+          799976237878034,
+          -16725737607710322,
+          13067705759305987
+        ],
+        "basis_coordinates": [
+          7,
+          2,
+          1
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": -2858055610526301,
+          "modulus": 2858055610526301,
+          "imbalance_divisor": 952685203508767,
+          "nonmatching_minimum": null,
+          "simple_minimum": 476342601754385,
+          "double_minimum": null,
+          "minimum": 476342601754385
+        }
+      },
+      {
+        "height": 16907359348180765,
+        "coefficients": [
+          16907359348180765,
+          -467180758817643,
+          -10792690561935292
+        ],
+        "basis_coordinates": [
+          -4,
+          1,
+          2
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 5647488027427830,
+          "modulus": 564748802742783,
+          "imbalance_divisor": 188249600914261,
+          "nonmatching_minimum": null,
+          "simple_minimum": 94124800457132,
+          "double_minimum": null,
+          "minimum": 94124800457132
+        }
+      },
+      {
+        "height": 16913029629731678,
+        "coefficients": [
+          16913029629731678,
+          3055533043618922,
+          -13660047696994543
+        ],
+        "basis_coordinates": [
+          -3,
+          -2,
+          3
+        ],
+        "uniform_excluding_prime": 13
+      },
+      {
+        "height": 16951169024466257,
+        "coefficients": [
+          16951169024466257,
+          -9672294013872401,
+          -3338813728599619
+        ],
+        "basis_coordinates": [
+          1,
+          1,
+          3
+        ],
+        "conjugate_excluded": true,
+        "uniform_excluding_prime": 5639
+      },
+      {
+        "height": 16956329730532938,
+        "coefficients": [
+          5436742561985678,
+          16439565897594643,
+          -16956329730532938
+        ],
+        "basis_coordinates": [
+          -10,
+          0,
+          -1
+        ],
+        "uniform_excluding_prime": 881
+      },
+      {
+        "height": 17068498643015254,
+        "coefficients": [
+          3250191948228123,
+          17068498643015254,
+          -16022705706713283
+        ],
+        "basis_coordinates": [
+          -7,
+          -3,
+          0
+        ],
+        "uniform_excluding_prime": 307
+      },
+      {
+        "height": 17077215074681126,
+        "coefficients": [
+          6204249686680046,
+          15964369149812209,
+          -17077215074681126
+        ],
+        "basis_coordinates": [
+          -6,
+          -4,
+          1
+        ],
+        "uniform_excluding_prime": 229
+      },
+      {
+        "height": 17164857887029171,
+        "coefficients": [
+          10248747591235290,
+          12784416382680576,
+          -17164857887029171
+        ],
+        "basis_coordinates": [
+          -7,
+          -2,
+          1
+        ],
+        "uniform_excluding_prime": 457
+      },
+      {
+        "height": 17225300559103265,
+        "coefficients": [
+          10632501153582474,
+          12546818008789359,
+          -17225300559103265
+        ],
+        "basis_coordinates": [
+          -5,
+          -4,
+          2
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 17241632952691544,
+        "coefficients": [
+          17241632952691544,
+          4977620319909333,
+          -15439652932285808
+        ],
+        "basis_coordinates": [
+          -8,
+          2,
+          1
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 6779600340315069,
+          "modulus": 6779600340315069,
+          "imbalance_divisor": 2259866780105023,
+          "nonmatching_minimum": null,
+          "simple_minimum": 1129933390052513,
+          "double_minimum": null,
+          "minimum": 1129933390052513
+        }
+      },
+      {
+        "height": 17252500699377216,
+        "coefficients": [
+          14293245495790534,
+          9604463615548943,
+          -17252500699377216
+        ],
+        "basis_coordinates": [
+          -8,
+          0,
+          1
+        ],
+        "uniform_excluding_prime": 13
+      },
+      {
+        "height": 17285442628977036,
+        "coefficients": [
+          17285442628977036,
+          -4227492935145425,
+          -7985776098950135
+        ],
+        "basis_coordinates": [
+          -3,
+          2,
+          2
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 17291112910527949,
+        "coefficients": [
+          17291112910527949,
+          -704779132708860,
+          -10853133234009386
+        ],
+        "basis_coordinates": [
+          -2,
+          -1,
+          3
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 5733200543809703,
+          "modulus": 5733200543809703,
+          "imbalance_divisor": 5733200543809703,
+          "nonmatching_minimum": null,
+          "simple_minimum": 2866600271904853,
+          "double_minimum": 2465276233838211,
+          "minimum": 2465276233838211
+        }
+      },
+      {
+        "height": 17306097016906471,
+        "coefficients": [
+          2866438385880939,
+          17306097016906471,
+          -15962263034639189
+        ],
+        "basis_coordinates": [
+          -9,
+          -1,
+          -1
+        ],
+        "uniform_excluding_prime": 773
+      },
+      {
+        "height": 17329252305262528,
+        "coefficients": [
+          17329252305262528,
+          -13432606190200183,
+          -531899265614462
+        ],
+        "basis_coordinates": [
+          2,
+          2,
+          3
+        ],
+        "conjugate_excluded": true
+      },
+      {
+        "height": 17373386043525404,
+        "coefficients": [
+          15060752620484902,
+          9129266867766509,
+          -17373386043525404
+        ],
+        "basis_coordinates": [
+          -4,
+          -4,
+          3
+        ],
+        "uniform_excluding_prime": 157
+      },
+      {
+        "height": 17592268727022150,
+        "coefficients": [
+          3370280413982773,
+          -17592268727022150,
+          12073639063412238
+        ],
+        "basis_coordinates": [
+          6,
+          3,
+          1
+        ],
+        "uniform_excluding_prime": 13
+      },
+      {
+        "height": 17669196191324220,
+        "coefficients": [
+          17669196191324220,
+          -4465091309036642,
+          -8046218771024229
+        ],
+        "basis_coordinates": [
+          -1,
+          0,
+          3
+        ],
+        "prime": 3,
+        "valuation_above": 2
+      },
+      {
+        "height": 17773277775724114,
+        "coefficients": [
+          14040920962299826,
+          -17773277775724114,
+          5169572472703897
+        ],
+        "basis_coordinates": [
+          5,
+          2,
+          3
+        ],
+        "uniform_excluding_prime": 31
+      },
+      {
+        "height": 18003469795834999,
+        "coefficients": [
+          18003469795834999,
+          979709769690334,
+          -12693181141374745
+        ],
+        "basis_coordinates": [
+          -5,
+          1,
+          2
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 18009140077385912,
+        "coefficients": [
+          18009140077385912,
+          4502423572126899,
+          -15560538276433996
+        ],
+        "basis_coordinates": [
+          -4,
+          -2,
+          3
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 6951025373078815,
+          "modulus": 1390205074615763,
+          "imbalance_divisor": 1390205074615763,
+          "nonmatching_minimum": null,
+          "simple_minimum": 695102537307883,
+          "double_minimum": 3934280361162648,
+          "minimum": 695102537307883
+        }
+      },
+      {
+        "height": 18010839098500781,
+        "coefficients": [
+          8390800300437601,
+          15335436404391598,
+          -18010839098500781
+        ],
+        "basis_coordinates": [
+          -9,
+          -1,
+          0
+        ],
+        "uniform_excluding_prime": 13
+      },
+      {
+        "height": 18047279472120491,
+        "coefficients": [
+          18047279472120491,
+          -8225403485364424,
+          -5239304308039072
+        ],
+        "basis_coordinates": [
+          0,
+          1,
+          3
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 4582571678716995,
+          "modulus": 916514335743399,
+          "imbalance_divisor": 305504778581133,
+          "nonmatching_minimum": null,
+          "simple_minimum": 152752389290568,
+          "double_minimum": null,
+          "minimum": 152752389290568
+        }
+      },
+      {
+        "height": 18071281770574875,
+        "coefficients": [
+          8774553862784785,
+          15097838030500381,
+          -18071281770574875
+        ],
+        "basis_coordinates": [
+          -7,
+          -3,
+          1
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 18098481910848826,
+        "coefficients": [
+          12435298204992845,
+          12155483637259965,
+          -18098481910848826
+        ],
+        "basis_coordinates": [
+          -10,
+          1,
+          0
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 6492299931403984,
+          "modulus": 405768745712749,
+          "imbalance_divisor": 405768745712749,
+          "nonmatching_minimum": null,
+          "simple_minimum": 202884372856376,
+          "double_minimum": 896748928025214,
+          "minimum": 202884372856376
+        }
+      },
+      {
+        "height": 18158924582922920,
+        "coefficients": [
+          12819051767340029,
+          11917885263368748,
+          -18158924582922920
+        ],
+        "basis_coordinates": [
+          -8,
+          -1,
+          1
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 18172628136218299,
+        "coefficients": [
+          296134209776200,
+          18172628136218299,
+          -14968196338745440
+        ],
+        "basis_coordinates": [
+          -8,
+          -2,
+          -1
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 18219367254997014,
+        "coefficients": [
+          13202805329687213,
+          11680286889477531,
+          -18219367254997014
+        ],
+        "basis_coordinates": [
+          -6,
+          -3,
+          2
+        ],
+        "uniform_excluding_prime": 1427
+      },
+      {
+        "height": 18246567395270965,
+        "coefficients": [
+          16863549671895273,
+          8737932496237115,
+          -18246567395270965
+        ],
+        "basis_coordinates": [
+          -9,
+          1,
+          1
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 18307010067345059,
+        "coefficients": [
+          17247303234242457,
+          8500334122345898,
+          -18307010067345059
+        ],
+        "basis_coordinates": [
+          -7,
+          -1,
+          2
+        ],
+        "uniform_excluding_prime": 607
+      },
+      {
+        "height": 18337743400345778,
+        "coefficients": [
+          18337743400345778,
+          6424510848417310,
+          -17340143511725261
+        ],
+        "basis_coordinates": [
+          -9,
+          2,
+          1
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 7422110737037827,
+          "modulus": 7422110737037827,
+          "imbalance_divisor": 7422110737037827,
+          "nonmatching_minimum": null,
+          "simple_minimum": 3711055368518915,
+          "double_minimum": 16848191373075906,
+          "minimum": 3711055368518915
+        }
+      },
+      {
+        "height": 18367452739419153,
+        "coefficients": [
+          17631056796589641,
+          8262735748454681,
+          -18367452739419153
+        ],
+        "basis_coordinates": [
+          -5,
+          -3,
+          3
+        ],
+        "uniform_excluding_prime": 151
+      },
+      {
+        "height": 18387223358182183,
+        "coefficients": [
+          18387223358182183,
+          742111395799117,
+          -12753623813448839
+        ],
+        "basis_coordinates": [
+          -3,
+          -1,
+          3
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 6375710940532461,
+          "modulus": 6375710940532461,
+          "imbalance_divisor": 2125236980177487,
+          "nonmatching_minimum": null,
+          "simple_minimum": 1062618490088745,
+          "double_minimum": null,
+          "minimum": 1062618490088745
+        }
+      },
+      {
+        "height": 18425362752916762,
+        "coefficients": [
+          18425362752916762,
+          -11985715661692206,
+          -2432389845053915
+        ],
+        "basis_coordinates": [
+          1,
+          2,
+          3
+        ],
+        "conjugate_excluded": true,
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 18515389171523231,
+        "coefficients": [
+          4346302395882357,
+          18515389171523231,
+          -17923196286152736
+        ],
+        "basis_coordinates": [
+          -8,
+          -3,
+          0
+        ],
+        "uniform_excluding_prime": 1667
+      },
+      {
+        "height": 18639808895035942,
+        "coefficients": [
+          16611225138404565,
+          -18639808895035942,
+          4175505776810148
+        ],
+        "basis_coordinates": [
+          4,
+          3,
+          3
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 2146922020178771,
+          "modulus": 2146922020178771,
+          "imbalance_divisor": 2146922020178771,
+          "nonmatching_minimum": null,
+          "simple_minimum": 1073461010089387,
+          "double_minimum": 4272374820155793,
+          "minimum": 1073461010089387
+        }
+      },
+      {
+        "height": 18696398220225195,
+        "coefficients": [
+          6324338152434696,
+          -18696398220225195,
+          11019129695444395
+        ],
+        "basis_coordinates": [
+          7,
+          2,
+          2
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 18721496962692962,
+        "coefficients": [
+          18721496962692962,
+          6186912474526093,
+          -17400586183799355
+        ],
+        "basis_coordinates": [
+          -7,
+          0,
+          2
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 18752987545414448,
+        "coefficients": [
+          3962548833535173,
+          18752987545414448,
+          -17862753614078642
+        ],
+        "basis_coordinates": [
+          -10,
+          -1,
+          -1
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 4852782764870979,
+          "modulus": 4852782764870979,
+          "imbalance_divisor": 1617594254956993,
+          "nonmatching_minimum": null,
+          "simple_minimum": 808797127478498,
+          "double_minimum": null,
+          "minimum": 808797127478498
+        }
+      },
+      {
+        "height": 18759636357427541,
+        "coefficients": [
+          18759636357427541,
+          -6540914582965230,
+          -7079352215404431
+        ],
+        "basis_coordinates": [
+          -3,
+          3,
+          2
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 5139369559057880,
+          "modulus": 128484238976447,
+          "imbalance_divisor": 128484238976447,
+          "nonmatching_minimum": null,
+          "simple_minimum": 64242119488225,
+          "double_minimum": 8993896728390,
+          "minimum": 8993896728390
+        }
+      },
+      {
+        "height": 18765306638978454,
+        "coefficients": [
+          18765306638978454,
+          -3018200780528665,
+          -9946709350463682
+        ],
+        "basis_coordinates": [
+          -2,
+          0,
+          3
+        ],
+        "prime": 3,
+        "valuation_above": 2
+      },
+      {
+        "height": 18803446033713033,
+        "coefficients": [
+          18803446033713033,
+          -15746027838019988,
+          374524617931242
+        ],
+        "basis_coordinates": [
+          2,
+          3,
+          3
+        ],
+        "conjugate_excluded": true,
+        "uniform_excluding_prime": 113
+      },
+      {
+        "height": 18809116315263946,
+        "coefficients": [
+          18809116315263946,
+          -12223314035583423,
+          -2492832517128009
+        ],
+        "basis_coordinates": [
+          3,
+          0,
+          4
+        ],
+        "conjugate_excluded": true,
+        "uniform_excluding_prime": 131
+      },
+      {
+        "height": 18856820309972391,
+        "coefficients": [
+          6532853009639912,
+          17886456426102620,
+          -18856820309972391
+        ],
+        "basis_coordinates": [
+          -11,
+          0,
+          -1
+        ],
+        "uniform_excluding_prime": 1801
+      },
+      {
+        "height": 18917262982046485,
+        "coefficients": [
+          6916606571987096,
+          17648858052211403,
+          -18917262982046485
+        ],
+        "basis_coordinates": [
+          -9,
+          -2,
+          0
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 18977705654120579,
+        "coefficients": [
+          7300360134334280,
+          17411259678320186,
+          -18977705654120579
+        ],
+        "basis_coordinates": [
+          -7,
+          -4,
+          1
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 5733914158533887,
+          "modulus": 5733914158533887,
+          "imbalance_divisor": 5733914158533887,
+          "nonmatching_minimum": null,
+          "simple_minimum": 2866957079266945,
+          "double_minimum": 3841722486217743,
+          "minimum": 2866957079266945
+        }
+      },
+      {
+        "height": 19039159255530127,
+        "coefficients": [
+          2274169966328539,
+          -19039159255530127,
+          13974129642851691
+        ],
+        "basis_coordinates": [
+          7,
+          3,
+          1
+        ],
+        "uniform_excluding_prime": 29
+      },
+      {
+        "height": 19065348466468624,
+        "coefficients": [
+          11344858038889524,
+          14231306911188553,
+          -19065348466468624
+        ],
+        "basis_coordinates": [
+          -8,
+          -2,
+          1
+        ],
+        "uniform_excluding_prime": 2521
+      },
+      {
+        "height": 19099580243489233,
+        "coefficients": [
+          19099580243489233,
+          2426600298198311,
+          -14593671720814198
+        ],
+        "basis_coordinates": [
+          -6,
+          1,
+          2
+        ],
+        "uniform_excluding_prime": 9419
+      },
+      {
+        "height": 19105250525040146,
+        "coefficients": [
+          19105250525040146,
+          5949314100634876,
+          -17461028855873449
+        ],
+        "basis_coordinates": [
+          -5,
+          -2,
+          3
+        ],
+        "uniform_excluding_prime": 29
+      },
+      {
+        "height": 19143389919774725,
+        "coefficients": [
+          19143389919774725,
+          -6778512956856447,
+          -7139794887478525
+        ],
+        "basis_coordinates": [
+          -1,
+          1,
+          3
+        ],
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 19152991278816669,
+        "coefficients": [
+          15389355943444768,
+          11051354144056920,
+          -19152991278816669
+        ],
+        "basis_coordinates": [
+          -9,
+          0,
+          1
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 7287718808685019,
+          "modulus": 7287718808685019,
+          "imbalance_divisor": 7287718808685019,
+          "nonmatching_minimum": null,
+          "simple_minimum": 3643859404342511,
+          "double_minimum": 13919542924588425,
+          "minimum": 3643859404342511
+        }
+      },
+      {
+        "height": 19187199596060217,
+        "coefficients": [
+          19187199596060217,
+          -15983626211911205,
+          314081945857148
+        ],
+        "basis_coordinates": [
+          4,
+          1,
+          4
+        ],
+        "conjugate_excluded": true
+      },
+      {
+        "height": 19213433950890763,
+        "coefficients": [
+          15773109505791952,
+          10813755770165703,
+          -19213433950890763
+        ],
+        "basis_coordinates": [
+          -7,
+          -2,
+          2
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 7373431325066892,
+          "modulus": 1843357831266723,
+          "imbalance_divisor": 614452610422241,
+          "nonmatching_minimum": null,
+          "simple_minimum": 307226305211122,
+          "double_minimum": null,
+          "minimum": 307226305211122
+        }
+      },
+      {
+        "height": 19273876622964857,
+        "coefficients": [
+          16156863068139136,
+          10576157396274486,
+          -19273876622964857
+        ],
+        "basis_coordinates": [
+          -5,
+          -4,
+          3
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 7459143841448765,
+          "modulus": 1491828768289753,
+          "imbalance_divisor": 1491828768289753,
+          "nonmatching_minimum": null,
+          "simple_minimum": 745914384144878,
+          "double_minimum": 4371058291089015,
+          "minimum": 745914384144878
+        }
+      },
+      {
+        "height": 19276757629421344,
+        "coefficients": [
+          2657923528675723,
+          -19276757629421344,
+          13913686970777597
+        ],
+        "basis_coordinates": [
+          9,
+          1,
+          2
+        ],
+        "uniform_excluding_prime": 53
+      },
+      {
+        "height": 19381920290835059,
+        "coefficients": [
+          1775998219777618,
+          19381920290835059,
+          -16929129590258987
+        ],
+        "basis_coordinates": [
+          -7,
+          -4,
+          0
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 4228788920353690,
+          "modulus": 422878892035369,
+          "imbalance_divisor": 422878892035369,
+          "nonmatching_minimum": null,
+          "simple_minimum": 211439446017686,
+          "double_minimum": 173380345734540,
+          "minimum": 173380345734540
+        }
+      },
+      {
+        "height": 19433853848000012,
+        "coefficients": [
+          19433853848000012,
+          7871401376925287,
+          -19240634091164714
+        ],
+        "basis_coordinates": [
+          -10,
+          2,
+          1
+        ],
+        "uniform_excluding_prime": 173
+      },
+      {
+        "height": 19477663524285504,
+        "coefficients": [
+          19477663524285504,
+          -1333711878129471,
+          -11786757257829041
+        ],
+        "basis_coordinates": [
+          -5,
+          2,
+          2
+        ],
+        "uniform_excluding_prime": 709
+      },
+      {
+        "height": 19483333805836417,
+        "coefficients": [
+          19483333805836417,
+          2189001924307094,
+          -14654114392888292
+        ],
+        "basis_coordinates": [
+          -4,
+          -1,
+          3
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 7018221337255219,
+          "modulus": 7018221337255219,
+          "imbalance_divisor": 7018221337255219,
+          "nonmatching_minimum": null,
+          "simple_minimum": 3509110668627611,
+          "double_minimum": 13404802754157507,
+          "minimum": 3509110668627611
+        }
+      },
+      {
+        "height": 19489004087387330,
+        "coefficients": [
+          19489004087387330,
+          5711715726743659,
+          -17521471527947543
+        ],
+        "basis_coordinates": [
+          -3,
+          -4,
+          4
+        ],
+        "uniform_excluding_prime": 13
+      },
+      {
+        "height": 19521473200570996,
+        "coefficients": [
+          19521473200570996,
+          -10538825133184229,
+          -4332880424493368
+        ],
+        "basis_coordinates": [
+          0,
+          2,
+          3
+        ],
+        "conjugate_excluded": true
+      },
+      {
+        "height": 19527143482121909,
+        "coefficients": [
+          19527143482121909,
+          -7016111330747664,
+          -7200237559552619
+        ],
+        "basis_coordinates": [
+          1,
+          -1,
+          4
+        ],
+        "uniform_excluding_prime": 5879
+      },
+      {
+        "height": 19619518664726276,
+        "coefficients": [
+          1392244657430434,
+          19619518664726276,
+          -16868686918184893
+        ],
+        "basis_coordinates": [
+          -9,
+          -2,
+          -1
+        ],
+        "uniform_excluding_prime": 229
+      },
+      {
+        "height": 19743938388238987,
+        "coefficients": [
+          19565282876856488,
+          -19743938388238987,
+          3120996408842305
+        ],
+        "basis_coordinates": [
+          5,
+          2,
+          4
+        ],
+        "conjugate_excluded": true,
+        "uniform_excluding_prime": 5
+      },
+      {
+        "height": 19855746805081775,
+        "coefficients": [
+          19855746805081775,
+          -5094024054457253,
+          -8979842794843884
+        ],
+        "basis_coordinates": [
+          -4,
+          3,
+          2
+        ],
+        "uniform_excluding_prime": 233
+      },
+      {
+        "height": 19867087368183601,
+        "coefficients": [
+          19867087368183601,
+          1951403550415877,
+          -14714557064962386
+        ],
+        "basis_coordinates": [
+          -2,
+          -3,
+          4
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 7103933853637092,
+          "modulus": 1775983463409273,
+          "imbalance_divisor": 591994487803091,
+          "nonmatching_minimum": null,
+          "simple_minimum": 295997243901547,
+          "double_minimum": null,
+          "minimum": 295997243901547
+        }
+      },
+      {
+        "height": 19884129537666283,
+        "coefficients": [
+          5826166405883775,
+          19724681326139991,
+          -19884129537666283
+        ],
+        "basis_coordinates": [
+          -7,
+          -5,
+          1
+        ],
+        "lengths": {
+          "minimal_polynomial_at_one": 5666718194357483,
+          "modulus": 5666718194357483,
+          "imbalance_divisor": 5666718194357483,
+          "nonmatching_minimum": null,
+          "simple_minimum": 2833359097178743,
+          "double_minimum": 9236750656802736,
+          "minimum": 2833359097178743
+        }
+      },
+      {
+        "height": 19899556481367267,
+        "coefficients": [
+          19899556481367267,
+          -14299137309512011,
+          -1525965961508211
+        ],
+        "basis_coordinates": [
+          1,
+          3,
+          3
+        ],
+        "conjugate_excluded": true,
+        "uniform_excluding_prime": 3391
+      },
+      {
+        "height": 19911329677940234,
+        "coefficients": [
+          9486910748091835,
+          16782326932899575,
+          -19911329677940234
+        ],
+        "basis_coordinates": [
+          -10,
+          -1,
+          0
+        ],
+        "uniform_excluding_prime": 3547
+      },
+      {
+        "height": 19971772350014328,
+        "coefficients": [
+          9870664310439019,
+          16544728559008358,
+          -19971772350014328
+        ],
+        "basis_coordinates": [
+          -8,
+          -3,
+          1
+        ],
+        "uniform_excluding_prime": 73
+      },
+      {
+        "height": 19998972490288279,
+        "coefficients": [
+          13531408652647079,
+          13602374165767942,
+          -19998972490288279
+        ],
+        "basis_coordinates": [
+          -11,
+          1,
+          0
+        ],
+        "uniform_excluding_prime": 31
+      }
+    ]
+  }
+}
