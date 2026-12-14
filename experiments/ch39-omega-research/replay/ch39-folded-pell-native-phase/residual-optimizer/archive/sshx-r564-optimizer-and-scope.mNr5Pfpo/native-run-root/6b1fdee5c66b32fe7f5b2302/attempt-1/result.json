@@ -1,0 +1,179 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "stage": "review",
+    "workstream": "optimizer-two-context-audit",
+    "statement": "R562 certifies the two-context reduction and the strict 2.1e-50 log-ratio condition at the full accepted fixed-Pell depth-tail crossing. Finite endpoint attainment in those contexts remains open.",
+    "scope": {
+      "model": "Fixed Pell seed (R,s²,t,h)=(3/4,0,0,0), native root tag 0, one common retention per word, fixed sheet-blind Bell squared score",
+      "threshold": "196/25",
+      "strength_bracket": [
+        "1871010966621635361442339354994812366283408444686970436993084599703193/10000000000000000000000000000000000000000000000000000000000000000000000",
+        "5846909270692610504507310484358788644635651390210188571132182599287273251789/31250000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "closed_terminal_ratio_interval": [
+        "21300753418539183401230703031537601347/21267647932558653966460912964485513216",
+        "85203013674156733604922812141919779159/85070591730234615865843651857942052864"
+      ],
+      "first_covered_depth": 74,
+      "tags": {
+        "root": 0,
+        "even": 4,
+        "odd": 10
+      },
+      "premises": [
+        "Inclusive weak-hit suffix and ratio localization at the accepted depth-tail crossing",
+        "Invariant transverse chart and log-ratio derivative caps",
+        "Exact-tag admission, uniform matched score transfer, and strong log-score curvature"
+      ]
+    },
+    "findings": {
+      "optimizer_and_physical_score": {
+        "reference": "300 finite repetitions of 31, followed by 132231132231 and the even 1322 suffix. The admitted profile repeats 31 indefinitely on the left. The odd profile uses connector 2, loop 32, and the exchanged ending.",
+        "comparator_advantage_over_R561_squared_score_e105": [
+          3626584872,
+          3626584873
+        ],
+        "mathematical_check": "For the pure guide of a rooted word, its physical log score is f(log R_w), since its actual inlet is the pure seed at R=3/4. At the matched reference optimizer x0, log(1+z) gives the score term V/8 for negative V and V/7 for nonnegative V. Exact-tag admission bounds the reference maximum by log T+E/T. Edge slope signs and strong concavity locate the maximizers inside the matched window. Integrating f''≤-k gives f(x)≤f(x0)+D|x-x0|-k|x-x0|²/2 and therefore an optimized gain at most D²/(2k). The verified negative upper excludes the physical score at equality as well.",
+        "derivative_transport": "Product and quotient two-point identities propagate exact differences. The matched terminal ratio makes the ratio terms in both log-score derivatives cancel. The pullback eliminates the ratio coordinate with positive divisors. The checked first, second, and third derivative formulas follow by differentiating the row update in the outgoing log-ratio coordinate.",
+        "curvature_lower": "3/10",
+        "reference_third_log_derivative_abs_upper": "1/10",
+        "original_guide_shift_direction": "right",
+        "original_guide_log_shift_upper": "7e-88",
+        "original_guide_linearization_error_upper": "8e-172",
+        "surviving_word_own_optimizer_bound": "If a surviving accepted rooted word has H_w≥T, prepend period-31 root loops to its full itinerary. Matched transfer gives max H_guide≤T+E_w. Curvature then gives |log R_w-x_{*,w}|²≤20E_w/(3T)."
+      },
+      "suffix_2322": {
+        "even_suffix": "23223231132231132231132231132232311322311322311322311322311321321321231231",
+        "weak_hit_excluded_from_depth": 74,
+        "bare_rooted_test": "Terminal ratio strictly below J+",
+        "largest_one_row_context_log_excess_upper_e105": "-146101930948865951"
+      },
+      "suffix_1322": {
+        "even_suffix": "13223231132231132231132231132232311322311322311322311322311321321321231231",
+        "odd_suffix": "23113132231132231132231132231131322311322311322311322311322312312312132132",
+        "weak_hit_excluded_through_depth": 87,
+        "depth_rows": [
+          {
+            "depth": 83,
+            "contexts_tested": 18,
+            "retained_for_longer_depths": 2
+          },
+          {
+            "depth": 84,
+            "contexts_tested": 6,
+            "retained_for_longer_depths": 2
+          },
+          {
+            "depth": 85,
+            "contexts_tested": 6,
+            "retained_for_longer_depths": 1
+          },
+          {
+            "depth": 86,
+            "contexts_tested": 3,
+            "retained_for_longer_depths": 2
+          },
+          {
+            "depth": 87,
+            "contexts_tested": 6,
+            "retained_for_longer_depths": 2
+          }
+        ],
+        "residual_minimum_depth": 88,
+        "preceding_even_contexts": [
+          "1132231132231",
+          "2132231132231"
+        ],
+        "preceding_odd_contexts": [
+          "2231132231132",
+          "1231132231132"
+        ],
+        "physical_depth_87_test": "Both residual context words evaluated from the fixed seed have terminal ratios strictly above J+.",
+        "residual_log_excess_uppers_e105": [
+          32793,
+          34752
+        ],
+        "strict_log_radius_about_new_finite_guide": "2e-50",
+        "negative_margin_lower_at_radius_e105": [
+          27207,
+          25248
+        ],
+        "admitted_to_finite_optimizer_shift_upper": "1e-96",
+        "strict_log_radius_about_either_admitted_optimizer": "2.1e-50",
+        "closed_phase_window_e105": [
+          "1001556612470053551525904210805270378203017106496232894182906817294649430938112806749819647908789458667535",
+          "1001556612470053551525904210805270378203017287501538550590153303305381472923207732766783186839857823609563"
+        ],
+        "phase_product_test": "J_- q_0^K ≤ (3/4) g_0^d F_w ≤ J_+ q_0^K, with the padded phase window's closed rational endpoints and the physical word's center count and side product.",
+        "residual_judgment": "Both remaining optimized uppers are positive. The contexts and radius are necessary conditions. Existence or exclusion of a qualifying rooted word at depth 88 or greater remains open."
+      }
+    },
+    "verification": {
+      "source_native_attempt": {
+        "result_ref": "/tmp/ch39-8453-evidence/sshx-r562-structural-and-delivery.AOheYuGZ/native-run-root/6b1fd9cfb680729bc614162d/attempt-1/result.json",
+        "status_ref": "/tmp/ch39-8453-evidence/sshx-r562-structural-and-delivery.AOheYuGZ/native-run-root/6b1fd9cfb680729bc614162d/attempt-1/status.json",
+        "status": "COMPLETE",
+        "runner_exit_code": 0,
+        "carrier_exit": 0,
+        "receipt_error": null,
+        "completion_sentinel": "complete"
+      },
+      "exact_checks": [
+        {
+          "workdir": "/tmp/ch39-8453-evidence/sshx-r562-structural-and-delivery.AOheYuGZ/residual-tail-optimizer-derivative",
+          "command": "set -o pipefail\npython3 -IBS optimizer.py | cmp - optimizer-receipt.json",
+          "python_version": "3.11.2",
+          "python_exit": 0,
+          "cmp_exit": 0,
+          "byte_identical": true
+        },
+        {
+          "workdir": "/tmp/ch39-8453-evidence/sshx-r564-optimizer-and-scope.mNr5Pfpo/optimizer-two-context-audit",
+          "command": "set -o pipefail\npython3 -IBS audit_optimizer.py | cmp - audit-receipt.json",
+          "python_version": "3.11.2",
+          "python_exit": 0,
+          "cmp_exit": 0,
+          "byte_identical": true
+        }
+      ],
+      "independence": "The independent check uses R563's pinned scalar interval kernel on the latest R562 comparators and context tree, recomputes the signed score bounds and rooted evaluations, and checks the optimizer inequalities with exact rationals using the byte-reproduced R562 derivative enclosures. R563's earlier conclusions cover the preceding 18-context proof.",
+      "hosted_book_ci": "Book verification is hosted-only. This research audit invoked no book checks and made no GitHub or shared-worktree writes.",
+      "artifacts": {
+        "audit_optimizer.py": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r564-optimizer-and-scope.mNr5Pfpo/optimizer-two-context-audit/audit_optimizer.py",
+          "sha256": "36ad0df5af4b4d34ac6cab48476483d61171b2fb272ffbfca57dffcff487d310"
+        },
+        "audit-receipt.json": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r564-optimizer-and-scope.mNr5Pfpo/optimizer-two-context-audit/audit-receipt.json",
+          "sha256": "44219652d1222fb16c4e0561ca7a92f83ae62f07cbd28bd492b12d85798ca500"
+        },
+        "optimizer.py": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r562-structural-and-delivery.AOheYuGZ/residual-tail-optimizer-derivative/optimizer.py",
+          "sha256": "f501ede2ce0f60ef6dc6f66de88f1fd8e3ebd86a0c94a48a1a7cd76af3396a09"
+        },
+        "optimizer-receipt.json": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r562-structural-and-delivery.AOheYuGZ/residual-tail-optimizer-derivative/optimizer-receipt.json",
+          "sha256": "c7cb600616be8696e89ddf2d7d03b9fe5d6fe226642abee6384e804a7d51c3ac"
+        },
+        "proof.md": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r562-structural-and-delivery.AOheYuGZ/residual-tail-optimizer-derivative/proof.md",
+          "sha256": "898ba9b6935c4e46437c5e6545a25f909e6505f08ad4e0e7afbbaff48d3fe229"
+        },
+        "R562-result.json": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r562-structural-and-delivery.AOheYuGZ/native-run-root/6b1fd9cfb680729bc614162d/attempt-1/result.json",
+          "sha256": "4164806c9b53b27c3d5717e56ea0ce814e85694ca42c25d8457648a9a696232c"
+        },
+        "R563-scalar-kernel": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r563-real-gap-and-residual.KvAWDBmK/residual-pair-direct-audit/direct_audit.py",
+          "sha256": "a4ea77a1fa338a9be579a78a4e0f23d9068c29c5de9f55a052e094166f951bbb"
+        }
+      }
+    },
+    "publication": {
+      "result": "/tmp/ch39-8453-evidence/sshx-r564-optimizer-and-scope.mNr5Pfpo/native-run-root/6b1fdee5c66b32fe7f5b2302/attempt-1/result.json",
+      "completion_sentinel": "/tmp/ch39-8453-evidence/sshx-r564-optimizer-and-scope.mNr5Pfpo/native-run-root/6b1fdee5c66b32fe7f5b2302/attempt-1/completion.sentinel"
+    }
+  },
+  "log_ref": "/tmp/ch39-8453-evidence/sshx-r564-optimizer-and-scope.mNr5Pfpo/native-run-root/6b1fdee5c66b32fe7f5b2302/attempt-1/worker.stdout.log"
+}

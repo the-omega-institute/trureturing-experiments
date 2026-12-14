@@ -1,0 +1,336 @@
+"""Replay the fixed Pell endpoint optimizer and prepend visit induction."""
+
+import argparse
+from contextlib import redirect_stdout
+from fractions import Fraction
+from hashlib import sha256
+from io import StringIO
+import json
+import os
+from pathlib import Path
+from subprocess import PIPE, run
+import sys
+from types import SimpleNamespace
+
+
+HERE = Path(__file__).resolve().parent
+REPOSITORY_REPLAY = Path("experiments/ch39-omega-research/replay")
+
+
+def checked(data, digest, label):
+    actual = sha256(data).hexdigest()
+    if actual != digest:
+        raise ValueError(f"SHA-256 mismatch for {label}: expected {digest}, got {actual}")
+    return data
+
+
+def read_experiments(repo, source):
+    env = dict(os.environ, GIT_ALLOW_PROTOCOL="", GIT_NO_LAZY_FETCH="1")
+    files = {}
+    for name, digest in source["sha256"].items():
+        ref = f"{source['commit']}:{name}"
+        data = run(
+            ["git", "--no-replace-objects", "-C", str(repo), "cat-file", "blob", ref],
+            env=env,
+            stdout=PIPE,
+            check=True,
+        ).stdout
+        files[Path(name)] = checked(data, digest, ref)
+    return files
+
+
+def load_module(data, filename):
+    namespace = {"__name__": Path(filename).stem, "__file__": str(filename)}
+    exec(compile(data, str(filename), "exec"), namespace)
+    return namespace
+
+
+def exact_stdout(entry_point, expected, label):
+    output = StringIO()
+    with redirect_stdout(output):
+        entry_point()
+    receipt = output.getvalue().encode("utf-8")
+    if receipt != expected:
+        raise ValueError(f"Recomputed {label} receipt differs from the frozen bytes")
+    return receipt
+
+
+def read_archive(manifest):
+    return {
+        Path(name): checked((HERE / name).read_bytes(), digest, name)
+        for name, digest in manifest["archive_sha256"].items()
+    }
+
+
+def compute_prerequisites(experiments_root, manifest, archive):
+    experiments = read_experiments(experiments_root, manifest["experiments"])
+    residual_path = Path(manifest["residual_source"])
+    residual = load_module(archive[residual_path], HERE / residual_path)
+
+    # The original absolute names remain as provenance keys in both receipts.
+    # Rebase their reads to the packaged archives and pinned Git blobs.
+    def archive_key(original):
+        return Path("archive") / original.relative_to(residual["EVIDENCE"])
+
+    raw = {
+        original: checked(archive[archive_key(original)], digest, archive_key(original))
+        for original, digest in residual["PINS"].items()
+    }
+    frontier_path = residual["ARCHIVE"] / "frontier.py"
+    frontier = load_module(raw[frontier_path], HERE / archive_key(frontier_path))
+
+    def frontier_bytes(original):
+        if original.is_relative_to(frontier["REPLAY"]):
+            path = REPOSITORY_REPLAY / original.relative_to(frontier["REPLAY"])
+            return experiments[path]
+        return archive[archive_key(original)]
+
+    inputs = {
+        original: checked(frontier_bytes(original), digest, original)
+        for original, digest in frontier["PINS"].items()
+    }
+    phase = frontier["PHASE"]
+    phase_ref = REPOSITORY_REPLAY / phase.relative_to(frontier["REPLAY"])
+    endpoint_path = residual["ENDPOINT"] / "endpoint-data.json"
+    endpoint = json.loads(raw[endpoint_path])
+    tie_window = json.loads(inputs[phase / "tie-124/endpoint-window.json"])
+    audit_path = residual["INCLUSIVE_AUDIT"].with_name("independent-audit.json")
+    audit = json.loads(archive[archive_key(audit_path)])
+    assert tie_window["source_sha256"]["R547 endpoint-data.json"] == residual["PINS"][endpoint_path]
+    assert endpoint["strength_bracket"] == tie_window["strength_bracket"]
+    assert endpoint["dyadic_denominator"] == tie_window["dyadic_denominator"] == audit["dyadic_denominator"]
+    assert endpoint["terminal_window_numerators"] == tie_window["terminal_window_numerators"] == audit["target_dyadic"]
+    assert audit["cut_counts"] == [39, 169, 107] and max(audit["cut_maxima_e105"]) < 0
+    assert experiments[phase_ref / "closure-124/original/tail.exit"] == b"0\n"
+
+    matched_path = phase / "tie-124/matched.py"
+    matched_ref = phase_ref / "tie-124/matched.py"
+    matched = load_module(inputs[matched_path], matched_ref)
+
+    # Run both original numerical entry points with only their I/O rebound.
+    frontier["source_bytes"] = lambda: inputs
+    frontier["run_path"] = {str(matched_path): matched}.__getitem__
+    frontier_receipt = raw[residual["ARCHIVE"] / "frontier-receipt.json"]
+    exact_stdout(frontier["main"], frontier_receipt, "frontier")
+
+    residual["load_sources"] = lambda: (
+        raw, SimpleNamespace(**frontier), inputs, SimpleNamespace(**matched)
+    )
+    report = residual["main"]()
+    receipt = (json.dumps(report, indent=2, sort_keys=True) + "\n").encode("utf-8")
+    if receipt != archive[residual_path.with_name("residual-receipt.json")]:
+        raise ValueError("Recomputed residual receipt differs from the frozen bytes")
+    return SimpleNamespace(
+        frontier=SimpleNamespace(**frontier),
+        matched=SimpleNamespace(**matched),
+        inputs=inputs,
+        frontier_report=json.loads(frontier_receipt),
+        residual_report=report,
+    )
+
+
+def compute_optimizer(experiments_root, manifest, archive):
+    source = Path(manifest["optimizer_source"])
+    expected = archive[source.with_name("optimizer-receipt.json")]
+    optimizer = load_module(archive[source], HERE / source)
+    prerequisite = compute_prerequisites(experiments_root, manifest, archive)
+    frontier_report = prerequisite.frontier_report
+    residual_report = prerequisite.residual_report
+
+    evidence = optimizer["SEAT"].parents[1]
+    certificate = json.loads(expected)
+    for original, digest in certificate["source_sha256"].items():
+        path = Path("archive") / Path(original).relative_to(evidence)
+        checked(archive[path], digest, path)
+
+    stages = {name: Path(path) for name, path in manifest["stage_results"].items()}
+    prior_results = [str(evidence / stages[name].relative_to("archive")) for name in ("R560", "R561")]
+    assert certificate["stage_receipts"] == prior_results
+    frontier_result = json.loads(archive[stages["R560"]])["conclusion"]
+    residual_result = json.loads(archive[stages["R561"]])["conclusion"]
+    assert frontier_result["verdict"] == residual_result["verdict"] == "propose"
+    approval = json.loads(archive[stages["R564"]])["conclusion"]
+    assert approval["verdict"] == "approve"
+    approved = approval["verification"]["artifacts"]
+    for filename in ("optimizer.py", "proof.md", "optimizer-receipt.json"):
+        artifact = source.with_name(filename)
+        pin = approved[filename]
+        assert Path(pin["path"]) == evidence / artifact.relative_to("archive")
+        checked(archive[artifact], pin["sha256"], artifact)
+
+    audit_path = Path(manifest["audit_receipt"])
+    audit_pin = approved["audit-receipt.json"]
+    assert Path(audit_pin["path"]) == evidence / audit_path.relative_to("archive")
+    audit = json.loads(checked(archive[audit_path], audit_pin["sha256"], audit_path))
+    assert audit["closure"] == certificate["closure"]
+    for field in (
+        "minimum_depth",
+        "strict_log_radius_about_either_admitted_optimizer",
+        "closed_phase_window_e105",
+    ):
+        assert audit["1322"][field] == certificate["1322"][field]
+    assert sorted(audit["1322"]["strict_radius_direct_checks"]) == certificate["1322"]["layers"][-1]["survivors"]
+
+    frontier = prerequisite.frontier
+    inputs = prerequisite.inputs
+    eta = tuple(map(Fraction, frontier_report["strength_bracket"]))
+    denominator = frontier_report["original_terminal_window_denominator"]
+    window = tuple(Fraction(n, denominator) for n in frontier_report["original_terminal_window_numerators"])
+    suffixes = sorted(
+        word for word, row in frontier_report["physical_even_suffixes"].items()
+        if row["score_minus_tail_e100"][1] >= 0
+    )
+    assert suffixes == [row["even_suffix"] for row in frontier_result["survivors"]]
+    assert [word[:4] for word in suffixes] == ["1322", "2322"]
+    edges = frontier.quotient(inputs[frontier.REPLAY / "ch39-folded-pell-native-language.py"])["TRANSITIONS"]
+
+    def load():
+        return prerequisite.matched, frontier, eta, window, suffixes, edges, frontier_report, inputs
+
+    def preceding_contexts(first, second):
+        assert residual_report["witness"]["ending"] == optimizer["PREPEND"] + first
+        assert set(residual_report["layers"]) == {first, second}
+        contexts = residual_report["layers"][first][-1]["survivors_at_this_or_greater_depth"]
+        assert contexts == residual_result["residual_pairs"][1]["necessary_contexts_at_greater_depth"]
+        assert len(contexts) == 18 and residual_report["remaining_ratio_condition"]["minimum_depth"] == 84
+        return contexts, residual_report["optimizer"]["tail_optimizer_ratio_e100"]
+
+    # Bind the verified local inputs before invoking the original optimizer arithmetic.
+    optimizer["load"] = load
+    optimizer["preceding_contexts"] = preceding_contexts
+    receipt = exact_stdout(optimizer["main"], expected, "optimizer")
+    return receipt, SimpleNamespace(**optimizer)
+
+
+def compare_visit_receipts(prepend, audit):
+    labels = {
+        None: "short",
+        "exclude_by_P": "excluded_by_P",
+        "exclude_by_Q": "excluded_by_Q",
+        "outscore_P_threshold_open": "residual",
+    }
+    assert prepend["prepend_automaton"].keys() == audit["graphs"].keys()
+    for orientation, contexts in prepend["prepend_automaton"].items():
+        assert contexts.keys() == audit["graphs"][orientation].keys()
+        for context, states in contexts.items():
+            keys = [
+                state["context"] + ":" + ",".join(map(str, state["cut_tags"]))
+                for state in states
+            ]
+            assert len(keys) == len(set(keys))
+            independent = audit["graphs"][orientation][context]
+            assert independent["initial"] == keys[0]
+            assert independent["states"] == {
+                key: {
+                    "kind": labels[state["cylinder"]],
+                    "rooted": state["rooted_stop"],
+                    "edges": {row: keys[i] for row, i in state["edges"].items()},
+                }
+                for key, state in zip(keys, states, strict=True)
+            }
+
+    bands = audit["cylinder_comparisons"]
+    assert len(bands) == sum(len(rows) for rows in prepend["cylinder_bounds"].values()) == 18
+    for context, rows in prepend["cylinder_bounds"].items():
+        for word, row in rows.items():
+            independent = bands[context + "/" + word]
+            assert independent["classification"] == labels[prepend["labels"][context][word]]
+            assert independent["shared_rows"] == row["shared_rows"]
+            lo, hi = row["score_minus_admitted_times_1e107"]
+            other_lo, other_hi = independent["score_gap_e107"]
+            assert max(lo, other_lo) <= min(hi, other_hi)
+    assert prepend["upgrade"]["finite_guide_cross_check_tail_gap_times_1e107"] == (
+        audit["guide_to_guide_gap"]["score_gap_e107"]
+    )
+
+
+def compute_visits(manifest, archive, optimizer_receipt, optimizer):
+    visit = manifest["visit_induction"]
+    source = Path(visit["prepend_source"])
+    audit_source = Path(visit["audit_source"])
+    prepend = load_module(archive[source], HERE / source)
+    audit = load_module(archive[audit_source], HERE / audit_source)
+    evidence = audit["EVIDENCE"]
+
+    def archived(original):
+        return archive[Path("archive") / original.relative_to(evidence)]
+
+    proposal = json.loads(archive[Path(visit["proposal_result"])])["conclusion"]
+    approval = json.loads(archive[Path(visit["approval_result"])])["conclusion"]
+    assert (proposal["verdict"], approval["verdict"]) == ("propose", "approve")
+    assert approval["scope"]["audited_target"] == proposal["publication"]["work_target"]
+    for path, names, native in (
+        (source, (source.name, "proof.md", "prepend-receipt.json"), proposal),
+        (audit_source, (audit_source.name, "audit.md", "audit-receipt.json"), approval),
+    ):
+        for name in names:
+            artifact = path.with_name(name)
+            pin = native["verification"]["artifacts"][name]
+            assert Path(pin["path"]) == evidence / artifact.relative_to("archive")
+            checked(archive[artifact], pin["sha256"], artifact)
+            if native is proposal:
+                checked(archive[artifact], approval["verification"]["original_sha256"][name], artifact)
+
+    for path, digest in prepend["PINS"].items():
+        checked(archived(path), digest, path)
+    attempt = prepend["ATTEMPT"]
+    status = json.loads(archived(attempt / "status.json"))
+    stage = json.loads(archived(attempt / "result.json"))
+    assert set(stage) == {"conclusion", "log_ref"}
+    assert status["status"] == "COMPLETE" and status["stage"] == "thinking"
+    assert status["carrier_exit"] == 0 and status["verdict"] == stage["conclusion"]["verdict"] == "propose"
+    assert status["work_target"] == str(prepend["SEAT"])
+    assert status["result_ref"] == str(attempt / "result.json")
+    assert status["completion_sentinel_ref"] == str(attempt / "completion.sentinel")
+    for path, digest in prepend["PINS"].items():
+        if path.parent == prepend["SEAT"]:
+            assert stage["conclusion"]["verification"]["artifacts"][path.name] == {
+                "path": str(path), "sha256": digest,
+            }
+    assert optimizer_receipt == archived(prepend["SEAT"] / "optimizer-receipt.json")
+
+    matched, _, eta, window, suffixes, edges, _, inputs = optimizer.load()
+    for path, digest in audit["PINS"].items():
+        data = inputs[path] if path.is_relative_to(audit["REPLAY"]) else archived(path)
+        checked(data, digest, path)
+
+    # Rebind the archived workers' input loaders to verified package data.
+    # Their independent graph and interval calculations execute as archived.
+    prior = json.loads(optimizer_receipt)
+    prepend["inputs"] = lambda: prior
+    prepend["run_path"] = {str(prepend["SEAT"] / "optimizer.py"): vars(optimizer)}.__getitem__
+    audit["load_inputs"] = lambda: (edges, eta, window, suffixes[0], prior)
+    audit["run_path"] = {str(audit["TIE"] / "matched.py"): vars(matched)}.__getitem__
+    prepend_receipt = exact_stdout(prepend["main"], archive[source.with_name("prepend-receipt.json")], "prepend")
+    audit_receipt = exact_stdout(audit["main"], archive[audit_source.with_name("audit-receipt.json")], "visit audit")
+    compare_visit_receipts(json.loads(prepend_receipt), json.loads(audit_receipt))
+    return {"prepend": prepend_receipt, "audit": audit_receipt}
+
+
+def replay(experiments_root, receipt="optimizer"):
+    manifest = json.loads((HERE / "inputs.json").read_bytes())
+    archive = read_archive(manifest)
+    optimizer_receipt, optimizer = compute_optimizer(experiments_root, manifest, archive)
+    if receipt == "optimizer":
+        return optimizer_receipt
+    return compute_visits(manifest, archive, optimizer_receipt, optimizer)[receipt]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--experiments-root", type=Path, default=Path.cwd(),
+        help="Git checkout or bare repository containing the pinned experiments commit",
+    )
+    parser.add_argument(
+        "--receipt", choices=("optimizer", "prepend", "audit"), default="optimizer",
+        help="original receipt to emit (prepend and audit also verify each other)",
+    )
+    args = parser.parse_args()
+    if sys.version_info < (3, 10) or not __debug__:
+        parser.error("Python 3.10 or later with assertions enabled is required")
+    sys.stdout.buffer.write(replay(args.experiments_root, args.receipt))
+
+
+if __name__ == "__main__":
+    main()

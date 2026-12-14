@@ -20,6 +20,8 @@ The replay loads the original interval, recurrence and DFA definitions
 by their pinned SHA-256 values and reads the archived signed suffix data.
 The [all-depth argument](asymptotic.md) states the phase identity and the compatible-parity steering result.
 
+The matched optimizer replay uses the same pinned interval arithmetic at the full accepted depth-tail crossing. It excludes the `2322…` pair and localizes the `1322…` pair to two contexts at depths 88 and greater. The audited prepend induction reduces these to one necessary class at depth 91 and greater. The even-normalized ending is `231132231132231` followed by the inherited 74 rows, with the terminal-ratio conditions from the optimizer. Finite attainment in this class remains open. [Proof and replay](residual-optimizer/README.md)
+
 ## Finite scope
 
 The ratio window is \(J=[R_0/(1+2r),R_0(1+2r)]\) with the exact \(R_0,r\) in the inputs. The experiment uses the native definite-sheet seed and positive-arm chart, a fixed strength over each word, and the physical DFA start tag 0. The depth-124 candidate bound assumes the R528/R529 cover of the possible strict Bell excesses at the crossing by 58 canonical length-74 suffixes and their mirrors. It uses the R529 signed pair exclusions and outward necessary inlet cuts as supplied certificates. The replay checks that the exact terminal window is contained in the archived outward window and that all even-depth candidates in this cover use the mirrored suffix and terminal tag 4. The analytic proof of the phase rule and the eventual compatible-depth construction is in a separate note. [Proof](asymptotic.md)
