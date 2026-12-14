@@ -176,3 +176,40 @@ The verifier also checks the SHA-256 of each source below before use.
 The pre-port ratio-only replay fails at the first closed overlap.
 The depth-127 replay requires the signed sweep to account for every
 overlapping join before it emits a successful receipt.
+
+## Depth 128
+
+At the same full accepted fixed-strength tail crossing, the inclusive
+localization excludes squared Bell scores at or above `196/25` for every
+accepted native root-0 word of exactly 128 chronological rows. This uses
+the fixed retention, matching and realization hypotheses above. The
+54-row prefix ends in the even parity class. All 58 canonical suffixes
+end at rejecting tag 14, and their side exchanges end at accepting tag 4.
+Side-exchange equivariance gives the same ratio bounds for those physical
+suffixes.
+
+The shared recurrence separates all 81,432 class intervals from the
+closed window. The minimum gap is
+`10780518914628773218004154106586112529 / 2^128`. The exact census is
+1,895,365,818,036,340,035,873,144,832 joins above and
+1,477,318,928,139,983,426,169,484,970 below, with zero overlaps.
+It includes all 58 suffixes, including the 29 already excluded by
+negative signed bounds against profile `E`.
+
+The counts agree per physical suffix with the R555 context replay and
+in total with its independent center-count certificate. The R556 review
+also checked the exact window, parity, signed margins and matcher endpoint
+separation. The tracked receipt keys the suffix counts by canonical
+orientation, with the physical census at tag 4.
+
+Use the three generated reports from the replay instructions above.
+
+```sh
+set -o pipefail
+python3 -EBS "$signed/depth-119/replay.py" --depth 128 three-pair.json tight-gap.json adaptive.json \
+  | cmp - "$signed/depth-119/depth-128.json"
+```
+
+The expected SHA-256 is
+`baf563f505ee754a4fc2fed0d326f9b7fabcb33f7c9befcc2d32f187d0ba0874`.
+[Exact depth-128 replay receipt](depth-128.json)
