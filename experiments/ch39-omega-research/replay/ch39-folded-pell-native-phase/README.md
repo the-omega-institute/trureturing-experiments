@@ -149,3 +149,13 @@ positive finite witness using the inherited compact-box estimates and
 initial bracket. The fixed-retention global crossing and finite
 attainment remain open.
 [Both reviews and exact replay](fourteenth-order/README.md)
+
+## Fifteenth-order deficit near full retention
+
+Both finite-word loss infima extend to
+\(P_{14}(\eta)+(1085256269027/68719476736)\eta^{15}+O(\eta^{241/16})\).
+The R600 lower review gives a uniform \(O(\eta^{16})\) lower error.
+The R600 upper review gives a positive-reader word of length
+\(O(\eta^{-1})\) at each sufficiently small positive real \(\eta\),
+including exact switches, with phase error \(O(\eta^{241/32})\).
+[Both reviews, exact native attachment and replay](fifteenth-order/README.md)
