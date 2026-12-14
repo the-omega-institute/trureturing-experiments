@@ -1,0 +1,245 @@
+{
+  "all_suffix_jets_match_r589": true,
+  "eighth_coefficient_counts": {
+    "1436639/4194304": 12,
+    "1436831/4194304": 6,
+    "1441759/4194304": 12,
+    "1441951/4194304": 6
+  },
+  "fifth_candidate_sextic_minima": {
+    "00021": "16241/65536",
+    "00120": "15985/65536",
+    "01021": "15985/65536",
+    "01120": "16241/65536",
+    "10021": "16241/65536",
+    "10120": "15985/65536",
+    "11021": "15985/65536",
+    "11120": "16241/65536",
+    "20021": "16289/65536",
+    "20120": "16033/65536",
+    "21021": "16033/65536",
+    "21120": "16289/65536"
+  },
+  "localized_suffixes": [
+    "001021",
+    "010120",
+    "101021",
+    "110120"
+  ],
+  "matched_mixed_minus_pure": {
+    "00101021": "0",
+    "0101021": "1/20480*eta**9"
+  },
+  "minimizing_eight_row_suffixes": [
+    "00101021",
+    "01010120",
+    "10101021",
+    "11010120"
+  ],
+  "minimum_ninth_coefficient": "19062249/33554432",
+  "ninth_coefficient_counts_among_eighth_minimizers": {
+    "19062249/33554432": 4,
+    "19062633/33554432": 2,
+    "19076585/33554432": 4,
+    "19076969/33554432": 2
+  },
+  "phase_slope": "-301/8192",
+  "pure_eight_minus_pure_seven_at_phase_center": "1/262144*eta**9",
+  "shifted_y_fifth_coefficient": "301/2048",
+  "sixth_candidate_seventh_gaps": {
+    "000120": "1/512",
+    "001021": "0",
+    "010120": "0",
+    "011021": "1/512",
+    "100120": "1/512",
+    "101021": "0",
+    "110120": "0",
+    "111021": "1/512",
+    "200120": "35/16384",
+    "201021": "3/16384",
+    "210120": "3/16384",
+    "211021": "35/16384"
+  },
+  "suffixes": {
+    "00001021": {
+      "eighth_coefficient_at_phase_center": "1441759/4194304",
+      "ninth_coefficient_at_phase_center": "19408873/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19697833/33554432"
+    },
+    "00010120": {
+      "eighth_coefficient_at_phase_center": "1436639/4194304",
+      "ninth_coefficient_at_phase_center": "19076585/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19365545/33554432"
+    },
+    "00101021": {
+      "eighth_coefficient_at_phase_center": "1436639/4194304",
+      "ninth_coefficient_at_phase_center": "19062249/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19351209/33554432"
+    },
+    "00110120": {
+      "eighth_coefficient_at_phase_center": "1441759/4194304",
+      "ninth_coefficient_at_phase_center": "19353577/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19642537/33554432"
+    },
+    "01001021": {
+      "eighth_coefficient_at_phase_center": "1441759/4194304",
+      "ninth_coefficient_at_phase_center": "19353577/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19642537/33554432"
+    },
+    "01010120": {
+      "eighth_coefficient_at_phase_center": "1436639/4194304",
+      "ninth_coefficient_at_phase_center": "19062249/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19351209/33554432"
+    },
+    "01101021": {
+      "eighth_coefficient_at_phase_center": "1436639/4194304",
+      "ninth_coefficient_at_phase_center": "19076585/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19365545/33554432"
+    },
+    "01110120": {
+      "eighth_coefficient_at_phase_center": "1441759/4194304",
+      "ninth_coefficient_at_phase_center": "19408873/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19697833/33554432"
+    },
+    "02001021": {
+      "eighth_coefficient_at_phase_center": "1441951/4194304",
+      "ninth_coefficient_at_phase_center": "19352169/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19641129/33554432"
+    },
+    "02010120": {
+      "eighth_coefficient_at_phase_center": "1436831/4194304",
+      "ninth_coefficient_at_phase_center": "19055721/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19344681/33554432"
+    },
+    "02101021": {
+      "eighth_coefficient_at_phase_center": "1436831/4194304",
+      "ninth_coefficient_at_phase_center": "19055721/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19344681/33554432"
+    },
+    "02110120": {
+      "eighth_coefficient_at_phase_center": "1441951/4194304",
+      "ninth_coefficient_at_phase_center": "19352169/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19641129/33554432"
+    },
+    "10001021": {
+      "eighth_coefficient_at_phase_center": "1441759/4194304",
+      "ninth_coefficient_at_phase_center": "19408873/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19697833/33554432"
+    },
+    "10010120": {
+      "eighth_coefficient_at_phase_center": "1436639/4194304",
+      "ninth_coefficient_at_phase_center": "19076585/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19365545/33554432"
+    },
+    "10101021": {
+      "eighth_coefficient_at_phase_center": "1436639/4194304",
+      "ninth_coefficient_at_phase_center": "19062249/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19351209/33554432"
+    },
+    "10110120": {
+      "eighth_coefficient_at_phase_center": "1441759/4194304",
+      "ninth_coefficient_at_phase_center": "19353577/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19642537/33554432"
+    },
+    "11001021": {
+      "eighth_coefficient_at_phase_center": "1441759/4194304",
+      "ninth_coefficient_at_phase_center": "19353577/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19642537/33554432"
+    },
+    "11010120": {
+      "eighth_coefficient_at_phase_center": "1436639/4194304",
+      "ninth_coefficient_at_phase_center": "19062249/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19351209/33554432"
+    },
+    "11101021": {
+      "eighth_coefficient_at_phase_center": "1436639/4194304",
+      "ninth_coefficient_at_phase_center": "19076585/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19365545/33554432"
+    },
+    "11110120": {
+      "eighth_coefficient_at_phase_center": "1441759/4194304",
+      "ninth_coefficient_at_phase_center": "19408873/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19697833/33554432"
+    },
+    "12001021": {
+      "eighth_coefficient_at_phase_center": "1441951/4194304",
+      "ninth_coefficient_at_phase_center": "19352169/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19641129/33554432"
+    },
+    "12010120": {
+      "eighth_coefficient_at_phase_center": "1436831/4194304",
+      "ninth_coefficient_at_phase_center": "19055721/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19344681/33554432"
+    },
+    "12101021": {
+      "eighth_coefficient_at_phase_center": "1436831/4194304",
+      "ninth_coefficient_at_phase_center": "19055721/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19344681/33554432"
+    },
+    "12110120": {
+      "eighth_coefficient_at_phase_center": "1441951/4194304",
+      "ninth_coefficient_at_phase_center": "19352169/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19641129/33554432"
+    },
+    "20001021": {
+      "eighth_coefficient_at_phase_center": "1441759/4194304",
+      "ninth_coefficient_at_phase_center": "19409257/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19698217/33554432"
+    },
+    "20010120": {
+      "eighth_coefficient_at_phase_center": "1436639/4194304",
+      "ninth_coefficient_at_phase_center": "19076969/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19365929/33554432"
+    },
+    "20101021": {
+      "eighth_coefficient_at_phase_center": "1436639/4194304",
+      "ninth_coefficient_at_phase_center": "19062633/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19351593/33554432"
+    },
+    "20110120": {
+      "eighth_coefficient_at_phase_center": "1441759/4194304",
+      "ninth_coefficient_at_phase_center": "19353961/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19642921/33554432"
+    },
+    "21001021": {
+      "eighth_coefficient_at_phase_center": "1441759/4194304",
+      "ninth_coefficient_at_phase_center": "19353961/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19642921/33554432"
+    },
+    "21010120": {
+      "eighth_coefficient_at_phase_center": "1436639/4194304",
+      "ninth_coefficient_at_phase_center": "19062633/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19351593/33554432"
+    },
+    "21101021": {
+      "eighth_coefficient_at_phase_center": "1436639/4194304",
+      "ninth_coefficient_at_phase_center": "19076969/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19365929/33554432"
+    },
+    "21110120": {
+      "eighth_coefficient_at_phase_center": "1441759/4194304",
+      "ninth_coefficient_at_phase_center": "19409257/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19698217/33554432"
+    },
+    "22001021": {
+      "eighth_coefficient_at_phase_center": "1441951/4194304",
+      "ninth_coefficient_at_phase_center": "19352937/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19641897/33554432"
+    },
+    "22010120": {
+      "eighth_coefficient_at_phase_center": "1436831/4194304",
+      "ninth_coefficient_at_phase_center": "19056489/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19345449/33554432"
+    },
+    "22101021": {
+      "eighth_coefficient_at_phase_center": "1436831/4194304",
+      "ninth_coefficient_at_phase_center": "19056489/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19345449/33554432"
+    },
+    "22110120": {
+      "eighth_coefficient_at_phase_center": "1441951/4194304",
+      "ninth_coefficient_at_phase_center": "19352937/33554432",
+      "ninth_coefficient_in_phase_shift": "-301/8192*z + 19641897/33554432"
+    }
+  }
+}

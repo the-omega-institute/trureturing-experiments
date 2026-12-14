@@ -85,6 +85,15 @@ bound holds at all depths. The positive-reader construction uses finite
 words of length O(1/η) for every sufficiently small η > 0.
 [Derivation and replay](eighth-order/README.md)
 
+## Ninth-order deficit near full retention
+
+With the same seed, reader, alphabet and shared retention, the signed and
+absolute infima are \(P_8(\eta)+(19062249/33554432)\eta^9+O(\eta^{10})\).
+Every finite word exceeds the exact eighth-order budget for sufficiently small
+positive \(\eta\). A positive-reader word of length \(O(\eta^{-1})\) gives the
+matching estimate uniformly in fractional phase.
+[Derivation, replay and review receipts](ninth-order/README.md)
+
 ## Exact finite Pell threshold
 
 The projective recurrence gives a nonzero integer polynomial for each
