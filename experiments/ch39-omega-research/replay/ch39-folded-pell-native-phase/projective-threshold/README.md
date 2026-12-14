@@ -61,6 +61,10 @@ For the fixed model and shared retention above, the endpoint congruences bound t
 
 The exact 100-state leading-matrix quotient controls words whose matrix degree reaches \(2d+2\) at every step of input degree \(d\). A minimal polynomial of an exact hit along such a word has leading coefficient supported on 39 primes and squarefree away from \(2,3,5\). This restriction excludes all 29 rational and 37 quadratic candidates left by the prior arithmetic tests. Any nonempty exact hit under the two endpoint-length caps must therefore contain a step of degree \(2d\), and the endpoint length bounds still apply. [Proof, full quotient and candidate exclusions](degree-drop.md)
 
+## Capped exclusion of exact nonempty ties
+
+In the inherited closed band, every nonempty word avoids squared score 196/25 through the rational denominator and quadratic coefficient height caps above. The replay extends the mandatory degree-drop check with exact terminal products, finite residue closures and squaring-orbit certificates. The global crossing's arithmetic class, equality outside the caps and strict finite overshoot remain open. [Capped exclusion proof and replay](capped-exclusion.md)
+
 ## Portable replay and original evidence
 
 From this directory run `python3 -IBS replay.py` with Python 3.8 or newer. The script uses the standard library and reads the sibling phase-envelope model to check the gate order and classify endpoint frames. It succeeds with exit zero after comparing the exact results with the original receipts. [Replay](replay.py) · [Phase envelope model](../phase-envelope/model.json) · [Original receipts and SHA-256 digests](evidence.json) · [Quadratic inputs and provenance](quadratic-inputs.json)
