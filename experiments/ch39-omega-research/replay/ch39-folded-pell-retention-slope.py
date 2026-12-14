@@ -125,7 +125,9 @@ def strength_certificate():
 
 
 def strength_separation_bound(depth):
-    """Upper-bound eta minus the tail threshold for a word reaching threshold."""
+    """Upper-bound eta minus the tail threshold for a threshold word of depth at least three."""
+    if type(depth) is not int or depth < 3:
+        raise ValueError("depth must be an integer at least three")
     error = 5 * DECAY**depth
     assert error < THRESHOLD
     return 5 * error / (THRESHOLD - error)
