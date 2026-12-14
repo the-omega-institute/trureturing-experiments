@@ -119,3 +119,12 @@ tenth-order budget. Positive-reader words of length \(O(\eta^{-1})\) give the
 matching upper estimate uniformly across phase and count switches. The global
 crossing remains open.
 [Proof, independent reviews and replay](eleventh-order/README.md)
+
+## Twelfth-order deficit near full retention
+
+The signed and absolute finite-word infima have degree-twelve coefficient
+50102424777/17179869184 with remainder \(O(\eta^{13})\). Two groups of
+fine blocks tune the positive-reader witness to phase accuracy
+\(O(\eta^{20/3})\). The witness has length \(O(\eta^{-1})\) for every
+sufficiently small positive \(\eta\).
+[Proofs, independent audits and replay](twelfth-order/README.md)
