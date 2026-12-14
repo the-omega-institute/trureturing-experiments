@@ -64,7 +64,16 @@
     "archive/sshx-r569-eight-suffixes-and-formal.V57uJ6Li/native-run-root/6b1febee51a4b6505e748455/attempt-1/status.json": "0f50884e471dc34815b4545cea2f3f483ccdd9d16ae24fa2c9ea92729abad5a5",
     "archive/sshx-r569-eight-suffixes-and-formal.V57uJ6Li/through153-and-eight-residual-audit/REVIEW.md": "308a980ee0239db21a0bd61e4aa9f2b7f3751444c2411c51a2ae5e38aae4787d",
     "archive/sshx-r569-eight-suffixes-and-formal.V57uJ6Li/through153-and-eight-residual-audit/independent-receipt.json": "b8bf795791a282a7269fc1488735d3f66313b93d166a86ae16eb72e05bdae9f0",
-    "archive/sshx-r569-eight-suffixes-and-formal.V57uJ6Li/through153-and-eight-residual-audit/verify_independent.py": "dc4e2f582ccced2db77522f37ca9656c51e8cc4d74e1fa781e1862237d6fd532"
+    "archive/sshx-r569-eight-suffixes-and-formal.V57uJ6Li/through153-and-eight-residual-audit/verify_independent.py": "dc4e2f582ccced2db77522f37ca9656c51e8cc4d74e1fa781e1862237d6fd532",
+    "archive/sshx-r572-gluing-and-publication.hMDcx8cA/d261-cut-independent/independent-boundary.json": "a9925c29c1458f1ae138a815adf103510daf0221c1aaedc362a6851c25be23b8",
+    "archive/sshx-r572-gluing-and-publication.hMDcx8cA/d261-cut-independent/input-pins.json": "1ef6bc96eac5e28a3cf44c20e93b29aa1a2ae21b20810cf870080430eaaa19fa",
+    "archive/sshx-r572-gluing-and-publication.hMDcx8cA/d261-cut-independent/review.md": "630c653764144d5168bbc7e48888cf65f1283c1c315439f3b25388de9b157e84",
+    "archive/sshx-r572-gluing-and-publication.hMDcx8cA/d261-cut-independent/verify_boundary.py": "8834b1fa86bd358e3b9663ecdcad46b9824b256ca2c36ffa3348df7bd697d97d",
+    "archive/sshx-r572-gluing-and-publication.hMDcx8cA/native-run-root/6b1ff8262df566fa646ea15d/attempt-1/carrier.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "archive/sshx-r572-gluing-and-publication.hMDcx8cA/native-run-root/6b1ff8262df566fa646ea15d/attempt-1/completion.sentinel": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1",
+    "archive/sshx-r572-gluing-and-publication.hMDcx8cA/native-run-root/6b1ff8262df566fa646ea15d/attempt-1/result.json": "d68c8ff4e444ed4bda5f2882b323a040c826e054958833b7477f9b7f7e523462",
+    "archive/sshx-r572-gluing-and-publication.hMDcx8cA/native-run-root/6b1ff8262df566fa646ea15d/attempt-1/status.json": "f670497852d0e4be9fac53a869388718d42034f8437fa6fd3eafa931026b5c9d",
+    "depth-261-inputs.json": "2585868d764be8d2f0960db56a95cb5be580d786d9faeadf23ee04e82655f727"
   },
   "audit_receipt": "archive/sshx-r564-optimizer-and-scope.mNr5Pfpo/optimizer-two-context-audit/audit-receipt.json",
   "depth_113_to_153": {
@@ -73,6 +82,11 @@
     "proposal_source": "archive/sshx-r567-prepare-and-endpoint.SmtgFsMZ/post112-context-dominance/verify_dominance.py",
     "review_attempt": "archive/sshx-r569-eight-suffixes-and-formal.V57uJ6Li/native-run-root/6b1febee51a4b6505e748455/attempt-1",
     "review_source": "archive/sshx-r569-eight-suffixes-and-formal.V57uJ6Li/through153-and-eight-residual-audit/verify_independent.py"
+  },
+  "depth_261": {
+    "finite_inputs": "depth-261-inputs.json",
+    "review_attempt": "archive/sshx-r572-gluing-and-publication.hMDcx8cA/native-run-root/6b1ff8262df566fa646ea15d/attempt-1",
+    "review_source": "archive/sshx-r572-gluing-and-publication.hMDcx8cA/d261-cut-independent/verify_boundary.py"
   },
   "depth_91_endpoint": {
     "audit_source": "archive/sshx-r567-prepare-and-endpoint.SmtgFsMZ/remaining-depth91-audit/audit_endpoint.py",

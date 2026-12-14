@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "flight_id": "6b1ff8262df566fa646ea15d",
+  "attempt": 1,
+  "stage": "review",
+  "status": "COMPLETE",
+  "reason_code": "COMPLETE",
+  "execution_failure": null,
+  "carrier_exit": 0,
+  "run_dir": "/home/heca/.sshx/6b1ff8262df566fa646ea15d/attempt-1",
+  "result_ref": "/home/heca/.sshx/6b1ff8262df566fa646ea15d/attempt-1/result.json",
+  "completion_sentinel_ref": "/home/heca/.sshx/6b1ff8262df566fa646ea15d/attempt-1/completion.sentinel",
+  "log_refs": {
+    "stdout": "/home/heca/.sshx/6b1ff8262df566fa646ea15d/attempt-1/worker.stdout.log",
+    "stderr": "/home/heca/.sshx/6b1ff8262df566fa646ea15d/attempt-1/worker.stderr.log",
+    "last_message": "/home/heca/.sshx/6b1ff8262df566fa646ea15d/attempt-1/last-message.txt"
+  },
+  "verdict": "approve",
+  "started_at": "2026-12-14T14:07:34Z",
+  "finished_at": "2026-12-14T14:15:56Z",
+  "duration_seconds": 502,
+  "work_target": "/tmp/ch39-8453-evidence/sshx-r572-gluing-and-publication.hMDcx8cA/d261-cut-independent",
+  "sandbox": "danger-full-access",
+  "brief_ref": "/home/heca/.sshx/6b1ff8262df566fa646ea15d/attempt-1/brief.md"
+}
