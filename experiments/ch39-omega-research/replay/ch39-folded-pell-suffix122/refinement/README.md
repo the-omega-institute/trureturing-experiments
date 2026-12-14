@@ -76,3 +76,25 @@ python3 -EBS experiments/ch39-omega-research/replay/ch39-folded-pell-suffix122/c
 ~~~
 
 The pinned source is experiments #3806 at `195717e155f4abaa7c856dcc9f7b1692f47f3f7d`. The two \(2^{-41}\) covers come from the completed R547 port. The higher-grid checker and joint contractor are the R546 sources reproduced in the R547 independent audit. The audit also supplies the alternative quotient and second laboratory replay. The witness fixture retains the R544 address sequence and chronological prefix. [Replay launcher](replay.py) · [Independent laboratory arithmetic](native_audit.py)
+
+## Extension through retention 0.819203874918221250
+
+Two adjoining closed covers on the \(2^{-61}\) grid, with predecessor horizon 19, extend the strict bound through \(0.819203874918221250\). Both the real chart and the rational native model have first-failure infimum in \([0.819203874918221250,0.8192038749182213398]\), with width \(0.0000000000000000898\). The addressed failure above supplies the upper endpoint.
+
+| Closed retention band | Boxes | Maximum subdivision depth |
+| --- | ---: | ---: |
+| \([0.819203874918221100,0.819203874918221200]\) | 96,341 | 111 |
+| \([0.819203874918221200,0.819203874918221250]\) | 128,077 | 119 |
+
+Both incoming edges at tag 8 are row 2. Its predecessor is tag 3, where the preceding row 3 leaves \(|h|\le p^2\), or tag 13, where the incoming row 1 leaves \(h>0\). In both cases \(-h\le p^2\). For outgoing share \(y\) and row-2 pinched squared radius \(s\), undoing the gain and using \(t\ge0\) and PSD yields
+\[
+1\ge R_{\mathrm{old}}
+\ge s\left[\frac{1-y}{(1-e)^2}+\frac{y}{(1+ep^2)^2}\right].
+\]
+With \(s\le1\), the increasing function \(F\) gives an upper bound for the tag-8 radius. The contractor intersects this bound with the inlet radius after narrowing the share, using outward interval arithmetic. The endpoint derives from the full closed cover.
+
+Run the same launcher with `--extend-lower-endpoint`. It completes the landed replay and then compiles temporary copies of the pinned C++ inputs with the tag-8 bound added. It checks the two new receipts in ordinary and UBSan builds. [Source transformation](extend_cover.py) · [Exact extension data](extension.json)
+
+~~~sh
+python3 -EBS experiments/ch39-omega-research/replay/ch39-folded-pell-suffix122/refinement/replay.py --extend-lower-endpoint
+~~~
