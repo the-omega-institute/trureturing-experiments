@@ -1,4 +1,4 @@
-"""Verify strictness at the accepted Pell tail crossing at rooted depth 119."""
+"""Verify strictness at the accepted Pell tail crossing at rooted depths 119 through 123."""
 import argparse
 from collections import Counter, defaultdict
 from fractions import Fraction as Q
@@ -10,9 +10,7 @@ from runpy import run_path
 import sys
 
 HERE = Path(__file__).resolve().parent
-DEPTH = 119
 SUFFIX_ROWS = 74
-PREFIX_ROWS = DEPTH - SUFFIX_ROWS
 GRID = 2**128
 MEMORY = 3
 
@@ -64,7 +62,7 @@ def check_frontier(three, gap, equality, signed, native):
     return sorted(frontier), early_cap, [max(first), max(second), max(cut_uppers)]
 
 
-def check_language(frontier, three, gap, native, budget, signed):
+def check_language(frontier, three, gap, native, budget, signed, prefix_rows):
     assert native.ACCEPT == {0, 2, 4, 10}
     assert 0 in native.EVEN and (native.MIRROR[0], native.MIRROR[10]) == (2, 4)
     for start, edges in enumerate(native.TRANSITIONS):
@@ -75,13 +73,14 @@ def check_language(frontier, three, gap, native, budget, signed):
             assert native.tagged(row.translate(native.SWAP), native.MIRROR[start]) == native.MIRROR[end]
 
     counts = Counter({0: 1})
-    for _ in range(PREFIX_ROWS):
+    for _ in range(prefix_rows):
         following = Counter()
         for start, multiplicity in counts.items():
             for end in native.TRANSITIONS[start]:
                 following[end] += multiplicity
         counts = following
-    assert counts.keys() == native.ODD and sum(counts.values()) == 3**PREFIX_ROWS
+    prefix_tags = native.ODD if prefix_rows % 2 else native.EVEN
+    assert counts.keys() == prefix_tags and sum(counts.values()) == 3**prefix_rows
     for word in frontier:
         mirror = word.translate(native.SWAP)
         for start in range(len(native.TRANSITIONS)):
@@ -123,9 +122,9 @@ def context_gains(native, budget, c, e):
     return gains
 
 
-def prefix_classes(rows, gains, box):
+def prefix_classes(rows, gains, box, prefix_rows):
     layer = {(0, ""): (box.make(Q(3, 4)), 1)}
-    for _ in range(PREFIX_ROWS):
+    for _ in range(prefix_rows):
         following = {}
         for (centers, context), (ratio, count) in layer.items():
             for row in rows:
@@ -141,12 +140,12 @@ def prefix_classes(rows, gains, box):
     census = Counter()
     for (centers, _), (_, count) in layer.items():
         census[centers] += count
-    assert census == {n: comb(PREFIX_ROWS, n) * 2**(PREFIX_ROWS - n)
-                      for n in range(PREFIX_ROWS + 1)}
+    assert census == {n: comb(prefix_rows, n) * 2**(prefix_rows - n)
+                      for n in range(prefix_rows + 1)}
     return layer
 
 
-def screen(frontier, terminal, layer, gains, one):
+def screen(frontier, terminal, layer, gains, one, prefix_rows):
     per_suffix = {}
     total_centers = Counter()
     for word in frontier:
@@ -169,7 +168,7 @@ def screen(frontier, terminal, layer, gains, one):
                 nearest = (distance, centers, context, image.lo, image.hi)
             sides["below" if image.hi < terminal.lo else "above"] += count
             total_centers[centers + suffix_centers] += count
-        assert sum(sides.values()) == 3**PREFIX_ROWS
+        assert sum(sides.values()) == 3**prefix_rows
         per_suffix[word] = {"frontier_joins": sum(sides.values()), "nearest": nearest,
                             "joins_by_side": sides}
     return per_suffix, total_centers
@@ -184,7 +183,9 @@ def main():
     parser.add_argument("adaptive_report", type=Path)
     parser.add_argument("--source", type=Path, default=HERE.parent,
                         help="landed ch39-folded-pell-signed-endpoint directory")
+    parser.add_argument("--depth", type=int, choices=range(119, 124), default=119)
     args = parser.parse_args()
+    prefix_rows = args.depth - SUFFIX_ROWS
     source = args.source.resolve()
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(source))
@@ -204,7 +205,7 @@ def main():
     assert max(adaptive["upper_excess_e80"].values()) < 0
     assert Q(adaptive["width_exact"]) == strength[1] - strength[0] > 0
     frontier, early_cap, uppers = check_frontier(three, gap, equality, signed, native)
-    counts = check_language(frontier, three, gap, native, budget, signed)
+    counts = check_language(frontier, three, gap, native, budget, signed, prefix_rows)
 
     budget.configure_grid(GRID)
     box = budget.I
@@ -213,20 +214,20 @@ def main():
     e = box.make(eta_lo / (2 - eta_lo), eta_hi / (2 - eta_hi))
     terminal = box.make(*(Q(n, signed.GRID) for n in gap["application_ratio_e105"]))
     gains = context_gains(native, budget, c, e)
-    layer = prefix_classes(native.ROWS, gains, box)
-    per_suffix, total_centers = screen(frontier, terminal, layer, gains, budget.ONE)
+    layer = prefix_classes(native.ROWS, gains, box, prefix_rows)
+    per_suffix, total_centers = screen(frontier, terminal, layer, gains, budget.ONE, prefix_rows)
     minimum = min(row["nearest"][0] for row in per_suffix.values())
     joins = sum(total_centers.values())
     assert joins == len(frontier) * sum(counts.values())
     print(json.dumps({
-        "depth": DEPTH,
+        "depth": args.depth,
         "physical_root": 0,
         "squared_threshold": str(budget.T),
         "closed_strength_bracket": list(map(str, strength)),
         "early_guide_squared_excess_upper": str(early_cap),
-        "tag10_joins": joins,
-        "tag4_joins": 0,
-        "prefix_tag_counts_after_45_rows": counts,
+        "tag10_joins": joins if prefix_rows % 2 else 0,
+        "tag4_joins": 0 if prefix_rows % 2 else joins,
+        f"prefix_tag_counts_after_{prefix_rows}_rows": counts,
         "strict_signed_upper_maxima_e105": uppers,
         "terminal_window_e128_binary": budget.pair(terminal),
         "denominator": GRID,

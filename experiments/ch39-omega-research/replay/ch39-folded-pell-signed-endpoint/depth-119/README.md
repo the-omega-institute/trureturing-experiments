@@ -59,3 +59,32 @@ printf '%s\n' 'b26dafc4f631bd0f9886ae4f0ff939a893fcfab26f66ec317aef894b724ba5d3 
 The verifier checks the three [report digests](inputs.json). Its output contains
 the exact strength pins, the signed maxima, the rooted tag and center-count
 censuses, and the nearest terminal interval for each suffix.
+
+
+## Depths 120 through 123
+
+The same inclusive localization and signed suffix cover apply across
+these four depths. A 74-row suffix leaves a prefix with the same parity
+as the full word. In odd parity the canonical orientation ends at
+physical tag 10. In even parity the exchanged orientation ends at
+physical tag 4. The gain bounds are invariant under exchanging rows 1
+and 2, so the same interval computation certifies the required
+orientation at either parity. In each case all classes are strictly
+separated from the closed terminal ratio window.
+
+Use the same three reports above. Supply the required depth to the
+replay and compare the output digest with the corresponding row.
+
+~~~sh
+for depth in 120 121 122 123; do
+    python3 -EBS "$signed/depth-119/replay.py" --depth "$depth" three-pair.json tight-gap.json adaptive.json > "depth-$depth.json"
+    sha256sum "depth-$depth.json"
+done
+~~~
+
+| Depth | Physical terminal tag | Separated classes | Output SHA-256 |
+| --- | --- | --- | --- |
+| 120 | 4 | 68,904 | c30b5489a0281b4f42b36906bebba0b21bc837eb28ce4b3580ad46139558c065 |
+| 121 | 10 | 70,470 | f5f20e44bcc16346d12c5ed3d6118e5d96cbbeeda11c4afb2b012e9f12235343 |
+| 122 | 4 | 72,036 | cfce27c85dbeb3ba39acc3bd529080909af9868402bf07eb5e63cdcc9f145618 |
+| 123 | 10 | 73,602 | 18ec6c23a3fec09f2cf63e6f3bd0a85be1def7850fed421bf6fbb4f80c9946a9 |
