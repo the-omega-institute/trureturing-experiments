@@ -92,3 +92,36 @@ all cumulative gate products. To reproduce it against the pinned source, run
 set -o pipefail
 python3 -IBS verify_phase_frames.py /path/to/trureturing | cmp exact-frames.json -
 ~~~
+
+## Fifth-order radial comparison
+
+On the Bell-localized input, use the pullback coordinates
+$(p,q,u,v,t)$, with $p+q=1$, $r=\sqrt{u^2+v^2}=1-q-2b$ and
+$z=v/u$. Here $b$ is the smaller eigenvalue of the first block.
+Let $\eta=1-c$ and $a=1-\eta/2$. A side row of sign $\epsilon$
+sends the inlet to
+$(cp+\eta/2,cq+\eta/2,cu,av+\epsilon\eta t/2,at+\epsilon\eta v/2)$.
+The central row multiplies $v$ and $t$ by $c$.
+The trace-normalized square gives the radial loss $1-r=2b+q$.
+
+The exact check first evaluates the fourth-last row at $z=1$ and
+zero smaller eigenvalues. It uses the successive inlet ratios
+$c/a^2$, $1/a$ and $c/a$ for the third-last side, center and final
+side. The final radial coefficients through order four are
+$7/32$, $19/64$ and $621/2048$ in orders two, three and four. In
+order five, opposite side signs with a side fourth-last row give
+$2269/8192$. Identical signs increase that coefficient by $192/8192$.
+A central fourth-last row increases either value by $24/8192$.
+[Exact coefficients](quintic-exact.json)
+
+The checker works in the truncated rational series modulo
+$\eta^6$. Scaling $u,v,t$ by $\sqrt{2}$ makes the coefficients rational.
+It binds the phase model and computes all six entries in the recorded
+table. The calculation concerns the radial part of the written
+asymptotic comparison. The all-depth infimum also uses a uniform
+localization estimate and finite witness words with small angular loss.
+
+~~~sh
+set -o pipefail
+python3 -IBS /path/to/quintic.py | cmp /path/to/quintic-exact.json -
+~~~
