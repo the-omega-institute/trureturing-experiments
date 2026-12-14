@@ -1,0 +1,114 @@
+{
+  "conclusion": {
+    "method": {
+      "comparator": {
+        "ending": "13223113223113223231132231132231132231132232311322311322311322311322311321321321231231",
+        "finite_periods": 300,
+        "odd_ending": "23113223113223113132231132231132231132231131322311322311322311322311322312312312132132",
+        "odd_period": "32",
+        "period": "31",
+        "transfer_error": "122412356723078816550416510193447334997205316895745346533187599308638583362702991897299766446285726137741028677246852943611120088549201268184389527503178417251174865426199064708624311529026857609921228511516122199853227200600841600502345793630764480681523606043827573912470621249286184322867755008640847800709598602595660879115672332722409566791771191447147536058472450010280102947072282759784233299903515167534351348876953125/33092614217022471475932033729198030807494761133788655648901473717785246862200720274633934245399463386817247191984023571961978428570102703201370268043723041915526018424116219997952202496399003757359163021705285189915435231890042630309722208602599598561875605352485176363916877712938051388014133656702904714774440277391020382638781414181442119162732724260174153787471672995154970821333463361689864799092917367527366250207704941934180711579956885406109386355950886124776576701143879894758560872168377675232950827602592458685487101202793470605532697770382783831596648586683627115156806122091470999750201194097725026540191744"
+      },
+      "displacement": "|x_f-x_0| <= D/k and |x_f-x_0-Delta/K| <= (M*d+L*d^2/2)/K. The optimized log-score increase is at most D^2/(2k).",
+      "matched_derivatives": "Lift the rational row map to ratio, transverse state, slope and Hessian. Eliminate ratio difference using the common terminal ratio. Bound the reference third log-score derivative on the full matched window.",
+      "matched_score_advantage_over_r561_e105": [
+        3626584872,
+        3626584873
+      ],
+      "original_finite_guide_displacement_upper": "7e-88",
+      "original_finite_guide_linearization_error_upper": "8e-172",
+      "reference_third_log_derivative_abs_upper": "1/10"
+    },
+    "open_scope": "The two depth-88-and-later context classes retain positive optimized score uppers. Finite endpoint attainment there remains open.",
+    "publication": {
+      "completion_sentinel": "/tmp/ch39-8453-evidence/sshx-r562-structural-and-delivery.AOheYuGZ/native-run-root/6b1fd9cfb680729bc614162d/attempt-1/completion.sentinel",
+      "result": "/tmp/ch39-8453-evidence/sshx-r562-structural-and-delivery.AOheYuGZ/native-run-root/6b1fd9cfb680729bc614162d/attempt-1/result.json"
+    },
+    "residual_pairs": {
+      "1322": {
+        "closed_phase_window": {
+          "denominator": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "numerators": [
+            "1001556612470053551525904210805270378203017106496232894182906817294649430938112806749819647908789458667535",
+            "1001556612470053551525904210805270378203017287501538550590153303305381472923207732766783186839857823609563"
+          ]
+        },
+        "depth87_hessian_gap_abs_upper": "4.50e-98",
+        "depth87_linearized_displacement_error_upper": "8.41e-196",
+        "depth87_slope_gap_abs_upper": "5.34e-99",
+        "even_suffix": "13223231132231132231132231132232311322311322311322311322311321321321231231",
+        "excluded_depths_inclusive": [
+          74,
+          87
+        ],
+        "minimum_remaining_depth": 88,
+        "odd_suffix": "23113132231132231132231132231131322311322311322311322311322312312312132132",
+        "prepending_contexts_even": [
+          "1132231132231",
+          "2132231132231"
+        ],
+        "prepending_contexts_odd": [
+          "2231132231132",
+          "1231132231132"
+        ],
+        "strict_log_radius_about_either_admitted_optimizer": "2.1e-50"
+      },
+      "2322": {
+        "even_suffix": "23223231132231132231132231132232311322311322311322311322311321321321231231",
+        "excluded_from_depth": 74,
+        "odd_suffix": "13113132231132231132231132231131322311322311322311322311322312312312132132",
+        "one_row_context_optimized_log_excess_upper": "-1.46e-88"
+      }
+    },
+    "scope": {
+      "even_tag": 4,
+      "first_covered_depth": 74,
+      "inherited_premises": [
+        "Full accepted depth-tail crossing and inclusive weak-hit localization",
+        "Invariant chart and first and second log-ratio derivative caps",
+        "Exact-tag tail admission, weighted transfer, and strong log-score curvature"
+      ],
+      "model": "Fixed Pell seed, native root-0 words, one retention per word, fixed sheet-blind Bell readout",
+      "odd_tag": 10,
+      "root_tag": 0,
+      "strength": [
+        "1871010966621635361442339354994812366283408444686970436993084599703193/10000000000000000000000000000000000000000000000000000000000000000000000",
+        "5846909270692610504507310484358788644635651390210188571132182599287273251789/31250000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "terminal_ratio_window": [
+        "21300753418539183401230703031537601347/21267647932558653966460912964485513216",
+        "85203013674156733604922812141919779159/85070591730234615865843651857942052864"
+      ],
+      "threshold": "196/25"
+    },
+    "statement": "At the full accepted fixed Pell tail crossing, the 2322 pair is strictly excluded at every covered depth. The 1322 pair is strictly excluded through depth 87, with two necessary contexts at depth 88 and beyond.",
+    "verdict": "propose",
+    "verification": {
+      "artifacts": {
+        "optimizer-receipt.json": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r562-structural-and-delivery.AOheYuGZ/residual-tail-optimizer-derivative/optimizer-receipt.json",
+          "sha256": "c7cb600616be8696e89ddf2d7d03b9fe5d6fe226642abee6384e804a7d51c3ac"
+        },
+        "optimizer.py": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r562-structural-and-delivery.AOheYuGZ/residual-tail-optimizer-derivative/optimizer.py",
+          "sha256": "f501ede2ce0f60ef6dc6f66de88f1fd8e3ebd86a0c94a48a1a7cd76af3396a09"
+        },
+        "proof.md": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r562-structural-and-delivery.AOheYuGZ/residual-tail-optimizer-derivative/proof.md",
+          "sha256": "898ba9b6935c4e46437c5e6545a25f909e6505f08ad4e0e7afbbaff48d3fe229"
+        }
+      },
+      "audit": "Verified real native statuses, zero carrier exits, sentinels, results and pinned hashes, and replayed the R560 and R561 arithmetic receipts byte for byte. R561 was verified directly from the native attempt because its batch report was empty when inspected.",
+      "audited_earlier_receipts": [
+        "/tmp/ch39-8453-evidence/sshx-r560-real-gap.Mix1LIfX/batch-report.json",
+        "/tmp/ch39-8453-evidence/sshx-r560-real-gap.Mix1LIfX/native-run-root/6b1fd3e3cd8818f8724c8da7/attempt-1/result.json",
+        "/tmp/ch39-8453-evidence/sshx-r561-freeze-and-structure.9wk3sANQ/native-run-root/6b1fd73ab48fba3e1149d5f7/attempt-1/result.json"
+      ],
+      "command": "set -o pipefail; python3 -IBS optimizer.py | cmp - optimizer-receipt.json",
+      "new_receipt_replayed_byte_for_byte": true,
+      "workdir": "/tmp/ch39-8453-evidence/sshx-r562-structural-and-delivery.AOheYuGZ/residual-tail-optimizer-derivative"
+    },
+    "workstream": "residual-tail-optimizer-derivative"
+  },
+  "log_ref": "/tmp/ch39-8453-evidence/sshx-r562-structural-and-delivery.AOheYuGZ/native-run-root/6b1fd9cfb680729bc614162d/attempt-1/worker.stdout.log"
+}

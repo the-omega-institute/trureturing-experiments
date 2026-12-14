@@ -1,0 +1,73 @@
+{
+  "archive_sha256": {
+    "archive/8453-depth124-closure-root.qOFUI7LW/landed-full.stdout": "0b2851dc69e98716fe14c88913b7680a67389e7d2fa77cc6469084223ac55768",
+    "archive/8453-depth126-root.xywacD5Z/landed-depth-126.json": "a048f69d2a043b7e5ee5a8c920031a6beb289c156048f86c8f77e54054fdcebc",
+    "archive/sshx-r546-physical-closure-and-sharper-bound.yxuCor1a/strict-119-port-audit/AUDIT.md": "b293ecd95f0a0631414b5c26be6f5d908d0b69877ce30c8d6bd864ece06e6050",
+    "archive/sshx-r546-physical-closure-and-sharper-bound.yxuCor1a/strict-119-port-audit/independent-audit.json": "65a0413a2febf03104dac9e78fd1a32ccac099166a9f4f27853d33aaef7f71cc",
+    "archive/sshx-r547-rooted-bound-and-layer-cuts.V3UFkQuh/depth119-to-122-endpoint/PROOF.md": "58d36d7863070d4061678a026fce2fbc62f2fb21310388fb942b8c911a968e8b",
+    "archive/sshx-r547-rooted-bound-and-layer-cuts.V3UFkQuh/depth119-to-122-endpoint/endpoint-data.json": "7c8937dc2f3df2acef8ea6678dc950e057eed5ab77b8e56a883899f738d35d27",
+    "archive/sshx-r560-real-gap.Mix1LIfX/all-depth-frontier-invariant/frontier-receipt.json": "2a119a614d5285acf983523bf11609a038928f58ef13a5e15e470dc0ce77939d",
+    "archive/sshx-r560-real-gap.Mix1LIfX/all-depth-frontier-invariant/frontier.py": "3250249f8b3c5f0b9bb126f24eee57d8bae84c11f48ea45c17e41bd3b63abf8f",
+    "archive/sshx-r560-real-gap.Mix1LIfX/all-depth-frontier-invariant/proof.md": "e740a5ef04b28a7ee1adf446cacdbcf9119729c4f4efbaf27543b89fb8bc0cae",
+    "archive/sshx-r560-real-gap.Mix1LIfX/native-run-root/6b1fd3e3cd8818f8724c8da7/attempt-1/result.json": "80cfeeddf48e522716d9a9ab2fa4c6e86e7254c9a90ff28ffc5f029c65e044d4",
+    "archive/sshx-r561-freeze-and-structure.9wk3sANQ/native-run-root/6b1fd73ab48fba3e1149d5f7/attempt-1/result.json": "2a8cab63fc694e1c00aac4116e329889e5e9bcc92188759eec7f107e5db54cd8",
+    "archive/sshx-r561-freeze-and-structure.9wk3sANQ/two-residual-suffix-pairs/proof.md": "849d9e7b7dcf1f0de533e2a44bb38c4aacc8c1d4ad538a69558ea9cbd9942554",
+    "archive/sshx-r561-freeze-and-structure.9wk3sANQ/two-residual-suffix-pairs/replay_residual.py": "9711bb3c1bdd824533b471629d719342b9c710b74aebaa8b0eef81ab11b1f87d",
+    "archive/sshx-r561-freeze-and-structure.9wk3sANQ/two-residual-suffix-pairs/residual-receipt.json": "0c223fc951ad942e1de3adb7df5086fd560e0446299f3332e088de48ab80b81e",
+    "archive/sshx-r562-structural-and-delivery.AOheYuGZ/native-run-root/6b1fd9cfb680729bc614162d/attempt-1/result.json": "4164806c9b53b27c3d5717e56ea0ce814e85694ca42c25d8457648a9a696232c",
+    "archive/sshx-r562-structural-and-delivery.AOheYuGZ/native-run-root/6b1fd9cfb680729bc614162d/attempt-1/status.json": "55f649df270aafcf252a34c6e7b6a65caa4bf73b7e0fc9c51c63999ad6cdd72d",
+    "archive/sshx-r562-structural-and-delivery.AOheYuGZ/residual-tail-optimizer-derivative/optimizer-receipt.json": "c7cb600616be8696e89ddf2d7d03b9fe5d6fe226642abee6384e804a7d51c3ac",
+    "archive/sshx-r562-structural-and-delivery.AOheYuGZ/residual-tail-optimizer-derivative/optimizer.py": "f501ede2ce0f60ef6dc6f66de88f1fd8e3ebd86a0c94a48a1a7cd76af3396a09",
+    "archive/sshx-r562-structural-and-delivery.AOheYuGZ/residual-tail-optimizer-derivative/proof.md": "898ba9b6935c4e46437c5e6545a25f909e6505f08ad4e0e7afbbaff48d3fe229",
+    "archive/sshx-r563-real-gap-and-residual.KvAWDBmK/native-run-root/6b1fdc4a925dea042bed2c08/attempt-1/result.json": "d62ac955117f4f54c41281887e85943d39b071064a0fa346b9f40b7de3e6b4c9",
+    "archive/sshx-r563-real-gap-and-residual.KvAWDBmK/residual-pair-direct-audit/direct_audit.py": "a4ea77a1fa338a9be579a78a4e0f23d9068c29c5de9f55a052e094166f951bbb",
+    "archive/sshx-r563-real-gap-and-residual.KvAWDBmK/residual-pair-port/README.md": "b7f766554c0965a122714b1b86d92e58ef8cd80aa6a65319f0bcd8b3aae2302d",
+    "archive/sshx-r563-real-gap-and-residual.KvAWDBmK/residual-pair-port/inputs.json": "ce50f6c10dff376a33b01e0814c55349a821044fd264a51c0db5b446b3f26368",
+    "archive/sshx-r563-real-gap-and-residual.KvAWDBmK/residual-pair-port/replay.py": "fbbd575572f6d8ab7bbcdaefc153361e127099c7b5191f971e55e99cd60c9867",
+    "archive/sshx-r564-optimizer-and-scope.mNr5Pfpo/alternating-period-dominance/prepend-receipt.json": "05854f50b189664e0310031bdb2bd9acf11762cb90c061c0ea6e1ebad6a59dd0",
+    "archive/sshx-r564-optimizer-and-scope.mNr5Pfpo/alternating-period-dominance/prepend_automaton.py": "00343bdfa6d680b07c9c8cda272c4e9884f355024c2b36d1610a7c7b32384600",
+    "archive/sshx-r564-optimizer-and-scope.mNr5Pfpo/alternating-period-dominance/proof.md": "4ae8b07ceb4c0e6e0c0b249b204e7ffe872ebd553466d5d249aee7fecb72d7ad",
+    "archive/sshx-r564-optimizer-and-scope.mNr5Pfpo/native-run-root/6b1fdee5c66b32fe7f5b2302/attempt-1/result.json": "b017cdc6a330b6d2db47acd45f80182e23fb992b445830c9ad244db9d3e00762",
+    "archive/sshx-r564-optimizer-and-scope.mNr5Pfpo/native-run-root/6b1fdee5e3228be4e95d1cd8/attempt-1/result.json": "5689047c8d16e36a2d3891a1e1e07c2065907ad35818816f0c8b870a71edfce1",
+    "archive/sshx-r564-optimizer-and-scope.mNr5Pfpo/optimizer-two-context-audit/audit-receipt.json": "44219652d1222fb16c4e0561ca7a92f83ae62f07cbd28bd492b12d85798ca500",
+    "archive/sshx-r564-optimizer-and-scope.mNr5Pfpo/optimizer-two-context-audit/audit_optimizer.py": "36ad0df5af4b4d34ac6cab48476483d61171b2fb272ffbfca57dffcff487d310",
+    "archive/sshx-r566-final-context-and-proof.QdsaAD8b/native-run-root/6b1fe2d78c0e645412a01e67/attempt-1/result.json": "c46f3d28fa0dc06a4c97d914ab4111f65c4bd4c41fe496285f43545008bfaff7",
+    "archive/sshx-r566-final-context-and-proof.QdsaAD8b/prepend-visit-induction-audit/audit-receipt.json": "2cd9a9365b341d30134da6f964d034a6704230c4849d095858b236a6c5707185",
+    "archive/sshx-r566-final-context-and-proof.QdsaAD8b/prepend-visit-induction-audit/audit.md": "6d1d1c2816dee9feeec547ef833fed6b22f9333a374db40cf81533a4d458415e",
+    "archive/sshx-r566-final-context-and-proof.QdsaAD8b/prepend-visit-induction-audit/audit.py": "4f7666cdb3c65e8b141b815ad3bbc566044b983aa00f78d8eef3b44fc06944a7"
+  },
+  "audit_receipt": "archive/sshx-r564-optimizer-and-scope.mNr5Pfpo/optimizer-two-context-audit/audit-receipt.json",
+  "experiments": {
+    "commit": "ee58c7288d659e0cab908bf3742f634d098b9837",
+    "repository": "https://github.com/the-omega-institute/trureturing-experiments.git",
+    "sha256": {
+      "experiments/ch39-omega-research/replay/ch39-folded-pell-all-tags-closure.md": "9b6d0ae2c7922ffbcd6d11ad79db09f928051178a274b6e91174905541d00d02",
+      "experiments/ch39-omega-research/replay/ch39-folded-pell-fixed-retention.md": "1ebbf135641fb9c3997b987149e751860983aace924f0e9f1414af257ad48682",
+      "experiments/ch39-omega-research/replay/ch39-folded-pell-native-language.py": "f74f6971d261039df55f2c9f084964942fa3ee4aa513306ef15f9c60631d3f08",
+      "experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/asymptotic.md": "a72ec34b324245daac4532cdc8a215be3130cf16e53d6977fcfdebe0926fcc0a",
+      "experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/closure-124/original/tail.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/closure-124/original/tail.stdin": "1e8ec6f535ddd66a6793383ae81bd0ee91244836a1f05246cb02b16c109020da",
+      "experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/closure-124/original/tail.stdout": "bd5e292edee49d3dbf072fe74d561770c33b7ec8c5b08b1d7f3fbdbc4e9a934a",
+      "experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/inputs.json": "a996853af7e7af1d3f606ac59eb8aac704b81db01d796332ea209f690807e0e4",
+      "experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/tie-124/endpoint-window.json": "846a0e08bc000a1d2d8760453a492cf18a5fc2313fc289f3b98b801fe625f3a0",
+      "experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/tie-124/matched.py": "b4779a22a5ca6df81534a7297a3e8f5cc9fb31cd08bbbb23cfb5fc4af3bb6d95",
+      "experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/tie-124/receipt.json": "c5a9425080f1a49f986c4874da5c7f8f42431ed524b6f86b86e06c84698b2420",
+      "experiments/ch39-omega-research/replay/ch39-folded-pell-profile-curvature.md": "9e1a86bb5768b839af198e513b15b83345f72b58438b25f8e1b4cbbb28999898"
+    }
+  },
+  "optimizer_source": "archive/sshx-r562-structural-and-delivery.AOheYuGZ/residual-tail-optimizer-derivative/optimizer.py",
+  "residual_source": "archive/sshx-r561-freeze-and-structure.9wk3sANQ/two-residual-suffix-pairs/replay_residual.py",
+  "stage_results": {
+    "R560": "archive/sshx-r560-real-gap.Mix1LIfX/native-run-root/6b1fd3e3cd8818f8724c8da7/attempt-1/result.json",
+    "R561": "archive/sshx-r561-freeze-and-structure.9wk3sANQ/native-run-root/6b1fd73ab48fba3e1149d5f7/attempt-1/result.json",
+    "R562": "archive/sshx-r562-structural-and-delivery.AOheYuGZ/native-run-root/6b1fd9cfb680729bc614162d/attempt-1/result.json",
+    "R563": "archive/sshx-r563-real-gap-and-residual.KvAWDBmK/native-run-root/6b1fdc4a925dea042bed2c08/attempt-1/result.json",
+    "R564": "archive/sshx-r564-optimizer-and-scope.mNr5Pfpo/native-run-root/6b1fdee5c66b32fe7f5b2302/attempt-1/result.json"
+  },
+  "visit_induction": {
+    "approval_result": "archive/sshx-r566-final-context-and-proof.QdsaAD8b/native-run-root/6b1fe2d78c0e645412a01e67/attempt-1/result.json",
+    "audit_source": "archive/sshx-r566-final-context-and-proof.QdsaAD8b/prepend-visit-induction-audit/audit.py",
+    "prepend_source": "archive/sshx-r564-optimizer-and-scope.mNr5Pfpo/alternating-period-dominance/prepend_automaton.py",
+    "proposal_result": "archive/sshx-r564-optimizer-and-scope.mNr5Pfpo/native-run-root/6b1fdee5e3228be4e95d1cd8/attempt-1/result.json"
+  }
+}

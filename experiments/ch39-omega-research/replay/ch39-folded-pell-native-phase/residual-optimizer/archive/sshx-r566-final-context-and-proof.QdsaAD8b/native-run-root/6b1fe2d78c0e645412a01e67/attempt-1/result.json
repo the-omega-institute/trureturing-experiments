@@ -1,0 +1,136 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "summary": "The independent audit confirms the R564 finite ledger and unbounded prepend induction. Within the pinned R562 localization, every nonempty prepend of context 2132231132231 is excluded and the sole remaining necessary class is the suffix 231132231132231 followed by the pinned 74-row suffix, with rows 1 and 2 exchanged at odd depth. Finite endpoint attainment in this class remains open.",
+    "scope": {
+      "audited_target": "/tmp/ch39-8453-evidence/sshx-r564-optimizer-and-scope.mNr5Pfpo/alternating-period-dominance",
+      "threshold_squared": "196/25",
+      "hypotheses": [
+        "Full accepted depth-tail crossing and original closed strength bracket",
+        "Fixed Pell seed (2,1,1,-2), inlet chart (3/4,0,0,0), one retention per history",
+        "Native root tag 0 and fixed sheet-blind Bell readout",
+        "R562 two-context localization and closed ratio window J+",
+        "Pinned exact-tag profile admission, steering and weighted matched transfer"
+      ],
+      "native_targets": {
+        "even": 4,
+        "odd": 10
+      }
+    },
+    "findings": {
+      "graph": {
+        "states": 88,
+        "edges": 264,
+        "states_by_orientation": {
+          "even": {
+            "1132231132231": 37,
+            "2132231132231": 7
+          },
+          "odd": {
+            "1132231132231": 37,
+            "2132231132231": 7
+          }
+        },
+        "exact_agreement": "All state identities, root flags, cylinder labels and labelled transitions."
+      },
+      "sign_ledger": {
+        "cylinders": 18,
+        "scale": "1e-107",
+        "B_upper": -421615,
+        "A_1_2_33_upper": -848872,
+        "A_i13_upper": 18561,
+        "A_ij23_lower": 25781,
+        "A_3223_lower": 45230,
+        "Q_minus_P": [
+          50266,
+          50267
+        ],
+        "min_divisor_lower": "0.812898482373",
+        "reference_transfer_error_upper": "3.700e-195",
+        "combined_guide_error_upper": "3.802e-195"
+      },
+      "rooted_short_stops": {
+        "3": {
+          "depth": 88,
+          "tag": 4,
+          "relative_to_J_plus": "below"
+        },
+        "13": {
+          "depth": 89,
+          "tag": 10,
+          "relative_to_J_plus": "below"
+        },
+        "23": {
+          "depth": 89,
+          "tag": 10,
+          "relative_to_J_plus": "below"
+        },
+        "123": {
+          "depth": 90,
+          "tag": 4,
+          "relative_to_J_plus": "above"
+        },
+        "223": {
+          "depth": 90,
+          "tag": 4,
+          "relative_to_J_plus": "above"
+        },
+        "323": {
+          "depth": 90,
+          "tag": 4,
+          "relative_to_J_plus": "below"
+        }
+      },
+      "induction": "Native cut tags are exact reverse preimages under every older physical row. The cylinder suffix persists after entry and the transverse invariant puts the older-prefix inlet inside the same uniform enclosure. This extends the sign to all visits, with one transfer error per comparison. Admission of Q and its strict improvement over P exclude every i13 cylinder.",
+      "original_optimizer_dominance": "Fails in both orientations by the strict 3223 bound near the contained P optimizer and pinned exact-tag steering.",
+      "residual": {
+        "status": "finite endpoint attainment open",
+        "minimum_depth": 91,
+        "minimum_even_depth": 92,
+        "even_normalized_prepend_ending": "23",
+        "even_normalized_suffix_before_S": "231132231132231",
+        "S": "13223231132231132231132231132232311322311322311322311322311321321321231231",
+        "terminal_ratio": "J+"
+      }
+    },
+    "verification": {
+      "implementation": "Independent graph, enclosures, one-sided secants and pullback. Reused the pinned outward integer arithmetic primitive and upstream inputs.",
+      "checks": [
+        {
+          "command": "set -o pipefail; /home/heca/.local/bin/python3.13 -IBS audit.py | cmp - audit-receipt.json",
+          "exit_code": 0,
+          "workdir": "/tmp/ch39-8453-evidence/sshx-r566-final-context-and-proof.QdsaAD8b/prepend-visit-induction-audit"
+        },
+        {
+          "command": "set -o pipefail; /home/heca/.local/bin/python3.13 -IBS prepend_automaton.py | cmp - prepend-receipt.json",
+          "exit_code": 0,
+          "workdir": "/tmp/ch39-8453-evidence/sshx-r564-optimizer-and-scope.mNr5Pfpo/alternating-period-dominance"
+        },
+        {
+          "check": "Compared every reconstructed graph state and edge to the archived receipt and checked overlap of the independently recomputed and archived intervals for all 18 cylinders.",
+          "status": "pass"
+        }
+      ],
+      "artifacts": {
+        "audit.py": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r566-final-context-and-proof.QdsaAD8b/prepend-visit-induction-audit/audit.py",
+          "sha256": "4f7666cdb3c65e8b141b815ad3bbc566044b983aa00f78d8eef3b44fc06944a7"
+        },
+        "audit-receipt.json": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r566-final-context-and-proof.QdsaAD8b/prepend-visit-induction-audit/audit-receipt.json",
+          "sha256": "2cd9a9365b341d30134da6f964d034a6704230c4849d095858b236a6c5707185"
+        },
+        "audit.md": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r566-final-context-and-proof.QdsaAD8b/prepend-visit-induction-audit/audit.md",
+          "sha256": "6d1d1c2816dee9feeec547ef833fed6b22f9333a374db40cf81533a4d458415e"
+        }
+      },
+      "original_sha256": {
+        "proof.md": "4ae8b07ceb4c0e6e0c0b249b204e7ffe872ebd553466d5d249aee7fecb72d7ad",
+        "prepend_automaton.py": "00343bdfa6d680b07c9c8cda272c4e9884f355024c2b36d1610a7c7b32384600",
+        "prepend-receipt.json": "05854f50b189664e0310031bdb2bd9acf11762cb90c061c0ea6e1ebad6a59dd0"
+      }
+    }
+  },
+  "log_ref": "/tmp/ch39-8453-evidence/sshx-r566-final-context-and-proof.QdsaAD8b/native-run-root/6b1fe2d78c0e645412a01e67/attempt-1/worker.stdout.log"
+}

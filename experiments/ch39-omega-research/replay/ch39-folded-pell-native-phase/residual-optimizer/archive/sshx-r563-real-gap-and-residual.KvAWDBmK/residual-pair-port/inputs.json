@@ -1,0 +1,35 @@
+{
+  "archive_sha256": {
+    "archive/8453-depth124-closure-root.qOFUI7LW/landed-full.stdout": "0b2851dc69e98716fe14c88913b7680a67389e7d2fa77cc6469084223ac55768",
+    "archive/8453-depth126-root.xywacD5Z/landed-depth-126.json": "a048f69d2a043b7e5ee5a8c920031a6beb289c156048f86c8f77e54054fdcebc",
+    "archive/sshx-r546-physical-closure-and-sharper-bound.yxuCor1a/strict-119-port-audit/AUDIT.md": "b293ecd95f0a0631414b5c26be6f5d908d0b69877ce30c8d6bd864ece06e6050",
+    "archive/sshx-r546-physical-closure-and-sharper-bound.yxuCor1a/strict-119-port-audit/independent-audit.json": "65a0413a2febf03104dac9e78fd1a32ccac099166a9f4f27853d33aaef7f71cc",
+    "archive/sshx-r547-rooted-bound-and-layer-cuts.V3UFkQuh/depth119-to-122-endpoint/PROOF.md": "58d36d7863070d4061678a026fce2fbc62f2fb21310388fb942b8c911a968e8b",
+    "archive/sshx-r547-rooted-bound-and-layer-cuts.V3UFkQuh/depth119-to-122-endpoint/endpoint-data.json": "7c8937dc2f3df2acef8ea6678dc950e057eed5ab77b8e56a883899f738d35d27",
+    "archive/sshx-r560-real-gap.Mix1LIfX/all-depth-frontier-invariant/frontier-receipt.json": "2a119a614d5285acf983523bf11609a038928f58ef13a5e15e470dc0ce77939d",
+    "archive/sshx-r560-real-gap.Mix1LIfX/all-depth-frontier-invariant/frontier.py": "3250249f8b3c5f0b9bb126f24eee57d8bae84c11f48ea45c17e41bd3b63abf8f",
+    "archive/sshx-r560-real-gap.Mix1LIfX/all-depth-frontier-invariant/proof.md": "e740a5ef04b28a7ee1adf446cacdbcf9119729c4f4efbaf27543b89fb8bc0cae",
+    "archive/sshx-r561-freeze-and-structure.9wk3sANQ/two-residual-suffix-pairs/proof.md": "849d9e7b7dcf1f0de533e2a44bb38c4aacc8c1d4ad538a69558ea9cbd9942554",
+    "archive/sshx-r561-freeze-and-structure.9wk3sANQ/two-residual-suffix-pairs/replay_residual.py": "9711bb3c1bdd824533b471629d719342b9c710b74aebaa8b0eef81ab11b1f87d",
+    "archive/sshx-r561-freeze-and-structure.9wk3sANQ/two-residual-suffix-pairs/residual-receipt.json": "0c223fc951ad942e1de3adb7df5086fd560e0446299f3332e088de48ab80b81e"
+  },
+  "experiments": {
+    "commit": "ee58c7288d659e0cab908bf3742f634d098b9837",
+    "repository": "https://github.com/the-omega-institute/trureturing-experiments.git",
+    "sha256": {
+      "experiments/ch39-omega-research/replay/ch39-folded-pell-all-tags-closure.md": "9b6d0ae2c7922ffbcd6d11ad79db09f928051178a274b6e91174905541d00d02",
+      "experiments/ch39-omega-research/replay/ch39-folded-pell-fixed-retention.md": "1ebbf135641fb9c3997b987149e751860983aace924f0e9f1414af257ad48682",
+      "experiments/ch39-omega-research/replay/ch39-folded-pell-native-language.py": "f74f6971d261039df55f2c9f084964942fa3ee4aa513306ef15f9c60631d3f08",
+      "experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/asymptotic.md": "a72ec34b324245daac4532cdc8a215be3130cf16e53d6977fcfdebe0926fcc0a",
+      "experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/closure-124/original/tail.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/closure-124/original/tail.stdin": "1e8ec6f535ddd66a6793383ae81bd0ee91244836a1f05246cb02b16c109020da",
+      "experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/closure-124/original/tail.stdout": "bd5e292edee49d3dbf072fe74d561770c33b7ec8c5b08b1d7f3fbdbc4e9a934a",
+      "experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/inputs.json": "a996853af7e7af1d3f606ac59eb8aac704b81db01d796332ea209f690807e0e4",
+      "experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/tie-124/endpoint-window.json": "846a0e08bc000a1d2d8760453a492cf18a5fc2313fc289f3b98b801fe625f3a0",
+      "experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/tie-124/matched.py": "b4779a22a5ca6df81534a7297a3e8f5cc9fb31cd08bbbb23cfb5fc4af3bb6d95",
+      "experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/tie-124/receipt.json": "c5a9425080f1a49f986c4874da5c7f8f42431ed524b6f86b86e06c84698b2420",
+      "experiments/ch39-omega-research/replay/ch39-folded-pell-profile-curvature.md": "9e1a86bb5768b839af198e513b15b83345f72b58438b25f8e1b4cbbb28999898"
+    }
+  },
+  "residual_source": "archive/sshx-r561-freeze-and-structure.9wk3sANQ/two-residual-suffix-pairs/replay_residual.py"
+}
