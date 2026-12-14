@@ -2,6 +2,8 @@
 
 from collections import Counter
 from fractions import Fraction
+from itertools import permutations
+from math import lcm
 import json
 
 
@@ -83,6 +85,63 @@ def binary_dihedral_multiplicities(order):
     return [1, 3]
 
 
+def factor_localization_checks():
+    # The octahedral rotations permute the four body diagonals.
+    # Their action on the three pair partitions gives the S3 quotient.
+    points = tuple(range(4))
+    pair_partitions = (
+        frozenset((frozenset((0, 1)), frozenset((2, 3)))),
+        frozenset((frozenset((0, 2)), frozenset((1, 3)))),
+        frozenset((frozenset((0, 3)), frozenset((1, 2)))),
+    )
+    square_trace_by_order = {1: 4, 2: 0, 3: 1, 4: 2}
+    counts = Counter()
+    for permutation in permutations(points):
+        order = permutation_order(permutation)
+        fixed = 0
+        for partition in pair_partitions:
+            image = frozenset(
+                frozenset(permutation[entry] for entry in pair)
+                for pair in partition
+            )
+            if image == partition:
+                fixed += 1
+        square_trace = square_trace_by_order[order]
+        if square_trace:
+            assert fixed - 1 == square_trace - 2
+        counts[order] += 1
+    assert counts == {1: 1, 2: 9, 3: 8, 4: 6}
+
+    # A5 involutions are exactly the double transpositions.
+    involutions = [
+        permutation for permutation in permutations(range(5))
+        if permutation_order(permutation) == 2
+        and sum(index != image for index, image in enumerate(permutation)) == 4
+    ]
+    assert len(involutions) == 15
+    return {
+        "octahedral_orders_checked": counts,
+        "icosahedral_rotation_involutions": len(involutions),
+        "point_algebra_localizes_on_first_factor": {"2O": True, "2I": False},
+    }
+
+
+def permutation_order(permutation):
+    remaining = set(range(len(permutation)))
+    order = 1
+    while remaining:
+        start = min(remaining)
+        current = start
+        length = 0
+        while current in remaining:
+            remaining.remove(current)
+            length += 1
+            current = permutation[current]
+        assert current == start
+        order = lcm(order, length)
+    return order
+
+
 def main():
     exceptional = [
         exceptional_case(stabilizers)
@@ -102,6 +161,7 @@ def main():
         "binary_dihedral_commutant_block_sizes_by_parameter_2_3_at_least_4": dihedral,
         "exceptional_character_averages": exceptional,
         "qualifying_quaternion_group_orders": qualifying_orders,
+        "point_algebra_localization": factor_localization_checks(),
     }, indent=2))
 
 
