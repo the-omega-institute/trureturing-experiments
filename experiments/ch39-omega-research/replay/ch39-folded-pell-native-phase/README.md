@@ -159,3 +159,12 @@ The R600 upper review gives a positive-reader word of length
 \(O(\eta^{-1})\) at each sufficiently small positive real \(\eta\),
 including exact switches, with phase error \(O(\eta^{241/32})\).
 [Both reviews, exact native attachment and replay](fifteenth-order/README.md)
+
+## Sixteenth-order deficit near full retention
+
+Both finite-word loss infima extend to
+\(P_{15}(\eta)+(3989643753390221/140737488355328)\eta^{16}+O(\eta^{17})\).
+The R602 reviews establish a uniform all-word lower bound and a
+positive-reader word of length \(O(\eta^{-1})\) for every sufficiently small
+positive real \(\eta\), with phase error \(O(\eta^9)\).
+[Both reviews, exact native attachment and replay](sixteenth-order/README.md)
