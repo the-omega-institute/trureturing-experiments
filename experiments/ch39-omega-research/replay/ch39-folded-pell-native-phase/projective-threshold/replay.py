@@ -15,6 +15,7 @@ BELL = ((1, 1, 1, -1), (1, -1, -1, -1), (1, -1, -1, -1), (-1, -1, -1, 1))
 PRIMES = (5, 13, 29, 31)
 PHASE_MODEL_SHA256 = "1e1b64fafb081f4f6103dc4b7107d801987ef81877e1703ca4e1f0e618636ad5"
 QUADRATIC_INPUTS_SHA256 = "d2bf7d25bddf8584d0357246ec57d20db348d998c9be6eafae5ff011c282371f"
+ENDPOINT_LENGTH_INPUTS_SHA256 = "fdf2ab0bb86a82edba674911bd02efb36e3e2299934fc5635de1ecdc55c0a716"
 HEIGHT_CAP = 10**16
 VALUATION_CAPS = {3: 2, 7: 1, 19: 1}
 COEFFICIENT_BASIS = (
@@ -327,7 +328,7 @@ def endpoint_replay(gates, model, source_commit, source_hashes):
                 seen.add(key)
                 pending.append((*key, word + (address,)))
 
-    return {
+    receipt = {
         "source_commit": source_commit, "source_hashes": source_hashes,
         "states": len(seen), "product_orbit": len(products),
         "matching_endpoint_rows": [[sign, row, count]
@@ -336,6 +337,7 @@ def endpoint_replay(gates, model, source_commit, source_hashes):
         "samples": [dict(depth=d, central=m, terminal_row=row, sign=s, **sample)
                     for (d, m, row, s), sample in sorted(examples.items())],
     }
+    return receipt, sorted(numerators)
 
 
 def columns_of_adjugate(rows):
@@ -357,7 +359,7 @@ def has_quadratic_root(coefficients, lower, upper):
     return left*right < 0 or (left > 0 and right > 0 and lower < Fraction(-b, 2*a) < upper)
 
 
-def enumerate_quadratics(lower, upper):
+def enumerate_quadratics(lower, upper, height_cap):
     midpoint = (lower + upper) / 2
     scale = round(1 / (upper - lower))
     r2, r1 = round(scale * midpoint**2), round(scale * midpoint)
@@ -368,7 +370,7 @@ def enumerate_quadratics(lower, upper):
     determinant = abs(dot(rows[0], adjugate[0]))
     assert determinant == scale
     third_bound = 1 + scale * (upper - lower) * (upper + midpoint + 1) / 2
-    bounds = tuple(int(HEIGHT_CAP * (abs(x) + abs(y) + third_bound*abs(z)) / determinant)
+    bounds = tuple(int(height_cap * (abs(x) + abs(y) + third_bound*abs(z)) / determinant)
                    for x, y, z in adjugate)
 
     candidates = []
@@ -376,7 +378,7 @@ def enumerate_quadratics(lower, upper):
         coefficients = tuple(dot(coordinates, column) for column in zip(*COEFFICIENT_BASIS))
         a, b, d = coefficients
         height = max(a, abs(b), abs(d))
-        if (a > 0 and height <= HEIGHT_CAP and gcd(gcd(a, b), d) == 1
+        if (a > 0 and height <= height_cap and gcd(gcd(a, b), d) == 1
                 and has_quadratic_root(coefficients, lower, upper)):
             candidates.append((height, coefficients, coordinates))
     return bounds, sorted(candidates)
@@ -494,7 +496,7 @@ def quadratic_replay(vectors, first, gates, row_squares, source_commit, source_h
 
     valuations = check_valuation_caps(first, set(row_squares), signs)
     primes = {p: check_excluding_prime(p) for p in QUADRATIC_PRIMES}
-    bounds, candidates = enumerate_quadratics(lower, upper)
+    bounds, candidates = enumerate_quadratics(lower, upper, HEIGHT_CAP)
     assert len(candidates) == 20
     result = []
     for height, coefficients, coordinates in candidates:
@@ -515,6 +517,269 @@ def quadratic_replay(vectors, first, gates, row_squares, source_commit, source_h
     expected = (directory / "quadratic-certificate.json").read_bytes()
     assert sha256(expected).hexdigest() == inputs["r578_original"]["certificate"]["sha256"]
     assert (json.dumps(certificate, indent=2) + "\n").encode("utf-8") == expected
+    return inputs, json.loads(expected)
+
+
+def enumerate_rationals(lower, upper, parents, denominator_cap):
+    (left_num, left_den), (right_num, right_den) = parents
+    assert left_den > 0 and right_den > 0
+    assert right_num * left_den - left_num * right_den == 1
+    assert Fraction(left_num, left_den) < lower < upper < Fraction(right_num, right_den)
+    candidates = []
+    for i in range(1, (denominator_cap - right_den) // left_den + 1):
+        for j in range(1, (denominator_cap - i * left_den) // right_den + 1):
+            if gcd(i, j) != 1:
+                continue
+            a, b = i * left_num + j * right_num, i * left_den + j * right_den
+            if lower <= Fraction(a, b) <= upper:
+                candidates.append((b, a, (i, j)))
+    return sorted(candidates)
+
+
+def small_excluding_primes(cap):
+    for prime in range(3, cap + 1, 2):
+        if prime in VALUATION_CAPS or not trial_prime(prime):
+            continue
+        target = -19 * pow(9, -1, prime) % prime
+        forbidden = {prime - 1, target, pow(target, -1, prime)}
+        # The sparse first shape has one Bell sign on its support. A split
+        # can first occur after squaring its ratio 81 at the second gate.
+        if (81 % prime != prime - 1
+                and forbidden.isdisjoint(squaring_orbit(16, prime))
+                and forbidden.isdisjoint(squaring_orbit(81**2, prime))):
+            yield prime
+
+
+def check_rational_prime_witnesses(records, certificates, small_primes):
+    proven = set(small_primes)
+
+    def prove_prime(prime):
+        if prime in proven:
+            return
+        factors = certificates.get(str(prime))
+        if factors is None:
+            assert trial_prime(prime)
+        else:
+            part = prod(q**power for q, power in factors)
+            assert part**2 > prime and (prime - 1) % part == 0
+            assert pow(2, prime - 1, prime) == 1
+            for q, power in factors:
+                assert 2 <= q < prime and power > 0
+                prove_prime(q)
+                assert gcd(pow(2, (prime - 1) // q, prime) - 1, prime) == 1
+        proven.add(prime)
+
+    bases = (16, 81)
+    for text, witness in records.items():
+        prime = int(text)
+        prove_prime(prime)
+        assert prime not in (2, 3, 7, 19)
+        target = -19 * pow(9, -1, prime) % prime
+        if witness["method"] == "complete squaring orbits":
+            forbidden = {prime - 1, target, pow(target, -1, prime)}
+            assert all(forbidden.isdisjoint(squaring_orbit(base, prime)) for base in bases)
+            continue
+
+        even_part = (prime - 1) & -(prime - 1)
+        assert even_part == witness["trace_exponent"]
+        assert [pow(base, even_part, prime) for base in bases] == witness["trace_base_powers"]
+        assert 1 not in witness["trace_base_powers"]
+        if witness["method"] == "subgroup membership":
+            exponent = witness["exponent"]
+            assert all(pow(base, exponent, prime) == 1 for base in bases)
+            assert pow(target, exponent, prime) == witness["target_power"] != 1
+        else:
+            assert witness["method"] == "projection to a subgroup of prime order"
+            order = witness["projected_order"]
+            exponent = witness["projection_exponent"]
+            power = witness["subgroup_exponent"]
+            prove_prime(order)
+            assert prime - 1 == 2 * order * exponent and pow(2, power, order) == 1
+            logs = witness["target_logs_in_projected_bases"]
+            assert len(logs) == len(bases)
+            for base, log in zip(bases, logs):
+                projected = pow(base, exponent, prime)
+                assert projected != 1 and pow(projected, order, prime) == 1
+                assert pow(projected, log, prime) == pow(target, exponent, prime)
+                assert all(pow(sign * log, power, order) != 1 for sign in (-1, 1))
+    return set(map(int, records))
+
+
+def coprime_to_ten_part(value):
+    return abs(value) // (2**valuation(value, 2) * 5**valuation(value, 5))
+
+
+def endpoint_lengths(at_one, mismatch_parts):
+    modulus = coprime_to_ten_part(at_one)
+    imbalance = modulus // gcd(modulus, 3)
+    nonmatching = 1 if any(part % modulus == 0 for part in mismatch_parts) else None
+    simple = min(imbalance, (imbalance + 3) // 2)
+    balanced = None
+    if modulus % 3:
+        least_row_count = 3871 * pow(300, -1, modulus) % modulus or modulus
+        balanced = 3 * least_row_count
+        assert (300 * least_row_count - 3871) % modulus == 0
+    return {"minimal_polynomial_at_one": at_one, "modulus": modulus,
+            "imbalance_divisor": imbalance, "nonmatching_minimum": nonmatching,
+            "simple_minimum": simple, "double_minimum": balanced,
+            "minimum": min(n for n in (nonmatching, simple, balanced) if n is not None)}
+
+
+def summarize_lengths(rows, independent):
+    survivors = [row for row in rows if "lengths" in row]
+    assert all(row["lengths"]["nonmatching_minimum"] is None for row in survivors)
+    minima = {}
+    for key in ("minimum", "nonmatching_minimum", "simple_minimum", "double_minimum"):
+        eligible = (row for row in survivors if row["lengths"][key] is not None)
+        minima[key] = min(eligible, key=lambda row: row["lengths"][key], default=None)
+    assert independent["minima"]["nonmatching"] is None
+    assert independent["all_rows_match_r579"]
+    assert (len(rows), len(survivors), minima["minimum"]["lengths"]["minimum"]) == (
+        independent["candidate_count"], independent["survivors"], independent["overall_minimum"]
+    )
+    for branch in ("simple", "double"):
+        key = branch + "_minimum"
+        row = minima[key]
+        lengths = row["lengths"]
+        n = lengths[key]
+        if branch == "simple":
+            m = 0 if n == lengths["imbalance_divisor"] else n - 1
+            coefficient, denominator_power = 24 * (n - 3*m), 1
+        else:
+            assert n % 3 == 0
+            m = n // 3
+            coefficient, denominator_power = 300*m - 3871, 3
+        assert 0 <= m <= n - 1 and coefficient % lengths["modulus"] == 0
+        at_one = lengths["minimal_polynomial_at_one"]
+        v2, v5 = valuation(at_one, 2), valuation(at_one, 5)
+        # A lower bound on 2**n - 1 suffices for the discarded 2- and 5-powers.
+        k = (1 << min(n, 10)) - 1
+        assert v2 <= 5*k + valuation(coefficient, 2)
+        assert v5 <= k + valuation(coefficient, 5) - denominator_power
+        witness = {"length": n, "row_2_count": m, "v2_at_one": v2, "v5_at_one": v5}
+        assert row == independent["minima"][branch]["row"]
+        assert witness == independent["minima"][branch]["full_endpoint_divisibility"]
+    return {"candidate_count": len(rows), "arithmetic_survivors": len(survivors),
+            "minimizers": minima, "rows": rows}
+
+
+def endpoint_length_replay(matched, numerators, quadratic_inputs, quadratic):
+    directory = Path(__file__).resolve().parent
+    raw_inputs = (directory / "endpoint-length-inputs.json").read_bytes()
+    assert sha256(raw_inputs).hexdigest() == ENDPOINT_LENGTH_INPUTS_SHA256
+    inputs = json.loads(raw_inputs)
+    original = inputs["r579_original"]
+    approval = inputs["r580_independent_approval"]
+    expected = (directory / "endpoint-length-r579.json").read_bytes()
+    review_bytes = (directory / "endpoint-length-r580.json").read_bytes()
+    assert sha256(expected).hexdigest() == original["receipt"]["sha256"]
+    assert sha256(review_bytes).hexdigest() == approval["receipt"]["sha256"]
+    assert approval["verdict"] == "approve"
+    review = json.loads(review_bytes)
+    rational_inputs = inputs["r577_rational"]
+    rational = rational_inputs["extract"]
+    r577, r578 = (inputs["band_receipt_extracts"][round_] for round_ in ("r577", "r578"))
+    band = r578["retention_c_closed"]
+    assert band == r577["retention_c_closed"] == rational["retention_closed"]
+    assert band == quadratic["retention_closed"] == review["retention_closed"]
+    earlier = quadratic_inputs["band_receipt_extracts"]["r577"]
+    assert band == earlier["retention_c_closed"] and r577["sha256"] == earlier["sha256"]
+    assert r578["eta_closed"] == r577["eta_closed"] == earlier["eta_closed"]
+    lower, upper = map(Fraction, band)
+    assert 0 < lower < upper < 1
+    assert (1 - upper, 1 - lower) == tuple(map(Fraction, r578["eta_closed"]))
+    assert matched["source_commit"] == rational["source_commit"] == review["source_commit"]
+    endpoints = review["endpoints"]
+    assert numerators == endpoints["numerators"]
+    assert matched["matching_endpoint_rows"] == endpoints["matching_rows"]
+    assert matched["product_orbit"] == endpoints["products"]
+    assert matched["states"] == endpoints["contexts"]
+    assert len(matched["samples"]) == endpoints["taylor_samples_reproduced"]
+    assert matched["matching_by_case"] == endpoints["matching_by_case"]
+    mismatch = {tuple(sorted({coprime_to_ten_part(value - 28*sign) for value in numerators
+                              if value != 28*sign})) for sign in (-1, 1)}
+    mismatch_parts = review["mismatch_coprime_to_ten_parts"]
+    assert mismatch == {tuple(mismatch_parts)}
+
+    prime_audit = inputs["r577_small_prime_audit"]
+    small = list(small_excluding_primes(prime_audit["maximum_prime"]))
+    assert len(small) == prime_audit["excluding_primes_count"] == review["small_excluding_prime_count"]
+    encoded = json.dumps(small, separators=(",", ":")).encode("ascii")
+    assert sha256(encoded).hexdigest() == prime_audit["sorted_excluding_primes_compact_json_sha256"]
+    rational_primes = check_rational_prime_witnesses(
+        rational["prime_checks"], rational_inputs["pocklington_base_two_certificates"], small
+    )
+    # The preceding replay recomputed the quadratic prime and valuation checks.
+    pool = sorted(set(small) | rational_primes | set(map(int, quadratic["uniform_prime_checks"])))
+    assert len(pool) == review["uniform_prime_pool_size"]
+    assert quadratic["signed_valuation_closures"] == review["signed_constant_term_valuations"]
+
+    def constant_exclusion(value):
+        for prime, cap in VALUATION_CAPS.items():
+            if value % prime**(cap + 1) == 0:
+                return {"prime": prime, "valuation_above": cap}
+        divisor = next((prime for prime in pool if value % prime == 0), None)
+        return {} if divisor is None else {"uniform_excluding_prime": divisor}
+
+    old_cap = rational["excluded_denominator_upper_inclusive"]
+    denominator_cap = 2 * old_cap
+    pairs = enumerate_rationals(lower, upper, rational["farey_parents"], denominator_cap)
+    old_rows = rational["excluded_fractions"]
+    assert [(b, a, list(pair)) for b, a, pair in pairs if b <= old_cap] == [
+        (row["denominator"], row["numerator"], row["parent_coefficients"]) for row in old_rows
+    ]
+    old_exclusions = {row["denominator"]: row["excluding_prime"] for row in old_rows}
+    rational_rows = []
+    for b, a, pair in pairs:
+        row = {"numerator": a, "denominator": b, "parent_coefficients": list(pair)}
+        if b in old_exclusions:
+            prime = old_exclusions[b]
+            assert a % prime == 0 and prime in rational_primes
+            row["uniform_excluding_prime"] = prime
+        else:
+            row.update(constant_exclusion(a) or {"lengths": endpoint_lengths(b - a, mismatch_parts)})
+        rational_rows.append(row)
+
+    old_height = quadratic["height_cap_inclusive"]
+    height_cap = 2 * old_height
+    bounds, candidates = enumerate_quadratics(lower, upper, height_cap)
+    assert list(bounds) == review["quadratic_coordinate_bounds"]
+    assert [list(coeffs) for height, coeffs, _ in candidates if height <= old_height] == [
+        row["coefficients"] for row in quadratic["candidates"]
+    ]
+    quadratic_rows = []
+    limit = Fraction(7, 25)
+    for height, coeffs, coordinates in candidates:
+        a, b, d = coeffs
+        row = {"height": height, "coefficients": list(coeffs), "basis_coordinates": list(coordinates)}
+        conjugate_low, conjugate_high = Fraction(-b, a) - upper, Fraction(-b, a) - lower
+        conjugate_excluded = -limit <= conjugate_low <= conjugate_high <= limit
+        assert conjugate_excluded == has_quadratic_root(coeffs, -limit, limit)
+        if conjugate_excluded:
+            row["conjugate_excluded"] = True
+        exclusion = constant_exclusion(d)
+        row.update(exclusion)
+        if not exclusion and not conjugate_excluded:
+            assert height > old_height
+            row["lengths"] = endpoint_lengths(a + b + d, mismatch_parts)
+        quadratic_rows.append(row)
+
+    assert denominator_cap == review["rational"]["denominator_cap"]
+    assert height_cap == review["quadratic"]["height_cap"]
+    receipt = {
+        "source_commit": matched["source_commit"],
+        "retention_closed": band,
+        "original_sha256": original["original_sha256"],
+        "rooted_baseline_under_inherited_hypotheses": r578["conditional_next_possible_nonempty_depth"],
+        "endpoint_numerators": numerators,
+        "nonmatching_modulus_divides_one_of": mismatch_parts,
+        "uniform_prime_pool_size": len(pool),
+        "rational": {"old_denominator_cap": old_cap, "denominator_cap": denominator_cap,
+                     **summarize_lengths(rational_rows, review["rational"])},
+        "quadratic": {"old_height_cap": old_height, "height_cap": height_cap,
+                      "coordinate_bounds": bounds, **summarize_lengths(quadratic_rows, review["quadratic"])},
+    }
+    assert (json.dumps(receipt, indent=2) + "\n").encode("utf-8") == expected
 
 
 def main():
@@ -604,13 +869,17 @@ def main():
     assert interior == algebraic["depth1_rational_interior_hits"]
     print("Pell threshold replay matched the original polynomial and four-prime evidence.")
     model = load_phase_model(gates)
-    matched = endpoint_replay(gates, model, root["source_commit"], source_hashes)
+    matched, numerators = endpoint_replay(gates, model, root["source_commit"], source_hashes)
     assert matched == originals["root_endpoint_congruences"]
     replay_bytes = (json.dumps(matched, indent=2, sort_keys=True) + "\n").encode()
     assert sha256(replay_bytes).hexdigest() == evidence["root_endpoint_congruences"]["sha256"]
     print("Endpoint replay matched all 576 products and the original depth-six Taylor evidence.")
-    quadratic_replay(vectors, first, gates, row_squares, root["source_commit"], source_hashes)
+    quadratic_inputs, quadratic = quadratic_replay(
+        vectors, first, gates, row_squares, root["source_commit"], source_hashes
+    )
     print("Quadratic replay matched the original R578 certificate byte for byte for all 20 candidates.")
+    endpoint_length_replay(matched, numerators, quadratic_inputs, quadratic)
+    print("Endpoint length replay matched all 265 original R579 rows and the R580 branch minima.")
 
 
 if __name__ == "__main__":
