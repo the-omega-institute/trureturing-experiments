@@ -248,6 +248,43 @@ assertions enabled.
 env GIT_ALLOW_PROTOCOL= GIT_NO_LAZY_FETCH=1 python3 -IBS ch39-folded-pell-native-phase/residual-optimizer/replay.py --receipt through-278
 ```
 
+## Rooted boundary through depth 280
+
+The same fixed seed, reader, native root, chronological rows and shared
+retention band give strict exclusions at depths 279 and 280. The two
+257-row endings at each depth are disjoint. The replay counts every
+prefix by row-3 count and native tag, then propagates its interval
+through each physical ending using the existing finite-cut recurrence.
+It evaluates the squared score and the two closed ratio windows with
+outward bounds.
+
+| Depth | Ending heads | Tag | Classes by ending and row-3 count | Below both windows | Above both windows | Gap to either window, lower bound | Squared score upper bound |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 279 | `232`, `132` | 10 | 46 | 28,867,293,234 | 33,894,825,984 | 0.136509627354400946 | 7.808945122733555252 |
+| 280 | `131`, `231` | 4 | 48 | 97,778,651,286 | 90,507,706,368 | 0.035628698003993609 | 7.839595582711684613 |
+
+The 251,048,476,872 covered words all have squared Bell score strictly
+below \(196/25\) throughout the closed band. The R582 receipt groups
+the two endings by row-3 count into 47 joint classes. The R583 audit
+also tracks the last prefix row, yielding 132 and 138 subclasses at
+depths 279 and 280 for the full band and each endpoint. The portable
+calculation and the audit bounds meet the R582 bounds in every joint
+class. [Exact input pins](through-280-inputs.json)
+
+If the global crossing lies in the band and its full accepted
+fixed-strength depth-tail supremum is \(196/25\), the inherited
+matched cover and localization require a nonempty finite weak hit
+to reach one of the phase-correct endings and land in \(J^+\).
+The exclusions through depth 280 put any such hit at depth 281 or
+later. The crossing and finite attainment remain open.
+
+From the extracted download root, run with Python 3.10 or later and
+assertions enabled.
+
+```bash
+python3 -IBS ch39-folded-pell-native-phase/residual-optimizer/replay.py --receipt through-280
+```
+
 ## Replay
 
 Use Python 3.10 or later with assertions enabled and Git with the blobs at the pinned commit `ee58c7288d659e0cab908bf3742f634d098b9837` available locally. Run in Bash from the experiments repository root.
