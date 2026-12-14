@@ -49,6 +49,10 @@ The result applies to every admitted native root-tag-0 realization, and hence to
 
 At a signed exact hit with \(c<1\), the primitive integer minimal polynomial also satisfies a divisibility condition at \(1\). The condition uses the word's signed full-retention score. At a matching endpoint the signed factor has a simple or double zero according as \(n\ne3m\) or \(n=3m\), where \(m\) counts central pullback rows. Dividing out that zero gives the stronger endpoint congruence. [Proof and exact replay](endpoint-congruences.md)
 
+## Dyadic exclusion at every positive depth
+
+For reduced rational retention in the fixed model, the residue classes `5 mod 8`, `7 mod 8` and `3 mod 16` with odd denominator exclude exact ties at every positive depth. For real algebraic retention the same exclusion holds when the primitive polynomial of `t = (1-c)/2` has a root in one of the tested residue classes. The replay checks 11,670 labelled edges across 14 closed residue graphs. [Proof and Git-free replay](dyadic.md)
+
 ## Quadratic coefficient height in the closed band
 
 For degree-two retention in the closed R576–R577 band, any nonempty finite equality requires primitive minimal-polynomial height greater than \(10^{16}\). The replay excludes all 20 candidates through that inclusive height. At any height, equality also requires \(v_3(m(0))\le2\), \(v_7(m(0))\le1\), \(v_{19}(m(0))\le1\), and a real conjugate outside \([-7/25,7/25]\). The result is a written proof with exact replay. [Proof](quadratic-height.md) · [Original R578 certificate](quadratic-certificate.json)

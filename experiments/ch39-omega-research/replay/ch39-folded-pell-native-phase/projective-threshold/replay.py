@@ -1139,6 +1139,11 @@ def main():
     assert interior == algebraic["depth1_rational_interior_hits"]
     print("Pell threshold replay matched the original polynomial and four-prime evidence.")
     model = load_phase_model(gates)
+    check_dyadic = run_path(str(Path(__file__).with_name("dyadic.py")))["verify_dyadic"]
+    dyadic = check_dyadic(gates, model, root["source_commit"], source_hashes)
+    cases = [case for family in dyadic["closures"] for case in family["cases"]]
+    print(f"Dyadic threshold replay closed {len(cases)} residue graphs "
+          f"with {sum(case['edges'] for case in cases):,} labelled edges.")
     matched, numerators = endpoint_replay(gates, model, root["source_commit"], source_hashes)
     assert matched == originals["root_endpoint_congruences"]
     replay_bytes = (json.dumps(matched, indent=2, sort_keys=True) + "\n").encode()
