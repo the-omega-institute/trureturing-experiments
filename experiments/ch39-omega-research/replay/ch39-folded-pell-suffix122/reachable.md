@@ -81,3 +81,5 @@ The expected SHA-256 values are `bb4a6a7b305a62cf6f0794856b882571f44c9ec7bfab88c
 and `ba3ecabf8d1ca47c400bafc07bf2137c6aabd163bc44def1b3ca3de9ddb8a939`.
 The scripts reuse the exact interval and native matrix suppliers.
 [Previous retention interval](boundary.md) · [Native suffix certificate](README.md)
+
+The predecessor certificate extends strict rooted safety through \(c=0.819203874918221100\). [Proof and exact replay](refinement/README.md)

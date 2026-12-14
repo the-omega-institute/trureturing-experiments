@@ -90,3 +90,5 @@ The expected SHA-256 of stdout is `7930b7bde9ef83bdb06c00e58e0900b4b8f2be092d62d
 The [retention boundary certificate](boundary.md) extends the universal bound through `c=0.81916` and gives explicit relaxed-chart and native examples above the score cap.
 
 [First-failure bracket for finite rooted suffix 122](first-failure/README.md)
+
+[Tight retention interval for rooted suffix 122](refinement/README.md)
