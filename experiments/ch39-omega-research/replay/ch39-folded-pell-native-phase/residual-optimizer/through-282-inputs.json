@@ -1,0 +1,23 @@
+{
+  "prior_tree": "96b3ea3b1af69f9f38da2d6a1e768c3c0f35e6a6",
+  "prior": {
+    "path": "through-282-receipts/through-280.json",
+    "sha256": "71f705b7acba51818740476f6cf34e8ae21fc6a9c30ab6239d69bb1a1a923329"
+  },
+  "original": {
+    "path": "through-282-receipts/rooted-281-282.json",
+    "sha256": "3afe5e8158503328b800e4360c3b7313bc1b8681e59971eeb3c2c0620e8560c2"
+  },
+  "independent": {
+    "path": "through-282-receipts/r584-rooted-281-282-audit.json",
+    "sha256": "9db82527986ec09ae308cf513eb5ade752497f071a4315540a3e8b37f56a8443"
+  },
+  "original_source": {
+    "path": "through-282-receipts/replay_rooted_281_282.py",
+    "sha256": "9f25d50588974e99127ed93fe51c82335a4708923f2387530e00324b0c2f029d"
+  },
+  "independent_source": {
+    "path": "through-282-receipts/audit.py",
+    "sha256": "d1cf55a7a67e2fd760697c110176853bd2af75ab1fb613a80cb1b9adfc2e9d61"
+  }
+}
