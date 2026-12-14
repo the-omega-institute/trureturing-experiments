@@ -19,6 +19,7 @@ QUADRATIC_INPUTS_SHA256 = "d2bf7d25bddf8584d0357246ec57d20db348d998c9be6eafae5ff
 ENDPOINT_LENGTH_INPUTS_SHA256 = "fdf2ab0bb86a82edba674911bd02efb36e3e2299934fc5635de1ecdc55c0a716"
 DEGREE_DROP_INPUTS_SHA256 = "2c244118cf2e805843342053fc3f249bad74344a6ecfda78a8e05a7e61441626"
 CAPPED_EXCLUSION_INPUTS_SHA256 = "16c7b1121bc3e94c56c2dcf0845d016946bf57dc06744ac02595462602f473e5"
+LARGER_CAP_INPUTS_SHA256 = "de1d6b70c02380d8594075ec011fc4da8300361807eccdbb53fc970944a99ab7"
 HEIGHT_CAP = 10**16
 VALUATION_CAPS = {3: 2, 7: 1, 19: 1}
 COEFFICIENT_BASIS = (
@@ -666,7 +667,7 @@ def summarize_lengths(rows, independent):
             "minimizers": minima, "rows": rows}
 
 
-def endpoint_length_replay(matched, numerators, quadratic_inputs, quadratic):
+def endpoint_length_replay(matched, numerators, quadratic_inputs, quadratic, *, include_context=False):
     directory = Path(__file__).resolve().parent
     raw_inputs = (directory / "endpoint-length-inputs.json").read_bytes()
     assert sha256(raw_inputs).hexdigest() == ENDPOINT_LENGTH_INPUTS_SHA256
@@ -783,7 +784,7 @@ def endpoint_length_replay(matched, numerators, quadratic_inputs, quadratic):
                       "coordinate_bounds": bounds, **summarize_lengths(quadratic_rows, review["quadratic"])},
     }
     assert (json.dumps(receipt, indent=2) + "\n").encode("utf-8") == expected
-    return receipt
+    return (receipt, pool, rational["farey_parents"]) if include_context else receipt
 
 
 def small_factorization(value):
@@ -898,7 +899,7 @@ def leading_obstruction(leading, allowed, edge_primes, terminal_powers):
     return {} if residue == 1 else {"factor_outside_allowed_primes": residue}
 
 
-def degree_drop_replay(gates, source_hashes, lengths):
+def degree_drop_replay(gates, source_hashes, lengths, *, include_context=False):
     directory = Path(__file__).resolve().parent
     raw_inputs = (directory / "degree-drop-inputs.json").read_bytes()
     assert sha256(raw_inputs).hexdigest() == DEGREE_DROP_INPUTS_SHA256
@@ -990,7 +991,65 @@ def degree_drop_replay(gates, source_hashes, lengths):
         "records": records,
     }
     assert (json.dumps(combined, indent=2) + "\n").encode("utf-8") == load_receipt("mandatory_degree_drop")
+    if include_context:
+        return combined, quotient, (allowed, edge_primes, terminal_powers)
     return combined, quotient
+
+
+def doubled_cap_shell(lengths, parents, prime_pool, expected, fingerprint):
+    band = lengths["retention_closed"]
+    assert band == expected["retention_closed"]
+    lower, upper = map(Fraction, band)
+
+    def survives_constant(value):
+        return (all(value % prime**(cap + 1) for prime, cap in VALUATION_CAPS.items())
+                and all(value % prime for prime in prime_pool))
+
+    old_rational = lengths["rational"]
+    old_quadratic = lengths["quadratic"]
+    denominator = old_rational["denominator_cap"]
+    height = old_quadratic["height_cap"]
+    assert expected["families"]["rational"]["caps"] == [denominator, 2 * denominator]
+    assert expected["families"]["quadratic"]["caps"] == [height, 2 * height]
+
+    rationals = enumerate_rationals(lower, upper, parents, 2 * denominator)
+    bounds, quadratics = enumerate_quadratics(lower, upper, 2 * height)
+    assert list(bounds) == expected["quadratic_coordinate_bounds"]
+    limit = Fraction(7, 25)
+    limit_band = (-limit, limit)
+    rational_polys = [[b, -a] for b, a, _ in rationals]
+    quadratic_polys = [list(poly) for _, poly, _ in quadratics]
+
+    def survives_conjugate(poly):
+        a, b, _ = poly
+        root_sum = Fraction(-b, a)
+        conjugate_excluded = -limit <= root_sum - upper <= root_sum - lower <= limit
+        assert conjugate_excluded == has_quadratic_root(poly, *limit_band)
+        return not conjugate_excluded
+
+    rational_survivors = [poly for poly in rational_polys if survives_constant(poly[-1])]
+    quadratic_survivors = [poly for poly in quadratic_polys
+                           if survives_conjugate(poly) and survives_constant(poly[-1])]
+    shell = []
+    for family, all_rows, survivors, old_rows, old_survivors, cap, measure in (
+        ("rational", rational_polys, rational_survivors,
+         [[row["denominator"], -row["numerator"]] for row in old_rational["rows"]],
+         [[row["denominator"], -row["numerator"]] for row in old_rational["rows"] if "lengths" in row],
+         denominator, lambda poly: poly[0]),
+        ("quadratic", quadratic_polys, quadratic_survivors,
+         [row["coefficients"] for row in old_quadratic["rows"]],
+         [row["coefficients"] for row in old_quadratic["rows"] if "lengths" in row],
+         height, lambda poly: max(map(abs, poly))),
+    ):
+        reference = expected["families"][family]
+        assert [poly for poly in all_rows if measure(poly) <= cap] == old_rows
+        assert [poly for poly in survivors if measure(poly) <= cap] == old_survivors
+        assert [len(old_rows), len(all_rows)] == reference["enumerated"]
+        assert [len(old_survivors), len(survivors)] == reference["arithmetic_survivors"]
+        assert fingerprint(all_rows) == reference["all_polynomials_sha256"]
+        assert fingerprint(survivors) == reference["survivors_sha256"]
+        shell.extend(poly for poly in survivors if measure(poly) > cap)
+    return shell
 
 
 def main():
@@ -1089,14 +1148,27 @@ def main():
         vectors, first, gates, row_squares, root["source_commit"], source_hashes
     )
     print("Quadratic replay matched the original R578 certificate byte for byte for all 20 candidates.")
-    lengths = endpoint_length_replay(matched, numerators, quadratic_inputs, quadratic)
+    lengths, prime_pool, parents = endpoint_length_replay(
+        matched, numerators, quadratic_inputs, quadratic, include_context=True
+    )
     print("Endpoint length replay matched all 265 original R579 rows and the R580 branch minima.")
-    degree_drop, quotient = degree_drop_replay(gates, source_hashes, lengths)
+    degree_drop, quotient, leading = degree_drop_replay(
+        gates, source_hashes, lengths, include_context=True
+    )
     print("Degree-drop replay matched all 6,400 leading transitions and excluded all 66 no-drop candidates.")
-    capped_check = run_path(str(Path(__file__).with_name("capped_exclusion.py")))["check_capped_exclusion"]
-    candidates, graphs, states = capped_check(model, degree_drop, quotient, CAPPED_EXCLUSION_INPUTS_SHA256)
+    capped = run_path(str(Path(__file__).with_name("capped_exclusion.py")))
+    candidates, graphs, states, context = capped["check_capped_exclusion"](
+        model, degree_drop, quotient, CAPPED_EXCLUSION_INPUTS_SHA256, include_context=True
+    )
     print(f"Capped exclusion replay covered all {candidates} candidates using {graphs} prime graphs "
           f"({states:,} states), squaring-orbit certificates and raw modulo-9 closures.")
+
+    larger = run_path(str(Path(__file__).with_name("larger_cap.py")))
+    inputs = larger["read_checked"]({"file": "larger-cap-inputs.json", "sha256": LARGER_CAP_INPUTS_SHA256})
+    assert inputs["source_commit"] == root["source_commit"]
+    shell = doubled_cap_shell(lengths, parents, prime_pool, inputs, larger["fingerprint"])
+    assert all(leading_obstruction(poly[0], *leading) for poly in shell)
+    larger["check_larger_cap"](model, shell, inputs, capped, context)
 
 
 if __name__ == "__main__":
