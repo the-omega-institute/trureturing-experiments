@@ -1,9 +1,11 @@
 """Recompute the R569 P9 cover and the reviewed R572 rooted boundary."""
 
+from collections import Counter
 from fractions import Fraction
 from hashlib import sha256
 from itertools import product
 import json
+from math import comb
 
 
 GRID = 10**90
@@ -262,4 +264,149 @@ def replay_rooted_group(kernel, enclosure, follow, depth, ending, window, grid, 
         "minimum_gap_to_J_plus": list(map(str, nearest[0])),
         "maximum_H_upper_times_grid": max(hi for _, hi in score_bounds),
         "ratio_records_sha256": ratio_digest,
+    }
+
+
+def rooted_prefix_layers(enc, transitions, length):
+    """Enclose each row-3 class and count its literal prefixes by native tag."""
+    root = tuple(enc.I(value) for value in (Fraction(3, 4), 0, 0, 0))
+    layers = [({0: root}, {0: Counter({0: 1})})]
+    for _ in range(length):
+        boxes, counts = layers[-1]
+        next_boxes, next_counts = {}, {}
+        for k, box in boxes.items():
+            for index, row in enumerate(ROWS):
+                new_k = k + (row == "3")
+                image = enc.step(box, row)
+                old = next_boxes.get(new_k, image)
+                next_boxes[new_k] = tuple(
+                    enc.I.bounds(min(x.lo, y.lo), max(x.hi, y.hi))
+                    for x, y in zip(old, image, strict=True)
+                )
+                tags = next_counts.setdefault(new_k, Counter())
+                for tag, count in counts[k].items():
+                    tags[transitions[tag][index]] += count
+        layers.append((next_boxes, next_counts))
+    return layers
+
+
+def rooted_score_upper(enc, state):
+    ratio, ss, t, _ = state
+    lo, hi = ratio.grid_pair(enc.grid)
+    # The balance increases up to R=1 and decreases thereafter.
+    r = max(Fraction(lo, enc.grid), min(Fraction(1), Fraction(hi, enc.grid)))
+    balance = 4 * (1 + r)**2 / (1 + r*r)
+    shape = (1 - Fraction(ss.lo, enc.grid)) / (1 + Fraction(t.lo, enc.grid))**2
+    # The extra absolute branch in accepting tags 4 and 10 is |x+z| <= 2.
+    return max(4, balance * shape)
+
+
+def rooted_binned_score_upper(enc, ratio, ending):
+    """Use the R578 terminal-ratio refinement over the last 16 rows."""
+    ending = ending[-16:]
+    lo, hi = (Fraction(value, enc.grid) for value in ratio.grid_pair(enc.grid))
+    width = (hi - lo) / 64
+    upper = Fraction(0)
+    for bin_index in range(64):
+        terminal = enc.I(lo + bin_index * width, lo + (bin_index + 1) * width)
+        shapes = [enc.box] * (len(ending) + 1)
+        # Each sweep keeps every trajectory in the bin. The gain depends on
+        # the incoming shape, and the forward pass encloses the outgoing shape.
+        for _ in range(2):
+            ratios = [terminal] * (len(ending) + 1)
+            for index in reversed(range(len(ending))):
+                row = ending[index]
+                h = shapes[index][2]
+                sign = 1 if row == "1" else -1
+                gain = enc.c if row == "3" else (1 + sign * enc.e * h) / (1 - enc.e)
+                ratios[index] = ratios[index + 1] / gain
+            for index, row in enumerate(ending):
+                shapes[index + 1] = enc.step((ratios[index], *shapes[index]), row)[1:]
+        upper = max(upper, rooted_score_upper(enc, (terminal, *shapes[-1])))
+    return upper
+
+
+def replay_rooted_class(enc, inlet, length, k, ending, windows, threshold, refine):
+    state = inlet
+    for row in ending:
+        state = enc.step(state, row)
+    lo, hi = (Fraction(value, enc.grid) for value in state[0].grid_pair(enc.grid))
+    left, right = windows[0]
+    if hi < left or lo > right:
+        side = "below" if hi < left else "above"
+        gaps = tuple(a - hi if side == "below" else lo - b for a, b in windows)
+        upper = rooted_score_upper(enc, state)
+        if upper >= threshold and length == 15:
+            upper = rooted_binned_score_upper(enc, state[0], ending)
+        if upper < threshold:
+            return [(side, gaps, upper, comb(length, k) * 2**(length - k), 1)]
+    return refine(length, k, ending, windows, threshold)
+
+
+def replay_rooted_extension(kernel, native, prior, narrow, last_depth, refine):
+    """Continue the pinned rooted frontier using exhaustive prefix partitions."""
+    eta = tuple(map(Fraction, prior["eta_closed"]))
+    wide = tuple(map(Fraction, prior["J_plus_closed"]))
+    narrow = tuple(map(Fraction, narrow))
+    assert wide[0] < narrow[0] < narrow[1] < wide[1]
+    enc = kernel.Enclosure(eta, wide, wide)
+    assert native["SEED"] == tuple(prior["root_seed"]) == (2, 1, 1, -2)
+    assert prior["root_tag"] == 0 and prior["root_chart"] == ["3/4", "0", "0", "0"]
+    threshold = Fraction(prior["squared_threshold"])
+    assert threshold == Fraction(196, 25)
+    first_depth = prior["first_possible_nonempty_depth_at_crossing"]
+    assert first_depth == prior["last_excluded_nonempty_depth_at_crossing"] + 1 == 265
+    endings = prior["necessary_even_suffixes"]
+    assert len(set(endings)) == 2 and all(len(ending) == LAST_DEPTH for ending in endings)
+    reflected = [ending.translate(MIRROR) for ending in endings]
+    assert prior["necessary_odd_suffixes"] == reflected
+
+    layers = rooted_prefix_layers(enc, native["TRANSITIONS"], last_depth - LAST_DEPTH)
+    report_grid = prior["report_grid"]
+    groups = []
+    for depth in range(first_depth, last_depth + 1):
+        length = depth - LAST_DEPTH
+        parity = depth % 2
+        terminal = 10 if parity else 4
+        assert terminal in native["ACCEPTING"] and terminal in native["CENTER_SCORE_STATES"]
+        for ending, physical in zip(endings, reflected if parity else endings, strict=True):
+            classes = []
+            for k, tags in sorted(layers[length][1].items()):
+                assert {native["follow"](physical, tag) for tag in tags} == {terminal}
+                blocks = replay_rooted_class(
+                    enc, layers[length][0][k], length, k, physical, (wide, narrow), threshold, refine
+                )
+                side_counts = Counter()
+                for side, _, _, count, _ in blocks:
+                    side_counts[side] += count
+                routes = sum(side_counts.values())
+                assert routes == sum(tags.values()) == comb(length, k) * 2**(length - k)
+                gaps = [min(pair[i] for _, pair, _, _, _ in blocks) for i in range(2)]
+                gap_bounds = [int(gap * report_grid) for gap in gaps]
+                upper = max(score for _, _, score, _, _ in blocks)
+                rounded_upper = -int(-upper * report_grid // 1)
+                assert min(gap_bounds) > 0 and Fraction(rounded_upper, report_grid) < threshold
+                classes.append({
+                    "row_3_count": k, "routes": routes, "ratio_side_counts": dict(side_counts),
+                    "prefix_tag_counts": dict(tags), "closed_blocks": sum(block[4] for block in blocks),
+                    "J_plus_gap_lower": gap_bounds[0], "R571_window_gap_lower": gap_bounds[1],
+                    "H_upper": rounded_upper,
+                })
+            assert len(classes) == length + 1 and sum(row["routes"] for row in classes) == 3**length
+            groups.append({
+                "depth": depth, "ending_head": ending[:3], "physical_ending": physical,
+                "terminal_tag": terminal, "classes": classes,
+            })
+
+    return {
+        "issue": prior["issue"],
+        "root_seed": prior["root_seed"], "root_tag": prior["root_tag"], "root_chart": prior["root_chart"],
+        "eta_closed": list(map(str, eta)), "retention_c_closed": [str(1 - eta[1]), str(1 - eta[0])],
+        "J_plus_closed": list(map(str, wide)), "R571_narrow_ratio_closed": list(map(str, narrow)),
+        "squared_threshold": str(threshold), "necessary_even_suffixes": endings,
+        "necessary_odd_suffixes": reflected, "chart_grid": enc.grid, "report_grid": report_grid,
+        "groups": groups,
+        "additional_checked_words": sum(row["routes"] for group in groups for row in group["classes"]),
+        "last_excluded_nonempty_depth_at_crossing": last_depth,
+        "first_possible_nonempty_depth_at_crossing": last_depth + 1,
     }
