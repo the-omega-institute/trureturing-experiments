@@ -71,6 +71,78 @@ the gate lift has $R(-1)=I_3$ and the point assignment has $p(-1)_H=-I_3$.
 The witness is at the scope of conjugation on readings, commuting
 unitary points and the aggregate pairing.
 
+## Aggregate trace with both translations on one quaternion space
+
+Take the multiblock algebra
+$M_6(\mathbb C)\oplus M_4(\mathbb R)\oplus M_3(\mathbb C)\oplus M_3(\mathbb C)$.
+On the real carrier $\mathbb H$ of the $M_4(\mathbb R)$ block, let
+the common gate send $v$ to $u v$ and let the point $p(x)$ send $v$ to
+$v x^{-1}$. On the other blocks, the gates have lifts
+$[3/2]\oplus[1/2]$, $[1]$ and $[1]$, and the points act by identity.
+These orthogonal and unitary blocks give one faithful world
+representation. One may complexify the real block and retain its
+four-dimensional real quaternion subspace. The gates and points use
+that same subspace for the two quaternion translations. Its round
+quaternion coordinate is the vector part of the mother reading
+kernel. The constant part enters through the scalar trace.
+
+Associativity gives $L_u R_{x^{-1}}=R_{x^{-1}} L_u$. With operator
+composition from right to left, $p(x)p(y)v=v y^{-1}x^{-1}$, so the
+point assignment is a group homomorphism and satisfies ternary
+transport. The complexification of the real defining action is
+$2[1/2]$. The self-adjoint multiplicities of the real block are
+$(1,3,0,0)$, giving the sum $(5,9,5,1)$ with the other three blocks.
+This preserves the equivariant three-layer reading structure.
+
+The real block has normalized trace
+$\operatorname{Tr}_{\mathbb R}(p(x)^*p(y))/4=\operatorname{Re}(\bar x y)$.
+Indeed right multiplication by an imaginary basis quaternion has zero
+real trace and right multiplication by 1 is identity. The normalized
+trace weights $(1/6,1/2,1/6,1/6)$ therefore give the mother reading
+$(1+\operatorname{Re}(\bar x y))/2$. The blockwise antipodal pairings
+are $(1,-1,1,1)$. The same-space realization of both translations
+still allows aggregate cancellation at the antipode.
+
+The replay checks the sixteen ordered basis products for each action,
+the sixteen left-right commutation identities and the sixteen trace
+coefficients by signed permutation matrices. Bilinearity extends
+these identities to arbitrary quaternion coordinates.
+
+### The full comparison carrier with a unitary implementer
+
+When a common gate may be any unitary that implements the specified
+automorphism, the full affine comparison carrier has a realization
+in the trace inner product of either multiblock example. Let
+$\pi(a)$ be left multiplication by $a$ on $L^2(A,\tau)$, write
+$\alpha_u(a)=\rho(u)a\rho(u)^*$ for the block automorphism,
+and put $U_u(a)=\alpha_u(a)p(u^{-1})$. Both factors preserve the
+trace norm. Since $\alpha_u$ fixes all points,
+$$
+U_uU_v=U_{uv},
+\qquad
+U_u\pi(a)U_u^{-1}=\pi(\alpha_u(a)),
+\qquad
+U_u\pi(p(x))=\pi(p(x))U_u.
+$$
+For $\Phi(y)=p(y^{-1})$, these actions give
+$U_u\Phi(y)=\Phi(uy)$ and $\pi(p(x))\Phi(y)=\Phi(yx^{-1})$.
+The trace inner product of $\Phi(x)$ and $\Phi(y)$ is the mother
+reading, because $\operatorname{Re}(xy^{-1})=\operatorname{Re}(x^{-1}y)$.
+Their real span has dimension five by this Gram identity.
+This realization uses the left multiplication representation of the
+algebra and a unitary normalizer of that representation. The defining
+block lift earlier in this section realizes the four-dimensional
+quaternion vector part. Neither construction assumes that the point
+operators span the full common-gate commutant.
+
+There is a distinction between the unitary implementer and the
+direct defining lift. In any normalized vector realization of the
+full mother Gram with $U_u\Phi(x)=\Phi(ux)$, the Haar average of
+$\Phi$ is invariant and has squared norm $1/2$. Every defining lift
+in the character table lacks a trivial constituent, even in the
+single complex case. The direct defining lifts can therefore realize
+at most the quaternion vector part with this covariance.
+
 ## Two hypotheses that force a single block
 
 Assume the points commute with all implementing gates, preserve ternary

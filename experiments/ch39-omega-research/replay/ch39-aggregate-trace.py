@@ -120,6 +120,81 @@ def trace_witness(matches):
     }
 
 
+def apply_signed(mapping, index):
+    value = mapping[abs(index) - 1]
+    return value if index > 0 else -value
+
+
+def compose(left, right):
+    return tuple(apply_signed(left, image) for image in right)
+
+
+def same_carrier_witness(matches):
+    blocks = (
+        ("C", 6, (0, 1, 0, 1)),
+        ("R", 4, (0, 2, 0, 0)),
+        ("C", 3, (0, 0, 1, 0)),
+        ("C", 3, (0, 0, 1, 0)),
+    )
+    assert tuple(sorted(blocks)) in matches
+    characters = [reading_character(field, lift) for field, _, lift in blocks]
+    multiplicities = [tuple(character[spin] for spin in (0, 2, 4, 6)) for character in characters]
+    assert multiplicities == [(2, 4, 3, 1), (1, 3, 0, 0), (1, 1, 1, 0), (1, 1, 1, 0)]
+
+    left = HAMILTON_PRODUCT
+    conjugation = (1, -1, -1, -1)
+    points = tuple(
+        tuple(conjugation[index] * basis_row[index] for basis_row in HAMILTON_PRODUCT)
+        for index in range(4)
+    )
+    identity = (1, 2, 3, 4)
+    for basis_action in (*left, *points):
+        assert sorted(map(abs, basis_action)) == list(identity)
+    for i, left_action in enumerate(left):
+        for j, right_action in enumerate(points):
+            assert compose(left_action, right_action) == compose(right_action, left_action)
+            product_index = HAMILTON_PRODUCT[i][j]
+            product_sign = 1 if product_index > 0 else -1
+            product_slot = abs(product_index) - 1
+            assert compose(left_action, left[j]) == tuple(
+                product_sign * entry for entry in left[product_slot]
+            )
+            assert compose(points[i], right_action) == tuple(
+                product_sign * entry for entry in points[product_slot]
+            )
+
+    # The normalized trace of the transpose-product is one quarter of the
+    # signed Frobenius pairing of these permutation matrices.
+    gram = []
+    for left_point in points:
+        row = []
+        for right_point in points:
+            pairs = zip(left_point, right_point)
+            signed_matches = sum(
+                (1 if a == b else -1) for a, b in pairs if abs(a) == abs(b)
+            )
+            row.append(Fraction(signed_matches, 4))
+        gram.append(row)
+    assert gram == [[int(i == j) for j in range(4)] for i in range(4)]
+
+    weights = (Fraction(1, 6), Fraction(1, 2), Fraction(1, 6), Fraction(1, 6))
+    constant = weights[0] + weights[2] + weights[3]
+    assert constant == weights[1] == Fraction(1, 2)
+    antipodal = (1, -1, 1, 1)
+    assert sum(weight * value for weight, value in zip(weights, antipodal)) == 0
+    return {
+        "blocks_in_trace_order": blocks,
+        "reading_multiplicities_at_spins_0_to_3": multiplicities,
+        "left_gate_basis_columns": left,
+        "inverse_right_point_basis_columns": points,
+        "basis_pairs_checked": 16,
+        "normalized_real_pairing_coefficients": [list(map(int, row)) for row in gram],
+        "normalized_real_trace_weights": list(map(str, weights)),
+        "aggregate_constant": str(constant),
+        "blockwise_antipodal_pairing": antipodal,
+    }
+
+
 def main():
     layer = Counter({0: 1, 2: 1})
     target = tensor(tensor(layer, layer), layer)
@@ -139,6 +214,7 @@ def main():
         "matches_with_irreducible_complex_spin_one_block": len(matches) - len(survivors),
         "surviving_match_under_blockwise_zero": survivors[0],
         "trace_witness": trace_witness(matches),
+        "same_carrier_witness": same_carrier_witness(matches),
     }, indent=2))
 
 
