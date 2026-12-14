@@ -133,8 +133,8 @@ the comparison band. Its nonempty supremum equals \(B_*\) by continuity.
 
 If \(\eta_T=\eta_{\sup}\), strict tail strengths are cofinal below the
 endpoint. Apply the native prefix sweep in disjoint subintervals of
-this strict-tail region tending to \(\eta_{\sup}\). The sweep is used
-here in the form verified in the endpoint review. At a strict-tail
+this strict-tail region tending to \(\eta_{\sup}\). The proof of the native prefix sweep supplies this local construction.
+[Simple threshold crossings](https://github.com/the-omega-institute/trureturing-experiments/pull/3779) At a strict-tail
 strength and in any sufficiently small neighborhood of it, it gives
 one accepted word of arbitrarily large depth with strict deficit at
 two bracket endpoints and strict excess between them. The rightmost
