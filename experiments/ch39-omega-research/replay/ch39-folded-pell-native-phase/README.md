@@ -168,3 +168,13 @@ The R602 reviews establish a uniform all-word lower bound and a
 positive-reader word of length \(O(\eta^{-1})\) for every sufficiently small
 positive real \(\eta\), with phase error \(O(\eta^9)\).
 [Both reviews, exact native attachment and replay](sixteenth-order/README.md)
+
+## Seventeenth-order deficit near full retention
+
+Both finite-word loss infima extend to
+\(P_{16}(\eta)+(28779052168727927/562949953421312)\eta^{17}+O(\eta^{18})\).
+The R603 all-word lower bound and independently approved native upper
+construction apply in the fixed Pell model at sufficiently small positive
+real defect. The upper words have length \(O(\eta^{-1})\) with a phase
+miss of \(O(\eta^9)\) across the count and reserve switches.
+[Lower and upper proofs, native attachment and replay](seventeenth-order/README.md)
