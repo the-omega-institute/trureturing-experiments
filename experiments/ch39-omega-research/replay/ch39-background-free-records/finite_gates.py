@@ -564,6 +564,50 @@ for name, args in GATES.items():
         "chsh_with_3_4_5": fr(chsh), "chsh_above_2": chsh > 2,
     }
 
+# ---------- the same gates with the third cell in an arbitrary state ----------
+def reduced(U, rho12, tau):
+    big = mm(mm(U, kron(rho12, tau)), dag(U))
+    return [[big[2 * a][2 * b] + big[2 * a + 1][2 * b + 1] for b in range(4)] for a in range(4)]
+
+
+def bloch(nx, ny, nz):
+    m = scal(half, I2)
+    for coef, sgm in ((nx, SX), (ny, SY), (nz, SZ)):
+        m = madd(m, scal(Fr(coef) / 2, sgm))
+    return m
+
+
+THIRD_CELL = {
+    "0": bloch(0, 0, 1),
+    "plus_x": bloch(1, 0, 0),
+    "plus_y": bloch(0, 1, 0),
+    "mixed_(3,4,12)/13_times_1/2": bloch(Fr(3, 26), Fr(4, 26), Fr(12, 26)),
+}
+A0, A1 = k2(SZ, I2), k2(SX, I2)
+B0 = scal(Fr(1, 5), madd(scal(3, k2(I2, SZ)), scal(4, k2(I2, SX))))
+B1 = scal(Fr(1, 5), madd(scal(4, k2(I2, SZ)), scal(-3, k2(I2, SX))))
+check(meq(mm(B0, B0), I4) and meq(mm(B1, B1), I4), "(3,4,5) measurements are involutions")
+CHSH_345 = madd(mm(A0, madd(B0, B1)), mm(A1, madd(B0, B1, -ONE)))
+out["third_cell_in_other_states"] = {}
+for name, args in GATES.items():
+    U, z = gate(*args)
+    zz = (z * z.conj()).rational()
+    rez = (z + z.conj()).rational() / 2
+    mu, nu = (4 * zz - 1) / 3, (1 + 2 * rez) / 3
+    lam = (mu + 2 * nu) / 3
+    block = {}
+    for tname, tau in THIRD_CELL.items():
+        rho = reduced(U, PHI, tau)
+        c = {n: tr(mm(rho, O)).rational() for n, O in (("ZZ", ZZ), ("XX", XX), ("YY", YY), ("ZX-XZ", ZX_XZ))}
+        check(c["ZZ"] == lam and c["XX"] == lam and c["YY"] == (mu - 4 * nu) / 3,
+              f"{name}, third cell {tname}: diagonal correlations do not depend on the third cell")
+        block[tname] = {"ZZ": fr(c["ZZ"]), "XX": fr(c["XX"]), "YY": fr(c["YY"]), "ZX-XZ": fr(c["ZX-XZ"])}
+    check(block["0"]["ZX-XZ"] == "0" and block["plus_x"]["ZX-XZ"] == "0", f"{name}: no cross term for a third cell along Z or X")
+    seed_chsh = tr(mm(reduced(U, PHI, THIRD_CELL["0"]), CHSH_345)).rational()
+    check(seed_chsh == Fr(14, 5) * lam, f"{name}: CHSH of the seed |000>+|110> with the (3,4,5) measurements")
+    block["chsh_3_4_5_of_seed_000_plus_110"] = fr(seed_chsh)
+    out["third_cell_in_other_states"][name] = block
+
 # pinching (I +- S23)/2 written as the equal mixture of the gates 1 and S23
 U_id, z_id = I8, ONE
 mu_s23 = tr(mm(channel(S23, B12), B12)).rational() / tr(mm(B12, B12)).rational()
