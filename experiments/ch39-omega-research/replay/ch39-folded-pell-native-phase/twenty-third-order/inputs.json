@@ -1,0 +1,485 @@
+{
+  "cases": {
+    "r615-lower-arithmetic": "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/arithmetic",
+    "r615-lower-transfer": "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/transfer",
+    "r615-upper-corrected": "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/corrected",
+    "r615-upper-final": "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/final",
+    "r615-upper-first": "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/first",
+    "r615-upper-repeat": "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/repeat"
+  },
+  "historical_evidence_root": "/tmp/ch39-8453-evidence",
+  "members": {
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/REVIEW.md": {
+      "bytes": 8208,
+      "sha256": "1cc0cfaf43c9a2fa3cbbc4d49ce8ccd3cc9332cf45c0bed5f947221004e65511"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/capture.py": {
+      "bytes": 1031,
+      "sha256": "cc61d2f0c6ec3a4a1edc7dd2340e35ec0335dbed2021e534055b33d628232090"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/envelope-ready.json": {
+      "bytes": 19738,
+      "sha256": "ec9a661c3e3dce3cad1fa87198211b74fc26d6f5624ed10092be3b900418f0dd"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/inputs/pinned.lean": {
+      "bytes": 20554,
+      "sha256": "5f36daf71d2d4159c4a7863e8293ce9ccf014599f52e733def01335cb22fc2f7"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/inputs/r610-addresses.json": {
+      "bytes": 49612,
+      "sha256": "f700a09585fba797efc21f98bb2477cee5bc63d0ea64e60a45561365e16e86a6"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/inputs/r610-phase.md": {
+      "bytes": 13314,
+      "sha256": "302b17627f8e88ecc958452fab3cdba31c2e3ec9e7aaff800fe303e95e76ff05"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/inputs/r611-bank.md": {
+      "bytes": 12630,
+      "sha256": "3c2f65542bbfb7c5cad1bd061b19a0ecb346b9f515c9e46d411028c18dc8f97f"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/inputs/r612-brackets.md": {
+      "bytes": 15229,
+      "sha256": "c04439f8b23b9e74db2003cd0d5f0c0b035d6408b110edf55fff25413a13e994"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/inputs/r612-seams.md": {
+      "bytes": 10916,
+      "sha256": "0742ae8695b2eee3baa9136b816cb858a1ce0e41bef61b87f5ae2c99a4145a61"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/inputs/r613-upper.json": {
+      "bytes": 13660,
+      "sha256": "8072212be1751cb8bb7804d1073a52718385f99c1cc82283f7d3ef2b555c75a6"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/inputs/r613-upper.md": {
+      "bytes": 8997,
+      "sha256": "367985376b230c9cd4347cd9a0ab16133c5692848b9f0b602f75d6955dbbfb5d"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/inputs/r614-result.json": {
+      "bytes": 18953,
+      "sha256": "0cb455927a082b96db6a5d5ca9313f20701065d7dff9d1bbae21bad2a21e1e6b"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/inputs/r614-review.md": {
+      "bytes": 5725,
+      "sha256": "18f6d661c33b33c9004d589344cd78c9acb146e339f5189478ef60a6434359bd"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/corrected/exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/corrected/invocation.json": {
+      "bytes": 1286,
+      "sha256": "899b3c9146555be978288affa0ee42acd42668ffcd62a5d22f359504d3720cfe"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/corrected/stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/corrected/stdin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/corrected/stdout": {
+      "bytes": 11551,
+      "sha256": "d6b28be4f7eaa033862240dd0cee88aabaef82b3ff21a3321ff2771155767007"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/corrected/verify.py": {
+      "bytes": 17691,
+      "sha256": "2f79ebd2a5d6227d510dd4117302ef4cd6e4aa44ee40f2a3ce91ae802761f935"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/final/exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/final/invocation.json": {
+      "bytes": 1286,
+      "sha256": "f6640fc129d1a429cc67ec06faca8ed39328728d876908f0149c5348c4e5e300"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/final/stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/final/stdin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/final/stdout": {
+      "bytes": 11923,
+      "sha256": "49e16ca04a04b6df5a03845059c388923dbe7c64dbd76c0ebeb0025ed8f26c2b"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/final/verify.py": {
+      "bytes": 19021,
+      "sha256": "c1dc719c28a9c98b2e7edea8ad9a3fa819c5a42258cc756cd25b27c3257b9b67"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/first/exit": {
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/first/invocation.json": {
+      "bytes": 1286,
+      "sha256": "0c5fff4f6540a2f8f59787a3c54570de4c5a5432c8e990b1a2be1c7533571a91"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/first/stderr": {
+      "bytes": 680,
+      "sha256": "8f63bac7c6e14b4f9582747f0bb6ed50f40d8b92c3c133ef82c2a5d314b5961c"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/first/stdin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/first/stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/first/verify.py": {
+      "bytes": 17614,
+      "sha256": "c0eb01ffefc7d8bc17db8bddb8314b5f7b8415d4f5a9f29a34987f3a2d72d557"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/repeat/exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/repeat/invocation.json": {
+      "bytes": 1286,
+      "sha256": "f6640fc129d1a429cc67ec06faca8ed39328728d876908f0149c5348c4e5e300"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/repeat/stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/repeat/stdin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/repeat/stdout": {
+      "bytes": 11923,
+      "sha256": "49e16ca04a04b6df5a03845059c388923dbe7c64dbd76c0ebeb0025ed8f26c2b"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/replay/repeat/verify.py": {
+      "bytes": 19021,
+      "sha256": "c1dc719c28a9c98b2e7edea8ad9a3fa819c5a42258cc756cd25b27c3257b9b67"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/REVIEW.md": {
+      "bytes": 8823,
+      "sha256": "93dce64f2f52d040b5c1032f583a84ea61ea681ff6f9038a92a7f79a7cac3562"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/envelope-ready.json": {
+      "bytes": 13144,
+      "sha256": "3529aef451f8541d5eb83b7beef5a7c7fd339efe10f3918a3d22af2f09b6d252"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/arithmetic/capture.py": {
+      "bytes": 1608,
+      "sha256": "2b77679a9872a8af417052f9a9447116c074968b760b37a4ceb52bbe00aa0531"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/arithmetic/exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/arithmetic/input-index.json": {
+      "bytes": 2572,
+      "sha256": "4e7fa1d471fbc65b277049384522079323bacea5bf4f39d048f1ea9275fca13f"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/arithmetic/inputs/pinned.lean": {
+      "bytes": 20554,
+      "sha256": "5f36daf71d2d4159c4a7863e8293ce9ccf014599f52e733def01335cb22fc2f7"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/arithmetic/inputs/r609-review.md": {
+      "bytes": 10274,
+      "sha256": "d755736a04a75bd4b8a590857e43a3b34a413472ed54c4d67f7101ee05dab9dd"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/arithmetic/inputs/r611-exact.json": {
+      "bytes": 26611,
+      "sha256": "4e9c2bb6d9bc8e7c90dcca3dc31e9416917103a99444b962798e77682e957718"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/arithmetic/inputs/r611-review.md": {
+      "bytes": 10736,
+      "sha256": "9c5451bfec28f8afba350261f9b3430ed53db39cc297f448606f9b893ba5a8db"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/arithmetic/inputs/r612-proof.md": {
+      "bytes": 10478,
+      "sha256": "9ff1fd39700efc40cdbc241fa336c1daa7ddf569cf087f6e928ef8fb9267903c"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/arithmetic/inputs/r613-lower.json": {
+      "bytes": 9176,
+      "sha256": "212af050f30793c6fa5195e4b6b7e435a21d321d6d0f6b889b9581b7f8f56a95"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/arithmetic/inputs/r613-lower.md": {
+      "bytes": 7207,
+      "sha256": "284157ae043ca34267270c15fe6d14590472ed2a75cf4c6d6f4fde182abdb8a1"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/arithmetic/inputs/r614-attachment-review.md": {
+      "bytes": 5725,
+      "sha256": "18f6d661c33b33c9004d589344cd78c9acb146e339f5189478ef60a6434359bd"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/arithmetic/inputs/r614-proof.md": {
+      "bytes": 11420,
+      "sha256": "d9585c55a0305915f06d8ac7feddf2add4ef664bd2befd5be2fd9c0d377051c0"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/arithmetic/inputs/r614-result.json": {
+      "bytes": 11060,
+      "sha256": "9b50c949e4a7a27a84f93e50619b7674db54bfdc6c677ac6f6ce1199e5b32347"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/arithmetic/invocation.json": {
+      "bytes": 2222,
+      "sha256": "b2c48bdddfc0da336c90396685560f9e5d06d45a430b025f7b94eefda9c3b234"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/arithmetic/recompute.py": {
+      "bytes": 14559,
+      "sha256": "30ba519d51fa05fedc73a719d469d7d95175e16e9eed2233ee90b58c11b45fdb"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/arithmetic/stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/arithmetic/stdin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/arithmetic/stdout": {
+      "bytes": 16248,
+      "sha256": "a0830a2991398193a16da81f18608cfba2f590c5609aa7a238b570fa33ed96e2"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/transfer/capture.py": {
+      "bytes": 1608,
+      "sha256": "2b77679a9872a8af417052f9a9447116c074968b760b37a4ceb52bbe00aa0531"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/transfer/exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/transfer/input-index.json": {
+      "bytes": 2572,
+      "sha256": "4e7fa1d471fbc65b277049384522079323bacea5bf4f39d048f1ea9275fca13f"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/transfer/inputs/pinned.lean": {
+      "bytes": 20554,
+      "sha256": "5f36daf71d2d4159c4a7863e8293ce9ccf014599f52e733def01335cb22fc2f7"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/transfer/inputs/r609-review.md": {
+      "bytes": 10274,
+      "sha256": "d755736a04a75bd4b8a590857e43a3b34a413472ed54c4d67f7101ee05dab9dd"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/transfer/inputs/r611-exact.json": {
+      "bytes": 26611,
+      "sha256": "4e9c2bb6d9bc8e7c90dcca3dc31e9416917103a99444b962798e77682e957718"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/transfer/inputs/r611-review.md": {
+      "bytes": 10736,
+      "sha256": "9c5451bfec28f8afba350261f9b3430ed53db39cc297f448606f9b893ba5a8db"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/transfer/inputs/r612-proof.md": {
+      "bytes": 10478,
+      "sha256": "9ff1fd39700efc40cdbc241fa336c1daa7ddf569cf087f6e928ef8fb9267903c"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/transfer/inputs/r613-lower.json": {
+      "bytes": 9176,
+      "sha256": "212af050f30793c6fa5195e4b6b7e435a21d321d6d0f6b889b9581b7f8f56a95"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/transfer/inputs/r613-lower.md": {
+      "bytes": 7207,
+      "sha256": "284157ae043ca34267270c15fe6d14590472ed2a75cf4c6d6f4fde182abdb8a1"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/transfer/inputs/r614-attachment-review.md": {
+      "bytes": 5725,
+      "sha256": "18f6d661c33b33c9004d589344cd78c9acb146e339f5189478ef60a6434359bd"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/transfer/inputs/r614-proof.md": {
+      "bytes": 11420,
+      "sha256": "d9585c55a0305915f06d8ac7feddf2add4ef664bd2befd5be2fd9c0d377051c0"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/transfer/inputs/r614-result.json": {
+      "bytes": 11060,
+      "sha256": "9b50c949e4a7a27a84f93e50619b7674db54bfdc6c677ac6f6ce1199e5b32347"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/transfer/invocation.json": {
+      "bytes": 2217,
+      "sha256": "50eaa7e088cb8c05389faff979cdc4778560ad0f56a1bc85b6dbea3dff6ba73b"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/transfer/stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/transfer/stdin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/transfer/stdout": {
+      "bytes": 793,
+      "sha256": "44593d04c41b7d914aa6e5c0fd2a2b534dbe3a0bdb6633d175a110a9020c7c4e"
+    },
+    "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/runs/transfer/transfer.py": {
+      "bytes": 6003,
+      "sha256": "d0e84d5158a2bf30f578ac4470bce1692634cce183cb0c28ed316818e1444a16"
+    },
+    "sshx-r616-critical-degenerate-and-native.OuEHtgYV/degree22-portable/distribution/SHA256SUMS": {
+      "bytes": 2839,
+      "sha256": "f66ea273afb96e759f4d4bc86ed506f97ad5aeda5ca18dc6c7ec873d22d08c44"
+    },
+    "sshx-r616-critical-degenerate-and-native.OuEHtgYV/degree22-portable/verification/degree 22 receipts/summary.json": {
+      "bytes": 4723,
+      "sha256": "898fdb9de8b3dc97d3d7f322adf3724b903f8b3e5d1e409e102747ca4975e6be"
+    },
+    "sshx-r616-critical-degenerate-and-native.OuEHtgYV/degree22-portable/verification/replay/exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "sshx-r616-critical-degenerate-and-native.OuEHtgYV/degree22-portable/verification/replay/invocation.json": {
+      "bytes": 1843,
+      "sha256": "faa3b56439edd7d807c484cae500a48a43d0fcffb08e71e5476e21a65554f30f"
+    },
+    "sshx-r616-critical-degenerate-and-native.OuEHtgYV/degree22-portable/verification/replay/stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sshx-r616-critical-degenerate-and-native.OuEHtgYV/degree22-portable/verification/replay/stdout": {
+      "bytes": 4723,
+      "sha256": "898fdb9de8b3dc97d3d7f322adf3724b903f8b3e5d1e409e102747ca4975e6be"
+    }
+  },
+  "originals_archive": {
+    "bytes": 200207,
+    "sha256": "1012c618e67ac1e17e460a54937400534059c46984e93096c46a881a54a352e6"
+  },
+  "predecessor": {
+    "archive": {
+      "bytes": 5326656,
+      "file": "degree22-certificate.zip",
+      "sha256": "aec5db16eabe04c03cd3682659548ba4d8509c40f7d3f5ef60d28978cba01f1b"
+    },
+    "delivered": {
+      "changed_members": {
+        "ch39-folded-pell-native-phase/twenty-first-order/replay.py": {
+          "bytes": 18919,
+          "sha256": "569749940e9fbdb577d53dcd550f12cb0b47cdf882e298b285d0eb8b578fa004"
+        },
+        "ch39-folded-pell-native-phase/twenty-second-order/README.md": {
+          "bytes": 3186,
+          "sha256": "bc64f951cbe21b7982aa4d6dc67b7a3dc22feb3f6d7eda0c65e90306c219edb0"
+        },
+        "ch39-folded-pell-native-phase/twenty-second-order/inputs.json": {
+          "bytes": 38676,
+          "sha256": "b3ddd82278bfbb7e62768f6613b1ab0edf3e1c752c386c3f6d903ac9375a6be1"
+        },
+        "ch39-folded-pell-native-phase/twenty-second-order/replay.py": {
+          "bytes": 13360,
+          "sha256": "8a587fe4152c9ae2e7d727635cb48151fa1b77ec8251ac25b4c902618324adf2"
+        }
+      },
+      "commit": "5d982496620519f8c489470961f74e0de01b8057",
+      "summary": {
+        "bytes": 5027,
+        "sha256": "9d357ec0381cfd6e63c097ca9b8da8b813e546e5c035d0badb27b01265b4eb1a"
+      },
+      "summary_added_fields": {
+        "predecessor_delivered_launcher": {
+          "commit": "37543e06bd08a2d289cbd2cc988e1b587913f153",
+          "path": "ch39-folded-pell-native-phase/twenty-first-order/replay.py",
+          "pin": {
+            "bytes": 18919,
+            "sha256": "569749940e9fbdb577d53dcd550f12cb0b47cdf882e298b285d0eb8b578fa004"
+          }
+        },
+        "predecessor_historical_members_verified": 18
+      },
+      "summary_removed_keys": [
+        "predecessor_members_byte_identical"
+      ]
+    },
+    "members": {
+      "ch39-folded-pell-native-phase/eighteenth-order/README.md": {
+        "bytes": 3394,
+        "sha256": "d2b354f6909bc5aeab55da5e4087767fbb502f7442850fda49d95ee25c9f4d1d"
+      },
+      "ch39-folded-pell-native-phase/eighteenth-order/inputs.json": {
+        "bytes": 202481,
+        "sha256": "02270a3ee04f4b19a5b083c656448f47349a759f18d498f3a2b000e3cf11eb9b"
+      },
+      "ch39-folded-pell-native-phase/eighteenth-order/originals.zip": {
+        "bytes": 1696706,
+        "sha256": "39942189ee25ec109232107c32443eb0435e513a046cb32ed40a47a8064aedce"
+      },
+      "ch39-folded-pell-native-phase/eighteenth-order/replay.py": {
+        "bytes": 9684,
+        "sha256": "0eb0decc2d7c879e80ae6ad19695f61f1181c7816325612d97b9000d847390df"
+      },
+      "ch39-folded-pell-native-phase/nineteenth-order/README.md": {
+        "bytes": 3920,
+        "sha256": "00df23f4011584395e10a0b3ab3e4ebbd7fafb135584da45c6ae0bb2edc0afa1"
+      },
+      "ch39-folded-pell-native-phase/nineteenth-order/inputs.json": {
+        "bytes": 228404,
+        "sha256": "c104d9cddded720885fce8775fb4b03921212b37b9a4625b93edc4491964432b"
+      },
+      "ch39-folded-pell-native-phase/nineteenth-order/originals.zip": {
+        "bytes": 1869398,
+        "sha256": "4018883a928388fa1f3710914e47851d5cd53bf15cea834e997197f18e9ed10f"
+      },
+      "ch39-folded-pell-native-phase/nineteenth-order/replay.py": {
+        "bytes": 10787,
+        "sha256": "a44be8d68b346ad6b347d5caaae6bf1c3a7e573c72d73f4fb798962b4d77fcc2"
+      },
+      "ch39-folded-pell-native-phase/phase-envelope/model.json": {
+        "bytes": 3241,
+        "sha256": "1e1b64fafb081f4f6103dc4b7107d801987ef81877e1703ca4e1f0e618636ad5"
+      },
+      "ch39-folded-pell-native-phase/twelfth-order/replay.py": {
+        "bytes": 10324,
+        "sha256": "7b7121ab2e702f405d711cf384fb0278ad07ceaf31c3d7da8c85abccef7dc776"
+      },
+      "ch39-folded-pell-native-phase/twentieth-order/README.md": {
+        "bytes": 2855,
+        "sha256": "fe3650b2731a4569d1bad70b7b5f21d1398ef9e3fd9a3393fd47ab2068a926c5"
+      },
+      "ch39-folded-pell-native-phase/twentieth-order/inputs.json": {
+        "bytes": 254740,
+        "sha256": "aaa671425ef9a00bcb7e128ec7c4c41ca661f9fbbef3297b3ecee21aae743519"
+      },
+      "ch39-folded-pell-native-phase/twentieth-order/originals.zip": {
+        "bytes": 2050586,
+        "sha256": "c837d85e256be3fa0e6154dd04121507d02b4ba8574ea37fdecb8fb403f01f15"
+      },
+      "ch39-folded-pell-native-phase/twentieth-order/replay.py": {
+        "bytes": 14561,
+        "sha256": "576840d171ebca0dcc7476b7392e25a2d049228b7bafcc688d88c1c964a79759"
+      },
+      "ch39-folded-pell-native-phase/twenty-first-order/README.md": {
+        "bytes": 2849,
+        "sha256": "657373eb71dc6c51c028fe4f5c7e3d1bb22c8ca3e65057b548c325ecb5d8a1de"
+      },
+      "ch39-folded-pell-native-phase/twenty-first-order/inputs.json": {
+        "bytes": 84542,
+        "sha256": "0ad539e67493e83d538cdbed67c3d06f3c7c5dd9c88653571a59d1af50042ee5"
+      },
+      "ch39-folded-pell-native-phase/twenty-first-order/originals.zip": {
+        "bytes": 479180,
+        "sha256": "d333f49f195cf1c9084e465f23bb6ef12c45e430d10516827bead6f7f611dd3c"
+      },
+      "ch39-folded-pell-native-phase/twenty-first-order/replay.py": {
+        "bytes": 18308,
+        "sha256": "58847999465023dacd24f9231e8b47245d27febb32dc04b76bc77a281f3fd66f"
+      },
+      "ch39-folded-pell-native-phase/twenty-second-order/README.md": {
+        "bytes": 2921,
+        "sha256": "23c0a49d6f6daf54dea56c4b47c5d168bd5e720e27e78d6edb020064fd2207b2"
+      },
+      "ch39-folded-pell-native-phase/twenty-second-order/inputs.json": {
+        "bytes": 38375,
+        "sha256": "410800de04c67ed6d0bd847a5c9c425c277c183b078e9cc4d9acbe9c45af75f6"
+      },
+      "ch39-folded-pell-native-phase/twenty-second-order/originals.zip": {
+        "bytes": 356077,
+        "sha256": "5eb444df624b8fc28448367feb6454dfc103236a70e51c43673e9dbf542ec670"
+      },
+      "ch39-folded-pell-native-phase/twenty-second-order/replay.py": {
+        "bytes": 12811,
+        "sha256": "d9bad435699557b1cf5e4432e708df5ce1913fe5e639838764ab35d17027b845"
+      }
+    },
+    "receipt": "sshx-r616-critical-degenerate-and-native.OuEHtgYV/degree22-portable/verification/replay",
+    "source_manifest": "sshx-r616-critical-degenerate-and-native.OuEHtgYV/degree22-portable/distribution/SHA256SUMS",
+    "summary": "sshx-r616-critical-degenerate-and-native.OuEHtgYV/degree22-portable/verification/degree 22 receipts/summary.json"
+  },
+  "proofs": {
+    "lower": "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-exact-lower-review/REVIEW.md",
+    "upper": "sshx-r615-residue-kernels-and-c23.xBFTT9ud/c23-adjusted-physical-upper/REVIEW.md"
+  },
+  "schema_version": 1
+}
