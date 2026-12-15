@@ -4,7 +4,7 @@ The carrier is three two-level cells, \(\mathbb C^2\otimes\mathbb C^2\otimes\mat
 
 Notation. \(S_{ij}\) swaps cells \(i\) and \(j\). \(P=(S_{12}+S_{23}+S_{31})/3\) projects onto spin \(3/2\), and \(Q=I-P\). Put \(X_{ij}=S_{ij}-P\), \(K=X_{12}X_{23}-X_{23}X_{12}\), \(\chi=2iK\) and \(D=X_{23}-X_{31}\). For a state \(\rho\), put \(m_{ij}=\operatorname{Tr}(S_{ij}\rho)\), \(s=(m_{12}+m_{23}+m_{31})/3\), \(d_{ij}=m_{ij}-s\) and \(\chi=\operatorname{Tr}(\chi\rho)\). The pair record \((i,j)\) uses the projectors \((I\pm S_{ij})/2\).
 
-Three standard-library programs check these results exactly. `verify.py` works over the Gaussian rationals. `finite_gates.py` works over \(\mathbb Q(i,\sqrt3)\). `four_cells.py` works over the rationals. None uses floating point.
+Four standard-library programs check these results exactly. `verify.py` works over the Gaussian rationals. `finite_gates.py` works over \(\mathbb Q(i,\sqrt3)\). `four_cells.py` works over the rationals. `hurwitz_gates.py` works over \(\mathbb Q(i,\sqrt2)\). None uses floating point.
 
 ## What `verify.py` checks
 
@@ -95,6 +95,45 @@ Its generator satisfies \(2(T-T^{\mathsf T})=-(E_1+E_2)K_{234}(E_1+E_2)\) with \
 
 **No \(\sqrt2\) in the arithmetic.** The evolved state needs only \(\cos\theta\), \(\cos^2\theta\), \(\sin^2\theta\) and \(2TT^{\mathsf T}\). The cross terms carrying \(\sqrt2\sin\theta\) are checked separately. They vanish after tracing out \((3,4)\), and they add nothing to the joint statistics.
 
+## What `hurwitz_gates.py` checks
+
+This program asks which strengths a record can take when the background-free gates are only the 24 Hurwitz gates. It prints one JSON object in the same format as `four_cells.py`. Every value below appears in `hurwitz_gates.expected.json`. The results are hand derivations with exact checks. There is no Lean declaration for them.
+
+**The gates.** A background-free gate of the mother model is
+\[
+g(x)=P+x_0Q-i\,(x_1s_1+x_2s_2+x_3s_3),
+\]
+where \(x\) is a unit quaternion and \(s_1,s_2,s_3\) are Pauli operators on the relational cell. The book does not fix how these axes sit relative to the three pair axes.
+
+**The frame.** Suppose the set of 24 Hurwitz gates \(\{g(x)\}\) must be unchanged when the cells are relabelled. Then the chirality axis lies on a body diagonal of the cube and the three pair axes lie on the face diagonals perpendicular to it:
+\[
+\sqrt2X_{12}=s_1-s_2,\qquad \sqrt2X_{23}=s_2-s_3,\qquad \sqrt2X_{31}=s_3-s_1,\qquad s_1+s_2+s_3=-\chi/2.
+\]
+The reason is a hand argument. The rotations that keep the set of Hurwitz units are the octahedral group. Its order-three axes are the body diagonals, and its order-two axes perpendicular to one of them are face diagonals. The program checks this frame: \(s_k^2=Q\), \(s_1s_2=is_3\) and its cyclic versions, and the four relations above. In this frame, swapping cells 1 and 2 sends \(g(x_0,x_1,x_2,x_3)\) to \(g(x_0,-x_2,-x_1,-x_3)\), and the cyclic relabelling sends it to \(g(x_0,x_3,x_1,x_2)\). The program checks both for all 24 gates. The cyclic relabelling is itself the Hurwitz gate \(g((-1-i-j-k)/2)\).
+
+**Products.** The program checks \(g(x)g(y)=g(xy)\) for all 24 gates \(x\) and the two generators \(y\). So any sequence of Hurwitz gates equals one of the 24.
+
+**The seed \(\Phi^+\).** Put \(\Phi^+\) on cells 1 and 2 and a third cell, apply \(g(x)\), and look at cells \((1,2)\). Then
+\[
+\langle ZZ\rangle=\langle XX\rangle=\lambda=\frac{(1+2x_0)^2+2(x_1-x_2)^2}{9},\qquad \langle YY\rangle=\frac{\mu-4\nu}{3},
+\]
+with \(\lvert z\rvert^2=x_0^2+(x_1-x_2)^2/2\), \(\mu=(4\lvert z\rvert^2-1)/3\) and \(\nu=(1+2x_0)/3\). This holds both with cell 3 in \(I/2\) and with cell 3 in \(\lvert0\rangle\) along \(Z\). In both cases \(\langle ZX\rangle\), \(\langle XZ\rangle\), \(\langle ZY\rangle\) and \(\langle YZ\rangle\) are zero. The JSON lists \(\lambda\) and \(\langle YY\rangle\) for each of the 24 gates.
+
+**Seven strengths.** \(\lambda\) takes only seven values.
+
+| \(\lambda\) | 1 | 2/3 | 4/9 | 1/3 | 2/9 | 1/9 | 0 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Gates | 1 (identity) | 4 | 4 | 4 | 4 | 3 | 4 |
+| \((3,4,5)\) reading \(14\lambda/5\) | 14/5 | 28/15 | 56/45 | 14/15 | 28/45 | 14/45 | 0 |
+
+Here the program computes the readings as \(14\lambda/5\).
+
+**Measurements in the \(Z\)–\(X\) plane.** With both sides measuring in the \(Z\)–\(X\) plane, the largest reading is \(2\sqrt2\,\lambda\). Over the 23 gates other than the identity it is at most \(2\sqrt2\cdot2/3\approx1.886\), below 2. The program checks \(2\lambda^2<1\) for these gates, with largest value \(8/9\).
+
+**All measurement directions, cell 3 in \(I/2\).** The correlation matrix is exactly \(\operatorname{diag}(\lambda,\lambda,\langle YY\rangle)\), and both local expectations are zero. By the correlation-matrix criterion (literature result: R. Horodecki, P. Horodecki and M. Horodecki, Phys. Lett. A 200, 340 (1995), DOI 10.1016/0375-9601(95)00214-N), the largest reading over all directions is \(2\sqrt{\lambda^2+\max(\lambda^2,\langle YY\rangle^2)}\). Over the 23 gates other than the identity it is at most \(2\sqrt{80}/9\approx1.988\), below 2. The program checks that the sum of squares is below 1 for these gates, with largest value \(80/81\).
+
+**Cell 3 in \(\lvert0\rangle\) along \(Z\).** Outside the \(Z\)–\(X\) plane the reading can exceed 2. The gate \((1+i-j+k)/2\) gives \(\langle XX\rangle=2/3\), \(\langle YY\rangle=-2/3\) and \(\langle XY\rangle=\langle YX\rangle=-\sqrt2/3\). The largest reading in the \(X\)–\(Y\) plane is then at least \(2\sqrt{4/3}\approx2.309\). The JSON records the square \((\text{CHSH}/2)^2\ge4/3\).
+
 ## Scope
 
 These results are consequences of standard quantum mechanics on this structure. They give no number that separates the model from the standard theory.
@@ -106,6 +145,8 @@ For the 24 Hurwitz gates, the classification of the permuted bases is a written 
 Why the third cell's state does not enter the diagonal correlations is also a written argument. The half-turns about the three coordinate axes, as common gates, form a Klein four-group with the identity. They keep the projection onto \(\Phi^+\) and each \(\sigma_1^a\sigma_2^a\), and their average sends any state of cell 3 to \(I/2\). Background-free gates commute with common gates. So the three diagonal correlations do not depend on the state of cell 3. A consequence follows. Start from the seed \(\lvert000\rangle+\lvert110\rangle\). Background-free gates, their mixtures and pinchings covariant under the common gates all keep \(\langle Z_1Z_2\rangle=\langle X_1X_2\rangle\). So a fixed-basis pinched state with \(\langle Z_1Z_2\rangle=1\) and \(\langle X_1X_2\rangle=1-\eta\), \(\eta>0\), cannot be reached by these operations. `finite_gates.py` checks the independence only for three gates and four states of cell 3.
 
 The four-cell results are hand derivations with exact rational checks. `four_cells.py` checks them at four values of \(\cos\theta\) and, for the joint statistics, four input states. There is no Lean declaration for them.
+
+`hurwitz_gates.py` is a conditional calculation: it restricts the gates to the 24 Hurwitz gates. When \(x\) runs over all rational unit quaternions, \(\lambda\) is still rational, but its values are dense and there is no such finite table.
 
 The general formulas for \(\mu\) and \(\nu\) are written derivations. `finite_gates.py` checks them on three rational gates. The common factor \(\lvert1+2z\rvert^2/9\) for in-plane correlations holds only for a seed of the \(\Phi^+\) type and measurements in the \(Z\)–\(X\) plane.
 
@@ -129,6 +170,12 @@ cmp finite_gates.expected.json "$run_dir/finite-gates.json"
 run_dir=$(mktemp -d)
 python3 -B four_cells.py > "$run_dir/four-cells.json"
 cmp four_cells.expected.json "$run_dir/four-cells.json"
+~~~
+
+~~~sh
+run_dir=$(mktemp -d)
+python3 -B hurwitz_gates.py > "$run_dir/hurwitz-gates.json"
+cmp hurwitz_gates.expected.json "$run_dir/hurwitz-gates.json"
 ~~~
 
 [Chapter 39 background-free records](https://github.com/the-omega-institute/trureturing-books/issues/10592)
