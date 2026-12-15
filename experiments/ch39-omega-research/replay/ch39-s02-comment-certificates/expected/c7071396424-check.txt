@@ -1,0 +1,7 @@
+(XPX^*)_AB = ad + bdt z, (XPX^*)_BC = d h, (XPX^*)_AC = a h + b k z  (so beta=-bdt, gamma=-dh, eps=-ah, zeta=-bk)
+(e,f) -> (h,k) map has determinant 1 - t^2 = 3/4, invertible
+464 random (z, R, sector, U) cases: fixed P reproduces the target with D of required shape and PD 5x5 matrix
+beta(AB): K eigenvalues [-0.776135  0.        0.776135] (one +, one -, one 0)
+gamma(BC): K eigenvalues [-0.776135  0.        0.776135] (one +, one -, one 0)
+functional tr(K U A U^*) not identically zero for a non-scalar A (degenerate spectrum (1,1,2))
+ALL CHECKS PASSED

@@ -1,0 +1,14 @@
+OK recursion; P1=-8y^3+30y^2-15y, P2=16y^4-112y^3+165y^2-75y/2 (checked against direct differentiation)
+OK 8y^2-30y+15 = 23/25 > 0 at y=16/5 and increasing beyond 15/8 -> P1(y_n)<0 when y_1>=16/5
+rational bound for P2 on [pi,3.2]: -13615783/62500 = -217.852528
+actual max of P2 on [pi,3.2] (grid) = -403.4825299794139
+217 e^{-16/5} = [8.845398263 +/- 3.06e-10]
+a_2 = [2.184488683 +/- 2.53e-10]
+(3/2)^8 e^{-15} = [7.839941894e-6 +/- 2.02e-16]
+tail bound a_2/(1-ratio) = [2.184505810 +/- 3.49e-10]
+OK first term < -8, tail < 3 -> W'' < 0 on y_1 in [pi, 16/5]
+OK numeric: W''<0 on [0,u0], u0=0.00921046; W'<0 on (0,4) grid
+int_0^oo g(r) dr = 1.0
+OK projection density int_{|u|}^oo g(r)/(2r) dr = f(u) at u=0.1,0.6,1.4; f integrates to 1 (via int g = 2 int_0^oo f)
+OK uniform direction on S^2 has axis projection uniform on [-1,1] (density 1/2)
+ALL CHECKS PASSED

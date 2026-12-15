@@ -1,0 +1,12 @@
+mass mu_n with C=sum mu_n e^{-E_n|t|} gives D residue 2 E_n mu_n, so sum a_n/(2E_n) = C(0) = V
+E[theta_i^2] = 1/d on S^{d-1}: radial factor r/sqrt(d) has norm^2 E r^2/d = E x_i^2 = V
+partial-fraction identity for K_L verified
+F(L^2) at L=16 = [0.780326506318444 +/- 3.27e-16]   K_L(0) = 1-F(L^2) = [0.219673493681556 +/- 3.27e-16]
+K_L continuous at u=L^2: K(L^2) = [0.126331315275051 +/- 4.84e-16]
+|w|=8M: normalized K_L = [0.828604268861 +/- 2.77e-13] (zero-sum 0.8286042689), original F = [0.916843302284 +/- 4.92e-13]
+|w|=16M: normalized K_L = [0.575086748783 +/- 3.58e-13] (zero-sum 0.5750867488), original F = [0.780326506318 +/- 4.44e-13]
+|w|=32M: normalized K_L = [0.292691375187 +/- 3.95e-13] (zero-sum 0.2926913752), original F = [0.587436895445 +/- 3.42e-13]
+512 zeros: [11.29386794 +/- 1.16e-9] < V_16/(D0 M) < [11.32835910 +/- 4.99e-9]
+tail bound L^2/(g(g^2+L^2)) <= (L^2/H) g^-2 for g >= H verified (numerator polynomial has positive coefficients)
+4000 zeros: [11.30893260 +/- 2.57e-9] < V_16/(D0 M) < [11.31042976 +/- 2.88e-9]
+ALL CHECKS PASSED

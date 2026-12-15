@@ -1,0 +1,12 @@
+5x5 arithmetic H eigenvalues: [0.758161 0.910356 0.994772 1.087831 1.24888 ] -> positive definite (five independent v_i)
+15x15 target Gram: unit diagonal, rank 5
+Luders sequential E[ab] = Re Tr(rho A_x A_y): confirmed on 50 random cases
+norm identity ||A_i+A_j - c_ij A_ij||^2_rho = 0 for the target readings: symbolic check
+d=4: 15 Hermitian involutions from two-qubit Paulis reproduce all 15x15 readings for random full-rank rho
+joint eigenspace dimensions of (iG1G2, iG3G4): {(1, 1): 1, (1, -1): 1, (-1, 1): 1, (-1, -1): 1}
+d=3 pure state: max |reading - target| = 4.440892098500626e-16
+first-measurement means <psi|A|psi> for the 15 settings (generally nonzero): [1.    0.234 0.011 0.    0.    0.786 0.711 0.707 0.707 0.168 0.166 0.166
+ 0.008 0.008 0.   ]
+d=1: real rank of span{A psi} over 30 random involutions = 1 <= 2d-1 = 1
+d=2: real rank of span{A psi} over 30 random involutions = 3 <= 2d-1 = 3
+ALL CHECKS PASSED

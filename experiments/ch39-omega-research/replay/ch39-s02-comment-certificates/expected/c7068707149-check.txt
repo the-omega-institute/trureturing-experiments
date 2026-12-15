@@ -1,0 +1,30 @@
+PASS SM one-loop b = [Fraction(41, 10), Fraction(-19, 6), Fraction(-7, 1)]
+PASS SM two-loop B = [[Fraction(199, 50), Fraction(27, 10), Fraction(44, 5)], [Fraction(9, 10), Fraction(35, 6), Fraction(12, 1)], [Fraction(11, 10), Fraction(9, 2), Fraction(-26, 1)]]
+     D: db = [Fraction(2, 15), Fraction(2, 3), Fraction(1, 3)]  C: db = [Fraction(2, 15), Fraction(0, 1), Fraction(1, 3)]
+PASS D and C one-loop shifts (decomposition of (4,2,1),(6,1,1))
+PASS sum Y^2 over (4,2,1) = 6/36+2/4 = 2/3 (matches T1 = 3/5*2/3 = 2/5 = 3 x 2/15)
+     Yukawa zero: F(5.72) = -0.00918, F(5.88) = +0.01438, crossing t in [29.18886,29.19592]
+PASS Yukawa zero: F(5.72), F(5.88) inside the note's enclosures
+PASS Yukawa zero: crossing scale inside [29.16447, 29.21766]
+     Yukawa zero: unification at log(M_D/M_Z) = 5.78233 (M_D = 29.592 TeV), mu = 4.3488e+14 GeV
+     Yukawa typical: F(5.72) = -0.01349, F(5.88) = +0.01007, crossing t in [29.18680,29.19386]
+PASS Yukawa typical: F(5.72), F(5.88) inside the note's enclosures
+PASS Yukawa typical: crossing scale inside [29.16447, 29.21766]
+     Yukawa typical: unification at log(M_D/M_Z) = 5.81163 (M_D = 30.471 TeV), mu = 4.3342e+14 GeV
+     Yukawa max: F(5.72) = -0.01405, F(5.88) = +0.00951, crossing t in [29.18653,29.19359]
+PASS Yukawa max: F(5.72), F(5.88) inside the note's enclosures
+PASS Yukawa max: crossing scale inside [29.16447, 29.21766]
+     Yukawa max: unification at log(M_D/M_Z) = 5.81539 (M_D = 30.586 TeV), mu = 4.3323e+14 GeV
+PASS e^5.72 M_Z = 27.8035 TeV, e^5.88 M_Z = 32.6278 TeV (M_Z=91.1876 assumed)
+     e^29.16 M_Z = 4.2069e+14, e^29.22 M_Z = 4.4670e+14, e^29.16447 M_Z = 4.2258e+14, e^29.21766 M_Z = 4.4566e+14 GeV
+PASS crossing window [29.16447,29.21766] lies inside 4.20e14 < mu/GeV < 4.47e14
+PASS 29.16 < log(mu/M_Z) < 29.22 converts into 4.20e14 < mu/GeV < 4.47e14 (consistent)
+     fixed thresholds grid: min residual 0.37653 at (t_D, t_C) = (0.0, 41)
+PASS D+C fixed thresholds: residual stays above 0.35026
+     greedy switching, Yukawa zero: min residual over [0,40] = 0.38183
+PASS greedy worst-case switching (Yukawa zero) stays above 0.35026
+     greedy switching, Yukawa typical: min residual over [0,40] = 0.37653
+PASS greedy worst-case switching (Yukawa typical) stays above 0.35026
+     greedy switching, Yukawa max: min residual over [0,40] = 0.37580
+PASS greedy worst-case switching (Yukawa max) stays above 0.35026
+ALL OK

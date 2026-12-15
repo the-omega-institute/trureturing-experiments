@@ -1,0 +1,35 @@
+PASS nine nonnegative integer points with |p|^2=17: [(0, 1, 4), (0, 4, 1), (1, 0, 4), (1, 4, 0), (2, 2, 3), (2, 3, 2), (3, 2, 2), (4, 0, 1), (4, 1, 0)]
+PASS max p.q over distinct points = 16 (shortest arc cos = 16/17)
+PASS spin overlap at shortest arc (1+16/17)/2 = 33/34
+PASS all target Gram entries p.q > 0 (nonzero)
+PASS D p || p for all nine p forces D = cI: D = [[d8, 0, 0], [0, d8, 0], [0, 0, d8]]
+PASS S=sum 1/gamma^2 = [0.02310499311541897078893381 +/- 4.31e-28] (flint) vs 0.02310499311541897078893381 (mpmath)
+PASS A(4) flint [0.022544619465920010995 +/- 4.15e-23] vs mpmath 0.022544619465920010995
+PASS zero sum 2000 zeros [0.02266265500 +/- 3.68e-12] + tail est [0.00037916 +/- 1.02e-9] ~ S0 [0.02310499312 +/- 4.59e-12]
+PASS spinors have Bloch vectors p/sqrt(17)
+PASS nodes (1, 17, 289): off-diagonals ['[0.89007417 +/- 5.96e-10]', '[0.38728425 +/- 1.62e-9]', '[0.53764525 +/- 5.88e-10]'] in (0,1)
+PASS nodes (1, 17, 289) dir: n=41 -> feasible, n=40 -> infeasible (claimed minimum 41)
+PASS nodes (1, 17, 289) spin: n=12 -> feasible, n=11 -> infeasible (claimed minimum 12)
+PASS nodes (1, 17, 289): P_min = [0.0424771630082179 +/- 1.91e-17] (claimed 0.0424771630)
+PASS nodes (17, 289, 4913): off-diagonals ['[0.53764525 +/- 5.88e-10]', '[0.16293065 +/- 1.80e-9]', '[0.47560911 +/- 8.72e-10]'] in (0,1)
+PASS nodes (17, 289, 4913) dir: n=9 -> feasible, n=8 -> infeasible (claimed minimum 9)
+PASS nodes (17, 289, 4913) spin: n=4 -> feasible, n=3 -> infeasible (claimed minimum 4)
+PASS nodes (17, 289, 4913): P_min = [0.199859855212079 +/- 1.86e-16] (claimed 0.1998598552)
+PASS nodes (10, 1000, 100000): off-diagonals ['[0.28667830 +/- 3.61e-9]', '[0.037348100 +/- 4.05e-10]', '[0.20842479 +/- 1.56e-9]'] in (0,1)
+PASS nodes (10, 1000, 100000) dir: n=5 -> feasible, n=4 -> infeasible (claimed minimum 5)
+PASS nodes (10, 1000, 100000) spin: n=3 -> feasible, n=2 -> infeasible (claimed minimum 3)
+PASS nodes (10, 1000, 100000): P_min = [0.484743425307064 +/- 2.49e-16] (claimed 0.4847434253)
+PASS nodes (10000, 100000000, 1000000000000): off-diagonals ['[0.021662987 +/- 1.75e-10]', '[0.00024050481 +/- 3.83e-12]', '[0.020487779 +/- 2.53e-10]'] in (0,1)
+PASS nodes (10000, 100000000, 1000000000000) dir: n=4 -> feasible, n=3 -> infeasible (claimed minimum 4)
+PASS nodes (10000, 100000000, 1000000000000) spin: n=3 -> feasible, n=2 -> infeasible (claimed minimum 3)
+PASS nodes (10000, 100000000, 1000000000000): P_min = [0.942163858432230 +/- 4.67e-16] (claimed 0.9421638584)
+PASS sum_i v_i p_i p_i^T = 0
+PASS M^2, 3ML, 3L^2 quadratic forms vanish on v (all permutations)
+PASS symmetrised L^3/M form = -450*(950408*x**3 + 891087*x**2*y + 891087*x**2*z + 891087*x*y**2 + 1134612*x*y*z + 891087*x*z**2 + 950408*y**3 + 891087*y**2*z + 891087*y*z**2 + 950408*z**3)/1309
+PASS p^{(x)3} for nine points are linearly independent (rank 9)
+PASS entrywise M^3 positive definite (exact leading minors)
+PASS spin Gram is permutation-covariant up to phases (even) / conjugation (odd)
+PASS averaged G^2 entry = m^2 + 2ma s/3 + (b+2c)s^2/9 + (b-c)w/3
+PASS max w on cube vertices = 2/3
+PASS 2-copy spin impossible on whole (s,w) rectangle: 41 boxes certified, max depth 9
+ALL OK

@@ -1,0 +1,28 @@
+OK termwise W = e^{u/2} sum (4y^2-6y) e^{-y}, y = pi n^2 e^{2u}
+OK (e^{-u/2}-e^{u/2})/2 is annihilated by d^2-1/4, so W(u)-W(-u)=0
+OK A(u)-A(-u) = (e^{-u/2}-e^{u/2})/2 at u=0.1,0.7,1.3
+OK W(-u) computed from A matches series at |u| (evenness), u=-0.4,-1.1
+OK W>0 on grid; 4y^2-6y>0 for y>=pi
+  h=0.0: int e^{hu}W = 0.49712077818831410991, xi(1/2+h) = 0.49712077818831410991
+  h=0.45: int e^{hu}W = 0.49945175677294137435, xi(1/2+h) = 0.49945175677294137435
+  h=2.0: int e^{hu}W = 0.54509420701213441675, xi(1/2+h) = 0.54509420701213441675
+  h=(1.0 + 1.0j): int e^{hu}W = (0.49662703398892200752 + 0.022965285938993981509j), xi(1/2+h) = (0.49662703398892200752 + 0.022965285938993981509j)
+  h=(0.0 + 5.0j): int e^{hu}W = (0.27554999734420419223 + 0.0j), xi(1/2+h) = (0.27554999734420419223 + 5.2473281215637463604e-48j)
+  h=i*gamma_1: integral = (1.0738e-49 + 0.0j)
+OK xi(1/2+h) = int e^{hu} W(u) du (real, complex, and at a zero)
+  m(0.45): integral=0.0207877244135361452367199  arb xi'/xi=[0.02078772441353614523671990 +/- 9.81e-28]  stated=0.020787724413536145
+  m(4): integral=0.1803569557273600879596687  arb xi'/xi=[0.1803569557273600879596687 +/- 1.66e-26]  stated=0.18035695572736009
+  m(16): integral=0.5769420338005305305794962  arb xi'/xi=[0.5769420338005305305794962 +/- 1.93e-27]  stated=0.57694203380053053
+OK stated m(h) values reproduced (both methods agree to >35 digits)
+  Var_0(u) by integral = 0.04620998623083794157786762  2S = [0.04620998623083794157786762 +/- 8.61e-28]
+  F(h^2) h=0.45: m/(h chi0)=0.999674462364664  Stieltjes form via zeros in [0.999674461516518, 0.99967446272847]
+  F(h^2) h=4: m/(h chi0)=0.97574664287067  Stieltjes form via zeros in [0.975746575856617, 0.975746671615803]
+  F(h^2) h=16: m/(h chi0)=0.780326506318444  Stieltjes form via zeros in [0.780325434077096, 0.780326966224074]
+OK F(h^2)=m(h)/(h chi0) lies inside rigorous-tail enclosure of the Stieltjes form sum a_j/(s+b_j) (zeros from Arb, mpmath 45 digits)
+  h=0.45: F+2sF' = 0.999023897895887, Var_h/Var_0 = 0.999023897895887
+  h=4: F+2sF' = 0.930014069998603, Var_h/Var_0 = 0.930014069998603
+  h=16: F+2sF' = 0.527663875768343, Var_h/Var_0 = 0.527663875768343
+OK slope identity
+OK finite Stieltjes term contributes c(b-s)/(b+s)^2 (<0 for s>b)
+OK two-point u=+-1: Z=cosh h, Var_h = sech^2 h > 0
+ALL CHECKS PASSED

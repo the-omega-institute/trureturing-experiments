@@ -1,0 +1,11 @@
+trial 0: lhs = rhs = E Cov(g(Y_-1),g(Y_1)|Y_0) = 14142719/811432160
+trial 1: lhs = rhs = E Cov(g(Y_-1),g(Y_1)|Y_0) = 19655353/1043269920
+trial 2: lhs = rhs = E Cov(g(Y_-1),g(Y_1)|Y_0) = 260411/162286432
+trial 3: lhs = rhs = E Cov(g(Y_-1),g(Y_1)|Y_0) = 2991511/1825722360
+trial 4: lhs = rhs = E Cov(g(Y_-1),g(Y_1)|Y_0) = 14142719/811432160
+stationary moments: mu4/mu2^2 = 3*(b - kappa)/(3*b - kappa) = 3 + 6b/(kappa-3b) >= 3 when b>=0, kappa>3b
+mu4/mu2^2 = [2.79110285817093 +/- 2.61e-15]   3-3A/S^2 = [2.79110285817093 +/- 2.61e-15]
+(Y,U) generator formula verified for d = 6 (m = 3)
+(Y,U) generator formula verified for d = 9 (m = 6)
+resample kernel semigroup law verified
+ALL CHECKS PASSED

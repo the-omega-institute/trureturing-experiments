@@ -1,0 +1,9 @@
+gap interval from stated S2 bracket: [0.027844877151395200237492849503245000 +/- 3e-41] [0.027844877151395200237492849503250000 +/- 3e-41]
+OK gap > 0.02784487 follows from stated S2 bracket
+frame bound n=5,d=4: 5/8  n=5,d=3: 5/3  n=5,d=2: 15/4
+min over 20000 random 5-tuples in R^4 of sum s_ij^2 = 0.8005826036209809
+regular simplex in R^4: sum s_ij^2 = 0.6249999999999999
+min in R^3 (for comparison, bound 5/3): 1.6960258198874452
+OK Lueders model: P(first=last)=(1+s^2)/2, hence mixture minus fixed-H difference = (E s^2 - H^2)/2
+OK (5/8 - S2)/2 /10 = (5/8 - S2)/20 (exact): True
+ALL CHECKS PASSED

@@ -1,0 +1,7 @@
+step response: 1 - exp(-Lambda*t)
+t_1/2 = log(2)/Lambda
+|k^(E)|^2 = Lambda^2/(Lambda^2+E^2)
+w_L(gamma) = L^2/(gamma^2+L^2) with L = Lambda/M
+normalized filtered readout at 16M (L=16): [0.575086748783 +/- 3.58e-13]
+naive multiplied curve at 16M: [0.390163253159 +/- 2.22e-13] (differs, as the note states)
+ALL CHECKS PASSED

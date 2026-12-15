@@ -1,0 +1,25 @@
+int Phi e^{hu} du at h=0: 0.49712077818831410991   xi(1/2+h) = 0.49712077818831410991
+int Phi e^{hu} du at h=1: 0.50873103872632395803   xi(1/2+h) = 0.50873103872632395803
+int Phi e^{hu} du at h=3: 0.61112800749515075361   xi(1/2+h) = 0.61112800749515075361
+int x^2 f = 0.046209986230837941578, 2S = [0.046209986230837941578 +/- 1.33e-22]
+rho_3 > 0 on grid r in [0.01, 3.00] (300 points; numerical, not a proof)
+rho_5 > 0 on grid r in [0.01, 3.00] (300 points; numerical, not a proof)
+rho_7 > 0 on grid r in [0.01, 3.00] (300 points; numerical, not a proof)
+rho_9 > 0 on grid r in [0.01, 3.00] (300 points; numerical, not a proof)
+f''(0)*xi(1/2) = -16.7305007747033 < 0
+int rho_3 = 1.0 ; ||x_i psi||^2 = 0.046209986230837941578
+<x_1 psi, L x_1 psi> = 1.0 (claimed 1)
+r=1.0  f/(e^{r/2}y^2e^{-y}) = 3.741528648  psi/(...) = 1.468464233  U/(pi^2 e^{4r}) = 0.6019455256
+r=1.5  f/(e^{r/2}y^2e^{-y}) = 3.904913704  psi/(...) = 1.552489238  U/(pi^2 e^{4r}) = 0.8560085592
+r=2.0  f/(e^{r/2}y^2e^{-y}) = 3.965019706  psi/(...) = 1.582844178  U/(pi^2 e^{4r}) = 0.9476863676
+r=2.5  f/(e^{r/2}y^2e^{-y}) = 3.987131469  psi/(...) = 1.593941762  U/(pi^2 e^{4r}) = 0.98093154
+r=3.0  f/(e^{r/2}y^2e^{-y}) = 3.995265932  psi/(...) = 1.598015214  U/(pi^2 e^{4r}) = 0.9930329624
+min U on grid r in (0,4] = -24.32890265  (so B ~ 24.32890265)
+k=50  FD count N_1(k^2) = 20  Neumann bound = 23.8  R = 1.429  (1/2)log k = 1.956  (k/2pi)log k = 31.1
+k=100  FD count N_1(k^2) = 51  Neumann bound = 56.9  R = 1.753  (1/2)log k = 2.303  (k/2pi)log k = 73.3
+k=200  FD count N_1(k^2) = 123  Neumann bound = 134.0  R = 2.088  (1/2)log k = 2.649  (k/2pi)log k = 168.7
+k=400  FD count N_1(k^2) = 290  Neumann bound = 310.3  R = 2.429  (1/2)log k = 2.996  (k/2pi)log k = 381.4
+lowest FD eigenvalue (should be > 0, ground state is l=0): 21.50247404530758
+gamma_1 sqrt(2S) = [3.03847234097292 +/- 1.68e-15]  1/that = [0.329112753970240 +/- 2.46e-16]
+boundary C/M = [-sqrt(V)*g, sqrt(V)*g]
+ALL CHECKS PASSED

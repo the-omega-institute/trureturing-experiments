@@ -1,0 +1,7 @@
+OK Hessian of isotropic potential with gradient k F(k^2) is F delta + 2F' k k
+OK J.H.J' = J.D.J' = F J.J' for conserved J; k.H = L(s) k with L=F+2sF'; k.D = k (longitudinal eigenvalue 1); D = F delta + (1-F)/s kk
+OK termwise a/(b(s+b)) = (a/b - a/(s+b))/s, so kk-coefficient = (1-F)/s when sum a/b = 1
+OK Euclidean Proca: [(k^2+m^2) delta - k k]^{-1} = (delta + k k/m^2)/(k^2+m^2)
+OK s->0 limit of (1-F)/s is -F'(0) (finite)
+auxiliary: f''-f'/u > 0 on u in (0,3) grid? True 
+ALL CHECKS PASSED
