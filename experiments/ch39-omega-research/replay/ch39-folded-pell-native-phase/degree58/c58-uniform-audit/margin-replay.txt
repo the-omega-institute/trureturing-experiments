@@ -1,0 +1,7 @@
++ python3 --version
+Python 3.11.2
++ python3 -B -
+Exact depth-57 analytic and real transfer margins passed.
+Rounded real derivative enclosures [(Fraction(1001, 1000), Fraction(251, 1000), Fraction(1, 1000), Fraction(1, 1000)), (Fraction(1001, 1000), Fraction(251, 1000), Fraction(1, 1000), Fraction(1, 1000)), (Fraction(501, 1000), Fraction(251, 1000), Fraction(1, 1000), Fraction(1, 1000))]
+The absolute polynomial sum at 2^-29 is strictly below 2^-60.
+Native graph {'states': 576, 'transitions': 36864, 'compatible': {1: Counter({0: 4, 1: 4}), -1: Counter({1: 4, 0: 4})}, 'incompatible': {1: 568, -1: 568}, 'min_slack': {1: Fraction(0, 1), -1: Fraction(0, 1)}}

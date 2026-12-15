@@ -1,0 +1,6 @@
++ python3 --version
+Python 3.11.2
++ python3 -B -
+Independent exact output, preserved input digests, paper and probes verified.
+59 polynomial coefficients, 6 frontier jets, 215 first losses, 15 frontier comparisons.
+Strict two-key runner envelope prepared.

@@ -1,0 +1,9 @@
+{
+  "argv": ["python3", "-B", "verify_c58_positive.py"],
+  "cwd": "/tmp/ch39-8453-evidence/sshx-r658-physical-and-finite.rZzYFKmb/c58-positive-tile",
+  "environment_overrides": {"LC_ALL": "C", "PYTHONHASHSEED": "0", "TZ": "UTC"},
+  "source_snapshot": "witness-initial.py",
+  "stdout": "witness-initial.stdout",
+  "stderr": "witness-initial.stderr",
+  "exit": "witness-initial.exit"
+}

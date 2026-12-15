@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/tmp/ch39-8453-evidence/sshx-r658-physical-and-finite.rZzYFKmb/c58-positive-tile/verify_c58_positive.py", line 224, in <module>
+    main()
+  File "/tmp/ch39-8453-evidence/sshx-r658-physical-and-finite.rZzYFKmb/c58-positive-tile/verify_c58_positive.py", line 218, in main
+    counts=counts, bank24=bank_certificate(earlier["bank23"], counts["probes"][-1]),
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ch39-8453-evidence/sshx-r658-physical-and-finite.rZzYFKmb/c58-positive-tile/verify_c58_positive.py", line 131, in bank_certificate
+    x_lo = trace.log_bracket((1 + lo) / (1 - lo))[0] / 2
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ch39-8453-evidence/sshx-r658-physical-and-finite.rZzYFKmb/c58-positive-tile/inputs/sshx-r656-forward-models.3kzpVUKf/c57-positive/inputs/c57-ranking/inputs/c56-positive/inputs/r652/derive_c55.py", line 183, in log_bracket
+    assert 0 < t < 1
+           ^^^^^^^^^
+AssertionError

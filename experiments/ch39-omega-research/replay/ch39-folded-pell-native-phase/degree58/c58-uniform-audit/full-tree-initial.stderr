@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/tmp/ch39-8453-evidence/sshx-r658-physical-and-finite.rZzYFKmb/c58-uniform-audit/audit_c58.py", line 317, in <module>
+    for record in source["phase_controls"]:
+                     ^^^^^^^
+  File "/tmp/ch39-8453-evidence/sshx-r658-physical-and-finite.rZzYFKmb/c58-uniform-audit/audit_c58.py", line 271, in audit
+    ties = [record["gap"] for record in frontier_pairs if record["degree"] == 59]
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ch39-8453-evidence/sshx-r656-forward-models.3kzpVUKf/c57-uniform-audit/jets.py", line 61, in __add__
+    return Series(tuple((a << (shift - self.shift)) + (b << (shift - other.shift))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ch39-8453-evidence/sshx-r656-forward-models.3kzpVUKf/c57-uniform-audit/jets.py", line 61, in <genexpr>
+    return Series(tuple((a << (shift - self.shift)) + (b << (shift - other.shift))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: zip() argument 2 is longer than argument 1
