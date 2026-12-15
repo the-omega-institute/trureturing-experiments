@@ -4,9 +4,9 @@ The carrier is three two-level cells, \(\mathbb C^2\otimes\mathbb C^2\otimes\mat
 
 Notation. \(S_{ij}\) swaps cells \(i\) and \(j\). \(P=(S_{12}+S_{23}+S_{31})/3\) projects onto spin \(3/2\), and \(Q=I-P\). Put \(X_{ij}=S_{ij}-P\), \(K=X_{12}X_{23}-X_{23}X_{12}\), \(\chi=2iK\) and \(D=X_{23}-X_{31}\). For a state \(\rho\), put \(m_{ij}=\operatorname{Tr}(S_{ij}\rho)\), \(s=(m_{12}+m_{23}+m_{31})/3\), \(d_{ij}=m_{ij}-s\) and \(\chi=\operatorname{Tr}(\chi\rho)\). The pair record \((i,j)\) uses the projectors \((I\pm S_{ij})/2\).
 
-All arithmetic is over the Gaussian rationals. The program uses no floating point.
+Two standard-library programs check these results exactly. `verify.py` works over the Gaussian rationals. `finite_gates.py` works over \(\mathbb Q(i,\sqrt3)\). Neither uses floating point.
 
-## What the replay checks
+## What `verify.py` checks
 
 **Three axes.** \(P\) is a projector of trace 4. \(B_{12}=2S_{12}-I\) equals \(\boldsymbol\sigma_1\cdot\boldsymbol\sigma_2\). The matrix \(2iK\) equals \(\boldsymbol\sigma_1\cdot(\boldsymbol\sigma_2\times\boldsymbol\sigma_3)\). The program checks \(X_{12}+X_{23}+X_{31}=0\), \(X_{ij}^2=Q\), and \(X_{ij}X_{jk}+X_{jk}X_{ij}=-Q\). Each cyclic commutator of two axes equals \(K\). It checks \(K^2=-3Q\), \(\chi^2=12Q\), \(D^2=3Q\), and that \(K\) anticommutes with each \(X_{ij}\). The six cell permutations span 5 dimensions, and so do \(P,Q,X_{12},X_{23},K\).
 
@@ -26,22 +26,73 @@ This holds exactly for three test states (a singlet, a product state and a mixtu
 
 **Unbiased record.** Over the six permutations of three cells, the values of \(\mu\) are \(0,0,0,0,1,1\), with average \(1/3\). Over the 24 permutations of four cells, the average is \(1/6\). Averaging a singlet on cells \((1,2)\) over the six permutations gives one third singlet plus two thirds white noise. Its partial transpose is exactly \((I-\Phi^+)/3\).
 
+## What `finite_gates.py` checks
+
+Each computed value below appears in `finite_gates.expected.json`. The program also asserts the stated identities and exits with a nonzero status if any fails.
+
+**The 24 Hurwitz gates.** Now the common gates are only the 24 Hurwitz units \(u\), acting as \(u\otimes u\otimes u\). The program checks that the units close under products and that the gates have Gaussian rational entries. The character inner product gives a commutant of dimension 6. The program also gives six linearly independent operators that commute with all 24 gates. The carrier splits as \(2V\oplus V'\oplus V''\) with ranks 4, 2 and 2. The \(V\)-isotypic projection equals \(Q\), and the projections onto \(V'\) and \(V''\) add up to \(P\). The Galois map \(\sqrt3\mapsto-\sqrt3\) exchanges the projections onto \(V'\) and \(V''\).
+
+**The order-six gate.** Take the gate of order six about the axis \((1,1,1)\). Its cube is \(-I\). Its eigenspaces have the following ranks and pieces.
+
+| Eigenvalue | Rank | In \(2V\) | In \(V'\) | In \(V''\) |
+| --- | --- | --- | --- | --- |
+| \(e^{i\pi/3}\) | 3 | 2 | 1 | 0 |
+| \(-1\) | 2 | 0 | 1 | 1 |
+| \(e^{-i\pi/3}\) | 3 | 2 | 0 | 1 |
+
+**Bases permuted by the 24 gates.** The program builds eight lines for each of three parameter choices. It names them `chirality_line`, `chirality_line_other_phases` and `pair_12_line`. In each case the program checks the following.
+
+- The eight lines are pairwise orthogonal.
+- All 24 gates permute them.
+- They form two gate orbits of four lines each.
+- Each line has a stabilizer of order 6.
+- Each line has weight exactly \(1/2\) in the spin \(3/2\) sector \(P\).
+- One orbit has weights \((0,1/2)\) in \((V',V'')\) and the other has \((1/2,0)\).
+- None of the five nontrivial cell permutations \(S_{12},S_{23},S_{31},C,C^{-1}\) keeps the set of lines.
+- The projection onto the first line has an entry outside the Gaussian rationals.
+
+The set from `chirality_line` differs from each of the other two sets. The computational basis is permuted by the quaternion group \(Q_8\) and is not permuted by the 24 gates.
+
+**The record induced by a third cell.** Cell 3 holds \(I/2\). The program applies a background-free gate
+\[
+U=e^{i\alpha}P+x_0Q-i\,(x_\parallel X_{12}+bD+c\,\chi/2),
+\]
+with real \(x_0,x_\parallel,b,c\) and \(\lvert\mathbf x_\perp\rvert^2=3(b^2+c^2)\). Cell 3 is then traced out. Put \(z=e^{-i\alpha}(x_0-ix_\parallel)\), so that \(\lvert z\rvert^2=1-\lvert\mathbf x_\perp\rvert^2\). On cells \((1,2)\) the induced channel keeps \(I\), multiplies \(B_{12}=\boldsymbol\sigma_1\cdot\boldsymbol\sigma_2\) by \(\mu=(4\lvert z\rvert^2-1)/3\), and multiplies each of the five symmetric traceless (quadrupole) correlation operators by \(\nu=(1+2\operatorname{Re}z)/3\). The program checks each of these as an operator identity, for three rational gates. For each quadrupole operator \(T\) it also checks \(QTQ=0\) and \(\operatorname{Tr}(PTPT)=\operatorname{Tr}(QTPT)=\operatorname{Tr}(T^2)/3\).
+
+The seed \(\Phi^+=(\lvert00\rangle+\lvert11\rangle)/\sqrt2\) goes through the same channel. Afterwards \(\langle ZZ\rangle=\langle XX\rangle=\lvert1+2z\rvert^2/9\), \(\langle YY\rangle=(\mu-4\nu)/3\) and \(\langle ZX-XZ\rangle=0\). The fidelity with \(\Phi^+\) is \(\lvert2+z\rvert^2/9\). A singlet seed keeps fidelity \(\lvert z\rvert^2\) with the singlet. The program reports the CHSH value \((14/5)\lvert1+2z\rvert^2/9\). This is the value for settings \(Z,X\) on one side and \((3Z\pm4X)/5\) on the other.
+
+| Gate | \(\operatorname{Re}z\) | \(\operatorname{Im}z\) | \(\lvert z\rvert^2\) | \(\mu\) | \(\nu\) | \(\langle ZZ\rangle=\langle XX\rangle\) | \(\langle YY\rangle\) | \(\Phi^+\) fidelity | CHSH |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `example_1` | 3/5 | −1/5 | 2/5 | 1/5 | 11/15 | 5/9 | −41/45 | 34/45 | 14/9 |
+| `example_1_with_sector_phase` | 1/5 | −3/5 | 2/5 | 1/5 | 7/15 | 17/45 | −5/9 | 26/45 | 238/225 |
+| `example_2` | 6/7 | −1/7 | 37/49 | 33/49 | 19/21 | 365/441 | −433/441 | 401/441 | 146/63 |
+
+Only `example_2` has a CHSH value above 2. The pair record \((2,3)\) is the equal mixture of \(I\) and \(S_{23}\). Seen on cells \((1,2)\), \(S_{23}\) gives \(\mu=0\), so the record gives \(\mu=1/2\).
+
 ## Scope
 
 These results are consequences of standard quantum mechanics on this structure. They give no number that separates the model from the standard theory.
 
-Two statements are written arguments and lie outside this program. The first is the Haar average \(1/3\) of \(\mu\) over all background-free gates. The second is that a record covariant under the continuous common gates must use projectors in the commutant. The program checks two rational gates, not the whole group.
+Two statements are written arguments and lie outside `verify.py`. The first is the Haar average \(1/3\) of \(\mu\) over all background-free gates. The second is that a record covariant under the continuous common gates must use projectors in the commutant. `verify.py` checks two rational gates, not the whole group.
 
-The case of the 24 Hurwitz units as common gates is open. It is not known whether they permute some orthogonal basis.
+For the 24 Hurwitz gates, the classification of the permuted bases is a written argument. It says the following. A line's stabilizer can only be one of the four cyclic groups of order six. The eight lines split as \(8=4+4\). The stabilizer acts with character \(e^{\pm i\pi/3}\). The whole family is given by a line \(\ell\) on the relational cell and two phases. No basis in the family is kept by a nontrivial cell permutation, and no line has a Gaussian rational projection. `finite_gates.py` does not enumerate the family. It checks the explicit construction for three parameter choices and the properties listed above.
+
+The general formulas for \(\mu\) and \(\nu\) are written derivations. `finite_gates.py` checks them on three rational gates. The common factor \(\lvert1+2z\rvert^2/9\) for in-plane correlations holds only for a seed of the \(\Phi^+\) type and measurements in the \(Z\)–\(X\) plane.
 
 ## Replay
 
-Use Python 3.11 or later without optimization. The standard-library program checks every identity above exactly and exits with a nonzero status if any fails.
+Use Python 3.11 or later without optimization. Each program checks its identities exactly and exits with a nonzero status if any fails.
 
 ~~~sh
 run_dir=$(mktemp -d)
 python3 -B verify.py > "$run_dir/background-free-records.json"
 cmp expected.json "$run_dir/background-free-records.json"
+~~~
+
+~~~sh
+run_dir=$(mktemp -d)
+python3 -B finite_gates.py > "$run_dir/finite-gates.json"
+cmp finite_gates.expected.json "$run_dir/finite-gates.json"
 ~~~
 
 [Chapter 39 background-free records](https://github.com/the-omega-institute/trureturing-books/issues/10592)

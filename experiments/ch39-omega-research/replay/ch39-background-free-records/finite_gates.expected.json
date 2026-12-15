@@ -1,0 +1,240 @@
+{
+  "bases_permuted_by_the_24_gates": {
+    "chirality_line": {
+      "equal_norms": true,
+      "first_projection_has_gaussian_rational_entries": false,
+      "gate_orbits": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "kept_by_cell_permutation": {
+        "C": false,
+        "C^-1": false,
+        "S12": false,
+        "S23": false,
+        "S31": false
+      },
+      "orbit_A_weight_in_V_prime_and_V_double_prime": [
+        [
+          "0",
+          "1/2"
+        ]
+      ],
+      "orbit_B_weight_in_V_prime_and_V_double_prime": [
+        [
+          "1/2",
+          "0"
+        ]
+      ],
+      "orthogonal": true,
+      "permuted_by_all_24_gates": true,
+      "stabilizer_orders": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "weight_in_spin_three_halves_sector": [
+        "1/2"
+      ]
+    },
+    "chirality_line_other_phases": {
+      "equal_norms": true,
+      "first_projection_has_gaussian_rational_entries": false,
+      "gate_orbits": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "kept_by_cell_permutation": {
+        "C": false,
+        "C^-1": false,
+        "S12": false,
+        "S23": false,
+        "S31": false
+      },
+      "orbit_A_weight_in_V_prime_and_V_double_prime": [
+        [
+          "0",
+          "1/2"
+        ]
+      ],
+      "orbit_B_weight_in_V_prime_and_V_double_prime": [
+        [
+          "1/2",
+          "0"
+        ]
+      ],
+      "orthogonal": true,
+      "permuted_by_all_24_gates": true,
+      "stabilizer_orders": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "weight_in_spin_three_halves_sector": [
+        "1/2"
+      ]
+    },
+    "pair_12_line": {
+      "equal_norms": true,
+      "first_projection_has_gaussian_rational_entries": false,
+      "gate_orbits": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "kept_by_cell_permutation": {
+        "C": false,
+        "C^-1": false,
+        "S12": false,
+        "S23": false,
+        "S31": false
+      },
+      "orbit_A_weight_in_V_prime_and_V_double_prime": [
+        [
+          "0",
+          "1/2"
+        ]
+      ],
+      "orbit_B_weight_in_V_prime_and_V_double_prime": [
+        [
+          "1/2",
+          "0"
+        ]
+      ],
+      "orthogonal": true,
+      "permuted_by_all_24_gates": true,
+      "stabilizer_orders": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "weight_in_spin_three_halves_sector": [
+        "1/2"
+      ]
+    }
+  },
+  "commutant_dimension_by_characters": "6",
+  "computational_basis": {
+    "permuted_by_Q8": true,
+    "permuted_by_all_24_gates": false
+  },
+  "different_parameters_give_different_bases": [
+    true,
+    true
+  ],
+  "independent_commuting_operators": 6,
+  "order_six_gate_eigenspaces": {
+    "-1": {
+      "in_V_double_prime": "1",
+      "in_V_isotypic": "0",
+      "in_V_prime": "1",
+      "rank": "2"
+    },
+    "exp(+i pi/3)": {
+      "in_V_double_prime": "0",
+      "in_V_isotypic": "2",
+      "in_V_prime": "1",
+      "rank": "3"
+    },
+    "exp(-i pi/3)": {
+      "in_V_double_prime": "1",
+      "in_V_isotypic": "2",
+      "in_V_prime": "0",
+      "rank": "3"
+    }
+  },
+  "pair_23_record_seen_on_pair_12": {
+    "mu_of_record": "1/2",
+    "mu_of_swap_23": "0"
+  },
+  "sector_ranks": {
+    "V_double_prime": "2",
+    "V_isotypic": "4",
+    "V_prime": "2"
+  },
+  "third_cell_record": {
+    "example_1": {
+      "bell_seed_YY": "-41/45",
+      "bell_seed_ZZ_and_XX": "5/9",
+      "bell_seed_fidelity": "34/45",
+      "chsh_above_2": false,
+      "chsh_with_3_4_5": "14/9",
+      "mu": "1/5",
+      "nu": "11/15",
+      "singlet_fidelity": "2/5",
+      "z_abs_squared": "2/5",
+      "z_imag": "-1/5",
+      "z_real": "3/5"
+    },
+    "example_1_with_sector_phase": {
+      "bell_seed_YY": "-5/9",
+      "bell_seed_ZZ_and_XX": "17/45",
+      "bell_seed_fidelity": "26/45",
+      "chsh_above_2": false,
+      "chsh_with_3_4_5": "238/225",
+      "mu": "1/5",
+      "nu": "7/15",
+      "singlet_fidelity": "2/5",
+      "z_abs_squared": "2/5",
+      "z_imag": "-3/5",
+      "z_real": "1/5"
+    },
+    "example_2": {
+      "bell_seed_YY": "-433/441",
+      "bell_seed_ZZ_and_XX": "365/441",
+      "bell_seed_fidelity": "401/441",
+      "chsh_above_2": true,
+      "chsh_with_3_4_5": "146/63",
+      "mu": "33/49",
+      "nu": "19/21",
+      "singlet_fidelity": "37/49",
+      "z_abs_squared": "37/49",
+      "z_imag": "-1/7",
+      "z_real": "6/7"
+    }
+  }
+}
