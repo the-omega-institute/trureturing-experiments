@@ -187,3 +187,12 @@ R605 verifies the uniform lower estimate and the resized native interior
 bank. The upper words have positive readout, length \(O(\eta^{-1})\),
 and one-sided phase miss \(O(\eta^{19/2})\) at sufficiently small real defect.
 [Lower and upper proofs, native attachments and replay](eighteenth-order/README.md)
+
+## Nineteenth-order deficit near full retention
+
+For both losses the finite-word infimum is
+\(P_{18}(\eta)+(748194148681583201/4503599627370496)\eta^{19}+O(\eta^{20})\).
+R607 independently verifies the all-word lower bound and twelve native
+attachments. Disjoint banks of decreasing size give positive-reader words
+of length \(O(\eta^{-1})\) with one-sided phase miss \(O(\eta^{10})\).
+[Lower and upper proofs, refined phase banks and replay](nineteenth-order/README.md)
