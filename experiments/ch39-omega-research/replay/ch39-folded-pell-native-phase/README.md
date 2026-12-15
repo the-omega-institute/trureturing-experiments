@@ -215,3 +215,12 @@ Independent checks reproduce the lower estimate and an addressed finite word
 of length $O(\eta^{-1})$ with phase error $O(\eta^{11})$.
 
 [Exact certificates and replay](twenty-first-order/README.md)
+
+## Twenty-second-order deficit near full retention
+
+The two finite-word Pell loss infima equal
+$P_{21}(\eta)+(4414406098033311665169/4611686018427387904)\eta^{22}+O(\eta^{23})$.
+An exact addressed construction matches the word-uniform lower bound with
+phase error $O(\eta^{12})$.
+
+[Exact lower and upper certificates and replay](twenty-second-order/README.md)
