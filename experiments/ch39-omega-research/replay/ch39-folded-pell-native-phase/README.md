@@ -269,3 +269,9 @@ Both loss infima have coefficient 78465481079418551915457511657/2^81 at
 degree 28. The ninth bank reaches a one-sided terminal phase error of
 order 15 in a positive native family of length below 31/η.
 [Exact coefficient and replay](twenty-eighth-order/README.md)
+
+## Twenty-ninth-order deficit near full retention
+
+Both loss infima have coefficient 558404099176442216236121586477/2^83 at
+degree 29. The positive length-bounded construction uses the ninth
+phase bank. [Exact coefficient and replay](twenty-ninth-order/README.md)
