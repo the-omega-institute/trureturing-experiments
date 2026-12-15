@@ -196,3 +196,13 @@ R607 independently verifies the all-word lower bound and twelve native
 attachments. Disjoint banks of decreasing size give positive-reader words
 of length \(O(\eta^{-1})\) with one-sided phase miss \(O(\eta^{10})\).
 [Lower and upper proofs, refined phase banks and replay](nineteenth-order/README.md)
+
+## Twentieth-order deficit near full retention
+
+For the fixed Pell laboratory, both finite-word loss infima equal
+$P_{19}(\eta)+(42991309999525928349/144115188075855872)\eta^{20}+O(\eta^{21})$.
+A word-uniform lower estimate and a matching addressed word with phase error
+$O(\eta^{11})$ give the expansion. The matching words have length
+$O(\eta^{-1})$ for all sufficiently small positive $\eta$.
+
+[Exact lower and upper certificates and replay](twentieth-order/README.md)
