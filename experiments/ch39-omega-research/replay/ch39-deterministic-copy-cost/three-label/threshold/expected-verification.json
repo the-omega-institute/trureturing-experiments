@@ -1,0 +1,43 @@
+{
+  "retention": "4118/4165",
+  "slopes": [
+    "21/50",
+    "1",
+    "50/21"
+  ],
+  "targets_00_01_11": [
+    [
+      "103768381600/121784558641",
+      "43236405660/121784558641",
+      "18016177041/121784558641"
+    ],
+    [
+      "1/2",
+      "17151470/34305149",
+      "1/2"
+    ],
+    [
+      "18016177041/121784558641",
+      "43236405660/121784558641",
+      "103768381600/121784558641"
+    ]
+  ],
+  "dual": {
+    "copy_count": 14,
+    "sectors": 8,
+    "strict_dual_gap": "1388668293581266192365136835771/150552549630317565054324000000000000",
+    "strict_dual_gap_lower_bound": "9/1000000"
+  },
+  "primal": {
+    "copy_count": 15,
+    "sectors": 8,
+    "all_choi_blocks_positive_definite": true,
+    "exact_trace_preserving": true,
+    "exact_normalized_squares": true
+  },
+  "excluded_positive_copy_counts": [
+    1,
+    14
+  ],
+  "minimum_copy_count": 15
+}
