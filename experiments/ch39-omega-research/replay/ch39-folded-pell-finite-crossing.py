@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from decimal import Clamped, Context, Decimal, ROUND_CEILING, ROUND_FLOOR, Subnormal, Underflow
 import json
+from fractions import Fraction
 from pathlib import Path
 from runpy import run_path
 
@@ -98,6 +99,73 @@ class Dual:
         return Dual(self.value.ratio_share(), self.derivative / (Interval(1) + self.value).square())
 
 
+def exact_interval(lower, upper):
+    return Interval(
+        DOWN.divide(Decimal(lower.numerator), Decimal(lower.denominator)),
+        UP.divide(Decimal(upper.numerator), Decimal(upper.denominator)),
+    )
+
+
+def long_witness_endpoints(finite, language, here):
+    """Enclose the long witness at two strengths using its compressed inlet."""
+    competing = run_path(str(here / "ch39-folded-pell-competing-finite.py"))
+    n, m, tail, cut_endpoints, _ = competing["WORDS"][0]
+    cut_bracket = tuple(map(Fraction, cut_endpoints))
+    jump = competing["repeated_row"]
+    transitions = language["TRANSITIONS"]
+    after_three = jump(transitions, 0, 3, n)
+    after_one = jump(transitions, after_three, 1, m)
+    terminal = language["follow"](tail, after_one)
+    assert (after_three, after_one, terminal) == (9, 9, 10)
+    assert terminal in language["ACCEPTING"]
+    finite["audit_compression_constants"]()
+    direct_side_rows = finite["DIRECT_SIDE_STEPS"]
+    direct_rows = "1" * direct_side_rows + tail
+    threshold = finite["THRESHOLD"]
+    alpha = finite["ALPHA"]
+    transverse_error = (
+        alpha**finite["ZERO_STEPS"] / 4 + 2 * Fraction("1e-10")**2 / (1 - alpha)
+    )
+
+    def margin_at_cut(ratio, transverse, retention):
+        state = (ratio, *transverse)
+        for row in direct_rows:
+            state = finite["step"](state, row, retention)
+        return finite["squared_score"](state) - Dual(exact_interval(threshold, threshold))
+
+    left, right = "0.1871010966621634849", "0.1871010966621634851"
+    endpoints = []
+    for eta in (left, right):
+        c = 1 - Fraction(eta)
+        cut, _ = finite["compressed_state"](c, n, m, tail, cut_bracket)
+        fixed, _, _ = finite["zero_orbit"](c)
+        transverse = tuple(
+            Dual(exact_interval(axis.lo - transverse_error, axis.hi + transverse_error))
+            for axis in fixed
+        )
+        retention = Dual(exact_interval(c, c))
+        midpoint = (cut.lo + cut.hi) / 2
+        radius = cut.hi - midpoint
+        # For each admissible transverse state, use the same state at the
+        # midpoint and in the derivative enclosure over the whole ratio box.
+        reference = margin_at_cut(Dual(exact_interval(midpoint, midpoint)), transverse, retention)
+        incoming = Dual(exact_interval(cut.lo, cut.hi), Interval(1))
+        derivative = margin_at_cut(incoming, transverse, retention).derivative
+        excess = reference.value + derivative * exact_interval(-radius, radius)
+        endpoints.append((excess, derivative))
+
+    assert endpoints[0][0].lo > Decimal("6.88e-20")
+    assert endpoints[1][0].hi < Decimal("-8.35e-20")
+    return {
+        "word": f"3^{n} 1^{m} {tail}",
+        "rows": n + m + len(tail),
+        "native_tags_after_runs_and_tail": [after_three, after_one, terminal],
+        "strength_bracket": [left, right],
+        "squared_excess_at_endpoints": [excess.bounds() for excess, _ in endpoints],
+        "radial_derivative_at_endpoints": [derivative.bounds() for _, derivative in endpoints],
+    }
+
+
 def main():
     if not __debug__:
         raise RuntimeError("The certificate requires Python assertions.")
@@ -146,6 +214,7 @@ def main():
     return {
         "word": f"3^{n} 1^{m} {tail}",
         "rows": len(word),
+        "long_witness": long_witness_endpoints(finite, language, helper.parent),
         "native_tags_after_runs_and_tail": [after_three, after_one, terminal],
         "quantity": "L^2 - 196/25",
         "derivative_with_respect_to": "eta",
