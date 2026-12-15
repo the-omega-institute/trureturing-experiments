@@ -275,3 +275,5 @@ order 15 in a positive native family of length below 31/η.
 Both loss infima have coefficient 558404099176442216236121586477/2^83 at
 degree 29. The positive length-bounded construction uses the ninth
 phase bank. [Exact coefficient and replay](twenty-ninth-order/README.md)
+
+The degree-30 calculation recenters the degree-15 term of the phase target. Both exact replays give the same 31 loss coefficients and preserve the degree-29 prefix. [Exact coefficient and replay](thirtieth-order/README.md)
