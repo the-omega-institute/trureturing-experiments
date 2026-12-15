@@ -232,3 +232,11 @@ Both normalized loss infima have coefficient
 lower bound is uniform over finite word lengths. The positive-score
 construction uses length below 31/η.
 [Exact coefficient and replay](twenty-third-order/README.md)
+
+## Twenty-fourth-order deficit near full retention
+
+Both normalized loss infima have coefficient
+3653751445089615902873721/1180591620717411303424 at degree 24.
+The lower proof is uniform over finite word lengths. A positive-score
+native construction uses the seventh bank and length below 31/η.
+[Exact coefficient and replay](twenty-fourth-order/README.md)
