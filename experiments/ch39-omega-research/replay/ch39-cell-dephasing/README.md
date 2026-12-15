@@ -8,7 +8,7 @@
 
 **证明**：设 $\rho_i$ 的小本征值为 $\lambda_i=\eta_i/2$，$P_b,P_c$ 是第 2、3 格约化态的大本征值投影。由 $(1-P_b)\otimes(1-P_c)\ge0$ 得 $\langle P_b\otimes P_c\rangle\ge1-\lambda_2-\lambda_3$。$\rho_{23}$ 与 $\rho_1$ 同谱，秩一投影 $P_b\otimes P_c$ 的期望不超过 $\rho_{23}$ 的最大本征值 $1-\lambda_1$。两式合并即得。
 
-反方向（满足三角不等式且 $\lambda_i\le1/2$ 的三元组都能由某个纯态实现）是文献结果，这里没有重证：A. Higuchi, A. Sudbery, J. Szulc, *Phys. Rev. Lett.* **90**, 107902 (2003)，定理 1。
+反方向（满足三角不等式且 $\lambda_i\le1/2$ 的三元组都能由某个纯态实现）是文献结果，这里没有重证：A. Higuchi, A. Sudbery, J. Szulc, *Phys. Rev. Lett.* **90**, 107902 (2003)，式 (2)。
 
 **整数种子上的读数**：对整数分量的 $\psi=\lvert0\rangle e_0+\lvert1\rangle e_1$（按第 $i$ 格展开），$r_i^2=1-4G_i/N^2$，其中 $N=\lVert\psi\rVert^2$，$G_i=\sum_{j<k}(e_{0j}e_{1k}-e_{0k}e_{1j})^2$。`eta_triple.py` 枚举分量取自 $\{-1,0,1\}$ 的 6560 个非零种子：三角律无一违反，$r^2$ 共有 13 个取值，无序三元组 23 种，其中 4 种取等号。
 
