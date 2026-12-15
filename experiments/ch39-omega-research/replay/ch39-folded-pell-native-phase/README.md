@@ -277,3 +277,5 @@ degree 29. The positive length-bounded construction uses the ninth
 phase bank. [Exact coefficient and replay](twenty-ninth-order/README.md)
 
 The degree-30 calculation recenters the degree-15 term of the phase target. Both exact replays give the same 31 loss coefficients and preserve the degree-29 prefix. [Exact coefficient and replay](thirtieth-order/README.md)
+
+In degree 31 both exact computations agree on the 32 coefficients and the native construction attains the matching remainder. [Exact coefficient and replay](thirty-first-order/README.md)
