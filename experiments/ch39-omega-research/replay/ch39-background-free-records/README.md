@@ -4,7 +4,7 @@ The carrier is three two-level cells, \(\mathbb C^2\otimes\mathbb C^2\otimes\mat
 
 Notation. \(S_{ij}\) swaps cells \(i\) and \(j\). \(P=(S_{12}+S_{23}+S_{31})/3\) projects onto spin \(3/2\), and \(Q=I-P\). Put \(X_{ij}=S_{ij}-P\), \(K=X_{12}X_{23}-X_{23}X_{12}\), \(\chi=2iK\) and \(D=X_{23}-X_{31}\). For a state \(\rho\), put \(m_{ij}=\operatorname{Tr}(S_{ij}\rho)\), \(s=(m_{12}+m_{23}+m_{31})/3\), \(d_{ij}=m_{ij}-s\) and \(\chi=\operatorname{Tr}(\chi\rho)\). The pair record \((i,j)\) uses the projectors \((I\pm S_{ij})/2\).
 
-Four standard-library programs check these results exactly. `verify.py` works over the Gaussian rationals. `finite_gates.py` works over \(\mathbb Q(i,\sqrt3)\). `four_cells.py` works over the rationals. `hurwitz_gates.py` works over \(\mathbb Q(i,\sqrt2)\). None uses floating point.
+Five standard-library programs check these results exactly. `verify.py` works over the Gaussian rationals. `finite_gates.py` works over \(\mathbb Q(i,\sqrt3)\). `four_cells.py` works over the rationals. `hurwitz_gates.py` works over \(\mathbb Q(i,\sqrt2)\). `chirality_copy.py` works over the rationals. None uses floating point.
 
 ## What `verify.py` checks
 
@@ -134,6 +134,32 @@ Here the program computes the readings as \(14\lambda/5\).
 
 **Cell 3 in \(\lvert0\rangle\) along \(Z\).** Outside the \(Z\)–\(X\) plane the reading can exceed 2. The gate \((1+i-j+k)/2\) gives \(\langle XX\rangle=2/3\), \(\langle YY\rangle=-2/3\) and \(\langle XY\rangle=\langle YX\rangle=-\sqrt2/3\). The largest reading in the \(X\)–\(Y\) plane is then at least \(2\sqrt{4/3}\approx2.309\). The JSON records the square \((\text{CHSH}/2)^2\ge4/3\).
 
+## What `chirality_copy.py` checks
+
+This program looks again at the copying gate \(W_\theta\) of `four_cells.py`. It asks what generates it and which copy probabilities rational gates can reach. It prints one JSON object in the same format as `four_cells.py`. Every value below appears in `chirality_copy.expected.json`. The results are hand derivations with exact rational checks. There is no Lean declaration for them.
+
+**The generator is a sum of two chiralities.** Put \(K_{234}=S_{23}S_{34}-S_{34}S_{23}=C-C^{-1}\), where \(C\) is the cyclic relabelling of cells 2, 3 and 4, and \(K_{134}=S_{12}K_{234}S_{12}\). With \(E_1,E_2,T\) as in `four_cells.py`, the program checks
+\[
+(E_1+E_2)K_{234}(E_1+E_2)=\tfrac12(K_{234}+K_{134}),\qquad (K_{234}+K_{134})^2=-8(E_1+E_2),\qquad T-T^{\mathsf T}=-\tfrac14(K_{234}+K_{134}).
+\]
+
+**Which combinations of relabellings are available.** On four cells, the 24 relabelling operators span 14 dimensions. The real antisymmetric combinations span 4 dimensions, and \(K_{234}\), \(K_{134}\) and their commutators generate all of them. Only 1 dimension of these commutes with \(S_{12}\), and it is spanned by \(K_{234}+K_{134}\). This combination changes sign under \(S_{34}\). Without the real antisymmetric condition, 8 dimensions commute with \(S_{12}\). On three cells the corresponding numbers are 5, 1 and 0.
+
+**One cell of the recorded pair is not enough.** Let pair \((3,4)\) start in the singlet. For each of the 6 relabellings of cells 2, 3 and 4, the partial trace over \((3,4)\) of the state times the operator is a multiple of the identity on \((1,2)\). So when gates and readings act only on cells 2, 3 and 4, the reading does not depend on the state of pair \((1,2)\). Of the 24 relabellings, 14 can depend on it.
+
+**One gate of the mother model on cells \((1,2,3)\).** Apply \(g(x)\) to cells \((1,2,3)\), with cells 3 and 4 starting in the singlet. Write \(z\) for the complex number of the induced record on pair \((1,2)\). The program checks the four outcome probabilities of \((S_{12},S_{34})\).
+
+| Pair \((1,2)\) starts in | \((+,+)\) | \((+,-)\) | \((-,+)\) | \((-,-)\) |
+| --- | --- | --- | --- | --- |
+| triplet | \(\tfrac29\lvert1-z\rvert^2\) | \(\tfrac19\lvert2+z\rvert^2\) | \((1-\lvert z\rvert^2)/3\) | 0 |
+| singlet | \(1-\lvert z\rvert^2\) | 0 | 0 | \(\lvert z\rvert^2\) |
+
+For the 24 Hurwitz gates, in the frame of `hurwitz_gates.py`, the program lists the record in 8 classes, with 1, 1, 2, 4, 4, 4, 4 and 4 gates. The largest copy probability, the \((+,+)\) outcome from a triplet, is \(8/9\). The gate \(x=-1\), that is \(2P_{123}-I\), reaches it, and this gate commutes with \(S_{12}\).
+
+**Words of chirality gates.** The program builds rational orthogonal gates \(e^{aK}\) from \(K_{234}\) and \(K_{134}\). A product of four of them is an exact copying gate when its two parameters satisfy a rational relation. The JSON lists four such words. The product of four Hurwitz gates gives \(\cos\theta=-7/9\) and copy probability \(32/81\). The parameters \((7,7/9)\) give \(\cos\theta=113/3249\). For the Hurwitz word, \(2\cos(n\theta)\) has denominator \(9^n\); the program checks \(n=1\) to \(8\). A pair of parameters off the relation gives a product that does not commute with \(S_{12}\).
+
+**Rational gates cannot copy completely.** For every relabelling operator, the block from \((+,-)\) to \((+,+)\) is a rational multiple of \(T\). The multiples that occur are \(-1\), \(0\) and \(1\). So a gate with real rational entries has copy probability \(c^2/2\) with \(c\) rational, and this is never 1. The program gives real rational copying gates with copy probabilities \(8/9\), \(288/289\) and \(9800/9801\). With Gaussian rational entries a complete copy exists. The program checks the gate \(I-E_1-E_2+(1+i)T+(1-i)T^{\mathsf T}\).
+
 ## Scope
 
 These results are consequences of standard quantum mechanics on this structure. They give no number that separates the model from the standard theory.
@@ -145,6 +171,8 @@ For the 24 Hurwitz gates, the classification of the permuted bases is a written 
 Why the third cell's state does not enter the diagonal correlations is also a written argument. The half-turns about the three coordinate axes, as common gates, form a Klein four-group with the identity. They keep the projection onto \(\Phi^+\) and each \(\sigma_1^a\sigma_2^a\), and their average sends any state of cell 3 to \(I/2\). Background-free gates commute with common gates. So the three diagonal correlations do not depend on the state of cell 3. A consequence follows. Start from the seed \(\lvert000\rangle+\lvert110\rangle\). Background-free gates, their mixtures and pinchings covariant under the common gates all keep \(\langle Z_1Z_2\rangle=\langle X_1X_2\rangle\). So a fixed-basis pinched state with \(\langle Z_1Z_2\rangle=1\) and \(\langle X_1X_2\rangle=1-\eta\), \(\eta>0\), cannot be reached by these operations. `finite_gates.py` checks the independence only for three gates and four states of cell 3.
 
 The four-cell results are hand derivations with exact rational checks. `four_cells.py` checks them at four values of \(\cos\theta\) and, for the joint statistics, four input states. There is no Lean declaration for them.
+
+In `chirality_copy.py`, the step from the block check to "no gate with real rational entries copies completely" is a hand argument. The program checks the block for all 24 relabellings and the copy probabilities of the listed example gates.
 
 `hurwitz_gates.py` is a conditional calculation: it restricts the gates to the 24 Hurwitz gates. When \(x\) runs over all rational unit quaternions, \(\lambda\) is still rational, but its values are dense and there is no such finite table.
 
@@ -176,6 +204,12 @@ cmp four_cells.expected.json "$run_dir/four-cells.json"
 run_dir=$(mktemp -d)
 python3 -B hurwitz_gates.py > "$run_dir/hurwitz-gates.json"
 cmp hurwitz_gates.expected.json "$run_dir/hurwitz-gates.json"
+~~~
+
+~~~sh
+run_dir=$(mktemp -d)
+python3 -B chirality_copy.py > "$run_dir/chirality-copy.json"
+cmp chirality_copy.expected.json "$run_dir/chirality-copy.json"
 ~~~
 
 [Chapter 39 background-free records](https://github.com/the-omega-institute/trureturing-books/issues/10592)
