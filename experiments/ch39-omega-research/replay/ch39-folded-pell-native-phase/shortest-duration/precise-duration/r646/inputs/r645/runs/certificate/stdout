@@ -1,0 +1,88 @@
+{
+  "eta": "1/1073741824",
+  "n": 6940592359,
+  "endpoint_unit": "eta^4 / 10^12",
+  "shorter_word_minimum_error_bounds": {
+    "38": {
+      "strict_lower": 5636704331,
+      "strict_upper": 5636707633
+    },
+    "39": {
+      "strict_lower": 5636704331,
+      "strict_upper": 5636707633
+    }
+  },
+  "exact_window_shape": "[minimum length-n error, minimum shorter-word error)",
+  "closed_certified_window_lower": "3443 * 2^-200",
+  "closed_certified_window_upper_in_endpoint_units": 5636704331,
+  "r644_strict_lower_bounds_on_minimum_length_n_error": {
+    "P38": "2^(-(136*2^6940592359+2378))",
+    "P39": "2^(-(136*2^6940592359+2438))"
+  },
+  "phase_count_exclusions_in_billionths_of_eta_squared": {
+    "k_below_Q_upper": -536870912254019306,
+    "k_above_Q_lower": 9970926787378616,
+    "m_below_target_upper": -212352639
+  },
+  "shorter_word_phase_distance_lower_in_billionths_of_eta_squared": 212352639,
+  "matched_suffix_slope_bound_over_eta_cubed_upper_in_millionths": 86121,
+  "matched_suffix_slope_checks": 162,
+  "curvature_error_upper_in_billionths": 45,
+  "shorter_witness": {
+    "length": 6940592356,
+    "center_count": 2107599937,
+    "k": 617792545,
+    "center_clusters": [
+      2107599935,
+      1
+    ],
+    "A_pairs": 2416496189,
+    "attachment": [
+      0,
+      0,
+      0,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      1,
+      37
+    ],
+    "suffix": "01010101010101010101010101010101010120",
+    "phase_minus_Y_in_billionths_of_eta_squared": [
+      -212352662,
+      -212352648
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "certify.py"
+  ],
+  "cwd": "/tmp/ch39-8453-evidence/sshx-r642-c46-and-certificate-review.oiu4zfI5/duration-uniform-bound",
+  "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "source_sha256": "da3da69f993b623d6951303627b53c192e75f1277df8e5de39c9c6c9173cdadd",
+  "inputs_origins_sha256": "eee3771ab929429073e37465709bb32f25c1ed082a20792691076245148e32f8",
+  "started_at": "2026-12-15T09:17:30.354643+00:00",
+  "finished_at": "2026-12-15T09:17:34.604405+00:00"
+}

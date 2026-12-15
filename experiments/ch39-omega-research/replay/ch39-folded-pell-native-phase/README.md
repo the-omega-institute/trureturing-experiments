@@ -279,3 +279,15 @@ phase bank. [Exact coefficient and replay](twenty-ninth-order/README.md)
 The degree-30 calculation recenters the degree-15 term of the phase target. Both exact replays give the same 31 loss coefficients and preserve the degree-29 prefix. [Exact coefficient and replay](thirtieth-order/README.md)
 
 In degree 31 both exact computations agree on the 32 coefficients and the native construction attains the matching remainder. [Exact coefficient and replay](thirty-first-order/README.md)
+
+For \(0\le\eta\le2^{-30}\), the R642 all-word loss envelope retains a
+clipped quadratic penalty in the terminal phase for either loss convention.
+At \(\eta=2^{-30}\), it gives an exact physical-window minimum of
+6,940,592,359 native steps with 2,107,599,938 centers about either C38 or C39
+for every closed budget in \([2^{-56}\eta^4,2^{-11}\eta^4]\). At that length
+a positive-reader word with the winning suffixes lies in the necessary
+phase band and still exceeds both windows at the upper budget.
+The global fixed-retention crossing remains open.
+[Proof, independent replay and counterexample](shortest-duration/README.md)
+
+R644–R646 extend the common closed budget range to \([3443\cdot2^{-200},56367047507451\,\eta^4/10^{16}]\). The exact duration window is \([b_n,b_{<n})\), with strict enclosures for both endpoint values. [Precise bounds and replay](shortest-duration/precise-duration/README.md)

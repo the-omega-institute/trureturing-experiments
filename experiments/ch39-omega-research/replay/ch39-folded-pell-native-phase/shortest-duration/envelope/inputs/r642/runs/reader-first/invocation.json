@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-I",
+    "-B",
+    "certify.py"
+  ],
+  "cwd": "/tmp/ch39-8453-evidence/sshx-r642-c46-and-certificate-review.oiu4zfI5/duration-uniform-bound",
+  "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "script_sha256": "d91338e92111323baf78f1b3d6be9aebd9104014cdbe52edde6354da3655a00f",
+  "stdin": "empty parent tool input"
+}

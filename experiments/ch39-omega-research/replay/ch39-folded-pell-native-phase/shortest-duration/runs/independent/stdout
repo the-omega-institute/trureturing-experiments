@@ -1,0 +1,49 @@
+{
+  "original_files_verified": 202,
+  "eta": "1/1073741824",
+  "minimum_lengths": [
+    6940592347,
+    6940592350,
+    6940592353,
+    6940592356,
+    6940592359
+  ],
+  "phase_intervals_over_eta_squared_in_billionths": [
+    [
+      -962352663,
+      -962352649
+    ],
+    [
+      -712352663,
+      -712352649
+    ],
+    [
+      -462352662,
+      -462352648
+    ],
+    [
+      -212352662,
+      -212352648
+    ],
+    [
+      -7,
+      7
+    ]
+  ],
+  "same_minimum_length_comparison": {
+    "tolerance": "eta^2/5",
+    "length": 6940592359,
+    "centers": 2107599938,
+    "shared_c39_suffix": "00101010101010101010101010101010101021",
+    "alternate_extra_F_pairs_in_place_of_A": 268435456,
+    "alternate_phase_over_eta_squared_in_billionths": [
+      -125000007,
+      -124999993
+    ],
+    "alternate_minus_original_loss_over_eta_fourth_strict_lower_bound": "1/2048",
+    "losses": [
+      "signed",
+      "absolute"
+    ]
+  }
+}

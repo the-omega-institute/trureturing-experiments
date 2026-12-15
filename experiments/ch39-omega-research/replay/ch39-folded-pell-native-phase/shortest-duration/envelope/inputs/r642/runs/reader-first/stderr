@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/tmp/ch39-8453-evidence/sshx-r642-c46-and-certificate-review.oiu4zfI5/duration-uniform-bound/certify.py", line 217, in <module>
+    main()
+  File "/tmp/ch39-8453-evidence/sshx-r642-c46-and-certificate-review.oiu4zfI5/duration-uniform-bound/certify.py", line 203, in main
+    gate_products, reader_counts = check_native(native)
+                                   ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ch39-8453-evidence/sshx-r642-c46-and-certificate-review.oiu4zfI5/duration-uniform-bound/certify.py", line 61, in check_native
+    assert block[1] == block[4] and a >= 0 and c >= 0 and a*c >= b*b
+                                                          ^^^^^^^^^^
+AssertionError

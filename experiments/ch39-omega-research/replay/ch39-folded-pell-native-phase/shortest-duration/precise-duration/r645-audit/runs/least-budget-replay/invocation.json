@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "certify.py"
+  ],
+  "cwd": "/tmp/ch39-8453-evidence/sshx-r645-finite-balance-and-tail.rNNttpPv/duration-packet-audit/runs/reproduction/original-r644/duration-least-budget",
+  "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]"
+}

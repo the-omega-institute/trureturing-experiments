@@ -1,0 +1,30 @@
+{
+  "outcome": "phase-to-physical implication falsified",
+  "eta": "1/1073741824",
+  "minimum_length": 6940592359,
+  "centers": 2107599938,
+  "k": 617792545,
+  "phase_band": "|y| <= eta^2/5",
+  "positive_reader_and_common_winning_C38_C39_suffixes": true,
+  "alternate_phase_over_eta_squared_in_billionths": [
+    -125000007,
+    -124999993
+  ],
+  "loss_conventions": [
+    "signed",
+    "absolute"
+  ],
+  "strict_excess_lower_bound_for_both_polynomials": "eta^4/2048",
+  "rejected_closed_physical_windows": {
+    "C38": {
+      "maximum_M": "2^1039",
+      "eta_exponent": 39,
+      "excess_strictly_above_budget": true
+    },
+    "C39": {
+      "maximum_M": "2^1069",
+      "eta_exponent": 40,
+      "excess_strictly_above_budget": true
+    }
+  }
+}

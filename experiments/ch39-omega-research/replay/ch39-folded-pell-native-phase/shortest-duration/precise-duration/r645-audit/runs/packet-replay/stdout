@@ -1,0 +1,11 @@
+native inputs: pinned Git blob and SHA-256 hashes verified
+r638: exit 0, byte-identical streams and exit
+r639: exit 0, byte-identical streams and exit
+c39-jets: exit 0, byte-identical streams and exit
+c39-loss-bounds: exit 0, byte-identical streams and exit
+independent: exit 0, byte-identical streams and exit
+r641-guard: exit 0, byte-identical streams and exit
+physical-window: exit 3, byte-identical streams and exit
+r635-envelope-bounds: exit 0, byte-identical streams and exit
+r642-envelope: exit 0, byte-identical streams and exit
+r643-independent: exit 0, byte-identical streams and exit

@@ -1,0 +1,219 @@
+{
+  "conclusion": {
+    "issue": "the-omega-institute/trureturing-books#8453",
+    "status": "R638_verified_general_count_exclusion_and_sharp_phase_band_length_law",
+    "owning_repository": "the-omega-institute/trureturing-experiments",
+    "model_repository": "the-omega-institute/trureturing",
+    "model_commit": "33b070763fe518b562f133e8d4abe9b2ea54f734",
+    "proof": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/pell-shortest-audit/AUDIT.md",
+    "replay_source": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/pell-shortest-audit/audit.py",
+    "retained_originals": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/pell-shortest-audit/inputs/origins.json",
+    "original_R638_result": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/pell-shortest-audit/inputs/r638/receipts/6b20f4aca100dad4d2b6760f/result.json",
+    "replays": {
+      "replay": {
+        "invocation.json": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/pell-shortest-audit/replay/invocation.json",
+        "stdin": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/pell-shortest-audit/replay/stdin",
+        "stdout": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/pell-shortest-audit/replay/stdout",
+        "stderr": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/pell-shortest-audit/replay/stderr",
+        "exit": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/pell-shortest-audit/replay/exit"
+      },
+      "r638-rerun": {
+        "invocation.json": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/pell-shortest-audit/r638-rerun/invocation.json",
+        "stdin": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/pell-shortest-audit/r638-rerun/stdin",
+        "stdout": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/pell-shortest-audit/r638-rerun/stdout",
+        "stderr": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/pell-shortest-audit/r638-rerun/stderr",
+        "exit": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/pell-shortest-audit/r638-rerun/exit"
+      }
+    },
+    "r638_verified_stdout_byte_identical": true,
+    "shared_retention_and_native_chronology": {
+      "seed_vector": [
+        2,
+        1,
+        1,
+        -2
+      ],
+      "seed_density_denominator": 10,
+      "reader": "ZZ+ZX+XZ-XX",
+      "address_count": 64,
+      "common_retention": "1-eta",
+      "physical_step": "gate, coordinate dephasing, normalized square",
+      "cumulative_product": "G_i ... G_1",
+      "matrix_comparison": {
+        "chronological": [
+          "00",
+          "10",
+          "2220",
+          "20102",
+          "2200"
+        ],
+        "reversed": [
+          "00",
+          "10",
+          "2220",
+          "21202",
+          "0220"
+        ],
+        "probes": 10
+      }
+    },
+    "r638_actual_execution": {
+      "workers": 10,
+      "measured_at": "2026-12-15T08:05:16+00:00",
+      "latest_start": "2026-12-15T08:05:00+00:00",
+      "first_finish": "2026-12-15T08:11:42+00:00",
+      "last_finish": "2026-12-15T08:18:54+00:00",
+      "pell_started": "2026-12-15T08:05:00Z",
+      "pell_finished": "2026-12-15T08:12:59Z",
+      "pell_diagnostic_sizes": {
+        "stdout": 425615,
+        "stderr": 453,
+        "last_message": 872
+      }
+    },
+    "general_exact_lower_boundary": {
+      "defect_range": "0 < eta <= 1/100",
+      "constraints": "arbitrary closed phase band |y-Y| <= tau and integer length cap N",
+      "parameters": "k=n-3m, s=n-m=k+2m, mu=eta^3/8+(8/5)eta^4",
+      "necessary_inequality": "|H+Y-k*ell-m*Delta| <= tau+s*mu",
+      "exclusion": "Empty outward integer ranges in equation (2) exclude every word at or below the cap.",
+      "native_sufficiency": "Checked identity-returning center and side blocks produce a phase grid at viable interior counts, with its explicit rounding and phase error."
+    },
+    "dyadic_phase_bands": {
+      "eta": "1/1073741824",
+      "simultaneous_positive_reader_and_C38_C39_winning_suffixes": true,
+      "minimum_is_also_valid_over_all_readers_and_suffixes": true,
+      "interval_endpoint_policy": "Both ends included. Four transition gaps bounded by adjacent exact lengths.",
+      "bands": [
+        {
+          "n": 6940592347,
+          "m": 2107599934,
+          "k": 617792545,
+          "lower_tau": "9623527/11529215046068469760000000",
+          "upper_tau": "1/1152921504606846976",
+          "lower_tau_over_eta_squared": "9623527/10000000",
+          "upper_tau_over_eta_squared": "1",
+          "phase_over_eta_squared_in_billionths": [
+            -962352663,
+            -962352649
+          ],
+          "clusters": [
+            2107599933
+          ],
+          "A_pairs": 2416496187,
+          "F_pairs": 0,
+          "attachment_repeat": 34,
+          "attachment_rows": "000101010101010101010101010101010101021"
+        },
+        {
+          "n": 6940592350,
+          "m": 2107599935,
+          "k": 617792545,
+          "lower_tau": "7123527/11529215046068469760000000",
+          "upper_tau": "4811763/5764607523034234880000000",
+          "lower_tau_over_eta_squared": "7123527/10000000",
+          "upper_tau_over_eta_squared": "4811763/5000000",
+          "phase_over_eta_squared_in_billionths": [
+            -712352663,
+            -712352649
+          ],
+          "clusters": [
+            1,
+            2107599933
+          ],
+          "A_pairs": 2416496187,
+          "F_pairs": 0,
+          "attachment_repeat": 35,
+          "attachment_rows": "0001010101010101010101010101010101010120"
+        },
+        {
+          "n": 6940592353,
+          "m": 2107599936,
+          "k": 617792545,
+          "lower_tau": "4623527/11529215046068469760000000",
+          "upper_tau": "3561763/5764607523034234880000000",
+          "lower_tau_over_eta_squared": "4623527/10000000",
+          "upper_tau_over_eta_squared": "3561763/5000000",
+          "phase_over_eta_squared_in_billionths": [
+            -462352662,
+            -462352648
+          ],
+          "clusters": [
+            2107599935
+          ],
+          "A_pairs": 2416496189,
+          "F_pairs": 0,
+          "attachment_repeat": 34,
+          "attachment_rows": "000101010101010101010101010101010101021"
+        },
+        {
+          "n": 6940592356,
+          "m": 2107599937,
+          "k": 617792545,
+          "lower_tau": "2123527/11529215046068469760000000",
+          "upper_tau": "2311763/5764607523034234880000000",
+          "lower_tau_over_eta_squared": "2123527/10000000",
+          "upper_tau_over_eta_squared": "2311763/5000000",
+          "phase_over_eta_squared_in_billionths": [
+            -212352662,
+            -212352648
+          ],
+          "clusters": [
+            1,
+            2107599935
+          ],
+          "A_pairs": 2416496189,
+          "F_pairs": 0,
+          "attachment_repeat": 35,
+          "attachment_rows": "0001010101010101010101010101010101010120"
+        },
+        {
+          "n": 6940592359,
+          "m": 2107599938,
+          "k": 617792545,
+          "lower_tau": "1/154742504910672534362390528",
+          "upper_tau": "1061763/5764607523034234880000000",
+          "lower_tau_over_eta_squared": "1/134217728",
+          "upper_tau_over_eta_squared": "1061763/5000000",
+          "phase_over_eta_squared_in_billionths": [
+            -7,
+            7
+          ],
+          "clusters": [
+            2107599937
+          ],
+          "A_pairs": 2335649131,
+          "F_pairs": 80847060,
+          "attachment_repeat": 34,
+          "attachment_rows": "000101010101010101010101010101010101021"
+        }
+      ]
+    },
+    "sharp_asymptotic_phase_length": {
+      "center": "Y=O(eta^3)",
+      "width": "tau>=20 eta^3 eventually and tau/eta^2 -> lambda >= 0, finite",
+      "H": "log(4/3)",
+      "liminf_eta_N": "2H",
+      "limsup_eta_N": "max(2H+6, 15/2-H-12 lambda)",
+      "reader_and_suffix_scope": "Both the unrestricted minimum and the minimum with +B and both winning suffixes."
+    },
+    "physical_loss_scope": {
+      "condition": "Either physical loss, d=38 or 39, |D-P_d| <= M eta^(d+1) for fixed sufficiently large M.",
+      "liminf_eta_Nd": "2H",
+      "limsup_eta_Nd_inclusive_bounds": [
+        "15/2-H",
+        "30+2H"
+      ],
+      "necessary_phase_precision": "y=Y_d+O(eta^((d+1)/2))",
+      "open": [
+        "fine phase coverage at first viable counts",
+        "exact dyadic loss-window minimum",
+        "global fixed-retention crossing"
+      ]
+    },
+    "tracked_delivery": "root",
+    "book_verification_policy": "hosted CI and Pages only",
+    "github_writes": false
+  },
+  "log_ref": "/home/heca/.sshx/6b20f84223939f55570c4ae3/attempt-1/worker.stdout.log"
+}

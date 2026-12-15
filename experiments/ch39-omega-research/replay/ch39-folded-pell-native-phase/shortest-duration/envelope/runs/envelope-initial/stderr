@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "audit.py", line 218, in envelope
+    assert coefficients[:7] == (0,)*7 and coefficients[7] == -Q(1, 16384)
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

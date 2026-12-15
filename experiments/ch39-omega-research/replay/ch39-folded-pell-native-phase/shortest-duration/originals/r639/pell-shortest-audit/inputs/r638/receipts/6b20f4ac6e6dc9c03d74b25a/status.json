@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "flight_id": "6b20f4ac6e6dc9c03d74b25a",
+  "attempt": 1,
+  "stage": "implementation",
+  "status": "COMPLETE",
+  "reason_code": "COMPLETE",
+  "execution_failure": null,
+  "carrier_exit": 0,
+  "run_dir": "/home/heca/.sshx/6b20f4ac6e6dc9c03d74b25a/attempt-1",
+  "result_ref": "/home/heca/.sshx/6b20f4ac6e6dc9c03d74b25a/attempt-1/result.json",
+  "completion_sentinel_ref": "/home/heca/.sshx/6b20f4ac6e6dc9c03d74b25a/attempt-1/completion.sentinel",
+  "log_refs": {
+    "stdout": "/home/heca/.sshx/6b20f4ac6e6dc9c03d74b25a/attempt-1/worker.stdout.log",
+    "stderr": "/home/heca/.sshx/6b20f4ac6e6dc9c03d74b25a/attempt-1/worker.stderr.log",
+    "last_message": "/home/heca/.sshx/6b20f4ac6e6dc9c03d74b25a/attempt-1/last-message.txt"
+  },
+  "started_at": "2026-12-15T08:05:00Z",
+  "finished_at": "2026-12-15T08:12:01Z",
+  "duration_seconds": 421,
+  "work_target": "/tmp/ch39-8453-evidence/sshx-r638-c42-and-finite-carrier.MnTuvxGe/depth804-next",
+  "sandbox": "danger-full-access",
+  "brief_ref": "/home/heca/.sshx/6b20f4ac6e6dc9c03d74b25a/attempt-1/brief.md"
+}
