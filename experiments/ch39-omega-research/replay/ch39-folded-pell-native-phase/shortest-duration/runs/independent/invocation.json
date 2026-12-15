@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "/tmp/ch39-8453-evidence/sshx-r640-c44-and-platonic-partitions.1JxwWDCq/duration-proof-replay/draft/experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/shortest-duration/verify.py"
+  ],
+  "cwd": "/tmp/ch39-8453-evidence/sshx-r640-c44-and-platonic-partitions.1JxwWDCq/duration-proof-replay/draft/experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/shortest-duration",
+  "started_at": "2026-12-15T08:45:57.448746+00:00",
+  "finished_at": "2026-12-15T08:45:57.976179+00:00",
+  "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "script_sha256": "cfa241cd6742f8e7963825b2b279e241fbdff69eb7d96c714650cff92c23c803",
+  "reference": null
+}

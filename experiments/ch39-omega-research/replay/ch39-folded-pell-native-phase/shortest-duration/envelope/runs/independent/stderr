@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-envelope-critic/audit.py", line 449, in <module>
+    main()
+  File "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-envelope-critic/audit.py", line 443, in main
+    print(json.dumps({"duration": physical_duration(p38, p39, y, reader, trace)}, allow_nan=False),
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-envelope-critic/audit.py", line 421, in physical_duration
+    assert -min_budget < lo <= hi < min_budget
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

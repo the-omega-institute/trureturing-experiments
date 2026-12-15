@@ -1,0 +1,136 @@
+{
+  "eta": "1/1073741824",
+  "n": 6940592359,
+  "m": 2107599938,
+  "k": 617792545,
+  "attachment_rows": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    2,
+    1
+  ],
+  "center_cluster": 2107599937,
+  "winning_C39_suffix": "00101010101010101010101010101010101021",
+  "phase_error_in_eta4_ceil": 93,
+  "direct_native_quartic_checks": 15,
+  "count_exclusions_phase_billionths": {
+    "k_below_Q_upper": -536870912254019306,
+    "k_above_Q_lower": 9970926787378616,
+    "m_below_target_upper": -212352639
+  },
+  "lower_bounds": {
+    "38": {
+      "complement_denominator_exponent": 1251,
+      "universal_strict_lower_bound": "2^(-(136*2^6940592359+2378))"
+    },
+    "39": {
+      "complement_denominator_exponent": 1281,
+      "universal_strict_lower_bound": "2^(-(136*2^6940592359+2438))"
+    }
+  },
+  "common_strict_upper_bound": "3443 * eta^4 * 2^-80",
+  "shorter_words_excluded_through": "eta^4 * 2^-11",
+  "witnesses": {
+    "near": {
+      "A_pairs": 2335649131,
+      "F_pairs": 80847060,
+      "phase_over_eta_squared_in_billionths": [
+        0,
+        1
+      ],
+      "phase_minus_Y20_over_eta_cubed_in_millionths": [
+        838185,
+        838187
+      ],
+      "loss_minus_Pd_in_units_eta4_times_2_to_minus_80": {
+        "38": [
+          91815,
+          92356
+        ],
+        "39": [
+          91815,
+          92356
+        ]
+      }
+    },
+    "alternate": {
+      "A_pairs": 2067213675,
+      "F_pairs": 349282516,
+      "phase_over_eta_squared_in_billionths": [
+        -125000000,
+        -124999999
+      ],
+      "phase_minus_Y20_over_eta_cubed_in_millionths": [
+        -134217727393116,
+        -134217727393115
+      ],
+      "loss_minus_Pd_in_units_eta4_times_2_to_minus_80": {
+        "38": [
+          2354265691116899113860,
+          2368100749047073070874
+        ],
+        "39": [
+          2354265691116899113860,
+          2368100749047073070874
+        ]
+      }
+    },
+    "retuned": {
+      "A_pairs": 2335649129,
+      "F_pairs": 80847062,
+      "phase_over_eta_squared_in_billionths": [
+        0,
+        1
+      ],
+      "phase_minus_Y20_over_eta_cubed_in_millionths": [
+        -161815,
+        -161813
+      ],
+      "loss_minus_Pd_in_units_eta4_times_2_to_minus_80": {
+        "38": [
+          3421,
+          3443
+        ],
+        "39": [
+          3421,
+          3443
+        ]
+      }
+    }
+  }
+}

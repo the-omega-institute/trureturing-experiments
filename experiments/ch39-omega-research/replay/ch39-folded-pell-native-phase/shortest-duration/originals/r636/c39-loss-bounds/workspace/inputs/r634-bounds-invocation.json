@@ -1,0 +1,85 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "check_bounds.py"
+  ],
+  "cwd": "/tmp/ch39-8453-evidence/sshx-r634-finite-classification-and-delivery.gOWcakBi/c38-uniform-lower/replay",
+  "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "inputs": {
+    "r633-coefficients.json": {
+      "bytes": 8131,
+      "sha256": "5a5b073b9f99884aa39ef9fa7a06cb416a8e32998991d6bf1ed0f0da9bbce80c",
+      "origin": "/tmp/ch39-8453-evidence/sshx-r633-finite-gates-and-depth804.x1jVD9tP/c37-uniform-lower/coefficients.json"
+    },
+    "r633-jets.json": {
+      "bytes": 92981,
+      "sha256": "4fd08eb7b68995b325005afe424aabf37ec4308e20ba24998878ca5b344852e2",
+      "origin": "/tmp/ch39-8453-evidence/sshx-r633-finite-gates-and-depth804.x1jVD9tP/c37-uniform-lower/replay/stdout"
+    },
+    "r633-replay-exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "origin": "/tmp/ch39-8453-evidence/sshx-r633-finite-gates-and-depth804.x1jVD9tP/c37-uniform-lower/replay/exit"
+    },
+    "r633-replay-stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "/tmp/ch39-8453-evidence/sshx-r633-finite-gates-and-depth804.x1jVD9tP/c37-uniform-lower/replay/stderr"
+    },
+    "r633-replay-invocation.json": {
+      "bytes": 2207,
+      "sha256": "febb932258a16a66376ea739d7a1a921d2df17e6bcf45f3d20f05ffc6eaf9885",
+      "origin": "/tmp/ch39-8453-evidence/sshx-r633-finite-gates-and-depth804.x1jVD9tP/c37-uniform-lower/replay/invocation.json"
+    },
+    "order37.py": {
+      "bytes": 10254,
+      "sha256": "613632069855d50b159c307d221fb1dd2b1933ef9a8fd7d1d59e4dcebe75de10",
+      "origin": "/tmp/ch39-8453-evidence/sshx-r633-finite-gates-and-depth804.x1jVD9tP/c37-uniform-lower/replay/order37.py"
+    },
+    "order32.py": {
+      "bytes": 8862,
+      "sha256": "9aeee63fd9b725fa01ea034aeb5d6e587ea561c7e98fde3ff37890eac60b6c88",
+      "origin": "/tmp/ch39-8453-evidence/sshx-r633-finite-gates-and-depth804.x1jVD9tP/c37-uniform-lower/replay/inputs/order32.py"
+    },
+    "native-graph.py": {
+      "bytes": 24772,
+      "sha256": "d5029bef0a48cbedceca49098a308b3f4fa4a7d1c0025f7baf685cc2b4b7e2d1",
+      "origin": "/tmp/ch39-8453-evidence/sshx-r633-finite-gates-and-depth804.x1jVD9tP/c37-uniform-lower/replay/inputs/native-graph.py"
+    },
+    "pinned.lean": {
+      "bytes": 20554,
+      "sha256": "5f36daf71d2d4159c4a7863e8293ce9ccf014599f52e733def01335cb22fc2f7",
+      "origin": "/tmp/ch39-8453-evidence/sshx-r633-finite-gates-and-depth804.x1jVD9tP/c37-uniform-lower/replay/inputs/pinned.lean"
+    },
+    "interval.py": {
+      "bytes": 5191,
+      "sha256": "0770ffc134d263d26934a5434489a6bb456114cdc78f2a480708252a615ff625",
+      "origin": "/tmp/ch39-8453-evidence/sshx-r633-finite-gates-and-depth804.x1jVD9tP/c37-uniform-lower/uniform/check.py"
+    },
+    "r633-uniform-invocation.json": {
+      "bytes": 513,
+      "sha256": "665f5f42593f45bc161eae97e1739d48bf8b0bc945791bb8d9c2395cc777cc6b",
+      "origin": "/tmp/ch39-8453-evidence/sshx-r633-finite-gates-and-depth804.x1jVD9tP/c37-uniform-lower/uniform/invocation.json"
+    }
+  },
+  "source": {
+    "capture.py": {
+      "bytes": 3021,
+      "sha256": "cef94826d326510e17e0d192284c934c369a0d07f70a4e83154062093c32c21d"
+    },
+    "check_bounds.py": {
+      "bytes": 5219,
+      "sha256": "63bcac07c17a25700708d1fce547ac84070a634e127d94a9c38c257d4c46ca5b"
+    }
+  },
+  "stdin": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "jet_stdout": {
+    "bytes": 74704,
+    "sha256": "2a9ae79a1dd3897e4376adbb8061adb027dc9e32891900493885f0479a9b782d"
+  }
+}

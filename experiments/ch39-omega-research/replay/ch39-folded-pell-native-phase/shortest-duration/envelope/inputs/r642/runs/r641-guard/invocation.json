@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "inputs/r641/guard.py",
+    "--r640-root",
+    "inputs/r641/inputs/r640"
+  ],
+  "cwd": "/tmp/ch39-8453-evidence/sshx-r642-c46-and-certificate-review.oiu4zfI5/duration-uniform-bound",
+  "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "source_sha256": "1874f9466d925940bb54895ca6fdbb45707bf03ff45ddf7be4cb7cd6ddb016f4",
+  "inputs_origins_sha256": "eee3771ab929429073e37465709bb32f25c1ed082a20792691076245148e32f8",
+  "started_at": "2026-12-15T09:19:39.147461+00:00",
+  "finished_at": "2026-12-15T09:19:39.235201+00:00"
+}

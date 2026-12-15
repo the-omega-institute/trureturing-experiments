@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "workers": [
+    {
+      "stage": "implementation",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r640-c44-and-platonic-partitions.1JxwWDCq/c44-uniform",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r640-c44-and-platonic-partitions.1JxwWDCq/c44-uniform/brief.md"
+    },
+    {
+      "stage": "implementation",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r640-c44-and-platonic-partitions.1JxwWDCq/c44-positive",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r640-c44-and-platonic-partitions.1JxwWDCq/c44-positive/brief.md"
+    },
+    {
+      "stage": "implementation",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r640-c44-and-platonic-partitions.1JxwWDCq/c43-audit",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r640-c44-and-platonic-partitions.1JxwWDCq/c43-audit/brief.md"
+    },
+    {
+      "stage": "implementation",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r640-c44-and-platonic-partitions.1JxwWDCq/depth804-next",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r640-c44-and-platonic-partitions.1JxwWDCq/depth804-next/brief.md"
+    },
+    {
+      "stage": "implementation",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r640-c44-and-platonic-partitions.1JxwWDCq/two-edit-next",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r640-c44-and-platonic-partitions.1JxwWDCq/two-edit-next/brief.md"
+    },
+    {
+      "stage": "implementation",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r640-c44-and-platonic-partitions.1JxwWDCq/k434-next",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r640-c44-and-platonic-partitions.1JxwWDCq/k434-next/brief.md"
+    },
+    {
+      "stage": "implementation",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r640-c44-and-platonic-partitions.1JxwWDCq/platonic-partitions-critique",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r640-c44-and-platonic-partitions.1JxwWDCq/platonic-partitions-critique/brief.md"
+    },
+    {
+      "stage": "implementation",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r640-c44-and-platonic-partitions.1JxwWDCq/platonic-partitions-replay",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r640-c44-and-platonic-partitions.1JxwWDCq/platonic-partitions-replay/brief.md"
+    },
+    {
+      "stage": "implementation",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r640-c44-and-platonic-partitions.1JxwWDCq/duration-proof-replay",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r640-c44-and-platonic-partitions.1JxwWDCq/duration-proof-replay/brief.md"
+    },
+    {
+      "stage": "implementation",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r640-c44-and-platonic-partitions.1JxwWDCq/tetra-irreducible-delivery",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r640-c44-and-platonic-partitions.1JxwWDCq/tetra-irreducible-delivery/brief.md"
+    }
+  ]
+}

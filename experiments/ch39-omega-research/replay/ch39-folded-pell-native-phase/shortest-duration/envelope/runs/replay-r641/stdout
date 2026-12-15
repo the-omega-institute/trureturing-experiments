@@ -1,0 +1,120 @@
+{
+  "eta": "1/1073741824",
+  "k": 617792545,
+  "bands": [
+    {
+      "radius_over_eta_squared": [
+        "9623527/10000000",
+        "1"
+      ],
+      "minimum_length": 6940592347,
+      "unique_center_count_at_minimum": 2107599934,
+      "lag": 4832992343,
+      "phase_over_eta_squared_in_billionths": [
+        -962352663,
+        -962352649
+      ],
+      "exclusion_bounds_over_eta_squared_in_billionths": {
+        "upper_k_below_Q": -536870913254019308,
+        "lower_k_above_Q": 9970926787378616,
+        "upper_k_equals_Q_m_below_minimum": -1212352641
+      }
+    },
+    {
+      "radius_over_eta_squared": [
+        "7123527/10000000",
+        "4811763/5000000"
+      ],
+      "minimum_length": 6940592350,
+      "unique_center_count_at_minimum": 2107599935,
+      "lag": 4832992342,
+      "phase_over_eta_squared_in_billionths": [
+        -712352663,
+        -712352649
+      ],
+      "exclusion_bounds_over_eta_squared_in_billionths": {
+        "upper_k_below_Q": -536870913004019307,
+        "lower_k_above_Q": 9970926787378616,
+        "upper_k_equals_Q_m_below_minimum": -962352641
+      }
+    },
+    {
+      "radius_over_eta_squared": [
+        "4623527/10000000",
+        "3561763/5000000"
+      ],
+      "minimum_length": 6940592353,
+      "unique_center_count_at_minimum": 2107599936,
+      "lag": 4832992347,
+      "phase_over_eta_squared_in_billionths": [
+        -462352662,
+        -462352648
+      ],
+      "exclusion_bounds_over_eta_squared_in_billionths": {
+        "upper_k_below_Q": -536870912754019307,
+        "lower_k_above_Q": 9970926787378616,
+        "upper_k_equals_Q_m_below_minimum": -712352640
+      }
+    },
+    {
+      "radius_over_eta_squared": [
+        "2123527/10000000",
+        "2311763/5000000"
+      ],
+      "minimum_length": 6940592356,
+      "unique_center_count_at_minimum": 2107599937,
+      "lag": 4832992346,
+      "phase_over_eta_squared_in_billionths": [
+        -212352662,
+        -212352648
+      ],
+      "exclusion_bounds_over_eta_squared_in_billionths": {
+        "upper_k_below_Q": -536870912504019306,
+        "lower_k_above_Q": 9970926787378616,
+        "upper_k_equals_Q_m_below_minimum": -462352640
+      }
+    },
+    {
+      "radius_over_eta_squared": [
+        "1/134217728",
+        "1061763/5000000"
+      ],
+      "minimum_length": 6940592359,
+      "unique_center_count_at_minimum": 2107599938,
+      "lag": 4509604111,
+      "phase_over_eta_squared_in_billionths": [
+        -7,
+        7
+      ],
+      "exclusion_bounds_over_eta_squared_in_billionths": {
+        "upper_k_below_Q": -536870912254019306,
+        "lower_k_above_Q": 9970926787378616,
+        "upper_k_equals_Q_m_below_minimum": -212352639
+      }
+    }
+  ],
+  "checked_phase_radius_over_eta_squared": "1/5",
+  "alternate_lag": 3435862287,
+  "common_C39_suffix": "00101010101010101010101010101010101021",
+  "physical_loss": {
+    "loss_conventions": [
+      "signed",
+      "absolute"
+    ],
+    "alternate_phase_over_eta_squared_in_billionths": [
+      -125000007,
+      -124999993
+    ],
+    "Y20_over_eta_squared_in_billionths": [
+      0,
+      1
+    ],
+    "strict_lower_bound_on_alternate_minus_original": "eta^4/2048",
+    "strict_lower_bound_on_alternate_minus_P39_and_P38": "eta^4/2048",
+    "alternate_excluded_for_all_nonnegative_M_up_to": {
+      "C38_window_M_times_eta^39": "2^1039",
+      "C39_window_M_times_eta^40": "2^1069"
+    },
+    "dyadic_point_within_archived_all_word_C39_rank_cap": false
+  }
+}

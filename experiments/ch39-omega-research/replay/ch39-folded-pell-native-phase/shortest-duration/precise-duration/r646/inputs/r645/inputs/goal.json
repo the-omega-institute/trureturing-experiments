@@ -1,0 +1,23 @@
+{
+  "raw_user_input": "持续推进 trureturing-books #8453 至 2027 年，并行最小10路sshx runner，书只用托管CI",
+  "normalized_goal": "Advance explicitly scoped finite Pell laboratory mathematics, independent proof review, Lean and reproducible experiments.",
+  "constraints": [
+    "Book verification uses hosted CI and Pages",
+    "Preserve fixed seed, reader, alphabet and shared-retention assumptions",
+    "Use isolated worker target only"
+  ],
+  "success_criteria": [
+    "Original proof or replay evidence and a clear disposition",
+    "Distinguish finite and asymptotic results from the unresolved global crossing"
+  ],
+  "iteration_question": "Can the finite 2x4 balanced target be closed across all finite qubit groups, and can the fixed-strength Pell crossing admit a more powerful proof than growing exclusions?",
+  "harness": {
+    "provided_capabilities": [
+      "Codex native runner",
+      "User-owned active continuation objective"
+    ],
+    "trust_boundary": "Collaborators are nonmalicious and fallible. Treat reported evidence as claims until reviewed.",
+    "decision_ownership": "Root owns shared edits, claim acceptance and GitHub delivery. Workers own isolated analyses."
+  },
+  "revisions": []
+}

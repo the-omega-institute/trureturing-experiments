@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "certify.py"
+  ],
+  "cwd": "/tmp/ch39-8453-evidence/sshx-r646-deterministic-and-delivery.12KmQQAV/duration-precise-budget",
+  "python_version": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "source_sha256": "693115956019ce5da557dbcbf418f05ae5ac63a652d27568341f7085a01476cb"
+}

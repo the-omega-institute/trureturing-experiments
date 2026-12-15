@@ -1,0 +1,191 @@
+{
+  "conclusion": {
+    "issue": "the-omega-institute/trureturing-books#8453",
+    "status": "exact_phase_band_minima_and_stronger_shortest_loss_obstruction",
+    "owning_repository": "the-omega-institute/trureturing-experiments",
+    "model_repository": "the-omega-institute/trureturing",
+    "model_commit": "33b070763fe518b562f133e8d4abe9b2ea54f734",
+    "proof": "/tmp/ch39-8453-evidence/sshx-r638-c42-and-finite-carrier.MnTuvxGe/pell-native-shortest/REVIEW.md",
+    "replay": {
+      "invocation.json": "/tmp/ch39-8453-evidence/sshx-r638-c42-and-finite-carrier.MnTuvxGe/pell-native-shortest/replay-verified/invocation.json",
+      "stdin": "/tmp/ch39-8453-evidence/sshx-r638-c42-and-finite-carrier.MnTuvxGe/pell-native-shortest/replay-verified/stdin",
+      "stdout": "/tmp/ch39-8453-evidence/sshx-r638-c42-and-finite-carrier.MnTuvxGe/pell-native-shortest/replay-verified/stdout",
+      "stderr": "/tmp/ch39-8453-evidence/sshx-r638-c42-and-finite-carrier.MnTuvxGe/pell-native-shortest/replay-verified/stderr",
+      "exit": "/tmp/ch39-8453-evidence/sshx-r638-c42-and-finite-carrier.MnTuvxGe/pell-native-shortest/replay-verified/exit"
+    },
+    "retained_originals": "/tmp/ch39-8453-evidence/sshx-r638-c42-and-finite-carrier.MnTuvxGe/pell-native-shortest/inputs/origins.json",
+    "r636": {
+      "obstruction_confirmed": true,
+      "original_dyadic_lower_bound_reproduced": 6940558754,
+      "exact_eta": "1/1073741824",
+      "count_layer_Q": 617792545,
+      "theta_bounds_in_billionths": [
+        981427701,
+        981427702
+      ]
+    },
+    "exact_dyadic_phase_cuts": [
+      {
+        "condition": "|y_end| <= eta^2",
+        "shortest_rows": 6940592347,
+        "centers": 2107599934,
+        "has_positive_reader_and_both_winning_suffixes": true,
+        "witness": {
+          "degree": 38,
+          "n": 6940592347,
+          "m": 2107599934,
+          "sides": 4832992413,
+          "k": 617792545,
+          "cluster_centers": [
+            2107599933
+          ],
+          "A_pair_exponent": 2416496187,
+          "F_pair_exponent": 0,
+          "attachment_addresses": [
+            0,
+            0,
+            0,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            1,
+            37
+          ],
+          "last_rows": "0101010101010101010101010101010101021",
+          "reader": "+B",
+          "lag": 4832992343,
+          "phase_over_eta_squared_bounds_in_billionths": [
+            -962352675,
+            -962352637
+          ],
+          "every_shorter_word_excluded_for_band": "1/1152921504606846976",
+          "previous_same_layer_phase_upper_in_billionths": -1212352630
+        }
+      },
+      {
+        "condition": "|y_end| <= tau for every 20 eta^3 <= tau <= eta^2/8",
+        "shortest_rows": 6940592359,
+        "centers": 2107599938,
+        "has_positive_reader_and_both_winning_suffixes": true,
+        "witness": {
+          "degree": 38,
+          "n": 6940592359,
+          "m": 2107599938,
+          "sides": 4832992421,
+          "k": 617792545,
+          "cluster_centers": [
+            2107599937
+          ],
+          "A_pair_exponent": 2335649131,
+          "F_pair_exponent": 80847060,
+          "attachment_addresses": [
+            0,
+            0,
+            0,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            1,
+            37
+          ],
+          "last_rows": "0101010101010101010101010101010101021",
+          "reader": "+B",
+          "lag": 4509604111,
+          "phase_over_eta_squared_bounds_in_billionths": [
+            -19,
+            18
+          ],
+          "every_shorter_word_excluded_for_band": "1/9223372036854775808",
+          "previous_same_layer_phase_upper_in_billionths": -212352628
+        }
+      }
+    ],
+    "asymptotic_phase_band": {
+      "condition": "|y_end| <= eta^2",
+      "H": "log(4/3)",
+      "liminf_eta_n": "2H",
+      "limsup_eta_n": "2H+6",
+      "even_with_positive_reader_and_winning_suffix_at_either_degree": true
+    },
+    "conditional_loss_window": {
+      "condition": "|D-P_d| <= M eta^(d+1) with M sufficiently large and fixed, for either loss and d=38 or 39",
+      "liminf_eta_n": "2H",
+      "limsup_eta_n_lower": "15/2-H",
+      "limsup_eta_n_upper": "30+2H",
+      "lower_bound_mechanism": "Half-integral nominal center demand exceeds the maximum native adjacent-side lag on Q when 0 < theta < (1/2-H)/2.",
+      "lemma_gap": "Establish degree-specific phase coverage at precision O(eta^((d+1)/2)) at the first viable counts, with a compatible reader, a winning suffix and controlled cell and lag endpoints. Existing phase banks cover Q-4.",
+      "exact_eta_loss_window_minimum": "open"
+    },
+    "r637_crosscheck": {
+      "C38_and_C39_full_prefixes_match_both_C41_arrays": true,
+      "uniform_positive_witness_uses_Q_minus_4": true
+    },
+    "global_fixed_retention_crossing": "open",
+    "book_verification_policy": "hosted CI and Pages only",
+    "github_writes": false,
+    "tracked_delivery": "root"
+  },
+  "log_ref": "/home/heca/.sshx/6b20f4aca100dad4d2b6760f/attempt-1/worker.stdout.log"
+}

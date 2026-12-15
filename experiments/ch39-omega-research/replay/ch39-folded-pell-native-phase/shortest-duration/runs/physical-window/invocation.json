@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "/tmp/ch39-8453-evidence/sshx-r642-c46-and-certificate-review.oiu4zfI5/duration-packet-repair/experiment/experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/shortest-duration/verify.py",
+    "--require-physical-window"
+  ],
+  "cwd": "/tmp/ch39-8453-evidence/sshx-r642-c46-and-certificate-review.oiu4zfI5/duration-packet-repair/experiment/experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/shortest-duration",
+  "started_at": "2026-12-15T09:12:24.144745+00:00",
+  "finished_at": "2026-12-15T09:12:25.565883+00:00",
+  "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "script_sha256": "1beed2817029c5b6ee249efea9d202ba0bd5b1ba3cee6212b1a341242ea75a49",
+  "reference": null,
+  "expected_exit": 3
+}

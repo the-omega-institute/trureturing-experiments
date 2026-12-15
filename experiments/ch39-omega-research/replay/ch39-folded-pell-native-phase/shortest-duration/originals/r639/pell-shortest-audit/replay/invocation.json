@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/pell-shortest-audit/audit.py"
+  ],
+  "cwd": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/pell-shortest-audit",
+  "started_at": "2026-12-15T08:25:10.174104+00:00",
+  "finished_at": "2026-12-15T08:25:10.783979+00:00",
+  "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "script_sha256": "fa5358f9f5195ba615da8cfe036a1fb7d09a564d76bd02aba18d9db07f9b99f8",
+  "inputs_manifest_sha256": "183df12177dc6e113de30713a495887c9a01f11d369aefb1ff59241cc06b5d0e"
+}

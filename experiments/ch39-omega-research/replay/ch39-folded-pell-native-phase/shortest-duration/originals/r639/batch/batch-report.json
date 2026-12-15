@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "all_workers_waited": true,
+  "interrupted": false,
+  "workers": [
+    {
+      "flight_id": "6b20f8424d4e195a154b4785",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/home/heca/.sshx/6b20f8424d4e195a154b4785/attempt-1",
+      "status_ref": "/home/heca/.sshx/6b20f8424d4e195a154b4785/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b20f8423039c94e6acc3681",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/home/heca/.sshx/6b20f8423039c94e6acc3681/attempt-1",
+      "status_ref": "/home/heca/.sshx/6b20f8423039c94e6acc3681/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b20f842402c857442d38f95",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/home/heca/.sshx/6b20f842402c857442d38f95/attempt-1",
+      "status_ref": "/home/heca/.sshx/6b20f842402c857442d38f95/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b20f8421ab09db00c44be70",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/home/heca/.sshx/6b20f8421ab09db00c44be70/attempt-1",
+      "status_ref": "/home/heca/.sshx/6b20f8421ab09db00c44be70/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b20f8428f2e4d835046666d",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/home/heca/.sshx/6b20f8428f2e4d835046666d/attempt-1",
+      "status_ref": "/home/heca/.sshx/6b20f8428f2e4d835046666d/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b20f842b2ebc913dc1888ea",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/home/heca/.sshx/6b20f842b2ebc913dc1888ea/attempt-1",
+      "status_ref": "/home/heca/.sshx/6b20f842b2ebc913dc1888ea/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b20f8426867196635ddf26e",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/home/heca/.sshx/6b20f8426867196635ddf26e/attempt-1",
+      "status_ref": "/home/heca/.sshx/6b20f8426867196635ddf26e/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b20f842f3ac2045e2fcf576",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/home/heca/.sshx/6b20f842f3ac2045e2fcf576/attempt-1",
+      "status_ref": "/home/heca/.sshx/6b20f842f3ac2045e2fcf576/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b20f8426547cecf3ebc3afe",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/home/heca/.sshx/6b20f8426547cecf3ebc3afe/attempt-1",
+      "status_ref": "/home/heca/.sshx/6b20f8426547cecf3ebc3afe/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b20f84223939f55570c4ae3",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/home/heca/.sshx/6b20f84223939f55570c4ae3/attempt-1",
+      "status_ref": "/home/heca/.sshx/6b20f84223939f55570c4ae3/attempt-1/status.json",
+      "receipt_error": null
+    }
+  ],
+  "resolved_manifest": {
+    "schema_version": 1,
+    "workers": [
+      {
+        "stage": "implementation",
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/c43-uniform",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/c43-uniform/brief.md",
+        "flight_id": "6b20f8424d4e195a154b4785",
+        "attempt": 1
+      },
+      {
+        "stage": "implementation",
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/c43-positive",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/c43-positive/brief.md",
+        "flight_id": "6b20f8423039c94e6acc3681",
+        "attempt": 1
+      },
+      {
+        "stage": "implementation",
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/c42-audit",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/c42-audit/brief.md",
+        "flight_id": "6b20f842402c857442d38f95",
+        "attempt": 1
+      },
+      {
+        "stage": "implementation",
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/depth804-next",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/depth804-next/brief.md",
+        "flight_id": "6b20f8421ab09db00c44be70",
+        "attempt": 1
+      },
+      {
+        "stage": "implementation",
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/two-edit-next",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/two-edit-next/brief.md",
+        "flight_id": "6b20f8428f2e4d835046666d",
+        "attempt": 1
+      },
+      {
+        "stage": "implementation",
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/k434-next",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/k434-next/brief.md",
+        "flight_id": "6b20f842b2ebc913dc1888ea",
+        "attempt": 1
+      },
+      {
+        "stage": "implementation",
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/tetra-four-audit",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/tetra-four-audit/brief.md",
+        "flight_id": "6b20f8426867196635ddf26e",
+        "attempt": 1
+      },
+      {
+        "stage": "implementation",
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/dihedral-four-audit",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/dihedral-four-audit/brief.md",
+        "flight_id": "6b20f842f3ac2045e2fcf576",
+        "attempt": 1
+      },
+      {
+        "stage": "implementation",
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/reducible-four-kernel",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/reducible-four-kernel/brief.md",
+        "flight_id": "6b20f8426547cecf3ebc3afe",
+        "attempt": 1
+      },
+      {
+        "stage": "implementation",
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/pell-shortest-audit",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/pell-shortest-audit/brief.md",
+        "flight_id": "6b20f84223939f55570c4ae3",
+        "attempt": 1
+      }
+    ]
+  }
+}

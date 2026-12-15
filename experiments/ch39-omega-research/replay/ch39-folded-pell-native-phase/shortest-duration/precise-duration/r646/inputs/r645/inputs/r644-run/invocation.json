@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "certify.py"
+  ],
+  "cwd": "/tmp/ch39-8453-evidence/sshx-r644-duration-and-global.1DrNqFPv/duration-least-budget",
+  "python_version": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "source": "certify.py",
+  "source_sha256": "a65cacd5ab18548d3beefe26ee8325f0b890c0b2f8fc63f129b167dd7b92c1d3",
+  "input_manifest": "inputs/provenance.json",
+  "input_manifest_sha256": "a24178267017c876ecf81bdf05408058b2cc95fb456160ba8daf863ea5c2bbf1"
+}

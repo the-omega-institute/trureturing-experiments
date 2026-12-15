@@ -1,0 +1,17 @@
+from runpy import run_path
+a=run_path("audit.py")
+p38,p39,y=a["archives"]()
+_,_,reader,trace=a["native_graph"]()
+try:
+    print(a["physical_duration"](p38,p39,y,reader,trace))
+except AssertionError as exc:
+    t=exc.__traceback__
+    while t.tb_next: t=t.tb_next
+    vals=t.tb_frame.f_locals
+    for k in ("center","step","at","derivative_lo","derivative_hi","slope","lo","hi","min_budget","near","far","near_bounds"):
+        item=vals[k]
+        if isinstance(item, (tuple,list)):
+            print(k,[float(x) if not isinstance(x, (tuple,list)) else [float(y) for y in x] for x in item])
+        else:
+            print(k,float(item))
+    raise

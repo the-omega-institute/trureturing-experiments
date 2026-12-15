@@ -1,0 +1,64 @@
+{
+  "model_commit": "33b070763fe518b562f133e8d4abe9b2ea54f734",
+  "coefficients_compared": [
+    39,
+    40
+  ],
+  "latest_public_coefficients_checked": [
+    35,
+    36
+  ],
+  "independent_alternating_transport_common_depths": [
+    33,
+    34,
+    35
+  ],
+  "two_beat_probabilities_and_retry_cost_verified": true,
+  "finite_word_length_probes": [
+    {
+      "eta": "1/1048576",
+      "Q": 603312,
+      "theta_lower_micro": 602083,
+      "theta_upper_micro": 602084,
+      "centers_lower_integer_for_n_eta_at_most_7": 1251456,
+      "n_eta_lower_micro": 4155807,
+      "n_minimum_integer": 4357680
+    },
+    {
+      "eta": "1/4194304",
+      "Q": 2413251,
+      "theta_lower_micro": 702902,
+      "theta_upper_micro": 702903,
+      "centers_lower_integer_for_n_eta_at_most_7": 5885169,
+      "n_eta_lower_micro": 4784764,
+      "n_minimum_integer": 20068758
+    },
+    {
+      "eta": "1/67108864",
+      "Q": 38612033,
+      "theta_lower_micro": 719286,
+      "theta_upper_micro": 719287,
+      "centers_lower_integer_for_n_eta_at_most_7": 96529771,
+      "n_eta_lower_micro": 4890581,
+      "n_minimum_integer": 328201346
+    },
+    {
+      "eta": "1/1073741824",
+      "Q": 617792545,
+      "theta_lower_micro": 981427,
+      "theta_upper_micro": 981428,
+      "centers_lower_integer_for_n_eta_at_most_7": 2107588737,
+      "n_eta_lower_micro": 6463899,
+      "n_minimum_integer": 6940558754
+    },
+    {
+      "eta": "1/68719476736",
+      "Q": 39538722969,
+      "theta_lower_micro": 997328,
+      "theta_upper_micro": 997329,
+      "centers_lower_integer_for_n_eta_at_most_7": 137071807251,
+      "n_eta_lower_micro": 6559336,
+      "n_minimum_integer": 450754144721
+    }
+  ]
+}

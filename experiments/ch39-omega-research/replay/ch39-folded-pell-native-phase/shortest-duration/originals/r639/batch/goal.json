@@ -1,0 +1,23 @@
+{
+  "raw_user_input": "\u6301\u7eed\u63a8\u8fdb trureturing-books #8453 \u81f3 2027 \u5e74\uff0c\u5e76\u884c\u6700\u5c0f10\u8defsshx runner\uff0c\u4e66\u53ea\u7528\u6258\u7ba1CI",
+  "normalized_goal": "Advance explicitly scoped finite Pell laboratory mathematics, independent proof review, Lean and reproducible experiments.",
+  "constraints": [
+    "Book verification uses hosted CI and Pages",
+    "Preserve fixed seed, reader, alphabet and shared-retention assumptions",
+    "Use isolated worker target only"
+  ],
+  "success_criteria": [
+    "Original proof or replay evidence and a clear disposition",
+    "Distinguish finite and asymptotic results from the unresolved global crossing"
+  ],
+  "iteration_question": "Can the Pell phase method or the exceptional finite carrier cases be reduced to general lemmas while advancing independently checkable exact bounds?",
+  "harness": {
+    "provided_capabilities": [
+      "Codex native runner",
+      "User-owned active continuation objective"
+    ],
+    "trust_boundary": "Collaborators are nonmalicious and fallible. Treat reported evidence as claims until reviewed.",
+    "decision_ownership": "Root owns shared edits, claim acceptance and GitHub delivery. Workers own isolated analyses."
+  },
+  "revisions": []
+}

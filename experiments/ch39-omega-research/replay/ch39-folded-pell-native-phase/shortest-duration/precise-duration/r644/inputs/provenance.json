@@ -1,0 +1,50 @@
+{
+  "goal.json": {
+    "source": "/tmp/ch39-8453-evidence/sshx-r644-duration-and-global.1DrNqFPv/goal.json",
+    "sha256": "1bcfe1ec9fdccaa0841e1f7c41232e4183e13dca728eae971d425efc7f91f637"
+  },
+  "brief.md": {
+    "source": "/tmp/ch39-8453-evidence/sshx-r644-duration-and-global.1DrNqFPv/duration-least-budget/brief.md",
+    "sha256": "ed9814b28728dea2c9e3b9fbb7dc00709c97c6740641a1047b72957bc588c200"
+  },
+  "pinned-model.lean": {
+    "source": "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-package-crosscheck/inputs/r641/inputs/r640/originals/r639/pell-shortest-audit/inputs/pinned-model.lean",
+    "sha256": "5f36daf71d2d4159c4a7863e8293ce9ccf014599f52e733def01335cb22fc2f7"
+  },
+  "r639-result.json": {
+    "source": "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-package-crosscheck/inputs/r641/inputs/r640/originals/r639/pell-shortest-audit/result.prepared.json",
+    "sha256": "a8627bd7abca9c0f91091d471690d273f3e4524898d29b6f9f324e2cce529983"
+  },
+  "r639-phase.md": {
+    "source": "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-package-crosscheck/inputs/r641/inputs/r640/originals/r639/pell-shortest-audit/AUDIT.md",
+    "sha256": "1bd0c8ea79ff5f709d4f713ba9c03ff7ce427c34bea962fdda2e012cd1cf10d8"
+  },
+  "c38-jets.json": {
+    "source": "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-package-crosscheck/inputs/r641/inputs/r640/originals/r639/pell-shortest-audit/inputs/r638/pell-native-shortest/inputs/C38-jets/stdout",
+    "sha256": "2a9ae79a1dd3897e4376adbb8061adb027dc9e32891900493885f0479a9b782d"
+  },
+  "c39-jets.json": {
+    "source": "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-package-crosscheck/inputs/r641/inputs/r640/originals/r639/pell-shortest-audit/inputs/r638/pell-native-shortest/inputs/C39-jets/stdout",
+    "sha256": "49cdef2e5ee8c9198158a7542a636fbe6b1faaeeacc6064601bdac64fdb250bb"
+  },
+  "r635-geometry.md": {
+    "source": "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-package-crosscheck/inputs/r641/inputs/r640/originals/r639/pell-shortest-audit/inputs/r638/pell-native-shortest/inputs/R635-C39-lower.md",
+    "sha256": "ad5f0295d33bc0634ad95b57b72c3b3f185ef247824157bc376f16974c572a16"
+  },
+  "r642-envelope.md": {
+    "source": "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-package-crosscheck/inputs/r642/uniform/PROOF.md",
+    "sha256": "89287e819e3930ac8b89ab1db6c8ffbe2f3e2b5f4de25c916caabcfc8468dd61"
+  },
+  "r643-audit.md": {
+    "source": "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-envelope-critic/AUDIT.md",
+    "sha256": "ada21c868b633df455ed462969da5af077b6d6167c0c4b44ccda9487ab8023f5"
+  },
+  "r643-audit.jsonl": {
+    "source": "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-envelope-critic/runs/verified/stdout",
+    "sha256": "583f9bc178fc9042abfb3e2e88a4a6292cc5a16a17218366c6fee04454b07e64"
+  },
+  "r643-crosscheck.md": {
+    "source": "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-package-crosscheck/AUDIT.md",
+    "sha256": "d04fe7c689ef4bb7e08c3492c1b597f81f1529ce4fe7e3b340479f8e79541bfe"
+  }
+}

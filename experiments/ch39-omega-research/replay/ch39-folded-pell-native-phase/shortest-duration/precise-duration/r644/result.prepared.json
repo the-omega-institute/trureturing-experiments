@@ -1,0 +1,142 @@
+{
+  "conclusion": {
+    "disposition": "Bounded the actual least fixed-length physical budget separately for P38 and P39 and for each loss convention.",
+    "n": 6940592359,
+    "eta": "2^-30",
+    "scope": "Chronological left action, 64 native gates at model revision 33b070763fe518b562f133e8d4abe9b2ea54f734, seed ww^T/10 with w=(2,1,1,-2), reader B=ZZ+ZX+XZ-XX, common retention 1-eta and normalized squaring.",
+    "losses": [
+      "signed",
+      "absolute"
+    ],
+    "strict_lower_bounds": {
+      "P38": "2^(-(136*2^6940592359+2378))",
+      "P39": "2^(-(136*2^6940592359+2438))"
+    },
+    "lower_bound_method": "Integer matrix trace recurrence and rationalization of the nonzero separation between the fixed-seed rational score over sqrt(8) and the target rational complement.",
+    "strict_upper_bound_for_each": "3443 * 2^-200",
+    "unresolved_gap": {
+      "width_P38": "3443*2^-200 - 2^(-(136*2^6940592359+2378))",
+      "width_P39": "3443*2^-200 - 2^(-(136*2^6940592359+2438))",
+      "optimality": "The actual least budget and the minimizing word remain unknown. R643’s lower endpoint 2^-56*eta^4 is strictly above the least budget."
+    },
+    "physical_duration_interval": {
+      "closed_budget_range": [
+        "3443 * 2^-200",
+        "2^-11 * eta^4"
+      ],
+      "exact_minimum_length": 6940592359,
+      "centers": 2107599938,
+      "k": 617792545,
+      "basis": "R642 all-word envelope with independently replayed count exclusion. At the true least fixed-length budget the same shorter-word exclusion applies."
+    },
+    "witness_family": {
+      "chronology": "C_2107599937 A^a F^f W",
+      "A": [
+        0,
+        10
+      ],
+      "F": [
+        1,
+        26
+      ],
+      "C_j": "(11) A^((j-1)/2) (16)",
+      "W": "(0,0,0) (8)^34 (1,37)",
+      "reader": "+B",
+      "common_winning_C39_suffix": "00101010101010101010101010101010101021",
+      "words": {
+        "near": {
+          "A_pairs": 2335649131,
+          "F_pairs": 80847060,
+          "phase_over_eta_squared_in_billionths": [
+            0,
+            1
+          ],
+          "phase_minus_Y20_over_eta_cubed_in_millionths": [
+            838185,
+            838187
+          ],
+          "loss_minus_Pd_in_units_eta4_times_2_to_minus_80": {
+            "38": [
+              91815,
+              92356
+            ],
+            "39": [
+              91815,
+              92356
+            ]
+          }
+        },
+        "alternate": {
+          "A_pairs": 2067213675,
+          "F_pairs": 349282516,
+          "phase_over_eta_squared_in_billionths": [
+            -125000000,
+            -124999999
+          ],
+          "phase_minus_Y20_over_eta_cubed_in_millionths": [
+            -134217727393116,
+            -134217727393115
+          ],
+          "loss_minus_Pd_in_units_eta4_times_2_to_minus_80": {
+            "38": [
+              2354265691116899113860,
+              2368100749047073070874
+            ],
+            "39": [
+              2354265691116899113860,
+              2368100749047073070874
+            ]
+          }
+        },
+        "retuned": {
+          "A_pairs": 2335649129,
+          "F_pairs": 80847062,
+          "phase_over_eta_squared_in_billionths": [
+            0,
+            1
+          ],
+          "phase_minus_Y20_over_eta_cubed_in_millionths": [
+            -161815,
+            -161813
+          ],
+          "loss_minus_Pd_in_units_eta4_times_2_to_minus_80": {
+            "38": [
+              3421,
+              3443
+            ],
+            "39": [
+              3421,
+              3443
+            ]
+          }
+        }
+      }
+    },
+    "verification": {
+      "replay": "python3 -I -B certify.py",
+      "exits": [
+        0,
+        0
+      ],
+      "matching_streams": [
+        "stdin",
+        "stdout",
+        "stderr"
+      ],
+      "direct_native_quartic_checks": 15,
+      "analytic_dependencies": [
+        "R639 phase invariant",
+        "R635 matched-suffix geometry",
+        "R642 all-word lower envelope"
+      ]
+    },
+    "evidence": {
+      "proof": "/tmp/ch39-8453-evidence/sshx-r644-duration-and-global.1DrNqFPv/duration-least-budget/EVIDENCE.md",
+      "certificate_source": "/tmp/ch39-8453-evidence/sshx-r644-duration-and-global.1DrNqFPv/duration-least-budget/certify.py",
+      "inputs_and_sha256": "/tmp/ch39-8453-evidence/sshx-r644-duration-and-global.1DrNqFPv/duration-least-budget/inputs/provenance.json",
+      "certificate_run": "/tmp/ch39-8453-evidence/sshx-r644-duration-and-global.1DrNqFPv/duration-least-budget/runs/certificate",
+      "repeat_run": "/tmp/ch39-8453-evidence/sshx-r644-duration-and-global.1DrNqFPv/duration-least-budget/runs/replay"
+    }
+  },
+  "log_ref": "/home/heca/.sshx/6b210a9d1145a042ef4dd3b7/attempt-1/worker.stdout.log"
+}
