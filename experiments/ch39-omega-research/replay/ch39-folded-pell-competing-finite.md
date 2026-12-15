@@ -59,6 +59,21 @@ python3 -IBS experiments/ch39-omega-research/replay/ch39-folded-pell-competing-f
 [Replay](ch39-folded-pell-competing-finite.py) ·
 [Certificate](ch39-folded-pell-competing-finite.json)
 
+## A crossing of the longer word
+
+The 17,160,245-row word has squared-score excess above
+$6.88\times10^{-20}$ at $\eta=0.1871010966621634849$ and below
+$-8.35\times10^{-20}$ at $\eta=0.1871010966621634851$. Continuity gives
+a crossing between these strengths and the strict global lower bound
+$\eta_{\sup}>0.1871010966621634849$.
+
+The replay uses the certified ratio and transverse enclosures at the
+compressed cut. At each fixed strength, it evaluates the score at the
+cut ratio midpoint and bounds the derivative with respect to the cut
+ratio over the full enclosure. The interval mean value theorem then
+covers every admissible ratio and transverse state. The terminal
+replay uses the same 262 literal rows and native tag 10.
+
 ## A simple crossing of the shorter word
 
 The 86,867-row word remains accepted at tag 10 throughout the strength
