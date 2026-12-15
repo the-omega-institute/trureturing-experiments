@@ -248,3 +248,10 @@ Both normalized loss infima have coefficient
 A finite native word with positive score gives a matching upper bound
 at every sufficiently small positive defect.
 [Exact coefficient and replay](twenty-fifth-order/README.md)
+
+## Twenty-sixth-order deficit near full retention
+
+Both loss infima have coefficient 381729128261329194155258345/2^75 at
+degree 26. The eighth bank reaches a phase error of order 14 in a positive
+native family of length below 31/η.
+[Exact coefficient and replay](twenty-sixth-order/README.md)
