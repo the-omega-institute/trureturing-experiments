@@ -1,0 +1,6 @@
+17 triple orbits; 2048 intervals; all Gram condition numbers < 110
+angle lower bound [0.03571138706274 +/- 1.59e-15]
+1 TeV 2048 data boxes, center cos^2 [8.90614268560397e-5 +/- 4.04e-20] minimum Gram condition number [44910.8218491557 +/- 3.78e-11]
+3 TeV 2048 data boxes, center cos^2 [9.03595362893003e-5 +/- 4.39e-20] minimum Gram condition number [44265.6020951686 +/- 1.42e-11]
+10 TeV 2048 data boxes, center cos^2 [9.16839136285600e-5 +/- 4.54e-20] minimum Gram condition number [43626.1550338663 +/- 2.62e-11]
+100 TeV 2632 data boxes, center cos^2 [9.39697217190982e-5 +/- 1.56e-20] minimum Gram condition number [42564.9026641309 +/- 7.27e-12]

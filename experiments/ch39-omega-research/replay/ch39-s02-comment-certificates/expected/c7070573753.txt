@@ -1,0 +1,7 @@
+squared distance, edges, loops, free rank, torsion 2 6 1 0 [2]
+squared distance, edges, loops, free rank, torsion 6 12 4 0 [2, 2]
+squared distance, edges, loops, free rank, torsion 12 18 10 1 [2, 2]
+squared distance, edges, loops, free rank, torsion 14 24 16 2 [2, 2]
+squared distance, edges, loops, free rank, torsion 18 27 19 2 [2, 2, 2]
+squared distance, edges, loops, free rank, torsion 26 33 25 3 [2, 2, 2]
+squared distance, edges, loops, free rank, torsion 32 36 28 3 [2, 2, 2, 2]

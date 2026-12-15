@@ -1,0 +1,2 @@
+101 optimal full window [18.945736635857951874609720771725 +/- 1.49e-31] minimum merged weight [0.02644899330 +/- 2.66e-12] positive cells 29261 contraction [3.212e-38 +/- 3.76e-42]
+242 optimal full window [19.005347088428147102342434559281 +/- 3.78e-31] minimum merged weight [0.02756456917 +/- 3.62e-12] positive cells 27145 contraction [2.699e-38 +/- 3.56e-42]

@@ -1,0 +1,4 @@
+1 maximum marginal half-widths [2.09686134086e-47 +/- 3.58e-59] largest pull enclosure radius [2.096849e-47 +/- 3.01e-54]
+3 maximum marginal half-widths [0.219887288462 +/- 4.64e-13] largest pull enclosure radius [1.377344e-27 +/- 2.96e-34]
+10 maximum marginal half-widths [0.0749222359473 +/- 4.31e-14] largest pull enclosure radius [2.949522e-27 +/- 2.84e-34]
+100 maximum marginal half-widths [0.0658163627444 +/- 1.48e-14] largest pull enclosure radius [2.840799e-24 +/- 2.82e-31]

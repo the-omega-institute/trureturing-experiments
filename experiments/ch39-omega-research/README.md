@@ -3236,3 +3236,7 @@ python3 ch39-heldout-schur-threshold.py
 负尺度上，归一化 Choi 配对的超额控制右支撑的单重态重叠和到圆偏振取等族的距离。复算直接构造物理 Choi 配对，并验证秩一、秩三及零尺度对照。 [证明与复算](replay/ch39-cyclic-rank-two-stability/README.md)
 
 在同一模型的负射线上，固定任意复右核射线后，归一化 Choi 配对的最小值由压缩矩阵的特征多项式给出。即使固定不变量 \(\tau\) 和 \(\sigma\)，相对相位仍可改变最小配对的符号。 [固定右核的精确公式与复算](replay/ch39-cyclic-qutrit-amplification/negative-phase.md)
+
+### §39.2 所引证书的固定版本
+
+书稿 §39.2 有 40 处结论的推导原先只登在书库的研究讨论里。它们连同 46 个区间证书与整数证书程序已迁入本目录，并在一台机器上全部复算通过。 [清单、复算环境及与原载输出的差别](replay/ch39-s02-comment-certificates/README.md)

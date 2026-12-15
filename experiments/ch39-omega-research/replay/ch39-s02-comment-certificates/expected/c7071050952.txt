@@ -1,0 +1,2 @@
+orbits 8 17 leaf intervals 108
+eta, single-pair lower, two-pair upper [0.192013770342 +/- 1.27e-13] [0.0350197761436 +/- 7.01e-16] [0.950166948547 +/- 1.22e-13]

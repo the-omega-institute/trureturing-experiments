@@ -1,0 +1,1 @@
+All 15 Schur lifts preserve the prescribed masses, support and edge-phase lines.
