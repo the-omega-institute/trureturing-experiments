@@ -291,3 +291,5 @@ The global fixed-retention crossing remains open.
 [Proof, independent replay and counterexample](shortest-duration/README.md)
 
 R644–R646 extend the common closed budget range to \([3443\cdot2^{-200},56367047507451\,\eta^4/10^{16}]\). The exact duration window is \([b_n,b_{<n})\), with strict enclosures for both endpoint values. [Precise bounds and replay](shortest-duration/precise-duration/README.md)
+
+The common-retention loss has a matching positive witness and all-word bound [through degree 54](degree54/README.md) and [through degree 55](degree55/README.md). Those packets use the same pinned native model and record every rational coefficient.
