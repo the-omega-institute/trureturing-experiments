@@ -4,7 +4,7 @@ The carrier is three two-level cells, \(\mathbb C^2\otimes\mathbb C^2\otimes\mat
 
 Notation. \(S_{ij}\) swaps cells \(i\) and \(j\). \(P=(S_{12}+S_{23}+S_{31})/3\) projects onto spin \(3/2\), and \(Q=I-P\). Put \(X_{ij}=S_{ij}-P\), \(K=X_{12}X_{23}-X_{23}X_{12}\), \(\chi=2iK\) and \(D=X_{23}-X_{31}\). For a state \(\rho\), put \(m_{ij}=\operatorname{Tr}(S_{ij}\rho)\), \(s=(m_{12}+m_{23}+m_{31})/3\), \(d_{ij}=m_{ij}-s\) and \(\chi=\operatorname{Tr}(\chi\rho)\). The pair record \((i,j)\) uses the projectors \((I\pm S_{ij})/2\).
 
-Two standard-library programs check these results exactly. `verify.py` works over the Gaussian rationals. `finite_gates.py` works over \(\mathbb Q(i,\sqrt3)\). Neither uses floating point.
+Three standard-library programs check these results exactly. `verify.py` works over the Gaussian rationals. `finite_gates.py` works over \(\mathbb Q(i,\sqrt3)\). `four_cells.py` works over the rationals. None uses floating point.
 
 ## What `verify.py` checks
 
@@ -71,6 +71,30 @@ Only `example_2` has a CHSH value above 2.
 
 **The third cell in other states.** The program repeats the \(\Phi^+\) seed with cell 3 in four other states: \(\lvert0\rangle\langle0\rvert\), the pure states along \(+X\) and \(+Y\), and the mixed state with Bloch vector \((3,4,12)/26\). For all three gates and all four states, \(\langle ZZ\rangle\), \(\langle XX\rangle\) and \(\langle YY\rangle\) on cells \((1,2)\) equal the values in the table above. The cross term \(\langle ZX-XZ\rangle\) is 0 when cell 3 points along \(Z\) or \(X\). It is not zero for the other two states. For `example_1` it is \(36/25\) along \(+Y\) and \(72/325\) for the mixed state. The pair record \((2,3)\) is the equal mixture of \(I\) and \(S_{23}\). Seen on cells \((1,2)\), \(S_{23}\) gives \(\mu=0\), so the record gives \(\mu=1/2\).
 
+## What `four_cells.py` checks
+
+This program asks where the outcome of the pair record \((1,2)\) can be stored. It prints one JSON object. Each entry has an `ok` flag, and some also carry a `value`. Every value below appears in `four_cells.expected.json`.
+
+**Three cells.** The covariant operators that commute with \(S_{12}\) form a space of dimension 3, spanned by \(I\), \(P\) and \(S_{12}\). The other two pair records \(S_{23}\) and \(S_{31}\) do not commute with \(S_{12}\). So three cells have no second independent covariant reading that could hold the record \((1,2)\). The only reading that can be taken together with it is the total-spin sector, and no background-free gate changes that.
+
+**Four cells.** \(S_{12}\) and \(S_{34}\) commute. Write \(+\) for the triplet and \(-\) for the singlet of a pair. The four joint projections have ranks 9, 3, 3 and 1 for \((+,+)\), \((+,-)\), \((-,+)\) and \((-,-)\). The total-spin sectors have ranks 2, 9 and 5 for spin 0, 1 and 2. \((+,-)\) and \((-,+)\) lie in total spin 1, and \((-,-)\) lies in total spin 0. \((+,+)\) contains one copy of total spin 1, of rank 3.
+
+**The copying gate.** Let \(E_1\) project onto \((+,-)\) and let \(E_2\) project onto the spin-1 part of \((+,+)\). Put \(T=E_2S_{23}E_1\). The program checks \(T^{\mathsf T}T=E_1/2\) and \(TT^{\mathsf T}=E_2/2\). It checks that \(T\) commutes with three rational common gates. The gate is
+\[
+W=I+(\cos\theta-1)(E_1+E_2)+\sqrt2\sin\theta\,(T-T^{\mathsf T}).
+\]
+Its generator satisfies \(2(T-T^{\mathsf T})=-(E_1+E_2)K_{234}(E_1+E_2)\) with \(K_{234}=S_{23}S_{34}-S_{34}S_{23}\).
+
+**The storage pair must start in the singlet.** If pair \((3,4)\) starts in the triplet, \((-,+)\) would have to go to \((-,-)\). The first has total spin 1 and rank 3, the second total spin 0 and rank 1. The program checks that the two sectors are disjoint.
+
+**Joint statistics.** Start from \(\rho_{12}\otimes\) singlet on \((3,4)\) and apply \(W\). Then \(P(S_{34}=+\mid S_{12}=+)=\sin^2\theta\) and \(P(S_{34}=+\mid S_{12}=-)=0\). The statistics of \(S_{12}\) do not change. The program checks this for four states of pair \((1,2)\) (\(\Phi^+\), the singlet, \(\lvert\uparrow\uparrow\rangle\), \(\lvert\uparrow\downarrow\rangle\)) and \(\cos\theta=3/5,\ 12/13,\ 0,\ 1\). For example, with \(\cos\theta=3/5\) the seed \(\Phi^+\) gives probabilities \(16/25\) for \((+,+)\) and \(9/25\) for \((+,-)\). At \(\cos\theta=0\) the two pairs always agree.
+
+**The record seen on pair \((1,2)\).** After tracing out \((3,4)\), \(I\) and \(B_{12}\) are unchanged. \(\boldsymbol\sigma_1+\boldsymbol\sigma_2\) is multiplied by \(1-\sin^2\theta/2\). \(\boldsymbol\sigma_1-\boldsymbol\sigma_2\) and \(\boldsymbol\sigma_1\times\boldsymbol\sigma_2\) are multiplied by \(\cos\theta\). The five symmetric traceless correlations are multiplied by \(1-\tfrac32\sin^2\theta\). The program checks this on all 16 Pauli products for the same four values of \(\cos\theta\).
+
+**The seed \(\Phi^+\).** Afterwards \(\langle ZZ\rangle=\langle XX\rangle=\cos^2\theta\) and \(\langle YY\rangle=2\sin^2\theta-1\). With the \((3,4,5)\) settings used in `finite_gates.py`, the reading is \(14\cos^2\theta/5\). It exceeds 2 exactly when \(\cos^2\theta>5/7\). The readings are \(126/125\) for \(\cos\theta=3/5\), \(2016/845\) for \(\cos\theta=12/13\), \(0\) for \(\cos\theta=0\) and \(14/5\) for \(\cos\theta=1\).
+
+**No \(\sqrt2\) in the arithmetic.** The evolved state needs only \(\cos\theta\), \(\cos^2\theta\), \(\sin^2\theta\) and \(2TT^{\mathsf T}\). The cross terms carrying \(\sqrt2\sin\theta\) are checked separately. They vanish after tracing out \((3,4)\), and they add nothing to the joint statistics.
+
 ## Scope
 
 These results are consequences of standard quantum mechanics on this structure. They give no number that separates the model from the standard theory.
@@ -80,6 +104,8 @@ Two statements are written arguments and lie outside `verify.py`. The first is t
 For the 24 Hurwitz gates, the classification of the permuted bases is a written argument. It says the following. A line's stabilizer can only be one of the four cyclic groups of order six. The eight lines split as \(8=4+4\). The stabilizer acts with character \(e^{\pm i\pi/3}\). The whole family is given by a line \(\ell\) on the relational cell and two phases. No basis in the family is kept by a nontrivial cell permutation, and no line has a Gaussian rational projection. `finite_gates.py` does not enumerate the family. It checks the explicit construction for three parameter choices and the properties listed above.
 
 Why the third cell's state does not enter the diagonal correlations is also a written argument. The half-turns about the three coordinate axes, as common gates, form a Klein four-group with the identity. They keep the projection onto \(\Phi^+\) and each \(\sigma_1^a\sigma_2^a\), and their average sends any state of cell 3 to \(I/2\). Background-free gates commute with common gates. So the three diagonal correlations do not depend on the state of cell 3. A consequence follows. Start from the seed \(\lvert000\rangle+\lvert110\rangle\). Background-free gates, their mixtures and pinchings covariant under the common gates all keep \(\langle Z_1Z_2\rangle=\langle X_1X_2\rangle\). So a fixed-basis pinched state with \(\langle Z_1Z_2\rangle=1\) and \(\langle X_1X_2\rangle=1-\eta\), \(\eta>0\), cannot be reached by these operations. `finite_gates.py` checks the independence only for three gates and four states of cell 3.
+
+The four-cell results are hand derivations with exact rational checks. `four_cells.py` checks them at four values of \(\cos\theta\) and, for the joint statistics, four input states. There is no Lean declaration for them.
 
 The general formulas for \(\mu\) and \(\nu\) are written derivations. `finite_gates.py` checks them on three rational gates. The common factor \(\lvert1+2z\rvert^2/9\) for in-plane correlations holds only for a seed of the \(\Phi^+\) type and measurements in the \(Z\)–\(X\) plane.
 
@@ -97,6 +123,12 @@ cmp expected.json "$run_dir/background-free-records.json"
 run_dir=$(mktemp -d)
 python3 -B finite_gates.py > "$run_dir/finite-gates.json"
 cmp finite_gates.expected.json "$run_dir/finite-gates.json"
+~~~
+
+~~~sh
+run_dir=$(mktemp -d)
+python3 -B four_cells.py > "$run_dir/four-cells.json"
+cmp four_cells.expected.json "$run_dir/four-cells.json"
 ~~~
 
 [Chapter 39 background-free records](https://github.com/the-omega-institute/trureturing-books/issues/10592)
