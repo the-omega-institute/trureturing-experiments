@@ -262,3 +262,10 @@ Both loss infima have coefficient 1373174357077153206768748539/2^76 at
 degree 27. The positive native witness has length below 31/η and one-sided
 terminal phase error of order 14.
 [Exact coefficient and replay](twenty-seventh-order/README.md)
+
+## Twenty-eighth-order deficit near full retention
+
+Both loss infima have coefficient 78465481079418551915457511657/2^81 at
+degree 28. The ninth bank reaches a one-sided terminal phase error of
+order 15 in a positive native family of length below 31/η.
+[Exact coefficient and replay](twenty-eighth-order/README.md)
