@@ -1,0 +1,43 @@
+{
+  "additional_strict_exclusions": 5024661,
+  "closed_parents": 2,
+  "full_bucket_exclusions": 357,
+  "full_bucket_literal_exclusions": 3868,
+  "improved_parents": 1020,
+  "independently_replayed_strict_pieces": 113700,
+  "native_candidate_buckets": 60386,
+  "native_rejected_pieces": 113700,
+  "open_cover_groups": 15682426,
+  "open_parents": 221408,
+  "partial_bucket_exclusions": 60029,
+  "partial_bucket_literal_exclusions": 5020793,
+  "r642_cap": 161949120465,
+  "r643_cap": 161944095804,
+  "rational_witness_locations": [
+    [
+      "guard",
+      3,
+      0,
+      107124
+    ],
+    [
+      "guard",
+      5,
+      0,
+      5558
+    ],
+    [
+      "guard",
+      6,
+      0,
+      1014
+    ],
+    [
+      "guard",
+      8,
+      0,
+      4
+    ]
+  ],
+  "weakest_rational_gap": "9903114870529840866973238347846735467835836154073573435918758200383103708547090751961229212683003/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+}

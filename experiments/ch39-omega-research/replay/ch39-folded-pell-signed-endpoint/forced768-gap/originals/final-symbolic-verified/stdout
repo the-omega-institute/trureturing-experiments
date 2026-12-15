@@ -1,0 +1,10 @@
+{
+  "sympy": "1.14.0",
+  "exact_derivative_comparisons": 4290,
+  "global_gap_strict_upper": "1.10e-888",
+  "squared_score_overshoot_strict_upper_at_tail_crossing": "2.14e-888",
+  "whole_itinerary_optimizer_log_ratio_radius": "1.34e-444",
+  "matched_denominator_lower": "0.99997",
+  "pure_inlet_log_score_gain_lower": "5.6e-872",
+  "high_p_inlet_log_score_gain_upper": "-8.7e-871"
+}
