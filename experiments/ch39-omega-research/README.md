@@ -214,6 +214,8 @@ Pell 捏合的有序侧行 1、2 在正有理系数域有锐相对减坐标上�
 
 对固定原生门、入口与共同保留系数，两套有理计算匹配折叠 Pell 亏损的 55 阶展开。深度 54 后缀给出所有有限词的下界，带正读数的词族达到同阶误差。 [54 阶证明与复算](replay/ch39-folded-pell-native-phase/degree54/README.md) · [55 阶证明与复算](replay/ch39-folded-pell-native-phase/degree55/README.md)
 
+同一模型的第 56 阶展开由深度 55 的全词比较和 59 地址末段的正亏损见证共同确定。新相位选择把终端误差控制到 $O(\eta^{29})$。 [56 阶证明与复算](replay/ch39-folded-pell-native-phase/degree56/README.md)
+
 固定强度 Pell 行词的相位校正由相邻侧行的同异和中间行 3 的间隔决定。深度 124 的两组互不相交的行词排除把严格超阈候选数压至 38,377,936。精确递推和任意深度的比例命中论证使用相同的原生图表。[原生相位证书](replay/ch39-folded-pell-native-phase/README.md)
 
 沿用固定 Pell 初态、实验室读出、64 个原生门和每词共同保留率，
