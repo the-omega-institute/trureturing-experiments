@@ -206,3 +206,12 @@ $O(\eta^{11})$ give the expansion. The matching words have length
 $O(\eta^{-1})$ for all sufficiently small positive $\eta$.
 
 [Exact lower and upper certificates and replay](twentieth-order/README.md)
+
+## Twenty-first-order deficit near full retention
+
+Both finite-word loss infima in the fixed Pell laboratory equal
+$P_{20}(\eta)+(616176452095844629867/1152921504606846976)\eta^{21}+O(\eta^{22})$.
+Independent checks reproduce the lower estimate and an addressed finite word
+of length $O(\eta^{-1})$ with phase error $O(\eta^{11})$.
+
+[Exact certificates and replay](twenty-first-order/README.md)
