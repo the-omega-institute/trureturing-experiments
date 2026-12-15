@@ -1,0 +1,4 @@
+[
+  {"x": "1/8", "r": "3/4", "slopes": [1, 3], "spin_copies": 225, "measurement_copies": 1024},
+  {"x": "1/4", "r": "3/4", "slopes": [1, 2, 3], "spin_copies": 129, "measurement_copies": 2048}
+]
