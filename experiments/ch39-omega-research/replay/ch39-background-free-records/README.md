@@ -4,7 +4,7 @@ The carrier is three two-level cells, \(\mathbb C^2\otimes\mathbb C^2\otimes\mat
 
 Notation. \(S_{ij}\) swaps cells \(i\) and \(j\). \(P=(S_{12}+S_{23}+S_{31})/3\) projects onto spin \(3/2\), and \(Q=I-P\). Put \(X_{ij}=S_{ij}-P\), \(K=X_{12}X_{23}-X_{23}X_{12}\), \(\chi=2iK\) and \(D=X_{23}-X_{31}\). For a state \(\rho\), put \(m_{ij}=\operatorname{Tr}(S_{ij}\rho)\), \(s=(m_{12}+m_{23}+m_{31})/3\), \(d_{ij}=m_{ij}-s\) and \(\chi=\operatorname{Tr}(\chi\rho)\). The pair record \((i,j)\) uses the projectors \((I\pm S_{ij})/2\).
 
-Six standard-library programs check these results exactly. `verify.py` works over the Gaussian rationals. `finite_gates.py` works over \(\mathbb Q(i,\sqrt3)\). `four_cells.py` works over the rationals. `hurwitz_gates.py` works over \(\mathbb Q(i,\sqrt2)\). `chirality_copy.py` works over the rationals. `hurwitz_words.py` works over \(\mathbb Z[\sqrt{-2}][1/3]\). None uses floating point.
+Seven standard-library programs check these results exactly. `verify.py` works over the Gaussian rationals. `finite_gates.py` works over \(\mathbb Q(i,\sqrt3)\). `four_cells.py` works over the rationals. `hurwitz_gates.py` works over \(\mathbb Q(i,\sqrt2)\). `chirality_copy.py` works over the rationals. `hurwitz_words.py` works over \(\mathbb Z[\sqrt{-2}][1/3]\). `ray_gates.py` works over \(\mathbb Z[i,\sqrt2][1/3]\) and the integers. None uses floating point in its checks.
 
 ## What `verify.py` checks
 
@@ -186,6 +186,21 @@ This program asks one question. Take finite products of the 24 Hurwitz gates on 
 
 **Relation to `hurwitz_gates.py`.** The gate formula is the frame of `hurwitz_gates.py` with \(-i\,s_k\) written out, using \(\sqrt{-2}=i\sqrt2\). The program re-checks three facts from there: quaternion multiplication, that the cyclic relabelling is a Hurwitz gate, and that the gate set is unchanged when cells 1 and 2 are swapped.
 
+## What `ray_gates.py` checks
+
+The result of `hurwitz_words.py` assumes that the gates are only the 24 Hurwitz gates. This program asks whether it still holds for the gates of the mother model on all rational rays. Such a gate has \(x=q/\lvert q\rvert\), where \(q\) is a nonzero integer quaternion, and \(N=\lvert q\rvert^2\). The program prints one JSON object in the same format as `hurwitz_words.py`. Every value below appears in `ray_gates.expected.json`. There is no Lean declaration for these results.
+
+**The answer is yes.** Let \(q\) be a primitive integer quaternion and write \(N=2^eN'\) with \(N'\) odd. Then \(e\) is 0, 1 or 2. In each of the three cases, the parities of \(q\) make \(2q_0/\sqrt N\), \((q_0\pm(q_1+q_2+q_3))/\sqrt N\) and \(\sqrt{-2}\,(q_i-q_j)/\sqrt N\) integral at 2. Here integral at 2 is meant for algebraic numbers: no prime above 2 appears in the denominator. So on the basis with exactly one cell down, every such gate has entries that are integral at 2. The same holds for any finite product of such gates on the four triples. A complete copy needs \(U(e_3-e_4)=b\,(e_1+e_2-e_3-e_4)\) with \(\lvert b\rvert^2=1/2\). If \(b\) and its complex conjugate are integral at 2, so is \(\lvert b\rvert^2\), and \(1/2\) is not. So the write probability is never 1.
+
+**Comparison with continuous gates.** Four continuous chirality gates can copy completely. On the curve of `chirality_copy.py`, the points \(\tau=7\) and \(\tau=41\) give values of \(\cos\theta\) with opposite signs, so a zero lies between them. This step is an intermediate-value argument, not a check in either program. The gates on rational rays are dense among the continuous gates. So the supremum of the write probability is 1, and it is not attained.
+
+**What the program checks.** It has 11 checks.
+
+- All 5856 primitive \(q\) with entries of absolute value at most 4: 3240 have \(N\) odd, 2376 have \(N\) twice odd and 240 have \(N\) four times odd. None has \(e>2\). Each satisfies the parity conditions of its case.
+- On each triple, the 48 gates of the binary octahedral group (\(N=1,2,4\)), computed exactly in \(\mathbb Z[i,\sqrt2][1/3]\). There are 188 distinct gates other than the identity. Their entries have the form \((a+bi+c\sqrt2+d\,i\sqrt2)/3\). They are unitary. The 48 gates of a triple are closed under multiplication. Modulo the prime above 2, each gate reduces to one of the 6 relabellings of its triple, with 8 gates for each.
+- All 22800 distinct products of at most two of these gates: none copies completely. They give 334 distinct write probabilities.
+- Products that commute with \(S_{12}\). One gate: 6 gates, with write probabilities \(4/9\) and \(8/9\). At most two gates: 60 gates, with write probabilities \(0\), \(8/81\), \(32/81\), \(4/9\), \(52/81\), \(8/9\) and \(80/81\). At most three gates: 438 gates, with 29 distinct write probabilities, none equal to 1. The largest is still \(80/81\).
+
 ## Scope
 
 These results are consequences of standard quantum mechanics on this structure. They give no number that separates the model from the standard theory.
@@ -201,6 +216,8 @@ The four-cell results are hand derivations with exact rational checks. `four_cel
 In `chirality_copy.py`, the step from the block check to "no gate with real rational entries copies completely" is a hand argument. The program checks the block for all 24 relabellings and the copy probabilities of the listed example gates. The general statement about complex gates that commute with \(S_{12}\) is a hand argument from the block decomposition. The program checks the decomposition itself and one example.
 
 In `hurwitz_words.py`, the bounds for a general number \(L\) of gates are a hand argument from integrality and reduction modulo \(\sqrt{-2}\). The program checks products of at most two gates, products of at most four gates that commute with \(S_{12}\), and two explicit products. A floating-point search found no value above \(6536/6561\) among products of at most six gates. That search is not in this program and is not checked exactly. Restricting the gates to the Hurwitz gates is an assumption, not a result.
+
+In `ray_gates.py`, the result for a general \(q\) and a product of any length is a hand argument from parity and integrality at 2. The program checks exactly only the octahedral gates and the parities listed above. Gates with \(N\) other than 1, 2 and 4 have entries containing \(\sqrt N\). Their products were not computed exactly. A floating-point search over the 544 primitive \(q\) with entries of absolute value at most 2 found a largest write probability of about 0.99985 for products of two gates. That search is not in this program and is not checked exactly. The lower bound \(9^{-L}\) of the Hurwitz case does not hold for general rational rays. The frame of the gates is the one in `hurwitz_gates.py`, with the plus sign. With another frame the result may fail.
 
 `hurwitz_gates.py` is a conditional calculation: it restricts the gates to the 24 Hurwitz gates. When \(x\) runs over all rational unit quaternions, \(\lambda\) is still rational, but its values are dense and there is no such finite table.
 
@@ -244,6 +261,12 @@ cmp chirality_copy.expected.json "$run_dir/chirality-copy.json"
 run_dir=$(mktemp -d)
 python3 -B hurwitz_words.py > "$run_dir/hurwitz-words.json"
 cmp hurwitz_words.expected.json "$run_dir/hurwitz-words.json"
+~~~
+
+~~~sh
+run_dir=$(mktemp -d)
+python3 -B ray_gates.py > "$run_dir/ray-gates.json"
+cmp ray_gates.expected.json "$run_dir/ray-gates.json"
 ~~~
 
 [Chapter 39 background-free records](https://github.com/the-omega-institute/trureturing-books/issues/10592)
