@@ -11,7 +11,9 @@ Checked here, all in exact rational arithmetic:
   3. a gate that touches only one cell of the recorded pair writes no record;
   4. one gate of the mother model on cells (1,2,3) copies with probability at most 8/9;
   5. four rational chirality gates multiply to an exact copy gate, and a gate with
-     real rational entries never copies completely.
+     real rational entries never copies completely;
+  6. without the real-coefficient condition a gate that preserves S12 still induces
+     the same record on pair (1,2), followed by a partial exchange of that pair.
 
 Standard library only.  Prints one JSON document; exit status 0 on success.
 """
@@ -446,6 +448,71 @@ check("rational.gaussian_rational_gate_copies_completely",
       lin((1, mul(Ure, tp(Ure))), (1, mul(Uim, tp(Uim)))) == I16 and mul(Uim, tp(Ure)) == mul(Ure, tp(Uim))
       and comm(Ure, S12) == zeros(16) and comm(Uim, S12) == zeros(16)
       and mul(mul(E2, Ure), E1) == T and mul(mul(E2, Uim), E1) == T and mul(E1, mul(Ure, E1)) == zeros(16))
+
+# ---------- part 6: complex gates that preserve S12 ----------
+# A background-free gate that commutes with S12 acts by a phase on each of the blocks
+# spin 2, (-,+), (-,-), (+,+) spin 0, and by a 2x2 unitary on the two spin-1 copies E1, E2.
+P0 = mul(lin((1, J2), (-2, I16)), lin((Fr(1, 12), J2), (Fr(-6, 12), I16)))      # total spin 0: J2 = 0
+P2 = mul(lin((Fr(1, 6), J2)), lin((Fr(1, 4), J2), (Fr(-2, 4), I16)))              # total spin 2: J2 = 6
+E00 = mul(E["++"], P0)                                                          # both pairs triplet, total spin 0
+blocks = [P2, E["-+"], E["--"], E00, E1, E2]
+check("complex.block_decomposition", lin(*[(1, b) for b in blocks]) == I16
+      and [fs(tr(b)) for b in blocks] == ["5", "3", "1", "1", "3", "3"]
+      and all(mul(b, b) == b and comm(b, S12) == zeros(16) for b in blocks))
+# phases on four blocks and a 2x2 unitary: 4 + 4 = 8 real parameters, the 8 of part 1
+
+
+def cmul(a, b):
+    return (lin((1, mul(a[0], b[0])), (-1, mul(a[1], b[1]))), lin((1, mul(a[0], b[1])), (1, mul(a[1], b[0]))))
+
+
+def cdag(a):
+    return (tp(a[0]), lin((-1, tp(a[1]))))
+
+
+def phase_gate(proj, c, s_):
+    """I + (c + i s - 1) proj."""
+    return (lin((1, I16), (c - 1, proj)), lin((s_, proj)))
+
+
+def ptrace34c(m):
+    return (ptrace34(m[0]), ptrace34(m[1]))
+
+
+I2 = [[Fr(1), Fr(0)], [Fr(0), Fr(1)]]
+PX = [[Fr(0), Fr(1)], [Fr(1), Fr(0)]]
+PZ = [[Fr(1), Fr(0)], [Fr(0), Fr(-1)]]
+PW = [[Fr(0), Fr(-1)], [Fr(1), Fr(0)]]            # Y = i * PW
+SW2 = swap(2, 0, 1)
+TRIP = lin((half, I4), (half, SW2))
+complex_ok = True
+x_, y_ = Fr(1, 3), Fr(1, 3)                       # W with cos = 1/3
+c1, s1 = Fr(3, 5), Fr(4, 5)                       # phase on the E1 block
+c0, s0 = Fr(5, 13), Fr(12, 13)                    # phase on the (-,-) block
+c2, s2_ = Fr(-7, 25), Fr(24, 25)                  # phase on the (+,+) spin-0 block: must not matter
+U = cmul((W(x_, y_), zeros(16)), cmul(phase_gate(E1, c1, s1), cmul(phase_gate(E["--"], c0, s0), phase_gate(E00, c2, s2_))))
+Ud = cdag(U)
+unit = cmul(U, Ud)
+if unit[0] != I16 or unit[1] != zeros(16) or comm(U[0], S12) != zeros(16) or comm(U[1], S12) != zeros(16):
+    complex_ok = False
+# relative phase of the triplet against the singlet of pair (1,2): (c1 + i s1) * conj(c0 + i s0)
+cp, sp = c1 * c0 + s1 * s0, s1 * c0 - c1 * s0
+V = (lin((1, I4), (cp - 1, TRIP)), lin((sp, TRIP)))
+Vd = (V[0], lin((-1, V[1])))
+
+
+Wr = W(x_, y_)
+for a in (I2, PX, PZ, PW):
+    for b in (I2, PX, PZ, PW):
+        rho = kron(a, b)
+        R = kron(rho, singlet)
+        out = ptrace34c(cmul(cmul(U, (R, zeros(16))), Ud))
+        ref0 = ptrace34(mul(mul(Wr, R), tp(Wr)))
+        ref = cmul(cmul(V, (ref0, [[Fr(0)] * 4 for _ in range(4)])), Vd)
+        if out != ref:
+            complex_ok = False
+check("complex.S12_preserving_gate_induces_the_real_record_followed_by_a_partial_exchange", complex_ok,
+      {"cos": fs(x_), "relative_phase": "%s + %s i" % (fs(cp), fs(sp))})
 
 print(json.dumps(RESULT, ensure_ascii=False, indent=2, sort_keys=True))
 if FAILED:

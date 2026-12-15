@@ -160,6 +160,8 @@ For the 24 Hurwitz gates, in the frame of `hurwitz_gates.py`, the program lists 
 
 **Rational gates cannot copy completely.** For every relabelling operator, the block from \((+,-)\) to \((+,+)\) is a rational multiple of \(T\). The multiples that occur are \(-1\), \(0\) and \(1\). So a gate with real rational entries has copy probability \(c^2/2\) with \(c\) rational, and this is never 1. The program gives real rational copying gates with copy probabilities \(8/9\), \(288/289\) and \(9800/9801\). With Gaussian rational entries a complete copy exists. The program checks the gate \(I-E_1-E_2+(1+i)T+(1-i)T^{\mathsf T}\).
 
+**Complex gates that commute with \(S_{12}\).** Such a background-free gate acts on six blocks. It multiplies each of four blocks by a phase: total spin 2 (rank 5), \((-,+)\) (rank 3), \((-,-)\) (rank 1), and both pairs triplet with total spin 0 (rank 1). On the two spin-1 copies \(E_1\) and \(E_2\) (rank 3 each) it acts by a \(2\times2\) unitary. That gives 8 real parameters, the 8 dimensions found above. The program checks that the six projections sum to \(I\), have ranks 5, 3, 1, 1, 3 and 3, and commute with \(S_{12}\). So, without the real condition, the channel such a gate induces on cells \((1,2)\) equals the channel of a real copying gate \(W_\theta\) followed by a partial exchange of the pair itself: the triplet of \((1,2)\) gets a relative phase \(e^{i\varphi}\). The written statistics are the same. The program checks one Gaussian rational example exactly on all 16 Pauli products. It uses \(\cos\theta=1/3\), phase \((3+4i)/5\) on the \(E_1\) block, phase \((5+12i)/13\) on the \((-,-)\) block and phase \((-7+24i)/25\) on the spin-0 part of \((+,+)\), which does not affect the result. The relative phase is \(63/65-16i/65\). The JSON records \(\cos\theta\) and the relative phase.
+
 ## Scope
 
 These results are consequences of standard quantum mechanics on this structure. They give no number that separates the model from the standard theory.
@@ -172,7 +174,7 @@ Why the third cell's state does not enter the diagonal correlations is also a wr
 
 The four-cell results are hand derivations with exact rational checks. `four_cells.py` checks them at four values of \(\cos\theta\) and, for the joint statistics, four input states. There is no Lean declaration for them.
 
-In `chirality_copy.py`, the step from the block check to "no gate with real rational entries copies completely" is a hand argument. The program checks the block for all 24 relabellings and the copy probabilities of the listed example gates.
+In `chirality_copy.py`, the step from the block check to "no gate with real rational entries copies completely" is a hand argument. The program checks the block for all 24 relabellings and the copy probabilities of the listed example gates. The general statement about complex gates that commute with \(S_{12}\) is a hand argument from the block decomposition. The program checks the decomposition itself and one example.
 
 `hurwitz_gates.py` is a conditional calculation: it restricts the gates to the 24 Hurwitz gates. When \(x\) runs over all rational unit quaternions, \(\lambda\) is still rational, but its values are dense and there is no such finite table.
 
