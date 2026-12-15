@@ -23,3 +23,5 @@ python3 -EBS coherent/replay.py coherent/inputs.json
 The first script checks exact preparation matrices for two and three slopes, including two rejected choices of copy count for the stated measurement and inversion. The second checks small Schur block identities, exact binary preparation and finite discrimination bounds. The third uses rationals to verify two- and three-slope exact coherent calibration. Each directory includes its recorded stdout, stderr and exit. The asymptotic quantifiers follow from the linked proofs.
 
 The [three-label replay](three-label/README.md) gives an exact 37-copy channel for a fixed rational promise and an independent audit of its Gram and mixture certificates.
+
+The [four-label certificate](four-label/README.md) gives the exact 76-copy threshold after adding slope 1/2 to the fixed three-label promise. Its strict certificates also give local stability of the threshold.
