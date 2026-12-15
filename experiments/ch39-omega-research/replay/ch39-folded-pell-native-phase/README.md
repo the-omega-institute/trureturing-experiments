@@ -224,3 +224,11 @@ An exact addressed construction matches the word-uniform lower bound with
 phase error $O(\eta^{12})$.
 
 [Exact lower and upper certificates and replay](twenty-second-order/README.md)
+
+## Twenty-third-order deficit near full retention
+
+Both normalized loss infima have coefficient
+15846115126991367625575/9223372036854775808 at degree 23. The
+lower bound is uniform over finite word lengths. The positive-score
+construction uses length below 31/η.
+[Exact coefficient and replay](twenty-third-order/README.md)
