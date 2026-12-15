@@ -23,17 +23,16 @@ replay = shared["replay"]
 require = shared["require"]
 
 
-def materialize(index, previous, output):
-    package = HERE / "originals.zip"
-    require(digest(package.read_bytes()) == index["originals_zip_sha256"], "C30 ZIP digest")
-    expected = {key for key, entry in index["originals"].items() if "c29" not in entry}
+def materialize(index, previous, output, *, package=HERE / "originals.zip", previous_stage="c29"):
+    require(digest(package.read_bytes()) == index["originals_zip_sha256"], "Replay ZIP digest")
+    expected = {key for key, entry in index["originals"].items() if previous_stage not in entry}
     written = set()
     with ZipFile(package) as archive:
         names = archive.namelist()
-        require(set(names) == expected and len(names) == len(expected), "C30 ZIP inventory")
+        require(set(names) == expected and len(names) == len(expected), "Replay ZIP inventory")
         for key, entry in index["originals"].items():
-            if "c29" in entry:
-                blob = (previous / "originals" / relative(entry["c29"])).read_bytes()
+            if previous_stage in entry:
+                blob = (previous / "originals" / relative(entry[previous_stage])).read_bytes()
             else:
                 blob = archive.read(key)
             require(digest(blob) == key and len(blob) == entry["bytes"], f"Original hash {key}")
@@ -45,7 +44,7 @@ def materialize(index, previous, output):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(blob)
     return {"logical_files": len(written), "new_unique_members": len(expected),
-            "c29_unique_members": len(index["originals"]) - len(expected)}
+            f"{previous_stage}_unique_members": len(index["originals"]) - len(expected)}
 
 
 def replay_lower(original, prepared, receipt):
