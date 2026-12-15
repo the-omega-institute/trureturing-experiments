@@ -1,0 +1,10 @@
++ python3 --version
+Python 3.11.2
++ python3 -B derive_c58.py
++ cmp - c58-certificate.json
++ sha256sum PROOF.md derive_c58.py c58-certificate.json
+5fb905e0828c93e2ebeebf62e0aa90c1712eaf51c53a813cd0b22653b1a0cd05  PROOF.md
+7357f7f63d0e268dc4ca78a11ce1c76d54e0efd25a2e9282f5dfb632de4b2d07  derive_c58.py
+e12f94e2674490dd7894ad90bda969d6ad101f6b58e49d724672cce63649a48a  c58-certificate.json
++ printf '%s\n' 'Degree-58 exact certificate replay matched byte for byte.'
+Degree-58 exact certificate replay matched byte for byte.

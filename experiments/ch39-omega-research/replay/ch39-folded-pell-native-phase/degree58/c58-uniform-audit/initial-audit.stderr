@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/tmp/ch39-8453-evidence/sshx-r658-physical-and-finite.rZzYFKmb/c58-uniform-audit/audit_c58.py", line 316, in <module>
+    print(json.dumps(audit(), default=str, allow_nan=False, indent=2))
+                     ^^^^^^^
+  File "/tmp/ch39-8453-evidence/sshx-r658-physical-and-finite.rZzYFKmb/c58-uniform-audit/audit_c58.py", line 240, in audit
+    polynomial, tree, order, first_losses, frontier_pairs, branches = derive_ranking()
+                                                                      ^^^^^^^^^^^^^^^^
+  File "/tmp/ch39-8453-evidence/sshx-r658-physical-and-finite.rZzYFKmb/c58-uniform-audit/audit_c58.py", line 112, in derive_ranking
+    assert sum(jet == jets[reference_next] for jet in jets.values()) == 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

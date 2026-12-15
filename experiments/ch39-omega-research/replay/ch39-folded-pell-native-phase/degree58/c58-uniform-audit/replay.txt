@@ -1,0 +1,156 @@
++ python3 --version
+Python 3.11.2
++ sha256sum /tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/brief.md /tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/PROOF.md /tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/derive_c58.py /tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/c58-certificate.json /tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/c58-verification.txt /tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/input-verification.txt
+9e5b1ab5c70d178510ff9de1d0535481195292d395c395a9caacb0d05f89650d  /tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/brief.md
+5fb905e0828c93e2ebeebf62e0aa90c1712eaf51c53a813cd0b22653b1a0cd05  /tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/PROOF.md
+7357f7f63d0e268dc4ca78a11ce1c76d54e0efd25a2e9282f5dfb632de4b2d07  /tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/derive_c58.py
+e12f94e2674490dd7894ad90bda969d6ad101f6b58e49d724672cce63649a48a  /tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/c58-certificate.json
+b88618a15c8452d5fb06885b61d227584d54b9fffb9c2c4cbcab341b93fe8cb6  /tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/c58-verification.txt
+b5271382e0a141b3cca2dcd8ad2ccc430a000a9d1d3146a3e27726fd8df2d2bc  /tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/input-verification.txt
++ python3 -B /tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/derive_c58.py
++ cmp - /tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/c58-certificate.json
++ printf '%s\n' 'Degree-58 certificate matched byte for byte.'
+Degree-58 certificate matched byte for byte.
++ cd /tmp/ch39-8453-evidence/sshx-r656-forward-models.3kzpVUKf/c57-uniform-audit
++ sha256sum --check --strict audit.sha256
+AUDIT.md: OK
+jets.py: OK
+rank_audit.py: OK
+bounds_audit.py: OK
+native_audit.py: OK
+assemble_audit.py: OK
+ranking.json: OK
+result.ready.json: OK
+evidence/evidence.sha256: OK
++ cd evidence
++ sha256sum --check --strict evidence.sha256
+brief.md: OK
+PROOF.md: OK
+replay_c57.py: OK
+unit_trace.py: OK
+certificate.json: OK
+result.ready.json: OK
+inputs/c55-unit-trace/derive_c55.py: OK
+inputs/c55-unit-trace/r623_audit.py: OK
+inputs/c55-unit-trace/u1_chart.py: OK
+inputs/c56-positive/PROOF.md: OK
+inputs/c56-positive/certificate.json: OK
+inputs/c56-positive/inputs/r652/PROOF.md: OK
+inputs/c56-positive/inputs/r652/brief.md: OK
+inputs/c56-positive/inputs/r652/derive_c55.py: OK
+inputs/c56-positive/inputs/r652/replay_evidence.py: OK
+inputs/c56-positive/inputs/r652/runner-result.ready.json: OK
+inputs/c56-positive/inputs/r652/sources/sshx-r649-coherent-order-and-depth805.Rmx069aY/pell-c53-positive/inputs/model/bounds.py: OK
+inputs/c56-positive/inputs/r652/sources/sshx-r649-coherent-order-and-depth805.Rmx069aY/pell-c53-positive/inputs/model/inputs/interval.py: OK
+inputs/c56-positive/inputs/r652/sources/sshx-r649-coherent-order-and-depth805.Rmx069aY/pell-c53-positive/inputs/model/pinned.lean: OK
+inputs/c56-positive/inputs/r652/sources/sshx-r649-coherent-order-and-depth805.Rmx069aY/pell-c53-positive/inputs/model/r623_audit.py: OK
+inputs/c56-positive/inputs/r652/sources/sshx-r649-coherent-order-and-depth805.Rmx069aY/pell-c53-positive/inputs/model/u1_chart.py: OK
+inputs/c56-positive/inputs/r652/sources/sshx-r649-coherent-order-and-depth805.Rmx069aY/pell-c53-positive/inputs/prior/R612-brackets.md: OK
+inputs/c56-positive/inputs/r652/sources/sshx-r649-coherent-order-and-depth805.Rmx069aY/pell-c53-positive/inputs/prior/R647-positive.md: OK
+inputs/c56-positive/inputs/r652/sources/sshx-r649-coherent-order-and-depth805.Rmx069aY/pell-c53-positive/inputs/prior/bank19.json: OK
+inputs/c56-positive/inputs/r652/sources/sshx-r649-coherent-order-and-depth805.Rmx069aY/pell-c53-positive/inputs/r648-positive/PROOF.md: OK
+inputs/c56-positive/inputs/r652/sources/sshx-r649-coherent-order-and-depth805.Rmx069aY/pell-c53-positive/phase52.py: OK
+inputs/c56-positive/inputs/r652/sources/sshx-r650-depth807-and-native.wKR4n6kA/c54-positive/PROOF.md: OK
+inputs/c56-positive/inputs/r652/sources/sshx-r650-depth807-and-native.wKR4n6kA/c54-positive/coefficients.json: OK
+inputs/c56-positive/inputs/r652/sources/sshx-r650-depth807-and-native.wKR4n6kA/c54-uniform/PROOF.md: OK
+inputs/c56-positive/inputs/r652/sources/sshx-r650-depth807-and-native.wKR4n6kA/c54-uniform/coefficients.json: OK
+inputs/c56-positive/inputs/r653/PROOF.md: OK
+inputs/c56-positive/inputs/r653/brief.md: OK
+inputs/c56-positive/inputs/r653/exact-c56.json: OK
+inputs/c56-positive/inputs/r653/result.ready.json: OK
+inputs/c56-positive/inputs/r653/verify_c56.py: OK
+inputs/c56-positive/select_c56.py: OK
+inputs/c56-positive/verify_c56_positive.py: OK
+inputs/c56-uniform/PROOF.md: OK
+inputs/c56-uniform/brief.md: OK
+inputs/c56-uniform/certificate.json: OK
+inputs/c56-uniform/certificate.replay.json: OK
+inputs/c56-uniform/evidence.sha256: OK
+inputs/c56-uniform/exact-ranking.json: OK
+inputs/c56-uniform/inputs/candidate/PROOF.md: OK
+inputs/c56-uniform/inputs/candidate/brief.md: OK
+inputs/c56-uniform/inputs/candidate/exact-c56.json: OK
+inputs/c56-uniform/inputs/candidate/result.ready.json: OK
+inputs/c56-uniform/inputs/candidate/verify_c56.py: OK
+inputs/c56-uniform/inputs/exact_c46.py: OK
+inputs/c56-uniform/inputs/interval.py: OK
+inputs/c56-uniform/inputs/pinned.lean: OK
+inputs/c56-uniform/native_gates.py: OK
+inputs/c56-uniform/ranking.py: OK
+inputs/c56-uniform/result.ready.json: OK
+inputs/c56-uniform/verify.py: OK
++ python3 -B rank_audit.py
++ cmp - ranking.json
++ printf '%s\n' 'Degree-57 ranking matched byte for byte.'
+Degree-57 ranking matched byte for byte.
++ cd /tmp/ch39-8453-evidence/sshx-r656-forward-models.3kzpVUKf/c57-positive
++ sha256sum --check --strict evidence.sha256
+./PROOF.md: OK
+./brief.md: OK
+./certificate.json: OK
+./inputs/c57-ranking/PROOF.md: OK
+./inputs/c57-ranking/brief.md: OK
+./inputs/c57-ranking/certificate.json: OK
+./inputs/c57-ranking/evidence.sha256: OK
+./inputs/c57-ranking/inputs/c55-unit-trace/derive_c55.py: OK
+./inputs/c57-ranking/inputs/c55-unit-trace/r623_audit.py: OK
+./inputs/c57-ranking/inputs/c55-unit-trace/u1_chart.py: OK
+./inputs/c57-ranking/inputs/c56-positive/PROOF.md: OK
+./inputs/c57-ranking/inputs/c56-positive/certificate.json: OK
+./inputs/c57-ranking/inputs/c56-positive/inputs/r652/PROOF.md: OK
+./inputs/c57-ranking/inputs/c56-positive/inputs/r652/brief.md: OK
+./inputs/c57-ranking/inputs/c56-positive/inputs/r652/derive_c55.py: OK
+./inputs/c57-ranking/inputs/c56-positive/inputs/r652/replay_evidence.py: OK
+./inputs/c57-ranking/inputs/c56-positive/inputs/r652/runner-result.ready.json: OK
+./inputs/c57-ranking/inputs/c56-positive/inputs/r652/sources/sshx-r649-coherent-order-and-depth805.Rmx069aY/pell-c53-positive/inputs/model/bounds.py: OK
+./inputs/c57-ranking/inputs/c56-positive/inputs/r652/sources/sshx-r649-coherent-order-and-depth805.Rmx069aY/pell-c53-positive/inputs/model/inputs/interval.py: OK
+./inputs/c57-ranking/inputs/c56-positive/inputs/r652/sources/sshx-r649-coherent-order-and-depth805.Rmx069aY/pell-c53-positive/inputs/model/pinned.lean: OK
+./inputs/c57-ranking/inputs/c56-positive/inputs/r652/sources/sshx-r649-coherent-order-and-depth805.Rmx069aY/pell-c53-positive/inputs/model/r623_audit.py: OK
+./inputs/c57-ranking/inputs/c56-positive/inputs/r652/sources/sshx-r649-coherent-order-and-depth805.Rmx069aY/pell-c53-positive/inputs/model/u1_chart.py: OK
+./inputs/c57-ranking/inputs/c56-positive/inputs/r652/sources/sshx-r649-coherent-order-and-depth805.Rmx069aY/pell-c53-positive/inputs/prior/R612-brackets.md: OK
+./inputs/c57-ranking/inputs/c56-positive/inputs/r652/sources/sshx-r649-coherent-order-and-depth805.Rmx069aY/pell-c53-positive/inputs/prior/R647-positive.md: OK
+./inputs/c57-ranking/inputs/c56-positive/inputs/r652/sources/sshx-r649-coherent-order-and-depth805.Rmx069aY/pell-c53-positive/inputs/prior/bank19.json: OK
+./inputs/c57-ranking/inputs/c56-positive/inputs/r652/sources/sshx-r649-coherent-order-and-depth805.Rmx069aY/pell-c53-positive/inputs/r648-positive/PROOF.md: OK
+./inputs/c57-ranking/inputs/c56-positive/inputs/r652/sources/sshx-r649-coherent-order-and-depth805.Rmx069aY/pell-c53-positive/phase52.py: OK
+./inputs/c57-ranking/inputs/c56-positive/inputs/r652/sources/sshx-r650-depth807-and-native.wKR4n6kA/c54-positive/PROOF.md: OK
+./inputs/c57-ranking/inputs/c56-positive/inputs/r652/sources/sshx-r650-depth807-and-native.wKR4n6kA/c54-positive/coefficients.json: OK
+./inputs/c57-ranking/inputs/c56-positive/inputs/r652/sources/sshx-r650-depth807-and-native.wKR4n6kA/c54-uniform/PROOF.md: OK
+./inputs/c57-ranking/inputs/c56-positive/inputs/r652/sources/sshx-r650-depth807-and-native.wKR4n6kA/c54-uniform/coefficients.json: OK
+./inputs/c57-ranking/inputs/c56-positive/inputs/r653/PROOF.md: OK
+./inputs/c57-ranking/inputs/c56-positive/inputs/r653/brief.md: OK
+./inputs/c57-ranking/inputs/c56-positive/inputs/r653/exact-c56.json: OK
+./inputs/c57-ranking/inputs/c56-positive/inputs/r653/result.ready.json: OK
+./inputs/c57-ranking/inputs/c56-positive/inputs/r653/verify_c56.py: OK
+./inputs/c57-ranking/inputs/c56-positive/select_c56.py: OK
+./inputs/c57-ranking/inputs/c56-positive/verify_c56_positive.py: OK
+./inputs/c57-ranking/inputs/c56-uniform/PROOF.md: OK
+./inputs/c57-ranking/inputs/c56-uniform/brief.md: OK
+./inputs/c57-ranking/inputs/c56-uniform/certificate.json: OK
+./inputs/c57-ranking/inputs/c56-uniform/certificate.replay.json: OK
+./inputs/c57-ranking/inputs/c56-uniform/evidence.sha256: OK
+./inputs/c57-ranking/inputs/c56-uniform/exact-ranking.json: OK
+./inputs/c57-ranking/inputs/c56-uniform/inputs/candidate/PROOF.md: OK
+./inputs/c57-ranking/inputs/c56-uniform/inputs/candidate/brief.md: OK
+./inputs/c57-ranking/inputs/c56-uniform/inputs/candidate/exact-c56.json: OK
+./inputs/c57-ranking/inputs/c56-uniform/inputs/candidate/result.ready.json: OK
+./inputs/c57-ranking/inputs/c56-uniform/inputs/candidate/verify_c56.py: OK
+./inputs/c57-ranking/inputs/c56-uniform/inputs/exact_c46.py: OK
+./inputs/c57-ranking/inputs/c56-uniform/inputs/interval.py: OK
+./inputs/c57-ranking/inputs/c56-uniform/inputs/pinned.lean: OK
+./inputs/c57-ranking/inputs/c56-uniform/native_gates.py: OK
+./inputs/c57-ranking/inputs/c56-uniform/ranking.py: OK
+./inputs/c57-ranking/inputs/c56-uniform/result.ready.json: OK
+./inputs/c57-ranking/inputs/c56-uniform/verify.py: OK
+./inputs/c57-ranking/replay_c57.py: OK
+./inputs/c57-ranking/result.ready.json: OK
+./inputs/c57-ranking/unit_trace.py: OK
+./result.ready.json: OK
+./select_c57.py: OK
+./verify_c57_positive.py: OK
++ sha256sum /tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/brief.md /tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/PROOF.md /tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/derive_c58.py /tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/c58-certificate.json /tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/c58-verification.txt /tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/input-verification.txt
+9e5b1ab5c70d178510ff9de1d0535481195292d395c395a9caacb0d05f89650d  /tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/brief.md
+5fb905e0828c93e2ebeebf62e0aa90c1712eaf51c53a813cd0b22653b1a0cd05  /tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/PROOF.md
+7357f7f63d0e268dc4ca78a11ce1c76d54e0efd25a2e9282f5dfb632de4b2d07  /tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/derive_c58.py
+e12f94e2674490dd7894ad90bda969d6ad101f6b58e49d724672cce63649a48a  /tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/c58-certificate.json
+b88618a15c8452d5fb06885b61d227584d54b9fffb9c2c4cbcab341b93fe8cb6  /tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/c58-verification.txt
+b5271382e0a141b3cca2dcd8ad2ccc430a000a9d1d3146a3e27726fd8df2d2bc  /tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/input-verification.txt
