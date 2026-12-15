@@ -178,3 +178,12 @@ construction apply in the fixed Pell model at sufficiently small positive
 real defect. The upper words have length \(O(\eta^{-1})\) with a phase
 miss of \(O(\eta^9)\) across the count and reserve switches.
 [Lower and upper proofs, native attachment and replay](seventeenth-order/README.md)
+
+## Eighteenth-order deficit near full retention
+
+For both losses, the finite-word infimum is
+\(P_{17}(\eta)+(415450938806449365/4503599627370496)\eta^{18}+O(\eta^{19})\).
+R605 verifies the uniform lower estimate and the resized native interior
+bank. The upper words have positive readout, length \(O(\eta^{-1})\),
+and one-sided phase miss \(O(\eta^{19/2})\) at sufficiently small real defect.
+[Lower and upper proofs, native attachments and replay](eighteenth-order/README.md)
