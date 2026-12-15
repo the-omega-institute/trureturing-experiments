@@ -1,0 +1,29 @@
+{
+  "real_commutant": "R + H",
+  "real_commutant_dimension": 5,
+  "central_support_ranks": [
+    4,
+    4
+  ],
+  "whole_trace_weights": [
+    "1/2",
+    "1/2"
+  ],
+  "mother_gram_rank": 5,
+  "mother_antipode_pairing": 0,
+  "symmetric_product_rank": 30,
+  "skew_product_rank": 6,
+  "global_symmetric_rank": 36,
+  "missing_observable_expectations": [
+    "1/2",
+    "-1/2"
+  ],
+  "pauli_intertwiner_complex_dimensions": [
+    1,
+    1
+  ],
+  "pauli_antiunitary_square_signs": [
+    1,
+    -1
+  ]
+}
