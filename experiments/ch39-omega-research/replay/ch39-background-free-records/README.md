@@ -4,7 +4,7 @@ The carrier is three two-level cells, \(\mathbb C^2\otimes\mathbb C^2\otimes\mat
 
 Notation. \(S_{ij}\) swaps cells \(i\) and \(j\). \(P=(S_{12}+S_{23}+S_{31})/3\) projects onto spin \(3/2\), and \(Q=I-P\). Put \(X_{ij}=S_{ij}-P\), \(K=X_{12}X_{23}-X_{23}X_{12}\), \(\chi=2iK\) and \(D=X_{23}-X_{31}\). For a state \(\rho\), put \(m_{ij}=\operatorname{Tr}(S_{ij}\rho)\), \(s=(m_{12}+m_{23}+m_{31})/3\), \(d_{ij}=m_{ij}-s\) and \(\chi=\operatorname{Tr}(\chi\rho)\). The pair record \((i,j)\) uses the projectors \((I\pm S_{ij})/2\).
 
-Five standard-library programs check these results exactly. `verify.py` works over the Gaussian rationals. `finite_gates.py` works over \(\mathbb Q(i,\sqrt3)\). `four_cells.py` works over the rationals. `hurwitz_gates.py` works over \(\mathbb Q(i,\sqrt2)\). `chirality_copy.py` works over the rationals. None uses floating point.
+Six standard-library programs check these results exactly. `verify.py` works over the Gaussian rationals. `finite_gates.py` works over \(\mathbb Q(i,\sqrt3)\). `four_cells.py` works over the rationals. `hurwitz_gates.py` works over \(\mathbb Q(i,\sqrt2)\). `chirality_copy.py` works over the rationals. `hurwitz_words.py` works over \(\mathbb Z[\sqrt{-2}][1/3]\). None uses floating point.
 
 ## What `verify.py` checks
 
@@ -162,6 +162,30 @@ For the 24 Hurwitz gates, in the frame of `hurwitz_gates.py`, the program lists 
 
 **Complex gates that commute with \(S_{12}\).** Such a background-free gate acts on six blocks. It multiplies each of four blocks by a phase: total spin 2 (rank 5), \((-,+)\) (rank 3), \((-,-)\) (rank 1), and both pairs triplet with total spin 0 (rank 1). On the two spin-1 copies \(E_1\) and \(E_2\) (rank 3 each) it acts by a \(2\times2\) unitary. That gives 8 real parameters, the 8 dimensions found above. The program checks that the six projections sum to \(I\), have ranks 5, 3, 1, 1, 3 and 3, and commute with \(S_{12}\). So, without the real condition, the channel such a gate induces on cells \((1,2)\) equals the channel of a real copying gate \(W_\theta\) followed by a partial exchange of the pair itself: the triplet of \((1,2)\) gets a relative phase \(e^{i\varphi}\). The written statistics are the same. The program checks one Gaussian rational example exactly on all 16 Pauli products. It uses \(\cos\theta=1/3\), phase \((3+4i)/5\) on the \(E_1\) block, phase \((5+12i)/13\) on the \((-,-)\) block and phase \((-7+24i)/25\) on the spin-0 part of \((+,+)\), which does not affect the result. The relative phase is \(63/65-16i/65\). The JSON records \(\cos\theta\) and the relative phase.
 
+## What `hurwitz_words.py` checks
+
+This program asks one question. Take finite products of the 24 Hurwitz gates on the four triples of cells (any three of the four). Can such a product copy the record of pair \((1,2)\) completely onto pair \((3,4)\), that is, with write probability \(w=1\)? Pair \((3,4)\) starts in the singlet, as in `four_cells.py`. The program prints one JSON object with an `ok` flag for each check. Every value below appears in `hurwitz_words.expected.json`. The results are hand derivations with exact checks in \(\mathbb Z[\sqrt{-2}][1/3]\). There is no Lean declaration for them.
+
+**The answer is no.** On the four-dimensional basis with exactly one cell down, every Hurwitz gate has entries \((m+n\sqrt{-2})/3\) with integers \(m,n\). Modulo \(\sqrt{-2}\), each gate reduces to the identity or to a cyclic relabelling of its triple. So every product reduces to an even relabelling of the four cells. From this, a product of \(L\) gates has \(w\ne1\) and \(1-w\ge1/(4\cdot9^L)\). If the product commutes with \(S_{12}\), then \(1-w\ge9^{-L}\), and the reduced numerator of \(w\) is divisible by 8. One gate reaches equality: \(g(-1)=2P-1\) gives \(w=8/9\).
+
+**What the program checks.** It has 17 checks.
+
+- The four triples give \(4\times24\) gates, with 92 distinct gates other than the identity.
+- Every gate has entries of the form \((m+n\sqrt{-2})/3\) and is unitary.
+- The gates multiply like quaternions. The cyclic relabelling of a triple is a Hurwitz gate. Swapping cells 1 and 2 keeps the set of gates. The gate \(x=-1\) equals \(2P-1\).
+- Modulo \(\sqrt{-2}\), on each triple, 8 gates reduce to the identity, 8 to the cyclic relabelling and 8 to its inverse.
+- All 4560 distinct products of at most two gates reduce to even relabellings. For each of them \(w<1\) and \(4(1-w)\cdot81\) is a positive integer. The largest \(w\) among them is \(25/27\). These products need not commute with \(S_{12}\).
+- The products of at most four gates that commute with \(S_{12}\): one gate gives only \(w=8/9\); two gates give \(0\), \(32/81\) and \(8/9\). For up to four gates there are 170 distinct such gates. For each, \(1-w\ge9^{-4}\), its denominator is a power of 3, and the numerator of \(w\) is divisible by 8. Their write probabilities are:
+
+| \(w\) | 0 | 32/243 | 64/243 | 200/729 | 32/81 | 1048/2187 | 1496/2187 | 8/9 | 6272/6561 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Gates | 10 | 24 | 24 | 12 | 24 | 16 | 16 | 40 | 4 |
+
+- Two explicit products: four gates give \(w=6272/6561\), and five gates give \(w=6536/6561\), so \(1-w=25/6561\).
+- A complete copying gate with entries in \(\mathbb Q(\sqrt{-2})\) exists: \(I-E_1-E_2+\sqrt{-2}\,(T+T^*)\). On this basis its entries have denominator 4. So what blocks the Hurwitz gates is integrality at 2, not the number field.
+
+**Relation to `hurwitz_gates.py`.** The gate formula is the frame of `hurwitz_gates.py` with \(-i\,s_k\) written out, using \(\sqrt{-2}=i\sqrt2\). The program re-checks three facts from there: quaternion multiplication, that the cyclic relabelling is a Hurwitz gate, and that the gate set is unchanged when cells 1 and 2 are swapped.
+
 ## Scope
 
 These results are consequences of standard quantum mechanics on this structure. They give no number that separates the model from the standard theory.
@@ -175,6 +199,8 @@ Why the third cell's state does not enter the diagonal correlations is also a wr
 The four-cell results are hand derivations with exact rational checks. `four_cells.py` checks them at four values of \(\cos\theta\) and, for the joint statistics, four input states. There is no Lean declaration for them.
 
 In `chirality_copy.py`, the step from the block check to "no gate with real rational entries copies completely" is a hand argument. The program checks the block for all 24 relabellings and the copy probabilities of the listed example gates. The general statement about complex gates that commute with \(S_{12}\) is a hand argument from the block decomposition. The program checks the decomposition itself and one example.
+
+In `hurwitz_words.py`, the bounds for a general number \(L\) of gates are a hand argument from integrality and reduction modulo \(\sqrt{-2}\). The program checks products of at most two gates, products of at most four gates that commute with \(S_{12}\), and two explicit products. A floating-point search found no value above \(6536/6561\) among products of at most six gates. That search is not in this program and is not checked exactly. Restricting the gates to the Hurwitz gates is an assumption, not a result.
 
 `hurwitz_gates.py` is a conditional calculation: it restricts the gates to the 24 Hurwitz gates. When \(x\) runs over all rational unit quaternions, \(\lambda\) is still rational, but its values are dense and there is no such finite table.
 
@@ -212,6 +238,12 @@ cmp hurwitz_gates.expected.json "$run_dir/hurwitz-gates.json"
 run_dir=$(mktemp -d)
 python3 -B chirality_copy.py > "$run_dir/chirality-copy.json"
 cmp chirality_copy.expected.json "$run_dir/chirality-copy.json"
+~~~
+
+~~~sh
+run_dir=$(mktemp -d)
+python3 -B hurwitz_words.py > "$run_dir/hurwitz-words.json"
+cmp hurwitz_words.expected.json "$run_dir/hurwitz-words.json"
 ~~~
 
 [Chapter 39 background-free records](https://github.com/the-omega-institute/trureturing-books/issues/10592)
