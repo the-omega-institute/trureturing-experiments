@@ -26,6 +26,12 @@ Claim (hand derivation): 3^L_D 9^L_H A is a nonzero element of Z[sqrt(-2)], so
  3. witness.m3_L3: the word "Hurwitz gate on (4, 6, 8) with x = (1/2, 1/2, -1/2, 1/2), then
     g(-1) on (1, 2, 3) and on (1, 2, 8)" gives A = 1/81, computed in the full 2^8-dim
     computational basis by separate code, which also checks that each gate is unitary.
+ 4. witness.m3_L6_to_8: three words for m = 3 with L = 6, 7, 8 (L_D = 2, L_H = L - 2), found
+    by a search outside this program.  The program only checks them: every x is a Hurwitz
+    unit, every gate acts on three distinct cells and equals one of the gates of the
+    exhaustive search, and A = 9^-(L-1) exactly, both by direct_A and in the full 2^8-dim
+    basis.  So the bound 9^-(L-1) is attained for L <= 5 (exhaustive) and for L = 6, 7, 8
+    (these witnesses).  Whether it is attained for every L is not proved.
 
 Meet in the middle.  A word is split into a left part of a gates and a right part of b
 gates ending in a D gate (a word ending in a register gate has the same A as the word
@@ -715,6 +721,50 @@ A = (a[0] / 8, a[1] / 8)                                             # (-1)^2 = 
 ok &= A == (Fr(1, 81), 0)
 check("witness.m3_L3", ok, {"word": [[k, list(c), xstr(x)] for k, c, x in word], "A": str(A[0]),
                             "gates_unitary_on_2^8_states": True})
+
+# ---------- part 4: witness words for L = 6, 7, 8 (m = 3) ----------
+# The words come from a search outside this program; it only checks them.
+WITNESSES = {
+    6: ([((3, 7, 5), (half, half, half, -half)), ((3, 8, 7), (half, -half, -half, -half)),
+         ((3, 5, 6), (-half, half, -half, half)), ((4, 5, 6), (half, -half, half, half))], (3, 4)),
+    7: ([((4, 6, 7), (-half, half, half, -half)), ((3, 8, 6), (-half, -half, half, -half)),
+         ((4, 7, 6), (0, 0, 0, 1)), ((6, 7, 8), (half, -half, -half, -half)),
+         ((3, 6, 7), (half, -half, -half, -half))], (3, 5)),
+    8: ([((3, 6, 8), (half, -half, -half, -half)), ((4, 5, 8), (half, -half, -half, -half)),
+         ((4, 6, 5), (0, 0, 0, 1)), ((3, 5, 6), (half, half, -half, -half)),
+         ((3, 7, 8), (-1, 0, 0, 0)), ((3, 6, 7), (half, half, half, -half))], (3, 4)),
+}
+
+
+def operator(c, x):
+    """the action of 3 g(x) on cells c on the 56 basis states of S3"""
+    return [tuple(sp.apply(sp.gate(*c, x), [(1, 0) if j == i else (0, 0) for j in range(sp.N)]))
+            for i in range(sp.N)]
+
+
+alphabet = {}
+for k, c, x in S3.gates:
+    alphabet.setdefault(k + repr(operator(c, x)), (k, c, x))
+witnesses = {}
+ok = True
+for L, (hs, ds) in WITNESSES.items():
+    gates = [("H", c, tuple(Fr(t) for t in x)) for c, x in hs] + [("D", (1, 2, a), MINUS) for a in ds]
+    for k, c, x in gates:
+        ok &= x in HURWITZ and len(set(c)) == 3 and all(3 <= t <= 8 for t in c) == (k == "H")
+        ok &= k + repr(operator(c, x)) in alphabet       # the gate is one of the searched gates
+    ok &= len(gates) == L and gates[-1][0] == "D"
+    A = direct_A(3, gates, list(range(L)))
+    ok &= A == (1, 0, 9 ** (L - 1))
+    u, w = dict(psi), dict(psi)                          # again in the full 2^8-dim basis
+    for kind, cells, x in gates:
+        u = fb_gate(u, cells, x)
+        if kind == "H":
+            w = fb_gate(w, cells, x)
+    a = fb_inner(w, u)
+    ok &= (a[0] / 8, a[1] / 8) == (Fr(1, 9 ** (L - 1)), 0)   # (-1)^2 = 1
+    witnesses[str(L)] = {"word": [[k, list(c), xstr(x)] for k, c, x in gates],
+                         "L_D": len(ds), "L_H": len(hs), "A": "%d/%d" % (A[0], A[2])}
+check("witness.m3_L6_to_8", ok, witnesses)
 
 print(json.dumps({"ok": not FAILED, "failed": FAILED, "checks": RESULT}, indent=1, sort_keys=True))
 sys.exit(1 if FAILED else 0)
