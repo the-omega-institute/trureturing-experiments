@@ -411,14 +411,20 @@ def bfs(S, depth, kind, use_sym=False):
         w1 = prev.flat[:, 2 * nu + nw:].reshape(K, dw, cw)
         keys, nDs, par, gat, syms = [], [], [], [], []
         lim = max(10000, int(1.2e9 // (8 * (prev.flat.shape[1] + 1))))
+        mu = max(int(np.abs(u0).max()), int(np.abs(u1).max()))
+        mw = max(int(np.abs(w0).max()), int(np.abs(w1).max()))
         for gi in range(ng):
             A0, A1, B0, B1 = S.Gu0[gi], S.Gu1[gi], S.Gw0[gi], S.Gw1[gi]
+            # before the products: every entry of a, b, c, d is at most (row sum of |G0| + 2 row sum of |G1|)
+            # times the largest input entry, so int64 cannot overflow
+            ru = int((np.abs(A0).sum(1) + 2 * np.abs(A1).sum(1)).max())
+            rw = int((np.abs(B0).sum(1) + 2 * np.abs(B1).sum(1)).max())
+            assert ru * mu < 2 ** 62 and rw * mw < 2 ** 62
             a = np.einsum("ij,kjc->kic", A0, u0) - 2 * np.einsum("ij,kjc->kic", A1, u1)
             b = np.einsum("ij,kjc->kic", A0, u1) + np.einsum("ij,kjc->kic", A1, u0)
             c = np.einsum("ij,kjc->kic", B0, w0) - 2 * np.einsum("ij,kjc->kic", B1, w1)
             d = np.einsum("ij,kjc->kic", B0, w1) + np.einsum("ij,kjc->kic", B1, w0)
             f = np.concatenate([a.reshape(K, -1), b.reshape(K, -1), c.reshape(K, -1), d.reshape(K, -1)], axis=1)
-            assert np.abs(f).max() < 2 ** 60
             if use_sym:
                 f, sy = canon_sym(S, f, cu, cw)
             else:

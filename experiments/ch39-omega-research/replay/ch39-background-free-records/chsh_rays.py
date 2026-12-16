@@ -22,6 +22,12 @@ Z[i]; away from it a float with a margin of 1e-9 decides.
     M = 1..30, any geometry.  The maximum is 14/5 for 5 <= M < 29 and 82/29 from M = 29.
     reading_a.arbitrary_rationals: if the correlations may be any rationals with
     denominator <= M (sines irrational), the maximum at M = 7 is already above 14/5.
+    reading_a.arbitrary_rationals_ladder: the exact maximum for such correlations, M = 3..17,
+    by an exhaustive search over all rationals in [-1, 1] with reduced denominator <= M
+    (no restriction on their range).  Angle sums are compared with floats when they differ
+    by more than 1e-9, otherwise by the exact sign of the sine of the difference in
+    Q(sqrt(1 - E_j^2)).  Maxima: 8/3, 11/4, 14/5 (M = 5, 6), 197/70 (7..9), 7099/2520 (10),
+    311/110 (11..15), 61751/21840 (16, 17).
  4. reading_b.ladder: each relative ray has height max(m, n) <= M, M = 1..45, any geometry.
     The maximum is 14/5 for M = 3..6, 82/29 for 7..16, 478/169 for 17..40 and 2786/985 for
     41..45.  Each maximum is attained by a coplanar configuration, which the program also
@@ -275,6 +281,134 @@ c3 = 4 * c ** 3 - 3 * c
 ok = c3 <= Fr(-2, 3) and 3 * c - Fr(-2, 3) > Fr(14, 5)
 check("reading_a.arbitrary_rationals", ok,
       {"correlations": ["5/7", "5/7", "5/7", "-2/3"], "cos_of_three_angles": str(c3), "S": str(3 * c - Fr(-2, 3))})
+
+def sgn(x):
+    return (x > 0) - (x < 0)
+
+
+# ---------- part 3b: reading A with any rational correlations of denominator <= M ----------
+# Exact signs in Q(s_1, ..., s_4) with s_j = sqrt(1 - E_j^2): an element is a dict from a
+# frozenset of indices to a rational coefficient of prod_{j in set} s_j.
+
+def f_mul(x, y, r):
+    out = {}
+    for a, ca in x.items():
+        for b, cb in y.items():
+            k = a ^ b
+            c = ca * cb
+            for j in a & b:
+                c *= r[j]
+            if c:
+                out[k] = out.get(k, 0) + c
+    return {k: v for k, v in out.items() if v}
+
+
+def f_sign(x, r):
+    x = {k: v for k, v in x.items() if v}
+    if not x:
+        return 0
+    used = set().union(*x)
+    if not used:
+        return sgn(x[frozenset()])
+    v = min(used)
+    A = {k: c for k, c in x.items() if v not in k}
+    B = {k - {v}: c for k, c in x.items() if v in k}
+    sa, sb = f_sign(A, r), f_sign(B, r)
+    if sb == 0:
+        return sa
+    if sa == 0 or sa == sb:
+        return sb
+    AA = f_mul(A, A, r)
+    for k, c in f_mul(B, B, r).items():
+        AA[k] = AA.get(k, 0) - r[v] * c
+    return sa * f_sign(AA, r)
+
+
+def angle_sum_sign(E, signs, even_pi):
+    """exact sign of sum_j signs_j arccos(E_j) - even_pi * pi, even_pi in {0, 2}"""
+    th = [math.acos(float(e)) for e in E]
+    d = sum(s * t for s, t in zip(signs, th)) - even_pi * math.pi
+    if abs(d) > 1e-9:
+        return 1 if d > 0 else -1
+    r = [1 - e * e for e in E]
+    C, S = {frozenset(): Fr(1)}, {}
+    for j, (e, s) in enumerate(zip(E, signs)):
+        if s == 0:
+            continue
+        sj = {frozenset([j]): Fr(s)} if r[j] else {}
+        e = {frozenset(): Fr(e)}
+        C, S = ({k: v for k, v in _add(f_mul(C, e, r), f_mul(S, sj, r), -1).items()},
+                _add(f_mul(S, e, r), f_mul(C, sj, r), 1))
+    return f_sign(S, r)                     # sin of a difference that is near 0
+
+
+def _add(x, y, c):
+    out = dict(x)
+    for k, v in y.items():
+        out[k] = out.get(k, 0) + c * v
+    return {k: v for k, v in out.items() if v}
+
+
+def quad_ok(E):
+    """the stated criterion for the four angles arccos(E_j)"""
+    for i in range(4):
+        sg = [-1] * 4
+        sg[i] = 1
+        if angle_sum_sign(E, sg, 0) > 0:                   # theta_i > sum of the others
+            return False
+        sg = [1] * 4
+        sg[i] = -1
+        if angle_sum_sign(E, sg, 2) > 0:                   # three minus one > 2 pi
+            return False
+    return True
+
+
+def rationals(M):
+    return sorted({Fr(a, d) for d in range(1, M + 1) for a in range(-d, d + 1)})
+
+
+def arbitrary_maximum(M):
+    """largest S = E11 + E12 + E21 - E22 over correlations in rationals(M), all four angles
+    satisfying the criterion.  The criterion is symmetric in the four angles, so E11 <= E12 <= E21
+    (multisets); triples are taken in decreasing order of their sum and the search stops when
+    sum + 1 cannot beat the best (E22 >= -1).  For each triple the program walks E22 upward from
+    the most negative value whose angle is within 1e-9 of the float upper limit, and takes the
+    first one that passes the exact criterion; angles above that limit fail the criterion."""
+    vals = rationals(M)
+    th = {e: math.acos(float(e)) for e in vals}
+    triples = sorted(itertools.combinations_with_replacement(vals, 3), key=lambda t: -sum(t))
+    best = None
+    for t in triples:
+        s3 = sum(t)
+        if best is not None and s3 + 1 <= best[0]:
+            break
+        a, b, c = (th[e] for e in t)
+        upper = min(a + b + c, 2 * math.pi - a - b + c, 2 * math.pi - a - c + b, 2 * math.pi - b - c + a, math.pi)
+        for e4 in vals:
+            if th[e4] > upper + 1e-9:
+                continue
+            S = s3 - e4
+            if best is not None and S <= best[0]:
+                break
+            if quad_ok(list(t) + [e4]):
+                best = (S, list(t) + [e4])
+                break
+    return best
+
+
+CLAIM_ARB = {3: "8/3", 4: "11/4", 5: "14/5", 6: "14/5", 7: "197/70", 8: "197/70", 9: "197/70", 10: "7099/2520",
+             11: "311/110", 12: "311/110", 13: "311/110", 14: "311/110", 15: "311/110", 16: "61751/21840",
+             17: "61751/21840"}
+ok = True
+steps = []
+prev = None
+for M in range(3, 18):
+    S, E = arbitrary_maximum(M)
+    ok &= str(S) == CLAIM_ARB[M]
+    if S != prev:
+        steps.append({"M": M, "S_max": str(S), "E11_E12_E21_E22": [str(e) for e in E]})
+        prev = S
+check("reading_a.arbitrary_rationals_ladder", ok, {"M_range": [3, 17], "steps": steps})
 
 # ---------- part 4: reading B, relative rays of height <= M ----------
 sets = [(M, rays_upto(M)) for M in range(1, 46)]

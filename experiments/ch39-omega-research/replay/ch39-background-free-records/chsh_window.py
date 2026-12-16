@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The CHSH ceiling in any three-dimensional geometry when every pair has a relative ray of bounded height.
 
-Setting of chsh_rays.py, reading 乙: each of the four jointly measured pairs has a relative
+Setting of chsh_rays.py, reading B: each of the four jointly measured pairs has a relative
 ray [m:n] (coprime, m >= 1, n >= 0) of height max(m, n) <= M, and the angle of the pair is
 theta = 2 arg(m + i n).  Claim: for H_k <= M < H_(k+1), k >= 2, the largest S is
 

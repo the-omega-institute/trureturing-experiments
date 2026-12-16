@@ -7,9 +7,15 @@ singlet, with the probability normalisation in which the local bound is 1,
     I_n = 1 - margin/2,   margin = (1 - cos theta_L) - sum_i (1 - cos theta_i),
 
 where theta_i are the angles of the chain pairs and theta_L the angle of the closing pair.
-The chain can be bent in three dimensions to give any closing angle up to the sum of the
-chain angles, so the configuration exists when theta_L <= sum_i theta_i (hand result, used
-as stated).  A chain step may also have angle 0; such steps cost nothing and are not counted,
+A configuration needs theta_L <= sum_i theta_i (triangle inequality).  The search uses only
+this necessary condition, so its optimum is a lower bound on I.  For every reported optimal
+chain the program then shows that the chain is realisable, so the bound is attained: it
+propagates the interval of distances reachable from the start, using the spherical triangle
+fact that d(x, y) = d and d(y, z) = t allow every d(x, z) in [|d - t|, min(d + t, 2pi - d - t)].
+That fact is cited, not checked; the program only checks the inequalities.  It also reports
+the polygon test (each side at most the sum of the others, perimeter at most 2 pi), which is
+sufficient but fails for optimal chains closed by [0:1], whose perimeter exceeds 2 pi.
+A chain step may also have angle 0; such steps cost nothing and are not counted,
 so there are at most K = 2n - 1 chain steps.
 
 The reading: every jointly measured pair has a relative ray [m:n] (coprime, m >= 0, n >= 1)
@@ -151,6 +157,56 @@ def min_chain(G, L, K, cap):
     return best[0], best[1]
 
 
+def half_cmp(rays_a, rays_b, extra):
+    """exact sign of (sum of the half-angles of rays_a) - (sum over rays_b) - extra * pi/2;
+    a float decides when the difference exceeds EPS, otherwise the sign of
+    Im(prod_a * conj(prod_b) * (-i)^extra), whose argument is then near 0"""
+    s = sum(math.atan2(n, m) for m, n in rays_a) - sum(math.atan2(n, m) for m, n in rays_b) - extra * math.pi / 2
+    if abs(s) > EPS:
+        return 1 if s > 0 else -1
+    P = (1, 0)
+    for g in rays_a:
+        P = gmul(P, g)
+    for m, n in rays_b:
+        P = gmul(P, (m, -n))
+    for _ in range(extra):
+        P = gmul(P, (0, -1))
+    assert P[0] > 0
+    return (P[1] > 0) - (P[1] < 0)
+
+
+def realisable(G, chosen, L):
+    """Can a chain with the steps `chosen` (taken in increasing order) end at distance theta_L?
+    Spherical triangle fact (cited, not checked): if d(x, y) = d and d(y, z) = t, then d(x, z)
+    takes every value in [|d - t|, min(d + t, 2 pi - d - t)].  So the distances reachable from
+    the start after each step form an interval [lo, hi], with lo' = 0 if lo <= t <= hi, else
+    min(|lo - t|, |hi - t|), and hi' = pi if lo <= pi - t <= hi, else hi + t (here pi - t > hi).
+    Until hi reaches pi it is the exact prefix sum, and the test pi - t <= hi is decided exactly;
+    the program asserts that the remaining float tests are far from equality.
+    Also returned: the polygon test (each side at most the sum of the others, perimeter at most
+    2 pi), a sufficient condition that does not hold for every optimal chain."""
+    steps = sorted(chosen, key=lambda i: G.half[i])
+    lo = hi = 0.0
+    prefix = []
+    capped = False
+    for i in steps:
+        t = 2 * G.half[i]
+        lo = 0.0 if lo <= t <= hi else min(abs(lo - t), abs(hi - t))
+        if not capped:
+            assert math.pi - t - lo > EPS
+            if half_cmp(prefix + [G.rays[i]], [], 1) >= 0:
+                capped = True
+            else:
+                hi += t
+        prefix.append(G.rays[i])
+    assert 2 * G.half[L] - lo > EPS
+    reach = capped or half_cmp(prefix, [G.rays[L]], 0) >= 0
+    sides = prefix + [G.rays[L]]
+    polygon = all(half_cmp(sides[:j] + sides[j + 1:], [sides[j]], 0) >= 0 for j in range(len(sides)))
+    polygon = polygon and half_cmp(sides, [], 2) <= 0
+    return reach, polygon
+
+
 def floor(M, K):
     G = Grid(M)
     order = sorted(range(len(G.rays)), key=lambda L: -(G.costf[L] - G.kappa * 2 * G.half[L]))
@@ -174,10 +230,12 @@ def floor(M, K):
     assert sum(G.half[i] for i in chosen) < math.pi - 1e-6
     m, n = G.rays[L]
     ok = P[1] * m - P[0] * n >= 0 and margin == G.cost[L] - sum((G.cost[i] for i in chosen), Fr(0))
+    reach, polygon = realisable(G, chosen, L)
+    ok = ok and reach
     steps = {}
     for i in chosen:
         steps[G.rays[i]] = steps.get(G.rays[i], 0) + 1
-    return ok, margin, {
+    return ok, margin, {"realised": reach, "polygon_test": polygon,
         "M": M, "margin": str(margin), "I": str(1 - margin / 2), "I_decimal": "%.6f" % float(1 - margin / 2),
         "closing_ray": list(G.rays[L]), "chain_steps": len(chosen),
         "chain": [[c, list(r)] for r, c in sorted(steps.items(), key=lambda t: (-t[1], t[0]))]}
