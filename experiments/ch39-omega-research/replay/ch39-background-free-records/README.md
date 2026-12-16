@@ -6,7 +6,7 @@ Notation. \(S_{ij}\) swaps cells \(i\) and \(j\). \(P=(S_{12}+S_{23}+S_{31})/3\)
 
 Nine standard-library programs check these results exactly. `verify.py` works over the Gaussian rationals. `finite_gates.py` works over \(\mathbb Q(i,\sqrt3)\). `four_cells.py` works over the rationals. `hurwitz_gates.py` works over \(\mathbb Q(i,\sqrt2)\). `chirality_copy.py` works over the rationals. `hurwitz_words.py` works over \(\mathbb Z[\sqrt{-2}][1/3]\). `ray_gates.py` works over \(\mathbb Z[i,\sqrt2][1/3]\) and the integers. `register_pairs.py` works over \(\mathbb Q(\zeta_8)\) with square roots of odd numbers, and over \(\mathbb Z[\sqrt{-2}]\) with odd denominators. `gap_height.py` works over the integers, \(\mathbb Q(\sqrt{-2})\) and \(\mathbb Z[\sqrt{-2}][\sqrt N]\). None uses floating point in its checks.
 
-Twelve more programs replay later hand derivations on the same carrier. `medium_law.py`, `two_gate_bound.py`, `two_adic.py` and `record_heights.py` use the standard library only and no floating point in their checks. `chsh_rays.py` and `chain_rays.py` also use the standard library only. They compare angle sums with a float when the difference exceeds \(10^{-9}\), and exactly with Gaussian integers otherwise. `gate_count.py`, `chsh_directions.py`, `chain_circle.py`, `chain_vectors.py` and `chain_split4.py` use NumPy. `gate_count.py` uses floats only for sums of integers below \(2^{52}\), which are exact. `chain_vectors.py` works on integers only. `chain_split4.py` finds its optimum in floats and adds a guaranteed lower bound and a 40-digit recomputation. `chsh_window.py` uses mpmath at 80 digits only to list candidate rays, with a widened threshold; all its decisions on the listed rays are exact. `chsh_directions.py` uses floats only to select candidates, and recomputes each kept configuration with exact rationals. `chain_circle.py` is the exception: the value it reports is attained exactly, but its optimality rests on a float search. Each section says whether the program is exhaustive or sampled, and gives its range and run time. Run times were measured on one machine with four cores.
+Thirteen more programs replay later hand derivations on the same carrier. `medium_law.py`, `two_gate_bound.py`, `two_adic.py` and `record_heights.py` use the standard library only and no floating point in their checks. `chain_visibility.py` uses the standard library only; it is exact except for its fit, its \(z\) values and one sampled inequality, which are floats. `chsh_rays.py` and `chain_rays.py` also use the standard library only. They compare angle sums with a float when the difference exceeds \(10^{-9}\), and exactly with Gaussian integers otherwise. `gate_count.py`, `chsh_directions.py`, `chain_circle.py`, `chain_vectors.py` and `chain_split4.py` use NumPy. `gate_count.py` uses floats only for sums of integers below \(2^{52}\), which are exact. `chain_vectors.py` works on integers only. `chain_split4.py` finds its optimum in floats and adds a guaranteed lower bound and a 40-digit recomputation. `chsh_window.py` uses mpmath at 80 digits only to list candidate rays, with a widened threshold; all its decisions on the listed rays are exact. `chsh_directions.py` uses floats only to select candidates, and recomputes each kept configuration with exact rationals. `chain_circle.py` is the exception: the value it reports is attained exactly, but its optimality rests on a float search. Each section says whether the program is exhaustive or sampled, and gives its range and run time. Run times were measured on one machine with four cores.
 
 ## What `verify.py` checks
 
@@ -513,6 +513,84 @@ The guaranteed lower bounds lie below these values by less than \(3\times10^{-11
 
 The program runs in about 80 seconds and uses NumPy and mpmath.
 
+## What `chain_visibility.py` checks
+
+This program compares one published chained Bell experiment with the bounded readings of `chain_rays.py`, `chain_split4.py`, `chain_circle.py` and `chain_vectors.py`, allowing for the reported visibility. The quantity is the one of `chain_rays.py`. With \(n\) settings per side there are \(2n-1\) chain pairs and one closing pair, and
+\[
+I_n=\sum_{\text{chain pairs }i}\frac{1-E_i}2+\frac{1+E_L}2 .
+\]
+On the singlet \(E=\cos\theta\), and the ideal quantum value is \(q_n=n(1-\cos(\pi/2n))\).
+
+**White noise (exact).** If every correlation is multiplied by the same visibility \(V\), as for a Werner state, then for any angles
+\[
+I_n(V)=n(1-V)+V\,I_n(1).
+\]
+The program checks this identity with exact rationals on 200 random choices of \(n\le45\), rational cosines and rational \(V\), with a fixed seed.
+
+**Anisotropic noise (hand argument, sampled).** Let the in-plane correlation matrix have singular values \(v_1\ge v_2\ge0\). After both sides are aligned with its axes, \(E(\alpha,\beta)=v_1\cos\alpha\cos\beta+v_2\sin\alpha\sin\beta=\bar v\cos(\alpha-\beta)+\delta\cos(\alpha+\beta)\), with \(\bar v=(v_1+v_2)/2\) and \(\delta=(v_1-v_2)/2\). So each chain term satisfies \((1-E)/2\ge(1-v_1)/2+\bar v(1-\cos\theta)/2\), the closing term likewise, and
+\[
+I_n\ge n(1-v_1)+\bar v\,I_n(\text{ideal, same relative angles}).
+\]
+This is a hand argument, not a proof by the program. The program samples it in floats with a fixed seed: 20000 random \(n\), \(v_1\ge v_2\ge0\) and setting angles, one in ten with \(v_1=v_2\), where equality holds. It asserts that the smallest margin is at least \(-10^{-12}\). The output gives it as about \(-7\times10^{-15}\), a rounding error of the equality case. Below, white noise is assumed. Under anisotropic noise the bound is \(I_n\ge n(1-v_1)+\bar v g\) instead, and the program does not evaluate it against the data.
+
+**Data (literature, transcribed).** The input is Table III in Appendix C of Christensen, Liang, Brunner, Gisin and Kwiat, "Exploring the limits of quantum nonlocality with entangled photons", *Phys. Rev. X* 5, 041052 (2015), doi:[10.1103/PhysRevX.5.041052](https://doi.org/10.1103/PhysRevX.5.041052). The columns \(n\), \(I_n\) and \(\Delta\delta_n\) for \(n=2,\dots,45\), 44 rows, were transcribed by hand from the PDF into the program. The paper states that "the uncertainty of \(I_n\) is approximately twice as large as the \(\Delta\delta_n\)", so the program takes \(\sigma_n=2\Delta\delta_n\). Section III of the paper reports "an interference visibility of 0.997 ± 0.0005 in all bases". The program does not reproduce these numbers.
+
+**Quantum mechanics plus white noise (floats).** The model is \(I_n=ne+(1-e)q_n\) with \(e=1-V\). Weighted least squares with weights \(1/\sigma_n^2\) gives \(e\) as the mean of \(e_n=(I_n-q_n)/(n-q_n)\) with weights \(((n-q_n)/\sigma_n)^2\). The result is \(e=0.00339\), that is \(V=0.99661\), with formal error \(1.13\times10^{-5}\) and \(\chi^2=37.3\) for 44 points and one parameter. The single-row values \(e_n\) range from 0.00279 at \(n=4\) to 0.00517 at \(n=2\).
+
+**Needed visibility.** Suppose a reading's ideal minimum for \(n\) settings per side is at least \(g\). Under white noise the data then require \(I_n\ge n(1-V)+Vg\), that is
+\[
+1-V\le e_n(g)=\frac{I_n-g}{n-g}.
+\]
+With \(e^*=\min_ne_n(g)\), the needed visibility is \(V_{\min}=1-e^*\). A value above 1 means that some \(I_n\) is below \(g\) itself, so no visibility fits. Against the reported \(V=0.997\pm0.0005\), the program gives the number of standard deviations
+\[
+z=\max_n\frac{0.003-e_n(g)}{\sqrt{0.0005^2+(\sigma_n/(n-g))^2}} .
+\]
+The data are decimals, so \(e_n\) and \(V_{\min}\) are exact rationals when \(g\) is; \(z\) is a float. The \(n\) that gives \(V_{\min}\) and the \(n\) that gives \(z\) are reported separately. The program prints \(V_{\min}\) to five decimals and \(z\) to two, and asserts every printed value.
+
+The values of \(g\) are read from the expected files in this directory. No other program is run.
+- Rays of height at most \(M\): `chain_rays.expected.json`, `chain.ladder_unlimited`, the exact minimum with no step limit. Zero-angle steps cost nothing, so it bounds every \(n\).
+- Edge-sum direction sets: `chain_split4.expected.json`, the `no_limit` entry `I_lower_bound`, the guaranteed lower bound of the float optimum. It bounds every \(n\).
+- Finite projective circle: `chain_circle.expected.json`. The \(K=35\) value is the case \(n=18\), so only the \(n=18\) row is used. The \(K=600\) value bounds \(g_n\) for every \(n\le300\) and is used with the rows \(n=19,\dots,45\). These values are attained exactly, but their optimality rests on a float search.
+- Rational unit vectors in one common frame with denominator at most \(C\): `chain_vectors.expected.json`, `vectors.plane_K35` and `vectors.space_K35`, exact minima for \(K=35\). Only the \(n=18\) row is used.
+
+| reading | \(g\) | \(V_{\min}\) | \(n\) for \(V_{\min}\) | \(z\) | \(n\) for \(z\) |
+| --- | --- | --- | --- | --- | --- |
+| rays, \(M=12\) | \(19/145\) | 1.00027 (above 1) | 18 | 6.50 | 18 |
+| rays, \(M=13\) | \(21/170\) | 0.99985 | 18 | 5.67 | 18 |
+| rays, \(M=14\) | \(3767/33490\) | 0.99929 | 23 | 4.51 | 23 |
+| rays, \(M=15\) | \(12/113\) | 0.99902 | 23 | 3.97 | 23 |
+| rays, \(M=16\) | \(5743/58082\) | 0.99870 | 25 | 3.36 | 25 |
+| rays, \(M=17\) | \(27/290\) | 0.99847 | 25 | 2.90 | 25 |
+| rays, \(M=18\) | \(85411/968890\) | 0.99827 | 25 | 2.51 | 25 |
+| rays, \(M=19\) | \(15/181\) | 0.99806 | 25 | 2.09 | 25 |
+| rays, \(M=20\) | \(10379/130325\) | 0.99794 | 33 | 1.86 | 33 |
+| rays, \(M=21\) | \(6637/88621\) | 0.99779 | 33 | 1.58 | 33 |
+| rays, \(M=22\) | \(7/97\) | 0.99771 | 33 | 1.41 | 33 |
+| rays, \(M=23\) | \(1764/25705\) | 0.99761 | 38 | 1.21 | 38 |
+| rays, \(M=24\) | \(38/577\) | 0.99753 | 38 | 1.06 | 38 |
+| rays, \(M=25\) | \(11423/180601\) | 0.99747 | 38 | 0.92 | 38 |
+| rays, \(M=26\) | \(41/677\) | 0.99739 | 38 | 0.78 | 38 |
+| edge-sum vertices, \(L=3\) | 0.177017 | 1.00301 (above 1) | 15 | 11.63 | 18 |
+| edge-sum faces, \(L=3\) | 0.136105 | 1.00055 (above 1) | 18 | 7.06 | 18 |
+| edge-sum vertices, \(L=4\) | 0.097872 | 0.99866 | 25 | 3.28 | 25 |
+| edge-sum faces, \(L=4\) | 0.069313 | 0.99763 | 33 | 1.24 | 38 |
+| circle, \(M=13\), \(n=18\) | 0.071662 | 0.99696 | 18 | −0.08 | 18 |
+| circle, \(M=14\), \(n=18\) | 0.070713 | 0.99691 | 18 | −0.19 | 18 |
+| circle, \(M=15\), \(n=18\) | 0.070200 | 0.99688 | 18 | −0.25 | 18 |
+| circle, \(M=13\), \(n=19\) to 45 | 0.035269 | 0.99678 | 45 | −0.44 | 45 |
+| circle, \(M=14\), \(n=19\) to 45 | 0.031894 | 0.99670 | 45 | −0.59 | 45 |
+| circle, \(M=15\), \(n=19\) to 45 | 0.028478 | 0.99663 | 45 | −0.74 | 45 |
+| space vectors, \(C=15\), \(n=18\) | \(4649/38025\) | 0.99978 | 18 | 5.52 | 18 |
+| space vectors, \(C=17\), \(n=18\) | \(38846939/328513185\) | 0.99956 | 18 | 5.08 | 18 |
+| space vectors, \(C=19\), \(n=18\) | 0.103071 | 0.99871 | 18 | 3.39 | 18 |
+| space vectors, \(C=21\), \(n=18\) | 0.092210 | 0.99810 | 18 | 2.19 | 18 |
+| plane vectors, \(C=41\), \(n=18\) | 0.106564 | 0.99890 | 18 | 3.78 | 18 |
+| plane vectors, \(C=65\), \(n=18\) | 0.082392 | 0.99756 | 18 | 1.10 | 18 |
+
+The smaller values of \(C\), up to 13 in space and up to 40 in the plane, give \(V_{\min}\) above 1. The output lists every \(C\). A negative \(z\) means that the reported visibility leaves room to spare, so the reading is not constrained by these data.
+
+The conclusions depend on the assumptions. White noise is an assumption about the experiment; the anisotropic bound is a hand argument that the table does not use. The visibility is the one the paper reports, not a fit. The data are transcribed literature values. The readings with \(n=18\) only use one row, because their programs give only \(K=35\). The program runs in about one second, with the standard library only.
+
 ## Scope
 
 These results are consequences of standard quantum mechanics on this structure. They give no number that separates the model from the standard theory.
@@ -539,7 +617,7 @@ In `gap_height.py`, the lower bound for \(L\) gates and the integer identity for
 
 The general formulas for \(\mu\) and \(\nu\) are written derivations. `finite_gates.py` checks them on three rational gates. The common factor \(\lvert1+2z\rvert^2/9\) for in-plane correlations holds only for a seed of the \(\Phi^+\) type and measurements in the \(Z\)–\(X\) plane.
 
-The twelve later programs replay hand derivations. Their checks cover finite ranges, and two parts of `two_adic.py` are sampled with fixed seeds. None of them proves a theorem, and there is no Lean declaration for these results. The general statements for any number of gates, any ray height and any register are hand arguments; each section names them. The realisability criteria for CHSH and chained configurations are used as stated and are not checked. The measured CHSH value and the chained Bell experiments that the book compares with are literature results; no program here reproduces them.
+The thirteen later programs replay hand derivations. Their checks cover finite ranges, and two parts of `two_adic.py` are sampled with fixed seeds. None of them proves a theorem, and there is no Lean declaration for these results. The general statements for any number of gates, any ray height and any register are hand arguments; each section names them. The realisability criteria for CHSH and chained configurations are used as stated and are not checked. The measured CHSH value and the chained Bell experiments that the book compares with are literature results; no program here reproduces them. `chain_visibility.py` takes one table of such results as transcribed input and only compares it with the readings.
 
 ## Replay
 
@@ -669,6 +747,12 @@ cmp chsh_window.expected.json "$run_dir/chsh-window.json"
 run_dir=$(mktemp -d)
 python3 -B chain_split4.py > "$run_dir/chain-split4.json"
 cmp chain_split4.expected.json "$run_dir/chain-split4.json"
+~~~
+
+~~~sh
+run_dir=$(mktemp -d)
+python3 -B chain_visibility.py > "$run_dir/chain-visibility.json"
+cmp chain_visibility.expected.json "$run_dir/chain-visibility.json"
 ~~~
 
 `gate_count.py`, `chsh_directions.py`, `chain_circle.py`, `chain_vectors.py` and `chain_split4.py` need NumPy, and `chsh_window.py` and `chain_split4.py` need mpmath. The expected files hold the default runs. `chsh_directions.py --full` prints the larger ranges described in its section and passes. `gate_count.py --full` has not been run to completion. Neither option has an expected file.
