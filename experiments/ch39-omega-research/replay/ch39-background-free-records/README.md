@@ -4,7 +4,7 @@ The carrier is three two-level cells, \(\mathbb C^2\otimes\mathbb C^2\otimes\mat
 
 Notation. \(S_{ij}\) swaps cells \(i\) and \(j\). \(P=(S_{12}+S_{23}+S_{31})/3\) projects onto spin \(3/2\), and \(Q=I-P\). Put \(X_{ij}=S_{ij}-P\), \(K=X_{12}X_{23}-X_{23}X_{12}\), \(\chi=2iK\) and \(D=X_{23}-X_{31}\). For a state \(\rho\), put \(m_{ij}=\operatorname{Tr}(S_{ij}\rho)\), \(s=(m_{12}+m_{23}+m_{31})/3\), \(d_{ij}=m_{ij}-s\) and \(\chi=\operatorname{Tr}(\chi\rho)\). The pair record \((i,j)\) uses the projectors \((I\pm S_{ij})/2\).
 
-Eight standard-library programs check these results exactly. `verify.py` works over the Gaussian rationals. `finite_gates.py` works over \(\mathbb Q(i,\sqrt3)\). `four_cells.py` works over the rationals. `hurwitz_gates.py` works over \(\mathbb Q(i,\sqrt2)\). `chirality_copy.py` works over the rationals. `hurwitz_words.py` works over \(\mathbb Z[\sqrt{-2}][1/3]\). `ray_gates.py` works over \(\mathbb Z[i,\sqrt2][1/3]\) and the integers. `register_pairs.py` works over \(\mathbb Q(\zeta_8)\) with square roots of odd numbers, and over \(\mathbb Z[\sqrt{-2}]\) with odd denominators. None uses floating point in its checks.
+Nine standard-library programs check these results exactly. `verify.py` works over the Gaussian rationals. `finite_gates.py` works over \(\mathbb Q(i,\sqrt3)\). `four_cells.py` works over the rationals. `hurwitz_gates.py` works over \(\mathbb Q(i,\sqrt2)\). `chirality_copy.py` works over the rationals. `hurwitz_words.py` works over \(\mathbb Z[\sqrt{-2}][1/3]\). `ray_gates.py` works over \(\mathbb Z[i,\sqrt2][1/3]\) and the integers. `register_pairs.py` works over \(\mathbb Q(\zeta_8)\) with square roots of odd numbers, and over \(\mathbb Z[\sqrt{-2}]\) with odd denominators. `gap_height.py` works over the integers and \(\mathbb Q(\sqrt{-2})\). None uses floating point in its checks.
 
 ## What `verify.py` checks
 
@@ -223,6 +223,29 @@ A=\prod_k\frac{z_k(z_k+2)}{3},\qquad \lvert A\rvert^2=\prod_k\frac{5+4\cos\varph
 \]
 This is at least \(9^{-m}\), with equality exactly when every gate is \(g(-1)\). So \(m\) Hurwitz gates on \(m\) pairs leave the overlap \(9^{-m}\). In terms of readings: when the recorded pair is in the triplet, the probability that none of the \(m\) register pairs was written is \(9^{-m}\). The program checks the formula for \(A\) exactly, up to the phase of the singlet branch, on 7, 49, 343 and 60 choices of gates for \(m=1,2,3,4\), using seven D-gate phases. With \(g(-1)\) on each pair it finds \(\lvert A\rvert^2=1/9\), \(1/81\), \(1/729\) and \(1/6561\). The bound \(9^{-m}\) and its equality case follow from the formula by hand, since \(5+4\cos\varphi\ge1\).
 
+## What `gap_height.py` checks
+
+This program asks how small the overlap \(A\) can be. The setting is that of `register_pairs.py`, with D gates only. Each ray \(q=(q_0;q_1,-q_1,0)\) has \(N=q_0^2+2q_1^2\) equal to a perfect square \(n^2\). Then \(x=q/n\) is rational, and \(z=w/n\) with \(w=q_0-\sqrt{-2}\,q_1\) in \(\mathbb Z[\sqrt{-2}]\). The program prints one JSON object in the same format as `register_pairs.py`, with 7 checks. The values below are those in `gap_height.expected.json`. There is no Lean declaration for these results.
+
+**Height bound for \(L\) gates.** Take \(L\) such gates on any number \(m\) of pairs. Then \(3^L\prod_j\bar w_j\,A\) lies in \(\mathbb Z[\sqrt{-2}]\) and is congruent to 1 modulo \(\sqrt{-2}\). So it is not zero, and \(\lvert A\rvert^2\ge1/(9^L\prod_jN_j)\). The reason is a hand argument. \(3n\,g\) is a combination of permutation matrices with coefficients in \(\mathbb Z[\sqrt{-2}]\), so \(3^L\prod_jn_j\,U\) has entries in \(\mathbb Z[\sqrt{-2}]\). The extra factors in \(A\) are \(\prod_jz_j=\prod_jw_j/n_j\) and \(1/2^m\), and \(n_j^2/w_j=\bar w_j\). That \(A\) is integral at 2 with \(A\equiv1\) is the result of the `register_pairs.py` section. The program checks the bound on random products with fixed seeds, using rays with \(n\le60\): 300, 300 and 150 products of at most 6, 6 and 5 gates for \(m=1,2,3\) (4, 6 and 8 cells). In each, \(3^L\prod_j\bar w_j\,A\) is in \(\mathbb Z[\sqrt{-2}]\) with odd real part, and \(\lvert A\rvert^2\cdot9^L\prod_jN_j\ge1\). The smallest values of this ratio are 1, 33 and 33. The ratio 1 comes from a single \(g(-1)\).
+
+**Two gates on one pair.** Let \(U=D_3(z)D_4(z')\), where cells 3 and 4 form a pair. Then
+\[
+A=\frac{zz'(2+4z+4z'-zz')}{9},\qquad 81nn'\lvert A\rvert^2=37nn'+8q_0n'+8q_0'n+28q_0q_0'+72q_1q_1'.
+\]
+The program checks both formulas against the exact four-cell computation for the 22 rays with \(n\le20\), that is 484 ordered pairs of rays. The integer on the right is positive and odd, so \(\lvert A\rvert^2\ge1/(81nn')\). Oddness and positivity are checked for the 362 rays with \(n\le400\), that is 131044 ordered pairs. Positivity in general rests on \(A\ne0\) from the `register_pairs.py` section. The five smallest values of the integer are 1, 9, 17, 19 and 25. The value 1 occurs only for the ray \((-7;40,-40,0)/57\) together with its conjugate, in either order. For continuous \(z,z'\), \(A=0\) exactly when \(z'=\bar z\) and \(\cos\varphi=-1/8\). This is a hand argument: \(\lvert2+4z\rvert=\lvert4-z\rvert\) is equivalent to \(\cos\varphi=-1/8\). That point involves \(\sqrt7\) and is not on a rational ray.
+
+**Conjugate pairs and a Pell family.** When \(z'=\bar z\), the integer equals \((n+8q_0)^2\), and \(A=(n+8q_0)/(9n)\). The program checks this on all 362 rays. The condition \(n+8q_0=1\) is the Pell equation \(X^2-126Y^2=1\) with \(X=8-63q_0\) and \(Y=q_1\). The odd powers of \(449+40\sqrt{126}\) give one family of such solutions. The program checks powers 1 to 7. All satisfy the Pell equation. The even powers have \(X\equiv1\) modulo 63 and give no ray. The four odd powers give rays, and the exact four-cell computation gives \(A=1/(9n)\) for each:
+
+| \((q_0,q_1,n)\) | \(A\) |
+| --- | --- |
+| \((-7,40,57)\) | \(1/513\) |
+| \((-5747207,32256120,45977657)\) | \(1/413798913\) |
+| \((-4634559321607,26011399680200,37076474572857)\) | \(1/333688271155713\) |
+| \((-3737317906056883207,20975644724880384280,29898543248455065657)\) | \(1/269086889236095590913\) |
+
+So with two gates on one pair, \(A\) can be as small as we like without being zero. Counting gates alone gives no lower bound; the bound must involve the height of the rays. For \(m=1\) the write probability is \(1-\lvert A\rvert^2\). The first ray gives \(1-1/513^2=1-1/263169\).
+
 ## Scope
 
 These results are consequences of standard quantum mechanics on this structure. They give no number that separates the model from the standard theory.
@@ -242,6 +265,8 @@ In `hurwitz_words.py`, the bounds for a general number \(L\) of gates are a hand
 In `ray_gates.py`, the result for a general \(q\) and a product of any length is a hand argument from parity and integrality at 2. The program checks exactly only the octahedral gates and the parities listed above. Gates with \(N\) other than 1, 2 and 4 have entries containing \(\sqrt N\). Their products were not computed exactly. A floating-point search over the 544 primitive \(q\) with entries of absolute value at most 2 found a largest write probability of about 0.99985 for products of two gates. That search is not in this program and is not checked exactly. The lower bound \(9^{-L}\) of the Hurwitz case does not hold for general rational rays. The frame of the gates is the one in `hurwitz_gates.py`, with the plus sign. With another frame the result may fail.
 
 `register_pairs.py` is a calculation in standard quantum mechanics for a given gate set. It gives no number that separates the model from the standard theory. The blank register is only a product of singlets. Products in which single gates do not commute with \(S_{12}\) but the product does are not covered.
+
+`gap_height.py` checks only rays whose \(N\) is a perfect square. Rays with \(N\) not a square are not checked there. The integrality argument for \(L\) gates and the location of the zero for two continuous gates are hand arguments.
 
 `hurwitz_gates.py` is a conditional calculation: it restricts the gates to the 24 Hurwitz gates. When \(x\) runs over all rational unit quaternions, \(\lambda\) is still rational, but its values are dense and there is no such finite table.
 
@@ -297,6 +322,12 @@ cmp ray_gates.expected.json "$run_dir/ray-gates.json"
 run_dir=$(mktemp -d)
 python3 -B register_pairs.py > "$run_dir/register-pairs.json"
 cmp register_pairs.expected.json "$run_dir/register-pairs.json"
+~~~
+
+~~~sh
+run_dir=$(mktemp -d)
+python3 -B gap_height.py > "$run_dir/gap-height.json"
+cmp gap_height.expected.json "$run_dir/gap-height.json"
 ~~~
 
 [Chapter 39 background-free records](https://github.com/the-omega-institute/trureturing-books/issues/10592)

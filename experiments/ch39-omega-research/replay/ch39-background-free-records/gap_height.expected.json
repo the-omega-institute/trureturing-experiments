@@ -1,0 +1,115 @@
+{
+ "checks": {
+  "pell.family": {
+   "ok": true,
+   "value": {
+    "members": [
+     {
+      "n": "57",
+      "overlap": "1/513",
+      "q0": "-7",
+      "q1": "40"
+     },
+     {
+      "n": "45977657",
+      "overlap": "1/413798913",
+      "q0": "-5747207",
+      "q1": "32256120"
+     },
+     {
+      "n": "37076474572857",
+      "overlap": "1/333688271155713",
+      "q0": "-4634559321607",
+      "q1": "26011399680200"
+     },
+     {
+      "n": "29898543248455065657",
+      "overlap": "1/269086889236095590913",
+      "q0": "-3737317906056883207",
+      "q1": "20975644724880384280"
+     }
+    ]
+   }
+  },
+  "two_gates.conjugate_pair_is_a_square": {
+   "ok": true,
+   "value": {
+    "rays": 362
+   }
+  },
+  "two_gates.formula_and_integer": {
+   "ok": true,
+   "value": {
+    "pairs_of_rays": 484,
+    "rays": 22
+   }
+  },
+  "two_gates.integer_positive_odd": {
+   "ok": true,
+   "value": {
+    "attained_at": [
+     [
+      [
+       -7,
+       -40,
+       57
+      ],
+      [
+       -7,
+       40,
+       57
+      ]
+     ],
+     [
+      [
+       -7,
+       40,
+       57
+      ],
+      [
+       -7,
+       -40,
+       57
+      ]
+     ]
+    ],
+    "five_smallest_values": [
+     1,
+     9,
+     17,
+     19,
+     25
+    ],
+    "pairs_of_rays": 131044,
+    "rays": 362,
+    "smallest": 1
+   }
+  },
+  "words.height_bound.pairs_1": {
+   "ok": true,
+   "value": {
+    "cells": 4,
+    "smallest_overlap_squared_times_bound": "1",
+    "words": 300
+   }
+  },
+  "words.height_bound.pairs_2": {
+   "ok": true,
+   "value": {
+    "cells": 6,
+    "smallest_overlap_squared_times_bound": "33",
+    "words": 300
+   }
+  },
+  "words.height_bound.pairs_3": {
+   "ok": true,
+   "value": {
+    "cells": 8,
+    "smallest_overlap_squared_times_bound": "33",
+    "words": 150
+   }
+  }
+ },
+ "failed": [],
+ "ok": true
+}
