@@ -321,11 +321,22 @@ for u in L2:
     for v in right.get(pmul(pmul(pdag(u), S12), u), ()):
         H3.add(pmul(u, v))
 w3 = {write_probability(u) for u in H3}
-best3 = max(float(w[0]) + float(w[1]) * 2 ** 0.5 for w in w3)
+def sqrt2_sign(a, b):
+    """exact sign of a + b sqrt2 for rational a, b"""
+    if a >= 0 and b >= 0:
+        return 1 if (a > 0 or b > 0) else 0
+    if a <= 0 and b <= 0:
+        return -1 if (a < 0 or b < 0) else 0
+    d = a * a - 2 * b * b                      # a, b of opposite signs: compare a^2 with 2 b^2
+    return 0 if d == 0 else (1 if (d > 0) == (a > 0) else -1)
+
+
+best3 = None
+for w in sorted(w3):
+    if best3 is None or sqrt2_sign(w[0] - best3[0], w[1] - best3[1]) > 0:
+        best3 = w
 check("copy.words_preserving_S12.at_most_3_gates", (Fr(1), Fr(0)) not in w3 and all(commutes_with_s12(u) for u in H3),
-      {"gates": len(H3), "distinct_write_probabilities": len(w3),
-       "largest": show(max(w3, key=lambda w: float(w[0]) + float(w[1]) * 2 ** 0.5)),
-       "largest_rounded": round(best3, 9)})
+      {"gates": len(H3), "distinct_write_probabilities": len(w3), "largest": show(best3)})
 
 print(json.dumps({"ok": not FAILED, "failed": FAILED, "checks": RESULT}, indent=1, sort_keys=True))
 sys.exit(1 if FAILED else 0)

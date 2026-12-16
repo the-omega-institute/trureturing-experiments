@@ -26,8 +26,7 @@
    "value": {
     "distinct_write_probabilities": 29,
     "gates": 438,
-    "largest": "80/81",
-    "largest_rounded": 0.987654321
+    "largest": "80/81"
    }
   },
   "copy.words_preserving_S12.one_gate": {

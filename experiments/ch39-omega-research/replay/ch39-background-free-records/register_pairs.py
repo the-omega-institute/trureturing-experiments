@@ -472,18 +472,25 @@ check("d_gates.form_on_both_sectors", d_ok, {"rays": len(d_rays)})
 
 # ---------- part 3: Pauli strings in a singlet ----------
 
-sig = {0: [[1, 0], [0, 1]], 1: [[0, 1], [1, 0]], 2: [[0, -1j], [1j, 0]], 3: [[1, 0], [0, -1]]}
+# Gaussian integers as pairs (re, im)
+def g_mul(a, b):
+    return (a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0])
+
+
+sig = {0: [[(1, 0), (0, 0)], [(0, 0), (1, 0)]], 1: [[(0, 0), (1, 0)], [(1, 0), (0, 0)]],
+       2: [[(0, 0), (0, -1)], [(0, 1), (0, 0)]], 3: [[(1, 0), (0, 0)], [(0, 0), (-1, 0)]]}
 singlet = {(0, 1): 1, (1, 0): -1}
 values = {}
 for i, j in itertools.product(range(4), repeat=2):
-    tot = 0
+    tot = (0, 0)
     for (a, b), u in singlet.items():
         for (c, d), v in singlet.items():
-            tot += u * v * sig[i][c][a] * sig[j][d][b]
-    values[(i, j)] = tot / 2
+            t = g_mul(sig[i][c][a], sig[j][d][b])
+            tot = (tot[0] + u * v * t[0], tot[1] + u * v * t[1])
+    values[(i, j)] = (Fr(tot[0], 2), Fr(tot[1], 2))
 check("singlet.pauli_expectations",
-      all(values[(i, j)] == (1 if i == j == 0 else -1 if i == j else 0) for i, j in values),
-      {"values": sorted({int(v.real) for v in values.values()})})
+      all(values[(i, j)] == (1 if i == j == 0 else -1 if i == j else 0, 0) for i, j in values),
+      {"values": sorted({int(v[0]) for v in values.values()})})
 
 # ---------- part 4: the claim on random words, m = 1..4 ----------
 # exact arithmetic in Z[sqrt(-2)] with odd denominators: numbers (m, n) = m + n sqrt(-2),
