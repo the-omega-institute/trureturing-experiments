@@ -1,0 +1,62 @@
+{
+ "checks": {
+  "amplitude.stabilizer_blanks": {
+   "ok": true,
+   "value": {
+    "initial_states": [
+     "0000",
+     "0011",
+     "0101",
+     "GHZ",
+     "singlet x 01",
+     "singlet x singlet"
+    ],
+    "smallest_abs_T_squared": "1/6561",
+    "words": 720
+   }
+  },
+  "rotation.two_part_box_9": {
+   "ok": true,
+   "value": {
+    "primitive_quaternions": 121280,
+    "two_part_of_N": {
+     "1": 63880,
+     "2": 47688,
+     "4": 9712
+    }
+   }
+  },
+  "states.random_words": {
+   "ok": true,
+   "value": {
+    "cells": 4,
+    "comparisons_by_rise_in_sqrt2_units": {
+     "0": 52,
+     "1": 8,
+     "2": 82
+    },
+    "gate_rays": 20,
+    "initial_states": [
+     "+ +i 0 1",
+     "0101",
+     "GHZ",
+     "graph 4-cycle",
+     "singlet x +-",
+     "singlet x singlet"
+    ],
+    "largest_nu_in_sqrt2_units": 8,
+    "operations": {
+     "compare": 142,
+     "gate": 301,
+     "pinch": 120,
+     "relabel": 127,
+     "rotation": 130
+    },
+    "steps_with_a_sqrt2_part": 545,
+    "words": 120
+   }
+  }
+ },
+ "failed": [],
+ "ok": true
+}

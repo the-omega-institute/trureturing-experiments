@@ -1,0 +1,1436 @@
+{
+ "checks": {
+  "chain.brute_force_small_M": {
+   "ok": true,
+   "value": [
+    {
+     "I": "4/13",
+     "M": 5,
+     "covering_multisets": 3031
+    },
+    {
+     "I": "10/37",
+     "M": 6,
+     "covering_multisets": 6901
+    },
+    {
+     "I": "42/185",
+     "M": 7,
+     "covering_multisets": 41645
+    },
+    {
+     "I": "1/5",
+     "M": 8,
+     "covering_multisets": 124901
+    },
+    {
+     "I": "472/2665",
+     "M": 9,
+     "covering_multisets": 546330
+    }
+   ]
+  },
+  "chain.interval_self_test": {
+   "ok": true
+  },
+  "chain.kappa_bound": {
+   "ok": true,
+   "value": {
+    "M_range": [
+     5,
+     41
+    ],
+    "smallest_gap": "4.194e-04"
+   }
+  },
+  "chain.kappa_bound_correlation_denominator": {
+   "ok": true,
+   "value": {
+    "I_at_least": {
+     "29": "0.20137",
+     "41": "0.17007",
+     "60": "0.14111",
+     "70": "0.13082",
+     "72": "0.12901"
+    }
+   }
+  },
+  "chain.ladder_K35": {
+   "ok": true,
+   "value": {
+    "K": 35,
+    "rows": [
+     {
+      "I": "4/13",
+      "I_decimal": "0.307692",
+      "M": 5,
+      "chain": [
+       [
+        7,
+        [
+         5,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 7,
+      "closing_ray": [
+       1,
+       5
+      ],
+      "margin": "18/13",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "10/37",
+      "I_decimal": "0.270270",
+      "M": 6,
+      "chain": [
+       [
+        9,
+        [
+         6,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 9,
+      "closing_ray": [
+       1,
+       6
+      ],
+      "margin": "54/37",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "42/185",
+      "I_decimal": "0.227027",
+      "M": 7,
+      "chain": [
+       [
+        9,
+        [
+         7,
+         1
+        ]
+       ],
+       [
+        1,
+        [
+         6,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 10,
+      "closing_ray": [
+       1,
+       7
+      ],
+      "margin": "286/185",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "1/5",
+      "I_decimal": "0.200000",
+      "M": 8,
+      "chain": [
+       [
+        12,
+        [
+         8,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 12,
+      "closing_ray": [
+       1,
+       8
+      ],
+      "margin": "8/5",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "472/2665",
+      "I_decimal": "0.177111",
+      "M": 9,
+      "chain": [
+       [
+        11,
+        [
+         9,
+         1
+        ]
+       ],
+       [
+        2,
+        [
+         8,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 13,
+      "closing_ray": [
+       1,
+       9
+      ],
+      "margin": "4386/2665",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "16/101",
+      "I_decimal": "0.158416",
+      "M": 10,
+      "chain": [
+       [
+        15,
+        [
+         10,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 15,
+      "closing_ray": [
+       1,
+       10
+      ],
+      "margin": "170/101",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "1801/12322",
+      "I_decimal": "0.146161",
+      "M": 11,
+      "chain": [
+       [
+        12,
+        [
+         11,
+         1
+        ]
+       ],
+       [
+        4,
+        [
+         10,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 16,
+      "closing_ray": [
+       1,
+       11
+      ],
+      "margin": "10521/6161",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "19/145",
+      "I_decimal": "0.131034",
+      "M": 12,
+      "chain": [
+       [
+        19,
+        [
+         12,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 19,
+      "closing_ray": [
+       0,
+       1
+      ],
+      "margin": "252/145",
+      "polygon_test": false,
+      "realised": true
+     },
+     {
+      "I": "21/170",
+      "I_decimal": "0.123529",
+      "M": 13,
+      "chain": [
+       [
+        20,
+        [
+         13,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 20,
+      "closing_ray": [
+       1,
+       13
+      ],
+      "margin": "149/85",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "3767/33490",
+      "I_decimal": "0.112481",
+      "M": 14,
+      "chain": [
+       [
+        20,
+        [
+         14,
+         1
+        ]
+       ],
+       [
+        1,
+        [
+         13,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 21,
+      "closing_ray": [
+       1,
+       14
+      ],
+      "margin": "29723/16745",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "12/113",
+      "I_decimal": "0.106195",
+      "M": 15,
+      "chain": [
+       [
+        24,
+        [
+         15,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 24,
+      "closing_ray": [
+       0,
+       1
+      ],
+      "margin": "202/113",
+      "polygon_test": false,
+      "realised": true
+     },
+     {
+      "I": "5743/58082",
+      "I_decimal": "0.098877",
+      "M": 16,
+      "chain": [
+       [
+        21,
+        [
+         16,
+         1
+        ]
+       ],
+       [
+        3,
+        [
+         15,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 24,
+      "closing_ray": [
+       1,
+       16
+      ],
+      "margin": "52339/29041",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "27/290",
+      "I_decimal": "0.093103",
+      "M": 17,
+      "chain": [
+       [
+        26,
+        [
+         17,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 26,
+      "closing_ray": [
+       1,
+       17
+      ],
+      "margin": "263/145",
+      "polygon_test": true,
+      "realised": true
+     }
+    ]
+   }
+  },
+  "chain.ladder_unlimited": {
+   "ok": true,
+   "value": {
+    "rows": [
+     {
+      "I": "4/13",
+      "I_decimal": "0.307692",
+      "K_used": 8,
+      "M": 5,
+      "chain": [
+       [
+        7,
+        [
+         5,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 7,
+      "closing_ray": [
+       1,
+       5
+      ],
+      "margin": "18/13",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "10/37",
+      "I_decimal": "0.270270",
+      "K_used": 10,
+      "M": 6,
+      "chain": [
+       [
+        9,
+        [
+         6,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 9,
+      "closing_ray": [
+       1,
+       6
+      ],
+      "margin": "54/37",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "42/185",
+      "I_decimal": "0.227027",
+      "K_used": 12,
+      "M": 7,
+      "chain": [
+       [
+        9,
+        [
+         7,
+         1
+        ]
+       ],
+       [
+        1,
+        [
+         6,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 10,
+      "closing_ray": [
+       1,
+       7
+      ],
+      "margin": "286/185",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "1/5",
+      "I_decimal": "0.200000",
+      "K_used": 13,
+      "M": 8,
+      "chain": [
+       [
+        12,
+        [
+         8,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 12,
+      "closing_ray": [
+       1,
+       8
+      ],
+      "margin": "8/5",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "472/2665",
+      "I_decimal": "0.177111",
+      "K_used": 15,
+      "M": 9,
+      "chain": [
+       [
+        11,
+        [
+         9,
+         1
+        ]
+       ],
+       [
+        2,
+        [
+         8,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 13,
+      "closing_ray": [
+       1,
+       9
+      ],
+      "margin": "4386/2665",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "16/101",
+      "I_decimal": "0.158416",
+      "K_used": 16,
+      "M": 10,
+      "chain": [
+       [
+        15,
+        [
+         10,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 15,
+      "closing_ray": [
+       1,
+       10
+      ],
+      "margin": "170/101",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "1801/12322",
+      "I_decimal": "0.146161",
+      "K_used": 18,
+      "M": 11,
+      "chain": [
+       [
+        12,
+        [
+         11,
+         1
+        ]
+       ],
+       [
+        4,
+        [
+         10,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 16,
+      "closing_ray": [
+       1,
+       11
+      ],
+      "margin": "10521/6161",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "19/145",
+      "I_decimal": "0.131034",
+      "K_used": 19,
+      "M": 12,
+      "chain": [
+       [
+        19,
+        [
+         12,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 19,
+      "closing_ray": [
+       0,
+       1
+      ],
+      "margin": "252/145",
+      "polygon_test": false,
+      "realised": true
+     },
+     {
+      "I": "21/170",
+      "I_decimal": "0.123529",
+      "K_used": 21,
+      "M": 13,
+      "chain": [
+       [
+        20,
+        [
+         13,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 20,
+      "closing_ray": [
+       1,
+       13
+      ],
+      "margin": "149/85",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "3767/33490",
+      "I_decimal": "0.112481",
+      "K_used": 23,
+      "M": 14,
+      "chain": [
+       [
+        20,
+        [
+         14,
+         1
+        ]
+       ],
+       [
+        1,
+        [
+         13,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 21,
+      "closing_ray": [
+       1,
+       14
+      ],
+      "margin": "29723/16745",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "12/113",
+      "I_decimal": "0.106195",
+      "K_used": 24,
+      "M": 15,
+      "chain": [
+       [
+        24,
+        [
+         15,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 24,
+      "closing_ray": [
+       0,
+       1
+      ],
+      "margin": "202/113",
+      "polygon_test": false,
+      "realised": true
+     },
+     {
+      "I": "5743/58082",
+      "I_decimal": "0.098877",
+      "K_used": 26,
+      "M": 16,
+      "chain": [
+       [
+        21,
+        [
+         16,
+         1
+        ]
+       ],
+       [
+        3,
+        [
+         15,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 24,
+      "closing_ray": [
+       1,
+       16
+      ],
+      "margin": "52339/29041",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "27/290",
+      "I_decimal": "0.093103",
+      "K_used": 27,
+      "M": 17,
+      "chain": [
+       [
+        26,
+        [
+         17,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 26,
+      "closing_ray": [
+       1,
+       17
+      ],
+      "margin": "263/145",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "85411/968890",
+      "I_decimal": "0.088153",
+      "K_used": 29,
+      "M": 18,
+      "chain": [
+       [
+        24,
+        [
+         18,
+         1
+        ]
+       ],
+       [
+        2,
+        [
+         16,
+         1
+        ]
+       ],
+       [
+        1,
+        [
+         17,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 27,
+      "closing_ray": [
+       1,
+       18
+      ],
+      "margin": "883479/484445",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "15/181",
+      "I_decimal": "0.082873",
+      "K_used": 30,
+      "M": 19,
+      "chain": [
+       [
+        30,
+        [
+         19,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 30,
+      "closing_ray": [
+       0,
+       1
+      ],
+      "margin": "332/181",
+      "polygon_test": false,
+      "realised": true
+     },
+     {
+      "I": "10379/130325",
+      "I_decimal": "0.079639",
+      "K_used": 32,
+      "M": 20,
+      "chain": [
+       [
+        26,
+        [
+         20,
+         1
+        ]
+       ],
+       [
+        4,
+        [
+         18,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 30,
+      "closing_ray": [
+       1,
+       20
+      ],
+      "margin": "239892/130325",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "6637/88621",
+      "I_decimal": "0.074892",
+      "K_used": 34,
+      "M": 21,
+      "chain": [
+       [
+        31,
+        [
+         21,
+         1
+        ]
+       ],
+       [
+        1,
+        [
+         20,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 32,
+      "closing_ray": [
+       1,
+       21
+      ],
+      "margin": "163968/88621",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "7/97",
+      "I_decimal": "0.072165",
+      "K_used": 35,
+      "M": 22,
+      "chain": [
+       [
+        34,
+        [
+         22,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 34,
+      "closing_ray": [
+       1,
+       22
+      ],
+      "margin": "180/97",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "1764/25705",
+      "I_decimal": "0.068625",
+      "K_used": 37,
+      "M": 23,
+      "chain": [
+       [
+        31,
+        [
+         23,
+         1
+        ]
+       ],
+       [
+        4,
+        [
+         22,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 35,
+      "closing_ray": [
+       1,
+       23
+      ],
+      "margin": "47882/25705",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "38/577",
+      "I_decimal": "0.065858",
+      "K_used": 38,
+      "M": 24,
+      "chain": [
+       [
+        37,
+        [
+         24,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 37,
+      "closing_ray": [
+       1,
+       24
+      ],
+      "margin": "1078/577",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "11423/180601",
+      "I_decimal": "0.063250",
+      "K_used": 40,
+      "M": 25,
+      "chain": [
+       [
+        31,
+        [
+         25,
+         1
+        ]
+       ],
+       [
+        7,
+        [
+         24,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 38,
+      "closing_ray": [
+       1,
+       25
+      ],
+      "margin": "338356/180601",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "41/677",
+      "I_decimal": "0.060561",
+      "K_used": 41,
+      "M": 26,
+      "chain": [
+       [
+        40,
+        [
+         26,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 40,
+      "closing_ray": [
+       1,
+       26
+      ],
+      "margin": "1272/677",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "9088399/154687730",
+      "I_decimal": "0.058753",
+      "K_used": 43,
+      "M": 27,
+      "chain": [
+       [
+        33,
+        [
+         27,
+         1
+        ]
+       ],
+       [
+        5,
+        [
+         26,
+         1
+        ]
+       ],
+       [
+        3,
+        [
+         25,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 41,
+      "closing_ray": [
+       1,
+       27
+      ],
+      "margin": "145599331/77343865",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "1287/22922",
+      "I_decimal": "0.056147",
+      "K_used": 45,
+      "M": 28,
+      "chain": [
+       [
+        42,
+        [
+         28,
+         1
+        ]
+       ],
+       [
+        1,
+        [
+         27,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 43,
+      "closing_ray": [
+       1,
+       28
+      ],
+      "margin": "21635/11461",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "23/421",
+      "I_decimal": "0.054632",
+      "K_used": 46,
+      "M": 29,
+      "chain": [
+       [
+        45,
+        [
+         29,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 45,
+      "closing_ray": [
+       1,
+       29
+      ],
+      "margin": "796/421",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "37127/707285",
+      "I_decimal": "0.052492",
+      "K_used": 48,
+      "M": 30,
+      "chain": [
+       [
+        44,
+        [
+         30,
+         1
+        ]
+       ],
+       [
+        2,
+        [
+         28,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 46,
+      "closing_ray": [
+       1,
+       30
+      ],
+      "margin": "1340316/707285",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "49/962",
+      "I_decimal": "0.050936",
+      "K_used": 49,
+      "M": 31,
+      "chain": [
+       [
+        48,
+        [
+         31,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 48,
+      "closing_ray": [
+       1,
+       31
+      ],
+      "margin": "913/481",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "1187/24050",
+      "I_decimal": "0.049356",
+      "K_used": 51,
+      "M": 32,
+      "chain": [
+       [
+        40,
+        [
+         32,
+         1
+        ]
+       ],
+       [
+        9,
+        [
+         31,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 49,
+      "closing_ray": [
+       1,
+       32
+      ],
+      "margin": "22863/12025",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "26/545",
+      "I_decimal": "0.047706",
+      "K_used": 52,
+      "M": 33,
+      "chain": [
+       [
+        51,
+        [
+         33,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 51,
+      "closing_ray": [
+       1,
+       33
+      ],
+      "margin": "1038/545",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "2258/48505",
+      "I_decimal": "0.046552",
+      "K_used": 54,
+      "M": 34,
+      "chain": [
+       [
+        39,
+        [
+         34,
+         1
+        ]
+       ],
+       [
+        14,
+        [
+         33,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 53,
+      "closing_ray": [
+       0,
+       1
+      ],
+      "margin": "92494/48505",
+      "polygon_test": false,
+      "realised": true
+     },
+     {
+      "I": "55/1226",
+      "I_decimal": "0.044861",
+      "K_used": 55,
+      "M": 35,
+      "chain": [
+       [
+        54,
+        [
+         35,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 54,
+      "closing_ray": [
+       1,
+       35
+      ],
+      "margin": "1171/613",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "57/1297",
+      "I_decimal": "0.043948",
+      "K_used": 57,
+      "M": 36,
+      "chain": [
+       [
+        56,
+        [
+         36,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 56,
+      "closing_ray": [
+       1,
+       36
+      ],
+      "margin": "2480/1297",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "75591/1776890",
+      "I_decimal": "0.042541",
+      "K_used": 59,
+      "M": 37,
+      "chain": [
+       [
+        52,
+        [
+         37,
+         1
+        ]
+       ],
+       [
+        5,
+        [
+         36,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 57,
+      "closing_ray": [
+       1,
+       37
+      ],
+      "margin": "1701299/888445",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "12/289",
+      "I_decimal": "0.041522",
+      "K_used": 60,
+      "M": 38,
+      "chain": [
+       [
+        59,
+        [
+         38,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 59,
+      "closing_ray": [
+       1,
+       38
+      ],
+      "margin": "554/289",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "54700539/1352213290",
+      "I_decimal": "0.040453",
+      "K_used": 62,
+      "M": 39,
+      "chain": [
+       [
+        56,
+        [
+         39,
+         1
+        ]
+       ],
+       [
+        2,
+        [
+         36,
+         1
+        ]
+       ],
+       [
+        2,
+        [
+         37,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 60,
+      "closing_ray": [
+       1,
+       39
+      ],
+      "margin": "1297512751/676106645",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "63/1601",
+      "I_decimal": "0.039350",
+      "K_used": 63,
+      "M": 40,
+      "chain": [
+       [
+        62,
+        [
+         40,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 62,
+      "closing_ray": [
+       1,
+       40
+      ],
+      "margin": "3076/1601",
+      "polygon_test": true,
+      "realised": true
+     },
+     {
+      "I": "57092288998/1480607113445",
+      "I_decimal": "0.038560",
+      "K_used": 65,
+      "M": 41,
+      "chain": [
+       [
+        57,
+        [
+         41,
+         1
+        ]
+       ],
+       [
+        3,
+        [
+         38,
+         1
+        ]
+       ],
+       [
+        3,
+        [
+         39,
+         1
+        ]
+       ],
+       [
+        1,
+        [
+         40,
+         1
+        ]
+       ]
+      ],
+      "chain_steps": 64,
+      "closing_ray": [
+       0,
+       1
+      ],
+      "margin": "2847029648894/1480607113445",
+      "polygon_test": false,
+      "realised": true
+     }
+    ]
+   }
+  },
+  "chain.min_steps_formula": {
+   "ok": true,
+   "value": {
+    "M_14": "23/197",
+    "equal_to_the_minimum_at_M": [
+     5,
+     6,
+     8,
+     10,
+     12,
+     13,
+     15,
+     17,
+     19,
+     22,
+     24,
+     26,
+     29,
+     31,
+     33,
+     35,
+     36,
+     38,
+     40
+    ]
+   }
+  }
+ },
+ "failed": [],
+ "ok": true
+}
