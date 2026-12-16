@@ -36,6 +36,11 @@ the Cartesian basis), and apply (iii).  That step is a hand argument.
 Part 4 runs the claim itself on random words for m = 1, 2, 3, 4 in exact arithmetic over
 Z[sqrt(-2)] with odd denominators.
 
+Part 5 checks the simplest family exactly: one D gate per pair, D(z_k) on (1, 2, a_k) with
+a_k a cell of pair k.  Then A = prod_k z_k (z_k + 2)/3, so |A|^2 = prod_k (5 + 4 cos phi_k)/9
+for z_k = exp(i phi_k).  This is at least 9^-m, with equality exactly when every gate is
+g(-1): m Hurwitz gates on m pairs leave the overlap 9^-m.
+
 Standard library only.  Prints one JSON document; exit status 0 on success.
 """
 from fractions import Fraction as Fr
@@ -616,6 +621,49 @@ def run_words(m, trials, maxlen, seed):
 for m, trials, maxlen, seed in ((1, 600, 10, 11), (2, 600, 10, 12), (3, 400, 10, 13), (4, 150, 10, 14)):
     ok, info = run_words(m, trials, maxlen, seed)
     check("claim.random_words.pairs_%d" % m, ok, info)
+
+# ---------- part 5: one D gate per pair ----------
+
+def c_mul(a, b):
+    """product in Q(sqrt(-2)), elements (u, v) = u + v sqrt(-2) with rational u, v"""
+    return (a[0] * b[0] - 2 * a[1] * b[1], a[0] * b[1] + a[1] * b[0])
+
+
+def one_gate_per_pair(m, limit):
+    n = 2 + 2 * m
+    sp = Cells(n, m)
+    pairs = [(3 + 2 * i, 4 + 2 * i) for i in range(m)]
+    start = sp.blank(pairs)
+    nu = 2 ** m
+    ok = True
+    count = 0
+    for choice in itertools.product(range(len(D_PHASES)), repeat=m):
+        if count >= limit:
+            break
+        count += 1
+        u = start
+        want = (Fr(1), Fr(0))
+        phase = (Fr(1), Fr(0))
+        for k, c in enumerate(choice):
+            x0, x1 = D_PHASES[c]
+            z = (x0, -x1)
+            u = sp.apply(sp.gate(1, 2, pairs[k][k % 2], (x0, x1, -x1, Fr(0))), u)
+            want = c_mul(want, c_mul(z, ((z[0] + 2) / 3, z[1] / 3)))
+            phase = c_mul(phase, z)
+        den, s = sp.herm(start, u)
+        ok &= c_mul(phase, (Fr(s[0], den * nu), Fr(s[1], den * nu))) == want
+    u = start
+    for k in range(m):
+        u = sp.apply(sp.gate(1, 2, pairs[k][0], (Fr(-1), Fr(0), Fr(0), Fr(0))), u)
+    den, s = sp.herm(start, u)
+    overlap_squared = Fr(s[0] * s[0] + 2 * s[1] * s[1], den * den * nu * nu)
+    ok &= overlap_squared == Fr(1, 9 ** m)
+    return ok, {"cells": n, "choices_of_gates": count, "overlap_squared_with_g(-1)_on_each_pair": str(overlap_squared)}
+
+
+for m, limit in ((1, 7), (2, 49), (3, 343), (4, 60)):
+    ok, info = one_gate_per_pair(m, limit)
+    check("claim.one_gate_per_pair.pairs_%d" % m, ok, info)
 
 print(json.dumps({"ok": not FAILED, "failed": FAILED, "checks": RESULT}, indent=1, sort_keys=True))
 sys.exit(1 if FAILED else 0)

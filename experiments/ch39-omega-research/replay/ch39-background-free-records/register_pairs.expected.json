@@ -1,5 +1,37 @@
 {
  "checks": {
+  "claim.one_gate_per_pair.pairs_1": {
+   "ok": true,
+   "value": {
+    "cells": 4,
+    "choices_of_gates": 7,
+    "overlap_squared_with_g(-1)_on_each_pair": "1/9"
+   }
+  },
+  "claim.one_gate_per_pair.pairs_2": {
+   "ok": true,
+   "value": {
+    "cells": 6,
+    "choices_of_gates": 49,
+    "overlap_squared_with_g(-1)_on_each_pair": "1/81"
+   }
+  },
+  "claim.one_gate_per_pair.pairs_3": {
+   "ok": true,
+   "value": {
+    "cells": 8,
+    "choices_of_gates": 343,
+    "overlap_squared_with_g(-1)_on_each_pair": "1/729"
+   }
+  },
+  "claim.one_gate_per_pair.pairs_4": {
+   "ok": true,
+   "value": {
+    "cells": 10,
+    "choices_of_gates": 60,
+    "overlap_squared_with_g(-1)_on_each_pair": "1/6561"
+   }
+  },
   "claim.random_words.pairs_1": {
    "ok": true,
    "value": {

@@ -203,7 +203,7 @@ The result of `hurwitz_words.py` assumes that the gates are only the 24 Hurwitz 
 
 ## What `register_pairs.py` checks
 
-This program asks whether a larger register helps. Cells 1 and 2 are the recorded pair. The register is \(m\) further pairs of cells, so there are \(n=2+2m\) cells. Each register pair is blank in the singlet. The writing gates are gates on rational rays that commute with \(S_{12}\). There are two kinds: a D gate on cells \((1,2,a)\) with \(x=(x_0;x_1,-x_1,0)\), and a gate that acts only on three register cells. For a D gate put \(z=x_0-\sqrt{-2}\,x_1\). The program prints one JSON object in the same format as `ray_gates.py`, with 12 checks. Every value below appears in `register_pairs.expected.json`. There is no Lean declaration for these results.
+This program asks whether a larger register helps. Cells 1 and 2 are the recorded pair. The register is \(m\) further pairs of cells, so there are \(n=2+2m\) cells. Each register pair is blank in the singlet. The writing gates are gates on rational rays that commute with \(S_{12}\). There are two kinds: a D gate on cells \((1,2,a)\) with \(x=(x_0;x_1,-x_1,0)\), and a gate that acts only on three register cells. For a D gate put \(z=x_0-\sqrt{-2}\,x_1\). The program prints one JSON object in the same format as `ray_gates.py`, with 16 checks. Every value below appears in `register_pairs.expected.json`. There is no Lean declaration for these results.
 
 **The result.** Take any \(m\) and any finite product \(U\) of such gates. The two branches \(S_{12}=+1\) and \(S_{12}=-1\) leave register states with overlap amplitude \(A\). Then \(A\equiv1\) modulo every prime above 2. So \(A\ne0\), and no reading of the register tells \(S_{12}=+1\) from \(S_{12}=-1\) with certainty. For four cells (\(m=1\)), \(\lvert A\rvert^2=1-w\), which agrees with `ray_gates.py`.
 
@@ -216,6 +216,12 @@ This program asks whether a larger register helps. Cells 1 and 2 are the recorde
 The step that joins (i), (ii) and (iii) is a hand argument. It moves the register gates to the left, takes one third of the trace over the spin 1 of the pair, and applies (iii). The program cannot check it.
 
 **The claim on random products.** The program also tests the claim itself. It draws random products of up to 10 gates with fixed seeds, for \(m=1,2,3,4\) (600, 600, 400 and 150 products; 4, 6, 8 and 10 cells). The register gates use the Hurwitz gates and six other rays. It computes \(A\) exactly in \(\mathbb Z[\sqrt{-2}]\) with odd denominators. In every product \(A-1\) has positive valuation at \(\sqrt{-2}\) and \(\lvert A\rvert^2\le1\). The smallest \(\lvert A\rvert^2\) found is \(33017/43046721\), \(19073099/80712601875\), \(1/6561\) and \(187/177147\) for \(m=1,2,3,4\).
+
+**One gate per pair.** Take one D gate \(D(z_k)\) per register pair, on cells \((1,2,a_k)\) with \(a_k\) in pair \(k\). Then
+\[
+A=\prod_k\frac{z_k(z_k+2)}{3},\qquad \lvert A\rvert^2=\prod_k\frac{5+4\cos\varphi_k}{9}\quad(z_k=e^{i\varphi_k}).
+\]
+This is at least \(9^{-m}\), with equality exactly when every gate is \(g(-1)\). So \(m\) Hurwitz gates on \(m\) pairs leave the overlap \(9^{-m}\). In terms of readings: when the recorded pair is in the triplet, the probability that none of the \(m\) register pairs was written is \(9^{-m}\). The program checks the formula for \(A\) exactly, up to the phase of the singlet branch, on 7, 49, 343 and 60 choices of gates for \(m=1,2,3,4\), using seven D-gate phases. With \(g(-1)\) on each pair it finds \(\lvert A\rvert^2=1/9\), \(1/81\), \(1/729\) and \(1/6561\). The bound \(9^{-m}\) and its equality case follow from the formula by hand, since \(5+4\cos\varphi\ge1\).
 
 ## Scope
 
