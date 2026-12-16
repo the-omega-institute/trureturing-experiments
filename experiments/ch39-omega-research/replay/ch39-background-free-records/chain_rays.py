@@ -12,7 +12,10 @@ this necessary condition, so its optimum is a lower bound on I.  For every repor
 chain the program then shows that the chain is realisable, so the bound is attained: it
 propagates the interval of distances reachable from the start, using the spherical triangle
 fact that d(x, y) = d and d(y, z) = t allow every d(x, z) in [|d - t|, min(d + t, 2pi - d - t)].
-That fact is cited, not checked; the program only checks the inequalities.  It also reports
+The upper end of the interval is min(prefix sum, pi) only while every step has pi - t larger
+than the current lower end; the program asserts this before every step (chain.interval_self_test
+checks that the propagation rejects chains that break it).  The fact is cited, not checked; the
+program only checks the inequalities.  It also reports
 the polygon test (each side at most the sum of the others, perimeter at most 2 pi), which is
 sufficient but fails for optimal chains closed by [0:1], whose perimeter exceeds 2 pi.
 A chain step may also have angle 0; such steps cost nothing and are not counted,
@@ -175,36 +178,59 @@ def half_cmp(rays_a, rays_b, extra):
     return (P[1] > 0) - (P[1] < 0)
 
 
+def propagate(ts, reaches_pi=None):
+    """Distances reachable from the start of a chain with step angles ts, in this order.
+    Spherical triangle fact (cited, not checked): if d(x, y) = d and d(y, z) = t, then d(x, z)
+    takes every value in [|d - t|, min(d + t, 2 pi - d - t)].  So after each step the reachable
+    distances form an interval [lo, hi] with
+        lo' = 0 if lo <= t <= hi, else min(|lo - t|, |hi - t|);
+        hi' = pi if lo <= pi - t <= hi;  hi + t if pi - t > hi;  2 pi - lo - t if pi - t < lo.
+    The program does not use the third case: before every step it requires pi - t - lo > EPS
+    with the lower end before the step, and raises ValueError otherwise.  Under that condition
+    hi is min(prefix sum, pi).  reaches_pi(k) decides whether the sum of the first k + 1 steps
+    is at least pi (default: floats); once it is, hi = pi."""
+    if reaches_pi is None:
+        reaches_pi = lambda k: sum(ts[:k + 1]) >= math.pi
+    lo = hi = 0.0
+    capped = False
+    for k, t in enumerate(ts):
+        if not math.pi - t - lo > EPS:
+            raise ValueError("pi - t < lo: the reachable interval would fall below pi")
+        lo, hi_old = (0.0 if lo <= t <= hi else min(abs(lo - t), abs(hi - t))), hi
+        if capped or reaches_pi(k):
+            capped, hi = True, math.pi
+        else:
+            hi = hi_old + t
+    return lo, hi, capped
+
+
 def realisable(G, chosen, L):
     """Can a chain with the steps `chosen` (taken in increasing order) end at distance theta_L?
-    Spherical triangle fact (cited, not checked): if d(x, y) = d and d(y, z) = t, then d(x, z)
-    takes every value in [|d - t|, min(d + t, 2 pi - d - t)].  So the distances reachable from
-    the start after each step form an interval [lo, hi], with lo' = 0 if lo <= t <= hi, else
-    min(|lo - t|, |hi - t|), and hi' = pi if lo <= pi - t <= hi, else hi + t (here pi - t > hi).
-    Until hi reaches pi it is the exact prefix sum, and the test pi - t <= hi is decided exactly;
-    the program asserts that the remaining float tests are far from equality.
-    Also returned: the polygon test (each side at most the sum of the others, perimeter at most
-    2 pi), a sufficient condition that does not hold for every optimal chain."""
+    It uses propagate().  Until hi reaches pi it is the exact prefix sum, and whether a prefix
+    reaches pi is decided exactly with Gaussian integers; the other tests are floats with the
+    margin EPS.  Also returned: the polygon test (each side at most the sum of the others,
+    perimeter at most 2 pi), a sufficient condition that does not hold for every optimal chain."""
     steps = sorted(chosen, key=lambda i: G.half[i])
-    lo = hi = 0.0
-    prefix = []
-    capped = False
-    for i in steps:
-        t = 2 * G.half[i]
-        lo = 0.0 if lo <= t <= hi else min(abs(lo - t), abs(hi - t))
-        if not capped:
-            assert math.pi - t - lo > EPS
-            if half_cmp(prefix + [G.rays[i]], [], 1) >= 0:
-                capped = True
-            else:
-                hi += t
-        prefix.append(G.rays[i])
+    rays = [G.rays[i] for i in steps]
+    try:
+        lo, hi, capped = propagate([2 * G.half[i] for i in steps],
+                                   lambda k: half_cmp(rays[:k + 1], [], 1) >= 0)
+    except ValueError:
+        return False, False
     assert 2 * G.half[L] - lo > EPS
-    reach = capped or half_cmp(prefix, [G.rays[L]], 0) >= 0
-    sides = prefix + [G.rays[L]]
+    reach = capped or half_cmp(rays, [G.rays[L]], 0) >= 0
+    sides = rays + [G.rays[L]]
     polygon = all(half_cmp(sides[:j] + sides[j + 1:], [sides[j]], 0) >= 0 for j in range(len(sides)))
     polygon = polygon and half_cmp(sides, [], 2) <= 0
     return reach, polygon
+
+
+def propagate_raises(ts):
+    try:
+        propagate(ts)
+    except ValueError:
+        return True
+    return False
 
 
 def floor(M, K):
@@ -240,6 +266,15 @@ def floor(M, K):
         "closing_ray": list(G.rays[L]), "chain_steps": len(chosen),
         "chain": [[c, list(r)] for r, c in sorted(steps.items(), key=lambda t: (-t[1], t[0]))]}
 
+
+# ---------- 0. the interval propagation on its own ----------
+# Two steps of angle pi cannot close at angle pi (they return to the start).  Steps 0.5, 2.9,
+# 2.9 already hit the third case at the second step (pi - 2.9 < 0.5; the true interval is
+# [2.4, 2pi - 3.4]).  Both must be rejected; twelve steps of 0.3 reach [0, pi].
+lo12, hi12, cap12 = propagate([0.3] * 12)
+check("chain.interval_self_test",
+      propagate_raises([math.pi, math.pi]) and propagate_raises([0.5, 2.9, 2.9])
+      and cap12 and hi12 == math.pi and lo12 == 0.0)
 
 # ---------- 1. K = 35 ----------
 CLAIM35 = {5: "4/13", 6: "10/37", 7: "42/185", 8: "1/5", 9: "472/2665", 10: "16/101", 11: "1801/12322",

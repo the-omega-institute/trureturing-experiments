@@ -30,6 +30,9 @@
     }
    ]
   },
+  "chain.interval_self_test": {
+   "ok": true
+  },
   "chain.kappa_bound": {
    "ok": true,
    "value": {

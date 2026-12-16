@@ -38,7 +38,8 @@ that keep its pairing.  Products are taken in int64, and in float64 only where e
 partial sum is an integer below 2^52 (asserted), so no rounding occurs.
 
 Default run: m = 1 to L = 14, m = 2 to L = 7, m = 3 to L = 5 (about two minutes).
-With --full: also m = 2 to L = 9 (more than 30 minutes, about 3 GB of memory).
+With --full: also m = 2 to L = 9 (about 3 GB of memory; one run had not finished after
+about an hour, so these results are unchecked).
 Needs numpy.  Prints one JSON document; exit status 0 on success.
 """
 from fractions import Fraction as Fr
