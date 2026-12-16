@@ -4,7 +4,7 @@ The carrier is three two-level cells, \(\mathbb C^2\otimes\mathbb C^2\otimes\mat
 
 Notation. \(S_{ij}\) swaps cells \(i\) and \(j\). \(P=(S_{12}+S_{23}+S_{31})/3\) projects onto spin \(3/2\), and \(Q=I-P\). Put \(X_{ij}=S_{ij}-P\), \(K=X_{12}X_{23}-X_{23}X_{12}\), \(\chi=2iK\) and \(D=X_{23}-X_{31}\). For a state \(\rho\), put \(m_{ij}=\operatorname{Tr}(S_{ij}\rho)\), \(s=(m_{12}+m_{23}+m_{31})/3\), \(d_{ij}=m_{ij}-s\) and \(\chi=\operatorname{Tr}(\chi\rho)\). The pair record \((i,j)\) uses the projectors \((I\pm S_{ij})/2\).
 
-Seven standard-library programs check these results exactly. `verify.py` works over the Gaussian rationals. `finite_gates.py` works over \(\mathbb Q(i,\sqrt3)\). `four_cells.py` works over the rationals. `hurwitz_gates.py` works over \(\mathbb Q(i,\sqrt2)\). `chirality_copy.py` works over the rationals. `hurwitz_words.py` works over \(\mathbb Z[\sqrt{-2}][1/3]\). `ray_gates.py` works over \(\mathbb Z[i,\sqrt2][1/3]\) and the integers. None uses floating point in its checks.
+Eight standard-library programs check these results exactly. `verify.py` works over the Gaussian rationals. `finite_gates.py` works over \(\mathbb Q(i,\sqrt3)\). `four_cells.py` works over the rationals. `hurwitz_gates.py` works over \(\mathbb Q(i,\sqrt2)\). `chirality_copy.py` works over the rationals. `hurwitz_words.py` works over \(\mathbb Z[\sqrt{-2}][1/3]\). `ray_gates.py` works over \(\mathbb Z[i,\sqrt2][1/3]\) and the integers. `register_pairs.py` works over \(\mathbb Q(\zeta_8)\) with square roots of odd numbers, and over \(\mathbb Z[\sqrt{-2}]\) with odd denominators. None uses floating point in its checks.
 
 ## What `verify.py` checks
 
@@ -201,6 +201,22 @@ The result of `hurwitz_words.py` assumes that the gates are only the 24 Hurwitz 
 - All 22800 distinct products of at most two of these gates: none copies completely. They give 334 distinct write probabilities.
 - Products that commute with \(S_{12}\). One gate: 6 gates, with write probabilities \(4/9\) and \(8/9\). At most two gates: 60 gates, with write probabilities \(0\), \(8/81\), \(32/81\), \(4/9\), \(52/81\), \(8/9\) and \(80/81\). At most three gates: 438 gates, with 29 distinct write probabilities, none equal to 1. The largest is still \(80/81\).
 
+## What `register_pairs.py` checks
+
+This program asks whether a larger register helps. Cells 1 and 2 are the recorded pair. The register is \(m\) further pairs of cells, so there are \(n=2+2m\) cells. Each register pair is blank in the singlet. The writing gates are gates on rational rays that commute with \(S_{12}\). There are two kinds: a D gate on cells \((1,2,a)\) with \(x=(x_0;x_1,-x_1,0)\), and a gate that acts only on three register cells. For a D gate put \(z=x_0-\sqrt{-2}\,x_1\). The program prints one JSON object in the same format as `ray_gates.py`, with 12 checks. Every value below appears in `register_pairs.expected.json`. There is no Lean declaration for these results.
+
+**The result.** Take any \(m\) and any finite product \(U\) of such gates. The two branches \(S_{12}=+1\) and \(S_{12}=-1\) leave register states with overlap amplitude \(A\). Then \(A\equiv1\) modulo every prime above 2. So \(A\ne0\), and no reading of the register tells \(S_{12}=+1\) from \(S_{12}=-1\) with certainty. For four cells (\(m=1\)), \(\lvert A\rvert^2=1-w\), which agrees with `ray_gates.py`.
+
+**The proof has three steps.** The program checks the finite part of each.
+
+- (i) Pauli order. Let \(O\) be the combinations of Pauli strings on the cells with coefficients integral at 2. Conjugation by every gate on a rational ray maps \(O\) to \(O\). The program checks this exactly for the 48 gates with \(N\in\{1,2,4\}\) (on 9 one-site strings) and for the ray \((0;1,1,1)\). For the class with \(q_0\) odd and \(q_1,q_2,q_3\) even, the argument is by hand. The program checks the Pauli form of the gate on 7 rays and the coefficients of \(\sqrt N\,g\) on 11 sample rays of this class. As a redundant test it checks the conjugation for 19 further rays. That these generate all gates on rational rays, up to scalars, is a hand argument. The program checks the parity bookkeeping of this reduction for all primitive \(q\) with \(\lvert q_i\rvert\le4\): with \(N\) odd, 1248 with three odd entries and 1992 with one odd entry; 2376 with \(N\) twice odd and 240 with \(N\) four times odd.
+- (ii) D gates. On \(S_{12}=-1\) a D gate is the phase \(\bar z\). On \(S_{12}=+1\) it is \((z+2)/3-((z-1)/3)(S_{1a}+S_{2a}-1)\), and \(S_{1a}+S_{2a}-1=\sum_iJ_i\sigma_a^i\), where \(J\) is the spin 1 of the pair. The program checks this form on 13 rays.
+- (iii) In a product of singlets, the normalised expectation of a Pauli string is \(0\), \(1\) or \(-1\). The program checks this.
+
+The step that joins (i), (ii) and (iii) is a hand argument. It moves the register gates to the left, takes one third of the trace over the spin 1 of the pair, and applies (iii). The program cannot check it.
+
+**The claim on random products.** The program also tests the claim itself. It draws random products of up to 10 gates with fixed seeds, for \(m=1,2,3,4\) (600, 600, 400 and 150 products; 4, 6, 8 and 10 cells). The register gates use the Hurwitz gates and six other rays. It computes \(A\) exactly in \(\mathbb Z[\sqrt{-2}]\) with odd denominators. In every product \(A-1\) has positive valuation at \(\sqrt{-2}\) and \(\lvert A\rvert^2\le1\). The smallest \(\lvert A\rvert^2\) found is \(33017/43046721\), \(19073099/80712601875\), \(1/6561\) and \(187/177147\) for \(m=1,2,3,4\).
+
 ## Scope
 
 These results are consequences of standard quantum mechanics on this structure. They give no number that separates the model from the standard theory.
@@ -218,6 +234,8 @@ In `chirality_copy.py`, the step from the block check to "no gate with real rati
 In `hurwitz_words.py`, the bounds for a general number \(L\) of gates are a hand argument from integrality and reduction modulo \(\sqrt{-2}\). The program checks products of at most two gates, products of at most four gates that commute with \(S_{12}\), and two explicit products. A floating-point search found no value above \(6536/6561\) among products of at most six gates. That search is not in this program and is not checked exactly. Restricting the gates to the Hurwitz gates is an assumption, not a result.
 
 In `ray_gates.py`, the result for a general \(q\) and a product of any length is a hand argument from parity and integrality at 2. The program checks exactly only the octahedral gates and the parities listed above. Gates with \(N\) other than 1, 2 and 4 have entries containing \(\sqrt N\). Their products were not computed exactly. A floating-point search over the 544 primitive \(q\) with entries of absolute value at most 2 found a largest write probability of about 0.99985 for products of two gates. That search is not in this program and is not checked exactly. The lower bound \(9^{-L}\) of the Hurwitz case does not hold for general rational rays. The frame of the gates is the one in `hurwitz_gates.py`, with the plus sign. With another frame the result may fail.
+
+`register_pairs.py` is a calculation in standard quantum mechanics for a given gate set. It gives no number that separates the model from the standard theory. The blank register is only a product of singlets. Products in which single gates do not commute with \(S_{12}\) but the product does are not covered.
 
 `hurwitz_gates.py` is a conditional calculation: it restricts the gates to the 24 Hurwitz gates. When \(x\) runs over all rational unit quaternions, \(\lambda\) is still rational, but its values are dense and there is no such finite table.
 
@@ -267,6 +285,12 @@ cmp hurwitz_words.expected.json "$run_dir/hurwitz-words.json"
 run_dir=$(mktemp -d)
 python3 -B ray_gates.py > "$run_dir/ray-gates.json"
 cmp ray_gates.expected.json "$run_dir/ray-gates.json"
+~~~
+
+~~~sh
+run_dir=$(mktemp -d)
+python3 -B register_pairs.py > "$run_dir/register-pairs.json"
+cmp register_pairs.expected.json "$run_dir/register-pairs.json"
 ~~~
 
 [Chapter 39 background-free records](https://github.com/the-omega-institute/trureturing-books/issues/10592)

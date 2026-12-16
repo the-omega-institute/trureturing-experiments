@@ -1,0 +1,100 @@
+{
+ "checks": {
+  "claim.random_words.pairs_1": {
+   "ok": true,
+   "value": {
+    "cells": 4,
+    "smallest_overlap_squared": "33017/43046721",
+    "states": 4,
+    "words": 600
+   }
+  },
+  "claim.random_words.pairs_2": {
+   "ok": true,
+   "value": {
+    "cells": 6,
+    "smallest_overlap_squared": "19073099/80712601875",
+    "states": 15,
+    "words": 600
+   }
+  },
+  "claim.random_words.pairs_3": {
+   "ok": true,
+   "value": {
+    "cells": 8,
+    "smallest_overlap_squared": "1/6561",
+    "states": 56,
+    "words": 400
+   }
+  },
+  "claim.random_words.pairs_4": {
+   "ok": true,
+   "value": {
+    "cells": 10,
+    "smallest_overlap_squared": "187/177147",
+    "states": 210,
+    "words": 150
+   }
+  },
+  "d_gates.form_on_both_sectors": {
+   "ok": true,
+   "value": {
+    "rays": 13
+   }
+  },
+  "pauli_order.further_rays": {
+   "ok": true,
+   "value": {
+    "non_integral_coefficients": 0,
+    "rays": 19
+   }
+  },
+  "pauli_order.octahedral_gates": {
+   "ok": true,
+   "value": {
+    "gates": 48,
+    "non_integral_coefficients": 0,
+    "one_site_strings": 9
+   }
+  },
+  "pauli_order.pauli_form_of_gate": {
+   "ok": true,
+   "value": {
+    "rays": 7
+   }
+  },
+  "pauli_order.ray_0111": {
+   "ok": true,
+   "value": {
+    "non_integral_coefficients": 0
+   }
+  },
+  "pauli_order.rays_q0_odd_rest_even_are_units": {
+   "ok": true,
+   "value": {
+    "rays": 11
+   }
+  },
+  "pauli_order.reduction_to_generators": {
+   "ok": true,
+   "value": {
+    "four_times_odd": 240,
+    "odd_one_odd_entry": 1992,
+    "odd_three_odd_entries": 1248,
+    "twice_odd": 2376
+   }
+  },
+  "singlet.pauli_expectations": {
+   "ok": true,
+   "value": {
+    "values": [
+     -1,
+     0,
+     1
+    ]
+   }
+  }
+ },
+ "failed": [],
+ "ok": true
+}
