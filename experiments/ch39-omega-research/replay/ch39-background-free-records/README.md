@@ -6,7 +6,7 @@ Notation. \(S_{ij}\) swaps cells \(i\) and \(j\). \(P=(S_{12}+S_{23}+S_{31})/3\)
 
 Nine standard-library programs check these results exactly. `verify.py` works over the Gaussian rationals. `finite_gates.py` works over \(\mathbb Q(i,\sqrt3)\). `four_cells.py` works over the rationals. `hurwitz_gates.py` works over \(\mathbb Q(i,\sqrt2)\). `chirality_copy.py` works over the rationals. `hurwitz_words.py` works over \(\mathbb Z[\sqrt{-2}][1/3]\). `ray_gates.py` works over \(\mathbb Z[i,\sqrt2][1/3]\) and the integers. `register_pairs.py` works over \(\mathbb Q(\zeta_8)\) with square roots of odd numbers, and over \(\mathbb Z[\sqrt{-2}]\) with odd denominators. `gap_height.py` works over the integers, \(\mathbb Q(\sqrt{-2})\) and \(\mathbb Z[\sqrt{-2}][\sqrt N]\). None uses floating point in its checks.
 
-Eleven more programs replay later hand derivations on the same carrier. `medium_law.py`, `two_gate_bound.py`, `two_adic.py` and `record_heights.py` use the standard library only and no floating point in their checks. `chsh_rays.py` and `chain_rays.py` also use the standard library only. They compare angle sums with a float when the difference exceeds \(10^{-9}\), and exactly with Gaussian integers otherwise. `gate_count.py`, `chsh_directions.py`, `chain_circle.py` and `chain_vectors.py` use NumPy. `gate_count.py` uses floats only for sums of integers below \(2^{52}\), which are exact. `chain_vectors.py` works on integers only. `chsh_window.py` uses mpmath at 80 digits only to list candidate rays, with a widened threshold; all its decisions on the listed rays are exact. `chsh_directions.py` uses floats only to select candidates, and recomputes each kept configuration with exact rationals. `chain_circle.py` is the exception: the value it reports is attained exactly, but its optimality rests on a float search. Each section says whether the program is exhaustive or sampled, and gives its range and run time. Run times were measured on one machine with four cores.
+Twelve more programs replay later hand derivations on the same carrier. `medium_law.py`, `two_gate_bound.py`, `two_adic.py` and `record_heights.py` use the standard library only and no floating point in their checks. `chsh_rays.py` and `chain_rays.py` also use the standard library only. They compare angle sums with a float when the difference exceeds \(10^{-9}\), and exactly with Gaussian integers otherwise. `gate_count.py`, `chsh_directions.py`, `chain_circle.py`, `chain_vectors.py` and `chain_split4.py` use NumPy. `gate_count.py` uses floats only for sums of integers below \(2^{52}\), which are exact. `chain_vectors.py` works on integers only. `chain_split4.py` finds its optimum in floats and adds a guaranteed lower bound and a 40-digit recomputation. `chsh_window.py` uses mpmath at 80 digits only to list candidate rays, with a widened threshold; all its decisions on the listed rays are exact. `chsh_directions.py` uses floats only to select candidates, and recomputes each kept configuration with exact rationals. `chain_circle.py` is the exception: the value it reports is attained exactly, but its optimality rests on a float search. Each section says whether the program is exhaustive or sampled, and gives its range and run time. Run times were measured on one machine with four cores.
 
 ## What `verify.py` checks
 
@@ -478,6 +478,41 @@ The reduction is a hand argument, which the program uses as stated. Replace the 
 
 For \(k=2,\dots,18\), the last window ending at \(M=9369318\), the program finds exactly four admissible rays in each window. For \(k=2\) they are \([2:1],[3:1],[5:2],[5:3]\). For \(k\ge3\) they are \([P_k:P_{k-1}]\), \([H_k:H_{k-1}]\), \([P_{k+1}:P_k]\) and one ray with \(m^2-2mn-n^2=\pm17\). That ray is \([16:7]\) for \(k=3\), and each window maps it to \([2m+n:m]\). The multisets that satisfy \(\sum_iu_i\ge0\) number 25 for \(k=2\), 27 for odd \(k\ge3\) and 9 for even \(k\ge4\). The largest \(S\) is \(S^*\), attained only by \(\{[P_k:P_{k-1}],[P_k:P_{k-1}],[H_k:H_{k-1}],[H_k:H_{k-1}]\}\). The first values are \(14/5,82/29,478/169,2786/985,16238/5741\). That these values are attained is a separate step. For \(k=2\) to 5, `chsh_rays.py` builds coplanar witnesses from rational vectors and checks them (reading B ladder up to \(M=45\)). For \(k\ge6\), attainment rests on a hand argument together with the checked identity below. The reduction itself, \(S=\sum_i\cos(\pi/4+u_i)\) with \(\sum_iu_i\ge0\) and \(G\ge0\), is a hand argument. The program also checks \((P_k+iP_{k-1})(H_k+iH_{k-1})=(1+i)P_{2k-1}\) for \(k\le40\).
 
+## What `chain_split4.py` checks
+
+This program studies the chained quantity of `chain_rays.py` on reading E, the depth-\(L\) edge-sum direction set. The edge-sum subdivision splits a cell \((a,b,c)\) of three integer vectors into four cells,
+\[
+\operatorname{split4}(a,b,c)=\{(a,a+b,a+c),\ (a+b,b,b+c),\ (a+c,b+c,c),\ (a+b,b+c,c+a)\},
+\]
+without reducing the new vectors. It starts from the root cell \((e_1,e_2,e_3)\). The directions are either the vertices of depth \(L\), or the face directions, which are the sums of the three vertices of a cell divided by the gcd of their entries. Either set is taken in all eight octants. The directions are actual vectors, so every chain is a configuration and no realisability criterion is needed.
+
+**Construction.** For \(L=0,\dots,4\), one octant has \(4^L\) cells and \(\binom{2^L+2}{2}\) vertices, and every vertex is primitive. At \(L=3\) there are 45 vertices. The primes dividing their squared norms are exactly 2, 3, 5, 7, 11 and 13. At \(L=4\) there are 153 vertices, and the primes are 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 41, 43 and 53. So 31, 37 and 47 do not occur. The program checks that each direction set is closed under all 48 signed coordinate permutations, for every direction. So every chain is the image of one that starts at an orbit representative.
+
+**Search and evidence.** Inner products are exact integers. Each cosine is \(\mathrm{dot}/\sqrt{NN'}\), computed with elementwise IEEE operations, so the floats do not depend on a linear-algebra library. The search is single-source Bellman–Ford with a step limit, from each orbit representative. "No limit" means the search runs until no distance changes. The optimum itself is a float result. The program therefore gives a guaranteed lower bound by a second search. In it every edge cost is lowered by \(\delta=10^{-12}\), and every closing term \(1-\cos\theta_L\) is raised by \(\delta\). The argument is as follows:
+- Each float cost differs from the true cost by at most \(8u\), with \(u=2^{-53}\).
+- Each addition in the search adds at most \(4u\) to a partial sum below 2.
+- Every nonzero step costs more than \(10^{-4}\), so it stays positive after lowering.
+- So as long as \(12u<\delta\), which the program asserts, the float length of every chain is below its true cost.
+- The raised closing term is above the true one.
+- Hence the \(I\) of the second search is at most the true \(I\) of every chain.
+
+For each reported chain, the program recomputes \(I\) with 40 digits and asserts that it lies between the lower bound and the lower bound plus \(10^{-9}\).
+
+| set | directions | \(I\), \(K=35\) | \(I\), no limit | steps |
+| --- | --- | --- | --- | --- |
+| vertices, \(L=2\) | 66 | 0.313779021899 | same | 7 |
+| faces, \(L=2\) | 128 | 0.271121532217 | same | 12 |
+| vertices, \(L=3\) | 258 | 0.177017311767 | same | 15 |
+| faces, \(L=3\) | 512 | 0.136104955160 | same | 27 |
+| vertices, \(L=4\) | 1026 | 0.098970049580 | 0.097871696801 | 35, 42 |
+| faces, \(L=4\) | 2048 | 0.082190589078 | 0.069312766516 | 35, 52 |
+
+The guaranteed lower bounds lie below these values by less than \(3\times10^{-11}\). For the \(L=3\) vertices, the optimal chain lies in the plane \(z=0\). It traverses the intervals \((1,0)\to(3,1)\to(2,1)\to(3,2)\to(1,1)\) and their images, and its 40-digit value equals \(8-6/\sqrt{10}-14/\sqrt{50}-16/\sqrt{65}-10/\sqrt{26}\) to within \(10^{-30}\). The output lists each optimal chain, its number of steps and its closing angle. Other chains with the same value exist, so the reported chain is one of them.
+
+**CHSH.** The program also finds the largest CHSH value over each set, in floats. It recomputes the attaining four directions with 40 digits. On every vertex set the maximum is \(2\sqrt2\), attained for example by \((1,0,0)\), \((0,1,0)\), \((1,1,0)\) and \((1,-1,0)\), and the program asserts this. On the face sets the maxima are about 2.821194, 2.826711 and 2.828318 for \(L=2\), 3 and 4.
+
+The program runs in about 80 seconds and uses NumPy and mpmath.
+
 ## Scope
 
 These results are consequences of standard quantum mechanics on this structure. They give no number that separates the model from the standard theory.
@@ -504,11 +539,11 @@ In `gap_height.py`, the lower bound for \(L\) gates and the integer identity for
 
 The general formulas for \(\mu\) and \(\nu\) are written derivations. `finite_gates.py` checks them on three rational gates. The common factor \(\lvert1+2z\rvert^2/9\) for in-plane correlations holds only for a seed of the \(\Phi^+\) type and measurements in the \(Z\)–\(X\) plane.
 
-The eleven later programs replay hand derivations. Their checks cover finite ranges, and two parts of `two_adic.py` are sampled with fixed seeds. None of them proves a theorem, and there is no Lean declaration for these results. The general statements for any number of gates, any ray height and any register are hand arguments; each section names them. The realisability criteria for CHSH and chained configurations are used as stated and are not checked. The measured CHSH value and the chained Bell experiments that the book compares with are literature results; no program here reproduces them.
+The twelve later programs replay hand derivations. Their checks cover finite ranges, and two parts of `two_adic.py` are sampled with fixed seeds. None of them proves a theorem, and there is no Lean declaration for these results. The general statements for any number of gates, any ray height and any register are hand arguments; each section names them. The realisability criteria for CHSH and chained configurations are used as stated and are not checked. The measured CHSH value and the chained Bell experiments that the book compares with are literature results; no program here reproduces them.
 
 ## Replay
 
-Use Python 3.11 or later without optimization. The expected files of the eleven later programs were produced with Python 3.13.18, NumPy 2.5.3 and mpmath 1.3.0. An independent rerun with Python 3.13, NumPy 2.5.3 and mpmath 1.3.0 reproduced them byte for byte. Each program checks its identities exactly and exits with a nonzero status if any fails.
+Use Python 3.11 or later without optimization. The expected files of the later programs were produced with Python 3.13.18, NumPy 2.5.3 and mpmath 1.3.0. An independent rerun with Python 3.13, NumPy 2.5.3 and mpmath 1.3.0 reproduced them byte for byte. Each program checks its identities exactly and exits with a nonzero status if any fails.
 
 ~~~sh
 run_dir=$(mktemp -d)
@@ -630,6 +665,12 @@ python3 -B chsh_window.py > "$run_dir/chsh-window.json"
 cmp chsh_window.expected.json "$run_dir/chsh-window.json"
 ~~~
 
-`gate_count.py`, `chsh_directions.py`, `chain_circle.py` and `chain_vectors.py` need NumPy, and `chsh_window.py` needs mpmath. The expected files hold the default runs. `chsh_directions.py --full` prints the larger ranges described in its section and passes. `gate_count.py --full` has not been run to completion. Neither option has an expected file.
+~~~sh
+run_dir=$(mktemp -d)
+python3 -B chain_split4.py > "$run_dir/chain-split4.json"
+cmp chain_split4.expected.json "$run_dir/chain-split4.json"
+~~~
+
+`gate_count.py`, `chsh_directions.py`, `chain_circle.py`, `chain_vectors.py` and `chain_split4.py` need NumPy, and `chsh_window.py` and `chain_split4.py` need mpmath. The expected files hold the default runs. `chsh_directions.py --full` prints the larger ranges described in its section and passes. `gate_count.py --full` has not been run to completion. Neither option has an expected file.
 
 [Chapter 39 background-free records](https://github.com/the-omega-institute/trureturing-books/issues/10592) · [Chapter 39 rational rays and CHSH ceilings](https://github.com/the-omega-institute/trureturing-books/issues/10650)
