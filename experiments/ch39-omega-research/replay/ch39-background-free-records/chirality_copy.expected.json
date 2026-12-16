@@ -1,0 +1,154 @@
+{
+  "blind.readings_on_cells_234_do_not_depend_on_the_state_of_pair_12": {
+    "ok": true
+  },
+  "blind.relabellings_that_move_cell_1_can_depend_on_it": {
+    "ok": true,
+    "value": 14
+  },
+  "complex.S12_preserving_gate_induces_the_real_record_followed_by_a_partial_exchange": {
+    "ok": true,
+    "value": {
+      "cos": "1/3",
+      "relative_phase": "63/65 + -16/65 i"
+    }
+  },
+  "complex.block_decomposition": {
+    "ok": true
+  },
+  "copy.each_chirality_cubed_is_minus_3_times_itself": {
+    "ok": true
+  },
+  "copy.generator_T_minus_Tt_is_minus_quarter_of_the_sum": {
+    "ok": true
+  },
+  "copy.restricted_chirality_is_half_the_sum": {
+    "ok": true
+  },
+  "copy.sum_squared_is_minus_8_times_E1_plus_E2": {
+    "ok": true
+  },
+  "four_cells.TtT_is_half_E1": {
+    "ok": true
+  },
+  "four_cells.it_changes_sign_under_S34": {
+    "ok": true
+  },
+  "four_cells.real_antisymmetric_generators_4_one_commutes_with_S12": {
+    "ok": true,
+    "value": {
+      "antisymmetric": 4,
+      "antisymmetric_commuting_with_S12": 1,
+      "commuting_with_S12": 8,
+      "span": 14
+    }
+  },
+  "four_cells.spin_1_projection": {
+    "ok": true
+  },
+  "four_cells.that_one_is_K234_plus_K134": {
+    "ok": true
+  },
+  "four_cells.two_chiralities_generate_all_4_real_generators": {
+    "ok": true,
+    "value": 4
+  },
+  "rational.block_from_E1_to_E2_is_a_rational_multiple_of_T": {
+    "ok": true,
+    "value": [
+      "-1",
+      "0",
+      "1"
+    ]
+  },
+  "rational.copy_gates_with_probability_8_9_288_289_9800_9801": {
+    "ok": true,
+    "value": {
+      "cos=1/17": "288/289",
+      "cos=1/3": "8/9",
+      "cos=1/99": "9800/9801"
+    }
+  },
+  "rational.gaussian_rational_gate_copies_completely": {
+    "ok": true
+  },
+  "three_cells.real_antisymmetric_generators_1_none_commutes_with_S12": {
+    "ok": true,
+    "value": {
+      "antisymmetric": 1,
+      "antisymmetric_commuting_with_S12": 0,
+      "span": 5
+    }
+  },
+  "triple.frame": {
+    "ok": true
+  },
+  "triple.gate_x_minus_1_commutes_with_S12_and_copies_with_probability_8_9": {
+    "ok": true
+  },
+  "triple.hurwitz_gates_record_table": {
+    "ok": true,
+    "value": {
+      "S34+|triplet=0 S34+|singlet=0 S12_flips=0": 1,
+      "S34+|triplet=1/2 S34+|singlet=1/2 S12_flips=1/6": 4,
+      "S34+|triplet=1/4 S34+|singlet=1/4 S12_flips=1/12": 4,
+      "S34+|triplet=11/36 S34+|singlet=3/4 S12_flips=1/4": 4,
+      "S34+|triplet=25/36 S34+|singlet=1/4 S12_flips=1/12": 4,
+      "S34+|triplet=3/4 S34+|singlet=3/4 S12_flips=1/4": 4,
+      "S34+|triplet=5/9 S34+|singlet=1 S12_flips=1/3": 2,
+      "S34+|triplet=8/9 S34+|singlet=0 S12_flips=0": 1
+    }
+  },
+  "triple.outcome_probabilities_from_a_singlet_pair": {
+    "ok": true
+  },
+  "triple.outcome_probabilities_from_a_triplet_pair": {
+    "ok": true
+  },
+  "triple.sample_gates_are_unitary": {
+    "ok": true
+  },
+  "word.a_pair_off_the_curve_does_not_preserve_S12": {
+    "ok": true
+  },
+  "word.four_chirality_gates_give_an_exact_copy_gate": {
+    "ok": true,
+    "value": {
+      "t=1 u=-1/3": {
+        "copy_probability": "32/81",
+        "cos": "-7/9"
+      },
+      "t=1/7 u=-1/17": {
+        "copy_probability": "5807232/28398241",
+        "cos": "4753/5329"
+      },
+      "t=41 u=41/57": {
+        "copy_probability": "17517801375872/18467036534241",
+        "cos": "-974287/4297329"
+      },
+      "t=7 u=7/9": {
+        "copy_probability": "10543232/10556001",
+        "cos": "113/3249"
+      }
+    }
+  },
+  "word.powers_of_the_hurwitz_word_have_denominators_9^n": {
+    "ok": true,
+    "value": [
+      9,
+      81,
+      729,
+      6561,
+      59049,
+      531441,
+      4782969,
+      43046721
+    ]
+  },
+  "word.rational_chirality_gates_are_orthogonal_and_contain_the_hurwitz_ones": {
+    "ok": true
+  },
+  "word.the_hurwitz_word_has_cos_minus_7_9": {
+    "ok": true
+  }
+}
