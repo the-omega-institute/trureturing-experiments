@@ -4,7 +4,7 @@ The carrier is three two-level cells, \(\mathbb C^2\otimes\mathbb C^2\otimes\mat
 
 Notation. \(S_{ij}\) swaps cells \(i\) and \(j\). \(P=(S_{12}+S_{23}+S_{31})/3\) projects onto spin \(3/2\), and \(Q=I-P\). Put \(X_{ij}=S_{ij}-P\), \(K=X_{12}X_{23}-X_{23}X_{12}\), \(\chi=2iK\) and \(D=X_{23}-X_{31}\). For a state \(\rho\), put \(m_{ij}=\operatorname{Tr}(S_{ij}\rho)\), \(s=(m_{12}+m_{23}+m_{31})/3\), \(d_{ij}=m_{ij}-s\) and \(\chi=\operatorname{Tr}(\chi\rho)\). The pair record \((i,j)\) uses the projectors \((I\pm S_{ij})/2\).
 
-Nine standard-library programs check these results exactly. `verify.py` works over the Gaussian rationals. `finite_gates.py` works over \(\mathbb Q(i,\sqrt3)\). `four_cells.py` works over the rationals. `hurwitz_gates.py` works over \(\mathbb Q(i,\sqrt2)\). `chirality_copy.py` works over the rationals. `hurwitz_words.py` works over \(\mathbb Z[\sqrt{-2}][1/3]\). `ray_gates.py` works over \(\mathbb Z[i,\sqrt2][1/3]\) and the integers. `register_pairs.py` works over \(\mathbb Q(\zeta_8)\) with square roots of odd numbers, and over \(\mathbb Z[\sqrt{-2}]\) with odd denominators. `gap_height.py` works over the integers and \(\mathbb Q(\sqrt{-2})\). None uses floating point in its checks.
+Nine standard-library programs check these results exactly. `verify.py` works over the Gaussian rationals. `finite_gates.py` works over \(\mathbb Q(i,\sqrt3)\). `four_cells.py` works over the rationals. `hurwitz_gates.py` works over \(\mathbb Q(i,\sqrt2)\). `chirality_copy.py` works over the rationals. `hurwitz_words.py` works over \(\mathbb Z[\sqrt{-2}][1/3]\). `ray_gates.py` works over \(\mathbb Z[i,\sqrt2][1/3]\) and the integers. `register_pairs.py` works over \(\mathbb Q(\zeta_8)\) with square roots of odd numbers, and over \(\mathbb Z[\sqrt{-2}]\) with odd denominators. `gap_height.py` works over the integers, \(\mathbb Q(\sqrt{-2})\) and \(\mathbb Z[\sqrt{-2}][\sqrt N]\). None uses floating point in its checks.
 
 ## What `verify.py` checks
 
@@ -225,7 +225,7 @@ This is at least \(9^{-m}\), with equality exactly when every gate is \(g(-1)\).
 
 ## What `gap_height.py` checks
 
-This program asks how small the overlap \(A\) can be. The setting is that of `register_pairs.py`, with D gates only. Each ray \(q=(q_0;q_1,-q_1,0)\) has \(N=q_0^2+2q_1^2\) equal to a perfect square \(n^2\). Then \(x=q/n\) is rational, and \(z=w/n\) with \(w=q_0-\sqrt{-2}\,q_1\) in \(\mathbb Z[\sqrt{-2}]\). The program prints one JSON object in the same format as `register_pairs.py`, with 7 checks. The values below are those in `gap_height.expected.json`. There is no Lean declaration for these results.
+This program asks how small the overlap \(A\) can be. The setting is that of `register_pairs.py`, with D gates only. A ray is \(q=(q_0;q_1,-q_1,0)\) with \(N=q_0^2+2q_1^2\). The first four parts take rays whose \(N\) is a perfect square \(n^2\); the fifth part takes conjugate pairs on any rational ray. For a square \(N\), \(x=q/n\) is rational, and \(z=w/n\) with \(w=q_0-\sqrt{-2}\,q_1\) in \(\mathbb Z[\sqrt{-2}]\). The program prints one JSON object in the same format as `register_pairs.py`, with 10 checks. The values below are those in `gap_height.expected.json`. There is no Lean declaration for these results.
 
 **Height bound for \(L\) gates.** Take \(L\) such gates on any number \(m\) of pairs. Then \(3^L\prod_j\bar w_j\,A\) lies in \(\mathbb Z[\sqrt{-2}]\) and is congruent to 1 modulo \(\sqrt{-2}\). So it is not zero, and \(\lvert A\rvert^2\ge1/(9^L\prod_jN_j)\). The reason is a hand argument. \(3n\,g\) is a combination of permutation matrices with coefficients in \(\mathbb Z[\sqrt{-2}]\), so \(3^L\prod_jn_j\,U\) has entries in \(\mathbb Z[\sqrt{-2}]\). The extra factors in \(A\) are \(\prod_jz_j=\prod_jw_j/n_j\) and \(1/2^m\), and \(n_j^2/w_j=\bar w_j\). That \(A\) is integral at 2 with \(A\equiv1\) is the result of the `register_pairs.py` section. The program checks the bound on random products with fixed seeds, using rays with \(n\le60\): 300, 300 and 150 products of at most 6, 6 and 5 gates for \(m=1,2,3\) (4, 6 and 8 cells). In each, \(3^L\prod_j\bar w_j\,A\) is in \(\mathbb Z[\sqrt{-2}]\) with odd real part, and \(\lvert A\rvert^2\cdot9^L\prod_jN_j\ge1\). The smallest values of this ratio are 1, 33 and 33. The ratio 1 comes from a single \(g(-1)\).
 
@@ -244,7 +244,23 @@ The program checks both formulas against the exact four-cell computation for the
 | \((-4634559321607,26011399680200,37076474572857)\) | \(1/333688271155713\) |
 | \((-3737317906056883207,20975644724880384280,29898543248455065657)\) | \(1/269086889236095590913\) |
 
-So with two gates on one pair, \(A\) can be as small as we like without being zero. Counting gates alone gives no lower bound; the bound must involve the height of the rays. For \(m=1\) the write probability is \(1-\lvert A\rvert^2\). The first ray gives \(1-1/513^2=1-1/263169\).
+**Conjugate pairs on any rational ray.** Now let \(q=(q_0;q_1,-q_1,0)\) be any rational ray, whether or not \(N\) is a perfect square, and take \(z'=\bar z\). Then
+\[
+A=\frac{1+8\operatorname{Re}z}{9}=\frac{\sqrt N+8q_0}{9\sqrt N}.
+\]
+The two-gate formula holds for any \(z,z'\) on the unit circle. This is a hand argument: \(A\) is a polynomial in \(x_0,x_1,x_0',x_1'\) and agrees with the formula on the dense set of rational points. The program also checks \(A\) directly on 12 rays by an exact four-cell computation in \(\mathbb Z[\sqrt{-2}][\sqrt N]\). For most of these rays \(N\) is not a perfect square.
+
+Put \(k=(\sqrt N+8q_0)(\sqrt N-8q_0)=N-64q_0^2=2q_1^2-63q_0^2\), an integer. It is not 0, 1 or \(-1\). Modulo 3, \(k\equiv2q_1^2\) is 0 or 2, so \(k\ne1\). Modulo 7, \(k\) is 0, 1, 2 or 4, so \(k\ne-1\). And \(k=0\) needs \(63q_0^2=2q_1^2\), which has no nonzero integer solution. This is a hand argument. The program checks it on the 729907 coprime pairs with \(0\le q_0\le400\) and \(0\le q_1\le3000\), where the smallest \(\lvert k\rvert\) is 2. Hence
+\[
+\lvert A\rvert=\frac{\lvert k\rvert}{9\sqrt N\,\lvert\sqrt N-8q_0\rvert}\ge\frac{2}{81N},
+\]
+because \(\lvert\sqrt N-8q_0\rvert\le9\sqrt N\). The program checks this bound with an integer inequality in the same range.
+
+\(k=2\) holds exactly when \(q_0=\pm2t\), \(q_1=\pm s\) and \(s^2-126t^2=1\); this is a hand argument, since \(k=2\) forces \(q_0\) even. In the checked range it occurs only at \((q_0,q_1)=(0,1)\) and \((80,449)\). Take \(q_0=-2t\). Then \(N=256t^2+2\) and \(\lvert A\rvert=2/(9\sqrt N(\sqrt N+16t))\), so \(9N\lvert A\rvert\to1\) along this family. In the checked range the values with \(\lvert k\rvert\le8\) are \(k=-7\) once, at \((5,28)\), and \(k=2\) twice.
+
+Among the 1094 rays with \(N\le3249\), \(q_0\le0\) and \(q_1\ge0\), the conjugate pair closest to zero is \(q=(-5;28,-28,0)\) with \(N=1593\) and \(k=-7\). There \(\lvert A\rvert^2=49/(81\cdot1593\,(\sqrt{1593}+40)^2)\), and the program places it between \(49/825811200\) and \(49/805294953\). It checks that this upper bound is below the lower bound of every other ray in the list. The runner-up is \((-7;39,-39,0)\) with \(N=3091\) and \(k=-45\). For comparison, the square family at \(N=3249\) gives \(\lvert A\rvert^2=1/263169\).
+
+So with two gates on one pair, \(A\) can be as small as we like without being zero. Counting gates alone gives no lower bound; the bound must involve the height of the rays. For \(m=1\) the write probability is \(1-\lvert A\rvert^2\). The first ray gives \(1-1/513^2=1-1/263169\). Measured by the height \(N\), the square family gives \(\lvert A\rvert=1/(9\sqrt N)\). Conjugate pairs on general rational rays reach about \(1/(9N)\), and never go below \(2/(81N)\).
 
 ## Scope
 
@@ -266,7 +282,7 @@ In `ray_gates.py`, the result for a general \(q\) and a product of any length is
 
 `register_pairs.py` is a calculation in standard quantum mechanics for a given gate set. It gives no number that separates the model from the standard theory. The blank register is only a product of singlets. Products in which single gates do not commute with \(S_{12}\) but the product does are not covered.
 
-`gap_height.py` checks only rays whose \(N\) is a perfect square. Rays with \(N\) not a square are not checked there. The integrality argument for \(L\) gates and the location of the zero for two continuous gates are hand arguments.
+In `gap_height.py`, the lower bound for \(L\) gates and the integer identity for two gates are checked only on rays whose \(N\) is a perfect square. When \(N\) is not a square, only conjugate pairs are checked. Two gates that do not form a conjugate pair, with \(N\) not a square, are not checked. The integrality argument for \(L\) gates and the location of the zero for two continuous gates are hand arguments.
 
 `hurwitz_gates.py` is a conditional calculation: it restricts the gates to the 24 Hurwitz gates. When \(x\) runs over all rational unit quaternions, \(\lambda\) is still rational, but its values are dense and there is no such finite table.
 

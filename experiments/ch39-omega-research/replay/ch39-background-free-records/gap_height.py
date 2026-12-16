@@ -28,6 +28,12 @@ Checked here, all with exact integer arithmetic:
  4. L gates on m pairs: 3^L * prod(conj w_j) * A lies in Z[sqrt(-2)] and is
     not zero, so |A|^2 >= 1/(9^L prod N_j).
 
+ 5. the conjugate pair on any rational ray, N a square or not:
+    A = (sqrt(N) + 8 q0)/(9 sqrt(N)), and (sqrt(N) + 8 q0)(sqrt(N) - 8 q0)
+    = 2 q1^2 - 63 q0^2 =: k.  The integer k is never 0, 1 or -1, so
+    |A| >= 2/(81 N).  k = 2 exactly on q0 = +-2t, q1 = +-s with
+    s^2 - 126 t^2 = 1, and there |A| is about 1/(9N).
+
 Pure standard library.  Prints JSON and exits 0 when every check passes.
 """
 import itertools
@@ -271,6 +277,112 @@ def run_words(m, trials, maxlen, seed):
 for m, trials, maxlen, seed in ((1, 300, 6, 21), (2, 300, 6, 22), (3, 150, 5, 23)):
     ok, info = run_words(m, trials, maxlen, seed)
     check("words.height_bound.pairs_%d" % m, ok, info)
+
+# ---------- part 5: the conjugate pair on any rational ray ----------
+# Elements of Z[sqrt(-2)][sqrt(N)] are 4-tuples (a0, a1, b0, b1)
+# = a0 + a1 sqrt(-2) + (b0 + b1 sqrt(-2)) sqrt(N).
+
+def e_add(u, v):
+    return tuple(x + y for x, y in zip(u, v))
+
+
+def e_mul(u, v, N):
+    a, b, c, d = u[:2], u[2:], v[:2], v[2:]
+    lo = r_add(r_mul(a, c), tuple(N * t for t in r_mul(b, d)))
+    hi = r_add(r_mul(a, d), r_mul(b, c))
+    return lo + hi
+
+
+def conjugate_pair_overlap(q0, q1):
+    """<up up, R0| 3 sqrt(N) D_4(conj z) * 3 sqrt(N) D_3(z) |up up, R0> on four cells,
+    as an element of Z[sqrt(-2)][sqrt(N)].  A is this divided by 9 N * 2."""
+    N = q0 * q0 + 2 * q1 * q1
+    sp = Cells(4, 1)
+    zero = (0, 0, 0, 0)
+
+    def scaled_gate(cell, p1):
+        S12, S2a, Sa1 = sp.swap(1, 2), sp.swap(2, cell), sp.swap(cell, 1)
+        C = [S12[S2a[i]] for i in range(sp.N)]
+        Ci = [S2a[S12[i]] for i in range(sp.N)]
+        Id = list(range(sp.N))
+        return [((2 * q0, 0, 1, 0), Id), ((-q0, 0, 1, 0), C), ((-q0, 0, 1, 0), Ci),
+                ((0, -2 * p1, 0, 0), S12), ((0, p1, 0, 0), S2a), ((0, p1, 0, 0), Sa1)]
+
+    def apply(terms, x):
+        y = [zero] * sp.N
+        for c, p in terms:
+            for i in range(sp.N):
+                if x[i] != zero:
+                    y[p[i]] = e_add(y[p[i]], e_mul(c, x[i], N))
+        return y
+
+    start = [(a[0], a[1], 0, 0) for a in sp.blank([(3, 4)])[1]]
+    u = apply(scaled_gate(4, -q1), apply(scaled_gate(3, q1), start))
+    total = zero
+    for a, b in zip(start, u):
+        if a != zero:
+            total = e_add(total, tuple(a[0] * t for t in b))     # start has real integer entries
+    return N, total
+
+
+ok = True
+sample = [(-5, 28), (-80, 449), (1, 1), (0, 1), (3, 2), (-2, 11), (-3, 17), (-7, 40), (-1, 0), (-4, 23), (5, -6), (-9, 50)]
+for q0, q1 in sample:
+    N, total = conjugate_pair_overlap(q0, q1)
+    ok &= total == (2 * N, 0, 16 * q0, 0)                        # A = (N + 8 q0 sqrt(N)) / (9 N)
+check("conjugate_pair.any_ray_formula", ok, {"rays": len(sample)})
+
+ok = True
+count = 0
+smallest = None
+k_two = []
+k_values = {}
+for q0 in range(0, 401):
+    for q1 in range(0, 3001):
+        if (q0, q1) == (0, 0) or math.gcd(q0, q1) != 1:
+            continue
+        count += 1
+        k = 2 * q1 * q1 - 63 * q0 * q0
+        ok &= k not in (0, 1, -1)
+        if abs(k) <= 8:
+            k_values[k] = k_values.get(k, 0) + 1
+        if k == 2:
+            k_two.append([q0, q1])
+        if smallest is None or abs(k) < smallest:
+            smallest = abs(k)
+        N = q0 * q0 + 2 * q1 * q1
+        # |A| >= 2/(81 N) for the ray (-q0; q1, -q1, 0), the sign that brings A near zero:
+        # 81 N (sqrt(N) - 8 q0)^2 >= 4, i.e. 81 N (N + 64 q0^2) - 4 >= 1296 N q0 sqrt(N)
+        lhs = 81 * N * (N + 64 * q0 * q0) - 4
+        ok &= lhs > 0 and lhs * lhs >= 1296 * 1296 * N ** 3 * q0 * q0
+ok &= smallest == 2
+ok &= all(a % 2 == 0 and b * b - 126 * (a // 2) ** 2 == 1 for a, b in k_two)
+ok &= [0, 1] in k_two and [80, 449] in k_two
+check("conjugate_pair.integer_k", ok,
+      {"rays_up_to_sign": count, "smallest_abs_k": smallest, "k_equal_2_at": k_two,
+       "values_with_abs_k_at_most_8": {str(k): v for k, v in sorted(k_values.items())}})
+
+ok = True
+bounds = []
+for q0 in range(-57, 1):
+    for q1 in range(0, 41):
+        N = q0 * q0 + 2 * q1 * q1
+        if N == 0 or N > 3249 or math.gcd(q0, q1) != 1:
+            continue
+        # A^2 = k^2 / (81 N (sqrt(N) - 8 q0)^2); bracket it between two rational numbers
+        k = 2 * q1 * q1 - 63 * q0 * q0
+        root = math.isqrt(N)
+        lo = Fr(k * k, 81 * N * (root + 1 - 8 * q0) ** 2)
+        hi = Fr(k * k, 81 * N * (root - 8 * q0) ** 2)
+        bounds.append((hi, lo, q0, q1, N, k))
+bounds.sort()
+hi, lo, q0, q1, N, k = bounds[0]
+ok &= (q0, q1, N, k) == (-5, 28, 1593, -7)
+ok &= all(hi < other[1] for other in bounds[1:])            # strictly closer than every other ray
+ok &= Fr(1, 17000000) < lo and hi < Fr(1, 16000000)
+check("conjugate_pair.closest_with_N_at_most_3249", ok,
+      {"rays_with_q0_at_most_0": len(bounds), "q0": q0, "q1": q1, "N": N, "k": k,
+       "overlap_squared_between": [str(lo), str(hi)], "runner_up": list(bounds[1][2:])})
 
 print(json.dumps({"ok": not FAILED, "failed": FAILED, "checks": RESULT}, indent=1, sort_keys=True))
 sys.exit(1 if FAILED else 0)

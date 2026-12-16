@@ -1,5 +1,52 @@
 {
  "checks": {
+  "conjugate_pair.any_ray_formula": {
+   "ok": true,
+   "value": {
+    "rays": 12
+   }
+  },
+  "conjugate_pair.closest_with_N_at_most_3249": {
+   "ok": true,
+   "value": {
+    "N": 1593,
+    "k": -7,
+    "overlap_squared_between": [
+     "49/825811200",
+     "49/805294953"
+    ],
+    "q0": -5,
+    "q1": 28,
+    "rays_with_q0_at_most_0": 1094,
+    "runner_up": [
+     -7,
+     39,
+     3091,
+     -45
+    ]
+   }
+  },
+  "conjugate_pair.integer_k": {
+   "ok": true,
+   "value": {
+    "k_equal_2_at": [
+     [
+      0,
+      1
+     ],
+     [
+      80,
+      449
+     ]
+    ],
+    "rays_up_to_sign": 729907,
+    "smallest_abs_k": 2,
+    "values_with_abs_k_at_most_8": {
+     "-7": 1,
+     "2": 2
+    }
+   }
+  },
   "pell.family": {
    "ok": true,
    "value": {
