@@ -1,0 +1,373 @@
+{
+ "checks": {
+  "family.deficit_identity": {
+   "ok": true,
+   "value": {
+    "primitive_triples": 792
+   }
+  },
+  "family.height_ladder": {
+   "ok": true,
+   "value": {
+    "largest_height": 3000,
+    "record_heights": [
+     1,
+     3,
+     7,
+     17,
+     41,
+     99,
+     239,
+     577,
+     1393
+    ],
+    "values": [
+     {
+      "S": "14/5",
+      "height": 3
+     },
+     {
+      "S": "82/29",
+      "height": 7
+     },
+     {
+      "S": "478/169",
+      "height": 17
+     },
+     {
+      "S": "2786/985",
+      "height": 41
+     },
+     {
+      "S": "16238/5741",
+      "height": 99
+     },
+     {
+      "S": "94642/33461",
+      "height": 239
+     },
+     {
+      "S": "551614/195025",
+      "height": 577
+     },
+     {
+      "S": "3215042/1136689",
+      "height": 1393
+     }
+    ]
+   }
+  },
+  "inner_products.criterion": {
+   "ok": true,
+   "value": {
+    "distinct_inner_products": 4709,
+    "examples": {
+     "2/3": true,
+     "5/7": false,
+     "6/7": true
+    },
+    "of_them_meeting_the_criterion": 107,
+    "rationals_with_denominator_at_most_25": 401,
+    "unit_vectors": 1086
+   }
+  },
+  "layer_three.chsh_ladder": {
+   "ok": true,
+   "value": {
+    "largest_c": 10000000000000,
+    "records": [
+     {
+      "S": "14/5",
+      "a": 3,
+      "b": 4,
+      "c": 5,
+      "exponents_of_5_13": [
+       1,
+       0
+      ]
+     },
+     {
+      "S": "478/169",
+      "a": 119,
+      "b": 120,
+      "c": 169,
+      "exponents_of_5_13": [
+       0,
+       2
+      ]
+     },
+     {
+      "S": "3944463317438/1394580078125",
+      "a": 984576921243,
+      "b": 987654737476,
+      "c": 1394580078125,
+      "exponents_of_5_13": [
+       11,
+       4
+      ]
+     }
+    ],
+    "triples": 438
+   }
+  },
+  "pell.identities": {
+   "ok": true,
+   "value": {
+    "H_0": 1,
+    "k_range": [
+     2,
+     40
+    ]
+   }
+  },
+  "reading_a.arbitrary_rationals": {
+   "ok": true,
+   "value": {
+    "S": "59/21",
+    "correlations": [
+     "5/7",
+     "5/7",
+     "5/7",
+     "-2/3"
+    ],
+    "cos_of_three_angles": "-235/343"
+   }
+  },
+  "reading_a.ladder": {
+   "ok": true,
+   "value": {
+    "brute_force_cross_check_up_to_M": 13,
+    "largest_M": 30,
+    "steps": [
+     {
+      "M": 1,
+      "S_max": "2",
+      "coplanar": true,
+      "rays": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     },
+     {
+      "M": 5,
+      "S_max": "14/5",
+      "coplanar": true,
+      "rays": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     },
+     {
+      "M": 29,
+      "S_max": "82/29",
+      "coplanar": true,
+      "rays": [
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        7,
+        3
+       ],
+       [
+        3,
+        7
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "reading_b.ladder": {
+   "ok": true,
+   "value": {
+    "largest_M": 45,
+    "steps": [
+     {
+      "M": 1,
+      "S_max": "2",
+      "coplanar": true,
+      "rays": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     },
+     {
+      "M": 2,
+      "S_max": "12/5",
+      "coplanar": false,
+      "rays": [
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     },
+     {
+      "M": 3,
+      "S_max": "14/5",
+      "coplanar": true,
+      "rays": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     },
+     {
+      "M": 7,
+      "S_max": "82/29",
+      "coplanar": true,
+      "rays": [
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        7,
+        3
+       ],
+       [
+        3,
+        7
+       ]
+      ]
+     },
+     {
+      "M": 17,
+      "S_max": "478/169",
+      "coplanar": true,
+      "rays": [
+       [
+        17,
+        7
+       ],
+       [
+        17,
+        7
+       ],
+       [
+        12,
+        5
+       ],
+       [
+        5,
+        12
+       ]
+      ]
+     },
+     {
+      "M": 41,
+      "S_max": "2786/985",
+      "coplanar": true,
+      "rays": [
+       [
+        29,
+        12
+       ],
+       [
+        29,
+        12
+       ],
+       [
+        41,
+        17
+       ],
+       [
+        17,
+        41
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  "reading_b.pruned_equals_brute_force": {
+   "ok": true,
+   "value": {
+    "M_range": [
+     1,
+     7
+    ],
+    "rays_at_largest_M": 37
+   }
+  }
+ },
+ "failed": [],
+ "ok": true
+}

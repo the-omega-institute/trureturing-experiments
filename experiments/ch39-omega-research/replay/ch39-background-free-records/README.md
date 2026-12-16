@@ -6,6 +6,8 @@ Notation. \(S_{ij}\) swaps cells \(i\) and \(j\). \(P=(S_{12}+S_{23}+S_{31})/3\)
 
 Nine standard-library programs check these results exactly. `verify.py` works over the Gaussian rationals. `finite_gates.py` works over \(\mathbb Q(i,\sqrt3)\). `four_cells.py` works over the rationals. `hurwitz_gates.py` works over \(\mathbb Q(i,\sqrt2)\). `chirality_copy.py` works over the rationals. `hurwitz_words.py` works over \(\mathbb Z[\sqrt{-2}][1/3]\). `ray_gates.py` works over \(\mathbb Z[i,\sqrt2][1/3]\) and the integers. `register_pairs.py` works over \(\mathbb Q(\zeta_8)\) with square roots of odd numbers, and over \(\mathbb Z[\sqrt{-2}]\) with odd denominators. `gap_height.py` works over the integers, \(\mathbb Q(\sqrt{-2})\) and \(\mathbb Z[\sqrt{-2}][\sqrt N]\). None uses floating point in its checks.
 
+Eleven more programs replay later hand derivations on the same carrier. `medium_law.py`, `two_gate_bound.py`, `two_adic.py` and `record_heights.py` use the standard library only and no floating point in their checks. `chsh_rays.py` and `chain_rays.py` also use the standard library only. They compare angle sums with a float when the difference exceeds \(10^{-9}\), and exactly with Gaussian integers otherwise. `gate_count.py`, `chsh_directions.py`, `chain_circle.py` and `chain_vectors.py` use NumPy. `gate_count.py` uses floats only for sums of integers below \(2^{52}\), which are exact. `chain_vectors.py` works on integers only. `chsh_window.py` uses mpmath at 80 digits only to list candidate rays, with a widened threshold; all its decisions on the listed rays are exact. `chsh_directions.py` uses floats only to select candidates, and recomputes each kept configuration with exact rationals. `chain_circle.py` is the exception: the value it reports is attained exactly, but its optimality rests on a float search. Each section says whether the program is exhaustive or sampled, and gives its range and run time. Run times were measured on one machine with four cores.
+
 ## What `verify.py` checks
 
 **Three axes.** \(P\) is a projector of trace 4. \(B_{12}=2S_{12}-I\) equals \(\boldsymbol\sigma_1\cdot\boldsymbol\sigma_2\). The matrix \(2iK\) equals \(\boldsymbol\sigma_1\cdot(\boldsymbol\sigma_2\times\boldsymbol\sigma_3)\). The program checks \(X_{12}+X_{23}+X_{31}=0\), \(X_{ij}^2=Q\), and \(X_{ij}X_{jk}+X_{jk}X_{ij}=-Q\). Each cyclic commutator of two axes equals \(K\). It checks \(K^2=-3Q\), \(\chi^2=12Q\), \(D^2=3Q\), and that \(K\) anticommutes with each \(X_{ij}\). The six cell permutations span 5 dimensions, and so do \(P,Q,X_{12},X_{23},K\).
@@ -262,6 +264,210 @@ Among the 1094 rays with \(N\le3249\), \(q_0\le0\) and \(q_1\ge0\), the conjugat
 
 So with two gates on one pair, \(A\) can be as small as we like without being zero. Counting gates alone gives no lower bound; the bound must involve the height of the rays. For \(m=1\) the write probability is \(1-\lvert A\rvert^2\). The first ray gives \(1-1/513^2=1-1/263169\). Measured by the height \(N\), the square family gives \(\lvert A\rvert=1/(9\sqrt N)\). Conjugate pairs on general rational rays reach about \(1/(9N)\), and never go below \(2/(81N)\).
 
+## What `medium_law.py` checks
+
+This program asks what happens to the record amplitude when the register pair is not a perfect singlet. The setting is that of `register_pairs.py`. Let the register state \(R\) be invariant under common rotations, and let \(M=(1-2\langle S_{ab}\rangle)/3\) be the singlet content of the register pair \((a,b)\). The hand claim is that two D gates \(D_a(z)D_b(z')\) give
+\[
+A=\frac{zz'\,[(2+z)(2+z')-2M(1-z)(1-z')]}{9}.
+\]
+Two gates \(g(-1)\) give \(A=(1-8M)/9\), so \(A=0\) exactly when \(M=1/8\). The program has three parts and uses exact rational arithmetic only. It runs in about 4 seconds.
+
+**Hurwitz-prepared registers.** The register is three singlet pairs on cells 3 to 8, followed by one Hurwitz gate on a register triple. There are 20 triples and 23 units other than 1. For each of the 15 register pairs, the program applies the two gates \(g(-1)\) (6900 cases) and one further pair of D gates with rational \(z,z'\) (6900 more cases). All 13800 cases match the formula. The singlet contents that occur are \(-1/3,0,1/9,2/9,1/3,4/9,2/3,1\). The value \(M=1/8\) does not occur in this family.
+
+**An example with \(M=1/8\).** On four register cells, take \(R=\sqrt{11/32}\,\lvert ss\rangle+\sqrt{21/32}\,\lvert tt\rangle\). Here \(\lvert ss\rangle\) is two singlets and \(\lvert tt\rangle\) is the spin-0 state of two triplets. The pair \((3,4)\) has \(M_{ss}=1\), \(M_{tt}=-1/3\) and \(M=1/8\). The two gates \(g(-1)\) give \(A_{ss}=-7/9\) and \(A_{tt}=11/27\). The cross terms vanish exactly, and \(A=0\).
+
+**Three unread comparisons.** There are seven cells. The register pair \((2,3)\) starts as a singlet, and cells 4, 5 and 6 are maximally mixed. Cell 3 is compared, unread, with cells 4, 5 and 6 in turn. After 0, 1, 2 and 3 comparisons, \(M\) is \(1,1/2,1/4,1/8\). Then \(g(-1)\) acts on \((0,1,2)\) and on \((0,1,3)\). The coherence between the triplet block and the singlet of the recorded pair is multiplied by \(-7/9,-1/3,-1/9,0\). These are the values of \((1-8M)/9\). The program uses exact density matrices on \(2^7\) states.
+
+The formula for general \(z,z'\) and a general invariant register is a hand derivation. The program checks it on the finite sets above.
+
+## What `gate_count.py` checks
+
+This program checks the gate-count law for Hurwitz gates by an exhaustive search over short gate words. The setting is that of `register_pairs.py`. Cells 1 and 2 are the recorded pair, and the register is \(m\) singlets. A word has \(L_D\) gates \(g(-1)\) on \((1,2,a)\) and \(L_H\) Hurwitz gates on register triples, with \(L=L_D+L_H\). The hand claim is that \(3^{L_D}9^{L_H}A\) is a nonzero element of \(\mathbb Z[\sqrt{-2}]\). So \(\lvert A\rvert\ge3^{-L_D}9^{-L_H}\), and \(\lvert A\rvert\ge9^{-(L-1)}\) for \(L\ge2\).
+
+The search is exhaustive within its range. It splits each word into a left part and a right part that ends in a D gate, and meets in the middle. States live in the smallest integer subspaces that contain the blank register and are invariant under the gates. The program verifies these subspaces exactly. For \(m=3\), left states are reduced modulo the 48 relabellings of the register that keep its pairing. For every pair of halves, the program asserts that \(9^L2^mA\) is divisible by \(2^m3^{L_D}\) and that \(A\ne0\). It computes with 64-bit integers. It uses 64-bit floats only for products in which every partial sum is an integer below \(2^{52}\). It asserts this bound, so no rounding occurs. Each reported minimum comes with a witness word, which the program recomputes from the definition. The values below are those in `gate_count.expected.json`.
+
+| \(m\) | words up to | pairs of halves | smallest \(\lvert A\rvert^2\) for \(L=1,2,\dots\) |
+| --- | --- | --- | --- |
+| 1 | \(L=14\) | 315 | \(1/9\) at \(L=1\); D gates only, since no register triple exists |
+| 2 | \(L=7\) | 177478624 | \(1/9,1/81,1/81,1/6561,1/59049,1/531441,1/531441\) |
+| 3 | \(L=5\) | 53208576 | \(1/9,1/81,1/6561,1/531441,1/43046721\) |
+
+For \(m=3\), the smallest \(\lvert A\rvert\) for \(L=2,\dots,5\) is exactly \(9^{-(L-1)}\). The bound \(3^{-L_D}9^{-L_H}\) is attained at \((L_D,L_H)=(2,0),(2,1),(2,2),(2,3),(3,0),(3,1),(4,1),(5,0)\). It is missed by a factor 7 at \((3,2)\) and \((4,0)\). For \(m=2\) the smallest \(\lvert A\rvert\) is \(3^{-L}\) or \(3^{-(L-1)}\).
+
+Two further parts compute without the search. All 216 words with \((L_D,L_H)=(3,0)\) and all 49680 words with \((2,1)\) for \(m=3\) are computed one by one. Their smallest \(\lvert A\rvert^2\) are \(1/729\) and \(1/6561\). Take the Hurwitz gate on \((4,6,8)\) with \(x=(1/2,1/2,-1/2,1/2)\), then \(g(-1)\) on \((1,2,3)\) and on \((1,2,8)\). This word gives \(A=1/81\). Separate code computes it in the full \(2^8\)-dimensional basis and checks that each gate is unitary.
+
+The default run takes about 85 seconds and uses NumPy. With `--full`, the program also searches \(m=2\) up to \(L=9\). That run takes more than 30 minutes and about 3 GB of memory, and has no expected file. The bound for general \(L\) is a hand argument from integrality. The search covers only the ranges above.
+
+## What `two_gate_bound.py` checks
+
+This program gives a lower bound for two D gates on any two rational rays. The rays need not form a conjugate pair, and \(N,N'\) need not be squares. A ray \(q=(q_0;q_1,-q_1,0)\) has \(z=\lambda/\sqrt N\) with \(\lambda=q_0-\sqrt{-2}\,q_1\). Two D gates on one register pair give \(A=zz'B(z,z')/9\) with \(B(z,z')=2+4z+4z'-zz'\). Put
+\[
+\Gamma=(4\bar\lambda\bar\lambda'+\lambda\lambda'-16\lambda\bar\lambda'-16\bar\lambda\lambda')^2-1296NN'\in\mathbb Z[\sqrt{-2}].
+\]
+
+**The identity.** \(N^2N'^2B(z,z')B(-z,z')B(z,-z')B(-z,-z')=\Gamma\lambda^2\lambda'^2\). The program expands both sides as polynomials in four independent variables \(\lambda,\bar\lambda,\lambda',\bar\lambda'\) and finds them equal. This proves the identity. As a check of the expansion code, it also evaluates the identity exactly on the 48 rays with \(\lvert q_0\rvert,\lvert q_1\rvert\le6\), that is 2304 pairs.
+
+**\(\Gamma\ne0\) in a box.** The program takes the 3920 rays with \(\lvert q_0\rvert,\lvert q_1\rvert\le40\), which are 1960 up to sign. It checks \(\Gamma\ne0\) on all 1921780 unordered pairs. The smallest \(\lvert\Gamma\rvert^2\) is \(85264=292^2\), at \(q=q'=(0;1,-1,0)\). The search is exhaustive in this box. The program runs in about 6 seconds and uses exact arithmetic only.
+
+The bound follows by a hand step. Each \(B(\pm z,\pm z')/9\) is the overlap amplitude of a pair of D gates, so \(\lvert B\rvert\le9\). And \(\Gamma\) is a nonzero element of \(\mathbb Z[\sqrt{-2}]\), so \(\lvert\Gamma\rvert\ge1\). Together, \(\lvert A\rvert\ge1/(6561NN')\). Outside the box, \(\Gamma\ne0\) rests on the hand argument that every \(B\) is nonzero, from the `register_pairs.py` section.
+
+## What `two_adic.py` checks
+
+This program checks integrality at the prime 2. A state is integral at 2 when every Pauli-string expectation is. The program runs in about 9 seconds and uses exact arithmetic only.
+
+**Rational rotations.** Let \(q\) be a primitive integer quaternion of norm \(N\). The 2-part of \(N\) is 1, 2 or 4, and it divides the nine numerators of \(NR(q)\). The check is exhaustive over all 121280 primitive \(q\) with \(\lvert q_i\rvert\le9\). The 2-parts 1, 2 and 4 occur 63880, 47688 and 9712 times. So rational rotation matrices, and common gates on every cell, are integral at 2.
+
+**Random words on stabilizer states.** This part is sampled with a fixed seed, `random.Random(36)`. Four cells start in one of six stabilizer states, and 20 words are drawn for each. A word mixes common gates, mother-model gates on ordered cell triples, relabellings, Pauli pinchings and unread pair comparisons. The gates use 20 rays: 8 Hurwitz units and 12 rational unit quaternions with odd denominators up to 9. The 120 words contain 130 common gates, 301 mother-model gates, 127 relabellings, 120 pinchings and 142 comparisons. A mother-model gate with rational \(x\) that is not a Hurwitz unit gives expectations \(a+b\sqrt2\) in \(\mathbb Q(\sqrt2)\), not rational ones. So the program measures valuations at \(\sqrt2\), as \(\min(2v_2(a),2v_2(b)+1)\). After every step it checks three things. Gates and relabellings keep the smallest valuation. A pinching does not lower it. A comparison lowers it by at most 2 units of \(\sqrt2\), that is one factor 2. In 545 steps some expectation has a \(\sqrt2\) part. The largest loss reached is 8 units of \(\sqrt2\). Comparisons lowered the valuation by 0, 1 and 2 units in 52, 8 and 82 cases. Rays with irrational \(x=q/\sqrt N\) are not covered here. The Heisenberg-picture statement for them is in the `register_pairs.py` section.
+
+**Record amplitudes for other blank registers.** This part is sampled with a fixed seed, `random.Random(37)`. Cells 1 and 2 are the recorded pair, and cells 3 to 6 are the register in one of six stabilizer states. A word has \(L_D\) gates \(g(-1)\) on \((1,2,a)\) and \(L_H\) Hurwitz gates on register triples. The hand claim is that \(3^{L_D}9^{L_H}T=m+n\sqrt{-2}\) with integers \(m,n\) and \(m\) odd, so \(T\ne0\). The program checks this exactly on 720 words, 120 for each state. The smallest \(\lvert T\rvert^2\) among them is \(1/6561\).
+
+## What `record_heights.py` checks
+
+This program asks how small the record gap of a conjugate pair gets under a height cap. As in the `gap_height.py` section, a conjugate pair on the ray \(q=(q_0;q_1,-q_1,0)\) gives \(9\lvert A\rvert=\lvert1+8q_0/\sqrt N\rvert\). All comparisons are exact. The program writes \(9\lvert A\rvert=\lvert1+s\sqrt r\rvert\) with \(r=64q_0^2/N\), and decides each sign by squaring. Decimal values in the output are for reading only. The program runs in under a second.
+
+**Height \(\max(\lvert q_0\rvert,\lvert q_1\rvert)\le M\), for \(M\le60\).** The smallest \(\lvert A\rvert\) changes at these caps:
+
+| \(M\) | \((q_0,q_1)\) | \(N\) | \(\lvert A\rvert\) |
+| --- | --- | --- | --- |
+| 1 | \((0,1)\) | 2 | \(1/9\) |
+| 3 | \((-1,3)\) | 19 | 0.0928140 |
+| 4 | \((-1,4)\) | 33 | 0.0436246 |
+| 5 | \((-1,5)\) | 51 | 0.0133582 |
+| 6 | \((-1,6)\) | 73 | 0.00707454 |
+| 11 | \((-2,11)\) | 246 | 0.00223586 |
+| 17 | \((-3,17)\) | 587 | 0.00104600 |
+| 28 | \((-5,28)\) | 1593 | 0.000243856 |
+| 45 | \((-8,45)\) | 4114 | 0.000243339 |
+
+**Third-layer reading.** Here \(N\) may contain only the primes 2, 3 and 11. The program builds every primitive \(\lambda\) of norm \(2^a3^b11^c\le10^{13}\) from these primes, 1333 rays in all. The records of \(\lvert A\rvert\), in order of \(N\), are at \(N=1,2,33,99,16038,88209,118098,7115526\).
+
+The other two-gate facts of this group are replayed by `gap_height.py`. They are that \(81nn'\lvert A\rvert^2\) is an odd integer for square \(N\), and that \(\lvert A\rvert\ge2/(81N)\) for conjugate pairs.
+
+## What `chsh_rays.py` checks
+
+This program studies CHSH on the singlet when each correlation comes from a rational relative ray. The four correlations are \(\cos\theta_{ij}\), and \(S=E_{11}+E_{12}+E_{21}-E_{22}\). A relative ray \([m:n]\) is the angle with \(\tan(\theta/2)=n/m\). Write \(g=m+in\), so that \(\theta=2\arg g\). The program uses a realisability criterion as stated, without checking it. Four angles in \([0,\pi]\) belong to a CHSH configuration in three dimensions exactly when each is at most the sum of the other three, and the sum of any three minus the fourth is at most \(2\pi\). Each comparison of angle sums is exact. Away from a boundary, a float with a margin of \(10^{-9}\) decides. Near one, the sign of an imaginary part of a product of Gaussian integers decides. The program runs in about 10 seconds.
+
+**The perpendicular family.** Take a primitive Pythagorean triple \((a,b,c)\). The coplanar perpendicular family has \(S=2(a+b)/c\) and \(8-S^2=4(a-b)^2/c^2\). The program checks this on all 792 primitive triples with \(c\le5000\).
+
+**Third-layer hypotenuses.** Allow only \(c=5^i13^j\). There are 438 primitive triples with such \(c\le10^{13}\). The records of \(S\) are \(14/5\) at \(c=5\), \(478/169\) at \(c=169\) and \(3944463317438/1394580078125\) at \(c=5^{11}13^4\).
+
+**Reading 甲: Pythagorean correlations.** Each correlation is \(a/c\) with a Pythagorean triple and reduced denominator \(c\le M\), in any geometry. For \(M\le30\) the maximum is 2 for \(M<5\), \(14/5\) for \(5\le M<29\) and \(82/29\) from \(M=29\). A brute-force search confirms the ladder up to \(M=13\). Suppose instead the correlations may be any rationals with denominator at most \(M\). Then the ladder fails already at \(M=7\). The correlations \(5/7,5/7,5/7,-2/3\) are realisable, because the cosine of three times the first angle is \(-235/343\le-2/3\). They give \(S=59/21>14/5\).
+
+**Reading 乙: ray height.** Each relative ray has height \(\max(m,n)\le M\), in any geometry. For \(M\le45\), a pruned search gives these maxima:
+
+| \(M\) | largest \(S\) | coplanar |
+| --- | --- | --- |
+| 1 | 2 | yes |
+| 2 | \(12/5\) | no |
+| 3 to 6 | \(14/5\) | yes |
+| 7 to 16 | \(82/29\) | yes |
+| 17 to 40 | \(478/169\) | yes |
+| 41 to 45 | \(2786/985\) | yes |
+
+The pruned search agrees with a brute-force search for \(M\le7\). For each coplanar maximum, the program also builds the configuration from rational vectors and checks it.
+
+**Heights in the coplanar family.** Up to height 3000, the maximum changes at heights 3, 7, 17, 41, 99, 239, 577 and 1393. There it equals \(2H_{2k-1}/P_{2k-1}\), with Pell numbers \(P_k\) and \(H_k=P_k+P_{k-1}\). The program also checks \(H_k^2-2P_k^2=(-1)^k\) and \(10P_{2k-1}-H_{k+1}^2=H_{k-2}^2\) for \(k\le40\), with \(H_0=1\).
+
+**The inner-product criterion.** Two rational unit vectors in three dimensions have inner product \(c\) exactly when \(1-c^2\) is a sum of two rational squares. The program takes all 1086 rational unit vectors with denominator at most 25. All 4709 inner products among them meet the criterion. Of the 401 rationals in \([-1,1]\) with denominator at most 25, 107 meet the criterion, and a pair in the set attains each of them. For example, \(2/3\) and \(6/7\) meet it and \(5/7\) does not.
+
+The book compares these values with a measured CHSH value (Poh et al. 2015, *Phys. Rev. Lett.* 115, 180408). That value is a literature result. No program here reproduces it.
+
+## What `chsh_directions.py` checks
+
+This program studies CHSH on the singlet when the four measurement directions are rational unit vectors. Reading 丙 takes all rational unit vectors with denominator at most \(C\). Reading 丁 takes the directions of the rays \(P\lvert0\rangle+Q\lvert1\rangle\) with Gaussian integers \(\lvert P\rvert,\lvert Q\rvert\le M\). The largest \(S\) over a set is the maximum over \(b_1,b_2\) of \(\max_{a_1}a_1\cdot(b_1+b_2)+\max_{a_2}a_2\cdot(b_1-b_2)\). The program uses the symmetries of each set, so \(b_1\) runs over orbit representatives. Every reported value is an exact rational. The program uses NumPy.
+
+**Unpruned brute force, reading 丙, \(C\le23\).** Coordinates are scaled to integers over a common denominator, so every \(S\) is computed exactly in 64-bit integers. The maximum is \(2,8/3,14/5,492/175,1244/441,2515/891,478/169\) at \(C=1,3,\dots,13\). It stays \(478/169\) up to \(C=23\).
+
+**Pruned search above \(478/169\).** The search finds every configuration with \(S>478/169\). Conditions on \(b_1\cdot b_2\), and on the distance of \(a_1,a_2\) from the best directions, restrict the candidates. The points are hashed into cubes. The program asserts that the cube side exceeds every query radius, so the 27 cubes around a query contain every admissible point. Floats only select candidates, with a margin of \(10^{-9}\). Each candidate is recomputed with exact rationals and kept only if \(S>478/169\) exactly. Reading 丙 up to \(C=101\) has 17094 points. Its maximum rises to \(4879/1725\) at \(C=69\), \(5706556/2017575\) at \(C=81\) and \(9314/3293\) at \(C=89\), and stays there up to 101. Reading 丁 at \(M=13\) has 46966 points, and its maximum is \(70769392/25020765\).
+
+The default run takes about 15 seconds. With `--full` it takes about 2 minutes 15 seconds and adds two things. It gives reading 丁 at \(M=14\) and 15, with maxima \(1930669784/682594965\) and \(20656/7303\). And it runs an unpruned search with exact recheck for \(C=25,27,\dots,51\), which confirms the pruned maximum \(478/169\) there. `--brute-max=N` changes the upper end of that search.
+
+## What `chain_rays.py` checks
+
+This program studies the chained Bell quantity on the singlet when every jointly measured pair has a bounded relative ray. It is meant for comparison with published chained Bell experiments. Their numbers are not part of the checks; the book issue cites them. With \(n\) settings per side there are \(2n-1\) chain pairs and one closing pair. In the normalisation where the local bound is 1,
+\[
+I_n=1-\frac{\text{margin}}2,\qquad\text{margin}=(1-\cos\theta_L)-\sum_i(1-\cos\theta_i).
+\]
+Here \(\theta_i\) are the chain angles and \(\theta_L\) is the closing angle. The program uses as stated, without checking it, that the configuration exists when \(\theta_L\le\sum_i\theta_i\). A chain step may have angle 0; it costs nothing and is not counted, so there are at most \(K=2n-1\) steps. Each pair has a relative ray \([m:n]\) of height \(\max(m,n)\le M\), so each cost \(1-\cos\theta=2n^2/(m^2+n^2)\) is an exact rational.
+
+The program finds the smallest \(I\) by branch and bound. Two lower bounds prune the search. A chain costs at least \(\kappa\) times its angle, where \(\kappa=(1-\cos\theta_{\min})/\theta_{\min}\) and \(\theta_{\min}=2\arctan(1/M)\). And \(k\) steps covering an angle \(R\le\pi\) cost at least \(k(1-\cos(R/k))\). Costs and margins are exact fractions. Angle sums are compared with floats when they differ by more than \(10^{-9}\). Otherwise the sign of an imaginary part of a product of Gaussian integers \(m+in\) decides exactly. Pruning only removes branches that a float bound excludes by more than \(10^{-9}\). The program checks the optimal chain again with Gaussian integers. It runs in about 5 seconds, with the standard library only.
+
+**\(K=35\), that is \(n=18\).** For \(M=5,\dots,17\), the smallest \(I\) is
+
+| \(M\) | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| \(I\) | \(4/13\) | \(10/37\) | \(42/185\) | \(1/5\) | \(472/2665\) | \(16/101\) | \(1801/12322\) |
+
+| \(M\) | 12 | 13 | 14 | 15 | 16 | 17 |
+| --- | --- | --- | --- | --- | --- | --- |
+| \(I\) | \(19/145\) | \(21/170\) | \(3767/33490\) | \(12/113\) | \(5743/58082\) | \(27/290\) |
+
+**No limit on \(K\).** An optimal chain needs at most \(j(M)\) steps, where \(j(M)\) is the smallest \(j\) with \(j\theta_{\min}\ge\pi\). With more steps, the smallest step could be dropped and the chain would still cover \(\theta_L\). So \(K=j(M)\) is the same as no limit. The program computes \(M=5,\dots,41\). For \(M\le17\) the values equal those for \(K=35\). Further values include \(85411/968890\) at \(M=18\), \(15/181\) at 19, \(10379/130325\) at 20, \(7/97\) at 22, \(1764/25705\) at 23, \(41/677\) at 26, \(55/1226\) at 35 and \(57092288998/1480607113445\) at 41. For \(M=5,\dots,9\) a brute-force listing of every covering multiset, with no cost bound, gives the same minima.
+
+**Only the smallest step.** A chain of \(j(M)\) steps \([M:1]\) closed by \([0:1]\) gives the upper bound \(I=j(M)/(M^2+1)\). The program computes \(j(M)\) exactly as the smallest \(j\) with \(\operatorname{Re}((M+i)^j)\le0\). The bound equals the exact minimum at \(M=5,6,8,10,12,13,15,17,19,22,24,26,29,31,33,35,36,38,40\). At \(M=14\) it is \(23/197\), strictly above \(3767/33490\).
+
+**A lower bound.** Every chain costs at least \(\kappa\theta_L\). So the margin is at most the largest value of \((1-\cos\theta)-\kappa\theta\), which is \(1+\sqrt{1-\kappa^2}-\kappa\pi+\kappa\arcsin\kappa\). This is a hand argument. The program checks that the exact minima for \(M=5,\dots,41\) obey it, with a smallest gap of about \(4.2\times10^{-4}\) in the margin.
+
+**Correlations with bounded denominator.** In another reading, each correlation is a rational \(a/c\) with \(c\le M\), in any geometry. The smallest angle is then \(\arccos(1-1/M)\). The same bound, with this angle in place of \(\theta_{\min}\), needs no search. It gives \(I\ge0.20137,0.17007,0.14111,0.13082,0.12901\) at \(M=29,41,60,70,72\). The program evaluates it in floats and checks five decimals.
+
+## What `chain_circle.py` checks
+
+This program studies the same chained quantity when all \(2n\) directions lie in one plane, in one common frame, at points of the finite projective circle
+\[
+C([p:q])=\Bigl(\frac{q^2-p^2}{p^2+q^2},\frac{2pq}{p^2+q^2}\Bigr),\qquad\gcd(p,q)=1,\ \max(\lvert p\rvert,\lvert q\rvert)\le M.
+\]
+It is meant for the same comparison as `chain_rays.py`. A chain is a path through these points, and every path is a configuration. The program finds the largest margin by a min-plus matrix power, that is, shortest paths with at most \(K\) steps.
+
+The evidence level differs from the other programs. The min-plus power and the choice of the best closing pair are computed in 64-bit floats. The program rebuilds one optimal path and recomputes its margin with exact rationals. It asserts that the float maximum and the exact value differ by less than \(10^{-9}\). So the reported margin is attained exactly. That no configuration exceeds it rests on the float search. The rounding error of the float sums is far below \(10^{-9}\), but there is no separate exact proof of optimality.
+
+| \(M\) | points | margin, \(K=35\) | \(I\), \(K=35\) | margin, \(K=600\) | \(I\), \(K=600\) |
+| --- | --- | --- | --- | --- | --- |
+| 13 | 232 | 1.856676 | 0.071662 | 1.929463 | 0.035269 |
+| 14 | 256 | 1.858574 | 0.070713 | 1.936211 | 0.031894 |
+| 15 | 288 | 1.859600 | 0.070200 | 1.943045 | 0.028478 |
+
+The exact fractions are in `chain_circle.expected.json`. The program runs in about 2 seconds and uses NumPy.
+
+## What `chain_vectors.py` checks
+
+This program studies the same chained quantity with \(K=35\) steps, that is \(n=18\). Now all \(2n\) directions are rational unit vectors in one common frame, in lowest terms with denominator at most \(C\). In the plane they are \((a/c,b/c)\) with \(c\le C\). In space they are \((a,b,c)/d\) with \(d\le C\). It is meant for the same comparison as `chain_rays.py`. Every chain of such directions is a configuration.
+
+The search is exhaustive and exact. Let \(L\) be the least common multiple of the denominators and \(D=L^2\). Then \(D(1-p\cdot q)\) is an integer for every pair. The program runs a layered Bellman–Ford search on these integers, with at most \(K\) steps from each start. It uses 64-bit integers in space, and asserts that no sum can overflow. It uses Python integers in the plane, where \(L\) grows faster. Signed permutations of the coordinates keep the point set and all costs. So the start runs over points with coordinates in decreasing order and nonnegative. The program rebuilds the optimal chain and recomputes its margin with fractions. The program runs in about 3 seconds and uses NumPy.
+
+| plane, \(C\) | points | smallest \(I\) |
+| --- | --- | --- |
+| 5 | 12 | \(11/25=0.440000\) |
+| 13 | 20 | \(83/325\approx0.255385\) |
+| 17 | 28 | \(1251/5525\approx0.226425\) |
+| 25 | 36 | \(911/5525\approx0.164887\) |
+| 29 | 44 | \(129981/929305\approx0.139869\) |
+| 37 to 40 | 52 | \(23017101/171921425\approx0.133882\) |
+| 41 | 60 | \(150229829/1409755685\approx0.106564\) |
+| 65 | 92 | \(375520203777/4557740129605\approx0.082392\) |
+
+No hypotenuse lies strictly between 37 and 41, so \(C=38,39,40\) give the same set as 37.
+
+| space, \(C\) | points | smallest \(I\) |
+| --- | --- | --- |
+| 3 | 30 | \(1/2\) |
+| 5 | 54 | \(11/30\approx0.366667\) |
+| 7 | 102 | \(321/1225\approx0.262041\) |
+| 9 | 174 | \(37279/198450\approx0.187851\) |
+| 11 | 246 | \(2019707/12006225\approx0.168222\) |
+| 13 | 318 | \(5008271/32207175\approx0.155502\) |
+| 15 | 414 | \(4649/38025\approx0.122262\) |
+| 17 | 510 | \(38846939/328513185\approx0.118251\) |
+| 19 | 630 | \(246940523/2395823430\approx0.103071\) |
+| 21 | 822 | \(13346919959/144744593994\approx0.092210\) |
+
+## What `chsh_window.py` checks
+
+This program finds the CHSH ceiling of reading 乙 for every window of heights, in any three-dimensional geometry. Each of the four pairs has a relative ray \([m:n]\) of height \(\max(m,n)\le M\). The claim is that for \(H_k\le M<H_{k+1}\) and \(k\ge2\), the largest \(S\) is \(S^*=2H_{2k-1}/P_{2k-1}\). Here \(P_k\) are the Pell numbers \(0,1,2,5,12,29,\dots\) and \(H_k=P_k+P_{k-1}\).
+
+The reduction is a hand argument, which the program uses as stated. Replace the ray of the fourth pair by its swap \([n:m]\). Then \(S=\sum_i\cos(\pi/4+u_i)\) with \(u_i=2\arg(m_i+in_i)-\pi/4\), and a configuration needs \(\sum_iu_i\ge0\). Put \(G(u)=1-\cos u+\sin u-u\ge0\). Then \(\sqrt2(2\sqrt2-S)=\sum_iu_i+\sum_iG(u_i)\ge G(u_j)\) for each \(j\). So a configuration with \(S\ge S^*\) uses only rays with \(G(u)\le B=4-\sqrt2\,S^*\). The program finds the interval of such \(u\) by bisection at 80 digits with mpmath, widened by a relative \(10^{-12}\). Listing extra rays would be harmless. It takes \(M=H_{k+1}-1\), the largest set in each window, and lists every coprime ray in the interval. For every multiset of four of these rays, it computes \(S\) as a fraction. It decides \(\sum_iu_i\ge0\) exactly from the sign of the imaginary part of \(\prod_i(1-i)z_i^2\), with \(z_i=m_i+in_i\). The program runs in about 7 seconds.
+
+For \(k=2,\dots,18\), the last window ending at \(M=9369318\), the program finds exactly four admissible rays in each window. For \(k=2\) they are \([2:1],[3:1],[5:2],[5:3]\). For \(k\ge3\) they are \([P_k:P_{k-1}]\), \([H_k:H_{k-1}]\), \([P_{k+1}:P_k]\) and one ray with \(m^2-2mn-n^2=\pm17\). That ray is \([16:7]\) for \(k=3\), and each window maps it to \([2m+n:m]\). The multisets that satisfy \(\sum_iu_i\ge0\) number 25 for \(k=2\), 27 for odd \(k\ge3\) and 9 for even \(k\ge4\). The largest \(S\) is \(S^*\), attained only by \(\{[P_k:P_{k-1}],[P_k:P_{k-1}],[H_k:H_{k-1}],[H_k:H_{k-1}]\}\). The first values are \(14/5,82/29,478/169,2786/985,16238/5741\). The program also checks \((P_k+iP_{k-1})(H_k+iH_{k-1})=(1+i)P_{2k-1}\) for \(k\le40\).
+
 ## Scope
 
 These results are consequences of standard quantum mechanics on this structure. They give no number that separates the model from the standard theory.
@@ -287,6 +493,8 @@ In `gap_height.py`, the lower bound for \(L\) gates and the integer identity for
 `hurwitz_gates.py` is a conditional calculation: it restricts the gates to the 24 Hurwitz gates. When \(x\) runs over all rational unit quaternions, \(\lambda\) is still rational, but its values are dense and there is no such finite table.
 
 The general formulas for \(\mu\) and \(\nu\) are written derivations. `finite_gates.py` checks them on three rational gates. The common factor \(\lvert1+2z\rvert^2/9\) for in-plane correlations holds only for a seed of the \(\Phi^+\) type and measurements in the \(Z\)–\(X\) plane.
+
+The eleven later programs replay hand derivations. Their checks cover finite ranges, and two parts of `two_adic.py` are sampled with fixed seeds. None of them proves a theorem, and there is no Lean declaration for these results. The general statements for any number of gates, any ray height and any register are hand arguments; each section names them. The realisability criteria for CHSH and chained configurations are used as stated and are not checked. The measured CHSH value and the chained Bell experiments that the book compares with are literature results; no program here reproduces them.
 
 ## Replay
 
@@ -346,4 +554,72 @@ python3 -B gap_height.py > "$run_dir/gap-height.json"
 cmp gap_height.expected.json "$run_dir/gap-height.json"
 ~~~
 
-[Chapter 39 background-free records](https://github.com/the-omega-institute/trureturing-books/issues/10592)
+~~~sh
+run_dir=$(mktemp -d)
+python3 -B medium_law.py > "$run_dir/medium-law.json"
+cmp medium_law.expected.json "$run_dir/medium-law.json"
+~~~
+
+~~~sh
+run_dir=$(mktemp -d)
+python3 -B gate_count.py > "$run_dir/gate-count.json"
+cmp gate_count.expected.json "$run_dir/gate-count.json"
+~~~
+
+~~~sh
+run_dir=$(mktemp -d)
+python3 -B two_gate_bound.py > "$run_dir/two-gate-bound.json"
+cmp two_gate_bound.expected.json "$run_dir/two-gate-bound.json"
+~~~
+
+~~~sh
+run_dir=$(mktemp -d)
+python3 -B two_adic.py > "$run_dir/two-adic.json"
+cmp two_adic.expected.json "$run_dir/two-adic.json"
+~~~
+
+~~~sh
+run_dir=$(mktemp -d)
+python3 -B record_heights.py > "$run_dir/record-heights.json"
+cmp record_heights.expected.json "$run_dir/record-heights.json"
+~~~
+
+~~~sh
+run_dir=$(mktemp -d)
+python3 -B chsh_rays.py > "$run_dir/chsh-rays.json"
+cmp chsh_rays.expected.json "$run_dir/chsh-rays.json"
+~~~
+
+~~~sh
+run_dir=$(mktemp -d)
+python3 -B chsh_directions.py > "$run_dir/chsh-directions.json"
+cmp chsh_directions.expected.json "$run_dir/chsh-directions.json"
+~~~
+
+~~~sh
+run_dir=$(mktemp -d)
+python3 -B chain_rays.py > "$run_dir/chain-rays.json"
+cmp chain_rays.expected.json "$run_dir/chain-rays.json"
+~~~
+
+~~~sh
+run_dir=$(mktemp -d)
+python3 -B chain_circle.py > "$run_dir/chain-circle.json"
+cmp chain_circle.expected.json "$run_dir/chain-circle.json"
+~~~
+
+~~~sh
+run_dir=$(mktemp -d)
+python3 -B chain_vectors.py > "$run_dir/chain-vectors.json"
+cmp chain_vectors.expected.json "$run_dir/chain-vectors.json"
+~~~
+
+~~~sh
+run_dir=$(mktemp -d)
+python3 -B chsh_window.py > "$run_dir/chsh-window.json"
+cmp chsh_window.expected.json "$run_dir/chsh-window.json"
+~~~
+
+`gate_count.py`, `chsh_directions.py`, `chain_circle.py` and `chain_vectors.py` need NumPy, and `chsh_window.py` needs mpmath. The expected files hold the default runs. `gate_count.py --full` and `chsh_directions.py --full` print the larger ranges described in their sections; those outputs have no expected file.
+
+[Chapter 39 background-free records](https://github.com/the-omega-institute/trureturing-books/issues/10592) · [Chapter 39 rational rays and CHSH ceilings](https://github.com/the-omega-institute/trureturing-books/issues/10650)
