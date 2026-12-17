@@ -25,6 +25,21 @@ plane uses Python integers in numpy object arrays, because L grows faster there.
 
  1. vectors.plane_K35: C = 5, 13, 17, 25, 29, 37, 38, 39, 40, 41, 65.
  2. vectors.space_K35: C = 3, 5, 7, ..., 21.
+ 3. closed_form.gap_sum_plane: a closed form for the plane (hand derivation).  For a finite
+    set of directions closed under taking the orthogonal polarization, the claim is that the
+    smallest I with no step limit is the sum of sin^2 of the polarization gaps between
+    neighbouring directions over a quarter turn of polarization, attained exactly when 2n is
+    at least the number of gaps.  In the plane the polarization angle is half the angle of
+    (a/c, b/c), so a quarter turn of polarization is a half turn of the vector, and the cost
+    of neighbours p, q is sin^2(Delta/2) = (1 - p.q)/2.  The program does not use the
+    argument.  For C = 5, 13, 17, 25, 29, 41 it sorts the points by angle, takes the half
+    turn [0, 180] degrees and adds the costs exactly: G(C), the number of gaps and the
+    smallest n = ceil(gaps / 2).  It asserts that G(C) equals the exact I of
+    vectors.plane_K35 (K = 35 is n = 18, at least the smallest n for these C).  For
+    C = 5, 13, 17 an exact dynamic programme over all starts with exactly 2n - 1 steps
+    (a step to the same point allowed) plus the closing term (1 + p.q)/2, for n = 2 to the
+    smallest n + 1, gives G(C) exactly from the smallest n on and a strictly larger value
+    below.  Any failure fails the check.
 
 Needs numpy.  Prints one JSON document; exit status 0 on success.
 """
@@ -140,6 +155,45 @@ for C, (dec, npts) in PLANE.items():
     rows.append(row)
 ok &= rows[0]["I"] == "11/25"
 check("vectors.plane_K35", ok, {"K": K, "rows": rows})
+plane_I = {row["C"]: Fr(row["I"]) for row in rows}
+
+
+def half_turn_gaps(C):
+    P = sorted({(a, b, c) for a, b, _, c in plane(C)}, key=lambda p: math.atan2(p[1], p[0]) % (2 * math.pi))
+    half = [p for p in P if p[1] > 0 or (p[1] == 0 and p[0] > 0)] + [(-1, 0, 1)]
+    assert half[0] == (1, 0, 1) and len(half) == len(P) // 2 + 1
+    return [(1 - Fr(p[0] * q[0] + p[1] * q[1], p[2] * q[2])) / 2 for p, q in zip(half, half[1:])]
+
+
+ok = True
+gap_rows = {}
+for C in (5, 13, 17, 25, 29, 41):
+    gaps = half_turn_gaps(C)
+    G = sum(gaps, Fr(0))
+    n_min = (len(gaps) + 1) // 2
+    row = {"G": str(G), "G_decimal": "%.6f" % float(G), "gaps": len(gaps), "smallest_n": n_min,
+           "equals_plane_K35_I": G == plane_I[C]}
+    ok &= G == plane_I[C] and n_min <= 18
+    if C in (5, 13, 17):
+        P = [(a, b, c) for a, b, _, c in plane(C)]
+        N = len(P)
+        dot = [[Fr(p[0] * q[0] + p[1] * q[1], p[2] * q[2]) for q in P] for p in P]
+        step = [[(1 - x) / 2 for x in r] for r in dot]
+        best = {}
+        for s0 in range(N):
+            f = step[s0][:]                               # exactly one step from s0
+            for k in range(2, 2 * (n_min + 1)):
+                f = [min(f[u] + step[u][v] for u in range(N)) for v in range(N)]
+                if k % 2 == 1:                            # k = 2n - 1 steps, then the closing term
+                    n = (k + 1) // 2
+                    val = min(f[v] + (1 + dot[s0][v]) / 2 for v in range(N))
+                    best[n] = val if n not in best else min(best[n], val)
+        ok &= sorted(best) == list(range(2, n_min + 2))
+        ok &= all((best[n] == G) if n >= n_min else (best[n] > G) for n in best)
+        row["dynamic_programme_minimum_by_n"] = {str(n): "%.6f" % float(v) for n, v in sorted(best.items())}
+        row["dynamic_programme_equal_from_n"] = min((n for n in best if best[n] == G), default=None)
+    gap_rows[str(C)] = row
+check("closed_form.gap_sum_plane", ok, gap_rows)
 
 SPACE = {3: ("0.500000", 30), 5: ("0.366667", 54), 7: ("0.262041", 102), 9: ("0.187851", 174),
          11: ("0.168222", 246), 13: ("0.155502", 318), 15: ("0.122262", 414), 17: ("0.118251", 510),
