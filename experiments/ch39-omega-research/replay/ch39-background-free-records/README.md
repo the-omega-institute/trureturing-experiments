@@ -459,6 +459,14 @@ The search is exhaustive and exact. Let \(L\) be the least common multiple of th
 
 No hypotenuse lies strictly between 37 and 41, so \(C=38,39,40\) give the same set as 37.
 
+**Gap sum in the plane (hand derivation, checked).** The Farey closed form of `chain_single_beam.py` is a special case of a general claim. Take a finite set of directions in one common frame that is closed under taking the orthogonal polarization. With no step limit, the smallest \(I\) is the sum of \(\sin^2\) of the gaps between neighbouring polarizations over a quarter turn of polarization. It is attained exactly when \(2n\) is at least the number of gaps. This is a hand derivation, and the program does not use it. In the plane the polarization angle is half the angle of \((a/c,b/c)\). So a quarter turn of polarization is a half turn of the vector, and neighbours \(p,q\) cost \(\sin^2(\Delta/2)=(1-p\cdot q)/2\), an exact rational. The check `closed_form.gap_sum_plane` adds these costs over the half turn \([0^\circ,180^\circ]\) and gets \(G(C)\). It asserts that \(G(C)\) equals the exact \(I\) of `vectors.plane_K35`. Here \(K=35\) means \(n=18\), which is at least the smallest \(n\) for these \(C\). For \(C=5,13,17\), an exact dynamic programme over all starts gives exactly \(G(C)\) from the smallest \(n\) on, and a strictly larger value below.
+
+| \(C\) | 5 | 13 | 17 | 25 | 29 | 41 |
+| --- | --- | --- | --- | --- | --- | --- |
+| gaps | 6 | 10 | 14 | 18 | 22 | 30 |
+| smallest \(n\) | 3 | 5 | 7 | 9 | 11 | 15 |
+| \(G(C)\) | \(11/25\) | \(83/325\) | \(1251/5525\) | \(911/5525\) | \(129981/929305\) | \(150229829/1409755685\) |
+
 | space, \(C\) | points | smallest \(I\) |
 | --- | --- | --- |
 | 3 | 30 | \(1/2\) |

@@ -1,5 +1,76 @@
 {
  "checks": {
+  "closed_form.gap_sum_plane": {
+   "ok": true,
+   "value": {
+    "13": {
+     "G": "83/325",
+     "G_decimal": "0.255385",
+     "dynamic_programme_equal_from_n": 5,
+     "dynamic_programme_minimum_by_n": {
+      "2": "0.585799",
+      "3": "0.415385",
+      "4": "0.323077",
+      "5": "0.255385",
+      "6": "0.255385"
+     },
+     "equals_plane_K35_I": true,
+     "gaps": 10,
+     "smallest_n": 5
+    },
+    "17": {
+     "G": "1251/5525",
+     "G_decimal": "0.226425",
+     "dynamic_programme_equal_from_n": 7,
+     "dynamic_programme_minimum_by_n": {
+      "2": "0.585799",
+      "3": "0.404844",
+      "4": "0.319457",
+      "5": "0.255385",
+      "6": "0.240905",
+      "7": "0.226425",
+      "8": "0.226425"
+     },
+     "equals_plane_K35_I": true,
+     "gaps": 14,
+     "smallest_n": 7
+    },
+    "25": {
+     "G": "911/5525",
+     "G_decimal": "0.164887",
+     "equals_plane_K35_I": true,
+     "gaps": 18,
+     "smallest_n": 9
+    },
+    "29": {
+     "G": "129981/929305",
+     "G_decimal": "0.139869",
+     "equals_plane_K35_I": true,
+     "gaps": 22,
+     "smallest_n": 11
+    },
+    "41": {
+     "G": "150229829/1409755685",
+     "G_decimal": "0.106564",
+     "equals_plane_K35_I": true,
+     "gaps": 30,
+     "smallest_n": 15
+    },
+    "5": {
+     "G": "11/25",
+     "G_decimal": "0.440000",
+     "dynamic_programme_equal_from_n": 3,
+     "dynamic_programme_minimum_by_n": {
+      "2": "0.600000",
+      "3": "0.440000",
+      "4": "0.440000"
+     },
+     "equals_plane_K35_I": true,
+     "gaps": 6,
+     "smallest_n": 3
+    }
+   }
+  },
   "vectors.plane_K35": {
    "ok": true,
    "value": {
