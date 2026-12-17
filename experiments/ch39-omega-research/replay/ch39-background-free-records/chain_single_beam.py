@@ -70,9 +70,13 @@ checks that no reported fan path and no fan minimum uses one.
     distances satisfy the triangle inequality on 20000 sampled triples per matrix (fixed
     seed); every step of each reported path joins two grid points.  self.reference_floats
     compares the float minima at six decimals with values from an independent computation.
+    self.lower_bound_strings checks every printed lower_bound and threshold string s against
+    its integer n: Fr(s) <= n / 2^60 and n / 2^60 - Fr(s) < 10^-15.
 
 Evidence.  Exact: the grid, the integer weights and shortest paths, and the rational cost
-of the reported chain path.  Guaranteed lower bounds: the values marked lower_bound.
+of the reported chain path.  Guaranteed lower bounds: the values marked lower_bound (and
+threshold), printed rounded down to 15 decimals with integer arithmetic, so each printed
+string is itself a guaranteed lower bound.
 Floats only: the values marked float, the -ln costs and the quantum values.  The float
 minima are a comparison, not a bound.
 
@@ -117,8 +121,17 @@ def grid(M):
     return sorted(pts, key=lambda t: (math.atan2(t[1], t[0]) % math.pi, t))
 
 
+LB_STRINGS = []
+
+
 def lb_str(n):
-    return f"{Decimal(int(n)) / Decimal(SCALE):.15f}"
+    """n / 2^60 rounded down to 15 decimals, with integers only"""
+    n = int(n)
+    assert n >= 0
+    k = n * 10 ** 15 // SCALE
+    out = f"{k // 10 ** 15}.{k % 10 ** 15:015d}"
+    LB_STRINGS.append((out, n))
+    return out
 
 
 def f6(x):
@@ -344,6 +357,9 @@ check("self.grid_closure", closure)
 check("self.triangle_inequality", tri_ok, {"sampled_triples_per_matrix": 20000})
 check("self.paths_on_grid", path_ok)
 check("self.reference_floats", not mismatch, {"mismatches": mismatch})
+check("self.lower_bound_strings",
+      all(Fr(t) <= Fr(n, SCALE) and Fr(n, SCALE) - Fr(t) < Fr(1, 10 ** 15) for t, n in LB_STRINGS),
+      {"strings_checked": len(LB_STRINGS)})
 
 print(json.dumps({"ok": not FAILED, "failed": FAILED, "checks": RESULT}, indent=1, sort_keys=True))
 sys.exit(1 if FAILED else 0)
