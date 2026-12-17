@@ -64,7 +64,8 @@ checks that no reported fan path and no fan minimum uses one.
     significant digits, and relative_accuracy = margin_per_term / quantum_per_term
     truncated down to three decimals.  The check passes when every margin is positive.
     The margins hold only for the chain of pairs, under its assumption above; the program
-    simulates no apparatus.
+    simulates no apparatus.  When a margin is not positive, margin_per_term and
+    relative_accuracy are output as null and the check fails.
  7. self.*: the grid is closed under [p:q] -> [q:p] and [p:q] -> [-q:p]; the integer
     distances satisfy the triangle inequality on 20000 sampled triples per matrix (fixed
     seed); every step of each reported path joins two grid points.  self.reference_floats
@@ -303,6 +304,8 @@ def floor_dec(x, digits):
 
 
 def floor_sig(x, sig):
+    if x <= 0:
+        raise ValueError("floor_sig needs a positive number")
     e = 0
     while Fr(10) ** e > x:
         e -= 1
@@ -325,9 +328,13 @@ for n in (18, 45, 90):
         spec_ok &= guarded > 0
         row["threshold"][str(M)] = lb_str(chain_int[M][2 * n - 1])
         row["margin"][str(M)] = floor_dec(guarded, 6)[0]
-        per_str, per = floor_sig(guarded / (2 * n), 2)
-        row["margin_per_term"][str(M)] = per_str
-        row["relative_accuracy"][str(M)] = floor_dec(per / Fr(quantum_per_term), 3)[0]
+        if guarded > 0:
+            per_str, per = floor_sig(guarded / (2 * n), 2)
+            row["margin_per_term"][str(M)] = per_str
+            row["relative_accuracy"][str(M)] = floor_dec(per / Fr(quantum_per_term), 3)[0]
+        else:
+            row["margin_per_term"][str(M)] = None
+            row["relative_accuracy"][str(M)] = None
     spec[str(n)] = row
 check("spec.pair_chain", spec_ok, spec)
 check("quantum.values", True,
