@@ -66,7 +66,25 @@ checks that no reported fan path and no fan minimum uses one.
     The margins hold only for the chain of pairs, under its assumption above; the program
     simulates no apparatus.  When a margin is not positive, margin_per_term and
     relative_accuracy are output as null and the check fails.
- 7. self.*: the grid is closed under [p:q] -> [q:p] and [p:q] -> [-q:p]; the integer
+ 7. closed_form.farey: a closed form for the chain with no step limit (hand derivation).
+    With a/b < c/d neighbours in the Farey sequence F_M (bc - ad = 1, from 0/1 to 1/1),
+        S(M) = 2 sum 1 / (1 + (ac + bd)^2),
+    and the claim is I_n >= S(M) for every n, with equality exactly when n >= |F_M| - 1.
+    The argument: the directions with tan = a/b and c/d have sin^2 = 1/(1 + (ac + bd)^2)
+    between them, since (a^2 + b^2)(c^2 + d^2) = (ac + bd)^2 + (bc - ad)^2; the grid is
+    invariant under a rotation by 90 degrees; the closing term cos^2(D) is the cost of one
+    more step to the direction orthogonal to the start; and sin^2(x + y) >= sin^2 x +
+    sin^2 y for x, y >= 0 with x + y <= 90 degrees, so a step across several gaps costs at
+    least as much as one step per gap.  The program checks, without using the argument:
+    (a) for M = 13..16, S(M) as an exact fraction and rounded down to 15 decimals, |F_M| and
+    the smallest n with equality; S(M) equals the exact cost of the optimal path of
+    chain.unlimited, the guaranteed lower bound for n = 90 (K = 179) is at most S(M) and
+    within 1e-12 of it, and the guaranteed lower bound for n = 45 (K = 89) is strictly
+    above S(M); (b) for M = 2..6, an exact dynamic programme over all starts with exactly
+    2n - 1 steps (a step of angle 0 allowed) plus the closing term, n = 2..|F_M| + 1: the
+    minimum equals S(M) for n >= |F_M| - 1 and is strictly larger for smaller n.  Any
+    failure fails the check.
+ 8. self.*: the grid is closed under [p:q] -> [q:p] and [p:q] -> [-q:p]; the integer
     distances satisfy the triangle inequality on 20000 sampled triples per matrix (fixed
     seed); every step of each reported path joins two grid points.  self.reference_floats
     compares the float minima at six decimals with values from an independent computation.
@@ -350,6 +368,62 @@ for n in (18, 45, 90):
             row["relative_accuracy"][str(M)] = None
     spec[str(n)] = row
 check("spec.pair_chain", spec_ok, spec)
+
+
+def farey(M):
+    a, b, c, d = 0, 1, 1, M
+    out = [(0, 1)]
+    while c <= M:
+        k = (M + b) // d
+        a, b, c, d = c, d, k * c - a, k * d - b
+        out.append((a, b))
+    return out
+
+
+def farey_sum(M):
+    F = farey(M)
+    assert all(b * c - a * d == 1 for (a, b), (c, d) in zip(F, F[1:]))
+    return 2 * sum((Fr(1, 1 + (a * c + b * d) ** 2) for (a, b), (c, d) in zip(F, F[1:])), Fr(0)), len(F)
+
+
+def dec15_down(x):
+    k = math.floor(x * 10 ** 15)
+    return f"{k // 10 ** 15}.{k % 10 ** 15:015d}"
+
+
+farey_ok, farey_large, farey_small = True, {}, {}
+for M in MS:
+    S_M, nF = farey_sum(M)
+    lb179, lb89 = Fr(chain_int[M][179], SCALE), Fr(chain_int[M][89], SCALE)
+    path = Fr(chain_unl[str(M)]["path_exact"])
+    row = {"S": str(S_M), "S_rounded_down": dec15_down(S_M), "farey_terms": nF, "smallest_n_equality": nF - 1,
+           "equals_chain_unlimited_path": path == S_M,
+           "lower_bound_K179_at_most_S": lb179 <= S_M, "S_minus_lower_bound_K179": f"{float(S_M - lb179):.1e}",
+           "lower_bound_K89_above_S": lb89 > S_M}
+    farey_ok &= path == S_M and lb179 <= S_M and S_M - lb179 <= Fr(1, 10 ** 12) and lb89 > S_M and nF - 1 <= 90
+    farey_large[str(M)] = row
+for M in range(2, 7):
+    S_M, nF = farey_sum(M)
+    P = grid(M)
+    N = len(P)
+    nm = [u * u + t * t for u, t in P]
+    sin2 = [[Fr((P[i][0] * P[j][1] - P[j][0] * P[i][1]) ** 2, nm[i] * nm[j]) for j in range(N)] for i in range(N)]
+    nmax = nF + 1
+    best = {}
+    for s0 in range(N):
+        f = sin2[s0][:]                                   # exactly one step from s0
+        for k in range(2, 2 * nmax):
+            f = [min(f[u] + sin2[u][v] for u in range(N)) for v in range(N)]
+            if k % 2 == 1:                                # k = 2n - 1 steps, then the closing term
+                n = (k + 1) // 2
+                val = min(f[v] + 1 - sin2[s0][v] for v in range(N))
+                best[n] = val if n not in best else min(best[n], val)
+    ok = all((best[n] == S_M) if n >= nF - 1 else (best[n] > S_M) for n in best)
+    farey_ok &= ok and sorted(best) == list(range(2, nmax + 1))
+    farey_small[str(M)] = {"S": str(S_M), "farey_terms": nF, "points": N,
+                           "minimum_by_n": {str(n): f"{float(v):.6f}" for n, v in sorted(best.items())},
+                           "equal_exactly_from_n": min((n for n in best if best[n] == S_M), default=None)}
+check("closed_form.farey", farey_ok, {"M_13_to_16": farey_large, "dynamic_programme_M_2_to_6": farey_small})
 check("quantum.values", True,
       {"chain": {str(n): f6(n * (1 - math.cos(math.pi / (2 * n)))) for n in (18, 45, 90)},
        "fan": {str(n): f6(-2 * n * math.log(math.cos(math.pi / (2 * n)))) for n in FAN_N}})
