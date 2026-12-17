@@ -53,13 +53,30 @@ checks that no reported fan path and no fan minimum uses one.
     attaining the integer minimum and its -ln cost in floats.
  5. quantum.values: n (1 - cos(pi/(2n))) for n = 18, 45, 90 and -2N ln cos(pi/(2N)) for
     N = 45, 90, 180 (floats).
- 6. self.*: the grid is closed under [p:q] -> [q:p] and [p:q] -> [-q:p]; the integer
+ 6. spec.pair_chain: the specification of the chain of pairs for n = 18, 45, 90 settings per
+    side and M = 13, 14, 15, 16.  terms = 2n (the 2n - 1 blocked fractions and the passed
+    fraction of the closing pair); step_degrees = 45/n, the angle between neighbouring
+    polarizer directions (exact); quantum_total = n (1 - cos(pi/2n)) and quantum_per_term =
+    sin^2(pi/4n) (floats); threshold = the guaranteed lower bound of chain.steps with
+    K = 2n - 1, taken from the integer minimum computed above.  margin is the lower bound
+    minus the float quantum value minus a guard of 1e-12, truncated down to six decimals;
+    it is not an exact number.  margin_per_term = margin / (2n) truncated down to two
+    significant digits, and relative_accuracy = margin_per_term / quantum_per_term
+    truncated down to three decimals.  The check passes when every margin is positive.
+    The margins hold only for the chain of pairs, under its assumption above; the program
+    simulates no apparatus.  When a margin is not positive, margin_per_term and
+    relative_accuracy are output as null and the check fails.
+ 7. self.*: the grid is closed under [p:q] -> [q:p] and [p:q] -> [-q:p]; the integer
     distances satisfy the triangle inequality on 20000 sampled triples per matrix (fixed
     seed); every step of each reported path joins two grid points.  self.reference_floats
     compares the float minima at six decimals with values from an independent computation.
+    self.lower_bound_strings checks every printed lower_bound and threshold string s against
+    its integer n: Fr(s) <= n / 2^60 and n / 2^60 - Fr(s) < 10^-15.
 
 Evidence.  Exact: the grid, the integer weights and shortest paths, and the rational cost
-of the reported chain path.  Guaranteed lower bounds: the values marked lower_bound.
+of the reported chain path.  Guaranteed lower bounds: the values marked lower_bound (and
+threshold), printed rounded down to 15 decimals with integer arithmetic, so each printed
+string is itself a guaranteed lower bound.
 Floats only: the values marked float, the -ln costs and the quantum values.  The float
 minima are a comparison, not a bound.
 
@@ -104,8 +121,17 @@ def grid(M):
     return sorted(pts, key=lambda t: (math.atan2(t[1], t[0]) % math.pi, t))
 
 
+LB_STRINGS = []
+
+
 def lb_str(n):
-    return f"{Decimal(int(n)) / Decimal(SCALE):.15f}"
+    """n / 2^60 rounded down to 15 decimals, with integers only"""
+    n = int(n)
+    assert n >= 0
+    k = n * 10 ** 15 // SCALE
+    out = f"{k // 10 ** 15}.{k % 10 ** 15:015d}"
+    LB_STRINGS.append((out, n))
+    return out
 
 
 def f6(x):
@@ -182,6 +208,7 @@ circle = json.loads((HERE / "chain_circle.expected.json").read_text(encoding="ut
 K600 = {r["M"]: r for r in circle["checks"]["circle.K600"]["value"]["rows"]}
 
 counts, closure = {}, True
+chain_int = {}
 chain_unl, chain_steps, fan_unl, fan_steps = {}, {}, {}, {}
 tri_ok, path_ok, no_sentinel = True, True, True
 rng = random.Random(4011)
@@ -244,6 +271,7 @@ for M in MS:
         rows[str(K)] = {"lower_bound": lb_str((pint[K] + Cc).min()), "float": f6(float((pflt[K] + cc).min()))}
         compare(M, "chain", K, rows[str(K)]["float"])
     chain_steps[str(M)] = rows
+    chain_int[M] = {K: int((pint[K] + Cc).min()) for K in CHAIN_K}
 
     # fan, no step limit: from y_0 to its orthogonal point
     Df = floyd(Wf)
@@ -281,6 +309,47 @@ check("chain.steps", all(Fr(chain_steps[M][str(K)]["lower_bound"]) >= Fr(chain_u
 check("fan.unlimited", no_sentinel, fan_unl)
 check("fan.steps", no_sentinel and all(Fr(fan_steps[M][str(K)]["lower_bound"]) >= Fr(fan_unl[M]["lower_bound"])
                                        for M in fan_steps for K in FAN_N), fan_steps)
+
+
+def floor_dec(x, digits):
+    k = math.floor(x * 10 ** digits)
+    return f"{Decimal(k).scaleb(-digits):.{digits}f}", Fr(k, 10 ** digits)
+
+
+def floor_sig(x, sig):
+    if x <= 0:
+        raise ValueError("floor_sig needs a positive number")
+    e = 0
+    while Fr(10) ** e > x:
+        e -= 1
+    while Fr(10) ** (e + 1) <= x:
+        e += 1
+    k = math.floor(x / Fr(10) ** (e - sig + 1))
+    return f"{Decimal(k).scaleb(1 - sig):.{sig - 1}f}e{e:+03d}", k * Fr(10) ** (e - sig + 1)
+
+
+spec, spec_ok = {}, True
+for n in (18, 45, 90):
+    quantum_total = n * (1 - math.cos(math.pi / (2 * n)))
+    quantum_per_term = math.sin(math.pi / (4 * n)) ** 2
+    row = {"terms": 2 * n, "step_degrees": str(Fr(45, n)), "quantum_total": f6(quantum_total),
+           "quantum_per_term": f"{quantum_per_term:.2e}", "K": 2 * n - 1, "threshold": {}, "margin": {},
+           "margin_per_term": {}, "relative_accuracy": {}}
+    for M in MS:
+        lb = Fr(chain_int[M][2 * n - 1], SCALE)
+        guarded = lb - Fr(quantum_total) - Fr(1, 10 ** 12)
+        spec_ok &= guarded > 0
+        row["threshold"][str(M)] = lb_str(chain_int[M][2 * n - 1])
+        row["margin"][str(M)] = floor_dec(guarded, 6)[0]
+        if guarded > 0:
+            per_str, per = floor_sig(guarded / (2 * n), 2)
+            row["margin_per_term"][str(M)] = per_str
+            row["relative_accuracy"][str(M)] = floor_dec(per / Fr(quantum_per_term), 3)[0]
+        else:
+            row["margin_per_term"][str(M)] = None
+            row["relative_accuracy"][str(M)] = None
+    spec[str(n)] = row
+check("spec.pair_chain", spec_ok, spec)
 check("quantum.values", True,
       {"chain": {str(n): f6(n * (1 - math.cos(math.pi / (2 * n)))) for n in (18, 45, 90)},
        "fan": {str(n): f6(-2 * n * math.log(math.cos(math.pi / (2 * n)))) for n in FAN_N}})
@@ -288,6 +357,9 @@ check("self.grid_closure", closure)
 check("self.triangle_inequality", tri_ok, {"sampled_triples_per_matrix": 20000})
 check("self.paths_on_grid", path_ok)
 check("self.reference_floats", not mismatch, {"mismatches": mismatch})
+check("self.lower_bound_strings",
+      all(Fr(t) <= Fr(n, SCALE) and Fr(n, SCALE) - Fr(t) < Fr(1, 10 ** 15) for t, n in LB_STRINGS),
+      {"strings_checked": len(LB_STRINGS)})
 
 print(json.dumps({"ok": not FAILED, "failed": FAILED, "checks": RESULT}, indent=1, sort_keys=True))
 sys.exit(1 if FAILED else 0)

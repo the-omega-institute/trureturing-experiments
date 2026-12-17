@@ -615,7 +615,17 @@ It compares two set-ups.
 | 16 | 0.069762 | 0.033250 | 0.025955 | 0.025955 | 0.056780 | 0.033270 | 0.025974 | 0.025974 |
 | quantum | 0.068495 | 0.027413 | 0.013707 | 0 | 0.054842 | 0.027417 | 0.013708 | 0 |
 
-The table gives the float minima to six decimals. The guaranteed lower bounds, to 15 decimals, and \(K=45,90\) for the chain are in `chain_single_beam.expected.json`. The quantum row is \(n(1-\cos(\pi/2n))\) for the chain with \(K=2n-1\), and \(-2N\ln\cos(\pi/2N)\) for the fan. For the chain with no limit, the optimal paths have 115, 127, 143 and 159 steps. For \(M=13,14,15\) their exact costs equal the \(K=600\) values of `chain_circle.py`. The fan with no limit needs 116, 128, 144 and 160 steps. The program runs in about 10 seconds and uses NumPy.
+The table gives the float minima to six decimals. The guaranteed lower bounds, rounded down to 15 decimals, and \(K=45,90\) for the chain are in `chain_single_beam.expected.json`. The quantum row is \(n(1-\cos(\pi/2n))\) for the chain with \(K=2n-1\), and \(-2N\ln\cos(\pi/2N)\) for the fan. For the chain with no limit, the optimal paths have 115, 127, 143 and 159 steps. For \(M=13,14,15\) their exact costs equal the \(K=600\) values of `chain_circle.py`. The fan with no limit needs 116, 128, 144 and 160 steps. The program runs in about 10 seconds and uses NumPy.
+
+The next table is the specification for the chain of pairs. All errors together, from the extinction ratio, the angles and the detection, must be smaller than the margin. With \(n\) settings per side, the step between neighbouring polarizer directions is \(45^\circ/n\). There are \(2n\) terms: the \(2n-1\) blocked fractions and the passed fraction of the closing pair. The quantum value per term is \(\sin^2(\pi/4n)\). The threshold is the guaranteed lower bound of `chain.steps` with \(K=2n-1\), truncated here to six decimals. The margin is that lower bound minus the float quantum value, minus a guard of \(10^{-12}\), truncated down to six decimals. It is not an exact number. The margin per term is the margin divided by \(2n\), truncated down to two significant digits. The program computes these values in the check `spec.pair_chain`, also for \(M=14\) and 16, together with the margin per term divided by the quantum value per term. The check passes when every margin is positive.
+
+| \(n\) | step | terms | quantum total | threshold, \(M=13\) | \(M=14\) | \(M=15\) | margin, \(M=15\) | margin per term, \(M=15\) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 18 | \(5/2^\circ\) | 36 | 0.068495 | 0.071661 | 0.070712 | 0.070200 | 0.001704 | \(4.7\times10^{-5}\) |
+| 45 | \(1^\circ\) | 90 | 0.027413 | 0.038145 | 0.036118 | 0.034350 | 0.006938 | \(7.7\times10^{-5}\) |
+| 90 | \(1/2^\circ\) | 180 | 0.013707 | 0.035268 | 0.031894 | 0.028477 | 0.014770 | \(8.2\times10^{-5}\) |
+
+These margins hold only for the chain of pairs, and they depend on the assumptions stated at the start of this section. The program simulates no apparatus.
 
 ## Scope
 
