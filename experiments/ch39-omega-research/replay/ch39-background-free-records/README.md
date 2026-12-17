@@ -615,7 +615,7 @@ It compares two set-ups.
 | 16 | 0.069762 | 0.033250 | 0.025955 | 0.025955 | 0.056780 | 0.033270 | 0.025974 | 0.025974 |
 | quantum | 0.068495 | 0.027413 | 0.013707 | 0 | 0.054842 | 0.027417 | 0.013708 | 0 |
 
-The table gives the float minima to six decimals. The guaranteed lower bounds, rounded down to 15 decimals, and \(K=45,90\) for the chain are in `chain_single_beam.expected.json`. The quantum row is \(n(1-\cos(\pi/2n))\) for the chain with \(K=2n-1\), and \(-2N\ln\cos(\pi/2N)\) for the fan. For the chain with no limit, the optimal paths have 115, 127, 143 and 159 steps. For \(M=13,14,15\) their exact costs equal the \(K=600\) values of `chain_circle.py`. The fan with no limit needs 116, 128, 144 and 160 steps. The program runs in about 10 seconds and uses NumPy.
+The table gives the float minima to six decimals. The guaranteed lower bounds, rounded down to 15 decimals, and \(K=45,90\) for the chain are in `chain_single_beam.expected.json`. The quantum row is \(n(1-\cos(\pi/2n))\) for the chain with \(K=2n-1\), and \(-2N\ln\cos(\pi/2N)\) for the fan. For the chain with no limit, the optimal paths have 115, 127, 143 and 159 steps. For \(M=13,14,15\) their exact costs equal the \(K=600\) values of `chain_circle.py`. The fan with no limit needs 116, 128, 144 and 160 steps. The program runs in about 15 seconds and uses NumPy.
 
 The next table is the specification for the chain of pairs. All errors together, from the extinction ratio, the angles and the detection, must be smaller than the margin. With \(n\) settings per side, the step between neighbouring polarizer directions is \(45^\circ/n\). There are \(2n\) terms: the \(2n-1\) blocked fractions and the passed fraction of the closing pair. The quantum value per term is \(\sin^2(\pi/4n)\). The threshold is the guaranteed lower bound of `chain.steps` with \(K=2n-1\), truncated here to six decimals. The margin is that lower bound minus the float quantum value, minus a guard of \(10^{-12}\), truncated down to six decimals. It is not an exact number. The margin per term is the margin divided by \(2n\), truncated down to two significant digits. The program computes these values in the check `spec.pair_chain`, also for \(M=14\) and 16, together with the margin per term divided by the quantum value per term. The check passes when every margin is positive.
 
@@ -626,6 +626,19 @@ The next table is the specification for the chain of pairs. All errors together,
 | 90 | \(1/2^\circ\) | 180 | 0.013707 | 0.035268 | 0.031894 | 0.028477 | 0.014770 | \(8.2\times10^{-5}\) |
 
 These margins hold only for the chain of pairs, and they depend on the assumptions stated at the start of this section. The program simulates no apparatus.
+
+**Closed form (hand derivation, checked).** Let \(a/b<c/d\) run over neighbours in the Farey sequence \(F_M\) from \(0/1\) to \(1/1\), so \(bc-ad=1\). Put
+\[
+S(M)=2\sum\frac1{1+(ac+bd)^2}.
+\]
+The claim is that \(I_n\ge S(M)\) for every \(n\), with equality exactly when \(n\ge\lvert F_M\rvert-1\). The argument is a hand derivation, and the program does not use it. It runs as follows. Neighbouring Farey directions have \(\sin^2=1/(1+(ac+bd)^2)\), because \((a^2+b^2)(c^2+d^2)=(ac+bd)^2+(bc-ad)^2\). The grid is invariant under a rotation by \(90^\circ\). The closing term \(\cos^2D\) is the cost of one more step to the direction orthogonal to the start. And \(\sin^2(x+y)\ge\sin^2x+\sin^2y\) when \(x+y\le90^\circ\), so a step across several gaps costs at least as much as one step per gap. The check `closed_form.farey` computes \(S(M)\) exactly. For \(M=13\) to 16 it asserts three things. \(S(M)\) equals the exact cost of the optimal path with no limit. The guaranteed lower bound for \(n=90\) is at most \(S(M)\) and within \(10^{-12}\) of it. The bound for \(n=45\) is strictly above \(S(M)\). For \(M=2\) to 6, an exact dynamic programme over all starts and \(n=2,\dots,\lvert F_M\rvert+1\) gives exactly \(S(M)\) for \(n\ge\lvert F_M\rvert-1\), and a strictly larger value below. For \(M=6\), for example, the minima for \(n=11\) and 12 are 0.137195 and \(S(6)=1997163253/14826740825\approx0.134700\).
+
+| \(M\) | \(\lvert F_M\rvert\) | smallest \(n\) with equality | \(S(M)\), rounded down |
+| --- | --- | --- | --- |
+| 13 | 59 | 58 | 0.035268530899829 |
+| 14 | 65 | 64 | 0.031894462371202 |
+| 15 | 73 | 72 | 0.028477565038831 |
+| 16 | 81 | 80 | 0.025955213476954 |
 
 ## Scope
 
