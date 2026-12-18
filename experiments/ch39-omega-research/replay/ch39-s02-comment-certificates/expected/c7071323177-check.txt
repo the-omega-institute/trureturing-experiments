@@ -1,0 +1,21 @@
+PASS sum e^(-pi t n^2) = t^(-1/2) sum e^(-pi n^2/t) at t=0.3
+PASS sum e^(-pi t n^2) = t^(-1/2) sum e^(-pi n^2/t) at t=1.7
+PASS sum e^(-pi t n^2) = t^(-1/2) sum e^(-pi n^2/t) at t=5
+PASS weights w_(+-1)=2 break reciprocity (difference 0.194926)
+PASS self-dual comb with a=sqrt2 satisfies the heat reciprocity at t=0.25 (zero-mode weight 1, non-integer frequencies)
+PASS self-dual comb with a=sqrt2 satisfies the heat reciprocity at t=1 (zero-mode weight 1, non-integer frequencies)
+PASS self-dual comb with a=sqrt2 satisfies the heat reciprocity at t=3.3 (zero-mode weight 1, non-integer frequencies)
+PASS Mellin of H at s=3.0
+PASS Mellin of H at s=2.5
+PASS integral formula equals xi(1/2+z) at z=0.0
+PASS integral formula equals xi(1/2+z) at z=0.3
+PASS integral formula equals xi(1/2+z) at z=2.0
+PASS integral formula equals xi(1/2+z) at z=(0.0 + 14.0j)
+PASS integral formula equals xi(1/2+z) at z=(0.7 + 25.0j)
+PASS odd coefficients of log xi(1/2+z) vanish
+     S = [0.02310499311541897078893381 +/- 4.31e-28]  mu1 = [0.001608855674597140975326348 +/- 2.22e-28]  b1 = [0.001910897792088025876907392 +/- 3.45e-28]
+PASS mu1 = 0.0016088556745971409753...
+PASS b1 = sqrt(mu2-mu1^2) = 0.0019108977920880258769...
+PASS zero sums: sum g^-4/S = [0.00160885387802 +/- 2.03e-15], sum g^-6/S = [6.23994695322e-6 +/- 1.78e-18]
+PASS heat-kernel integral gives mu1 = 0.001608855674597140975326348, b1 = 0.001910897792088025876907392
+ALL OK

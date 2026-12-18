@@ -1,0 +1,15 @@
+PASS all 2231 square submatrices of random A matrices are nonsingular (exact rationals)
+PASS zero-count lemma (<= r-1 nonnegative zeros) holds in 110 exact tests, attained in maximal cases
+PASS rank A = K = 4, so ker A has dimension m-K = 1
+PASS kernel vector has every component nonzero: [-1.0, 210.47324610389828, -1462.025881531487, 6413.530834337492, -5649.140676098495]
+PASS monic Q of same degree: Q/P = 1 + sum c_j/(u+b_j)
+PASS t=1/1000000: readings (R Q_t)'/(R Q_t) = (R P)'/(R P) exactly at all 4 nodes incl. 0 (so S = L(0) unchanged)
+     t=1/1000000: roots real negative, new atoms [199.79044982562488, 441.9263762355804, 625.5415558818651, 925.6794933455684, 1084.712659591493] vs old [199.790450825625, 441.9261657616, 625.543017896164, 925.673079615376, 1084.718308943844]
+PASS t=1/10000: readings (R Q_t)'/(R Q_t) = (R P)'/(R P) exactly at all 4 nodes incl. 0 (so S = L(0) unchanged)
+     t=1/10000: roots real negative, new atoms [199.7903508244952, 441.9472204327721, 625.3969309367799, 926.3164422803142, 1084.1512623205288] vs old [199.790450825625, 441.9261657616, 625.543017896164, 925.673079615376, 1084.718308943844]
+PASS t=1/3: readings (R Q_t)'/(R Q_t) = (R P)'/(R P) exactly at all 4 nodes incl. 0 (so S = L(0) unchanged)
+     t=1/3: roots not all real negative (t too large for local statement)
+PASS b_j'(0) = c_j: [-1.000000000000113, 210.47324610463252, -1462.025881519904, 6413.530834536833, -5649.140676310154]
+PASS first ordinate lowered: 199.790450825624 < 199.790450825625
+PASS m = K: A square nonsingular -> unique (Q = P)
+ALL OK

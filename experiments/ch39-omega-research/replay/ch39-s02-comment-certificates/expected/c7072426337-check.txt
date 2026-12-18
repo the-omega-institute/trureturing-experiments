@@ -1,0 +1,14 @@
+freq (1,2,4) w (2,3,5): n=3, leaves=4, lambdas=['1.4328298', '3.0898218']
+   max |C - E p p| (rel) = 8.58e-41, max ||U|-1| = 2.3e-41, max complex-kernel error over 72 ordered pairs = 3.45e-41
+freq (1,2,4,8,16) w (1..5): n=5, leaves=16, lambdas=['1.3503317', '3.0036446', '6.4132222', '13.521291']
+   max |C - E p p| (rel) = 1.74e-40, max ||U|-1| = 1.15e-40, max complex-kernel error over 72 ordered pairs = 1.31e-40
+six zero ordinates truncated: ['14.134725', '21.022039', '25.010857', '30.424876', '32.935061', '37.586178']
+first six zeros, unit weights: n=6, leaves=32, lambdas=['16.693598', '22.89288', '27.838507', '31.853489', '36.280237']
+   max |C - E p p| (rel) = 7.82e-41, max ||U|-1| = 9.18e-41, max complex-kernel error over 72 ordered pairs = 7.04e-41
+C(X,-X) roots for toy (1,2,4;2,3,5): [-3.08982180700425, -1.43282978785373, 1.43282978785373, 3.08982180700425]
+arithmetic K = sum g^-4 / sum g^-2 = [0.00160885567459714 +/- 9.76e-19]
+eps=0.1: h12+h23-h13-1 = [1.60821484372e-5 +/- 3.65e-17],  ratio to K eps^2 = [0.9996016853 +/- 5.06e-12]
+eps=0.01: h12+h23-h13-1 = [1.60884926366e-7 +/- 5.00e-19],  ratio to K eps^2 = [0.9999960152 +/- 1.62e-11]
+eps=0.001: h12+h23-h13-1 = [1.60885561049e-9 +/- 2.55e-21],  ratio to K eps^2 = [0.9999999602 +/- 4.81e-11]
+per-frequency derivative length sqrt(w)/(a^2 sqrt L(0)) confirmed numerically (toy spectrum)
+ALL CHECKS PASSED

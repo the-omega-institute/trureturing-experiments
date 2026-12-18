@@ -1,0 +1,18 @@
+PASS n=1: int H_n^2 dmu = (b_1..b_n)^2 = 3.74249928247e-6
+PASS n=2: int H_n^2 dmu = (b_1..b_n)^2 = 4.83653379298e-12
+PASS n=3: int H_n^2 dmu = (b_1..b_n)^2 = 2.3031079335e-18
+PASS n=4: int H_n^2 dmu = (b_1..b_n)^2 = 7.0175480892e-25
+PASS n=5: int H_n^2 dmu = (b_1..b_n)^2 = 1.69987457232e-31
+PASS n=6: int H_n^2 dmu = (b_1..b_n)^2 = 2.01809444159e-38
+PASS F - F_n = int H_n^2/(1+ut) dmu / H_n(-1/u)^2 (max rel. err 7.07e-20)
+PASS F - F_n > 0 for all tested n, u
+PASS F - F_n <= 2 (uT/(2+uT))^(2n) (max ratio to bound 0.298767)
+PASS n=1: (H(-1/u)^2-H(t)^2)/(1+ut) is a polynomial of degree 1 in t
+PASS n=2: (H(-1/u)^2-H(t)^2)/(1+ut) is a polynomial of degree 3 in t
+PASS n=3: (H(-1/u)^2-H(t)^2)/(1+ut) is a polynomial of degree 5 in t
+PASS (1+uT/2)(1-eta) = 1
+PASS |1/(1+ut) - geometric poly| <= eta^(2n) on [0,T] (max ratio 1.0)
+PASS n=1: (F-F_n) ~ (b_1..b_n)^2 u^(2n) as u->0
+PASS n=2: (F-F_n) ~ (b_1..b_n)^2 u^(2n) as u->0
+PASS n=3: (F-F_n) ~ (b_1..b_n)^2 u^(2n) as u->0
+ALL OK

@@ -1,0 +1,15 @@
+n=1: n=1, 1 sign strings, min p = 1.0, max kernel error = 4.59e-41
+freq (1,2,4) m (2,3,5): n=3, 4 sign strings, min p = 0.000181239, max kernel error = 4.59e-41
+   lambda = ['1.432829788', '3.089821807'] (equal to the positive roots of C(X,-X) of note 7072426337)
+freq (1,2,4,8,16) m (1..5): n=5, 16 sign strings, min p = 1.00578e-9, max kernel error = 1.03e-40
+first 8 zeta ordinates, m=1: n=8, 128 sign strings, min p = 1.02436e-51, max kernel error = 4.97e-40
+random 0<=R<=I: all det(I+diag(sigma)R) >= 0 (200 trials)
+   h(0,1): xi value 0.9991983565, truncation N=100: 0.9990739681, diff -1.24e-04
+   h(0,1): xi value 0.9991983565, truncation N=400: 0.9991494096, diff -4.89e-05
+   h(1,2): xi value 0.9992105536, truncation N=100: 0.9990880642, diff -1.22e-04
+   h(1,2): xi value 0.9992105536, truncation N=400: 0.9991623518, diff -4.82e-05
+   h(-3,5): xi value 0.9534279288, truncation N=100: 0.9460012139, diff -7.43e-03
+   h(-3,5): xi value 0.9534279288, truncation N=400: 0.9505111833, diff -2.92e-03
+   h(0,10): xi value 0.9392212576, truncation N=100: 0.9294500577, diff -9.77e-03
+   h(0,10): xi value 0.9392212576, truncation N=400: 0.9353844814, diff -3.84e-03
+ALL CHECKS PASSED

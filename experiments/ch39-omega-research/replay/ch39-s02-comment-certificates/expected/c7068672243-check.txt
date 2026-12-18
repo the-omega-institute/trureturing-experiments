@@ -1,0 +1,16 @@
+PASS r*(cos,sin) with theta=arctan(x/gamma), r=cos theta equals (gamma^2, gamma x)/(gamma^2+x^2)
+PASS gamma^-2 v(x).v(y) = (x/(g^2+x^2)+y/(g^2+y^2))/(x+y)  =>  K(x,y) = (x A(x)+y A(y))/((x+y) S), K(x,x)=A(x)/S=F(x^2)
+PASS K(x,x) per-gamma term = 1/(gamma^2+x^2)
+PASS sample contribution v(x).v(y) in (0,1] on 20000 random draws (max 0.999977)
+     F(16) = [0.97574664287067032325 +/- 3.01e-21]  F(64) = [0.91684330228350880685 +/- 2.94e-21]  h(4,8)^2 = [0.98030844377278112655 +/- 1.36e-21]
+PASS h(4,8)^2 ~ 0.98030844377278
+PASS F(16) ~ 0.97574664287067
+     zero-sum truncated F(16) approx [0.97539499 +/- 2.99e-9] (tail-dominated difference expected ~1e-4)
+     h(4,10^k), k=2..12: ['[0.605005 +/- 8.34e-8]', '[0.0948060 +/- 9.43e-9]', '[0.0118718 +/- 4.88e-8]', '[0.00138555 +/- 2.97e-9]', '[0.000155892 +/- 3.00e-10]', '[1.71487e-5 +/- 3.82e-11]']
+PASS h(4,y) decreasing toward 0 as y grows
+PASS |Hhat-H| <= 2 delta/f whenever |Khat-K|<=delta<f and |Hhat|<=1 (20000 random tests)
+PASS Hoeffding+union: n = 2 log(m(m+1)/alpha)/(eta^2 f^2) makes failure prob exactly alpha
+PASS n=1 samples: empirical K PSD, rank 2 <= 2
+PASS n=2 samples: empirical K PSD, rank 4 <= 4
+PASS n=3 samples: empirical K PSD, rank 4 <= 6
+ALL OK

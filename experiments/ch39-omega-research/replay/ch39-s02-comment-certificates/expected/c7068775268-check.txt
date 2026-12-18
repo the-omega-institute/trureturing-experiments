@@ -1,0 +1,30 @@
+PASS SM one-loop b = [Fraction(41, 10), Fraction(-19, 6), Fraction(-7, 1)]
+PASS SM two-loop B = [[Fraction(199, 50), Fraction(27, 10), Fraction(44, 5)], [Fraction(9, 10), Fraction(35, 6), Fraction(12, 1)], [Fraction(11, 10), Fraction(9, 2), Fraction(-26, 1)]]
+     D: db = [Fraction(2, 15), Fraction(2, 3), Fraction(1, 3)]  C: db = [Fraction(2, 15), Fraction(0, 1), Fraction(1, 3)]
+PASS D and C one-loop shifts (decomposition of (4,2,1),(6,1,1))
+PASS sum Y^2 over (4,2,1) = 6/36+2/4 = 2/3 (matches T1 = 3/5*2/3 = 2/5 = 3 x 2/15)
+PASS rho diag 1/3, off-diag 8/51: [[1/3, 8/51, 8/51], [8/51, 1/3, 8/51], [8/51, 8/51, 1/3]]
+PASS eigenvalues {11/17: 1, 3/17: 2}: 11/17 on (1,1,1), 3/17 twice
+PASS heavy/light mass ratio sqrt(11/3)
+     m0 window from 27.80..32.63 TeV: 66.177 .. 77.675 TeV
+PASS 66.18 < m0/TeV < 77.68
+     M_light: 4.87843e+07 .. 5.55569e+07;  M_heavy: 9.34148e+07 .. 1.06383e+08
+PASS 4.8784e7 < M_light/GeV < 5.5557e7
+PASS 9.3414e7 < M_heavy/GeV < 1.0639e8
+     note code bounds 29.15610..29.21430 -> 4.19053e+14 .. 4.44166e+14 GeV
+PASS mu_meet window 4.1905e14..4.4417e14 = M_Z e^[29.15610, 29.21430]
+     Yukawa zero: F(13.19) = -0.01143 (t*=29.19065), F(13.32) = +0.01713 (t*=29.18227)
+PASS Yukawa zero: residual negative at 13.19, positive at 13.32
+PASS Yukawa zero: meeting scale inside [29.15610, 29.21430]
+     Yukawa zero: unification at log(M_light/M_Z) = 13.24203, M_light = 5.1390e+07 GeV, mu = 4.3233e+14 GeV
+     Yukawa typical: F(13.19) = -0.01566 (t*=29.18853), F(13.32) = +0.01289 (t*=29.18014)
+PASS Yukawa typical: residual negative at 13.19, positive at 13.32
+PASS Yukawa typical: meeting scale inside [29.15610, 29.21430]
+     Yukawa typical: unification at log(M_light/M_Z) = 13.26129, M_light = 5.2389e+07 GeV, mu = 4.3088e+14 GeV
+     Yukawa max: F(13.19) = -0.01621 (t*=29.18825), F(13.32) = +0.01235 (t*=29.17986)
+PASS Yukawa max: residual negative at 13.19, positive at 13.32
+PASS Yukawa max: meeting scale inside [29.15610, 29.21430]
+     Yukawa max: unification at log(M_light/M_Z) = 13.26378, M_light = 5.2520e+07 GeV, mu = 4.3069e+14 GeV
+     light-mass ratio 3-mode/2-mode ~ e^(13.25-5.80) = 1720
+PASS h(u1,u3) < min(h(u1,u2), h(u2,u3)) on 400 random node triples (supports the stated S3 exclusion)
+ALL OK

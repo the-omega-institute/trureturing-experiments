@@ -1,0 +1,20 @@
+OK I_k = Gamma(k)(k+1)(k+3)/3, dI_k/dk / I_k = psi(k)+1/(k+1)+1/(k+3)
+OK int s^{k-1} q log s = I_k (psi(k)+1/(k+1)+1/(k+3)) for k=3,7,11 (quadrature)
+OK constants C=a_d^2 I_k/(2 pi S beta^k), b_k = psi(k)+1/(k+1)+1/(k+3)-log(2pi)
+m=1 delta=1.0e-6: reading residual 0.0, min_{t>=0} P = 0.401667826049, a=['-0.00154704'], zero-splitting x = 0.11096005 (min x_i = 0.140908)
+m=1 delta=1.0e-7: reading residual 1.05e-81, min_{t>=0} P = 0.98178685468, a=['-8.53537e-5'], zero-splitting x = 0.068306815 (min x_i = 0.140908)
+m=1 delta=1.0e-8: reading residual 0.0, min_{t>=0} P = 0.998539151152, a=['-7.64421e-6'], zero-splitting x = 0.038826874 (min x_i = 0.140908)
+m=2 delta=1.0e-10: reading residual 8.43e-81, min_{t>=0} P = 0.848008420482, a=['7.45632e-5', '-2.65941e-7'], zero-splitting x = 0.11165012 (min x_i = 0.185785)
+m=2 delta=1.0e-11: reading residual 0.0, min_{t>=0} P = 0.994746263761, a=['5.06904e-6', '-1.98689e-8'], zero-splitting x = 0.077818363 (min x_i = 0.185785)
+m=2 delta=1.0e-12: reading residual 0.0, min_{t>=0} P = 0.999562444373, a=['4.72317e-7', '-1.89053e-9'], zero-splitting x = 0.053198467 (min x_i = 0.185785)
+m=3 delta=1.0e-17: reading residual 0.0, min_{t>=0} P = 0.952338734759, a=['-3.8963e-8', '1.97386e-10', '-1.63184e-13'], zero-splitting x = 0.0501528 (min x_i = 0.0822798)
+m=3 delta=1.0e-18: reading residual 0.0, min_{t>=0} P = 0.99900628376, a=['-2.61768e-9', '1.34318e-11', '-1.15728e-14'], zero-splitting x = 0.03748938 (min x_i = 0.0822798)
+m=3 delta=1.0e-19: reading residual 0.0, min_{t>=0} P = 0.999924779785, a=['-2.438e-10', '1.25457e-12', '-1.09061e-15'], zero-splitting x = 0.026257599 (min x_i = 0.0822798)
+OK degree m+1 sources, strictly positive on t>=0, reproduce m exact baseline readings; zero crossing lies inside the sampled range and moves to 0 as delta->0
+I_3 = 16.0
+  x=0.04  1-F=2296610.09464  leading=2295572.88828  rel.diff=0.000451829  rel.diff/(x log(1/x))=0.00350921
+  x=0.02  1-F=23046638.98  leading=23043720.7946  rel.diff=0.000126637  rel.diff/(x log(1/x))=0.00161856
+  x=0.01  1-F=221790462.5  leading=221782867.863  rel.diff=3.42436e-5  rel.diff/(x log(1/x))=0.00074359
+  x=0.005  1-F=2073881745.82  leading=2073727754.96  rel.diff=7.4258e-5  rel.diff/(x log(1/x))=0.00280308
+(heuristic) relative error stays below x log(1/x), consistent with the stated o(1) remainder
+ALL CHECKS PASSED

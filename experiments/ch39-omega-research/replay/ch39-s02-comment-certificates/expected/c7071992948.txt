@@ -1,0 +1,8 @@
+101 0 fixed B-C amplitude 1, max absolute site potential [31.1795248402 +/- 1.73e-11] minimum parent gap [0.335007746824 +/- 1.74e-13]
+242 0 fixed B-C amplitude 1, max absolute site potential [20.9844927629 +/- 7.94e-12] minimum parent gap [0.117708834037 +/- 4.52e-13]
+101 1 fixed B-C amplitude 1, max absolute site potential [31.9531465445 +/- 3.47e-11] minimum parent gap [0.340546892657 +/- 2.32e-13]
+242 1 fixed B-C amplitude 1, max absolute site potential [20.8662944202 +/- 1.75e-11] minimum parent gap [0.120604489402 +/- 3.06e-13]
+101 2 fixed B-C amplitude 1, max absolute site potential [32.7832463951 +/- 4.60e-11] minimum parent gap [0.344989480955 +/- 4.96e-13]
+242 2 fixed B-C amplitude 1, max absolute site potential [20.5654749069 +/- 4.03e-11] minimum parent gap [0.120509398378 +/- 5.08e-14]
+101 3 fixed B-C amplitude 1, max absolute site potential [33.5160865940 +/- 4.96e-11] minimum parent gap [0.350935609122 +/- 3.00e-13]
+242 3 fixed B-C amplitude 1, max absolute site potential [16.2319840524 +/- 4.20e-11] minimum parent gap [0.174157192748 +/- 4.69e-13]

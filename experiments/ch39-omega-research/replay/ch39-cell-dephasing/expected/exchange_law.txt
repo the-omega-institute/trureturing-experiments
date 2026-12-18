@@ -1,0 +1,10 @@
+commutant of all factor-wise SU(2) gates: dim 5
+  ... and of relabelling the cells: dim 2
+  central algebra = span{P_3/2, P_1/2}, with P_3/2 = (S12+S23+S13)/3
+commutant of the finite Hurwitz gates: dim 6
+  ... and of relabelling: dim 3
+|b|^2 = 2/9 - 2*c/9  (= (2-2cos phi)/9)
+eta_1 = eta_2 = 2|b|^2 = (4-4cos phi)/9 ; max 8/9 at phi = pi
+eta_3 = 1-|1-4|b|^2| = eta_1+eta_2 while 4|b|^2 <= 1, i.e. cos phi >= -1/8 ; at phi = pi it is 2/9
+3 U_pi |001> = [0, -1, 2, 0, 2, 0, 0, 0]
+U_pi is a rational real involution commuting with the Hurwitz gates; 3 U_pi is an integer matrix

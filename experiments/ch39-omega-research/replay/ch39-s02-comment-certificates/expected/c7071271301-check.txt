@@ -1,0 +1,21 @@
+PASS S = [0.023104993115418970789 +/- 6.63e-23] (flint) = 0.023104993115418970789 (mpmath)
+PASS first zeros agree with mpmath.zetazero
+PASS K1(v) <= e^{U-v} K1(U) (spot checks)
+PASS d/dv v^3 e^{-v} = (3-v) v^2 e^{-v} <= 0 for v >= 3
+     C(2r)/C(r) in [ [0.05293078803893837160936321 +/- 3.63e-27] , [0.05293078803893837160947685 +/- 2.28e-27] ]
+PASS 0.05293078803893837160 < C(2r)/C(r) < 0.05293078803893837162 (512 zeros + tail bound)
+PASS 3000-zero value [0.05293078803893837160947678 +/- 4.00e-27] agrees
+PASS single pole K1(2)/(2K1(1)) = [0.11618558043462179395 +/- 9.43e-22]
+PASS single-pole ratio = (1/4) k(2)/k(1)
+PASS int u K1(u) du = 1.5707963267948966192 = pi/2
+PASS int u K1(u) log u du = -0.42468496455270619583 = (pi/2)(1-gamma_E-log 2)
+PASS k'(u) = -u K0(u)
+     a        sum k(a gamma)       main term          diff        diff/log(1/a)
+     0.04     7.8156798884         6.9414744562       +0.87421    +0.27159   (tail bound 4.9e-104)
+     0.02     23.4222318645        22.5472886695      +0.87494    +0.22365   (tail bound 6.8e-49)
+     0.01     63.2983043994        62.4232568529      +0.87505    +0.19001   (tail bound 2.1e-21)
+     0.005    160.3789130937       159.5038727339     +0.87504    +0.16515   (tail bound 1.0e-07)
+PASS difference to main term is O(log(1/a)) on the tested range (|diff|/log(1/a) < 1)
+     a=0.01: C(2r)/C(r) = 0.092507 (-> 1/8), log(1/a)(1-8 ratio) = 1.1971 (-> log 2 = 0.6931, slow 1/log convergence)
+     a=0.005: C(2r)/C(r) = 0.098670 (-> 1/8), log(1/a)(1-8 ratio) = 1.1160 (-> log 2 = 0.6931, slow 1/log convergence)
+ALL OK

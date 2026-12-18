@@ -1,0 +1,9 @@
+remaining sector 1 1 certified upper bound 7.637229313051544
+remaining sector -1 1 certified upper bound 7.004630096216214
+remaining sector -1 -1 certified upper bound 6.917845835555416
+stationary polynomial 3*s*(4*s**5 + 8*s**4 - 23*s**3 - 88*s**2 - 98*s - 40)
+square-free 6 6
+s,x,flux,beta/pi,three-body E [3.0937316483118948596 +/- 2.74e-20] [-0.55826996389210816036 +/- 1.40e-21] [2.1630954236247432381 +/- 4.97e-21] [0.68853465809867048741 +/- 1.28e-21] [-7.6916888688664869954 +/- 3.83e-20]
+-1 energy difference [0.0861375934025 +/- 2.32e-15] top-sum derivative [0.433144204614 +/- 3.92e-13]
+0 energy difference [0.109113173911 +/- 3.54e-13] top-sum derivative [-0.385584404850 +/- 4.28e-13]
+1 energy difference [0.990126750150 +/- 6.27e-14] top-sum derivative [-1.77530495245 +/- 4.43e-12]

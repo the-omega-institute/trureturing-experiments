@@ -1,0 +1,16 @@
+101 0 sharp t^2 max|v| [0.9640111158752 +/- 4.25e-15] parameter [-1.4661768558 +/- 3.57e-11] limit gap [2.503811663e-5 +/- 3.90e-15] contacts 3 7 1 7
+242 0 sharp t^2 max|v| [0.9053183042615 +/- 1.59e-14] parameter [-1.4480357759 +/- 7.87e-12] limit gap [5.914826540e-6 +/- 3.10e-17] contacts 3 7 1 7
+101 1 sharp t^2 max|v| [0.9634181160181 +/- 2.04e-14] parameter [-1.5008151070 +/- 9.90e-12] limit gap [2.478114244e-5 +/- 6.12e-16] contacts 3 7 1 7
+242 1 sharp t^2 max|v| [0.9066492670087 +/- 3.02e-14] parameter [-1.4055117285 +/- 3.30e-11] limit gap [6.119619441e-6 +/- 2.21e-16] contacts 3 7 1 7
+101 2 sharp t^2 max|v| [0.9623145114428 +/- 3.83e-14] parameter [-1.5383268369 +/- 8.78e-12] limit gap [2.444277515e-5 +/- 2.49e-15] contacts 3 7 1 7
+242 2 sharp t^2 max|v| [0.9067302886579 +/- 5.00e-15] parameter [-1.3669655132 +/- 3.41e-11] limit gap [6.200677636e-6 +/- 2.94e-16] contacts 3 7 1 7
+101 3 sharp t^2 max|v| [0.9618103971701 +/- 2.68e-14] parameter [-1.5654118498 +/- 4.51e-11] limit gap [2.424120168e-5 +/- 2.72e-16] contacts 3 7 1 7
+242 3 sharp t^2 max|v| [1.177816076855 +/- 5.20e-14] parameter [-2.2854787840 +/- 2.28e-11] limit gap [4.437985448e-6 +/- 1.68e-16] contacts 1 8 3 8
+101 0 (0, 1) fixed B-C amplitude 1, max absolute site potential [7.26544143200 +/- 3.11e-12] minimum parent gap [0.303298557980 +/- 2.71e-13]
+242 0 (0, 1) fixed B-C amplitude 1, max absolute site potential [9.78640091829 +/- 4.83e-12] minimum parent gap [0.0157278678951 +/- 4.09e-14]
+101 1 (0, 1) fixed B-C amplitude 1, max absolute site potential [7.31928198701 +/- 4.43e-12] minimum parent gap [0.314961280952 +/- 3.53e-13]
+242 1 (0, 1) fixed B-C amplitude 1, max absolute site potential [9.54210346190 +/- 1.50e-12] minimum parent gap [0.0584977392789 +/- 7.46e-15]
+101 2 (0, 1) fixed B-C amplitude 1, max absolute site potential [7.39347852217 +/- 6.00e-13] minimum parent gap [0.336636982280 +/- 2.20e-13]
+242 2 (0, 1) fixed B-C amplitude 1, max absolute site potential [9.38596672291 +/- 1.38e-12] minimum parent gap [0.0691073144118 +/- 9.55e-15]
+101 3 (0, 1) fixed B-C amplitude 1, max absolute site potential [7.43244947044 +/- 5.48e-13] minimum parent gap [0.341652568290 +/- 2.82e-13]
+242 3 (0, 1) fixed B-C amplitude 1, max absolute site potential [5.49934840602 +/- 3.80e-12] minimum parent gap [0.256710144738 +/- 4.07e-13]
