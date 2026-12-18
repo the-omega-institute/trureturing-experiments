@@ -1,0 +1,175 @@
+{
+  "four_cells.S12_and_S34_commute": {
+    "ok": true
+  },
+  "four_cells.cross_terms_vanish_after_tracing_out_pair_34": {
+    "ok": true
+  },
+  "four_cells.generator_is_restricted_chirality_of_cells_234": {
+    "ok": true
+  },
+  "four_cells.induced_record_matches_the_closed_form_on_all_16_products": {
+    "ok": true
+  },
+  "four_cells.intertwiner_TTt_is_half_E2": {
+    "ok": true
+  },
+  "four_cells.intertwiner_TtT_is_half_E1": {
+    "ok": true
+  },
+  "four_cells.intertwiner_commutes_with_common_gates": {
+    "ok": true
+  },
+  "four_cells.joint_projection_ranks_9_3_3_1": {
+    "ok": true,
+    "value": {
+      "++": "9",
+      "+-": "3",
+      "-+": "3",
+      "--": "1"
+    }
+  },
+  "four_cells.joint_statistics_P(S34=+|S12=+)=sin^2_and_P(S34=+|S12=-)=0": {
+    "ok": true,
+    "value": {
+      "cos_0_full_copy": {
+        "Phi_plus": {
+          "++": "1",
+          "+-": "0",
+          "-+": "0",
+          "--": "0"
+        },
+        "singlet": {
+          "++": "0",
+          "+-": "0",
+          "-+": "0",
+          "--": "1"
+        },
+        "up_down": {
+          "++": "1/2",
+          "+-": "0",
+          "-+": "0",
+          "--": "1/2"
+        },
+        "up_up": {
+          "++": "1",
+          "+-": "0",
+          "-+": "0",
+          "--": "0"
+        }
+      },
+      "cos_12_13": {
+        "Phi_plus": {
+          "++": "25/169",
+          "+-": "144/169",
+          "-+": "0",
+          "--": "0"
+        },
+        "singlet": {
+          "++": "0",
+          "+-": "0",
+          "-+": "0",
+          "--": "1"
+        },
+        "up_down": {
+          "++": "25/338",
+          "+-": "72/169",
+          "-+": "0",
+          "--": "1/2"
+        },
+        "up_up": {
+          "++": "25/169",
+          "+-": "144/169",
+          "-+": "0",
+          "--": "0"
+        }
+      },
+      "cos_1_no_gate": {
+        "Phi_plus": {
+          "++": "0",
+          "+-": "1",
+          "-+": "0",
+          "--": "0"
+        },
+        "singlet": {
+          "++": "0",
+          "+-": "0",
+          "-+": "0",
+          "--": "1"
+        },
+        "up_down": {
+          "++": "0",
+          "+-": "1/2",
+          "-+": "0",
+          "--": "1/2"
+        },
+        "up_up": {
+          "++": "0",
+          "+-": "1",
+          "-+": "0",
+          "--": "0"
+        }
+      },
+      "cos_3_5": {
+        "Phi_plus": {
+          "++": "16/25",
+          "+-": "9/25",
+          "-+": "0",
+          "--": "0"
+        },
+        "singlet": {
+          "++": "0",
+          "+-": "0",
+          "-+": "0",
+          "--": "1"
+        },
+        "up_down": {
+          "++": "8/25",
+          "+-": "9/50",
+          "-+": "0",
+          "--": "1/2"
+        },
+        "up_up": {
+          "++": "16/25",
+          "+-": "9/25",
+          "-+": "0",
+          "--": "0"
+        }
+      }
+    }
+  },
+  "four_cells.reading_exceeds_2_iff_cos^2_above_5_7": {
+    "ok": true
+  },
+  "four_cells.ready_value_triplet_is_impossible": {
+    "ok": true
+  },
+  "four_cells.sectors_of_the_joint_projections": {
+    "ok": true
+  },
+  "four_cells.seed_reading_is_2(a+b)cos^2/c": {
+    "ok": true,
+    "value": {
+      "cos_0_full_copy": "0",
+      "cos_12_13": "2016/845",
+      "cos_1_no_gate": "14/5",
+      "cos_3_5": "126/125"
+    }
+  },
+  "four_cells.spin_sector_ranks_2_9_5": {
+    "ok": true
+  },
+  "three_cells.S23_and_S31_do_not_commute_with_S12": {
+    "ok": true
+  },
+  "three_cells.commutant_dimension_is_5": {
+    "ok": true
+  },
+  "three_cells.covariant_operators_commuting_with_S12_have_dimension_3": {
+    "ok": true,
+    "value": 3
+  },
+  "three_cells.they_are_spanned_by_I_P_S12": {
+    "ok": true
+  }
+}

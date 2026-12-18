@@ -1,0 +1,47 @@
+{
+ "checks": {
+  "gamma.nonzero_box_40": {
+   "ok": true,
+   "value": {
+    "attained_at": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "five_smallest_abs_gamma_squared": [
+     85264,
+     321489,
+     3548772,
+     3656452,
+     5294113
+    ],
+    "rays_up_to_sign": 1960,
+    "rays_with_sign": 3920,
+    "smallest_abs_gamma_is_integer": true,
+    "smallest_abs_gamma_squared": 85264,
+    "unordered_pairs_checked": 1921780
+   }
+  },
+  "identity.specialised": {
+   "ok": true,
+   "value": {
+    "pairs": 2304,
+    "rays": 48
+   }
+  },
+  "identity.symbolic": {
+   "ok": true,
+   "value": {
+    "terms_of_each_side": 9,
+    "terms_of_the_product": 9
+   }
+  }
+ },
+ "failed": [],
+ "ok": true
+}

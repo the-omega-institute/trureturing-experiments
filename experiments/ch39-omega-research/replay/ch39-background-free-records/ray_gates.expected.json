@@ -1,0 +1,75 @@
+{
+ "checks": {
+  "copy.no_word_of_at_most_2_gates_copies_completely": {
+   "ok": true,
+   "value": {
+    "distinct_write_probabilities": 334
+   }
+  },
+  "copy.words_preserving_S12.at_most_2_gates": {
+   "ok": true,
+   "value": {
+    "gates": 60,
+    "write_probabilities": [
+     "0",
+     "8/81",
+     "32/81",
+     "4/9",
+     "52/81",
+     "8/9",
+     "80/81"
+    ]
+   }
+  },
+  "copy.words_preserving_S12.at_most_3_gates": {
+   "ok": true,
+   "value": {
+    "distinct_write_probabilities": 29,
+    "gates": 438,
+    "largest": "80/81"
+   }
+  },
+  "copy.words_preserving_S12.one_gate": {
+   "ok": true,
+   "value": {
+    "gates": 6
+   }
+  },
+  "octahedral.count": {
+   "ok": true,
+   "value": {
+    "distinct_non_identity_gates": 188,
+    "gates_per_triple": 48
+   }
+  },
+  "octahedral.each_gate_reduces_to_a_relabelling_of_its_triple": {
+   "ok": true
+  },
+  "octahedral.entries_are_(a+bi+c*sqrt2+d*i*sqrt2)/3": {
+   "ok": true
+  },
+  "octahedral.the_48_gates_of_a_triple_are_closed_under_multiplication": {
+   "ok": true
+  },
+  "octahedral.unitary": {
+   "ok": true
+  },
+  "rays.parities_make_every_integer_ray_gate_integral_at_2": {
+   "ok": true,
+   "value": {
+    "N_four_times_odd": 240,
+    "N_odd": 3240,
+    "N_twice_odd": 2376,
+    "primitive_q_with_entries_up_to_4": 5856
+   }
+  },
+  "words.at_most_2_gates": {
+   "ok": true,
+   "value": {
+    "distinct": 22800
+   }
+  }
+ },
+ "failed": [],
+ "ok": true
+}
