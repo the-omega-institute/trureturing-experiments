@@ -1,0 +1,83 @@
+{
+  "archive_signed_largest_negative_upper_e105": -135800973864183049592,
+  "archive_signed_removed_overlapping_joins": 1653055805483380698765066240,
+  "archive_signed_removed_pairs": 29,
+  "byte_identical_exact_division_replay": true,
+  "captures": {
+    "ratio130": {
+      "exit_code": 0,
+      "paths": {
+        "exit": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/ratio130.exit",
+        "stderr": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/ratio130.stderr",
+        "stdout": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/ratio130.stdout"
+      },
+      "sha256": {
+        "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "358c968f1e3288e3a2840f70366c64f742bfe11ad8798dd96aafc9243a91fc03"
+      }
+    },
+    "signed130": {
+      "exit_code": 0,
+      "paths": {
+        "exit": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/signed130.exit",
+        "stderr": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/signed130.stderr",
+        "stdout": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/signed130.stdout"
+      },
+      "sha256": {
+        "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "081f51df1f375783596225bbbb83fa99371b237a04614259d6c78298030426e4"
+      }
+    },
+    "signed130-79": {
+      "exit_code": 0,
+      "paths": {
+        "exit": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/signed130-79.exit",
+        "stderr": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/signed130-79.stderr",
+        "stdout": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/signed130-79.stdout"
+      },
+      "sha256": {
+        "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": "dac61d7b4bdade702a6d5a3ccc64b5afca45b99e92af555eb311b21821c8a12b"
+      }
+    },
+    "signed130-fast": {
+      "exit_code": 0,
+      "paths": {
+        "exit": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/signed130-fast.exit",
+        "stderr": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/signed130-fast.stderr",
+        "stdout": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/signed130-fast.stdout"
+      },
+      "sha256": {
+        "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "stderr": "ba402c916749e889496887bcc8344c0dd4fcb12f77aca1ea3b5e60e84501f2c9",
+        "stdout": "081f51df1f375783596225bbbb83fa99371b237a04614259d6c78298030426e4"
+      }
+    }
+  },
+  "largest_signed_upper_e160": -156181323209435744,
+  "ratio_classes": {
+    "above": 28188,
+    "below": 54810,
+    "overlap": 1566
+  },
+  "ratio_cover_joins": 30354162715586911158383668218,
+  "ratio_joins": {
+    "above": 14807020246133477947975139328,
+    "below": 12241030858486671812878396410,
+    "overlap": 3306111610966761397530132480
+  },
+  "remaining_joins_upper": 0,
+  "smallest_inlet_gap_lower_e160": 2119267614338091501042834587513736108085300684118877155731312506788816199703926330629985225454716014528484949299923666008469343847061616854081266525879996598,
+  "smallest_pivot_lower_e12": 812898482373,
+  "tree_deepest_leaf": 126,
+  "tree_dispositions": {
+    "inlet": 9,
+    "signed": 216,
+    "split": 98
+  },
+  "tree_leaf_volume_before_ratio_restriction": 15177081357793455579191834109,
+  "tree_nodes": 323
+}

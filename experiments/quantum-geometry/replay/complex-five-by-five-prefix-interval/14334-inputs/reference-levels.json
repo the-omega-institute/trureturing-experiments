@@ -1,0 +1,66 @@
+{
+  "trial": "7167/500",
+  "crossing": "5427/20000",
+  "preliminary": {
+    "a_max": "333/2500",
+    "budget_max": "36963/125000",
+    "h": "11909/20000",
+    "eta": "88237/640000",
+    "defect_upper": "106672842807/2645000000000",
+    "R_upper": "38805577/76098600",
+    "reference_checks": [
+      {
+        "crossing": "3339/10000",
+        "side": "lower",
+        "y": "59/500",
+        "excess": "143203/431250000"
+      },
+      {
+        "crossing": "53/250",
+        "side": "upper",
+        "y": "111/250",
+        "excess": "721103/1552500000"
+      }
+    ]
+  },
+  "y_window": [
+    "59/500",
+    "111/250"
+  ],
+  "spread_upper": "49/1000",
+  "spread_cut": "1/50",
+  "working_margin": "1/10000000",
+  "deficit_parts": 8,
+  "r253_verifier_sha256": "f4326d2849e8f31f1f04390fcbfe6303d593ec007039af03e552dca5204a1d84",
+  "predecessor_head": "c9880d558fa71f884a93e18ffe636a86c3eb9856",
+  "predecessor_verifier_sha256": "860a4c7516a387429f5a7825f75383f9e2a862779477af5bbe8524adbe0004ab",
+  "tested_local_cells": 97,
+  "small_spread_slice_counts": {
+    "full-space": 147,
+    "kernel": 245
+  },
+  "root_y_f_q": [
+    "681/2000",
+    "683/2000",
+    "0",
+    "1/25000",
+    "49/100",
+    "51/100"
+  ],
+  "closed_leaves": 49,
+  "max_depth": 9,
+  "methods": {
+    "R253 coupled Gram cofactor": 49
+  },
+  "minimum_floor_down_1e12": "131519/200000000000",
+  "minimum_cell": [
+    "681/2000",
+    "683/2000",
+    "1890624928054489/100000000000000000000",
+    "8999999847252241/400000000000000000000",
+    "1/2",
+    "101/200"
+  ],
+  "minimum_method": "R253 coupled Gram cofactor",
+  "exact_leaf_sha256": "c27e7c799b6efe9f6db0a993f6b09c83c09d265cfbf48339544ced7ea684bbba"
+}

@@ -1,0 +1,706 @@
+{
+  "after": {
+    "canonical_endpoint_sha256": "7ea9335ca5eb39d15b482ec78b665015144ffe0e4f14083d4e01a2a354564bb2",
+    "coordinate_volume": "17121/8796093022208",
+    "count": 34242,
+    "excluded": 177449,
+    "first_tag": [
+      558,
+      ""
+    ],
+    "integer_volume": "1148970860544000000000000000",
+    "ordered_endpoint_sha256": "7ea9335ca5eb39d15b482ec78b665015144ffe0e4f14083d4e01a2a354564bb2",
+    "prefix": [
+      [
+        558,
+        ""
+      ],
+      [
+        559,
+        ""
+      ],
+      [
+        560,
+        ""
+      ]
+    ],
+    "root_fraction": "17121/1099511627776",
+    "tagged_sha256": "4b363093d3148d9ba67bf599bfee60d4b701b89eaf8f428869df63350b0959f5",
+    "uncompressed_bytes": 4198842
+  },
+  "before": {
+    "canonical_endpoint_sha256": "8aad98c833ea73b47a614c7712ca888afdd2901aac2494468b0eff227865d360",
+    "coordinate_volume": "8563/4398046511104",
+    "count": 34252,
+    "excluded": 177439,
+    "first_tag": [
+      147,
+      ""
+    ],
+    "integer_volume": "1149306404864000000000000000",
+    "ordered_endpoint_sha256": "8aad98c833ea73b47a614c7712ca888afdd2901aac2494468b0eff227865d360",
+    "prefix": [
+      [
+        147,
+        ""
+      ],
+      [
+        185,
+        ""
+      ],
+      [
+        529,
+        ""
+      ]
+    ],
+    "root_fraction": "8563/549755813888",
+    "tagged_sha256": "3de4f83703d715f4962b22f8fbb47ee13f0ed8e14fa5177389dfcc87d9d6577f",
+    "uncompressed_bytes": 4200040
+  },
+  "minimum_margin_ticks": [
+    7639586992,
+    7639586993
+  ],
+  "predecessor": {
+    "closed_residual": {
+      "boxes": 34252,
+      "coordinate_volume": "8563/4398046511104",
+      "family": "R115_open_original_probe_1",
+      "hull": [
+        37683200000,
+        43955200000,
+        103219200000,
+        133171200000,
+        124492800000,
+        160972800000
+      ],
+      "integer_volume": 1149306404864000000000000000,
+      "root_fraction": "8563/549755813888"
+    },
+    "excluded_endpoints_sha256": "e15dbf9ceafa4de723ed135a036357509b7c387e195502acbcce47ce1afe6727",
+    "full_cost_excluded": {
+      "boxes": 177439,
+      "coordinate_volume": "549755805325/4398046511104",
+      "integer_volume": 73786975145531801600000000000000000,
+      "root_fraction": "549755805325/549755813888"
+    },
+    "partition_sha256": "43f6dca02c83a0dcc6f3f7f14968bc32cbd66b6534a8ccaa41f5768d42e059ff",
+    "remaining_endpoints_sha256": "8aad98c833ea73b47a614c7712ca888afdd2901aac2494468b0eff227865d360",
+    "remaining_tagged_rows_sha256": "3de4f83703d715f4962b22f8fbb47ee13f0ed8e14fa5177389dfcc87d9d6577f"
+  },
+  "retained_prefix_rows": [
+    [
+      558,
+      "",
+      [
+        37888000000,
+        37913600000,
+        122470400000,
+        122521600000,
+        145792000000,
+        145817600000
+      ],
+      137,
+      "R115_open_original_probe_1"
+    ],
+    [
+      559,
+      "",
+      [
+        38092800000,
+        38118400000,
+        111001600000,
+        111052800000,
+        131404800000,
+        131430400000
+      ],
+      143,
+      "R115_open_original_probe_1"
+    ],
+    [
+      560,
+      "",
+      [
+        38092800000,
+        38118400000,
+        111001600000,
+        111052800000,
+        131430400000,
+        131456000000
+      ],
+      143,
+      "R115_open_original_probe_1"
+    ]
+  ],
+  "rows": [
+    {
+      "ancestry": {
+        "R116_parent_line_sha256": "b38644c33b4ef651b9779a27fb871b71d1c8b29d46bd15195f4077adab5e540b",
+        "address": "100100",
+        "markers": 55,
+        "parent": 70,
+        "parent_endpoints": [
+          37683200000,
+          37785600000,
+          119603200000,
+          119808000000,
+          142028800000,
+          142131200000
+        ]
+      },
+      "post557_portable_ordinal": 1,
+      "retained_contacts_by_dimension": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "row": [
+        147,
+        "",
+        [
+          37683200000,
+          37708800000,
+          119603200000,
+          119654400000,
+          142105600000,
+          142131200000
+        ],
+        70,
+        "R115_open_original_probe_1"
+      ],
+      "sha256": "dd651e3c1c05a6cd7b61b8d8cda0d88000b9da5041e5a53db89444730159ca87",
+      "shared_upper_certificate": {
+        "A": "28942643/32768000",
+        "B": "866741/8192000",
+        "bands_sha256": "da1f4dd4ed2c9c5d72d6c59852781bd24b87776864d128efdb91df0e26a94ebe",
+        "count": 256,
+        "minimum_band": [
+          0,
+          15
+        ],
+        "passes": true,
+        "row": [
+          147,
+          ""
+        ],
+        "ticks": [
+          7639586992,
+          7639586993
+        ]
+      }
+    },
+    {
+      "ancestry": {
+        "R116_parent_line_sha256": "c9ab46a50587c73ca0eb4fdc78e6cbd866687b2e4acc9ed1ed9ccc966cd78a45",
+        "address": "100100",
+        "markers": 55,
+        "parent": 82,
+        "parent_endpoints": [
+          37683200000,
+          37785600000,
+          122470400000,
+          122675200000,
+          145715200000,
+          145817600000
+        ]
+      },
+      "post557_portable_ordinal": 2,
+      "retained_contacts_by_dimension": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "row": [
+        185,
+        "",
+        [
+          37683200000,
+          37708800000,
+          122470400000,
+          122521600000,
+          145792000000,
+          145817600000
+        ],
+        82,
+        "R115_open_original_probe_1"
+      ],
+      "sha256": "ed08f8ad005ece58ec6fcf8593ebfe5bc51dff2eec6dd10f4ad849bd9be88b04",
+      "shared_upper_certificate": {
+        "A": "28862643/32768000",
+        "B": "886741/8192000",
+        "bands_sha256": "dfd120ef9fd4be76b491d12ad4c799155fe9b4d4e973a5a0099f892b588792e1",
+        "count": 256,
+        "minimum_band": [
+          0,
+          15
+        ],
+        "passes": true,
+        "row": [
+          185,
+          ""
+        ],
+        "ticks": [
+          8024821658,
+          8024821659
+        ]
+      }
+    },
+    {
+      "ancestry": {
+        "R116_parent_line_sha256": "2434628772dd43190307f7de3c4b1c60b9602d2deeb7c75f432e1f423d0e5e48",
+        "address": "100110",
+        "markers": 32,
+        "parent": 118,
+        "parent_endpoints": [
+          37785600000,
+          37888000000,
+          119603200000,
+          119808000000,
+          142028800000,
+          142131200000
+        ]
+      },
+      "post557_portable_ordinal": 3,
+      "retained_contacts_by_dimension": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "row": [
+        529,
+        "",
+        [
+          37811200000,
+          37836800000,
+          119603200000,
+          119654400000,
+          142105600000,
+          142131200000
+        ],
+        118,
+        "R115_open_original_probe_1"
+      ],
+      "sha256": "30458b63701a82b1bd2d481dc962e25bad1e8074f8c39378cc12cc7a2eaf14dc",
+      "shared_upper_certificate": {
+        "A": "118547222603/134217728000",
+        "B": "3548328011/33554432000",
+        "bands_sha256": "ba0805755cfa6300789588de1f26f2a097539c781ac1e7ae8245348531b3b88b",
+        "count": 256,
+        "minimum_band": [
+          0,
+          15
+        ],
+        "passes": true,
+        "row": [
+          529,
+          ""
+        ],
+        "ticks": [
+          8906136354,
+          8906136355
+        ]
+      }
+    },
+    {
+      "ancestry": {
+        "R116_parent_line_sha256": "2434628772dd43190307f7de3c4b1c60b9602d2deeb7c75f432e1f423d0e5e48",
+        "address": "100111",
+        "markers": 32,
+        "parent": 118,
+        "parent_endpoints": [
+          37785600000,
+          37888000000,
+          119603200000,
+          119808000000,
+          142028800000,
+          142131200000
+        ]
+      },
+      "post557_portable_ordinal": 4,
+      "retained_contacts_by_dimension": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "row": [
+        530,
+        "",
+        [
+          37811200000,
+          37836800000,
+          119654400000,
+          119705600000,
+          142105600000,
+          142131200000
+        ],
+        118,
+        "R115_open_original_probe_1"
+      ],
+      "sha256": "185265df9e7ec93b87e0bad2975e244d6393d3f00f628e8b9c58e2f54bbc93ed",
+      "shared_upper_certificate": {
+        "A": "118530838603/134217728000",
+        "B": "3552424011/33554432000",
+        "bands_sha256": "4fb31a2603fe5673c5eba76de2fd65bbb8a0481bcf2ba49393da80bf3c05816b",
+        "count": 256,
+        "minimum_band": [
+          0,
+          15
+        ],
+        "passes": true,
+        "row": [
+          530,
+          ""
+        ],
+        "ticks": [
+          9512848155,
+          9512848156
+        ]
+      }
+    },
+    {
+      "ancestry": {
+        "R116_parent_line_sha256": "2434628772dd43190307f7de3c4b1c60b9602d2deeb7c75f432e1f423d0e5e48",
+        "address": "010100",
+        "markers": 32,
+        "parent": 118,
+        "parent_endpoints": [
+          37785600000,
+          37888000000,
+          119603200000,
+          119808000000,
+          142028800000,
+          142131200000
+        ]
+      },
+      "post557_portable_ordinal": 5,
+      "retained_contacts_by_dimension": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "row": [
+        543,
+        "",
+        [
+          37836800000,
+          37862400000,
+          119603200000,
+          119654400000,
+          142054400000,
+          142080000000
+        ],
+        118,
+        "R115_open_original_probe_1"
+      ],
+      "sha256": "49d9d45175a3272edc487d68274ce27beaad43414f4e12ed179be5f8f292ca13",
+      "shared_upper_certificate": {
+        "A": "29634665307/33554432000",
+        "B": "887501659/8388608000",
+        "bands_sha256": "28a978ee249abd36859663bff5af65e60e3f249916c66cb097972777dc4bed5c",
+        "count": 256,
+        "minimum_band": [
+          0,
+          15
+        ],
+        "passes": true,
+        "row": [
+          543,
+          ""
+        ],
+        "ticks": [
+          9628821594,
+          9628821595
+        ]
+      }
+    },
+    {
+      "ancestry": {
+        "R116_parent_line_sha256": "2434628772dd43190307f7de3c4b1c60b9602d2deeb7c75f432e1f423d0e5e48",
+        "address": "110000",
+        "markers": 32,
+        "parent": 118,
+        "parent_endpoints": [
+          37785600000,
+          37888000000,
+          119603200000,
+          119808000000,
+          142028800000,
+          142131200000
+        ]
+      },
+      "post557_portable_ordinal": 6,
+      "retained_contacts_by_dimension": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "row": [
+        544,
+        "",
+        [
+          37836800000,
+          37862400000,
+          119603200000,
+          119654400000,
+          142080000000,
+          142105600000
+        ],
+        118,
+        "R115_open_original_probe_1"
+      ],
+      "sha256": "6df726f815d4e515627e8606c8e7cb9e94cf0094c049f0d797680001e3f7e6d3",
+      "shared_upper_certificate": {
+        "A": "29635689307/33554432000",
+        "B": "887245659/8388608000",
+        "bands_sha256": "37666ee07b3cc58368614dfe64ec96955a637fe5ecfa2c9bcfd0e8055de085dc",
+        "count": 256,
+        "minimum_band": [
+          0,
+          15
+        ],
+        "passes": true,
+        "row": [
+          544,
+          ""
+        ],
+        "ticks": [
+          9394160893,
+          9394160894
+        ]
+      }
+    },
+    {
+      "ancestry": {
+        "R116_parent_line_sha256": "2434628772dd43190307f7de3c4b1c60b9602d2deeb7c75f432e1f423d0e5e48",
+        "address": "110100",
+        "markers": 32,
+        "parent": 118,
+        "parent_endpoints": [
+          37785600000,
+          37888000000,
+          119603200000,
+          119808000000,
+          142028800000,
+          142131200000
+        ]
+      },
+      "post557_portable_ordinal": 7,
+      "retained_contacts_by_dimension": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "row": [
+        545,
+        "",
+        [
+          37836800000,
+          37862400000,
+          119603200000,
+          119654400000,
+          142105600000,
+          142131200000
+        ],
+        118,
+        "R115_open_original_probe_1"
+      ],
+      "sha256": "1895cfab994c1b0a227a4354d6f5774cefc94a6cdd598369e88ded0da4472fb3",
+      "shared_upper_certificate": {
+        "A": "29636713307/33554432000",
+        "B": "886989659/8388608000",
+        "bands_sha256": "5b28311a31a331df76c776eb380e8fc94b3a69916eab1e276314823b13350732",
+        "count": 256,
+        "minimum_band": [
+          0,
+          15
+        ],
+        "passes": true,
+        "row": [
+          545,
+          ""
+        ],
+        "ticks": [
+          9160008265,
+          9160008266
+        ]
+      }
+    },
+    {
+      "ancestry": {
+        "R116_parent_line_sha256": "2434628772dd43190307f7de3c4b1c60b9602d2deeb7c75f432e1f423d0e5e48",
+        "address": "110010",
+        "markers": 32,
+        "parent": 118,
+        "parent_endpoints": [
+          37785600000,
+          37888000000,
+          119603200000,
+          119808000000,
+          142028800000,
+          142131200000
+        ]
+      },
+      "post557_portable_ordinal": 8,
+      "retained_contacts_by_dimension": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "row": [
+        552,
+        "",
+        [
+          37862400000,
+          37888000000,
+          119603200000,
+          119654400000,
+          142080000000,
+          142105600000
+        ],
+        118,
+        "R115_open_original_probe_1"
+      ],
+      "sha256": "6b34fa834c585d7ac358d8ae1551d56ea2053f7cd989a6f57d6b13105e8cc46a",
+      "shared_upper_certificate": {
+        "A": "118542387603/134217728000",
+        "B": "3548613011/33554432000",
+        "bands_sha256": "60ee39ef14c758f2ea25a74011cb94d7b0f8ff7b410114c1f3dd210643ab184f",
+        "count": 256,
+        "minimum_band": [
+          0,
+          15
+        ],
+        "passes": true,
+        "row": [
+          552,
+          ""
+        ],
+        "ticks": [
+          9648424272,
+          9648424273
+        ]
+      }
+    },
+    {
+      "ancestry": {
+        "R116_parent_line_sha256": "2434628772dd43190307f7de3c4b1c60b9602d2deeb7c75f432e1f423d0e5e48",
+        "address": "110110",
+        "markers": 32,
+        "parent": 118,
+        "parent_endpoints": [
+          37785600000,
+          37888000000,
+          119603200000,
+          119808000000,
+          142028800000,
+          142131200000
+        ]
+      },
+      "post557_portable_ordinal": 9,
+      "retained_contacts_by_dimension": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "row": [
+        553,
+        "",
+        [
+          37862400000,
+          37888000000,
+          119603200000,
+          119654400000,
+          142105600000,
+          142131200000
+        ],
+        118,
+        "R115_open_original_probe_1"
+      ],
+      "sha256": "1286f1ccfa511713b2bf0b779f92369a26bb92539da37fd77e8ce54f5de2acae",
+      "shared_upper_certificate": {
+        "A": "118546483603/134217728000",
+        "B": "3547589011/33554432000",
+        "bands_sha256": "5b2b806e434d72b8a797919b34683f8f44985615fc86ae61e6ec036ec522805e",
+        "count": 256,
+        "minimum_band": [
+          0,
+          15
+        ],
+        "passes": true,
+        "row": [
+          553,
+          ""
+        ],
+        "ticks": [
+          9414072259,
+          9414072260
+        ]
+      }
+    },
+    {
+      "ancestry": {
+        "R116_parent_line_sha256": "2d47a96e3cbef6bd6468a54b2dd81924d1c14df39626c2d200de6b97b5104256",
+        "address": "100100",
+        "markers": 64,
+        "parent": 215,
+        "parent_endpoints": [
+          38092800000,
+          38195200000,
+          124928000000,
+          125132800000,
+          149401600000,
+          149504000000
+        ]
+      },
+      "post557_portable_ordinal": 215,
+      "retained_contacts_by_dimension": {
+        "0": 1,
+        "1": 3,
+        "2": 3
+      },
+      "row": [
+        811,
+        "",
+        [
+          38092800000,
+          38118400000,
+          124928000000,
+          124979200000,
+          149478400000,
+          149504000000
+        ],
+        215,
+        "R115_open_original_probe_1"
+      ],
+      "sha256": "8973c45f2138eb70bd94b81071a0d79ac60e30e3c8efb4518240c0c98ad98ae6",
+      "shared_upper_certificate": {
+        "A": "461011163/524288000",
+        "B": "14356731/131072000",
+        "bands_sha256": "f0a48e05f306ccee9d219ae064ab6014797812ca46ff8ce788d889bebadadf76",
+        "count": 256,
+        "minimum_band": [
+          0,
+          15
+        ],
+        "passes": true,
+        "row": [
+          811,
+          ""
+        ],
+        "ticks": [
+          8247100341,
+          8247100342
+        ]
+      }
+    }
+  ],
+  "selected_endpoints_sha256": "8459f3b6f79e9284e04e4c494c55b9645522b5fe7573d80c41d9b5000842f50a",
+  "selected_tagged_sha256": "440692df564be7bc48bf89589e2ec5c42319adf8dc0095f3c9128c30f700b42f",
+  "transfer": {
+    "coordinate_volume": "5/8796093022208",
+    "integer_volume": "335544320000000000000000",
+    "leaf_count": 10,
+    "root_fraction": "5/1099511627776",
+    "uncompressed_bytes": 1198
+  }
+}

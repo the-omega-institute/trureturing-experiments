@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-E",
+    "verify_c57_positive.py"
+  ],
+  "cwd": "/tmp/ch39-8453-evidence/sshx-r658-physical-and-finite.rZzYFKmb/c58-positive-tile/inputs/sshx-r656-forward-models.3kzpVUKf/c57-positive",
+  "environment_overrides": {
+    "LC_ALL": "C",
+    "PYTHONHASHSEED": "0",
+    "TZ": "UTC"
+  },
+  "exit_code": 0,
+  "stderr_empty": true,
+  "expected_stdout": "/tmp/ch39-8453-evidence/sshx-r658-physical-and-finite.rZzYFKmb/c58-positive-tile/inputs/sshx-r656-forward-models.3kzpVUKf/c57-positive/certificate.json",
+  "stdout_matches_expected": true
+}

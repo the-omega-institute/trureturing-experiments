@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "workers": [
+    {
+      "stage": "implementation",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/c43-uniform",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/c43-uniform/brief.md"
+    },
+    {
+      "stage": "implementation",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/c43-positive",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/c43-positive/brief.md"
+    },
+    {
+      "stage": "implementation",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/c42-audit",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/c42-audit/brief.md"
+    },
+    {
+      "stage": "implementation",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/depth804-next",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/depth804-next/brief.md"
+    },
+    {
+      "stage": "implementation",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/two-edit-next",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/two-edit-next/brief.md"
+    },
+    {
+      "stage": "implementation",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/k434-next",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/k434-next/brief.md"
+    },
+    {
+      "stage": "implementation",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/tetra-four-audit",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/tetra-four-audit/brief.md"
+    },
+    {
+      "stage": "implementation",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/dihedral-four-audit",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/dihedral-four-audit/brief.md"
+    },
+    {
+      "stage": "implementation",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/reducible-four-kernel",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/reducible-four-kernel/brief.md"
+    },
+    {
+      "stage": "implementation",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/pell-shortest-audit",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r639-c43-and-mixed-carrier.aSNcjgjI/pell-shortest-audit/brief.md"
+    }
+  ]
+}

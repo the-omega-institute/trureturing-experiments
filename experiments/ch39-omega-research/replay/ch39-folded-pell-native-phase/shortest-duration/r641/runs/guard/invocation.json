@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "guard.py"
+  ],
+  "cwd": "/tmp/ch39-8453-evidence/sshx-r641-c45-and-physical-duration.n4QBqGAQ/duration-physical-audit",
+  "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "started_at": "2026-12-15T08:56:10.080494+00:00",
+  "finished_at": "2026-12-15T08:56:10.186237+00:00",
+  "script_sha256": "1874f9466d925940bb54895ca6fdbb45707bf03ff45ddf7be4cb7cd6ddb016f4"
+}

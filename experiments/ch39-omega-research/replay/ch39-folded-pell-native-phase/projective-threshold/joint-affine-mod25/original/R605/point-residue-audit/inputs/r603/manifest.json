@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "workers": [
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/c17-independent",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/c17-independent/brief.md",
+      "stage": "review"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/c17-physical-phase",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/c17-physical-phase/brief.md",
+      "stage": "thinking"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/rooted-303-independent",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/rooted-303-independent/brief.md",
+      "stage": "review"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/actual-177-independent",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/actual-177-independent/brief.md",
+      "stage": "review"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/rooted-304-window",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/rooted-304-window/brief.md",
+      "stage": "implementation"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/actual-178-window",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/actual-178-window/brief.md",
+      "stage": "implementation"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-suffix-independent",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-suffix-independent/brief.md",
+      "stage": "review"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/mod25-second-factor/brief.md",
+      "stage": "thinking"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/periodic-gap-profiles",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/periodic-gap-profiles/brief.md",
+      "stage": "thinking"
+    },
+    {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/archive-11-manifest-audit",
+      "brief_ref": "/tmp/ch39-8453-evidence/sshx-r603-c17-and-crossing.NEZ741dw/archive-11-manifest-audit/brief.md",
+      "stage": "review"
+    }
+  ]
+}

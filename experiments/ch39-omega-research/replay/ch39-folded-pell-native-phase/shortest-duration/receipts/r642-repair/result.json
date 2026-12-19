@@ -1,0 +1,104 @@
+{
+  "conclusion": {
+    "status": "staged and verified",
+    "issue": "trureturing-books #8453",
+    "owning_repository": "the-omega-institute/trureturing-experiments",
+    "isolated_checkout": "/tmp/ch39-8453-evidence/sshx-r642-c46-and-certificate-review.oiu4zfI5/duration-packet-repair/experiment",
+    "repository_path": "experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/shortest-duration",
+    "revised_readme": "/tmp/ch39-8453-evidence/sshx-r642-c46-and-certificate-review.oiu4zfI5/duration-packet-repair/experiment/experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/shortest-duration/README.md",
+    "base_commit": "f9f7e69a620e799dca381e299e43e139e1d6a680",
+    "staged_tree": "6b7dd0926ae0a33f67d63a2411ae7c25b3a241d5",
+    "patches": {
+      "complete": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r642-c46-and-certificate-review.oiu4zfI5/duration-packet-repair/duration-with-archive.patch",
+        "sha256": "effacfe10db0a7fb72789594c60a015938c2a3b3dc8491a573c9783fcedb6e72",
+        "includes_rebuilt_download_archive": true
+      },
+      "source": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r642-c46-and-certificate-review.oiu4zfI5/duration-packet-repair/duration-source.patch",
+        "sha256": "97e4fc114381c2b2172ff162a632e7f806401ffaaf3b53152d052b314b8c708b",
+        "archive_regeneration_command": [
+          "python3",
+          "experiments/ch39-omega-research/pack_replay.py"
+        ]
+      }
+    },
+    "counterexample": {
+      "eta": "2^-30",
+      "closed_phase_band": "|y| <= eta^2/5",
+      "minimum_native_length": 6940592359,
+      "centers": 2107599938,
+      "k": 617792545,
+      "alternate_construction": "Replace the last 2^28 A pairs before the original F block by F pairs.",
+      "alternate_phase_over_eta_squared_in_billionths": [
+        -125000007,
+        -124999993
+      ],
+      "both_words": [
+        "positive terminal reader",
+        "common winning C38 suffix",
+        "common winning C39 suffix"
+      ],
+      "loss_conventions": [
+        "signed",
+        "absolute"
+      ],
+      "strict_excess_above_original_and_each_polynomial": "eta^4/2048",
+      "excluded_closed_windows": {
+        "C38": "|D-P38| <= M eta^39 for 0 <= M <= 2^1039",
+        "C39": "|D-P39| <= M eta^40 for 0 <= M <= 2^1069"
+      },
+      "all_word_C39_ordering_cap": "1/(2^30*39^2*124^39), strictly below the test defect"
+    },
+    "scope": {
+      "phase_asymptotics": "The sharp phase-length law assumes tau >= 20 eta^3 eventually.",
+      "physical_asymptotics": "The eventual C38 and C39 duration bounds for fixed sufficiently large M have their own localization proof and word constructions.",
+      "open": [
+        "Exact dyadic physical-window minimum for a specified budget",
+        "Fine phase coverage at the first viable counts",
+        "Global fixed-retention crossing"
+      ]
+    },
+    "verification": {
+      "regression_command_from_packet": [
+        "python3",
+        "-I",
+        "-B",
+        "verify.py",
+        "--require-physical-window"
+      ],
+      "regression_expected_exit": 3,
+      "regression_observed_exit": 3,
+      "full_replay_command_from_packet": [
+        "python3",
+        "-I",
+        "-B",
+        "replay.py",
+        "replay-local"
+      ],
+      "source_and_extracted_archive_replay_exit": 0,
+      "byte_identical_replays": [
+        "r638",
+        "r639",
+        "c39-jets",
+        "c39-loss-bounds",
+        "independent",
+        "r641-guard",
+        "physical-window"
+      ],
+      "r640_original_files_hash_verified": 202,
+      "pack_members_verified": 4730,
+      "packet_archive_members_verified": 242,
+      "archive_sha256": "505afe8f813f6584632a9fe086e705e4d8164aa2aced27f68bb1ec2ad2249125",
+      "both_patch_variants_reconstruct_staged_tree": true,
+      "preserved_whitespace": "One original R630-phase.md trailing blank line is reported by git diff --check and retained byte for byte.",
+      "source_replay_records": "/tmp/ch39-8453-evidence/sshx-r642-c46-and-certificate-review.oiu4zfI5/duration-packet-repair/replay-source",
+      "packaged_replay_records": "/tmp/ch39-8453-evidence/sshx-r642-c46-and-certificate-review.oiu4zfI5/duration-packet-repair/verification/package",
+      "patch_application_records": "/tmp/ch39-8453-evidence/sshx-r642-c46-and-certificate-review.oiu4zfI5/duration-packet-repair/verification/patch-retry",
+      "retained_original_inputs_streams_exits_and_prior_receipt": "/tmp/ch39-8453-evidence/sshx-r642-c46-and-certificate-review.oiu4zfI5/duration-packet-repair/retained",
+      "book_verification_scope": "Hosted CI and Pages only."
+    },
+    "delivery": "Staged locally for root. No commits, pushes or GitHub writes."
+  },
+  "log_ref": "/home/heca/.sshx/6b210394870ee6072f359678/attempt-1/worker.stdout.log"
+}

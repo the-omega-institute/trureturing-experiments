@@ -1,0 +1,97 @@
+{
+  "checks": {
+    "bloch_pair_comparisons": 49,
+    "window_matrix_sizes_in_pairs": [
+      1,
+      2,
+      3
+    ],
+    "minimax_witness_sizes_in_pairs": [
+      1,
+      2,
+      3
+    ]
+  },
+  "single_pair_controls": {
+    "matched_00": "1/2",
+    "opposite_01": "0",
+    "maximally_mixed": "1/4",
+    "tilted_mixed": "3/10",
+    "opposite_y": "1/2",
+    "same_positive_y": "0"
+  },
+  "shifted_readout_after_local_operator": {
+    "first_pair_local_weight": "2",
+    "two_pair_tail_joint_weight": "3/20",
+    "two_pair_tail_conditional_pass": "3/40"
+  },
+  "two_pair_finite_defect": {
+    "first_three_pairs_pass": "1/2",
+    "first_pair_past_defect_pass": "1/2"
+  },
+  "prefix_predictions": [
+    {
+      "pairs": 1,
+      "qubits_measured": 2,
+      "bell_pass": "1",
+      "sharp_site_product_cap": "1/2",
+      "heterogeneous_product_pass": "1/2",
+      "worst_case_equal_prior_error": "1/4",
+      "norm_one_test_gap_at_least": "1"
+    },
+    {
+      "pairs": 2,
+      "qubits_measured": 4,
+      "bell_pass": "1",
+      "sharp_site_product_cap": "1/4",
+      "heterogeneous_product_pass": "3/20",
+      "worst_case_equal_prior_error": "1/8",
+      "norm_one_test_gap_at_least": "3/2"
+    },
+    {
+      "pairs": 3,
+      "qubits_measured": 6,
+      "bell_pass": "1",
+      "sharp_site_product_cap": "1/8",
+      "heterogeneous_product_pass": "3/80",
+      "worst_case_equal_prior_error": "1/16",
+      "norm_one_test_gap_at_least": "7/4"
+    },
+    {
+      "pairs": 4,
+      "qubits_measured": 8,
+      "bell_pass": "1",
+      "sharp_site_product_cap": "1/16",
+      "heterogeneous_product_pass": "3/160",
+      "worst_case_equal_prior_error": "1/32",
+      "norm_one_test_gap_at_least": "15/8"
+    },
+    {
+      "pairs": 8,
+      "qubits_measured": 16,
+      "bell_pass": "1",
+      "sharp_site_product_cap": "1/256",
+      "heterogeneous_product_pass": "27/128000",
+      "worst_case_equal_prior_error": "1/512",
+      "norm_one_test_gap_at_least": "255/128"
+    },
+    {
+      "pairs": 16,
+      "qubits_measured": 32,
+      "bell_pass": "1",
+      "sharp_site_product_cap": "1/65536",
+      "heterogeneous_product_pass": "243/6553600000",
+      "worst_case_equal_prior_error": "1/131072",
+      "norm_one_test_gap_at_least": "65535/32768"
+    },
+    {
+      "pairs": 20,
+      "qubits_measured": 40,
+      "bell_pass": "1",
+      "sharp_site_product_cap": "1/1048576",
+      "heterogeneous_product_pass": "2187/5242880000000",
+      "worst_case_equal_prior_error": "1/2097152",
+      "norm_one_test_gap_at_least": "1048575/524288"
+    }
+  ]
+}

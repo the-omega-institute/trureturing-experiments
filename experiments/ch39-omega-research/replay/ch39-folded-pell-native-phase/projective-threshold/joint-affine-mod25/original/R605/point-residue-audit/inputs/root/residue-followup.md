@@ -1,0 +1,11 @@
+# Pell point residues modulo 25
+
+The verified comparison uses the fixed Pell seed, the same integer block recurrence as the Lean threshold proof, and the same point for every chronological row. The step is homogeneous of degree two, and the read is linear. Thus a unit multiple of a state has the same zero versus nonzero read after every further side row.
+
+An exact search at all 25 points closes the entire reachable projective set at 2, 3, 7, 8, 9, 12, 13, 14, 17, 18, 19, 23 and 24. At each of the other points the search exhibits and directly replays a shortest row word with zero comparison modulo 25. Such a word is evidence of a residue comparison zero. A real score equality would also need the real recurrence, an addressed matching terminal and a common retention.
+
+For t congruent to 3 modulo 5 a stronger five-state raw closure is fully kernel checked. Its closed Lean consequence excludes score equality for any primitive irreducible rational relation with a root at 3 modulo 5. The five successful point residues 3, 8, 13, 18, 23 modulo 25 follow by reducing modulo 5. At all other point residues modulo 5 there is a direct row word whose comparison vanishes.
+
+For the class 2 modulo 5, a joint affine calculation uses 285 normalized pairs and 855 transitions. It excludes every lift but 22 modulo 25. For the class 4 modulo 5, the joint calculation uses 313 pairs and 939 transitions. It excludes every lift but 4 modulo 25. Both exceptions have row word 31 as a comparison zero. Normalization uses the first unit coordinate, common across all five lifts because their reduction modulo five agrees. A coordinate along the five lifts has form a+5d b. Evaluation of each polynomial term and inversion of that first unit preserve affine dependence over the five values. The replay tests that equality, the nine hundred thirty-nine transitions of the larger table and every terminal comparison directly.
+
+The whole sweep and joint affine calculations await independent replay. The one-point native modulo-25 submission remains limited to the previously independent-audited residue 12. The new modulo-five proof is separate and can cover five of the 13 successful points without additional modulus-25 table entries.

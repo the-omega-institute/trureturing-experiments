@@ -1,0 +1,17 @@
+EXACT rational identities, matching exponents, and signed-mode pairing PASS
+EXACT R=  8 plane=     196 off=      1912
+EXACT R= 32 plane=    3208 off=    133856
+EXACT R=128 plane=   51432 off=   8731352
+EXACT R=256 plane=  205860 off=  70068360
+HEURISTIC RK4 diagnostics, two past cuts and steps, exact future slice
+ell R off/(4pi R^3/3) plane/(pi r R^2/ell) instant(t*)/quartic max_mode_change
+ 1/12  4 0.8356887 1.1219853 0.9455501 0.000122
+ 1/12  8 0.9423876 1.0498480 0.9783761 0.000122
+ 1/12 12 0.9608569 1.0223562 0.9845271 0.000122
+1/128  4 0.6835953 1.1138225 0.9455501 0.000322
+1/128  8 0.8689720 1.0506119 0.9783761 0.000322
+1/128 12 0.9256484 1.0253162 0.9845271 0.000322
+1/256  4 0.6767835 1.1136541 0.9455501 0.000351
+1/256  8 0.8763121 1.0508532 0.9783761 0.000351
+1/256 12 0.9312635 1.0256709 0.9845271 0.000351
+PASS finite diagnostics and exact arithmetic; analytic proof establishes the limits

@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-E",
+    "-s",
+    "-B",
+    "exact38.py"
+  ],
+  "cwd": "/tmp/ch39-8453-evidence/sshx-r634-finite-classification-and-delivery.gOWcakBi/c38-positive-upper/exact-run",
+  "python_version": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "source_sha256": {
+    "capture.py": "7aeb10c1bec4f0d4630cc50e2242f3e8930b257340a632cf3fdca88db877ceda",
+    "exact38.py": "c6e7d6bb561b23e8ea32185d23427035fb6648338d9a93de3ab94474e6f6ced3",
+    "inputs/pinned.lean": "5f36daf71d2d4159c4a7863e8293ce9ccf014599f52e733def01335cb22fc2f7",
+    "inputs/r612_unit_trace.py": "7080ddfd2d631ff5dc2eafffb564ea2a3774cd38e0f6eb2a3a51ef5b882039e4",
+    "inputs/r623_audit.py": "d5029bef0a48cbedceca49098a308b3f4fa4a7d1c0025f7baf685cc2b4b7e2d1",
+    "inputs/r633-exact.json": "d742a600df21c691e3c99597b7219cd2ad89ae27f3f3282aa549b7c8b5506b25",
+    "inputs/r633-phase.json": "b2c70318ef79eb4b74f0cdfdd04f9816246c525c69995879d7d625cb52717929",
+    "interval37.py": "1842667f94b402679b3fa03cfe88f782c63dca62ea6daa92cd9d2b4f4fc3a1f5",
+    "phase36.py": "f60234b1be5b1fef449b40f9c2a89a194c54e72965f6db0e678201f5ff2f7d80",
+    "r630_native.py": "ba47841f11f6086cdb4dcd06dea41ece816482ce2e9f8630a8b869dd7d4d4697",
+    "witness35.py": "a9fb6e8f56b843956bf7511f9d61d6c237ea4f8b27c651e138b51f8b3a1f058c"
+  }
+}

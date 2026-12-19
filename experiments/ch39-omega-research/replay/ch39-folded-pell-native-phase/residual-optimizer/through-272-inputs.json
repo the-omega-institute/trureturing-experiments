@@ -1,0 +1,83 @@
+{
+  "candidate": "bbb8a4537e609077063a163078e47d964f2a91c6",
+  "depth_pairs": [
+    {
+      "depths": [
+        265,
+        266
+      ],
+      "independent": {
+        "path": "through-272-receipts/r576-rooted-265-266-audit.json",
+        "sha256": "93a2d222f03513abbb304d861c0fcf3e9d049e1405e0381e792ab690b52bfa42",
+        "source": "sshx-r576-prime-and-landing-frontier.ntWW5gy3/rooted-265-266-audit/audit-receipt.json"
+      },
+      "original": {
+        "path": "through-272-receipts/r575-rooted-265-266.json",
+        "sha256": "e08647758dd5ebea55f5c361ab980b4783775443dadb51c9e2b3d72ab3d06c4c",
+        "source": "sshx-r575-algebraic-and-cubic-boundaries.CFLlpMqg/rooted-265-266-analysis/rooted-265-266.json"
+      }
+    },
+    {
+      "depths": [
+        267,
+        268
+      ],
+      "independent": {
+        "path": "through-272-receipts/r577-rooted-267-268-audit.json",
+        "sha256": "03413faac0dcab2616c302856d1773f935ae71779db6ac57606984738e9f282d",
+        "source": "sshx-r577-cover-and-exact-roots.FKZ2oPlH/rooted-267-268-audit/audit-receipt.json"
+      },
+      "original": {
+        "path": "through-272-receipts/r576-rooted-267-268.json",
+        "sha256": "dfafa5236edbab245921e41bba5d7ec0818f12c413b363d1477862b15d4f32ec",
+        "source": "sshx-r576-prime-and-landing-frontier.ntWW5gy3/rooted-267-268-analysis/rooted-267-268.json"
+      }
+    },
+    {
+      "depths": [
+        269,
+        270
+      ],
+      "independent": {
+        "path": "through-272-receipts/r578-rooted-269-270-audit.json",
+        "sha256": "d2b42c6b5f1348659ecb41b98033b39f229408d2da54deda472f7caddebfb072",
+        "source": "sshx-r578-algebraic-and-rooted-frontier.X2Kgso0S/rooted-269-270-audit/independent-audit.json"
+      },
+      "original": {
+        "path": "through-272-receipts/r577-rooted-269-270.json",
+        "sha256": "3560de2267bf8b56028778fdd656c1aa6939e21f381162bf4a1eb2deda1b74aa",
+        "source": "sshx-r577-cover-and-exact-roots.FKZ2oPlH/rooted-269-270-analysis/rooted-269-270.json"
+      }
+    },
+    {
+      "depths": [
+        271,
+        272
+      ],
+      "independent": {
+        "path": "through-272-receipts/r579-rooted-271-272-audit.json",
+        "sha256": "d4f45499554392d7b00ae160b60e6f2176abbc0126b1994909bd339ebe86c228",
+        "source": "sshx-r579-endpoints-and-quadratic-height.HQdogYH6/rooted-271-272-audit/independent-audit.json"
+      },
+      "original": {
+        "path": "through-272-receipts/r578-rooted-271-272.json",
+        "sha256": "4aefcf0f7d26155998ac1edfd1b707cdc5db0fbf8a995caa37fe1f0627033daf",
+        "source": "sshx-r578-algebraic-and-rooted-frontier.X2Kgso0S/rooted-271-272-analysis/rooted-271-272.json"
+      }
+    }
+  ],
+  "narrow_window": {
+    "path": "through-272-receipts/r571-gluing.json",
+    "sha256": "2671dd74397b8be2cc76a49cc5a8858cd9d4b1b40b02ce2fc0a842f11a288853",
+    "source": "sshx-r571-asymptotic-and-closure.d5VYQZ2d/eight-cylinder-coupled-gluing/gluing-receipt.json"
+  },
+  "prior": {
+    "path": "through-272-receipts/through-264.json",
+    "sha256": "33b487ce44bd2c1028d25c03a0cf1cfee50832d704ace2083996d96ad876c77b",
+    "source": "sshx-r578-algebraic-and-rooted-frontier.X2Kgso0S/after261-root-cuts-port/verification/through-264.json"
+  },
+  "refinement_source": {
+    "sha256": "e00ea1bd9ecc2c6e8271acc85dd701df0f0cc2ca73fe7777f8db7aa1bf8d47fd",
+    "source": "sshx-r578-algebraic-and-rooted-frontier.X2Kgso0S/rooted-269-270-audit/audit_chart.cpp"
+  }
+}

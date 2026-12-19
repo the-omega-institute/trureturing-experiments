@@ -1,0 +1,1 @@
+[{"base": 2, "jet_states": 285, "edges": 855, "projections": {"2": 285, "7": 285, "12": 221, "17": 285, "22": 189}, "shortest_zero_side": {"22": [3, 1]}}, {"base": 4, "jet_states": 313, "edges": 939, "projections": {"4": 193, "9": 313, "14": 313, "19": 313, "24": 313}, "shortest_zero_side": {"4": [3, 1]}}]

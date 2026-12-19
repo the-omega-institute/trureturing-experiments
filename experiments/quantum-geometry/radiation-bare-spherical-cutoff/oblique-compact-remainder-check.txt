@@ -1,0 +1,4 @@
+PASS rational uniform exponents, denominator margin and inverse-band bounds
+PASS 4320 signed rational quotient bounds, planar cancellation and product drift
+PASS weight normalization and bounded-product rate exponents
+PASS exact charge drift, rational lower-label gap and vanishing-label obstruction

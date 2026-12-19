@@ -766,6 +766,8 @@ def verify_five_by_five():
               f"moments={moments}  mixed coefficients={coefficient_checks}")
 
         if n == 5:
+            verify_five_by_five_partial_transpose(blocks, row_energies)
+            verify_five_by_five_separable_endpoint(blocks, factor[0])
             rotation = scale(Fraction(1, 5), ((3, -4), (4, 3)))
             frame = (
                 *(row + (0, 0, 0) for row in rotation),
@@ -777,6 +779,77 @@ def verify_five_by_five():
             _, rotated_row_gram, rotated_moments = verify_flat_factor(rotated, n, raw_purity)
             assert rotated_row_gram == row_gram
             print(f"  rational local basis change preserved all {rotated_moments} moments and the row Gram matrix")
+
+
+def verify_five_by_five_partial_transpose(blocks, row_energies):
+    # Each block has fixed first-factor indices. Transposing the second
+    # factor transposes within blocks, including the diagonal blocks.
+    for i, j, k, l in product(range(5), repeat=4):
+        identity_entry = int(i == k and j == l)
+        assert blocks[i][k][l][j] == 2 * identity_entry - blocks[i][k][j][l]
+
+    # The nonzero eigenvalues of the raw Gram are the verified diagonal
+    # entries of the row Gram. The remaining 17 eigenvalues are zero.
+    spectrum = row_energies + (0,) * (25 - len(row_energies))
+    ppt_limit = Fraction(1, max(spectrum) - 1)
+    assert ppt_limit == Fraction(1, 4)
+    for t, expected in (
+        (Fraction(0), Fraction(0)),
+        (ppt_limit, Fraction(0)),
+        (Fraction(1, 3), Fraction(1, 75)),
+        (Fraction(1, 2), Fraction(1, 10)),
+        (Fraction(1), Fraction(9, 25)),
+    ):
+        partial_transpose_spectrum = tuple(1 + t * (1 - value) for value in spectrum)
+        assert sum(partial_transpose_spectrum) == 25
+        assert (min(partial_transpose_spectrum) >= 0) == (t <= ppt_limit)
+        negative_mass = -sum(value for value in partial_transpose_spectrum if value < 0)
+        assert Fraction(negative_mass, 25) == expected
+    endpoint_negativity = sum(Fraction(max(value - 2, 0), 25) for value in spectrum)
+    assert endpoint_negativity == Fraction(9, 25)
+    print(f"  positive partial transpose for t <= {ppt_limit}, "
+          f"endpoint negativity={endpoint_negativity}")
+
+
+def verify_five_by_five_separable_endpoint(blocks, scalar_row):
+    cells = tuple(product(range(5), repeat=2))
+    signs = tuple(scalar_row[5*i+i] for i in range(5))
+    assert all(abs(sign) == 1 for sign in signs)
+    aligned = tuple(tuple(signs[i] * signs[k] * blocks[i][k][j][l]
+                          for k, l in cells) for i, j in cells)
+    planes = tuple(combinations(range(5), 2))
+    projectors = {
+        plane: tuple(tuple(int(i == k and i in plane) for k in range(5)) for i in range(5))
+        for plane in planes
+    }
+    skew = {
+        (a, b): tuple(tuple(int((i, k) == (a, b)) - int((i, k) == (b, a))
+                            for k in range(5)) for i in range(5))
+        for a, b in planes
+    }
+
+    # Each summand is four times an equally weighted pair of complex product
+    # projectors. Opposite imaginary signs cancel the mixed imaginary terms.
+    contribution = tuple((0,) * 25 for _ in cells)
+    count = 0
+    for p, q in product(planes, repeat=2):
+        signed_coefficient = aligned[5*p[0]+q[0]][5*p[1]+q[1]]
+        if not signed_coefficient:
+            continue
+        assert abs(signed_coefficient) == 1
+        contribution = add(contribution, add(tensor(projectors[p], projectors[q]),
+                                               scale(signed_coefficient, tensor(skew[p], skew[q]))))
+        count += 1
+
+    # Four times the raw Gram at t=1/4 is 3I+C. The residual must be a
+    # nonnegative diagonal, which is a mixture of the coordinate products.
+    target = tuple(tuple(3 * int(i == j) + aligned[i][j] for j in range(25)) for i in range(25))
+    residual = add(target, scale(-1, contribution))
+    assert all(residual[i][j] == 0 for i, j in product(range(25), repeat=2) if i != j)
+    assert all(entry >= 0 for entry in diagonal(residual))
+    assert count == 16 and trace(residual) == 36
+    print(f"  separable endpoint verified by {2*count} complex products "
+          f"and {sum(entry > 0 for entry in diagonal(residual))} coordinate products")
 
 
 def verify_signed_five_by_five():
@@ -940,6 +1013,291 @@ def verify_five_by_five_sign_mixtures():
     assert moments == 225
     print(f"Rank-11 witness spectrum={spectrum} trace={trace(state)} tr(C²)={squared_trace} "
           f"purity={Fraction(squared_trace, trace(state)**2)} moments={moments}")
+
+
+    canonical_masks = tuple(
+        sum(1 << cell for cell, (i, j) in enumerate(cells) if i ^ j == label)
+        for label in range(8)
+    )
+    widths = tuple(mask.bit_count() for mask in canonical_masks)
+    assert widths == (5, 4, 4, 4, 2, 2, 2, 2)
+
+    def split_weights(sign_mask):
+        negative = ((mask & sign_mask).bit_count() for mask in canonical_masks)
+        return tuple(count * (width - count)
+                     for count, width in zip(negative, widths, strict=True))
+
+    ratios = Counter()
+    for sign_mask in sign_masks:
+        weights = split_weights(sign_mask)
+        if sum(weights):
+            tail_slope = sum(Fraction(4 * w, n) for w, n in zip(weights, widths, strict=True))
+            ratios[tail_slope / (8 * sum(weights))] += 1
+    assert sum(ratios.values()) == 248
+    assert max(ratios) == Fraction(7, 40) and ratios[Fraction(7, 40)] == 8
+
+    # Flip four right coordinates to retain determinant one.
+    right = (-1, -1, -1, -1, 1)
+    rotation = tuple(right[j] for _, j in cells)
+    rotated_factor = tuple(
+        tuple(entry * sign for entry, sign in zip(row, rotation, strict=True))
+        for row in original_factor
+    )
+    rotated_gram = multiply(tuple(zip(*rotated_factor, strict=True)), rotated_factor)
+    flat_real_product_blocks(original, identity)
+    flat_real_product_blocks(rotated_gram, identity)
+    difference = add(rotated_gram, scale(-1, original))
+    assert trace(multiply(original, original)) == trace(multiply(rotated_gram, rotated_gram)) == 89
+    assert trace(multiply(original, difference)) == -32
+    assert trace(multiply(difference, difference)) == 64
+
+    overlap = diagonal(multiply(original_factor, tuple(zip(*rotated_factor, strict=True))))
+    determinants = tuple(n**2 - inner**2 for n, inner in zip(widths, overlap, strict=True))
+    assert determinants == (16, 0, 0, 0, 4, 4, 4, 4)
+
+    for slope in (Fraction("6.39"), Fraction("6.399"), Fraction("6.3999")):
+        # Parameterize the quadratic discriminant as a rational square.
+        amount = (64 - 10 * slope) / (64 - slope**2)
+        root = 5 - slope * amount
+        assert 0 < amount < Fraction(1, 100) and root > 0
+        assert root**2 == 25 - 64 * amount * (1 - amount)
+        loss = (5 - root) / 2
+        spectrum = (5 - loss, 4, 4, 4, *((2 * (1 - amount),) * 4),
+                    loss, *((2 * amount,) * 4), *((0,) * 12))
+        assert min(spectrum[:8]) > max(spectrum[8:])
+        mixed = add(original, scale(amount, difference))
+        flat_real_product_blocks(mixed, identity)
+        assert exact_matrix_rank(mixed) == 13
+        assert trace(mixed) == sum(spectrum) == 25
+        purity = trace(multiply(mixed, mixed))
+        deficit = 89 - purity
+        assert purity == sum(value**2 for value in spectrum)
+        assert 0 < deficit == 64 * amount * (1 - amount)
+        tail = sum(spectrum[8:])
+        assert tail == 8 * amount + loss
+        assert tail / deficit == 1 / (8 * (1 - amount)) + 1 / (2 * (5 + root)) > Fraction(7, 40)
+        print(f"Sign rotation t={amount} rank=13 raw deficit={deficit} tail/deficit={tail / deficit}")
+
+    print(f"Maximum limiting raw tail/deficit among fixed-box sign mixtures: {max(ratios)}")
+
+
+    verify_five_by_five_directional_tail(cells, original_factor, original, rotated_gram, widths)
+
+
+def verify_five_by_five_directional_tail(cells, factor, anchor, rotated_gram, widths):
+    """Check a dual bound for every chord from the fixed octonion Gram."""
+    labels = tuple(i ^ j for i, j in cells)
+    signs = tuple(map(sum, zip(*factor, strict=True)))
+    size = len(cells)
+    bound = Fraction(7, 40)
+    kernel = tuple(
+        tuple(int(a == b) - Fraction(anchor[a][b], widths[labels[a]]) for b in range(size))
+        for a in range(size)
+    )
+    assert trace(kernel) == 17
+    assert multiply(kernel, kernel) == kernel
+    assert not any(map(any, multiply(kernel, anchor)))
+
+    # Each edge adds weight times the outer product of a signed difference.
+    slack = [[Fraction(0) for _ in cells] for _ in cells]
+    weights = Counter()
+    for a, b in combinations(range(size), 2):
+        tag = labels[a]
+        if tag != labels[b]:
+            continue
+        (i, j), (k, l) = cells[a], cells[b]
+        assert i != k and j != l
+        paired_tag = i ^ l
+        assert paired_tag == k ^ j
+        weight = 2 * bound - (Fraction(1, widths[tag]) + Fraction(1, widths[paired_tag])) / 2
+        assert weight >= 0
+        weights[weight] += 1
+        slack[a][a] += weight
+        slack[b][b] += weight
+        slack[a][b] -= weight * signs[a] * signs[b]
+        slack[b][a] = slack[a][b]
+
+    assert weights == {Fraction(0): 8, Fraction(1, 10): 12, Fraction(1, 8): 12}
+    slack = tuple(map(tuple, slack))
+    assert not any(map(any, multiply(slack, anchor)))
+    dual = add(add(kernel, scale(2 * bound, anchor)), slack)
+    for (i, k), (j, l) in product(combinations(range(5), 2), repeat=2):
+        assert dual[5*i+j][5*k+l] == dual[5*i+l][5*k+j]
+    assert trace(dual) == 178 * bound == Fraction(623, 20)
+
+    tail_slope = trace(multiply(kernel, rotated_gram))
+    deficit_slope = 2 * (89 - trace(multiply(anchor, rotated_gram)))
+    assert (tail_slope, deficit_slope) == (Fraction(56, 5), 64)
+    assert tail_slope == bound * deficit_slope
+    assert trace(multiply(slack, rotated_gram)) == 0
+    print(f"Directional tail certificate dual trace={trace(dual)} "
+          f"tail slope={tail_slope} deficit slope={deficit_slope} optimum={bound}")
+
+
+    verify_five_by_five_near_orbit(cells, factor, anchor, widths, kernel, slack, bound)
+
+
+def verify_five_by_five_near_orbit(cells, factor, anchor, widths, kernel, slack, bound):
+    """Certify quadratic estimates at the octonion orbit using exact rational forms."""
+    size = len(cells)
+    pairs = tuple(combinations(range(5), 2))
+
+    def transpose(matrix):
+        return tuple(zip(*matrix, strict=True))
+
+    def flatten(matrix):
+        return tuple(entry for row in matrix for entry in row)
+
+    def identity(dimension):
+        return tuple(tuple(Fraction(i == j) for j in range(dimension))
+                     for i in range(dimension))
+
+    def nullspace(matrix, dimension):
+        rows = [list(map(Fraction, row)) for row in matrix]
+        pivots = []
+        for column in range(dimension):
+            index = len(pivots)
+            pivot = next((i for i in range(index, len(rows)) if rows[i][column]), None)
+            if pivot is None:
+                continue
+            rows[index], rows[pivot] = rows[pivot], rows[index]
+            pivot_value = rows[index][column]
+            rows[index] = [value / pivot_value for value in rows[index]]
+            for i, row in enumerate(rows):
+                if i != index and row[column]:
+                    rows[i] = [value - row[column] * entry
+                               for value, entry in zip(row, rows[index], strict=True)]
+            pivots.append(column)
+        return tuple(
+            tuple(-rows[pivots.index(i)][free] if i in pivots else Fraction(i == free)
+                  for i in range(dimension))
+            for free in range(dimension) if free not in pivots
+        )
+
+    def check_psd(matrix, subspace=None):
+        if subspace is not None:
+            if not subspace:
+                return
+            matrix = multiply(multiply(subspace, matrix), transpose(subspace))
+        assert matrix == transpose(matrix)
+        residual = [list(row) for row in matrix]
+        for i, row in enumerate(residual):
+            pivot = row[i]
+            assert pivot >= 0
+            if pivot == 0:
+                assert not any(row[i + 1:])
+                continue
+            for j in range(i + 1, len(row)):
+                for column in range(i + 1, len(row)):
+                    residual[j][column] -= residual[j][i] * row[column] / pivot
+
+    q = add(kernel, slack)
+    check_psd(add(scale(Fraction(3, 2), kernel), scale(-1, q)))
+
+    # Group the rectangle basis and the infinitesimal local rotations by XOR grade.
+    rectangles = [[] for _ in range(8)]
+    for (i, k), (j, l) in product(pairs, repeat=2):
+        a, b, c, d = 5*i+j, 5*k+l, 5*i+l, 5*k+j
+        rectangle = [[Fraction(0)] * size for _ in cells]
+        rectangle[a][b] = rectangle[b][a] = Fraction(1, 2)
+        rectangle[c][d] = rectangle[d][c] = -Fraction(1, 2)
+        rectangles[i ^ k ^ j ^ l].append(rectangle)
+    orbit = [[] for _ in range(8)]
+    for side, (first, second) in product(range(2), pairs):
+        skew = [[0] * size for _ in cells]
+        for index, (i, j) in enumerate(cells):
+            coordinate = (i, j)[side]
+            if coordinate in (first, second):
+                other = second if coordinate == first else first
+                column = 5*other+j if side == 0 else 5*i+other
+                skew[index][column] = 1 if coordinate == first else -1
+        product_with_anchor = multiply(skew, anchor)
+        orbit[first ^ second].append(flatten(add(product_with_anchor, transpose(product_with_anchor))))
+
+    # The rows of the factor divided by their squared norms give the square root
+    # factor for the pseudoinverse. All traces then stay rational.
+    inverse_factor = tuple(
+        tuple(Fraction(entry, width) for entry in row)
+        for row, width in zip(factor, widths, strict=True)
+    )
+    # Differentiate the exact rank-13 sign chord at its octonion endpoint.
+    quotient_derivative = Fraction(1, 8) + Fraction(64, 4 * 5 * 10**2)
+    sign_chord_coefficient = quotient_derivative / 64
+    assert sign_chord_coefficient == Fraction(157, 64000)
+
+    tangent_dimensions = []
+    orbit_ranks = []
+    equality_dimensions = []
+    for grade, grade_rectangles in enumerate(rectangles):
+        basis = tuple(map(flatten, grade_rectangles))
+        dimension = len(basis)
+        unit = identity(dimension)
+        assert multiply(basis, transpose(basis)) == unit
+        kernel_restrictions = tuple(multiply(multiply(kernel, r), kernel)
+                                    for r in grade_rectangles)
+        compressed = tuple(map(flatten, kernel_restrictions))
+        compression_form = multiply(compressed, transpose(compressed))
+        inverse_images = tuple(multiply(inverse_factor, r) for r in grade_rectangles)
+        images = tuple(map(flatten, inverse_images))
+        q_images = tuple(flatten(multiply(image, q)) for image in inverse_images)
+        curvature = add(multiply(q_images, transpose(images)), scale(-bound, unit))
+
+        # First-order saturation forces S P D P = 0, where P is the
+        # kernel projector and S is the positive directional slack.
+        slack_restrictions = tuple(flatten(multiply(slack, block))
+                                   for block in kernel_restrictions)
+        equality_space = nullspace(transpose(slack_restrictions), dimension)
+        slopes = scale(-2, multiply(basis, transpose((flatten(anchor),))))
+        shifted_curvature = add(curvature, scale(
+            sign_chord_coefficient, multiply(slopes, transpose(slopes))))
+        check_psd(shifted_curvature, equality_space)
+        equality_dimensions.append(len(equality_space))
+
+        tangent = nullspace(compression_form, dimension)
+        orbit_coordinates = multiply(orbit[grade], transpose(basis))
+        assert multiply(orbit_coordinates, basis) == tuple(orbit[grade])
+        orbit_normal = nullspace(orbit_coordinates, dimension)
+        orbit_rank = dimension - len(orbit_normal)
+        tangent_normal = nullspace(compression_form + orbit_coordinates, dimension)
+        for direction in orbit_coordinates:
+            assert not any(multiply((direction,), compression_form)[0])
+            if tangent:
+                assert not any(multiply((direction,), multiply(curvature, transpose(tangent)))[0])
+        assert len(tangent_normal) == len(tangent) - orbit_rank
+        tangent_dimensions.append(len(tangent))
+        orbit_ranks.append(orbit_rank)
+
+        normal_gap = Fraction(21, 160)
+        if tangent_normal:
+            gap_form = add(curvature, scale(-normal_gap, unit))
+            assert not any(map(any, multiply(multiply(tangent_normal, gap_form),
+                                             transpose(tangent_normal))))
+        for penalty, margin in ((1, Fraction(3, 40)), (Fraction(7, 10), Fraction(1, 1000))):
+            shifted = add(add(curvature, scale(penalty, compression_form)), scale(-margin, unit))
+            check_psd(shifted, orbit_normal)
+
+    assert tangent_dimensions == [0, 2, 2, 2, 4, 4, 4, 4]
+    assert orbit_ranks == [0, 2, 2, 2, 2, 2, 2, 2]
+    radius = Fraction(1, 4)
+    large_gap = Fraction(3, 40) - bound * radius / 2 - bound**2 * (2*radius + radius**2)
+    assert large_gap == Fraction(919, 25600) > bound**2
+    beta = Fraction(1, 32)
+    assert large_gap >= beta * (1 + radius/2)
+    large_coefficient = bound**3 / (bound + beta)
+    small_deficit = Fraction(1, 140)
+    small_coefficient = Fraction(7, 10) * bound**2
+    small_gap = (Fraction(1, 1000) - bound * small_deficit / 2
+                 - small_coefficient * (2*small_deficit + small_deficit**2))
+    assert small_gap == Fraction(433, 6400000) > 0
+    assert (large_coefficient, small_coefficient) == (Fraction(343, 13200), Fraction(343, 16000))
+
+    assert equality_dimensions == [1, 2, 2, 2, 4, 4, 4, 4]
+    print(f"Sharp asymptotic near-orbit quadratic coefficient={sign_chord_coefficient}, "
+          f"equality space dimension={sum(equality_dimensions)}")
+    print(f"Near-octonion tail certificate tangent rank={sum(tangent_dimensions)} "
+          f"orbit rank={sum(orbit_ranks)} leading={bound} "
+          f"quadratic bounds={large_coefficient},{small_coefficient} "
+          f"sign-chord quadratic term={sign_chord_coefficient}")
 
 
 def verify_five_by_five_four_plane():
@@ -1222,6 +1580,144 @@ def verify_five_by_five_sharp_purity(maximizing_spectra):
     print(f"Normalized maximum: {Fraction(89, 625)}")
 
 
+
+def verify_five_by_five_spectral_stability():
+    table = octonion_basis_table()
+    factor = tuple(zip(*(table[i][j] for i, j in product(range(5), repeat=2)), strict=True))
+    transpose = tuple(zip(*factor, strict=True))
+    attaining_gram = multiply(transpose, factor)
+    covariance = multiply(factor, transpose)
+    energies = diagonal(covariance)
+    assert energies == (5, 4, 4, 4, 2, 2, 2, 2)
+    assert all(covariance[i][j] == 0 for i, j in combinations(range(8), 2))
+    target = energies + (0,) * 17
+    identity = tuple(tuple(int(i == j) for j in range(25)) for i in range(25))
+
+    tests = tuple(symmetric_test_vectors(5))
+    for amount in (Fraction(0), Fraction(1, 1000), Fraction(1, 500),
+                   Fraction(1, 200), Fraction(1, 2), Fraction(1)):
+        gram = add(scale(1 - amount, attaining_gram), scale(amount, identity))
+        assert trace(gram) == 25
+        rank = exact_matrix_rank(gram)
+        assert rank == (8 if amount == 0 else 25)
+
+        spectrum = tuple((1 - amount) * value + amount for value in target)
+        projected_rows = multiply(gram, transpose)
+        assert projected_rows == tuple(
+            tuple(value * eigenvalue for value, eigenvalue in zip(row, spectrum[:8], strict=True))
+            for row in transpose
+        )
+        # The other seventeen dimensions are the kernel of the attaining Gram.
+        assert exact_matrix_rank(add(gram, scale(-amount, identity))) == (0 if amount == 1 else 8)
+
+        purity = trace(multiply(gram, gram))
+        assert purity == sum(value**2 for value in spectrum)
+        deficit = 89 - purity
+        leading_loss = target[0] - spectrum[0]
+        tail_mass = sum(spectrum[8:])
+        distance = sum(abs(a - b) for a, b in zip(spectrum, target, strict=True))
+        assert (deficit, leading_loss, tail_mass, distance) == (
+            64 * amount * (2 - amount), 4 * amount, 17 * amount, 34 * amount
+        )
+        if deficit < Fraction(7, 8):
+            assert leading_loss <= Fraction(2, 9) * deficit
+            assert tail_mass <= Fraction(13, 18) * deficit
+            assert distance <= Fraction(103, 27) * deficit
+
+        for left, right in product(tests, repeat=2):
+            vector = tuple(a * b for a, b in product(left, right))
+            image = multiply(gram, tuple((value,) for value in vector))
+            moment = sum(value * entry for value, (entry,) in zip(vector, image, strict=True))
+            assert moment == sum(value**2 for value in vector)
+
+        print(f"s={amount} rank={rank} tr(C^2)={purity} deficit={deficit} "
+              f"leading loss={leading_loss} tail mass={tail_mass} L1={distance} "
+              f"product moments={len(tests)**2}")
+
+
+def verify_five_by_five_orbit_tilt():
+    table = octonion_basis_table()
+    indices = range(5)
+    identity = tuple(tuple(int(i == j) for j in indices) for i in indices)
+    columns = tuple(table[i][j] for i, j in product(indices, repeat=2))
+    factor = tuple(zip(*columns, strict=True))
+    maximizer = multiply(columns, factor)
+    covariance = multiply(factor, columns)
+
+    def normal(matrix):
+        # The (1,2),(2,4) entry minus the (0,0),(1,4) entry.
+        return matrix[7][14] - matrix[0][9]
+
+    generator_checks = 0
+    for i, j in combinations(indices, 2):
+        skew = tuple(
+            tuple(int((r, s) == (i, j)) - int((r, s) == (j, i)) for s in indices)
+            for r in indices
+        )
+        generators = (tensor(skew, identity), tensor(identity, skew))
+        for side, generator in enumerate(generators):
+            tangent = add(multiply(maximizer, generator), scale(-1, multiply(generator, maximizer)))
+            assert normal(tangent) == 0, (side, i, j)
+            generator_checks += 1
+    assert generator_checks == 20
+
+    # Only the first five product columns change under the input tilt.
+    inside, outside = columns[:5], table[5][:5]
+    assert maximizer[7][14] == maximizer[0][9] == 0
+    # The second entry pairs the tilted column (0,0) with the unit column (1,4).
+    assert outside[0] == columns[9]
+    inside_factor = tuple(zip(*inside, strict=True))
+    outside_factor = tuple(zip(*outside, strict=True))
+    difference = add(multiply(outside_factor, outside), scale(-1, multiply(inside_factor, inside)))
+    cross = multiply(inside_factor, outside)
+    cross = add(cross, tuple(zip(*cross, strict=True)))
+
+    # Expand the squared trace of R + s² E + cs H using c² + s² = 1.
+    assert trace(multiply(covariance, covariance)) == 89
+    assert trace(multiply(covariance, difference)) == -7
+    assert trace(multiply(difference, difference)) == trace(multiply(cross, cross)) == 6
+    assert trace(multiply(covariance, cross)) == trace(multiply(difference, cross)) == 0
+    print(f"Orbit tangent: {generator_checks} exact skew generators annihilated.")
+
+    # The output covariance is the direct sum of two singleton blocks and
+    # three two-by-two blocks. The signs of the off-diagonal terms do not
+    # affect the two-by-two characteristic factors.
+    diagonal = (5, 4, 4, 4, 2, 2, 2, 2)
+    shifts = (-1, 0, -1, -1, 0, 1, 1, 1)
+    couplings = {(0, 5): 1, (2, 7): -1, (3, 6): 1}
+    for i, j in product(range(8), repeat=2):
+        assert covariance[i][j] == (diagonal[i] if i == j else 0)
+        assert difference[i][j] == (shifts[i] if i == j else 0)
+        assert cross[i][j] == couplings.get((min(i, j), max(i, j)), 0)
+
+    for parameter in map(Fraction, (0, "1/8", "-1/8", "1/16", "1/32", "1/128")):
+        c = (1 - parameter**2) / (1 + parameter**2)
+        s = 2 * parameter / (1 + parameter**2)
+        assert c > 0 and c**2 + s**2 == 1
+        tilted_columns = add(scale(c, inside), scale(s, outside)) + columns[5:]
+        tilted_factor = tuple(zip(*tilted_columns, strict=True))
+        gram = multiply(tilted_columns, tilted_factor)
+        flat_real_product_blocks(gram, identity)
+        tilted_covariance = multiply(tilted_factor, tilted_columns)
+        assert tilted_covariance == add(covariance, add(scale(s**2, difference), scale(c*s, cross)))
+        purity = trace(multiply(gram, gram))
+        assert purity == trace(multiply(tilted_covariance, tilted_covariance)) == 89 - 8*s**2
+        assert normal(gram) == -s
+        assert trace(gram) == 25
+        u = s**2
+        block_factors = []
+        for i, j in couplings:
+            block_trace = tilted_covariance[i][i] + tilted_covariance[j][j]
+            block_det = (tilted_covariance[i][i] * tilted_covariance[j][j]
+                         - tilted_covariance[i][j] * tilted_covariance[j][i])
+            block_factors.append((block_trace, block_det))
+        assert block_factors == [(7, 10 + 2*u), (6, 8 + u), (6, 8 + u)]
+        assert all(constant > 0 and linear > 0 for linear, constant in block_factors)
+        assert tilted_covariance[1][1] == 4 and tilted_covariance[4][4] == 2
+        print(f"c={c} s={s} tr(C^2)={purity} deficit={89 - purity} normal={normal(gram)} "
+              f"rank=8 quadratic constants={10 + 2*u},{8 + u},{8 + u}")
+
+
 def verify_five_by_five_leading_five():
     pairs = tuple(product(range(5), repeat=2))
     wedge_pairs = tuple(combinations(range(5), 2))
@@ -1411,7 +1907,7 @@ if __name__ == "__main__":
     replays.add_argument("--five-by-five-signed", action="store_true",
                          help="replay signed-coordinate five-by-five purity and row incidence")
     replays.add_argument("--five-by-five-sign-mixtures", action="store_true",
-                         help="replay equal mixtures of octonion Grams and their local sign conjugates")
+                         help="replay ranks and spectral tails of octonion Gram sign mixtures")
     replays.add_argument("--five-by-five-four-plane", action="store_true",
                          help="replay five-by-five witnesses with a four-dimensional restriction")
     replays.add_argument("--five-by-five-spectral-cap", action="store_true",
@@ -1420,6 +1916,10 @@ if __name__ == "__main__":
                          help="replay the tightened five-by-five spectral bound and algebraic bracket")
     replays.add_argument("--five-by-five-sharp-purity", action="store_true",
                          help="replay the sharp scalar spectrum bound after the rank-two skew reduction")
+    replays.add_argument("--five-by-five-spectral-stability", action="store_true",
+                         help="replay full-rank near-maximal five-by-five octonion mixtures")
+    replays.add_argument("--five-by-five-orbit-tilt", action="store_true",
+                         help="replay the exact lower orbit-distance witness for five-by-five Grams")
     replays.add_argument("--five-by-five-leading-five", action="store_true",
                          help="replay the five-by-five Gram spectra at leading eigenvalue five")
     replays.add_argument("--three-factor-cross-energy", action="store_true",
@@ -1451,6 +1951,10 @@ if __name__ == "__main__":
         verify_five_by_five_spectral_cap("explicit-gap")
     elif arguments.five_by_five_sharp_purity:
         verify_five_by_five_spectral_cap("sharp")
+    elif arguments.five_by_five_spectral_stability:
+        verify_five_by_five_spectral_stability()
+    elif arguments.five_by_five_orbit_tilt:
+        verify_five_by_five_orbit_tilt()
     elif arguments.five_by_five_leading_five:
         verify_five_by_five_leading_five()
     elif arguments.three_factor_cross_energy:

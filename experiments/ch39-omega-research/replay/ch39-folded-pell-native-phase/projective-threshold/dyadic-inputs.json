@@ -1,0 +1,411 @@
+{
+  "native_commit": "33b070763fe518b562f133e8d4abe9b2ea54f734",
+  "native_tree": "73d769caf4c5e6f478f8b8202b703f81be32292d",
+  "native_source_sha256": {
+    "HurwitzChiralParity.lean": "e306981c47437fe3d1183b9ecc53fa9070e1b7a1f92acb3d5e1113102b2b61d0",
+    "HurwitzGateRelation.lean": "d72f1c4c19f3289cd21f894c27a54c2528ceba4180f8e53625101c854954b80e",
+    "Klein64TwoSheetPurity.lean": "7d4bf6f79bef2e61e0f5f499f3e5c3fb22d9e380911072bbd98c561145c8823e",
+    "LabelledQubit/LaboratoryFrame.lean": "e8a5f647adb1f4dc685eced665c65d23db4d0305a275c8cf04862da2a66b4f0d",
+    "LabelledQubit/PhysicalMatrix.lean": "f212414e989e4983fc96f0543e3b434c27c9d00aa53eb4dc16692c141cc35846",
+    "NativeCyclicSpinObstruction.lean": "63c00f6206526f98b7be96059cd94eccb85c8fcd1be1feb976df63dbdba1dbd1",
+    "SheetBeat/Klein64NineMatrixSquare.lean": "5f36daf71d2d4159c4a7863e8293ce9ccf014599f52e733def01335cb22fc2f7",
+    "SheetBeat/PellBellReadoutCap.lean": "fcce9ad2fbd25797c81e247ab8b11796bda269ed18c8129762c74149c0cc79d3",
+    "SheetBeat/PellLaboratoryBellGap.lean": "bed89069622733e783a577c1059476e9088f1b3fec96009a71393d1dccc8f6dc",
+    "SheetBeat/PellLaboratoryTransport.lean": "a01b66efa2f8783028c3b0ca0effd49867dccd6ad0613a941d1869f883ed26ad"
+  },
+  "address_ordered_doubled_gates_sha256": "37ffdf36f7a548c0b22b8421be885beab374a80d620f9a8b1f7ef490968e4a07",
+  "phase_model_sha256": "1e1b64fafb081f4f6103dc4b7107d801987ef81877e1703ca4e1f0e618636ad5",
+  "retention_closed": [
+    "25403090729307389495492689515641211355364348609789811428867817400712726748211/31250000000000000000000000000000000000000000000000000000000000000000000000000",
+    "8128989033378364638557660645005187633716591555313029563006915400296807/10000000000000000000000000000000000000000000000000000000000000000000000"
+  ],
+  "expected": {
+    "frames": {
+      "gates": 64,
+      "frames": 576,
+      "frame_edges": 36864,
+      "retained_row_counts": {
+        "1": 192,
+        "2": 192,
+        "3": 192
+      },
+      "matching_frames_per_side_row_and_sign": 4,
+      "other_frame_absolute_upper_bound": 2,
+      "native_endpoint_witness_prefix": [
+        11,
+        16
+      ]
+    },
+    "closures": [
+      {
+        "modulus": 8,
+        "cases": [
+          {
+            "t_residue": 2,
+            "c_residue_mod_twice_modulus": 13,
+            "states": 7,
+            "edges": 21,
+            "side_readout_residues": [
+              4
+            ],
+            "states_sha256": "e09e70b9ee5b9a1319a62617ef803433993522be5c23e6ecdbd9590491859f6c"
+          },
+          {
+            "t_residue": 6,
+            "c_residue_mod_twice_modulus": 5,
+            "states": 7,
+            "edges": 21,
+            "side_readout_residues": [
+              4
+            ],
+            "states_sha256": "e09e70b9ee5b9a1319a62617ef803433993522be5c23e6ecdbd9590491859f6c"
+          }
+        ]
+      },
+      {
+        "modulus": 16,
+        "cases": [
+          {
+            "t_residue": 1,
+            "c_residue_mod_twice_modulus": 31,
+            "states": 12,
+            "edges": 36,
+            "side_readout_residues": [
+              1,
+              4,
+              9,
+              14
+            ],
+            "states_sha256": "86906871fcc94d6b92691cd9f2ff4e157ffa778862a2d4454aaca768473dd6b3"
+          },
+          {
+            "t_residue": 5,
+            "c_residue_mod_twice_modulus": 23,
+            "states": 14,
+            "edges": 42,
+            "side_readout_residues": [
+              1,
+              4,
+              9,
+              14
+            ],
+            "states_sha256": "fc4028726081fc9a5b4cfe83fc4c280b263de0463ce7d1b8983df2635133e5b1"
+          },
+          {
+            "t_residue": 9,
+            "c_residue_mod_twice_modulus": 15,
+            "states": 12,
+            "edges": 36,
+            "side_readout_residues": [
+              1,
+              4,
+              9,
+              14
+            ],
+            "states_sha256": "86906871fcc94d6b92691cd9f2ff4e157ffa778862a2d4454aaca768473dd6b3"
+          },
+          {
+            "t_residue": 13,
+            "c_residue_mod_twice_modulus": 7,
+            "states": 14,
+            "edges": 42,
+            "side_readout_residues": [
+              1,
+              4,
+              9,
+              14
+            ],
+            "states_sha256": "fc4028726081fc9a5b4cfe83fc4c280b263de0463ce7d1b8983df2635133e5b1"
+          }
+        ]
+      },
+      {
+        "modulus": 64,
+        "cases": [
+          {
+            "t_residue": 7,
+            "c_residue_mod_twice_modulus": 115,
+            "states": 478,
+            "edges": 1434,
+            "side_readout_residues": [
+              1,
+              2,
+              8,
+              9,
+              10,
+              16,
+              17,
+              18,
+              24,
+              25,
+              26,
+              32,
+              33,
+              34,
+              40,
+              41,
+              49,
+              50,
+              56,
+              57,
+              58
+            ],
+            "states_sha256": "94f4988d34ec7890cdc66599a03adc311ac6dbffe89fdbc3a3dbe4a01589ac95"
+          },
+          {
+            "t_residue": 15,
+            "c_residue_mod_twice_modulus": 99,
+            "states": 478,
+            "edges": 1434,
+            "side_readout_residues": [
+              1,
+              2,
+              8,
+              9,
+              16,
+              17,
+              18,
+              24,
+              25,
+              26,
+              32,
+              33,
+              34,
+              40,
+              41,
+              42,
+              49,
+              50,
+              56,
+              57,
+              58
+            ],
+            "states_sha256": "59d7564ab4bc49e8a6bd8188c04c5f2cab6c13bd5b477faa2b0253ce23a59237"
+          },
+          {
+            "t_residue": 23,
+            "c_residue_mod_twice_modulus": 83,
+            "states": 478,
+            "edges": 1434,
+            "side_readout_residues": [
+              1,
+              2,
+              8,
+              9,
+              10,
+              16,
+              17,
+              18,
+              24,
+              25,
+              26,
+              32,
+              33,
+              34,
+              40,
+              41,
+              49,
+              50,
+              56,
+              57,
+              58
+            ],
+            "states_sha256": "092ed392e77c698b934947993fb9fddef1193b40b123ae0f3b8f4bc0f475a157"
+          },
+          {
+            "t_residue": 31,
+            "c_residue_mod_twice_modulus": 67,
+            "states": 478,
+            "edges": 1434,
+            "side_readout_residues": [
+              1,
+              2,
+              8,
+              9,
+              16,
+              17,
+              18,
+              24,
+              25,
+              26,
+              32,
+              33,
+              34,
+              40,
+              41,
+              42,
+              49,
+              50,
+              56,
+              57,
+              58
+            ],
+            "states_sha256": "1f1404c8ef5a055dd53303b7ba331c8a4a131f909b11a5a7d44e3bbb98256aff"
+          },
+          {
+            "t_residue": 39,
+            "c_residue_mod_twice_modulus": 51,
+            "states": 478,
+            "edges": 1434,
+            "side_readout_residues": [
+              1,
+              2,
+              8,
+              9,
+              10,
+              16,
+              17,
+              18,
+              24,
+              25,
+              26,
+              32,
+              33,
+              34,
+              40,
+              41,
+              49,
+              50,
+              56,
+              57,
+              58
+            ],
+            "states_sha256": "94f4988d34ec7890cdc66599a03adc311ac6dbffe89fdbc3a3dbe4a01589ac95"
+          },
+          {
+            "t_residue": 47,
+            "c_residue_mod_twice_modulus": 35,
+            "states": 478,
+            "edges": 1434,
+            "side_readout_residues": [
+              1,
+              2,
+              8,
+              9,
+              16,
+              17,
+              18,
+              24,
+              25,
+              26,
+              32,
+              33,
+              34,
+              40,
+              41,
+              42,
+              49,
+              50,
+              56,
+              57,
+              58
+            ],
+            "states_sha256": "59d7564ab4bc49e8a6bd8188c04c5f2cab6c13bd5b477faa2b0253ce23a59237"
+          },
+          {
+            "t_residue": 55,
+            "c_residue_mod_twice_modulus": 19,
+            "states": 478,
+            "edges": 1434,
+            "side_readout_residues": [
+              1,
+              2,
+              8,
+              9,
+              10,
+              16,
+              17,
+              18,
+              24,
+              25,
+              26,
+              32,
+              33,
+              34,
+              40,
+              41,
+              49,
+              50,
+              56,
+              57,
+              58
+            ],
+            "states_sha256": "092ed392e77c698b934947993fb9fddef1193b40b123ae0f3b8f4bc0f475a157"
+          },
+          {
+            "t_residue": 63,
+            "c_residue_mod_twice_modulus": 3,
+            "states": 478,
+            "edges": 1434,
+            "side_readout_residues": [
+              1,
+              2,
+              8,
+              9,
+              16,
+              17,
+              18,
+              24,
+              25,
+              26,
+              32,
+              33,
+              34,
+              40,
+              41,
+              42,
+              49,
+              50,
+              56,
+              57,
+              58
+            ],
+            "states_sha256": "1f1404c8ef5a055dd53303b7ba331c8a4a131f909b11a5a7d44e3bbb98256aff"
+          }
+        ]
+      }
+    ],
+    "endpoint_admissible_examples": [
+      {
+        "degree": 1,
+        "leading_coefficient": "96568043539436419634329758600653152259511007410854906552127565657941129691673121431157077580899448954803668099005",
+        "absolute_constant": "78500056690688309109827177505629732918838912470443743469538744607197139421254824832180065433999968993010752026801",
+        "pair_repetitions": "18067986848748110524502581095023419340672094940411163082588821050743990270418296598977012146899479961792916072204",
+        "M_at_one": "18067986848748110524502581095023419340672094940411163082588821050743990270418296598977012146899479961792916072204",
+        "dyadic_transform_content": 2,
+        "dyadic_transform_content_valuation_upper_bound": 1,
+        "transformed_root_mod_8": 6
+      },
+      {
+        "degree": 2,
+        "leading_coefficient": "118794653483870249455076424033786612022858088897650175629244780467954518465137103904171856219512725127686673148793",
+        "absolute_constant": "78500056690688309109827177505629732918838912470443743469538744607197139421254824832180065433999968993010752026801",
+        "pair_repetitions": "40294596793181940345249246528156879104019176427206432159706035860757379043882279071991790785512756134675921121992",
+        "M_at_one": "40294596793181940345249246528156879104019176427206432159706035860757379043882279071991790785512756134675921121992",
+        "dyadic_transform_content": 4,
+        "dyadic_transform_content_valuation_upper_bound": 2,
+        "transformed_root_mod_8": 6
+      },
+      {
+        "degree": 3,
+        "leading_coefficient": "146137057137226599054160305486103104401225251926709884707232263139324432106027092336134858685253166433309450672453",
+        "absolute_constant": "78500056690688309109827177505629732918838912470443743469538744607197139421254824832180065433999968993010752026801",
+        "pair_repetitions": "67637000446538289944333127980473371482386339456266141237693518532127292684772267503954793251253197440298698645652",
+        "M_at_one": "67637000446538289944333127980473371482386339456266141237693518532127292684772267503954793251253197440298698645652",
+        "dyadic_transform_content": 2,
+        "dyadic_transform_content_valuation_upper_bound": 1,
+        "transformed_root_mod_8": 6
+      },
+      {
+        "degree": 8,
+        "leading_coefficient": "411696968508390461983607061140242737582927804348023158754204991578197907755466564985481846563049283883563531833809",
+        "absolute_constant": "78500056690688309109827177505629732918838912470443743469538744607197139421254824832180065433999968993010752026801",
+        "pair_repetitions": "333196911817702152873779883634613004664088891877579415284666246971000768334211740153301781129049314890552779807008",
+        "M_at_one": "333196911817702152873779883634613004664088891877579415284666246971000768334211740153301781129049314890552779807008",
+        "dyadic_transform_content": 16,
+        "dyadic_transform_content_valuation_upper_bound": 4,
+        "transformed_root_mod_8": 6
+      }
+    ]
+  }
+}

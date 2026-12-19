@@ -1,0 +1,578 @@
+{
+  "original_files_hash_verified": 41,
+  "model_commit": "33b070763fe518b562f133e8d4abe9b2ea54f734",
+  "native_cumulative_products": 576,
+  "signed_reader_counts": {
+    "compatible_by_side_and_sign": {
+      "0:-1": 4,
+      "0:1": 4,
+      "1:-1": 4,
+      "1:1": 4
+    },
+    "incompatible_plus_blocks_with_negative_coordinate_weight": 48,
+    "incompatible_plus_blocks_bounded_by_2I": 1088
+  },
+  "all_word_envelope": {
+    "suffix_depth": 5,
+    "suffixes_certified_by_reflection": 162,
+    "retained_series_degree": 16,
+    "matching_normalizations": [
+      "plus half-trace",
+      "axis sum"
+    ],
+    "combined_analytic_tail_bound_in_units_of_eta_to_7": "1179651/134217728",
+    "transfer_bound_in_units_of_eta_to_7": 2187,
+    "p39_tail_bound_over_eta_to_7_upper_billionths": 1,
+    "K": 4096,
+    "sample_counts_by_first_nonzero_degree": {
+      "3": 54,
+      "4": 9,
+      "5": 12,
+      "6": 4,
+      "7": 2
+    },
+    "suffix_certificates": [
+      {
+        "suffix_ending_in_1": "00001",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "00011",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "00021",
+        "first_nonzero_degree": 6,
+        "first_nonzero_coefficient": "1/256",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "00101",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "00111",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "00121",
+        "first_nonzero_degree": 5,
+        "first_nonzero_coefficient": "3/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "00201",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "00211",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "00221",
+        "first_nonzero_degree": 4,
+        "first_nonzero_coefficient": "3/256",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "01001",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "01011",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "01021",
+        "first_nonzero_degree": 7,
+        "first_nonzero_coefficient": "-1/16384",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 61036
+      },
+      {
+        "suffix_ending_in_1": "01101",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "01111",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "01121",
+        "first_nonzero_degree": 5,
+        "first_nonzero_coefficient": "3/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "01201",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "01211",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "01221",
+        "first_nonzero_degree": 4,
+        "first_nonzero_coefficient": "3/256",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "02001",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "02011",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "02021",
+        "first_nonzero_degree": 5,
+        "first_nonzero_coefficient": "3/1024",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "02101",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "02111",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "02121",
+        "first_nonzero_degree": 5,
+        "first_nonzero_coefficient": "27/1024",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "02201",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "02211",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "02221",
+        "first_nonzero_degree": 4,
+        "first_nonzero_coefficient": "3/256",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "10001",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "10011",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "10021",
+        "first_nonzero_degree": 6,
+        "first_nonzero_coefficient": "1/256",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "10101",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "10111",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "10121",
+        "first_nonzero_degree": 5,
+        "first_nonzero_coefficient": "3/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "10201",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "10211",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "10221",
+        "first_nonzero_degree": 4,
+        "first_nonzero_coefficient": "3/256",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "11001",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "11011",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "11021",
+        "first_nonzero_degree": 7,
+        "first_nonzero_coefficient": "31/16384",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 1
+      },
+      {
+        "suffix_ending_in_1": "11101",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "11111",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "11121",
+        "first_nonzero_degree": 5,
+        "first_nonzero_coefficient": "3/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "11201",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "11211",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "11221",
+        "first_nonzero_degree": 4,
+        "first_nonzero_coefficient": "3/256",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "12001",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "12011",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "12021",
+        "first_nonzero_degree": 5,
+        "first_nonzero_coefficient": "3/1024",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "12101",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "12111",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "12121",
+        "first_nonzero_degree": 5,
+        "first_nonzero_coefficient": "27/1024",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "12201",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "12211",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "12221",
+        "first_nonzero_degree": 4,
+        "first_nonzero_coefficient": "3/256",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "20001",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "20011",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "20021",
+        "first_nonzero_degree": 6,
+        "first_nonzero_coefficient": "19/4096",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "20101",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "20111",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "20121",
+        "first_nonzero_degree": 5,
+        "first_nonzero_coefficient": "3/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "20201",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "20211",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "20221",
+        "first_nonzero_degree": 4,
+        "first_nonzero_coefficient": "3/256",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "21001",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "21011",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "21021",
+        "first_nonzero_degree": 6,
+        "first_nonzero_coefficient": "3/4096",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "21101",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "21111",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "21121",
+        "first_nonzero_degree": 5,
+        "first_nonzero_coefficient": "3/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "21201",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "21211",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "21221",
+        "first_nonzero_degree": 4,
+        "first_nonzero_coefficient": "3/256",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "22001",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "22011",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "22021",
+        "first_nonzero_degree": 5,
+        "first_nonzero_coefficient": "3/1024",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "22101",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "22111",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "22121",
+        "first_nonzero_degree": 5,
+        "first_nonzero_coefficient": "27/1024",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "22201",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "1/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "22211",
+        "first_nonzero_degree": 3,
+        "first_nonzero_coefficient": "17/128",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      },
+      {
+        "suffix_ending_in_1": "22221",
+        "first_nonzero_degree": 4,
+        "first_nonzero_coefficient": "3/256",
+        "polynomial_deficit_over_eta_to_7_upper_billionths": 0
+      }
+    ]
+  },
+  "exact_dyadic_duration": {
+    "eta": "1/1073741824",
+    "minimum_native_length": 6940592359,
+    "center_count_at_minimum": 2107599938,
+    "k_at_minimum": 617792545,
+    "near_witness_lag": 4509604111,
+    "near_witness_suffix": "00101010101010101010101010101010101021",
+    "near_witness_loss_excess_over_P38_and_P39_in_units_of_eta_to_4_times_2_to_minus_60": 11,
+    "near_phase_units_eta_squared_over_10_to_9": [
+      -7,
+      7
+    ],
+    "phase_center_units_eta_squared_over_10_to_9": [
+      0,
+      1
+    ],
+    "loss_window_budget_over_eta_to_4": [
+      "1/72057594037927936",
+      "1/2048"
+    ],
+    "C38_closed_M_range": [
+      "2^994",
+      "2^1039"
+    ],
+    "C39_closed_M_range": [
+      "2^1024",
+      "2^1069"
+    ],
+    "all_word_count_exclusions": {
+      "upper_k_below_Q": -536870912254019306,
+      "lower_k_above_Q": 9970926787378616,
+      "upper_k_equals_Q_m_below_minimum": -212352639
+    },
+    "R641_alternate": {
+      "loss_conventions": [
+        "signed",
+        "absolute"
+      ],
+      "alternate_phase_over_eta_squared_in_billionths": [
+        -125000007,
+        -124999993
+      ],
+      "Y20_over_eta_squared_in_billionths": [
+        0,
+        1
+      ],
+      "strict_lower_bound_on_alternate_minus_original": "eta^4/2048",
+      "strict_lower_bound_on_alternate_minus_P39_and_P38": "eta^4/2048",
+      "alternate_excluded_for_all_nonnegative_M_up_to": {
+        "C38_window_M_times_eta^39": "2^1039",
+        "C39_window_M_times_eta^40": "2^1069"
+      },
+      "dyadic_point_within_archived_all_word_C39_rank_cap": false
+    }
+  }
+}

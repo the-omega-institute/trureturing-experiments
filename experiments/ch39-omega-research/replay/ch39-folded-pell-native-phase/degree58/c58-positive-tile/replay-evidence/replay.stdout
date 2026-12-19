@@ -1,0 +1,5 @@
+python-version: passed
+input-hashes: passed
+separating-jet: byte-identical stdout
+degree57-positive: byte-identical stdout
+degree58-positive: byte-identical stdout

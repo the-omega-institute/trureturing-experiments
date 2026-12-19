@@ -1,0 +1,31 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/tmp/ch39-8453-evidence/43990-mod25-unit-quotient.oMgxBYM4/Mod25UnitClosure.lean:26:67: error: unsolved goals
+case «0»
+t unit u v z h k : Residue
+⊢ True ∧ True ∧ True ∧ True ∧ True
+
+case «1»
+t unit u v z h k : Residue
+⊢ True ∧ True ∧ True ∧ True ∧ True
+
+case «2»
+t unit u v z h k : Residue
+⊢ True ∧ True ∧ True ∧ True ∧ True
+'PellMod25UnitClosure.side_read_ne_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

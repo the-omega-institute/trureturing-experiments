@@ -1,0 +1,67 @@
+{
+  "source_commit": "33b070763fe518b562f133e8d4abe9b2ea54f734",
+  "retention_closed": [
+    "25403090729307389495492689515641211355364348609789811428867817400712726748211/31250000000000000000000000000000000000000000000000000000000000000000000000000",
+    "8128989033378364638557660645005187633716591555313029563006915400296807/10000000000000000000000000000000000000000000000000000000000000000000000"
+  ],
+  "families": {
+    "rational": {
+      "caps": [
+        4145757130570247651795916,
+        8291514261140495303591832
+      ],
+      "enumerated": [
+        95,
+        378
+      ],
+      "arithmetic_survivors": [
+        29,
+        119
+      ],
+      "all_polynomials_sha256": "943c1685084752ad2f6b8abc63ea53b89da2e289b4777c7763816bcf729b9335",
+      "survivors_sha256": "3bbdbc67e68a579f3b7adb38b2a81019e25b22d71dec36d715162b4e95e4ffe0"
+    },
+    "quadratic": {
+      "caps": [
+        20000000000000000,
+        40000000000000000
+      ],
+      "enumerated": [
+        170,
+        1342
+      ],
+      "arithmetic_survivors": [
+        37,
+        364
+      ],
+      "all_polynomials_sha256": "c45c5303058326d0098eda1db77f0698bb4d4c8a5266c9d2d8cf5ba6a57265f5",
+      "survivors_sha256": "6364fe969c25b70783aa580434412c3d2f3342e580c54c5894c874b88bf98348"
+    }
+  },
+  "quadratic_coordinate_bounds": [
+    41,
+    28,
+    12
+  ],
+  "shell_polynomials_sha256": "94c9324d315ba7b52fbc08136233806a008cc878bf0306df7602ecc0923e1320",
+  "certificate": {
+    "file": "larger-cap-certificate.json",
+    "sha256": "69ee2af8828c75ed868348a4ea09a2321bcbc9c0a1dc5802ef5187a265296171"
+  },
+  "residual_checks": {
+    "file": "larger-cap-residual-checks.json",
+    "sha256": "3eb79279b523283272fdfe04cdd924b8486765d184613d99168686a8e7313aa4"
+  },
+  "original_evidence": {
+    "root/scan.stdout": "1c52e1655929b6c15dcad07e3dd3d7b89dd9d850d7301dc2a5c84a44134a8954",
+    "root/endpoint-and-leading.stdout": "b1875e06d7c18bc1e5cec2c928c7e0f2dadd6ee097ba2fcea27fb9c52c7a14c2",
+    "root/modular-probe.stdout": "02591604db24da20e489ef93da3acf5921af30ef00704d34ac6872e7706bb5c4",
+    "root/negative-orbit.stdout": "4be0d6e38a19b56f7e4c0a6f4fd71adf49d05118a55d16ea6873b9ff3d58ca65",
+    "root/prime-power-probe.stdout": "ae28cd3b56842cd0be28f62a7b75a25a8fa01476a1aa827f1b02722c9f1a80a8",
+    "larger-cap-enumeration-independent/independent.stdout.json": "6f70c3626aed8440654a7624a706e156703a4bb92d83aa78a03c8ae91ef6f603",
+    "larger-cap-residue-coverage-audit/audit.stdout.json": "a37713e3ac642d9011b4d42030bb3bd3f70c0e10c97bbf1b677483f4c91ceb4b",
+    "root/larger-cap-quadratic-residual-one.root.stdout": "543ff51d48184647e067e54e3217f98004cd5ce64fe93c82955cf19d4d57b9c2",
+    "root/larger-cap-quadratic-residual-two.root.stdout": "08145227e499a78f6ab23118d33ee08c764265a0ae0b218c02a84d9638aa9bf2",
+    "root/larger-cap-rational-residual.root.stdout": "d11c6e0e3722e84f85ae6ce1c83f681ddd94ef219b804c3ab62bd5fc693588fe"
+  }
+}

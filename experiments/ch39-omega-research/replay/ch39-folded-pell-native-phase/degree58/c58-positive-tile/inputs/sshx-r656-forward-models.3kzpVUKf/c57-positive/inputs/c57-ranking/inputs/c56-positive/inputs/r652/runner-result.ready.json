@@ -1,0 +1,254 @@
+{
+  "conclusion": {
+    "status": "completed",
+    "scope": {
+      "claim": "For every sufficiently small prescribed positive real defect eta, a finite chronological native word has S>0, n*eta<92/3, and D_plus=D_abs=P55(eta)+O(eta^56) uniformly.",
+      "replay_scope": "Exact independent row and phase jets, two physical suffix controls, native address chronology, count probes, and uniform transfer inequalities. A full numerical walk of a bank-selected word remains unexecuted.",
+      "compared": [
+        "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-proof-recovery/sources/sshx-r651-frontier-delivery.UQ8qMVoQ/c55-positive",
+        "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-proof-recovery/sources/sshx-r650-depth807-and-native.wKR4n6kA/c54-positive",
+        "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-proof-recovery/sources/sshx-r650-depth807-and-native.wKR4n6kA/c54-uniform"
+      ]
+    },
+    "assumptions": [
+      "Definite-sheet seed w*w^T/10 for w=(2,1,1,-2)^T, sheet-blind B=ZZ+ZX+XZ-XX, common retention 1-eta.",
+      "The 64 zero-based native addresses are interpreted at revision 33b070763fe518b562f133e8d4abe9b2ea54f734.",
+      "Uses the physical invariant and compact common-continuation estimates, plus inherited phase brackets through bank 21. Their updated seam, count, lag and guard hypotheses are checked in the proof.",
+      "The small-defect cutoff is implicit."
+    ],
+    "dependent_results": {
+      "C54": "-6632496616707949123941008999780209100116370008619074818278174021/365375409332725729550921208179070754913983135744",
+      "C55": "-12553456028712077678405932091340748437985510745644169394160720723/182687704666362864775460604089535377456991567872",
+      "C55_numerator": "-12553456028712077678405932091340748437985510745644169394160720723",
+      "C55_denominator_power_of_two": 157,
+      "attachment_addresses_zero_based": [
+        0,
+        10,
+        0,
+        0,
+        0,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        1,
+        37
+      ],
+      "attachment_rows": "000001010101010101010101010101010101010101010101010101021",
+      "matched_suffix": "001010101010101010101010101010101010101010101010101021",
+      "pullback": "+B",
+      "phase": {
+        "Y27_coefficient": "9883341900212854715607706715/113336795588871485128704",
+        "corrected_formula": "9883341900212854715607706715/(3*2^75)",
+        "bank_target": "Y27(eta)-eta^28",
+        "terminal_deficit": "eta^28 <= Y27(eta)-y_end <= C_phase*eta^28",
+        "old_denominator_degree54_excess": "97680447116503041858801770608498154704619129901456091225/411047335499316445744786359201454599278231027712",
+        "omitted_term_degree54_excess": "97680447116503041858801770608498154704619129901456091225/102761833874829111436196589800363649819557756928"
+      },
+      "duration": {
+        "bound": "n*eta <= 30+2*log(4/3)-eta/2 < 153/5 < 92/3 for 0<eta<=1/16",
+        "validity": "The count inequality holds for 0<eta<=1/16 wherever the word counts are valid. The entire selector uses sufficiently small eta.",
+        "count_formula": "n=Q-4+3m, Q=floor(log(4/3)/ell), m=floor(X)+((57-Q-floor(X)) mod 2), X=(4+theta)*ell/Delta",
+        "independent_rational_probes": [
+          {
+            "B0": 26,
+            "K": 2,
+            "N": 85,
+            "Q": 78,
+            "eta": "1/137",
+            "free_side_rows": 1452,
+            "k": 1201,
+            "m": 1201,
+            "n": 3677,
+            "n_times_eta": "3677/137",
+            "odd_clusters": [
+              1,
+              1193
+            ]
+          },
+          {
+            "B0": 63,
+            "K": 7,
+            "N": 318,
+            "Q": 292,
+            "eta": "1/509",
+            "free_side_rows": 5734,
+            "k": 4506,
+            "m": 4507,
+            "n": 13809,
+            "n_times_eta": "13809/509",
+            "odd_clusters": [
+              1,
+              4499
+            ]
+          },
+          {
+            "B0": 342102016,
+            "K": 93051748352,
+            "N": 3954699304960,
+            "Q": 3640627494318,
+            "eta": "6327518887935/40037495277186834126340096",
+            "free_side_rows": 75195020042588,
+            "k": 57923512381948,
+            "m": 57923512381949,
+            "n": 177411164640161,
+            "n_times_eta": "1122572495191164725159357535/40037495277186834126340096",
+            "odd_clusters": [
+              1,
+              57923512381941
+            ]
+          },
+          {
+            "B0": 342102016,
+            "K": 93051748352,
+            "N": 3954699304960,
+            "Q": 3640627494318,
+            "eta": "1/6327518887936",
+            "free_side_rows": 60632510065292,
+            "k": 50642257393301,
+            "m": 50642257393301,
+            "n": 155567399674217,
+            "n_times_eta": "155567399674217/6327518887936",
+            "odd_clusters": [
+              1,
+              50642257393293
+            ]
+          },
+          {
+            "B0": 342102015,
+            "K": 93051748351,
+            "N": 3954699304959,
+            "Q": 3640627494317,
+            "eta": "6327518887937/40037495277186834126340096",
+            "free_side_rows": 71380075639890,
+            "k": 56016040180528,
+            "m": 56016040180528,
+            "n": 171688748035897,
+            "n_times_eta": "1086363796043394778396274489/40037495277186834126340096",
+            "odd_clusters": [
+              56016040180521
+            ]
+          }
+        ]
+      },
+      "physical_transfer": {
+        "rows": 54,
+        "uniform_remainder_order": 56,
+        "mass_discrepancy_bound": "9*3^54*eta^56",
+        "depth53_control_degree55_excess": "1/20282409603651670423947251286016"
+      }
+    },
+    "first_failure": {
+      "archived_mathematical": {
+        "where": "R650 c54-positive initial coefficients run, degree-27 terminal phase assertion",
+        "cause": "The prose denominator 2^76 is 2/3 of the correct denominator 3*2^75, so the asserted coefficient was 3/2 of the true value.",
+        "original_exit": 1,
+        "source_snapshot": "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-proof-recovery/sources/sshx-r650-depth807-and-native.wKR4n6kA/c54-positive/verify_c54.initial.py",
+        "stderr": "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-proof-recovery/sources/sshx-r650-depth807-and-native.wKR4n6kA/c54-positive/c54-initial.stderr",
+        "stdout": "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-proof-recovery/sources/sshx-r650-depth807-and-native.wKR4n6kA/c54-positive/c54-initial.stdout",
+        "original_exit_receipt": "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-proof-recovery/sources/sshx-r650-depth807-and-native.wKR4n6kA/c54-positive/replays.json",
+        "fresh_failure_capture": "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-proof-recovery/historical-replay/r650-initial"
+      },
+      "interrupted_delivery": "R651 retained three complete task-local checker captures with exit zero. The referenced evidence.sha256 and the ready result envelope were absent.",
+      "independent_first_run": "Tuple API error at log_unit().values(), preserved with exit 1. Corrected derivation replay exits zero."
+    },
+    "verification": {
+      "R650_manifest_entries_verified": 80,
+      "historical_replays": {
+        "r650-initial": {
+          "exit": 1,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "cf37792fa3881673023f476f04ade4fff4058907bae6b9b6894ca80d383ae0ad",
+          "byte_identical": false
+        },
+        "r650-positive": {
+          "exit": 0,
+          "stdout_sha256": "cd53f3d1744551bfe433d2300671e898da2922e93363c00a8a408f90aaba9df7",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byte_identical": true
+        },
+        "r650-uniform": {
+          "exit": 0,
+          "stdout_sha256": "4ec13169ac215bfdb1c7ce9233126caead4a70c078615ea831d798551d8db08b",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byte_identical": true
+        },
+        "r651-positive": {
+          "exit": 0,
+          "stdout_sha256": "503062d692d8ff33a3bdc3c4b1284bf4cf61317c6f93d8a22266e0e6d0ac6709",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byte_identical": true
+        }
+      },
+      "portable_replay": "R650 positive and R651 positive streams agree byte for byte. R650 uniform agrees modulo relocated absolute provenance keys, checked by relative path and digest.",
+      "independent_exit": 0,
+      "independent_stdout": "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-proof-recovery/independent-replay/stdout",
+      "original_files_compared_byte_for_byte": 461,
+      "independent_repeat_stdout_byte_identical": true
+    },
+    "remaining_questions": [
+      "An explicit sufficient defect cutoff for the complete phase selector.",
+      "A fully instantiated bank-selected word and its numerical execution at a defect in the certified regime. Even the minimum bank window entails eta <= 2^(-81/2).",
+      "The global fixed-strength crossing."
+    ],
+    "artifacts": {
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-proof-recovery",
+      "proof": "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-proof-recovery/PROOF.md",
+      "independent_verifier": "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-proof-recovery/derive_c55.py",
+      "independent_capture": "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-proof-recovery/independent-replay",
+      "original_sources_and_streams": "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-proof-recovery/sources",
+      "interrupted_original_captures": "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-proof-recovery/sources/sshx-r651-frontier-delivery.UQ8qMVoQ/c55-positive/replay",
+      "historical_replay": "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-proof-recovery/historical-replay",
+      "portable_replay": "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-proof-recovery/portable-replay",
+      "replay_entrypoint": "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-proof-recovery/replay_evidence.py",
+      "evidence_manifest": "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-proof-recovery/evidence.sha256"
+    }
+  },
+  "log_ref": "/home/heca/.sshx/6b212c2781b5c733633e15b5/attempt-1/worker.stdout.log"
+}

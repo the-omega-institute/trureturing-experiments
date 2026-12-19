@@ -1,0 +1,133 @@
+{
+  "r605_snapshots_verified": 108,
+  "root_report_byte_identical": true,
+  "one_point_source_sha256": "3d60d943709ea55c307b5f016cdb7bd7de1a714bf91adbb7cb0c0c7623964e20",
+  "classes": [
+    {
+      "base": 2,
+      "states": 285,
+      "edges": 855,
+      "lane_edges": 4275,
+      "unit_scaling_checks": 85500,
+      "points": [
+        {
+          "point": 2,
+          "raw_states": 760,
+          "projected_states": 285,
+          "zero_side_edges": 0,
+          "shortest_side_word": null,
+          "witness_state": null,
+          "witness_read": null
+        },
+        {
+          "point": 7,
+          "raw_states": 764,
+          "projected_states": 285,
+          "zero_side_edges": 0,
+          "shortest_side_word": null,
+          "witness_state": null,
+          "witness_read": null
+        },
+        {
+          "point": 12,
+          "raw_states": 792,
+          "projected_states": 221,
+          "zero_side_edges": 0,
+          "shortest_side_word": null,
+          "witness_state": null,
+          "witness_read": null
+        },
+        {
+          "point": 17,
+          "raw_states": 792,
+          "projected_states": 285,
+          "zero_side_edges": 0,
+          "shortest_side_word": null,
+          "witness_state": null,
+          "witness_read": null
+        },
+        {
+          "point": 22,
+          "raw_states": 376,
+          "projected_states": 189,
+          "zero_side_edges": 16,
+          "shortest_side_word": [
+            3,
+            1
+          ],
+          "witness_state": [
+            14,
+            9,
+            5,
+            11,
+            16
+          ],
+          "witness_read": 0
+        }
+      ]
+    },
+    {
+      "base": 4,
+      "states": 313,
+      "edges": 939,
+      "lane_edges": 4695,
+      "unit_scaling_checks": 93900,
+      "points": [
+        {
+          "point": 4,
+          "raw_states": 557,
+          "projected_states": 193,
+          "zero_side_edges": 12,
+          "shortest_side_word": [
+            3,
+            1
+          ],
+          "witness_state": [
+            16,
+            11,
+            10,
+            9,
+            14
+          ],
+          "witness_read": 0
+        },
+        {
+          "point": 9,
+          "raw_states": 955,
+          "projected_states": 313,
+          "zero_side_edges": 0,
+          "shortest_side_word": null,
+          "witness_state": null,
+          "witness_read": null
+        },
+        {
+          "point": 14,
+          "raw_states": 1061,
+          "projected_states": 313,
+          "zero_side_edges": 0,
+          "shortest_side_word": null,
+          "witness_state": null,
+          "witness_read": null
+        },
+        {
+          "point": 19,
+          "raw_states": 1093,
+          "projected_states": 313,
+          "zero_side_edges": 0,
+          "shortest_side_word": null,
+          "witness_state": null,
+          "witness_read": null
+        },
+        {
+          "point": 24,
+          "raw_states": 965,
+          "projected_states": 313,
+          "zero_side_edges": 0,
+          "shortest_side_word": null,
+          "witness_state": null,
+          "witness_read": null
+        }
+      ]
+    }
+  ]
+}

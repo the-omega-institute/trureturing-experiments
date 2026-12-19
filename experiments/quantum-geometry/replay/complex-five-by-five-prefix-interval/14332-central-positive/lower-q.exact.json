@@ -1,0 +1,244 @@
+{
+  "central_high_f_face": [
+    [
+      "67/200",
+      "273/800"
+    ],
+    [
+      "27/5000",
+      "11/2000"
+    ],
+    [
+      "11/25",
+      "11/25"
+    ],
+    [
+      "0",
+      "47/4000"
+    ]
+  ],
+  "closed_cell": [
+    [
+      "67/200",
+      "273/800"
+    ],
+    [
+      "27/5000",
+      "11/2000"
+    ],
+    [
+      "2/5",
+      "11/25"
+    ],
+    [
+      "0",
+      "47/4000"
+    ]
+  ],
+  "coordinate_order": [
+    "y",
+    "f",
+    "q",
+    "L"
+  ],
+  "covered_strata": 3645,
+  "floor_scale": 1000000000000,
+  "groups": {
+    "high_slack": {
+      "maximum_depth": 0,
+      "ordered_cover_sha256": "fad5547f72660448fac483c982fd07f24dc256b8d8597cf89dd745f6d1d9222f",
+      "outside_ordered_leaves": 0,
+      "panels": 1,
+      "positive_leaves": 1,
+      "weakest_panel": {
+        "max_depth": 0,
+        "outside_ordered_leaves": 0,
+        "panel": [
+          [
+            "67/200",
+            "273/800"
+          ],
+          [
+            "27/5000",
+            "11/2000"
+          ],
+          [
+            "2/5",
+            "11/25"
+          ],
+          [
+            "3/500",
+            "47/4000"
+          ]
+        ],
+        "positive_leaves": 1,
+        "tree_sha256": "a9a69b73563424afe7cf665f3f31b2c85d4f5ff539e68d5c2d6f54d63b28e7a9",
+        "weakest": {
+          "bracket_1e12": [
+            223362402,
+            223362403
+          ],
+          "normalized_deficits": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "path": ""
+        }
+      }
+    },
+    "low_slack": {
+      "maximum_depth": 12,
+      "ordered_cover_sha256": "abc7c8193bf8305d7cd9fb763b3b989ff595700532d1ee213b2d2a2e920d2d42",
+      "outside_ordered_leaves": 0,
+      "panels": 8,
+      "positive_leaves": 668,
+      "weakest_panel": {
+        "max_depth": 12,
+        "outside_ordered_leaves": 0,
+        "panel": [
+          [
+            "27/80",
+            "273/800"
+          ],
+          [
+            "27/5000",
+            "11/2000"
+          ],
+          [
+            "2/5",
+            "21/50"
+          ],
+          [
+            "1/2000",
+            "1/1000"
+          ]
+        ],
+        "positive_leaves": 226,
+        "tree_sha256": "0b8cb3adf2a1e9caf3b39b888ff4b9e7412cec0c90495ef4ffae71ff1933c288",
+        "weakest": {
+          "bracket_1e12": [
+            135825,
+            135826
+          ],
+          "normalized_deficits": [
+            [
+              "1/8",
+              "9/64"
+            ],
+            [
+              "21/32",
+              "11/16"
+            ]
+          ],
+          "path": "01001100010"
+        }
+      }
+    },
+    "middle_slack": {
+      "maximum_depth": 8,
+      "ordered_cover_sha256": "3e187fd1550b01583c10f83455061cca2e3afc243b685841c17cf2d1497ee6a4",
+      "outside_ordered_leaves": 0,
+      "panels": 1,
+      "positive_leaves": 38,
+      "weakest_panel": {
+        "max_depth": 8,
+        "outside_ordered_leaves": 0,
+        "panel": [
+          [
+            "67/200",
+            "273/800"
+          ],
+          [
+            "27/5000",
+            "11/2000"
+          ],
+          [
+            "2/5",
+            "11/25"
+          ],
+          [
+            "1/500",
+            "3/500"
+          ]
+        ],
+        "positive_leaves": 38,
+        "tree_sha256": "873ec7faa2006753909ca597e0beeb2d4e1c197801736559551656bacd6b0c6d",
+        "weakest": {
+          "bracket_1e12": [
+            13502149,
+            13502150
+          ],
+          "normalized_deficits": [
+            [
+              "1/4",
+              "1/2"
+            ],
+            [
+              "1/2",
+              "1"
+            ]
+          ],
+          "path": "011"
+        }
+      }
+    },
+    "tiny_slack": {
+      "maximum_depth": 14,
+      "ordered_cover_sha256": "9d15e986b93641de53146df179933fe3c3fb3dd4e8e665a9e89d94142322c82b",
+      "outside_ordered_leaves": 0,
+      "panels": 38,
+      "positive_leaves": 3394,
+      "weakest_panel": {
+        "max_depth": 12,
+        "outside_ordered_leaves": 0,
+        "panel": [
+          [
+            "67/200",
+            "27/80"
+          ],
+          [
+            "27/5000",
+            "11/2000"
+          ],
+          [
+            "21/50",
+            "11/25"
+          ],
+          [
+            "0",
+            "1/2000"
+          ]
+        ],
+        "positive_leaves": 264,
+        "tree_sha256": "05811699c78c0c9335747621db33b5e66e37bdb37eb6c4a2f173e5c8e743e113",
+        "weakest": {
+          "bracket_1e12": [
+            104411,
+            104412
+          ],
+          "normalized_deficits": [
+            [
+              "1/32",
+              "3/64"
+            ],
+            [
+              "53/64",
+              "27/32"
+            ]
+          ],
+          "path": "010100011001"
+        }
+      }
+    }
+  },
+  "marked_square": "5427/20000",
+  "minimum_down_1e12": 104411,
+  "strict_trace_lower": "1593/40000",
+  "trial": "3583/250"
+}

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/tmp/ch39-8453-evidence/sshx-r646-deterministic-and-delivery.12KmQQAV/duration-precise-budget/verify.py", line 13, in <module>
+    assert (run / "exit").read_bytes() == b"0\n", run
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1051, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1045, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ch39-8453-evidence/sshx-r646-deterministic-and-delivery.12KmQQAV/duration-precise-budget/runs/certificate-repeat/exit'

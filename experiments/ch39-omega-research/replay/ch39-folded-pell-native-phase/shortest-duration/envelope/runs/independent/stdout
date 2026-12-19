@@ -1,0 +1,1 @@
+{"reader_counts": {"compatible row 0 sign +1": 4, "positive chart required": 48, "bounded by 2I": 1088, "compatible row 1 sign +1": 4, "compatible row 1 sign -1": 4, "compatible row 0 sign -1": 4}, "sample_incompatible_words": {"-2,-2": {"addresses": [], "sign": -1}, "-2,2": {"addresses": [25], "sign": 1}, "2,-2": {"addresses": [25], "sign": -1}}}

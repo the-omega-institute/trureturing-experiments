@@ -1,0 +1,50 @@
+{
+  "squared_denominator": "1427247692705959881058285969449495136382746624",
+  "signed_mode_counts_inclusive": [
+    25698,
+    25682,
+    1033684
+  ],
+  "mode_pairs_inclusive": 51767,
+  "mode_boxes_strictly_tightened": 23303,
+  "arb_steps_audited": 262443,
+  "caps": {
+    "4095": {
+      "loss": [
+        "0.395511737709",
+        "0.409267661314"
+      ],
+      "squared_lower_numerator": "223263692423388857656598928022750710265000804",
+      "squared_upper_numerator": "239064015070524247076932679889667043708371216",
+      "witness_bottom_rows": [
+        1
+      ],
+      "witness_high_pairs": 23650
+    },
+    "4096": {
+      "loss": [
+        "0.395511737709",
+        "0.409267708890"
+      ],
+      "squared_lower_numerator": "223263692423388857656598928022750710265000804",
+      "squared_upper_numerator": "239064070652081865224460298765921490475755552",
+      "witness_bottom_rows": [
+        1
+      ],
+      "witness_high_pairs": 23650
+    }
+  },
+  "frozen_reference": {
+    "frozen_loss": [
+      "0.402109248779",
+      "0.402109248780"
+    ],
+    "frozen_loss_squared_numerator": "230774316921426753520317443534831283183952932",
+    "uniform_membership_complex_residual_upper": "0.014255382018",
+    "residual_squared_upper_numerator": "290039447894585078837136659809099672570960",
+    "loss_minus_frozen": [
+      "-0.006597511071",
+      "0.007158460111"
+    ]
+  }
+}

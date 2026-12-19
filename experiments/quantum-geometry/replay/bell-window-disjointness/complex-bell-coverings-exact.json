@@ -1,0 +1,151 @@
+{
+  "arithmetic": "Gaussian integers and fractions.Fraction",
+  "cycles": {
+    "complex_palette_cases": 1296,
+    "detected_errors": {
+      "add_prepared_conjugation": {
+        "expected": "1/4",
+        "incorrect": "0",
+        "test_01_test_23_prep_12_prep_03": [
+          0,
+          2,
+          0,
+          2
+        ]
+      },
+      "omit_test_conjugation": {
+        "expected": "1/4",
+        "incorrect": "0",
+        "test_01_test_23_prep_12_prep_03": [
+          0,
+          2,
+          0,
+          2
+        ]
+      },
+      "reverse_word_only": {
+        "expected": "1/72",
+        "incorrect": "1/8",
+        "test_01_test_23_prep_12_prep_03": [
+          0,
+          1,
+          2,
+          5
+        ]
+      },
+      "skip_reverse_transpose": {
+        "expected": "1/4",
+        "incorrect": "49/2500",
+        "test_01_test_23_prep_12_prep_03": [
+          0,
+          0,
+          3,
+          3
+        ]
+      },
+      "use_reverse_adjoint": {
+        "expected": "0",
+        "incorrect": "1/4",
+        "test_01_test_23_prep_12_prep_03": [
+          0,
+          0,
+          2,
+          2
+        ]
+      }
+    },
+    "traversals_per_case": 8
+  },
+  "finite_support_swap": {
+    "basis_coefficients": 64,
+    "permutation": [
+      0,
+      3,
+      2,
+      1,
+      4,
+      5
+    ]
+  },
+  "mixed_components": {
+    "cycle": "1/9",
+    "path": "1/4",
+    "product": "1/200",
+    "shared": "9/50"
+  },
+  "open_path_labels_per_length": 6,
+  "open_path_probabilities": {
+    "1": "1/4",
+    "2": "1/16",
+    "3": "1/64",
+    "4": "1/256"
+  },
+  "reversed_preparation": {
+    "complete_overlap_squared_both_directions": "49/1440",
+    "first_preparation_passes_second_tests": "1/16",
+    "second_preparation_passes_first_tests": "49/1440",
+    "seed": [
+      0,
+      3,
+      4,
+      5
+    ]
+  },
+  "shared_edge_cases": 36,
+  "sharp_mismatch_bounds": {
+    "0": {
+      "canonical_lower": "1",
+      "upper": "1"
+    },
+    "1": {
+      "canonical_lower": "1/4",
+      "upper": "1/4"
+    },
+    "2": {
+      "canonical_lower": "1/16",
+      "upper": "1/4"
+    },
+    "3": {
+      "canonical_lower": "1/64",
+      "upper": "1/16"
+    },
+    "4": {
+      "canonical_lower": "1/256",
+      "upper": "1/16"
+    },
+    "5": {
+      "canonical_lower": "1/1024",
+      "upper": "1/64"
+    },
+    "6": {
+      "canonical_lower": "1/4096",
+      "upper": "1/64"
+    },
+    "7": {
+      "canonical_lower": "1/16384",
+      "upper": "1/256"
+    }
+  },
+  "summability_controls": {
+    "divergent_dyadic_blocks": 8,
+    "first_factor_orthogonal": true,
+    "summable_tail_intervals": [
+      [
+        1,
+        2
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        16,
+        32
+      ],
+      [
+        64,
+        128
+      ]
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "direct_phase": {
+    "D": "43938257/250000000",
+    "depth_limit": 18,
+    "matched_cell": {
+      "address": "00000000100011010111011",
+      "box_sha256": "1c887bf22ee296e5d35c054795693d35e492f0d73aa7f5d84f8b31abd84f7842",
+      "branch": "R >= u",
+      "old_D": "43863257/250000000",
+      "phase_reserves_e12": [
+        29789745,
+        41343558
+      ],
+      "price": "115/32"
+    },
+    "proof_sha256": "1fda607af74201c2eb5b7f4674bac7302ead016991f6be93c45025c2c480719b",
+    "rho": "161/500"
+  },
+  "inherited_phase": {
+    "rows": 176,
+    "sha256": "19ca7f91c4ad40ae3bad146cee47549b49094027a281a216e03511efb823bd7c"
+  },
+  "join": {
+    "marks": [
+      "129/400",
+      "161/500"
+    ],
+    "midpoint_probe": {
+      "comparisons": [
+        {
+          "R_minus_u": "-1/2000",
+          "branch": "R <= u",
+          "erasure": "39/125"
+        },
+        {
+          "R_minus_u": "1/2000",
+          "branch": "R >= u",
+          "erasure": "5/16"
+        }
+      ],
+      "f": "1/100",
+      "z": "79/2000"
+    },
+    "seams": [
+      "1/25",
+      "39/1000"
+    ],
+    "signed_face_digests": [
+      "7a35bb8923af9e14334086257e663247c8dda0abcb487a15683e5214d8ac39c0",
+      "6c47ef766f1596122fe1be245366e888b3a2d95fa362f467fd393ea7e9dbbe19"
+    ],
+    "y": "253/1000"
+  },
+  "panel": {
+    "closed_y": [
+      "253/1000",
+      "507/2000"
+    ],
+    "ledger_sha256": "5d74ccec8ade1ea3f810565a5e08b8ec0085f8bb9af81ff0091d375678d0057b",
+    "mark": "161/500"
+  },
+  "right_face_sha256": "712a5ed94b8e70ad3573d0b86fafd845fe7f4eebf4c2254a97c8b75853531b89",
+  "schema": 1
+}

@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "certify.py"
+  ],
+  "cwd": "/tmp/ch39-8453-evidence/sshx-r645-finite-balance-and-tail.rNNttpPv/duration-window-sharpen",
+  "python_version": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+  "source_sha256": "765a2d8a22ba6a8ae67694c4f58a1201c2f8caf0b39f542f046fec7c34da3b59",
+  "input_manifest_sha256": "5415382cc1ad946bb840b66b8b9ab6cb9d5db66656825b3cf827177c186a2243"
+}

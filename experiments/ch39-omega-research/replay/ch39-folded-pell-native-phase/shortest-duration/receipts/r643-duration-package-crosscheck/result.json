@@ -1,0 +1,91 @@
+{
+  "conclusion": {
+    "disposition": "R642 repaired counterexample confirmed against the original R641 physical control. The separate R642 all-word envelope supplies the premise needed for an exact dyadic physical minimum.",
+    "issue": "trureturing-books #8453",
+    "owning_repository": "the-omega-institute/trureturing-experiments",
+    "delivery_area": "experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/shortest-duration",
+    "delivery_owner": "root",
+    "audit": "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-package-crosscheck/AUDIT.md",
+    "fixed_model": {
+      "commit": "33b070763fe518b562f133e8d4abe9b2ea54f734",
+      "seed": "ww^T/10, w=(2,1,1,-2)^T",
+      "reader": "ZZ+ZX+XZ-XX",
+      "native_gate_count": 64,
+      "chronology": "Each new gate acts on the left.",
+      "retention": "The same 1-eta at every step before normalized squaring.",
+      "losses": [
+        "signed",
+        "absolute"
+      ]
+    },
+    "original_control": {
+      "eta": "2^-30",
+      "closed_phase_band": "|y| <= eta^2/5",
+      "minimum_phase_length": 6940592359,
+      "centers_at_minimum": 2107599938,
+      "k": 617792545,
+      "near_phase_over_eta_squared_in_billionths": [
+        -7,
+        7
+      ],
+      "alternate_phase_over_eta_squared_in_billionths": [
+        -125000007,
+        -124999993
+      ],
+      "alternate": "Replace 2^28 of the last A pairs before the original F block. Both witnesses retain the same terminal +B pullback and common winning C38/C39 suffixes.",
+      "strict_alternate_excess_over_each_polynomial_and_near_witness": "eta^4/2048",
+      "maximum_rejected_closed_M": {
+        "C38": "2^1039",
+        "C39": "2^1069"
+      }
+    },
+    "missing_premise": {
+      "applies_to": "Any release claim of a physical-window minimum",
+      "finding": "Show that every finite word accepted by the physical window for either loss lies in the phase band used for R641's all-word count exclusion. The depth-38 matched comparison controls the two specified witnesses. The archived all-word C39 rank cap is below this defect.",
+      "resolution": "Include the separately reproduced R642 lower envelope D >= P39 - 4096*eta^7 + min((y-Y20)^2,2^-26)/32. At the upper certified budget it implies |y-Y20| < eta^2/7 and |y| < eta^2/5. Qualify the side-ending argument to nonempty compatible words, with the short-word floor covering the empty word.",
+      "proof": "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-package-crosscheck/inputs/r642/uniform/PROOF.md",
+      "publication_condition": "Include the uniform proof and certificate with any exact physical-minimum claim, update the packet and parent research maps, and retain the original counterexample and receipts."
+    },
+    "exact_physical_window": {
+      "eta": "2^-30",
+      "budget_b_over_eta_to_4_closed": [
+        "2^-56",
+        "2^-11"
+      ],
+      "minimum_length": 6940592359,
+      "centers_at_minimum": 2107599938,
+      "closed_M": {
+        "C38": [
+          "2^994",
+          "2^1039"
+        ],
+        "C39": [
+          "2^1024",
+          "2^1069"
+        ]
+      },
+      "attainment": "Independent rational bounds using the outward R641 intervals and depth-38 geometry put the near witness in both windows at the lower budget.",
+      "scope": "Physical minima outside this certified dyadic budget interval, fine coverage at the first viable counts, and the global fixed-retention crossing remain open. The phase law retains Y=O(eta^3), tau/eta^2 -> lambda in [0,infinity), and eventual tau >= 20*eta^3. The eventual physical bounds use their own localization and construction for fixed sufficiently large M."
+    },
+    "evidence": {
+      "retained_inputs": "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-package-crosscheck/inputs",
+      "original_receipts": [
+        "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-package-crosscheck/inputs/r641/receipt",
+        "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-package-crosscheck/inputs/r642/repair/receipt",
+        "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-package-crosscheck/inputs/r642/uniform/receipt"
+      ],
+      "replay_records": "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-package-crosscheck/runs",
+      "r641_guard_exit": 0,
+      "r642_packet_exit": 0,
+      "packet_subruns_matched_byte_for_byte": 7,
+      "counterexample_expected_and_observed_exit": 3,
+      "r642_uniform_certificate_exit": 0,
+      "independent_crosscheck_exit": 0,
+      "archive_packet_members_matched_byte_for_byte": 242,
+      "archive_sha256": "505afe8f813f6584632a9fe086e705e4d8164aa2aced27f68bb1ec2ad2249125",
+      "archive_path_recorded_in": "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-package-crosscheck/runs/crosscheck/invocation.json",
+      "book_verification": "Hosted CI and Pages only."
+    }
+  },
+  "log_ref": "/home/heca/.sshx/6b2107706a8f839c1d9e04c0/attempt-1/worker.stdout.log"
+}

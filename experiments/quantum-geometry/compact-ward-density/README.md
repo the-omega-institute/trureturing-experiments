@@ -893,3 +893,15 @@ The [phase-resolved hold horizon replay](phase-hold-horizon.md) determines the s
 [Local curvature interaction](ward-curvature-coupling.md) derives this stress from an electric and magnetic Weyl coupling at linear order. It gives an exactly silent exterior control for compact Ricci couplings and checks a restriction on interpreting the pulse as a canonical scalar.
 
 [Free radial scalar collision](radial-scalar-ward-packet.md) generates the compact Ward coefficient with finite-energy matter fields and a local dynamical frame. It gives a signed two-pulse exterior tide with a zero interval between the pulses.
+
+[Compensated scalar rotation](compensated-scalar-rotation.md) moves branch dependence to a causal finite-energy pointer. Including its stress gives a common scalar kinetic tensor and an independently calibrated Ward readout.
+
+[Coherent scalar pointer write](coherent-scalar-pointer-write.md) starts from a common quantum state, computes the smeared sine response, and gives the optimal joint guessing rate when the same pointer must retain that response.
+
+[Retarded scalar donor and pointer](retarded-scalar-donor-pointer.md) propagates both fields, certifies a cubic correction to the single-pass signal, and computes the energy exchanged with the prescribed switch.
+
+[A dynamical scalar switch in flat FLRW](dynamical-switch-flrw.md) includes the switch in the matter equations and recomputes the fourth-order pointer and seventh-order expansion-rate response with exact rational coefficients.
+
+[Kinetic-energy labels and Ramsey coherence](stress-labelled-ramsey.md) checks when parity-even stress labels preserve the quantum phase information in a sign-controlled pointer.
+
+[Two retarded couplings with a common three-cell input](two-source-couplings.md) compares conserved-source laws at fixed scale and gives a finite-radius tidal calibration.

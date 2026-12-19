@@ -1,0 +1,1042 @@
+{
+  "schema_version": 2,
+  "arithmetic": "Python standard library, rational and multiquadratic arithmetic",
+  "sources": {
+    "landed_choi_model": {
+      "repository": "https://github.com/the-omega-institute/trureturing",
+      "commit": "81bb20ab84c94d8e65c469f0ed50b587105288c8",
+      "path": "D5/S3/Quantum/QuantumChannels/CyclicPauli/CyclicChoiModel.lean",
+      "git_blob": "dfcd40472a783feb955943fb0a4e817d3a964f20"
+    },
+    "landed_negative_floor_proof": {
+      "repository": "https://github.com/the-omega-institute/trureturing-experiments",
+      "commit": "7007d4b13ff916915eeec6df4e16c6b1b74d9a71",
+      "path": "experiments/ch39-omega-research/replay/ch39-cyclic-qutrit-amplification/negative-ray.md",
+      "git_blob": "9a98383aa5f8b6a13bb2addc61bde36123fd9d54"
+    },
+    "qutrit_formalization": "https://github.com/the-omega-institute/trureturing/issues/43916",
+    "signed_qubit_formalization": "https://github.com/the-omega-institute/trureturing/issues/43911"
+  },
+  "symbolic_checks": {
+    "ambient_characteristic": "x^8*(x-1)^3*(x+1)^3*(x^2-3)",
+    "compressed_resolvent_chart": [
+      "a",
+      "z*b",
+      "i*z*c",
+      "0"
+    ],
+    "formal_conjugation": "z -> z^-1, i -> -i",
+    "clearing_divisor": "x*(x^2-1)*(x^2-3)",
+    "resolvent_entry_differences": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "direct_resolvent_determinant_difference": 0,
+    "cleared_characteristic_difference": 0,
+    "phase_derivative_difference": 0,
+    "F_at_one_difference": 0,
+    "threshold_derivative_difference": 0,
+    "worst_phase_floor_certificate_difference": 0,
+    "worst_phase_floor_lower_bound": "(55/2+30*sqrt(2))*d + (7/2)*w^2"
+  },
+  "exact_matrix_cases": {
+    "interior negative endpoint": {
+      "kernel_ray": [
+        "1/3*sqrt(3)",
+        "1/2*sqrt(2)*i",
+        "-1/6*sqrt(2)*sqrt(3)",
+        "0"
+      ],
+      "tau_sigma_rho": [
+        "2/3",
+        "1/9",
+        "-1/9"
+      ],
+      "characteristic_coefficients_descending": [
+        "1",
+        "0",
+        "-37/12",
+        "11/27",
+        "617/216",
+        "-34/81",
+        "-157/162",
+        "1/9",
+        "7/72",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "F_at_one": "-40/27",
+      "F_prime_at_one": "368/27",
+      "multiplicity_at_one": 1,
+      "score_open_interval": [
+        "107/100",
+        "27/25"
+      ],
+      "P_at_bracket": [
+        "-112470074129757068154619/81000000000000000000000000",
+        "76923291968496/59604644775390625"
+      ],
+      "P_at_17_over_16": "-60253336208047/22799473113563136",
+      "sharp_pairing_sign_at_u_4_over_17": -1,
+      "sharp_pairing_open_interval_at_u_4_over_17": [
+        "-7/6800",
+        "-3/6800"
+      ]
+    },
+    "interior midpoint": {
+      "kernel_ray": [
+        "1/3*sqrt(3)",
+        "1/2+1/2*i",
+        "-1/6*sqrt(3)+1/6*sqrt(3)*i",
+        "0"
+      ],
+      "tau_sigma_rho": [
+        "2/3",
+        "1/9",
+        "0"
+      ],
+      "characteristic_coefficients_descending": [
+        "1",
+        "0",
+        "-109/36",
+        "10/27",
+        "451/162",
+        "-3/8",
+        "-613/648",
+        "7/72",
+        "7/72",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "F_at_one": "-32/27",
+      "F_prime_at_one": "134/9",
+      "multiplicity_at_one": 1,
+      "score_open_interval": [
+        "53/50",
+        "531/500"
+      ],
+      "P_at_bracket": [
+        "-67519038373722071/823974609375000000000",
+        "75108498508428572383265223261/244140625000000000000000000000000"
+      ],
+      "P_at_17_over_16": "3127664591003/7599824371187712",
+      "sharp_pairing_sign_at_u_4_over_17": 1,
+      "sharp_pairing_open_interval_at_u_4_over_17": [
+        "1/34000",
+        "1/6800"
+      ]
+    },
+    "interior positive endpoint": {
+      "kernel_ray": [
+        "1/3*sqrt(3)",
+        "1/2*sqrt(2)",
+        "1/6*sqrt(2)*sqrt(3)*i",
+        "0"
+      ],
+      "tau_sigma_rho": [
+        "2/3",
+        "1/9",
+        "1/9"
+      ],
+      "characteristic_coefficients_descending": [
+        "1",
+        "0",
+        "-107/36",
+        "1/3",
+        "1757/648",
+        "-107/324",
+        "-299/324",
+        "1/12",
+        "7/72",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "F_at_one": "-8/9",
+      "F_prime_at_one": "436/27",
+      "multiplicity_at_one": 1,
+      "score_open_interval": [
+        "26/25",
+        "21/20"
+      ],
+      "P_at_bracket": [
+        "-2535208189819994/4827976226806640625",
+        "2777265370341/4096000000000000"
+      ],
+      "P_at_17_over_16": "79019323754065/22799473113563136",
+      "sharp_pairing_sign_at_u_4_over_17": 1,
+      "sharp_pairing_open_interval_at_u_4_over_17": [
+        "1/1360",
+        "9/6800"
+      ]
+    },
+    "interior oblique phase": {
+      "kernel_ray": [
+        "1/3*sqrt(3)",
+        "3/10*sqrt(2)+2/5*sqrt(2)*i",
+        "-2/15*sqrt(2)*sqrt(3)+1/10*sqrt(2)*sqrt(3)*i",
+        "0"
+      ],
+      "tau_sigma_rho": [
+        "2/3",
+        "1/9",
+        "-7/225"
+      ],
+      "characteristic_coefficients_descending": [
+        "1",
+        "0",
+        "-913/300",
+        "257/675",
+        "15143/5400",
+        "-3139/8100",
+        "-1543/1620",
+        "91/900",
+        "7/72",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "F_at_one": "-856/675",
+      "F_prime_at_one": "9812/675",
+      "multiplicity_at_one": 1,
+      "score_open_interval": [
+        "133/125",
+        "533/500"
+      ],
+      "P_at_bracket": [
+        "-176942145781921295866384/1178705133497714996337890625",
+        "1837606024737944598720715865447/6591796875000000000000000000000000"
+      ],
+      "P_at_17_over_16": "-252879465542167/569986827839078400",
+      "sharp_pairing_sign_at_u_4_over_17": -1,
+      "sharp_pairing_open_interval_at_u_4_over_17": [
+        "-7/34000",
+        "-3/34000"
+      ]
+    },
+    "oblique phase with common phase and all triplet entries nonzero": {
+      "kernel_ray": [
+        "1/5*sqrt(3)-4/15*sqrt(3)*i",
+        "7/18*sqrt(2)-2/27*sqrt(2)*sqrt(3)*i",
+        "-2/9*sqrt(2)+1/54*sqrt(2)*sqrt(3)*i",
+        "-2/9*sqrt(2)-4/27*sqrt(2)*sqrt(3)*i"
+      ],
+      "tau_sigma_rho": [
+        "2/3",
+        "1/9",
+        "-7/225"
+      ],
+      "characteristic_coefficients_descending": [
+        "1",
+        "0",
+        "-913/300",
+        "257/675",
+        "15143/5400",
+        "-3139/8100",
+        "-1543/1620",
+        "91/900",
+        "7/72",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "F_at_one": "-856/675",
+      "F_prime_at_one": "9812/675",
+      "multiplicity_at_one": 1,
+      "score_open_interval": [
+        "133/125",
+        "533/500"
+      ],
+      "P_at_bracket": [
+        "-176942145781921295866384/1178705133497714996337890625",
+        "1837606024737944598720715865447/6591796875000000000000000000000000"
+      ]
+    },
+    "axial negative endpoint on plateau": {
+      "kernel_ray": [
+        "1",
+        "i",
+        "0",
+        "0"
+      ],
+      "tau_sigma_rho": [
+        "1/2",
+        "1/4",
+        "-1/4"
+      ],
+      "characteristic_coefficients_descending": [
+        "1",
+        "0",
+        "-3",
+        "3/4",
+        "5/2",
+        "-3/4",
+        "-3/4",
+        "3/16",
+        "1/16",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "F_at_one": "3",
+      "F_prime_at_one": "28",
+      "multiplicity_at_one": 1,
+      "score": "1"
+    },
+    "axial positive endpoint on plateau": {
+      "kernel_ray": [
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "tau_sigma_rho": [
+        "1/2",
+        "1/4",
+        "1/4"
+      ],
+      "characteristic_coefficients_descending": [
+        "1",
+        "0",
+        "-11/4",
+        "1/2",
+        "9/4",
+        "-1/2",
+        "-11/16",
+        "1/8",
+        "1/16",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "F_at_one": "4",
+      "F_prime_at_one": "33",
+      "multiplicity_at_one": 1,
+      "score": "1"
+    },
+    "axial negative endpoint above one": {
+      "kernel_ray": [
+        "3",
+        "4*i",
+        "0",
+        "0"
+      ],
+      "tau_sigma_rho": [
+        "16/25",
+        "256/625",
+        "-144/625"
+      ],
+      "characteristic_coefficients_descending": [
+        "1",
+        "0",
+        "-1987/625",
+        "1329/2500",
+        "19094151/6250000",
+        "-3936477/6250000",
+        "-6689899/6250000",
+        "47589/250000",
+        "64/625",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "F_at_one": "-288/625",
+      "F_prime_at_one": "219093/15625",
+      "multiplicity_at_one": 1,
+      "score_open_interval": [
+        "36/35",
+        "575/559"
+      ],
+      "P_at_bracket": [
+        "-3135936669021504/2112012817535400390625",
+        "1060626701999571819852960000/930982879777536811989009705170881"
+      ]
+    },
+    "axial positive endpoint on plateau at the same latitude": {
+      "kernel_ray": [
+        "3",
+        "4",
+        "0",
+        "0"
+      ],
+      "tau_sigma_rho": [
+        "16/25",
+        "256/625",
+        "144/625"
+      ],
+      "characteristic_coefficients_descending": [
+        "1",
+        "0",
+        "-1843/625",
+        "22857/62500",
+        "691167/250000",
+        "-2726301/6250000",
+        "-6128299/6250000",
+        "33189/250000",
+        "64/625",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "F_at_one": "11232/15625",
+      "F_prime_at_one": "299157/15625",
+      "multiplicity_at_one": 1,
+      "score": "1"
+    },
+    "circular triplet with singlet": {
+      "kernel_ray": [
+        "sqrt(2)",
+        "1",
+        "i",
+        "0"
+      ],
+      "tau_sigma_rho": [
+        "1/2",
+        "0",
+        "0"
+      ],
+      "characteristic_coefficients_descending": [
+        "1",
+        "0",
+        "-45/16",
+        "5/8",
+        "35/16",
+        "-17/32",
+        "-41/64",
+        "7/64",
+        "1/16",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "F_at_one": "15/4",
+      "F_prime_at_one": "129/4",
+      "multiplicity_at_one": 1,
+      "score": "1"
+    },
+    "same circular invariants after phase shift": {
+      "kernel_ray": [
+        "sqrt(2)",
+        "i",
+        "-1",
+        "0"
+      ],
+      "tau_sigma_rho": [
+        "1/2",
+        "0",
+        "0"
+      ],
+      "characteristic_coefficients_descending": [
+        "1",
+        "0",
+        "-45/16",
+        "5/8",
+        "35/16",
+        "-17/32",
+        "-41/64",
+        "7/64",
+        "1/16",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "F_at_one": "15/4",
+      "F_prime_at_one": "129/4",
+      "multiplicity_at_one": 1,
+      "score": "1"
+    },
+    "pure singlet": {
+      "kernel_ray": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "tau_sigma_rho": [
+        "0",
+        "0",
+        "0"
+      ],
+      "characteristic_coefficients_descending": [
+        "1",
+        "0",
+        "-3",
+        "1/4",
+        "39/16",
+        "3/16",
+        "-11/16",
+        "-3/16",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "F_at_one": "0",
+      "F_prime_at_one": "45",
+      "multiplicity_at_one": 3,
+      "score": "1"
+    },
+    "pure axial triplet": {
+      "kernel_ray": [
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      "tau_sigma_rho": [
+        "1",
+        "1",
+        "0"
+      ],
+      "characteristic_coefficients_descending": [
+        "1",
+        "0",
+        "-4",
+        "-3/4",
+        "75/16",
+        "15/16",
+        "-31/16",
+        "-3/16",
+        "1/4",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "F_at_one": "-18",
+      "F_prime_at_one": "-39",
+      "multiplicity_at_one": 1,
+      "score": "1/4+1/4*sqrt(33)"
+    },
+    "pure circular triplet": {
+      "kernel_ray": [
+        "0",
+        "1",
+        "-i",
+        "0"
+      ],
+      "tau_sigma_rho": [
+        "1",
+        "0",
+        "0"
+      ],
+      "characteristic_coefficients_descending": [
+        "1",
+        "0",
+        "-15/4",
+        "-1",
+        "31/8",
+        "5/4",
+        "-5/4",
+        "-1/4",
+        "1/8",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "F_at_one": "-24",
+      "F_prime_at_one": "-40",
+      "multiplicity_at_one": 1,
+      "score": "1+1/2*sqrt(2)"
+    },
+    "double eigenvalue at threshold": {
+      "kernel_ray": [
+        "sqrt(3)",
+        "sqrt(5)*i",
+        "0",
+        "0"
+      ],
+      "tau_sigma_rho": [
+        "5/8",
+        "25/64",
+        "-15/64"
+      ],
+      "characteristic_coefficients_descending": [
+        "1",
+        "0",
+        "-101/32",
+        "9/16",
+        "12249/4096",
+        "-1341/2048",
+        "-4231/4096",
+        "99/512",
+        "25/256",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "F_at_one": "0",
+      "F_prime_at_one": "1005/64",
+      "multiplicity_at_one": 2,
+      "score": "1"
+    },
+    "Gaussian-integer witness kernel": {
+      "kernel_ray": [
+        "1",
+        "2*i",
+        "0",
+        "0"
+      ],
+      "tau_sigma_rho": [
+        "4/5",
+        "16/25",
+        "-4/25"
+      ],
+      "characteristic_coefficients_descending": [
+        "1",
+        "0",
+        "-87/25",
+        "9/100",
+        "37831/10000",
+        "-1677/10000",
+        "-14859/10000",
+        "201/2000",
+        "4/25",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "F_at_one": "-168/25",
+      "F_prime_at_one": "-823/125",
+      "multiplicity_at_one": 1,
+      "score_open_interval": [
+        "33/25",
+        "4/3"
+      ],
+      "P_at_bracket": [
+        "-5016393156132864/59604644775390625",
+        "27726016/332150625"
+      ]
+    }
+  },
+  "exact_rank_three_singlet_limit": {
+    "kernel": [
+      "1",
+      "0",
+      "0",
+      "0"
+    ],
+    "triplet_minor": "epsilon",
+    "score_at_nonzero_epsilon": "(2-epsilon^2/2)/(2+epsilon^2)",
+    "limiting_score": "1"
+  },
+  "physical_choi_checks": {
+    "orientations": [
+      false,
+      true
+    ],
+    "slope_transport_entry_differences": [
+      0,
+      0
+    ],
+    "entries_checked_per_orientation": 256,
+    "gaussian_integer_witness": {
+      "kernel_ray": [
+        "1",
+        "2*i",
+        "0",
+        "0"
+      ],
+      "sector_matrix": [
+        [
+          "4",
+          "2*i",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "rank": 3,
+      "frob_sq_before_normalization": "22",
+      "score_numerator": "28",
+      "score": "14/11",
+      "pairings_by_orientation": [
+        {
+          "1/5": "-1/880"
+        },
+        {
+          "1/5": "-1/880"
+        }
+      ]
+    },
+    "R449_phase_separator_witness": {
+      "kernel_ray": [
+        "1/3*sqrt(3)",
+        "1/2*sqrt(2)*i",
+        "-1/6*sqrt(2)*sqrt(3)",
+        "0"
+      ],
+      "sector_matrix": [
+        [
+          "-2/3*sqrt(2)*sqrt(3)*i",
+          "1",
+          "-1/3*sqrt(3)*i",
+          "0"
+        ],
+        [
+          "-39/140",
+          "-1/7*sqrt(2)*sqrt(3)*i",
+          "3/20*sqrt(2)",
+          "0"
+        ],
+        [
+          "3/40*sqrt(3)*i",
+          "-1/5*sqrt(2)",
+          "-1/8*sqrt(2)*sqrt(3)*i",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "-1/8*sqrt(2)*sqrt(3)*i"
+        ]
+      ],
+      "rank": 3,
+      "frob_sq_before_normalization": "355107/78400",
+      "score_numerator": "2291123/470400",
+      "score": "2291123/2130642",
+      "pairings_by_orientation": [
+        {
+          "4/17": "-218527/289767312"
+        },
+        {
+          "4/17": "-218527/289767312"
+        }
+      ]
+    },
+    "canonical_rank_three_attainer": {
+      "kernel_ray": [
+        "0",
+        "1",
+        "-i",
+        "0"
+      ],
+      "sector_matrix": [
+        [
+          "1+sqrt(2)",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1-1/2*sqrt(2)",
+          "-i+1/2*sqrt(2)*i",
+          "0"
+        ],
+        [
+          "0",
+          "i-1/2*sqrt(2)*i",
+          "1-1/2*sqrt(2)",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "-1+sqrt(2)"
+        ]
+      ],
+      "rank": 3,
+      "frob_sq_before_normalization": "12-4*sqrt(2)",
+      "score_numerator": "8+2*sqrt(2)",
+      "score": "1+1/2*sqrt(2)",
+      "pairings_by_orientation": [
+        {
+          "0": "1/16",
+          "1/8": "1/32-1/64*sqrt(2)",
+          "1/2-1/4*sqrt(2)": "0",
+          "1/4": "-1/32*sqrt(2)"
+        },
+        {
+          "0": "1/16",
+          "1/8": "1/32-1/64*sqrt(2)",
+          "1/2-1/4*sqrt(2)": "0",
+          "1/4": "-1/32*sqrt(2)"
+        }
+      ]
+    },
+    "canonical_slope": "1+1/2*sqrt(2)",
+    "canonical_cutoff_magnitude": "1/2-1/4*sqrt(2)"
+  },
+  "axial_phase_crossing": {
+    "triplet_mass": "4/5",
+    "squared_triplet_bilinear_overlap": "16/25",
+    "coupling": "-4/21",
+    "score_threshold": "21/16",
+    "zero_relative_phase": "-4037/67200",
+    "zero_cos_double_angle": "-4037/10752",
+    "zero_tan_squared": "14789/6715",
+    "exact_matrix_controls": [
+      {
+        "half_angle_tangent": "0",
+        "relative_phase": "4/25",
+        "F_at_threshold": "30598441/16384000",
+        "minimized_pairing_sign": 1
+      },
+      {
+        "half_angle_tangent": "53/100",
+        "relative_phase": "-242598076/4101762025",
+        "F_at_threshold": "21204981360121/2688130760704000",
+        "minimized_pairing_sign": 1
+      },
+      {
+        "half_angle_tangent": "27/50",
+        "relative_phase": "-16614236/260661025",
+        "F_at_threshold": "-5312207261519/170826809344000",
+        "minimized_pairing_sign": -1
+      },
+      {
+        "half_angle_tangent": "1",
+        "relative_phase": "-4/25",
+        "F_at_threshold": "-2778667/3276800",
+        "minimized_pairing_sign": -1
+      }
+    ],
+    "imaginary_endpoint_rank_three_witness": {
+      "kernel_ray": [
+        "1",
+        "2*i",
+        "0",
+        "0"
+      ],
+      "sector_matrix": [
+        [
+          "16",
+          "8*i",
+          "0",
+          "0"
+        ],
+        [
+          "-4*i",
+          "2",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "3",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "3"
+        ]
+      ],
+      "rank": 3,
+      "frob_sq_before_normalization": "358",
+      "score_numerator": "472",
+      "score": "236/179",
+      "pairings_by_orientation": [
+        {
+          "4/21": "-17/60144"
+        },
+        {
+          "4/21": "-17/60144"
+        }
+      ]
+    }
+  },
+  "axial_phase_sensitivity": {
+    "endpoint_fences": {
+      "real": {
+        "scores": [
+          "6399/5000",
+          "12799/10000"
+        ],
+        "F_values": [
+          "-1643909123414501/390625000000000000",
+          "12652176806270999/12500000000000000000"
+        ]
+      },
+      "imaginary": {
+        "scores": [
+          "13271/10000",
+          "1659/1250"
+        ],
+        "F_values": [
+          "-48474588860057649/12500000000000000000",
+          "204408114856/95367431640625"
+        ]
+      }
+    },
+    "all_pair_response_interval": [
+      "81913125/11758208858",
+      "17061333750/2400778381393"
+    ],
+    "above_zero_response_interval": [
+      "2100/299573",
+      "31995000/4533022817"
+    ],
+    "below_zero_response_interval": [
+      "8295000/1187001083",
+      "2100/299573"
+    ],
+    "derivative_at_zero": "2100/299573"
+  },
+  "nonaxial_rank_three_attainment": {
+    "triplet_mass": "9/14",
+    "squared_triplet_bilinear_overlap": "729/4900",
+    "phases": {
+      "q_star": {
+        "relative_phase": "429/4900",
+        "F_at_one_plus_y_ascending": [
+          "0",
+          "4527/245",
+          "650838/8575",
+          "16586/175",
+          "328/7",
+          "8"
+        ],
+        "top_eigenvalue_multiplicity": 2,
+        "exact_rank_three_infimum_attained_for_u_positive": true
+      },
+      "q_one": {
+        "relative_phase": "27/196",
+        "F_at_one_plus_y_ascending": [
+          "1107/8575",
+          "163242/8575",
+          "3750/49",
+          "116348/1225",
+          "328/7",
+          "8"
+        ],
+        "top_eigenvalue_multiplicity": 1,
+        "exact_rank_three_infimum_attained_for_u_positive": false
+      }
+    },
+    "sharp_pairing_each_for_u_positive": "(1-4*u)/16",
+    "nonnegative_iff_for_u_positive": "u <= 1/4",
+    "q_star_rank_three_witness": {
+      "kernel_ray": [
+        "5",
+        "4/5*sqrt(46)+2/5*i*sqrt(41)",
+        "2/5*i*sqrt(46)-1/5*sqrt(41)",
+        "0"
+      ],
+      "sector_matrix": [
+        [
+          "4377+6*i*sqrt(46)*sqrt(41)",
+          "-400*sqrt(46)+170*i*sqrt(41)",
+          "200*i*sqrt(46)+85*sqrt(41)",
+          "0"
+        ],
+        [
+          "72*sqrt(46)-54*i*sqrt(41)",
+          "311+8*i*sqrt(46)*sqrt(41)",
+          "1112*i+4*sqrt(46)*sqrt(41)",
+          "0"
+        ],
+        [
+          "-36*i*sqrt(46)-27*sqrt(41)",
+          "-448*i+4*sqrt(46)*sqrt(41)",
+          "1141-2*i*sqrt(46)*sqrt(41)",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "975"
+        ]
+      ],
+      "rank": 3,
+      "frob_sq_before_normalization": "34329750",
+      "score_numerator": "34329750",
+      "score": "1",
+      "pairings_by_orientation": [
+        {
+          "3/20": "1/40",
+          "1/4": "0"
+        },
+        {
+          "3/20": "1/40",
+          "1/4": "0"
+        }
+      ]
+    },
+    "q_one_rank_two_minimizing_line": [
+      [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "-1/2*i"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "1/2*i",
+        "-1",
+        "0"
+      ]
+    ],
+    "q_one_rank_three_limit": {
+      "matrix": "K + epsilon*(E00 - 5*E01/6)",
+      "minor_023": "epsilon",
+      "score_after_normalization": "(5/2 + 83*epsilon^2/72)/(5/2 + 61*epsilon^2/36)"
+    }
+  }
+}

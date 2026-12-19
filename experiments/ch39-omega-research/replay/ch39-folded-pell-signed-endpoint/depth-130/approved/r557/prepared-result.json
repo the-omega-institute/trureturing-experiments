@@ -1,0 +1,216 @@
+{
+  "conclusion": {
+    "artifacts": {
+      "hash_manifest": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/SHA256SUMS",
+        "sha256": "69f844c1380c1eff55e76cc6d8b40880a052a359bc1af63244aa85614d472e9c"
+      },
+      "inherited_hash_manifest": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/inputs/r556-depth129/SHA256SUMS",
+        "sha256": "3568a5dcecdb63057e601479d31670e4d7c6af4591dd4eb84a44293d6392ed2e"
+      },
+      "inherited_original_exit": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/inputs/r556-depth129/captures/depth129.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "inherited_original_stdout": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/inputs/r556-depth129/captures/depth129.stdout",
+        "sha256": "bdb0cfd6428b984d212bc97c9195f25eb268cf8b00727f29beca91f959320eff"
+      },
+      "integer_division_replay": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/verify_signed130_fast.py",
+        "sha256": "95b2d84bbb06a105c556e01846df55e867208e319801116d4f3aeffe8f06f480"
+      },
+      "partition_verifier": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/verify_partition.py",
+        "sha256": "6ad364438fa3aa4e977e22ef7a3e9c4a2db8d60d9f92d0a78a921af36dafc465"
+      },
+      "proof": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/PROOF.md",
+        "sha256": "9f67c856e31cd2b23af9c38136b9ed92d2c62222658a5b13e85723db7ef52fb2"
+      },
+      "ratio_verifier": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/verify_ratio130.py",
+        "sha256": "5a11f19e235b836bb2e98782754a79f070fe9595782d6ffafdc5eb97d098429c"
+      },
+      "reproduction_script": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/verify_captures.sh",
+        "sha256": "bf2888f508ec20abeb6f04550cc840cf2a9cce55d0abf011f349ed6fa53d178e"
+      },
+      "signed_verifier": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/verify_signed130.py",
+        "sha256": "8683c97bef1b19ce0a258cd877eb7e87a7b85b16e942f91923a11db492b2933e"
+      }
+    },
+    "captures": {
+      "ratio130": {
+        "exit_code": 0,
+        "paths": {
+          "exit": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/ratio130.exit",
+          "stderr": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/ratio130.stderr",
+          "stdout": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/ratio130.stdout"
+        },
+        "sha256": {
+          "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "358c968f1e3288e3a2840f70366c64f742bfe11ad8798dd96aafc9243a91fc03"
+        }
+      },
+      "signed130": {
+        "exit_code": 0,
+        "paths": {
+          "exit": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/signed130.exit",
+          "stderr": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/signed130.stderr",
+          "stdout": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/signed130.stdout"
+        },
+        "sha256": {
+          "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "081f51df1f375783596225bbbb83fa99371b237a04614259d6c78298030426e4"
+        }
+      },
+      "signed130-79": {
+        "exit_code": 0,
+        "paths": {
+          "exit": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/signed130-79.exit",
+          "stderr": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/signed130-79.stderr",
+          "stdout": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/signed130-79.stdout"
+        },
+        "sha256": {
+          "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "dac61d7b4bdade702a6d5a3ccc64b5afca45b99e92af555eb311b21821c8a12b"
+        }
+      },
+      "signed130-fast": {
+        "exit_code": 0,
+        "paths": {
+          "exit": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/signed130-fast.exit",
+          "stderr": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/signed130-fast.stderr",
+          "stdout": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/signed130-fast.stdout"
+        },
+        "sha256": {
+          "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+          "stderr": "ba402c916749e889496887bcc8344c0dd4fcb12f77aca1ea3b5e60e84501f2c9",
+          "stdout": "081f51df1f375783596225bbbb83fa99371b237a04614259d6c78298030426e4"
+        }
+      },
+      "verification": {
+        "exit": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/verification.exit",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "exit_code": 0,
+        "stderr": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/verification.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/depth130-native-endpoint/captures/verification.stdout",
+          "sha256": "b8408c886821672cca673a5ef16c4c19f56fba77328f3e7286f2a67a4d1ef1df"
+        }
+      }
+    },
+    "claim": "At the archived full accepted fixed-strength depth-tail crossing tau, every accepted native root-0 word of exactly 130 chronological rows has squared Bell score strictly below 196/25.",
+    "exact_division_variant_matches_original_signed_stdout": true,
+    "native_depth": 130,
+    "ratio_test": {
+      "center_count_bounds": {
+        "44_center_interval": [
+          "291117810174351288854831323547132355418",
+          "371267037022754835205224357080702067094"
+        ],
+        "at_least_45_gap_below": "70539308166639143908171060381774526388",
+        "at_least_45_upper": "270272746529987790511520188122827095164",
+        "at_most_43_gap_above": "57960078027791023449767160568983503898",
+        "at_most_43_lower": "398772132724417957869458409136662620534"
+      },
+      "classes": {
+        "above": 28188,
+        "below": 54810,
+        "overlap": 1566
+      },
+      "closed_window_numerators": [
+        "340812054696626934419691248504601621552",
+        "340812054696626934419691248567679116636"
+      ],
+      "cover_joins": "30354162715586911158383668218",
+      "denominator": "340282366920938463463374607431768211456",
+      "depth129_control_matches_archive": true,
+      "grouped_and_direct_per_suffix_agree": true,
+      "joins": {
+        "above": "14807020246133477947975139328",
+        "below": "12241030858486671812878396410",
+        "overlap": "3306111610966761397530132480"
+      },
+      "overlap_total_centers": [
+        44
+      ],
+      "physical_ending": "231",
+      "physical_terminal_tag": 4,
+      "prefix_rows": 56,
+      "prefix_tag_counts": {
+        "0": "24019198012642646",
+        "14": "348898420625126873409067548",
+        "15": "672537544353994032",
+        "4": "174449210312563436704533829",
+        "5": "672537544353994088",
+        "6": "672537544353994088",
+        "7": "24019198012642645",
+        "8": "24019198012642645"
+      },
+      "suffix_pairs": 58,
+      "tag_actions_checked": 1856
+    },
+    "scope": {
+      "inherited_premises": [
+        "inclusive weak-hit localization to the closed window and 58 suffix pairs",
+        "fixed-strength all-tags closure",
+        "matched weighted transfer"
+      ],
+      "model": "All 64 native J.5 addresses with chronological pinching, trace-normalized squaring, one fixed retention per word, and fixed sheet-blind ZZ+ZX+XZ-XX readout",
+      "seed": "qq^T/10 with q=(2,1,1,-2)",
+      "strength_bracket_eta": [
+        "1871010966621635361442339354994812366283408444686970436993084599703193/10000000000000000000000000000000000000000000000000000000000000000000000",
+        "5846909270692610504507310484358788644635651390210188571132182599287273251789/31250000000000000000000000000000000000000000000000000000000000000000000000000"
+      ]
+    },
+    "signed_overlap_cut": {
+      "archived_negative_upper_pairs": 29,
+      "deepest_leaf_rows": 126,
+      "largest_archived_negative_upper": "-135800973864183049592/10^105",
+      "largest_signed_upper": "-156181323209435744/10^160",
+      "matched_profile": {
+        "derivation": "Exchange rows 1 and 2 in the R552 depth-127 comparison guide",
+        "ending": "1131322311322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322311321321321231231",
+        "finite_guide_rows": 617,
+        "loop_tag": 1,
+        "matched_inlet_bracket": [
+          "53471536958063681982488260201455130102980369479980333058643475426155451373339615285610090615654952120654309226421790528081003587/2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "53471536958063682089431334117582494174899963799017957336523808705153741768506899416919283757501466823183683599578209471918996413/2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "period": "31",
+        "root_entry": "1",
+        "terminal_tag": 4,
+        "transfer_cost_upper": "1/10^170"
+      },
+      "number_of_overlapping_joins_removed_by_archive": "1653055805483380698765066240",
+      "remaining_joins_upper": 0,
+      "smallest_inlet_gap_lower": "2119267614338091501042834587513736108085300684118877155731312506788816199703926330629985225454716014528484949299923666008469343847061616854081266525879996598/10^160",
+      "smallest_pivot_lower": "812898482373/10^12",
+      "tree_dispositions": {
+        "inlet": 9,
+        "signed": 216,
+        "split": 98
+      },
+      "tree_leaf_volume_before_ratio_test": "15177081357793455579191834109",
+      "tree_nodes": 323
+    },
+    "status": "exact_strict_endpoint_certificate",
+    "strict_excess_excluded": true,
+    "threshold": "196/25",
+    "ties_excluded": true,
+    "verdict": "propose"
+  },
+  "log_ref": "/tmp/ch39-8453-evidence/sshx-r557-formal-and-experiments.ij1ZpYrb/native-run-root/6b1fc8a2a21b2a33ada94503/attempt-1/worker.stdout.log"
+}

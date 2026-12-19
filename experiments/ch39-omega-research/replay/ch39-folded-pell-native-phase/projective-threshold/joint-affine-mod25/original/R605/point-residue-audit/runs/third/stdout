@@ -1,0 +1,1628 @@
+{
+  "verified_input_files": 54,
+  "native_frames": 576,
+  "native_edges": 36864,
+  "mod5": [
+    {
+      "residue": 0,
+      "states_seen": 1,
+      "shortest_zero_side": [
+        1
+      ],
+      "all_sides_nonzero": false,
+      "full_projective_states": 2,
+      "full_raw_states": 2,
+      "projective_zero_side_edges": 4,
+      "raw_zero_side_edges": 4,
+      "first_all_nonunit_state_word": [
+        1
+      ],
+      "addressable_matching_zero": [
+        2
+      ],
+      "raw_and_frame_subset_states": 24,
+      "raw_and_frame_subset_edges": 72,
+      "matching_zero_edges": 18
+    },
+    {
+      "residue": 1,
+      "states_seen": 1,
+      "shortest_zero_side": [
+        1
+      ],
+      "all_sides_nonzero": false,
+      "full_projective_states": 4,
+      "full_raw_states": 4,
+      "projective_zero_side_edges": 4,
+      "raw_zero_side_edges": 4,
+      "first_all_nonunit_state_word": [
+        3
+      ],
+      "addressable_matching_zero": [
+        2
+      ],
+      "raw_and_frame_subset_states": 43,
+      "raw_and_frame_subset_edges": 129,
+      "matching_zero_edges": 15
+    },
+    {
+      "residue": 2,
+      "states_seen": 4,
+      "shortest_zero_side": [
+        3,
+        1
+      ],
+      "all_sides_nonzero": false,
+      "full_projective_states": 5,
+      "full_raw_states": 9,
+      "projective_zero_side_edges": 2,
+      "raw_zero_side_edges": 6,
+      "first_all_nonunit_state_word": null,
+      "addressable_matching_zero": [
+        3,
+        1
+      ],
+      "raw_and_frame_subset_states": 57,
+      "raw_and_frame_subset_edges": 171,
+      "matching_zero_edges": 7
+    },
+    {
+      "residue": 3,
+      "states_seen": 3,
+      "shortest_zero_side": null,
+      "all_sides_nonzero": true,
+      "full_projective_states": 3,
+      "full_raw_states": 5,
+      "projective_zero_side_edges": 0,
+      "raw_zero_side_edges": 0,
+      "first_all_nonunit_state_word": null,
+      "addressable_matching_zero": null,
+      "raw_and_frame_subset_states": 35,
+      "raw_and_frame_subset_edges": 105,
+      "matching_zero_edges": 0
+    },
+    {
+      "residue": 4,
+      "states_seen": 3,
+      "shortest_zero_side": [
+        1,
+        1
+      ],
+      "all_sides_nonzero": false,
+      "full_projective_states": 5,
+      "full_raw_states": 9,
+      "projective_zero_side_edges": 4,
+      "raw_zero_side_edges": 8,
+      "first_all_nonunit_state_word": null,
+      "addressable_matching_zero": [
+        1,
+        1
+      ],
+      "raw_and_frame_subset_states": 61,
+      "raw_and_frame_subset_edges": 183,
+      "matching_zero_edges": 8
+    }
+  ],
+  "mod25": [
+    {
+      "residue": 0,
+      "states_seen": 1,
+      "shortest_zero_side": [
+        1
+      ],
+      "all_sides_nonzero": false,
+      "full_projective_states": 3,
+      "full_raw_states": 3,
+      "projective_zero_side_edges": 6,
+      "raw_zero_side_edges": 6,
+      "first_all_nonunit_state_word": [
+        1
+      ],
+      "addressable_matching_zero": [
+        2
+      ],
+      "raw_and_frame_subset_states": 24,
+      "raw_and_frame_subset_edges": 72,
+      "matching_zero_edges": 18
+    },
+    {
+      "residue": 1,
+      "states_seen": 1,
+      "shortest_zero_side": [
+        1
+      ],
+      "all_sides_nonzero": false,
+      "full_projective_states": 13,
+      "full_raw_states": 21,
+      "projective_zero_side_edges": 6,
+      "raw_zero_side_edges": 6,
+      "first_all_nonunit_state_word": [
+        3
+      ],
+      "addressable_matching_zero": [
+        2
+      ],
+      "raw_and_frame_subset_states": 169,
+      "raw_and_frame_subset_edges": 507,
+      "matching_zero_edges": 15
+    },
+    {
+      "residue": 2,
+      "states_seen": 285,
+      "shortest_zero_side": null,
+      "all_sides_nonzero": true,
+      "full_projective_states": 285,
+      "full_raw_states": 760,
+      "projective_zero_side_edges": 0,
+      "raw_zero_side_edges": 0,
+      "first_all_nonunit_state_word": null,
+      "addressable_matching_zero": null,
+      "raw_and_frame_subset_states": 6954,
+      "raw_and_frame_subset_edges": 20862,
+      "matching_zero_edges": 0
+    },
+    {
+      "residue": 3,
+      "states_seen": 20,
+      "shortest_zero_side": null,
+      "all_sides_nonzero": true,
+      "full_projective_states": 20,
+      "full_raw_states": 41,
+      "projective_zero_side_edges": 0,
+      "raw_zero_side_edges": 0,
+      "first_all_nonunit_state_word": null,
+      "addressable_matching_zero": null,
+      "raw_and_frame_subset_states": 120,
+      "raw_and_frame_subset_edges": 360,
+      "matching_zero_edges": 0
+    },
+    {
+      "residue": 4,
+      "states_seen": 10,
+      "shortest_zero_side": [
+        3,
+        1
+      ],
+      "all_sides_nonzero": false,
+      "full_projective_states": 193,
+      "full_raw_states": 557,
+      "projective_zero_side_edges": 12,
+      "raw_zero_side_edges": 28,
+      "first_all_nonunit_state_word": null,
+      "addressable_matching_zero": [
+        3,
+        1
+      ],
+      "raw_and_frame_subset_states": 4304,
+      "raw_and_frame_subset_edges": 12912,
+      "matching_zero_edges": 14
+    },
+    {
+      "residue": 5,
+      "states_seen": 3,
+      "shortest_zero_side": [
+        1,
+        1
+      ],
+      "all_sides_nonzero": false,
+      "full_projective_states": 4,
+      "full_raw_states": 4,
+      "projective_zero_side_edges": 6,
+      "raw_zero_side_edges": 6,
+      "first_all_nonunit_state_word": [
+        1
+      ],
+      "addressable_matching_zero": [
+        1,
+        1
+      ],
+      "raw_and_frame_subset_states": 24,
+      "raw_and_frame_subset_edges": 72,
+      "matching_zero_edges": 17
+    },
+    {
+      "residue": 6,
+      "states_seen": 8,
+      "shortest_zero_side": [
+        3,
+        1
+      ],
+      "all_sides_nonzero": false,
+      "full_projective_states": 21,
+      "full_raw_states": 37,
+      "projective_zero_side_edges": 4,
+      "raw_zero_side_edges": 4,
+      "first_all_nonunit_state_word": [
+        3
+      ],
+      "addressable_matching_zero": [
+        3,
+        1
+      ],
+      "raw_and_frame_subset_states": 313,
+      "raw_and_frame_subset_edges": 939,
+      "matching_zero_edges": 14
+    },
+    {
+      "residue": 7,
+      "states_seen": 285,
+      "shortest_zero_side": null,
+      "all_sides_nonzero": true,
+      "full_projective_states": 285,
+      "full_raw_states": 764,
+      "projective_zero_side_edges": 0,
+      "raw_zero_side_edges": 0,
+      "first_all_nonunit_state_word": null,
+      "addressable_matching_zero": null,
+      "raw_and_frame_subset_states": 8394,
+      "raw_and_frame_subset_edges": 25182,
+      "matching_zero_edges": 0
+    },
+    {
+      "residue": 8,
+      "states_seen": 20,
+      "shortest_zero_side": null,
+      "all_sides_nonzero": true,
+      "full_projective_states": 20,
+      "full_raw_states": 41,
+      "projective_zero_side_edges": 0,
+      "raw_zero_side_edges": 0,
+      "first_all_nonunit_state_word": null,
+      "addressable_matching_zero": null,
+      "raw_and_frame_subset_states": 120,
+      "raw_and_frame_subset_edges": 360,
+      "matching_zero_edges": 0
+    },
+    {
+      "residue": 9,
+      "states_seen": 313,
+      "shortest_zero_side": null,
+      "all_sides_nonzero": true,
+      "full_projective_states": 313,
+      "full_raw_states": 955,
+      "projective_zero_side_edges": 0,
+      "raw_zero_side_edges": 0,
+      "first_all_nonunit_state_word": null,
+      "addressable_matching_zero": null,
+      "raw_and_frame_subset_states": 8932,
+      "raw_and_frame_subset_edges": 26796,
+      "matching_zero_edges": 0
+    },
+    {
+      "residue": 10,
+      "states_seen": 3,
+      "shortest_zero_side": [
+        1,
+        1
+      ],
+      "all_sides_nonzero": false,
+      "full_projective_states": 4,
+      "full_raw_states": 4,
+      "projective_zero_side_edges": 6,
+      "raw_zero_side_edges": 6,
+      "first_all_nonunit_state_word": [
+        1
+      ],
+      "addressable_matching_zero": [
+        1,
+        1
+      ],
+      "raw_and_frame_subset_states": 24,
+      "raw_and_frame_subset_edges": 72,
+      "matching_zero_edges": 17
+    },
+    {
+      "residue": 11,
+      "states_seen": 8,
+      "shortest_zero_side": [
+        3,
+        1
+      ],
+      "all_sides_nonzero": false,
+      "full_projective_states": 21,
+      "full_raw_states": 37,
+      "projective_zero_side_edges": 4,
+      "raw_zero_side_edges": 4,
+      "first_all_nonunit_state_word": [
+        3
+      ],
+      "addressable_matching_zero": [
+        3,
+        1
+      ],
+      "raw_and_frame_subset_states": 313,
+      "raw_and_frame_subset_edges": 939,
+      "matching_zero_edges": 14
+    },
+    {
+      "residue": 12,
+      "states_seen": 221,
+      "shortest_zero_side": null,
+      "all_sides_nonzero": true,
+      "full_projective_states": 221,
+      "full_raw_states": 792,
+      "projective_zero_side_edges": 0,
+      "raw_zero_side_edges": 0,
+      "first_all_nonunit_state_word": null,
+      "addressable_matching_zero": null,
+      "raw_and_frame_subset_states": 8298,
+      "raw_and_frame_subset_edges": 24894,
+      "matching_zero_edges": 0
+    },
+    {
+      "residue": 13,
+      "states_seen": 14,
+      "shortest_zero_side": null,
+      "all_sides_nonzero": true,
+      "full_projective_states": 14,
+      "full_raw_states": 25,
+      "projective_zero_side_edges": 0,
+      "raw_zero_side_edges": 0,
+      "first_all_nonunit_state_word": null,
+      "addressable_matching_zero": null,
+      "raw_and_frame_subset_states": 98,
+      "raw_and_frame_subset_edges": 294,
+      "matching_zero_edges": 0
+    },
+    {
+      "residue": 14,
+      "states_seen": 313,
+      "shortest_zero_side": null,
+      "all_sides_nonzero": true,
+      "full_projective_states": 313,
+      "full_raw_states": 1061,
+      "projective_zero_side_edges": 0,
+      "raw_zero_side_edges": 0,
+      "first_all_nonunit_state_word": null,
+      "addressable_matching_zero": null,
+      "raw_and_frame_subset_states": 9344,
+      "raw_and_frame_subset_edges": 28032,
+      "matching_zero_edges": 0
+    },
+    {
+      "residue": 15,
+      "states_seen": 3,
+      "shortest_zero_side": [
+        1,
+        1
+      ],
+      "all_sides_nonzero": false,
+      "full_projective_states": 4,
+      "full_raw_states": 4,
+      "projective_zero_side_edges": 6,
+      "raw_zero_side_edges": 6,
+      "first_all_nonunit_state_word": [
+        1
+      ],
+      "addressable_matching_zero": [
+        1,
+        1
+      ],
+      "raw_and_frame_subset_states": 24,
+      "raw_and_frame_subset_edges": 72,
+      "matching_zero_edges": 17
+    },
+    {
+      "residue": 16,
+      "states_seen": 8,
+      "shortest_zero_side": [
+        3,
+        1
+      ],
+      "all_sides_nonzero": false,
+      "full_projective_states": 21,
+      "full_raw_states": 37,
+      "projective_zero_side_edges": 4,
+      "raw_zero_side_edges": 4,
+      "first_all_nonunit_state_word": [
+        3
+      ],
+      "addressable_matching_zero": [
+        3,
+        1
+      ],
+      "raw_and_frame_subset_states": 313,
+      "raw_and_frame_subset_edges": 939,
+      "matching_zero_edges": 14
+    },
+    {
+      "residue": 17,
+      "states_seen": 285,
+      "shortest_zero_side": null,
+      "all_sides_nonzero": true,
+      "full_projective_states": 285,
+      "full_raw_states": 792,
+      "projective_zero_side_edges": 0,
+      "raw_zero_side_edges": 0,
+      "first_all_nonunit_state_word": null,
+      "addressable_matching_zero": null,
+      "raw_and_frame_subset_states": 8202,
+      "raw_and_frame_subset_edges": 24606,
+      "matching_zero_edges": 0
+    },
+    {
+      "residue": 18,
+      "states_seen": 20,
+      "shortest_zero_side": null,
+      "all_sides_nonzero": true,
+      "full_projective_states": 20,
+      "full_raw_states": 41,
+      "projective_zero_side_edges": 0,
+      "raw_zero_side_edges": 0,
+      "first_all_nonunit_state_word": null,
+      "addressable_matching_zero": null,
+      "raw_and_frame_subset_states": 120,
+      "raw_and_frame_subset_edges": 360,
+      "matching_zero_edges": 0
+    },
+    {
+      "residue": 19,
+      "states_seen": 313,
+      "shortest_zero_side": null,
+      "all_sides_nonzero": true,
+      "full_projective_states": 313,
+      "full_raw_states": 1093,
+      "projective_zero_side_edges": 0,
+      "raw_zero_side_edges": 0,
+      "first_all_nonunit_state_word": null,
+      "addressable_matching_zero": null,
+      "raw_and_frame_subset_states": 8960,
+      "raw_and_frame_subset_edges": 26880,
+      "matching_zero_edges": 0
+    },
+    {
+      "residue": 20,
+      "states_seen": 3,
+      "shortest_zero_side": [
+        1,
+        1
+      ],
+      "all_sides_nonzero": false,
+      "full_projective_states": 4,
+      "full_raw_states": 4,
+      "projective_zero_side_edges": 6,
+      "raw_zero_side_edges": 6,
+      "first_all_nonunit_state_word": [
+        1
+      ],
+      "addressable_matching_zero": [
+        1,
+        1
+      ],
+      "raw_and_frame_subset_states": 24,
+      "raw_and_frame_subset_edges": 72,
+      "matching_zero_edges": 17
+    },
+    {
+      "residue": 21,
+      "states_seen": 8,
+      "shortest_zero_side": [
+        3,
+        1
+      ],
+      "all_sides_nonzero": false,
+      "full_projective_states": 21,
+      "full_raw_states": 37,
+      "projective_zero_side_edges": 4,
+      "raw_zero_side_edges": 4,
+      "first_all_nonunit_state_word": [
+        3
+      ],
+      "addressable_matching_zero": [
+        3,
+        1
+      ],
+      "raw_and_frame_subset_states": 313,
+      "raw_and_frame_subset_edges": 939,
+      "matching_zero_edges": 14
+    },
+    {
+      "residue": 22,
+      "states_seen": 7,
+      "shortest_zero_side": [
+        3,
+        1
+      ],
+      "all_sides_nonzero": false,
+      "full_projective_states": 189,
+      "full_raw_states": 376,
+      "projective_zero_side_edges": 16,
+      "raw_zero_side_edges": 28,
+      "first_all_nonunit_state_word": null,
+      "addressable_matching_zero": [
+        3,
+        1
+      ],
+      "raw_and_frame_subset_states": 3786,
+      "raw_and_frame_subset_edges": 11358,
+      "matching_zero_edges": 18
+    },
+    {
+      "residue": 23,
+      "states_seen": 20,
+      "shortest_zero_side": null,
+      "all_sides_nonzero": true,
+      "full_projective_states": 20,
+      "full_raw_states": 41,
+      "projective_zero_side_edges": 0,
+      "raw_zero_side_edges": 0,
+      "first_all_nonunit_state_word": null,
+      "addressable_matching_zero": null,
+      "raw_and_frame_subset_states": 120,
+      "raw_and_frame_subset_edges": 360,
+      "matching_zero_edges": 0
+    },
+    {
+      "residue": 24,
+      "states_seen": 313,
+      "shortest_zero_side": null,
+      "all_sides_nonzero": true,
+      "full_projective_states": 313,
+      "full_raw_states": 965,
+      "projective_zero_side_edges": 0,
+      "raw_zero_side_edges": 0,
+      "first_all_nonunit_state_word": null,
+      "addressable_matching_zero": null,
+      "raw_and_frame_subset_states": 7232,
+      "raw_and_frame_subset_edges": 21696,
+      "matching_zero_edges": 0
+    }
+  ],
+  "joint_affine": [
+    {
+      "base": 2,
+      "jet_states": 285,
+      "edges": 855,
+      "projections": {
+        "2": 285,
+        "7": 285,
+        "12": 221,
+        "17": 285,
+        "22": 189
+      },
+      "shortest_zero_side": {
+        "22": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "base": 4,
+      "jet_states": 313,
+      "edges": 939,
+      "projections": {
+        "4": 193,
+        "9": 313,
+        "14": 313,
+        "19": 313,
+        "24": 313
+      },
+      "shortest_zero_side": {
+        "4": [
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "lean_tables": {
+    "mod5_point_3": {
+      "states": [
+        {
+          "state": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "targets": [
+            4,
+            4,
+            0
+          ],
+          "side_readouts": [
+            3,
+            3
+          ]
+        },
+        {
+          "state": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "targets": [
+            1,
+            1,
+            1
+          ],
+          "side_readouts": [
+            2,
+            2
+          ]
+        },
+        {
+          "state": [
+            4,
+            1,
+            2,
+            0,
+            0
+          ],
+          "targets": [
+            4,
+            4,
+            3
+          ],
+          "side_readouts": [
+            3,
+            3
+          ]
+        },
+        {
+          "state": [
+            4,
+            4,
+            0,
+            0,
+            0
+          ],
+          "targets": [
+            4,
+            4,
+            0
+          ],
+          "side_readouts": [
+            3,
+            3
+          ]
+        },
+        {
+          "state": [
+            4,
+            4,
+            0,
+            4,
+            4
+          ],
+          "targets": [
+            1,
+            1,
+            1
+          ],
+          "side_readouts": [
+            2,
+            2
+          ]
+        }
+      ],
+      "edges": 15,
+      "side_comparisons": 10
+    },
+    "mod25_point_12": {
+      "projective_states": 221,
+      "edges": 663,
+      "side_comparisons": 442,
+      "representative_side_readouts": [
+        1,
+        2,
+        3,
+        7,
+        8,
+        12,
+        13,
+        14,
+        15,
+        17,
+        22,
+        23
+      ]
+    }
+  },
+  "frame_subset_states": 24,
+  "shortest_row_collisions": [
+    {
+      "modulus": 5,
+      "point": 0,
+      "row_word": "1",
+      "block_states": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "comparison": 0,
+      "matching_addresses_zero_based": null
+    },
+    {
+      "modulus": 5,
+      "point": 1,
+      "row_word": "1",
+      "block_states": [
+        [
+          4,
+          4,
+          0,
+          1,
+          1
+        ]
+      ],
+      "comparison": 0,
+      "matching_addresses_zero_based": null
+    },
+    {
+      "modulus": 5,
+      "point": 2,
+      "row_word": "31",
+      "block_states": [
+        [
+          3,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          4,
+          0,
+          1,
+          1
+        ]
+      ],
+      "comparison": 0,
+      "matching_addresses_zero_based": [
+        8,
+        8
+      ]
+    },
+    {
+      "modulus": 5,
+      "point": 4,
+      "row_word": "11",
+      "block_states": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          4,
+          4
+        ]
+      ],
+      "comparison": 0,
+      "matching_addresses_zero_based": [
+        0,
+        10
+      ]
+    },
+    {
+      "modulus": 25,
+      "point": 0,
+      "row_word": "1",
+      "block_states": [
+        [
+          20,
+          5,
+          10,
+          0,
+          0
+        ]
+      ],
+      "comparison": 0,
+      "matching_addresses_zero_based": null
+    },
+    {
+      "modulus": 25,
+      "point": 1,
+      "row_word": "1",
+      "block_states": [
+        [
+          4,
+          4,
+          0,
+          16,
+          1
+        ]
+      ],
+      "comparison": 0,
+      "matching_addresses_zero_based": null
+    },
+    {
+      "modulus": 25,
+      "point": 4,
+      "row_word": "31",
+      "block_states": [
+        [
+          18,
+          23,
+          10,
+          0,
+          0
+        ],
+        [
+          16,
+          11,
+          10,
+          9,
+          14
+        ]
+      ],
+      "comparison": 0,
+      "matching_addresses_zero_based": [
+        8,
+        8
+      ]
+    },
+    {
+      "modulus": 25,
+      "point": 5,
+      "row_word": "11",
+      "block_states": [
+        [
+          5,
+          15,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "comparison": 0,
+      "matching_addresses_zero_based": [
+        0,
+        10
+      ]
+    },
+    {
+      "modulus": 25,
+      "point": 6,
+      "row_word": "31",
+      "block_states": [
+        [
+          0,
+          15,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "comparison": 0,
+      "matching_addresses_zero_based": [
+        8,
+        8
+      ]
+    },
+    {
+      "modulus": 25,
+      "point": 10,
+      "row_word": "11",
+      "block_states": [
+        [
+          15,
+          0,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "comparison": 0,
+      "matching_addresses_zero_based": [
+        0,
+        10
+      ]
+    },
+    {
+      "modulus": 25,
+      "point": 11,
+      "row_word": "31",
+      "block_states": [
+        [
+          20,
+          10,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "comparison": 0,
+      "matching_addresses_zero_based": [
+        8,
+        8
+      ]
+    },
+    {
+      "modulus": 25,
+      "point": 15,
+      "row_word": "11",
+      "block_states": [
+        [
+          0,
+          10,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "comparison": 0,
+      "matching_addresses_zero_based": [
+        0,
+        10
+      ]
+    },
+    {
+      "modulus": 25,
+      "point": 16,
+      "row_word": "31",
+      "block_states": [
+        [
+          15,
+          5,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "comparison": 0,
+      "matching_addresses_zero_based": [
+        8,
+        8
+      ]
+    },
+    {
+      "modulus": 25,
+      "point": 20,
+      "row_word": "11",
+      "block_states": [
+        [
+          10,
+          20,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "comparison": 0,
+      "matching_addresses_zero_based": [
+        0,
+        10
+      ]
+    },
+    {
+      "modulus": 25,
+      "point": 21,
+      "row_word": "31",
+      "block_states": [
+        [
+          10,
+          0,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "comparison": 0,
+      "matching_addresses_zero_based": [
+        8,
+        8
+      ]
+    },
+    {
+      "modulus": 25,
+      "point": 22,
+      "row_word": "31",
+      "block_states": [
+        [
+          23,
+          18,
+          10,
+          0,
+          0
+        ],
+        [
+          14,
+          9,
+          5,
+          11,
+          16
+        ]
+      ],
+      "comparison": 0,
+      "matching_addresses_zero_based": [
+        8,
+        8
+      ]
+    }
+  ],
+  "shortest_addressed_collisions": [
+    {
+      "modulus": 5,
+      "point": 0,
+      "row_word": "2",
+      "addresses_zero_based": [
+        2
+      ],
+      "terminal_reader_sign": 1,
+      "block_states": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "comparison": 0,
+      "laboratory_comparison": 0,
+      "laboratory_trace": 0
+    },
+    {
+      "modulus": 5,
+      "point": 1,
+      "row_word": "2",
+      "addresses_zero_based": [
+        2
+      ],
+      "terminal_reader_sign": 1,
+      "block_states": [
+        [
+          4,
+          4,
+          0,
+          1,
+          1
+        ]
+      ],
+      "comparison": 0,
+      "laboratory_comparison": 0,
+      "laboratory_trace": 0
+    },
+    {
+      "modulus": 5,
+      "point": 2,
+      "row_word": "31",
+      "addresses_zero_based": [
+        8,
+        8
+      ],
+      "terminal_reader_sign": 1,
+      "block_states": [
+        [
+          3,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          4,
+          0,
+          1,
+          1
+        ]
+      ],
+      "comparison": 0,
+      "laboratory_comparison": 0,
+      "laboratory_trace": 0
+    },
+    {
+      "modulus": 5,
+      "point": 4,
+      "row_word": "11",
+      "addresses_zero_based": [
+        0,
+        10
+      ],
+      "terminal_reader_sign": 1,
+      "block_states": [
+        [
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          4,
+          4
+        ]
+      ],
+      "comparison": 0,
+      "laboratory_comparison": 0,
+      "laboratory_trace": 0
+    },
+    {
+      "modulus": 25,
+      "point": 0,
+      "row_word": "2",
+      "addresses_zero_based": [
+        2
+      ],
+      "terminal_reader_sign": 1,
+      "block_states": [
+        [
+          20,
+          5,
+          10,
+          0,
+          0
+        ]
+      ],
+      "comparison": 0,
+      "laboratory_comparison": 0,
+      "laboratory_trace": 0
+    },
+    {
+      "modulus": 25,
+      "point": 1,
+      "row_word": "2",
+      "addresses_zero_based": [
+        2
+      ],
+      "terminal_reader_sign": 1,
+      "block_states": [
+        [
+          4,
+          4,
+          0,
+          1,
+          16
+        ]
+      ],
+      "comparison": 0,
+      "laboratory_comparison": 0,
+      "laboratory_trace": 0
+    },
+    {
+      "modulus": 25,
+      "point": 4,
+      "row_word": "31",
+      "addresses_zero_based": [
+        8,
+        8
+      ],
+      "terminal_reader_sign": 1,
+      "block_states": [
+        [
+          18,
+          23,
+          10,
+          0,
+          0
+        ],
+        [
+          16,
+          11,
+          10,
+          9,
+          14
+        ]
+      ],
+      "comparison": 0,
+      "laboratory_comparison": 0,
+      "laboratory_trace": 0
+    },
+    {
+      "modulus": 25,
+      "point": 5,
+      "row_word": "11",
+      "addresses_zero_based": [
+        0,
+        10
+      ],
+      "terminal_reader_sign": 1,
+      "block_states": [
+        [
+          5,
+          15,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "comparison": 0,
+      "laboratory_comparison": 0,
+      "laboratory_trace": 0
+    },
+    {
+      "modulus": 25,
+      "point": 6,
+      "row_word": "31",
+      "addresses_zero_based": [
+        8,
+        8
+      ],
+      "terminal_reader_sign": 1,
+      "block_states": [
+        [
+          0,
+          15,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "comparison": 0,
+      "laboratory_comparison": 0,
+      "laboratory_trace": 0
+    },
+    {
+      "modulus": 25,
+      "point": 10,
+      "row_word": "11",
+      "addresses_zero_based": [
+        0,
+        10
+      ],
+      "terminal_reader_sign": 1,
+      "block_states": [
+        [
+          15,
+          0,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "comparison": 0,
+      "laboratory_comparison": 0,
+      "laboratory_trace": 0
+    },
+    {
+      "modulus": 25,
+      "point": 11,
+      "row_word": "31",
+      "addresses_zero_based": [
+        8,
+        8
+      ],
+      "terminal_reader_sign": 1,
+      "block_states": [
+        [
+          20,
+          10,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "comparison": 0,
+      "laboratory_comparison": 0,
+      "laboratory_trace": 0
+    },
+    {
+      "modulus": 25,
+      "point": 15,
+      "row_word": "11",
+      "addresses_zero_based": [
+        0,
+        10
+      ],
+      "terminal_reader_sign": 1,
+      "block_states": [
+        [
+          0,
+          10,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "comparison": 0,
+      "laboratory_comparison": 0,
+      "laboratory_trace": 0
+    },
+    {
+      "modulus": 25,
+      "point": 16,
+      "row_word": "31",
+      "addresses_zero_based": [
+        8,
+        8
+      ],
+      "terminal_reader_sign": 1,
+      "block_states": [
+        [
+          15,
+          5,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "comparison": 0,
+      "laboratory_comparison": 0,
+      "laboratory_trace": 0
+    },
+    {
+      "modulus": 25,
+      "point": 20,
+      "row_word": "11",
+      "addresses_zero_based": [
+        0,
+        10
+      ],
+      "terminal_reader_sign": 1,
+      "block_states": [
+        [
+          10,
+          20,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "comparison": 0,
+      "laboratory_comparison": 0,
+      "laboratory_trace": 0
+    },
+    {
+      "modulus": 25,
+      "point": 21,
+      "row_word": "31",
+      "addresses_zero_based": [
+        8,
+        8
+      ],
+      "terminal_reader_sign": 1,
+      "block_states": [
+        [
+          10,
+          0,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "comparison": 0,
+      "laboratory_comparison": 0,
+      "laboratory_trace": 0
+    },
+    {
+      "modulus": 25,
+      "point": 22,
+      "row_word": "31",
+      "addresses_zero_based": [
+        8,
+        8
+      ],
+      "terminal_reader_sign": 1,
+      "block_states": [
+        [
+          23,
+          18,
+          10,
+          0,
+          0
+        ],
+        [
+          14,
+          9,
+          5,
+          11,
+          16
+        ]
+      ],
+      "comparison": 0,
+      "laboratory_comparison": 0,
+      "laboratory_trace": 0
+    }
+  ],
+  "prior_witnesses": [
+    {
+      "modulus": 25,
+      "point": 22,
+      "row_word": "31",
+      "addresses_zero_based": [
+        8,
+        8
+      ],
+      "terminal_reader_sign": 1,
+      "block_states": [
+        [
+          23,
+          18,
+          10,
+          0,
+          0
+        ],
+        [
+          14,
+          9,
+          5,
+          11,
+          16
+        ]
+      ],
+      "comparison": 0,
+      "laboratory_comparison": 0,
+      "laboratory_trace": 0
+    },
+    {
+      "modulus": 25,
+      "point": 12,
+      "row_word": "31",
+      "addresses_zero_based": [
+        11,
+        16
+      ],
+      "terminal_reader_sign": 1,
+      "block_states": [
+        [
+          3,
+          23,
+          10,
+          0,
+          0
+        ],
+        [
+          14,
+          9,
+          5,
+          21,
+          1
+        ]
+      ],
+      "comparison": 10,
+      "laboratory_comparison": 20,
+      "laboratory_trace": 20
+    },
+    {
+      "modulus": 5,
+      "point": 2,
+      "row_word": "31",
+      "addresses_zero_based": [
+        11,
+        16
+      ],
+      "terminal_reader_sign": 1,
+      "block_states": [
+        [
+          3,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          4,
+          0,
+          1,
+          1
+        ]
+      ],
+      "comparison": 0,
+      "laboratory_comparison": 0,
+      "laboratory_trace": 0
+    }
+  ]
+}

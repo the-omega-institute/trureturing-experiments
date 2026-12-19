@@ -1,0 +1,278 @@
+{
+  "executables": [
+    "projection/verify.py",
+    "untouched/verify.py",
+    "projection/model.py",
+    "r117/check.py",
+    "r116/enclosure.py",
+    "r114/certify.py",
+    "r113/frontier.py",
+    "r112/projected.py",
+    "r111/replay.py"
+  ],
+  "files": {
+    "projection/certificate.json.gz": {
+      "bytes": 27864,
+      "sha256": "65fbcbd867097c304d9c48266a61b54a6ef873cd7a86ad443d5f8aab5539efda"
+    },
+    "projection/model.py": {
+      "bytes": 3591,
+      "sha256": "a4ccd2728ddb629af492d50265e47d13851ba8c4bc99cdd91696a78fb04f6233"
+    },
+    "projection/proof.md": {
+      "bytes": 8492,
+      "sha256": "de9ff7a60364ace3c5a00761ddae3cebd842c8652f03137899015614479334c5"
+    },
+    "projection/remaining.jsonl.gz": {
+      "bytes": 487041,
+      "sha256": "a2f550a35b37fbedfdc7ca4ae316dd0cb322ba28fa99c8158f2eb3c883345fd8"
+    },
+    "projection/verified.json": {
+      "bytes": 6864,
+      "sha256": "3fce79078ae197e9e16a51cbb925915c0b11612ebcdee1e5167ad3487febe00f"
+    },
+    "projection/verify.py": {
+      "bytes": 12997,
+      "sha256": "856ac374830b8fe7232be910ad4c00a1826cf54bbda768200f5aa76bbd510e93"
+    },
+    "r110/tangent/support.py": {
+      "bytes": 11419,
+      "sha256": "9573e17b1e10352dc2ee71729a76f9fb7e808cfbc2b1f79ed6047f9980f57617"
+    },
+    "r110/weights/root-last/remaining.json": {
+      "bytes": 200274,
+      "sha256": "af632c30aa16d7c84a3e17fd31dd6dc2fdc200bc997635278edbd310e1e549b6"
+    },
+    "r111/replay.py": {
+      "bytes": 6732,
+      "sha256": "30f448a3879418fff108a724319bf7da71a1166fb15bff3521d00c7f5d633e2b"
+    },
+    "r112/projected.py": {
+      "bytes": 8901,
+      "sha256": "cd75b86e4dda15883deadb0bafcfdd44c2bb34baf5c1d85d86deda956057baf5"
+    },
+    "r113/final.remaining.json": {
+      "bytes": 280067,
+      "sha256": "a62d6d362573b23c6a08265dc246e333a85eb5038aa0dcc1458fafc1fec5036e"
+    },
+    "r113/forward.remaining.json": {
+      "bytes": 807121,
+      "sha256": "aa283a36b450f9d7be28c877447c6f84e04163bf3abecc20431b6593bdc46494"
+    },
+    "r113/forward.rows.json.gz": {
+      "bytes": 565319,
+      "sha256": "f0d3d7bcee7cede0b013ac913354656ea8759a025c446df440939848d47022a9"
+    },
+    "r113/frontier.py": {
+      "bytes": 9728,
+      "sha256": "295a7e6ca2b9726d78250e3ff5dbb3da274218e023eb16a2c11c16b130280714"
+    },
+    "r113/late.json.gz": {
+      "bytes": 49060,
+      "sha256": "5e9309aed4362fdb543373230e5d1c53715c9f4d52ff42f6e0c5ba7ceedc76c4"
+    },
+    "r113/outside.json.gz": {
+      "bytes": 82271,
+      "sha256": "4a7bd086edfffdb346c08de87f733d8694374af93277051bf94ecc913643c4ae"
+    },
+    "r114/certificate.json": {
+      "bytes": 105021,
+      "sha256": "c328096b67e531bb4c560400e2682038b8de8229a58539c78380fdac39115221"
+    },
+    "r114/certify.py": {
+      "bytes": 9764,
+      "sha256": "e4696bdea768b53f273173d6548d78eb66a1a17e0eb15c969e2c8ecc8700c722"
+    },
+    "r114/remaining.json": {
+      "bytes": 269849,
+      "sha256": "d21e753db466c25dd5b5808224bbd36f4e4a7157c9cf35f7e3870922ee2c53c8"
+    },
+    "r115/candidate-0-1283.jsonl.gz": {
+      "bytes": 73444,
+      "sha256": "4ab3ed95e7b7734bad07e9b73ef310017e8016456f63beec90c22a10dd83a5f1"
+    },
+    "r115/remaining.json": {
+      "bytes": 584189,
+      "sha256": "ced9cecea98201f9133734b633678ed6e3a6c44f9b36ba700f70b871d15e06cc"
+    },
+    "r116/certificate.jsonl.gz": {
+      "bytes": 5083657,
+      "sha256": "4882a9af9f7912b460b92357943fbd70c257473577fcce7753b6a053b686dce3"
+    },
+    "r116/directed-verified.json": {
+      "bytes": 6565,
+      "sha256": "c54500e914efed0ff6e8d68c60998fd539e29ccbbf4885d78bd3abc08db23b2f"
+    },
+    "r116/enclosure.py": {
+      "bytes": 3483,
+      "sha256": "574e9a351f582c4100b428ce3059236e22885fdab2d69002f00868bc475dfc78"
+    },
+    "r116/geometry.json.gz": {
+      "bytes": 902834,
+      "sha256": "641db874182143b6d8a9d0ede5bca95f605738da5a4c0c65acaaabfe071179de"
+    },
+    "r117/check.py": {
+      "bytes": 11121,
+      "sha256": "45fdf790ab80ce6daa5b16fe495924b737f5cd02dd34b28814b421fac0a6f05f"
+    },
+    "r117/coverage.json.gz": {
+      "bytes": 825207,
+      "sha256": "1018ca034bd90f8ede29abd2ab8cc106901cf0fca433594b963c9cf0a485dbfd"
+    },
+    "r117/verified.json": {
+      "bytes": 1458,
+      "sha256": "c4cdbe5c5e92642f91fd092c5e2edd3223e3b44a1ca25b39d6658b13238af6ba"
+    },
+    "r117/verify.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "receipts/sshx-ten-joint-limit-and-sharp-frontiers.xFcOTxfJ/joined-terminal-reviews/spectral-19003-R116-hard-residual.result.json": {
+      "bytes": 12971,
+      "sha256": "d3f0c814545e44997a481665df4d2da23153b6a89ae93d204d8145748e20b332"
+    },
+    "receipts/sshx-ten-joint-limit-and-sharp-frontiers.xFcOTxfJ/joined-terminal-reviews/spectral-19003-R116-hard-residual.status.json": {
+      "bytes": 1619,
+      "sha256": "7a60d78584f1659ea6b95fd81f6d2cf59f6f6a929dbde7f54c9d59bb51495354"
+    },
+    "receipts/sshx-ten-phase-closure-and-charge-limit.nOqSv8dd/joined-terminal-reviews/spectral-19003-R115-final-frontier.result.json": {
+      "bytes": 28638,
+      "sha256": "dc88e1ee4a1f6af2f728c7030d60367bf95804801b71ca6a18b0c41b74250b05"
+    },
+    "receipts/sshx-ten-phase-closure-and-charge-limit.nOqSv8dd/joined-terminal-reviews/spectral-19003-R115-final-frontier.status.json": {
+      "bytes": 1612,
+      "sha256": "760180897e4f848fd1720be1f8efbc79a5f4fd68010c707b861666ab6bcfa741"
+    },
+    "untouched/certificate.json.gz": {
+      "bytes": 12767,
+      "sha256": "d8986d45c11c3277c2a5937649c55cfcdb3fa50e4641ad9b21a76c06ba271efb"
+    },
+    "untouched/proof.md": {
+      "bytes": 10248,
+      "sha256": "cceda0dceea961d854a643cae46cd2a564045329fa1ca09b59cdba5f2e8c5ea1"
+    },
+    "untouched/remaining.jsonl.gz": {
+      "bytes": 478397,
+      "sha256": "0d14b786bdcff8822917143211faf628a6b3586180ac004f774caaea3b9405fd"
+    },
+    "untouched/verified.json": {
+      "bytes": 3549,
+      "sha256": "197aa6457c3e9c977a28db3989415262ac1078bd98ffb67764bedefe76ebb31b"
+    },
+    "untouched/verify.py": {
+      "bytes": 11290,
+      "sha256": "35388c1cc81eb44e09f006ce0fb8f14779a26d3bdb271745901eb0a960c261f9"
+    }
+  },
+  "format": 1,
+  "geometry": {
+    "r110_historical_residual": "r110/weights/root-last/remaining.json",
+    "r113_coarse": "r113/outside.json.gz",
+    "r113_late": "r113/late.json.gz",
+    "r113_residual": "r113/final.remaining.json",
+    "r113_root_residual": "r113/forward.remaining.json",
+    "r113_root_rows": "r113/forward.rows.json.gz",
+    "r114_cert": "r114/certificate.json",
+    "r114_residual": "r114/remaining.json",
+    "r115_cert": "r115/candidate-0-1283.jsonl.gz",
+    "r115_residual": "r115/remaining.json",
+    "r116_cert": "r116/certificate.jsonl.gz",
+    "r116_geometry": "r116/geometry.json.gz"
+  },
+  "graph": {
+    "projection/model.py": [
+      "r117/check.py"
+    ],
+    "projection/verify.py": [
+      "projection/certificate.json.gz",
+      "projection/model.py",
+      "r117/coverage.json.gz",
+      "r117/verified.json",
+      "r117/verify.exit",
+      "receipts/sshx-ten-joint-limit-and-sharp-frontiers.xFcOTxfJ/joined-terminal-reviews/spectral-19003-R116-hard-residual.result.json",
+      "receipts/sshx-ten-joint-limit-and-sharp-frontiers.xFcOTxfJ/joined-terminal-reviews/spectral-19003-R116-hard-residual.status.json",
+      "receipts/sshx-ten-phase-closure-and-charge-limit.nOqSv8dd/joined-terminal-reviews/spectral-19003-R115-final-frontier.result.json",
+      "receipts/sshx-ten-phase-closure-and-charge-limit.nOqSv8dd/joined-terminal-reviews/spectral-19003-R115-final-frontier.status.json"
+    ],
+    "r111/replay.py": [
+      "r110/tangent/support.py",
+      "r110/weights/root-last/remaining.json"
+    ],
+    "r112/projected.py": [
+      "r111/replay.py",
+      "r110/weights/root-last/remaining.json"
+    ],
+    "r113/frontier.py": [
+      "r112/projected.py"
+    ],
+    "r114/certify.py": [
+      "r113/frontier.py",
+      "r113/final.remaining.json",
+      "r113/outside.json.gz"
+    ],
+    "r116/enclosure.py": [
+      "r114/certify.py"
+    ],
+    "r117/check.py": [
+      "r116/directed-verified.json",
+      "r116/geometry.json.gz",
+      "r116/certificate.jsonl.gz",
+      "r116/enclosure.py"
+    ],
+    "registered": [
+      "r110/weights/root-last/remaining.json",
+      "r113/outside.json.gz",
+      "r113/late.json.gz",
+      "r113/final.remaining.json",
+      "r113/forward.remaining.json",
+      "r113/forward.rows.json.gz",
+      "r114/certificate.json",
+      "r114/remaining.json",
+      "r115/candidate-0-1283.jsonl.gz",
+      "r115/remaining.json",
+      "r116/certificate.jsonl.gz",
+      "r116/geometry.json.gz"
+    ],
+    "replay": [
+      "registered",
+      "projection/verify.py",
+      "untouched/verify.py"
+    ],
+    "untouched/verify.py": [
+      "untouched/certificate.json.gz",
+      "projection/model.py",
+      "projection/remaining.jsonl.gz",
+      "projection/verified.json",
+      "projection/certificate.json.gz",
+      "r117/coverage.json.gz"
+    ]
+  },
+  "historical_roots": {
+    "/tmp/ch39-8453-evidence": "receipts",
+    "/tmp/ch39-r110-spectral.5Tt43ojN": "r110",
+    "/tmp/ch39-r111-19003.ocO3Qixj": "r111",
+    "/tmp/ch39-r112-19003.1mf5MaTf": "r112",
+    "/tmp/ch39-r113-19003.M6VwYOwt": "r113",
+    "/tmp/ch39-r114-fine.r16uKj3t": "r114",
+    "/tmp/ch39-r115-signed.3ra2g2Hc": "r115",
+    "/tmp/ch39-r116-frontier.RUIAoGDJ": "r116",
+    "/tmp/ch39-r118-projection.XEKqhmIj": "projection",
+    "/tmp/ch39-r119-untouched.N4Rof97W": "untouched",
+    "/tmp/r116-residual-private.DLFw28ve": "r117"
+  },
+  "overlays": {
+    "projection": {
+      "certificate.json.gz": "projection/certificate.json.gz",
+      "model.py": "projection/model.py",
+      "remaining.jsonl.gz": "projection/remaining.jsonl.gz",
+      "verified.json": "projection/verified.json",
+      "verify.py": "projection/verify.py"
+    },
+    "untouched": {
+      "certificate.json.gz": "untouched/certificate.json.gz",
+      "remaining.jsonl.gz": "untouched/remaining.jsonl.gz",
+      "verified.json": "untouched/verified.json",
+      "verify.py": "untouched/verify.py"
+    }
+  }
+}

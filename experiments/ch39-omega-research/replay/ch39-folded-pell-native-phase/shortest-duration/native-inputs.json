@@ -1,0 +1,20 @@
+{
+  "model": {
+    "repository": "the-omega-institute/trureturing",
+    "commit": "33b070763fe518b562f133e8d4abe9b2ea54f734",
+    "path": "D5/S3/Quantum/AURICOmega/SheetBeat/Klein64NineMatrixSquare.lean",
+    "git_blob_sha1": "1036b38aa9d0e29b89bdd8809f5344f7e53e9617",
+    "sha256": "5f36daf71d2d4159c4a7863e8293ce9ccf014599f52e733def01335cb22fc2f7",
+    "bundled_copies": [
+      "originals/r639/pell-shortest-audit/inputs/pinned-model.lean",
+      "originals/r639/pell-shortest-audit/inputs/r638/pell-native-shortest/inputs/pinned.lean",
+      "originals/r636/c39-loss-bounds/workspace/inputs/pinned.lean",
+      "envelope/inputs/r642/inputs/r641/inputs/r640/originals/r639/pell-shortest-audit/inputs/pinned-model.lean"
+    ]
+  },
+  "arithmetic_inputs_sha256": {
+    "originals/r639/pell-shortest-audit/inputs/r638/pell-native-shortest/inputs/r623_audit.py": "d5029bef0a48cbedceca49098a308b3f4fa4a7d1c0025f7baf685cc2b4b7e2d1",
+    "originals/r639/pell-shortest-audit/inputs/r638/pell-native-shortest/inputs/C38-jets/stdout": "2a9ae79a1dd3897e4376adbb8061adb027dc9e32891900493885f0479a9b782d",
+    "originals/r639/pell-shortest-audit/inputs/r638/pell-native-shortest/inputs/C39-jets/stdout": "49cdef2e5ee8c9198158a7542a636fbe6b1faaeeacc6064601bdac64fdb250bb"
+  }
+}

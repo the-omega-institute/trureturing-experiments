@@ -1,0 +1,2198 @@
+{
+  "cap_A": "7/50",
+  "east": [
+    {
+      "id": "r364-low-center",
+      "panels": [
+        [
+          "7/25",
+          "283/1000",
+          "61/200",
+          14,
+          "634d02b4aa4294e44a953d876723db38c2ac44d7f7fa78ad867fb352fbae9d08"
+        ],
+        [
+          "283/1000",
+          "143/500",
+          "303/1000",
+          14,
+          "ed21df18b1b5f31ae80ca0a74d53f8319bda4fcd42176df171f4c1fdfec274fe"
+        ],
+        [
+          "143/500",
+          "289/1000",
+          "301/1000",
+          14,
+          "be966907de13171732171cf1a59d7cc43a921891ce046f89ae552c1b617e5f55"
+        ],
+        [
+          "289/1000",
+          "73/250",
+          "299/1000",
+          14,
+          "260124b56ae640938f717d13c0f761d9f4eb42fbee06df47dee0e1f5a88c5cdf"
+        ],
+        [
+          "73/250",
+          "59/200",
+          "297/1000",
+          14,
+          "1c9cbe85654dfa32e6d8139fb8a4807d0399623bac954e8651763eb2778aff9d"
+        ]
+      ],
+      "phase": {
+        "floors": 420,
+        "ledger_sha256": "007629bba1b3837a84cc11d8c0c7856560a5a2928ecff4bdb2b073a05d47cd6c",
+        "maximum_exact_ceiling": "-3323888854806709683223979151549844431792312467633383824060090877169771026499002848188655592487675110477488253/7549891411977482439373467790016539333389651028936808397129149135769549731158977097432312796405448182431667200000000",
+        "tiles": 36427
+      }
+    },
+    {
+      "id": "r365-east",
+      "panels": [
+        [
+          "59/200",
+          "149/500",
+          "59/200",
+          14,
+          "57c94de4640b306c259b0d473b8682f5dd124ce64776c4c379ec17456f326751"
+        ],
+        [
+          "149/500",
+          "301/1000",
+          "293/1000",
+          14,
+          "983f9e7f0b07ee5b1b48d4940522d8c80bd372d301dbbb08a145a33a1e21163b"
+        ],
+        [
+          "301/1000",
+          "38/125",
+          "291/1000",
+          14,
+          "c3fc10a547eeaea36d4ea140bbf66c2385328239f1946afa9c47ca1259df69e4"
+        ],
+        [
+          "38/125",
+          "61/200",
+          "289/1000",
+          14,
+          "b2107b062b77019bce99756caeb9a2f913bc8f661c413643b2cd5bba7f674c2f"
+        ]
+      ],
+      "phase": {
+        "floors": 228,
+        "ledger_sha256": "a322497d890a054d9b0cce8fc13096c984f1558e4904d98c9f9e27f940b063a3",
+        "maximum_exact_ceiling": "-840606276215729414561122835077628579637492678598485106879421092224304678752231790600896354069010067046037074721715529/1103714823895670274759759206615873156522334028731146904743033656190219053675707226528985959449794664041799993186467840000000",
+        "tiles": 19158
+      }
+    },
+    {
+      "id": "r366-305-3075",
+      "panels": [
+        [
+          "61/200",
+          "123/400",
+          "287/1000",
+          11,
+          "fbcedf05d64567bcc69c390dd0ffeddb7dcba9d9e81fd170fcec3acb2e51fc89"
+        ]
+      ],
+      "phase": {
+        "floors": 47,
+        "ledger_sha256": "9d294b667d2196498693c85032bc6b49f94e1e615f2e3b8b469a5f17b63fbf54",
+        "maximum_exact_ceiling": "-371293026301/107374182400000000",
+        "tiles": 3891
+      }
+    },
+    {
+      "id": "r366-3075-310",
+      "panels": [
+        [
+          "123/400",
+          "31/100",
+          "287/1000",
+          12,
+          "0270ad8ed83188709beff3b7d26314322b6287bade05a5d0ab85911cc068a0c5"
+        ]
+      ],
+      "phase": {
+        "floors": 56,
+        "ledger_sha256": "f572b280a7d31003500870e918fbede872061dc6eea58946cad6aa4b2b9059af",
+        "maximum_exact_ceiling": "-337340669530465611634741156251460139081410521185554215446808590519796652608940997287970989/119786885748310735337351215576009688443884477916451830992516980230695619884369871170240500000000",
+        "tiles": 4648
+      }
+    }
+  ],
+  "low": [
+    {
+      "closed_y": [
+        "0",
+        "11/200"
+      ],
+      "comparison": "all marked spectra by bare scalar comparison",
+      "family": "r358-low",
+      "mark": "161/400"
+    },
+    {
+      "closed_y": [
+        "11/200",
+        "31/500"
+      ],
+      "comparison": "all marked spectra by reciprocal scalar comparison",
+      "family": "r358-low",
+      "mark": "799/2000"
+    },
+    {
+      "closed_y": [
+        "31/500",
+        "33/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "159/400"
+    },
+    {
+      "closed_y": [
+        "33/500",
+        "7/100"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "791/2000"
+    },
+    {
+      "closed_y": [
+        "7/100",
+        "37/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "787/2000"
+    },
+    {
+      "closed_y": [
+        "37/500",
+        "39/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "783/2000"
+    },
+    {
+      "closed_y": [
+        "39/500",
+        "41/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "779/2000"
+    },
+    {
+      "closed_y": [
+        "41/500",
+        "43/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "31/80"
+    },
+    {
+      "closed_y": [
+        "43/500",
+        "9/100"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "771/2000"
+    },
+    {
+      "closed_y": [
+        "9/100",
+        "47/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "767/2000"
+    },
+    {
+      "closed_y": [
+        "47/500",
+        "49/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "763/2000"
+    },
+    {
+      "closed_y": [
+        "49/500",
+        "51/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "759/2000"
+    },
+    {
+      "closed_y": [
+        "51/500",
+        "53/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "151/400"
+    },
+    {
+      "closed_y": [
+        "53/500",
+        "11/100"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "751/2000"
+    },
+    {
+      "closed_y": [
+        "11/100",
+        "57/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "747/2000"
+    },
+    {
+      "closed_y": [
+        "57/500",
+        "59/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "743/2000"
+    },
+    {
+      "closed_y": [
+        "59/500",
+        "61/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "739/2000"
+    },
+    {
+      "closed_y": [
+        "61/500",
+        "63/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "147/400"
+    },
+    {
+      "closed_y": [
+        "63/500",
+        "13/100"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "731/2000"
+    },
+    {
+      "closed_y": [
+        "13/100",
+        "67/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "727/2000"
+    },
+    {
+      "closed_y": [
+        "67/500",
+        "69/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "723/2000"
+    },
+    {
+      "closed_y": [
+        "69/500",
+        "71/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "719/2000"
+    },
+    {
+      "closed_y": [
+        "71/500",
+        "73/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "143/400"
+    },
+    {
+      "closed_y": [
+        "73/500",
+        "3/20"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "711/2000"
+    },
+    {
+      "closed_y": [
+        "3/20",
+        "77/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "89/250"
+    },
+    {
+      "closed_y": [
+        "77/500",
+        "39/250"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "1761/5000"
+    },
+    {
+      "closed_y": [
+        "39/250",
+        "79/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "351/1000"
+    },
+    {
+      "closed_y": [
+        "79/500",
+        "4/25"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "7/20"
+    },
+    {
+      "closed_y": [
+        "4/25",
+        "81/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "3537/10000"
+    },
+    {
+      "closed_y": [
+        "81/500",
+        "41/250"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "87/250"
+    },
+    {
+      "closed_y": [
+        "41/250",
+        "83/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "347/1000"
+    },
+    {
+      "closed_y": [
+        "83/500",
+        "21/125"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "173/500"
+    },
+    {
+      "closed_y": [
+        "21/125",
+        "17/100"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "69/200"
+    },
+    {
+      "closed_y": [
+        "17/100",
+        "43/250"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "43/125"
+    },
+    {
+      "closed_y": [
+        "43/250",
+        "87/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "343/1000"
+    },
+    {
+      "closed_y": [
+        "87/500",
+        "22/125"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "171/500"
+    },
+    {
+      "closed_y": [
+        "22/125",
+        "89/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "341/1000"
+    },
+    {
+      "closed_y": [
+        "89/500",
+        "9/50"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "17/50"
+    },
+    {
+      "closed_y": [
+        "9/50",
+        "91/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "339/1000"
+    },
+    {
+      "closed_y": [
+        "91/500",
+        "23/125"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "169/500"
+    },
+    {
+      "closed_y": [
+        "23/125",
+        "93/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "337/1000"
+    },
+    {
+      "closed_y": [
+        "93/500",
+        "47/250"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "42/125"
+    },
+    {
+      "closed_y": [
+        "47/250",
+        "19/100"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "27/80"
+    },
+    {
+      "closed_y": [
+        "19/100",
+        "24/125"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "683/2000"
+    },
+    {
+      "closed_y": [
+        "24/125",
+        "97/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "691/2000"
+    },
+    {
+      "closed_y": [
+        "97/500",
+        "49/250"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "83/250"
+    },
+    {
+      "closed_y": [
+        "49/250",
+        "99/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "663/2000"
+    },
+    {
+      "closed_y": [
+        "99/500",
+        "1/5"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "661/2000"
+    },
+    {
+      "closed_y": [
+        "1/5",
+        "101/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "659/2000"
+    },
+    {
+      "closed_y": [
+        "101/500",
+        "51/250"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "657/2000"
+    },
+    {
+      "closed_y": [
+        "51/250",
+        "103/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "131/400"
+    },
+    {
+      "closed_y": [
+        "103/500",
+        "26/125"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "653/2000"
+    },
+    {
+      "closed_y": [
+        "26/125",
+        "21/100"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "651/2000"
+    },
+    {
+      "closed_y": [
+        "21/100",
+        "53/250"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "649/2000"
+    },
+    {
+      "closed_y": [
+        "53/250",
+        "107/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "647/2000"
+    },
+    {
+      "closed_y": [
+        "107/500",
+        "27/125"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "129/400"
+    },
+    {
+      "closed_y": [
+        "27/125",
+        "109/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "81/250"
+    },
+    {
+      "closed_y": [
+        "109/500",
+        "11/50"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "323/1000"
+    },
+    {
+      "closed_y": [
+        "11/50",
+        "111/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "649/2000"
+    },
+    {
+      "closed_y": [
+        "111/500",
+        "28/125"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "163/500"
+    },
+    {
+      "closed_y": [
+        "28/125",
+        "113/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "131/400"
+    },
+    {
+      "closed_y": [
+        "113/500",
+        "57/250"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "653/2000"
+    },
+    {
+      "closed_y": [
+        "57/250",
+        "23/100"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "41/125"
+    },
+    {
+      "closed_y": [
+        "23/100",
+        "29/125"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "659/2000"
+    },
+    {
+      "closed_y": [
+        "29/125",
+        "117/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "331/1000"
+    },
+    {
+      "closed_y": [
+        "117/500",
+        "59/250"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "33/100"
+    },
+    {
+      "closed_y": [
+        "59/250",
+        "119/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "663/2000"
+    },
+    {
+      "closed_y": [
+        "119/500",
+        "6/25"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "661/2000"
+    },
+    {
+      "closed_y": [
+        "6/25",
+        "121/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "659/2000"
+    },
+    {
+      "closed_y": [
+        "121/500",
+        "61/250"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "331/1000"
+    },
+    {
+      "closed_y": [
+        "61/250",
+        "1221/5000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "33/100"
+    },
+    {
+      "closed_y": [
+        "1221/5000",
+        "611/2500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "33/100"
+    },
+    {
+      "closed_y": [
+        "611/2500",
+        "1223/5000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "33/100"
+    },
+    {
+      "closed_y": [
+        "1223/5000",
+        "153/625"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "33/100"
+    },
+    {
+      "closed_y": [
+        "153/625",
+        "49/200"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "33/100"
+    },
+    {
+      "closed_y": [
+        "49/200",
+        "613/2500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "33/100"
+    },
+    {
+      "closed_y": [
+        "613/2500",
+        "1227/5000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "33/100"
+    },
+    {
+      "closed_y": [
+        "1227/5000",
+        "307/1250"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "33/100"
+    },
+    {
+      "closed_y": [
+        "307/1250",
+        "1229/5000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "33/100"
+    },
+    {
+      "closed_y": [
+        "1229/5000",
+        "123/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "33/100"
+    },
+    {
+      "closed_y": [
+        "123/500",
+        "1231/5000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "33/100"
+    },
+    {
+      "closed_y": [
+        "1231/5000",
+        "154/625"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "33/100"
+    },
+    {
+      "closed_y": [
+        "154/625",
+        "1233/5000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "33/100"
+    },
+    {
+      "closed_y": [
+        "1233/5000",
+        "617/2500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "33/100"
+    },
+    {
+      "closed_y": [
+        "617/2500",
+        "247/1000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "33/100"
+    },
+    {
+      "closed_y": [
+        "247/1000",
+        "309/1250"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "33/100"
+    },
+    {
+      "closed_y": [
+        "309/1250",
+        "1237/5000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "33/100"
+    },
+    {
+      "closed_y": [
+        "1237/5000",
+        "619/2500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "33/100"
+    },
+    {
+      "closed_y": [
+        "619/2500",
+        "1239/5000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "33/100"
+    },
+    {
+      "closed_y": [
+        "1239/5000",
+        "31/125"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "33/100"
+    },
+    {
+      "closed_y": [
+        "31/125",
+        "1241/5000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "33/100"
+    },
+    {
+      "closed_y": [
+        "1241/5000",
+        "621/2500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "33/100"
+    },
+    {
+      "closed_y": [
+        "621/2500",
+        "1243/5000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "33/100"
+    },
+    {
+      "closed_y": [
+        "1243/5000",
+        "311/1250"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "33/100"
+    },
+    {
+      "closed_y": [
+        "311/1250",
+        "249/1000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "1649/5000"
+    },
+    {
+      "closed_y": [
+        "249/1000",
+        "623/2500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r358-low",
+      "mark": "659/2000"
+    },
+    {
+      "closed_y": [
+        "623/2500",
+        "251/1000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r359-low",
+      "mark": "1637/5000"
+    },
+    {
+      "closed_y": [
+        "251/1000",
+        "63/250"
+      ],
+      "comparison": "closed marked split",
+      "family": "r359-low",
+      "mark": "131/400"
+    },
+    {
+      "closed_y": [
+        "63/250",
+        "253/1000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r359-low",
+      "mark": "131/400"
+    },
+    {
+      "closed_y": [
+        "253/1000",
+        "127/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r359-low",
+      "mark": "327/1000"
+    },
+    {
+      "closed_y": [
+        "127/500",
+        "1017/4000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r359-low",
+      "mark": "3269/10000"
+    },
+    {
+      "closed_y": [
+        "1017/4000",
+        "319/1250"
+      ],
+      "comparison": "closed marked split",
+      "family": "r362-low",
+      "mark": "3259/10000"
+    },
+    {
+      "closed_y": [
+        "319/1250",
+        "5123/20000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r362-low",
+      "mark": "3247/10000"
+    },
+    {
+      "closed_y": [
+        "5123/20000",
+        "5129/20000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r362-low",
+      "mark": "3247/10000"
+    },
+    {
+      "closed_y": [
+        "5129/20000",
+        "5133/20000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r362-low",
+      "mark": "3241/10000"
+    },
+    {
+      "closed_y": [
+        "5133/20000",
+        "5141/20000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r362-low",
+      "mark": "1617/5000"
+    },
+    {
+      "closed_y": [
+        "5141/20000",
+        "5153/20000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r362-low",
+      "mark": "129/400"
+    },
+    {
+      "closed_y": [
+        "5153/20000",
+        "1033/4000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r362-low",
+      "mark": "1607/5000"
+    },
+    {
+      "closed_y": [
+        "1033/4000",
+        "259/1000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r362-low",
+      "mark": "1601/5000"
+    },
+    {
+      "closed_y": [
+        "259/1000",
+        "261/1000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r363-low-joint",
+      "mark": "159/500"
+    },
+    {
+      "closed_y": [
+        "261/1000",
+        "263/1000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r363-low-joint",
+      "mark": "633/2000"
+    },
+    {
+      "closed_y": [
+        "263/1000",
+        "53/200"
+      ],
+      "comparison": "closed marked split",
+      "family": "r363-low-joint",
+      "mark": "631/2000"
+    },
+    {
+      "closed_y": [
+        "53/200",
+        "133/500"
+      ],
+      "comparison": "closed marked split",
+      "family": "r363-low-joint",
+      "mark": "157/500"
+    },
+    {
+      "closed_y": [
+        "133/500",
+        "267/1000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r363-low-joint",
+      "mark": "313/1000"
+    },
+    {
+      "closed_y": [
+        "267/1000",
+        "67/250"
+      ],
+      "comparison": "closed marked split",
+      "family": "r363-low-joint",
+      "mark": "5/16"
+    },
+    {
+      "closed_y": [
+        "67/250",
+        "269/1000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r363-low-joint",
+      "mark": "1561/5000"
+    },
+    {
+      "closed_y": [
+        "269/1000",
+        "549/2000"
+      ],
+      "comparison": "closed marked split",
+      "family": "r365-low-choices",
+      "mark": "194/625"
+    },
+    {
+      "closed_y": [
+        "549/2000",
+        "7/25"
+      ],
+      "comparison": "closed marked split",
+      "family": "r365-low-choices",
+      "mark": "307/1000"
+    }
+  ],
+  "middle": [
+    {
+      "closed_y": [
+        "31/100",
+        "5/16"
+      ],
+      "first_order": true,
+      "id": "r366-310-3125",
+      "panels": [
+        {
+          "added_ledger_sha256": "ccb9b0bc243334ed6dc8d7ebfe2640b05e3fd73eb6d021bfdd0986864a2fd6f9",
+          "closed_y": [
+            "31/100",
+            "311/1000"
+          ],
+          "extra_depth": 5,
+          "f_zero": {
+            "R <= u": 3,
+            "R >= u": 16
+          },
+          "inherited_depth": 8,
+          "reference_mark": "573/2000",
+          "root_boxes": {
+            "R <= u": [
+              "0",
+              "3/125",
+              "0",
+              "77/500"
+            ],
+            "R >= u": [
+              "23/1000",
+              "6482324233934387/85307646995729600",
+              "0",
+              "77/500"
+            ]
+          }
+        },
+        {
+          "added_ledger_sha256": "a830db4dd22f58881e2252c82b023b4e94505cd7b2bd836641927de2b8060ff3",
+          "closed_y": [
+            "311/1000",
+            "39/125"
+          ],
+          "extra_depth": 5,
+          "f_zero": {
+            "R <= u": 6,
+            "R >= u": 16
+          },
+          "inherited_depth": 8,
+          "reference_mark": "287/1000",
+          "root_boxes": {
+            "R <= u": [
+              "0",
+              "13/500",
+              "0",
+              "153/1000"
+            ],
+            "R >= u": [
+              "1/40",
+              "91152109638204533/1201553131336414500",
+              "0",
+              "153/1000"
+            ]
+          }
+        },
+        {
+          "added_ledger_sha256": "828fbc69eb6ac4035374cf51646c6449f3c4c1cfb47727896b28ae8c4c253358",
+          "closed_y": [
+            "39/125",
+            "5/16"
+          ],
+          "extra_depth": 5,
+          "f_zero": {
+            "R <= u": 3,
+            "R >= u": 16
+          },
+          "inherited_depth": 8,
+          "reference_mark": "143/500",
+          "root_boxes": {
+            "R <= u": [
+              "0",
+              "49/2000",
+              "0",
+              "153/1000"
+            ],
+            "R >= u": [
+              "3/125",
+              "971846043816198503/12769995329922688000",
+              "0",
+              "153/1000"
+            ]
+          }
+        }
+      ],
+      "phase_sha256": "974c4712f0755fafe7fc3f33963a3d704ebafbdb7069e8a444f940f43277ba51"
+    },
+    {
+      "closed_y": [
+        "5/16",
+        "63/200"
+      ],
+      "first_order": false,
+      "id": "r366-3125-315",
+      "panels": [
+        {
+          "added_ledger_sha256": "731845c3043c5995b0764ebef5a1e1abbcba31fb76c474213573ddc773c656a1",
+          "closed_y": [
+            "5/16",
+            "1251/4000"
+          ],
+          "extra_depth": 6,
+          "f_zero": {
+            "R <= u": 5,
+            "R >= u": 16
+          },
+          "inherited_depth": 8,
+          "reference_mark": "287/1000",
+          "root_boxes": {
+            "R <= u": [
+              "0",
+              "107/4000",
+              "0",
+              "153/1000"
+            ],
+            "R >= u": [
+              "53/2000",
+              "46654046029136401951/615056725153602816000",
+              "0",
+              "153/1000"
+            ]
+          }
+        },
+        {
+          "added_ledger_sha256": "0dfb61c97097a08af59e963cd04ae7aa4e0dd7619e2ff5222726ed9723f24d4b",
+          "closed_y": [
+            "1251/4000",
+            "313/1000"
+          ],
+          "extra_depth": 6,
+          "f_zero": {
+            "R <= u": 4,
+            "R >= u": 16
+          },
+          "inherited_depth": 8,
+          "reference_mark": "287/1000",
+          "root_boxes": {
+            "R <= u": [
+              "0",
+              "27/1000",
+              "0",
+              "153/1000"
+            ],
+            "R >= u": [
+              "107/4000",
+              "83306319540961873/1098274199046729600",
+              "0",
+              "153/1000"
+            ]
+          }
+        },
+        {
+          "added_ledger_sha256": "5c962451e64e7e41ed57e8db258eb31327d286cfec14ba29a8da3fbb5a34b6cb",
+          "closed_y": [
+            "313/1000",
+            "1253/4000"
+          ],
+          "extra_depth": 6,
+          "f_zero": {
+            "R <= u": 4,
+            "R >= u": 16
+          },
+          "inherited_depth": 8,
+          "reference_mark": "143/500",
+          "root_boxes": {
+            "R <= u": [
+              "0",
+              "101/4000",
+              "0",
+              "153/1000"
+            ],
+            "R >= u": [
+              "1/40",
+              "5829567086560278803/76608432204244512000",
+              "0",
+              "153/1000"
+            ]
+          }
+        },
+        {
+          "added_ledger_sha256": "693ba2c6a0cb836c33ce45970db2acf4d352dad8b09da50e96ffd295178c5a47",
+          "closed_y": [
+            "1253/4000",
+            "627/2000"
+          ],
+          "extra_depth": 6,
+          "f_zero": {
+            "R <= u": 4,
+            "R >= u": 16
+          },
+          "inherited_depth": 8,
+          "reference_mark": "143/500",
+          "root_boxes": {
+            "R <= u": [
+              "0",
+              "51/2000",
+              "0",
+              "153/1000"
+            ],
+            "R >= u": [
+              "101/4000",
+              "353282911223137121/4642759931643392000",
+              "0",
+              "153/1000"
+            ]
+          }
+        },
+        {
+          "added_ledger_sha256": "01b214623e532223d13a694ba7c0e2bf25b824fb464138b4aa723b015bb197d6",
+          "closed_y": [
+            "627/2000",
+            "157/500"
+          ],
+          "extra_depth": 4,
+          "f_zero": {
+            "R <= u": 4,
+            "R >= u": 16
+          },
+          "inherited_depth": 8,
+          "reference_mark": "143/500",
+          "root_boxes": {
+            "R <= u": [
+              "0",
+              "13/500",
+              "0",
+              "153/1000"
+            ],
+            "R >= u": [
+              "51/2000",
+              "2914376434641136703/38301321088677504000",
+              "0",
+              "153/1000"
+            ]
+          }
+        },
+        {
+          "added_ledger_sha256": "78c5b428a78c4788e2ed8da9f9bb23a715d74357ce04f30248916f512edb32d2",
+          "closed_y": [
+            "157/500",
+            "629/2000"
+          ],
+          "extra_depth": 4,
+          "f_zero": {
+            "R <= u": 4,
+            "R >= u": 16
+          },
+          "inherited_depth": 8,
+          "reference_mark": "57/200",
+          "root_boxes": {
+            "R <= u": [
+              "0",
+              "49/2000",
+              "0",
+              "153/1000"
+            ],
+            "R >= u": [
+              "3/125",
+              "252892303536131/3312891387628000",
+              "0",
+              "153/1000"
+            ]
+          }
+        },
+        {
+          "added_ledger_sha256": "131f17601fe51aaad2a8ba7b2ff14042bee57fc82236abd8b49227b0ff6d7936",
+          "closed_y": [
+            "629/2000",
+            "63/200"
+          ],
+          "extra_depth": 4,
+          "f_zero": {
+            "R <= u": 4,
+            "R >= u": 16
+          },
+          "inherited_depth": 8,
+          "reference_mark": "57/200",
+          "root_boxes": {
+            "R <= u": [
+              "0",
+              "1/40",
+              "0",
+              "153/1000"
+            ],
+            "R >= u": [
+              "49/2000",
+              "31069638281539651/407057178256965120",
+              "0",
+              "153/1000"
+            ]
+          }
+        }
+      ],
+      "phase_sha256": "6d769a32afdbaadfdbd5950bf6e75cde7fb16e7b77d79998cf7cad0cbc08efa6"
+    },
+    {
+      "closed_y": [
+        "63/200",
+        "13/40"
+      ],
+      "first_order": false,
+      "id": "r365-west",
+      "legacy_phase_sha256": "2226f02866845f8117192907d67cc9dfff22ee7381fd14b8db282ca64b9d4dcd",
+      "panels": [
+        {
+          "added_ledger_sha256": "a62cca3bafd9d1ebe3c0426da8d6f236918c56ce15b235476a5a29bbc0189f4c",
+          "closed_y": [
+            "63/200",
+            "79/250"
+          ],
+          "extra_depth": 4,
+          "f_zero": {
+            "R <= u": 2,
+            "R >= u": 16
+          },
+          "inherited_depth": 8,
+          "reference_mark": "71/250",
+          "root_boxes": {
+            "R <= u": [
+              "0",
+              "3/125",
+              "0",
+              "153/1000"
+            ],
+            "R >= u": [
+              "23/1000",
+              "181982329795372789/2376550950300096000",
+              "0",
+              "153/1000"
+            ]
+          }
+        },
+        {
+          "added_ledger_sha256": "33769e4631dd31de97d3c842658b6d4dec33a304996a63705735f4cf3e470fef",
+          "closed_y": [
+            "79/250",
+            "317/1000"
+          ],
+          "extra_depth": 4,
+          "f_zero": {
+            "R <= u": 1,
+            "R >= u": 16
+          },
+          "inherited_depth": 8,
+          "reference_mark": "141/500",
+          "root_boxes": {
+            "R <= u": [
+              "0",
+              "21/1000",
+              "0",
+              "153/1000"
+            ],
+            "R >= u": [
+              "1/50",
+              "15155657113007599/196621175983233000",
+              "0",
+              "153/1000"
+            ]
+          }
+        },
+        {
+          "added_ledger_sha256": "1b541b8547560c7f9fd384ca99d260d53bef5fc808d14fc485912b0dfc6a5289",
+          "closed_y": [
+            "317/1000",
+            "159/500"
+          ],
+          "extra_depth": 4,
+          "f_zero": {
+            "R <= u": 2,
+            "R >= u": 16
+          },
+          "inherited_depth": 8,
+          "reference_mark": "141/500",
+          "root_boxes": {
+            "R <= u": [
+              "0",
+              "11/500",
+              "0",
+              "153/1000"
+            ],
+            "R >= u": [
+              "21/1000",
+              "646244414338887277/8387882203069088000",
+              "0",
+              "153/1000"
+            ]
+          }
+        },
+        {
+          "added_ledger_sha256": "442f4dae8d0c90eeeb10d1b150c678394fc4055e7f358f862ab6babc3304af1f",
+          "closed_y": [
+            "159/500",
+            "319/1000"
+          ],
+          "extra_depth": 4,
+          "f_zero": {
+            "R <= u": 2,
+            "R >= u": 16
+          },
+          "inherited_depth": 8,
+          "reference_mark": "141/500",
+          "root_boxes": {
+            "R <= u": [
+              "0",
+              "23/1000",
+              "0",
+              "19/125"
+            ],
+            "R >= u": [
+              "11/500",
+              "1513638045333007/19656066183038400",
+              "0",
+              "19/125"
+            ]
+          }
+        },
+        {
+          "added_ledger_sha256": "1b9977ed34717780f821162de2b7b679953662dee268dd801e4e2651f927fa57",
+          "closed_y": [
+            "319/1000",
+            "321/1000"
+          ],
+          "extra_depth": 3,
+          "f_zero": {
+            "R <= u": 4,
+            "R >= u": 9
+          },
+          "inherited_depth": 7,
+          "reference_mark": "281/1000",
+          "root_boxes": {
+            "R <= u": [
+              "0",
+              "23/1000",
+              "0",
+              "19/125"
+            ],
+            "R >= u": [
+              "21/1000",
+              "1161561201732931673/15039995739743414400",
+              "0",
+              "19/125"
+            ]
+          }
+        },
+        {
+          "added_ledger_sha256": "3ca916f1314935efe3409905fd00a1eb0493d37936d0fca11eea22ee6bbf7002",
+          "closed_y": [
+            "321/1000",
+            "323/1000"
+          ],
+          "extra_depth": 3,
+          "f_zero": {
+            "R <= u": 4,
+            "R >= u": 9
+          },
+          "inherited_depth": 7,
+          "reference_mark": "279/1000",
+          "root_boxes": {
+            "R <= u": [
+              "0",
+              "21/1000",
+              "0",
+              "19/125"
+            ],
+            "R >= u": [
+              "19/1000",
+              "840268570283767/10817599271299200",
+              "0",
+              "19/125"
+            ]
+          }
+        },
+        {
+          "added_ledger_sha256": "24a2deef1ba8c1d1f9c604a078e24829da62ceb199312d501c6f7c298becb136",
+          "closed_y": [
+            "323/1000",
+            "13/40"
+          ],
+          "extra_depth": 3,
+          "f_zero": {
+            "R <= u": 3,
+            "R >= u": 9
+          },
+          "inherited_depth": 7,
+          "reference_mark": "139/500",
+          "root_boxes": {
+            "R <= u": [
+              "0",
+              "21/1000",
+              "0",
+              "19/125"
+            ],
+            "R >= u": [
+              "19/1000",
+              "482187137819742907/6195871448566432000",
+              "0",
+              "19/125"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "closed_y": [
+        "13/40",
+        "339/1000"
+      ],
+      "first_order": false,
+      "id": "r364-upper",
+      "legacy_phase_sha256": "6a73958a6d06d1ee409df20c1e627ecbd50d774bfd5ce9e84fa4e2131b82db50",
+      "panels": [
+        {
+          "added_ledger_sha256": "5a604cb90cc962dd3304d0927c6fb8711cf5dd2afcf2a772a05445d78f3170f7",
+          "closed_y": [
+            "13/40",
+            "327/1000"
+          ],
+          "extra_depth": 2,
+          "inherited_depth": 7,
+          "reference_mark": "277/1000",
+          "root_boxes": {
+            "R <= u": [
+              "0",
+              "21/1000",
+              "0",
+              "151/1000"
+            ],
+            "R >= u": [
+              "19/1000",
+              "1443260714701735667/18514857672599856000",
+              "0",
+              "151/1000"
+            ]
+          }
+        },
+        {
+          "added_ledger_sha256": "1888b06ce076326d6b683b9b2d9b68afe6e443bb70db2e45332c99018f34196a",
+          "closed_y": [
+            "327/1000",
+            "329/1000"
+          ],
+          "extra_depth": 2,
+          "inherited_depth": 7,
+          "reference_mark": "11/40",
+          "root_boxes": {
+            "R <= u": [
+              "0",
+              "19/1000",
+              "0",
+              "151/1000"
+            ],
+            "R >= u": [
+              "17/1000",
+              "143969135063814641/1837526964311280000",
+              "0",
+              "151/1000"
+            ]
+          }
+        },
+        {
+          "added_ledger_sha256": "5d19c3768796fdfd0c5e762ab87b678d33a29b43368e7cfd29b63766765651a0",
+          "closed_y": [
+            "329/1000",
+            "331/1000"
+          ],
+          "extra_depth": 2,
+          "inherited_depth": 7,
+          "reference_mark": "137/500",
+          "root_boxes": {
+            "R <= u": [
+              "0",
+              "19/1000",
+              "0",
+              "151/1000"
+            ],
+            "R >= u": [
+              "17/1000",
+              "957059744229023923/12201673559516896000",
+              "0",
+              "151/1000"
+            ]
+          }
+        },
+        {
+          "added_ledger_sha256": "d14c473a718464e0724df1c1fce40691bb748386db22fc83753e1865735dd310",
+          "closed_y": [
+            "331/1000",
+            "333/1000"
+          ],
+          "extra_depth": 2,
+          "inherited_depth": 7,
+          "reference_mark": "273/1000",
+          "root_boxes": {
+            "R <= u": [
+              "0",
+              "19/1000",
+              "0",
+              "3/20"
+            ],
+            "R >= u": [
+              "17/1000",
+              "27258862901178281/347233127536464000",
+              "0",
+              "3/20"
+            ]
+          }
+        },
+        {
+          "added_ledger_sha256": "45b0ac4dd5edac89ec49451807590ebe870960e177413c5f1e719add5affe03b",
+          "closed_y": [
+            "333/1000",
+            "67/200"
+          ],
+          "extra_depth": 2,
+          "inherited_depth": 7,
+          "reference_mark": "273/1000",
+          "root_boxes": {
+            "R <= u": [
+              "0",
+              "21/1000",
+              "0",
+              "3/20"
+            ],
+            "R >= u": [
+              "19/1000",
+              "1901437201308659047/24298279733403312000",
+              "0",
+              "3/20"
+            ]
+          }
+        },
+        {
+          "added_ledger_sha256": "8a83cb85213a35664e89c63bda2ccb019ff497984dfe3fef7c6919ff0ee8afdd",
+          "closed_y": [
+            "67/200",
+            "337/1000"
+          ],
+          "extra_depth": 1,
+          "inherited_depth": 7,
+          "reference_mark": "137/500",
+          "root_boxes": {
+            "R <= u": [
+              "0",
+              "1/40",
+              "0",
+              "37/250"
+            ],
+            "R >= u": [
+              "23/1000",
+              "1894622709740951473/24379140459596192000",
+              "0",
+              "37/250"
+            ]
+          }
+        },
+        {
+          "added_ledger_sha256": "ec23818450cef7d840f6e769b70ea8111a92ac3a4d83019eadd8299c3ba628bc",
+          "closed_y": [
+            "337/1000",
+            "339/1000"
+          ],
+          "extra_depth": 1,
+          "inherited_depth": 7,
+          "reference_mark": "34/125",
+          "root_boxes": {
+            "R <= u": [
+              "0",
+              "23/1000",
+              "0",
+              "37/250"
+            ],
+            "R >= u": [
+              "21/1000",
+              "2830262282098579463/36289545746203392000",
+              "0",
+              "37/250"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "trial": "143/10",
+  "upper": [
+    [
+      "r363-downward",
+      "339/1000",
+      "3399/10000",
+      "67/250",
+      9
+    ],
+    [
+      "r362-center",
+      "3399/10000",
+      "3401/10000",
+      "67/250",
+      9
+    ],
+    [
+      "r363-upward",
+      "3401/10000",
+      "69/200",
+      "107/400",
+      8
+    ],
+    [
+      "r363-upward",
+      "69/200",
+      "7/20",
+      "133/500",
+      8
+    ],
+    [
+      "r363-upward",
+      "7/20",
+      "71/200",
+      "53/200",
+      8
+    ],
+    [
+      "r363-upward",
+      "71/200",
+      "9/25",
+      "53/200",
+      8
+    ],
+    [
+      "r363-upward",
+      "9/25",
+      "363/1000",
+      "133/500",
+      8
+    ],
+    [
+      "r363-upward",
+      "363/1000",
+      "7307/20000",
+      "267/1000",
+      9
+    ],
+    [
+      "r362-west",
+      "7307/20000",
+      "1827/5000",
+      "13429/50000",
+      9
+    ],
+    [
+      "r362-west",
+      "1827/5000",
+      "731/2000",
+      "671/2500",
+      9
+    ],
+    [
+      "r362-west",
+      "731/2000",
+      "3657/10000",
+      "1341/5000",
+      9
+    ],
+    [
+      "r362-west",
+      "3657/10000",
+      "183/500",
+      "107/400",
+      9
+    ],
+    [
+      "r362-west",
+      "183/500",
+      "1831/5000",
+      "267/1000",
+      9
+    ],
+    [
+      "r362-west",
+      "1831/5000",
+      "229/625",
+      "333/1250",
+      9
+    ],
+    [
+      "r361-west",
+      "229/625",
+      "733/2000",
+      "2659/10000",
+      9
+    ],
+    [
+      "r361-west",
+      "733/2000",
+      "1833/5000",
+      "2657/10000",
+      9
+    ],
+    [
+      "r361-west",
+      "1833/5000",
+      "3667/10000",
+      "1327/5000",
+      9
+    ],
+    [
+      "r361-west",
+      "3667/10000",
+      "917/2500",
+      "663/2500",
+      9
+    ],
+    [
+      "r361-west",
+      "917/2500",
+      "3669/10000",
+      "2649/10000",
+      9
+    ],
+    [
+      "r361-west",
+      "3669/10000",
+      "367/1000",
+      "2647/10000",
+      9
+    ],
+    [
+      "r361-west",
+      "367/1000",
+      "3671/10000",
+      "661/2500",
+      9
+    ],
+    [
+      "r361-west",
+      "3671/10000",
+      "459/1250",
+      "661/2500",
+      9
+    ],
+    [
+      "r361-west",
+      "459/1250",
+      "3673/10000",
+      "2643/10000",
+      9
+    ],
+    [
+      "r361-west",
+      "3673/10000",
+      "1837/5000",
+      "2643/10000",
+      9
+    ],
+    [
+      "r361-west",
+      "1837/5000",
+      "147/400",
+      "1321/5000",
+      9
+    ],
+    [
+      "r361-west",
+      "147/400",
+      "919/2500",
+      "1321/5000",
+      9
+    ],
+    [
+      "r361-west",
+      "919/2500",
+      "3677/10000",
+      "2641/10000",
+      9
+    ],
+    [
+      "r361-west",
+      "3677/10000",
+      "1839/5000",
+      "2641/10000",
+      9
+    ],
+    [
+      "r361-west",
+      "1839/5000",
+      "3679/10000",
+      "33/125",
+      9
+    ],
+    [
+      "r361-west",
+      "3679/10000",
+      "46/125",
+      "33/125",
+      9
+    ],
+    [
+      "r361-west",
+      "46/125",
+      "369/1000",
+      "263/1000",
+      9
+    ],
+    [
+      "r361-west",
+      "369/1000",
+      "37/100",
+      "13/50",
+      9
+    ],
+    [
+      "r361-west",
+      "37/100",
+      "371/1000",
+      "259/1000",
+      9
+    ],
+    [
+      "r361-west",
+      "371/1000",
+      "93/250",
+      "32/125",
+      9
+    ],
+    [
+      "r360-west",
+      "93/250",
+      "373/1000",
+      "127/500",
+      9
+    ],
+    [
+      "r360-west",
+      "373/1000",
+      "187/500",
+      "63/250",
+      9
+    ],
+    [
+      "r360-west",
+      "187/500",
+      "3/8",
+      "251/1000",
+      9
+    ],
+    [
+      "r360-west",
+      "3/8",
+      "377/1000",
+      "249/1000",
+      9
+    ],
+    [
+      "r360-west",
+      "377/1000",
+      "191/500",
+      "123/500",
+      9
+    ],
+    [
+      "r360-west",
+      "191/500",
+      "39/100",
+      "241/1000",
+      9
+    ],
+    [
+      "r360-west",
+      "39/100",
+      "1003/2500",
+      "117/500",
+      9
+    ],
+    [
+      "r359-east",
+      "1003/2500",
+      "539/1250",
+      "561/2500",
+      9
+    ],
+    [
+      "r359-east",
+      "539/1250",
+      "96287/200000",
+      "75713/400000",
+      9
+    ],
+    [
+      "r358-high",
+      "96287/200000",
+      "251059/500000",
+      "75713/400000",
+      0
+    ],
+    [
+      "r358-high",
+      "251059/500000",
+      "14/25",
+      "178941/1000000",
+      0
+    ]
+  ]
+}

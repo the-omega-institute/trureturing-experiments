@@ -1,0 +1,13 @@
+private structure ModeBounds where
+  termReLo : ℚ
+  termReHi : ℚ
+  termImLo : ℚ
+  termImHi : ℚ
+  derivReLo : ℚ
+  derivReHi : ℚ
+  derivImLo : ℚ
+  derivImHi : ℚ
+
+private def modeBounds : ℕ → ModeBounds
+@rows@
+  | _ => ⟨0, 0, 0, 0, 0, 0, 0, 0⟩

@@ -1,0 +1,59 @@
+{
+  "cut": "composed root",
+  "record_order": [
+    "phi_plus",
+    "phi_minus",
+    "psi_plus",
+    "psi_minus"
+  ],
+  "record_masses_left_right": [
+    [
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/4"
+    ],
+    [
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/4"
+    ]
+  ],
+  "invalid_alignments_rejected": [
+    "missing",
+    "duplicate",
+    "extra",
+    "swapped_semantics"
+  ],
+  "ambient_record_effects_matched": 4,
+  "choi_discrepancy_record": "psi_minus",
+  "unnormalized_choi_deficits_left_right": [
+    "25/338",
+    "49/1250"
+  ],
+  "probe_losses_left_right": [
+    "25/676",
+    "49/2500"
+  ],
+  "unnormalized_choi_error_sum": "3672/105625",
+  "projected_trace_norm": "1836/105625",
+  "full_recorded_trace_norm": "102/325",
+  "common_effect_joint_probabilities_left_right": [
+    "529/2600",
+    "121/2600"
+  ],
+  "common_effect_gap": "51/325",
+  "r269_leakage_bound_terms_squared": [
+    "65725/456976",
+    "482797/6250000"
+  ],
+  "r269_full_norm_bound_open_interval": [
+    "71126/105625",
+    "285349/422500"
+  ],
+  "r269_event_gap_bound_open_interval": [
+    "35563/105625",
+    "285349/845000"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "panel": {
+    "head": [
+      "1999/2000",
+      "4999/5000"
+    ],
+    "fourth": [
+      "1/25",
+      "137/1000"
+    ],
+    "fifth": [
+      "1/50",
+      "1/25"
+    ],
+    "trace": [
+      "2607/1000",
+      "2629/1000"
+    ],
+    "k": "509/500",
+    "gram_cross_square_cap": "7111/320000",
+    "budget": "59047/400000",
+    "cells": 2096,
+    "max_depth": 15,
+    "error_gain_floor": "39/1000",
+    "margin_floor": "1001/100000",
+    "leaf_sha256": "de764c88fdc062f31c161dda509e10df27c97aa1a0781ca34ab0bd731c842f12"
+  },
+  "witness": {
+    "y": "147/500",
+    "z": "3/50",
+    "tau": "1429/100",
+    "delta": "1/1000",
+    "x": [
+      "1999/2000",
+      "1999/2000",
+      "21/40",
+      "2/25",
+      "1/50"
+    ],
+    "scalar_N": [
+      "87/200",
+      "59/20",
+      "88/25"
+    ],
+    "scalar_M": "497/1000",
+    "z_head_pair_mass": 0,
+    "scalar_spread_gap": 0,
+    "leading_trace": "2181/200",
+    "leading_floor": "15059316887/1461047650",
+    "all_radius_cells": 13,
+    "all_radius_max_depth": 9,
+    "all_radius_slack_floor": "709/100000",
+    "all_radius_leaf_sha256": "ce46408a5e995884f6d0ec2d49415348dbd580574a9729dc64a6fd7900f473fd",
+    "old_r449_lhs_upper": "63967/500000",
+    "budget": "59047/400000",
+    "new_r449_gap_floor": "52147/1000000",
+    "new_r449_witness_k": "509/500",
+    "new_r449_witness_r": "1/8",
+    "new_r449_witness_theta": "3/10"
+  }
+}

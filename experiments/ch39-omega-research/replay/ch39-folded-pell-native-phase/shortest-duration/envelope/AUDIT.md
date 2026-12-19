@@ -1,0 +1,22 @@
+# R642 duration envelope review
+
+The lower envelope holds for every finite native word, both loss conventions and \(0\le\eta\le2^{-30}\) under the fixed seed, reader, 64 addresses, chronological left action and shared retention. At \(\eta=2^{-30}\), the exact minimum is \(6{,}940{,}592{,}359\) for either \(P_{38}\) or \(P_{39}\), either loss, and every closed budget in \([2^{-56}\eta^4,2^{-11}\eta^4]\). Every accepted word at the minimum has \(2{,}107{,}599{,}938\) centers. [R642 claim](inputs/r642/PROOF.md) · [Independent replay](runs/verified/stdout)
+
+- **One center short.** At \(k=617{,}792{,}545\), giving each side a favorable lag and allowing at most \(2{,}107{,}599{,}937\) centers still yields \(y\le-0.212352639\,\eta^2\), below the necessary phase floor \(-0.2\,\eta^2\). I recomputed the three count exclusions with alternating log series and the signed per-row error. For \(k<Q\), the upper bound increases in \(k\) after substituting \(m\le(n_*-k)/3\). For \(k>Q\), the lower bound increases in \(m\). The envelope forces \(|y-Y_{20}|<\eta^2/7\) at the largest budget and \(|Y_{20}|+\eta^2/7<\eta^2/5\).
+- **Shallow matched suffix.** The independent \(U=1\) gauge matches \(V/U=\exp(Y_{20})\) with a rational pure inlet and recomputes all 162 side-ending suffixes through degree 16. The adjusted loss for \(01021\) and its reflection has coefficient \(-1/16384\) at degree seven. The other degree-seven class has coefficient \(31/16384\). The earlier positive leading coefficients dominate their negative tails across the full defect interval. Combining the negative tail, Cauchy and polynomial tails, and transfer requires less than \(2188\eta^7\). The \(P_{39}\) bound implies the \(P_{38}\) bound by the positive degree-39 increment.
+- **Incompatible reader.** Traversal of the 576 cumulative products verified all three chart pinches and found 16 signed compatibilities, 1,088 incompatible plus blocks bounded by \(2I\), and 48 requiring the positive chart. Address 25 exhibits the latter case for either sign. Since at most one of \(a,b\) is positive, the contribution \(aV+bU\) is at most \(2R_+\). The prefix mass bound and the minus reader norm give \(D>1/5\). The assertion about sign-compatible last rows needs the qualifier “nonempty.” The identity product of the empty word is compatible, and the short-word floor covers it.
+
+The prefix mass induction uses positive semidefinite domination by \(1-\eta\) times the inlet and squaring of the remaining eigenvalues. The pinches preserve \(U>0\) and \(V>|T|\), and squaring damps the minus coordinate relative to the plus coordinates. The short-word and clipped phase floors include \(\eta=0\). For the remaining words, the R635 transfer and curvature boxes justify subtraction of \(8F_{s,y}(\eta,Y_{20})^2\) and retention of the phase square with coefficient \(1/32\). [R635 replay](runs/replay-r635/stdout) · [Independent arithmetic](audit.py)
+
+## Physical loss precision
+
+I verified the compressed native witness and alternate against the pinned gates. Their phases lie in \([-7,7]\eta^2/10^9\) and \([-125000007,-124999993]\eta^2/10^9\), respectively. I bracketed the pure inlet of their common depth-38 suffix at \(Y_{20}\) and at \(Y_{20}\pm2^{-45}\eta^2\) using outward-rounded dyadic intervals. Convexity bounds the central derivative by the neighboring secants. The physical enclosures below use the archived polynomials and R635 curvature and transfer. The computation evaluates the matched central values and derivative bounds directly.
+
+| Word | Enclosure of \(D-P_d\) in units of \(2^{-60}\eta^4\), for \(d=38,39\) |
+| --- | ---: |
+| Near witness | \([-1,11]\) |
+| Alternate | \([1125899792369920,3377700102060676]\) |
+
+The smallest budget is 16 units and the largest is \(2^{49}\) units. Both words have the positive compatible reader, so the near witness fits and the alternate exceeds the window for both loss conventions. The envelope supports the stated coarse localization. Exact duration outside the interval and the global fixed-retention crossing remain open.
+
+The owning repository is the-omega-institute/trureturing-experiments, in the chapter 39 shortest-duration replay. Root owns tracked delivery. Book verification is hosted CI and Pages. Run the audit with Python 3.11 or newer using python3 -I -B audit.py. Original inputs, commands, streams and exits are retained. [Verified run](runs/verified) · [R642 replay](runs/replay-r642) · [R641 replay](runs/replay-r641) · [Input provenance](inputs/provenance.json)

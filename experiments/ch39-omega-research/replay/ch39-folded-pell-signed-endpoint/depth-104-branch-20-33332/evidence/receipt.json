@@ -1,0 +1,131 @@
+{
+  "landed_commit": "f1d291adc2811c703698bb77e4469271ffab729f",
+  "scope": {
+    "depth": 104,
+    "physical_root": 0,
+    "physical_terminal_tag": 4,
+    "closed_tau_bracket": [
+      "1871010966621635361442339354994812366283408444686970436993084599703193/10000000000000000000000000000000000000000000000000000000000000000000000",
+      "5846909270692610504507310484358788644635651390210188571132182599287273251789/31250000000000000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "exact_J": [
+      "20031132249401071030518084216105407564060383930813/20000000000000000000000000001850800000000136000000",
+      "50077830623502677576295210544897721356050238139191098601603504847377043614322176576526823821/50000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "outward_R533_J": [
+      "1001556612470053551525904210712586329285033630297478027976506884939330142265232245062368030017124148387957/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "50077830623502677576295210544897721356050238139191098601603504847377043614322176576526823821/50000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "strict_score_threshold": "196/25",
+    "sheet_vector": [
+      2,
+      1,
+      1,
+      -2
+    ],
+    "sheet_denominator": 10,
+    "branch_id_zero_based": 20,
+    "prefix_group_zero_based": 241,
+    "fixed_prefix": "33332",
+    "middle_rows": 19,
+    "middle_row3_count": 7,
+    "fixed_suffix": "21111111113231132231132231132231132232311322311322311322311322311321321321231231"
+  },
+  "partition": {
+    "gross": 206389248,
+    "inherited_ratio": 4075867,
+    "inherited_midpoint": 0,
+    "R534_residual": 202313381,
+    "backward_through_row_18": 54869493,
+    "backward_after_row_18": 147342646,
+    "branch_inlet": 0,
+    "fixed_suffix": 101242,
+    "terminal_48bit_separated": 0,
+    "terminal_48bit_overlaps": 0
+  },
+  "inherited_row18_midpoint": "333321111111111111",
+  "inherited_midpoint_has_compatible_completions": false,
+  "row18_histogram": [
+    0,
+    0,
+    0,
+    0,
+    4281,
+    37877,
+    130026,
+    267406,
+    358291,
+    328711,
+    219645,
+    98153,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "row18_continuation_weights": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    12,
+    60,
+    160,
+    240,
+    192,
+    64,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "disjoint_from_group_242": true,
+  "ledger_suffixes_pairwise_disjoint": 7068,
+  "depth30_reachable_state_to_tag": {
+    "0": 4,
+    "4": 4,
+    "5": 4,
+    "6": 4,
+    "7": 4,
+    "8": 4,
+    "14": 4,
+    "15": 4
+  },
+  "suffix_first_rejections_before_row": {
+    "26": 86129,
+    "27": 12681,
+    "28": 2031,
+    "29": 332,
+    "30": 59,
+    "31": 8,
+    "32": 2
+  },
+  "words_reaching_terminal": 0,
+  "terminal_candidates_replayed": 0,
+  "terminal_controls_from_branch18": 2,
+  "unresolved": 0,
+  "new_R534_exclusions": 202313381,
+  "branch20_residual_after_groups_241_and_242": 19469380399,
+  "ledger_residual_after_groups_241_and_242": 705411125578625,
+  "scanner_source_sha256": "4c4c639d8c280bd9c7ea7a1f6cac33892eb46fd5910f58013f8242c89d29a1b0",
+  "prior_receipt_sha256": "1cedf330e7639355111a40288aa8250a9424908fe11df3f1252214d816c8b58f",
+  "scanner_input_sha256": "d79875aefa94629a7844f2a38eddd1c0469c259b29819075d4670d947e99ab5a",
+  "suffix_cuts_sha256": "56b5731b51f1d809398089a08d74eb02f2446139a83eed3988d24358a9305984",
+  "optimized_and_ubsan_byte_identical": true,
+  "evidence_sha256": {
+    "scan.cpp": "6dce652d6aadb2aca1f080b455423017093eee9033f4ee0012bf701ba8b2e203",
+    "audit.cpp": "6fd59d939e92b35e1d40a523469aa0785bad1bba33ac4de755a2b8374a6a6d55",
+    "group241.optimized.trace": "710d846b325533edb04d07e1851445a6271bae1628141e7a9c2b443d1f94cf2b",
+    "group241.ubsan.trace": "710d846b325533edb04d07e1851445a6271bae1628141e7a9c2b443d1f94cf2b",
+    "group241.no-hull.ubsan.trace": "b68c73cb32cdb1735245eabaa4cf2ab00d202cebe3c3f7673e8c0fed67ba6808",
+    "terminal.json": "0624bd9bd037b7386a3daf7c24018444feb37075f0134b68c6064de5abeb1f02"
+  }
+}

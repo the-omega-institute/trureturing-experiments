@@ -1,0 +1,183 @@
+{
+  "isolated_reference": {
+    "q": "29/70",
+    "probe_weights": {
+      "zero": {
+        "correct": "1/4",
+        "wrong": "841/19600",
+        "complementary": "13859/19600"
+      },
+      "one": {
+        "correct": "1/4",
+        "wrong": "841/19600",
+        "complementary": "13859/19600"
+      },
+      "plus": {
+        "correct": "0",
+        "wrong": "1681/19600",
+        "complementary": "17919/19600"
+      }
+    },
+    "selected_effect_eigenvalues": [
+      "1681/19600",
+      "9801/19600"
+    ],
+    "opposite_weight_sum": "3363/19600",
+    "scalar_residual_square": "5741/9800",
+    "ratio": "11482/3363",
+    "sharp_ratio": "2 + sqrt(2)",
+    "perfect_conditional_signs": {
+      "9/25": {
+        "zero": {
+          "correct": "9/25",
+          "wrong": "0",
+          "complementary": "16/25"
+        },
+        "one": {
+          "correct": "9/25",
+          "wrong": "0",
+          "complementary": "16/25"
+        },
+        "plus": {
+          "correct": "9/25",
+          "wrong": "0",
+          "complementary": "16/25"
+        }
+      },
+      "16/25": {
+        "zero": {
+          "correct": "16/25",
+          "wrong": "0",
+          "complementary": "9/25"
+        },
+        "one": {
+          "correct": "16/25",
+          "wrong": "0",
+          "complementary": "9/25"
+        },
+        "plus": {
+          "correct": "16/25",
+          "wrong": "0",
+          "complementary": "9/25"
+        }
+      }
+    }
+  },
+  "joint_memory": {
+    "calibration_sha256": "6389cbcb8794b2bae5736a1ac9b06fcc16b1217e2232f3374dde01c45bc090c5",
+    "bell_label_masses_per_accepted_trial": {
+      "phi_plus": "1/4",
+      "phi_minus": "1/4",
+      "psi_plus": "1/4",
+      "psi_minus": "1/4"
+    },
+    "calibration_sign_records_per_accepted_trial_in_both_models": {
+      "Z+": {
+        "phi_plus": {
+          "correct": "1/4",
+          "wrong": "0"
+        },
+        "phi_minus": {
+          "correct": "1/4",
+          "wrong": "0"
+        },
+        "psi_plus": {
+          "correct": "1/4",
+          "wrong": "0"
+        },
+        "psi_minus": {
+          "correct": "1/4",
+          "wrong": "0"
+        }
+      },
+      "Z-": {
+        "phi_plus": {
+          "correct": "1/4",
+          "wrong": "0"
+        },
+        "phi_minus": {
+          "correct": "1/4",
+          "wrong": "0"
+        },
+        "psi_plus": {
+          "correct": "1/4",
+          "wrong": "0"
+        },
+        "psi_minus": {
+          "correct": "1/4",
+          "wrong": "0"
+        }
+      },
+      "X+": {
+        "phi_plus": {
+          "correct": "1/4",
+          "wrong": "0"
+        },
+        "phi_minus": {
+          "correct": "1/4",
+          "wrong": "0"
+        },
+        "psi_plus": {
+          "correct": "1/4",
+          "wrong": "0"
+        },
+        "psi_minus": {
+          "correct": "1/4",
+          "wrong": "0"
+        }
+      },
+      "X-": {
+        "phi_plus": {
+          "correct": "1/4",
+          "wrong": "0"
+        },
+        "phi_minus": {
+          "correct": "1/4",
+          "wrong": "0"
+        },
+        "psi_plus": {
+          "correct": "1/4",
+          "wrong": "0"
+        },
+        "psi_minus": {
+          "correct": "1/4",
+          "wrong": "0"
+        }
+      }
+    },
+    "psi_plus_AB_detector_overlap": "361/650",
+    "production_per_accepted_trial": {
+      "identity": {
+        "R_marginal": [
+          [
+            "1/2",
+            "0"
+          ],
+          [
+            "0",
+            "1/2"
+          ]
+        ],
+        "SR_phi_plus_fidelity": "1",
+        "psi_plus_click": "361/2600",
+        "psi_plus_fail": "289/2600"
+      },
+      "CZ_TR": {
+        "R_marginal": [
+          [
+            "1/2",
+            "0"
+          ],
+          [
+            "0",
+            "1/2"
+          ]
+        ],
+        "SR_phi_plus_fidelity": "0",
+        "psi_plus_click": "0",
+        "psi_plus_fail": "1/4"
+      }
+    },
+    "absolute_joint_click_gap": "361/2600"
+  }
+}

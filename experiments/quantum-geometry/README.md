@@ -4,6 +4,8 @@ These programs accompany the book [Geometric Intuition for Quantum Computing](ht
 
 A spherical shell with a single equation of state has two radially stable radii, the same exterior ADM mass, and different central clock rates. The exact replay checks the material law and the conditional two-path clock channel in §39.13. [Bistable shell and central clock](bistable-shell-clock.md)
 
+The quadratic octant-edge replay checks the cycle trace equation through 36 blocks of two steps each. [Finite block periods](octant-edge-block-periods/README.md)
+
 An explicit pair of spherical stars has identical optical arrival times and angles. A massive test particle distinguishes the two sources. [Conformal optical control](conformal-optical-control/README.md)
 
 The [archives](archives/README.md) directory holds fourteen earlier verification bundles. The book cites thirteen of them by checksum. They are stored unchanged, each with its own `SHA256SUMS`.
@@ -826,7 +828,19 @@ Fix all real rank-one product statistics of $I_{4n}/(4n)$. For $1\le n\le12$, th
 python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --five-by-five
 ~~~
 
-Restrict each input to the first five Cayley–Dickson basis vectors. The output of each basis product occupies the coordinate indexed by the bitwise XOR of its inputs, with a sign. For the raw Gram matrix $C$, exact elimination gives rank 8 and the row Gram diagonal is $(5,4,4,4,2,2,2,2)$. The trace of the square is 89, giving purity $89/625$ for the trace-one state $C/25$. The replay checks 225 product moments spanning the real symmetric tests on the two factors, all ten pairs of first-factor slices, and the same moments after a rational change of both local bases. The exact maximum remains open in the request. [Formalization request #1853](https://github.com/the-omega-institute/trureturing-requests/issues/1853)
+Restrict each input to the first five Cayley–Dickson basis vectors. The output of each basis product occupies the coordinate indexed by the bitwise XOR of its inputs, with a sign. For the raw Gram matrix $C$, exact elimination gives rank 8 and the row Gram diagonal is $(5,4,4,4,2,2,2,2)$. The trace of the square is 89, giving purity $89/625$ for the trace-one state $C/25$. The replay checks 225 product moments spanning the real symmetric tests on the two factors, all ten pairs of first-factor slices, and the same moments after a rational change of both local bases. Lean verifies this maximum for the model at every allowed rank. [Frozen purity theorem](https://github.com/the-omega-institute/trureturing/pull/42345) · [Formalization request #1853](https://github.com/the-omega-institute/trureturing-requests/issues/1853)
+
+From one copy of this witness, two fixed local complex filters give a two-qubit singlet with joint success probability $4/25$. The sharp aggregate probability is $16/25$ over finite fixed local instruments, attained with two success outcomes per side and local corrections. [Proof and exact replay](flat-product-fixed-herald-singlet.md)
+
+A complete separable instrument attains $2101/3275$ on the same input. Six product-vector averages and a positive diagonal give its exact failure completion. [Separable construction and limits](flat-product-separable-herald.md)
+
+The finite two-register transport model realizes the $16/25$ herald with a common-past source and a causal setting schedule. For the chapter's rational CHSH settings, relative projective transport with Cayley norm below $1/3$ preserves strict violation. [Folded singlet herald and transport](folded-singlet-herald-transport.md)
+
+For the same five-by-five witness, the replay checks all 625 entries of the partial transpose identity `C^Γ = 2I − C`. Consider the trace-one mixture $\rho_t=((1-t)I+tC)/25$ for $0\le t\le1$. Its partially transposed eigenvalues are $(1+t(1-\lambda))/25$, where $\lambda$ runs over the raw Gram spectrum. The largest raw eigenvalue is 5, so the partial transpose is positive semidefinite exactly for $t\le1/4$. The negativity, defined as the sum of the absolute values of the negative eigenvalues, is $(\max(4t-1,0)+3\max(3t-1,0))/25$. It reaches $9/25$ at the octonion endpoint. The real product readouts remain flat on the entire segment.
+
+For the full real product-flat class, two additional eigenvalue-prefix bounds give the normalized negativity upper bound $(401+60\sqrt2)/1250$. The octonion endpoint attains $9/25$. [Proof and exact arithmetic replay](flat-gram-negativity.md)
+
+At the PPT endpoint $t=1/4$, the state $\rho_{1/4}$ has an exact complex separable decomposition. After a local sign change, write $C-I$ in the tensor products of the coordinate skew matrices $J_p=e_a e_b^{\mathsf T}-e_b e_a^{\mathsf T}$ for planes $p=(a,b)$. Its 16 nonzero coefficients $s_{pq}$ are $\pm1$. With $P_p=e_a e_a^{\mathsf T}+e_b e_b^{\mathsf T}$ and $R_p^{\pm}=(P_p\pm iJ_p)/2$, the matrices $R_p^{\pm}$ are rank-one complex projectors. The equal mixture of $R_p^+\otimes R_q^{-s_{pq}}$ and $R_p^-\otimes R_q^{s_{pq}}$ has real part $(P_p\otimes P_q+s_{pq}J_p\otimes J_q)/4$ and zero imaginary part. Add these 16 mixtures with raw weight one each. The replay checks that the remainder in $(3I+C)/4$ is a nonnegative diagonal, so it consists of coordinate product projectors. Thus the complex separability threshold on this particular line is exactly $t=1/4$. Convexity gives separability below the threshold and the negative partial transpose certifies entanglement above it.
 
 With all eight basis vectors on the second input, the companion $5\times8$ witness has rank 8 and purity $1/8$. Each cross block has squared Frobenius norm 8. This saturates the per-pair bound from the two isometric slices, giving raw $\operatorname{tr}(C^2)=40+2\cdot10\cdot8=200$.
 
@@ -849,6 +863,61 @@ python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py -
 Mix a restricted octonion Gram with its conjugate by independent local diagonal sign matrices, with equal weights. Every XOR label occurs because two five-element subsets of the eight labels intersect after any translation. In the mixture each label contributes one to the rank for each nonempty sign class among its cells. The replay enumerates 3,136 coordinate boxes with 256 sign choices per box, fixing the first sign in both lists. The 802,816 mixtures have ranks 8, 11, 13, 14, 15 and 16. The rank-11 witness uses the first five basis vectors on both factors and flips the second vector on each. Its raw Gram has trace 25 and squared trace 65, giving purity $13/125$. The replay checks its rank by exact elimination, verifies the signed mixture equality, and checks all 225 spanning real product moments.
 
 A structural argument excludes rank nine in this family. If a label splits, two cells of that label have opposite local sign products. Those cells lie on one diagonal of a rectangle and the other diagonal carries a distinct XOR label. The products of the two cell signs on the two diagonals agree because each uses the same two row signs and two column signs once. The second label therefore splits as well. [Registered sign-mixture probe](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7547389713)
+
+For the box using the first five octonion coordinates on both factors, let $C_0$ be the raw Gram. Let $C_1$ conjugate $C_0$ by a right-factor rotation with diagonal $(-1,-1,-1,-1,1)$. Both endpoint Grams have trace $25$ and flat real product readings, so $C(t)=(1-t)C_0+tC_1$ has the same readings for $0\le t\le1$. The eight XOR blocks each have two possible nonzero eigenvalues. If a block has $n$ cells with $m$ negative signs, its two roots have sum $n$ and product $4m(n-m)t(1-t)$.
+
+For small positive $t$, the eight larger roots precede all smaller roots. The raw purity deficit is $\varepsilon=64t(1-t)$ and the mass after the eighth ordered eigenvalue is $8t+(5-\sqrt{25-64t(1-t)})/2$. The tail-to-deficit ratio tends to $7/40$ from above, or $35/8$ after trace-one normalization of the Gram. The replay verifies three exact rational spectra, each with rank $13$. It also enumerates all $256$ independent diagonal sign choices on this fixed box. For every nonconstant mixture it computes the limiting ratio from the XOR blocks. The largest is $7/40$. The unrestricted stability coefficient remains open.
+
+#### Sharp directional tail bound at the octonion Gram
+
+Fix the trace-$25$ maximizing octonion Gram $C_0$ and let $P$ project onto its kernel. For any other feasible raw Gram $C$, form the chord $C(t)=(1-t)C_0+tC$. The positive spectrum of $C_0$ is separated from zero, so the right derivative of the tail at $t=0$ is $\operatorname{tr}(PC)$. The purity deficit has derivative $d(C)=2(89-\operatorname{tr}(C_0C))$. This is positive because it equals $89-\operatorname{tr}(C^2)+\|C-C_0\|_{\mathrm F}^2$.
+
+Let $k=7/40$. For two cells with the same XOR label $g$, let $h$ be the common label of the opposite rectangle diagonal. Put $n_g$ and $n_h$ for their support sizes. The signed edge difference is $\sigma_a e_a-\sigma_b e_b$, where $\sigma_a$ and $\sigma_b$ are the signs of the corresponding column entries of the octonion factor. Form $S$ by summing the outer products of these differences with weights $2k-(1/n_g+1/n_h)/2$. The replay checks all 32 nonnegative weights. Each difference is orthogonal to the range of $C_0$.
+
+In $Y=P+2kC_0+S$, the entries on opposite diagonals of every input rectangle agree. Thus the block-flat constraints give $\operatorname{tr}(YC)=\operatorname{tr}Y=178k$ for every feasible $C$. Since $S$ and $C$ are positive semidefinite, $k\,d(C)-\operatorname{tr}(PC)=\operatorname{tr}(SC)\ge0$. The right-factor sign rotation above attains equality with derivative pair $(56/5,64)$. The sharp limiting tail-to-deficit ratio along fixed chords is therefore $7/40$. The next bound controls all paths in a neighborhood of the local orbit. [Directional proof record](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7568457787)
+
+#### Uniform tail bound near the octonion orbit
+
+Let $C$ be a feasible real product-flat Gram in the model above. Let $\mathcal O$ be the local $SO(5)\times SO(5)$ orbit of $C_0$. Write $\delta=\operatorname{dist}_{\mathrm F}(C,\mathcal O)$, $\epsilon=89-\operatorname{tr}(C^2)$, and $T$ for the sum of the 17 smallest raw eigenvalues. When $\delta\le 1/4$ and $\epsilon\le 1/4$, the replay certifies the finite calculations for
+
+$$
+T\le \frac7{40}\epsilon+\frac{343}{13200}\epsilon^2.
+$$
+
+For $\epsilon\le 1/140$ at the same orbit distance, the quadratic coefficient improves to $343/16000$. For the trace-one state $C/25$, the sharp linear coefficient is $35/8$. The rank-13 sign chord approaches the sharp coefficient and has positive raw quadratic term $157/64000$. Thus a uniform remainder of order $o(\epsilon^2)$ is impossible.
+
+Choose a closest point on $\mathcal O$ and conjugate it to $C_0$. The difference $D=C-C_0$ is orthogonal to the orbit tangent $U$ and lies in the flat difference space $L$ spanned by the signed rectangles. Put $Q=P+S$ and $k=7/40$. The dual identity gives $\operatorname{tr}(QC)=k(\epsilon+\delta^2)$ and $P\preceq Q\preceq(3/2)P$. The replay decomposes the forms into eight XOR grades using the local product signs that fix $C_0$ and $Q$. The subspace $D\in L$ with $PDP=0$ has dimension 22. In this subspace the quadratic form $h(D)=\operatorname{tr}(QD C_0^+D)-k\|D\|_{\mathrm F}^2$ has radical $U$ of dimension 14 and equals $(21/160)\|D\|_{\mathrm F}^2$ on its orthogonal complement. Here $C_0^+$ is the inverse of $C_0$ on its range and zero on its kernel. The replay also verifies $h(D)+a\|PDP\|_{\mathrm F}^2\ge b\|D\|_{\mathrm F}^2$ on $L\cap U^\perp$ for $(a,b)=(1,3/40)$ and $(7/10,1/1000)$ by rational congruence elimination.
+
+Use the range and kernel blocks of $C_0$ to write $C$ with diagonal blocks $A,N$ and off-diagonal block $B$. Here $A$ is positive definite, $N=PDP$, and the block column $Z=(-A^{-1}B,I)^{\mathsf T}$ satisfies $Z^{\mathsf T}CZ=H=N-B^{\mathsf T}A^{-1}B\succeq0$. Testing the projection onto its range in the variational formula for $T$ gives $T\le\operatorname{tr}((Z^{\mathsf T}Z)^{-1}H)\le\operatorname{tr}H$. Also $A^{-1}\succeq(1+\delta/2)^{-1}(C_0|_{\operatorname{ran}C_0})^{-1}$ because the least positive eigenvalue of $C_0$ is 2.
+
+Set $\Delta=T-k\epsilon$ and $x=\delta^2$. Combining the trace bound, the dual identity, and either certified pair $(a,b)$ gives
+
+$$
+(1+\delta/2)\Delta\le ak^2\epsilon^2-[b-k\delta/2-ak^2(2\epsilon+x)]x.
+$$
+
+The projector $P$ also gives $\Delta\le kx$. With the first pair, the bracket is at least $919/25600>k^2$. If $\Delta>0$, this forces $\delta<\epsilon$ and yields $\Delta\le\min\{kx,k^2\epsilon^2-x/32\}$. Its maximum is $(343/13200)\epsilon^2$. When $\epsilon\le1/140$, substituting $\delta<\epsilon$ makes the bracket for the second pair strictly positive, giving the smaller coefficient. The estimate applies to every feasible Gram at the stated distance. Extending it by compactness to all near-maximizers requires identifying the full maximizing set with $\mathcal O$.
+
+For paths approaching the local orbit, the sharp asymptotic quadratic coefficient is $157/64000$. Write $d(D)=-2\operatorname{tr}(C_0D)$ and $h(D)=\operatorname{tr}((P+S)DC_0^+D)-k\lVert D\rVert_{\mathrm F}^2$ for $D=C-C_0$. The same replay verifies $h(V)+(157/64000)d(V)^2\ge0$ on the 23-dimensional space $SPVP=0$ inside the real product-flat difference space. It computes each XOR-graded kernel and checks the restricted form by exact elimination. The existing local bound forces $\delta<\epsilon$ whenever $\Delta=T-k\epsilon>0$. Thus $D/\epsilon$ stays bounded and any limiting direction $V$ satisfies $d(V)=1$ and $SPVP=0$. The latter follows from $PDP\succeq0$ and $0\le\operatorname{tr}(SPDP)\le k\delta^2-\Delta$. The Schur-complement bound gives $\Delta\le-h(D)+O(\delta^3)$, so $\limsup\Delta/\epsilon^2\le157/64000$. The rank-13 sign chord attains this coefficient in the limit. Extending the statement to every near-maximizing sequence requires the separate classification of the purity maximizers.
+
+
+### Spectral stability near the five-by-five maximum
+
+```sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --five-by-five-spectral-stability
+```
+
+Let $C_*$ be the raw rank-eight octonion Gram at the maximum and take $C_s=(1-s)C_*+sI_{25}$. The replay checks six rational values, including both endpoints, and all 225 spanning real product moments at each value. For $s>0$ the rank is 25, even as the purity approaches $89/625$. In raw units the trace-of-square deficit is $64s(2-s)$, the leading-eigenvalue loss is $4s$, the spectral mass after the eighth entry is $17s$, and the $\ell^1$ displacement is $34s$. Their ratios show that the linear order of the corresponding near-maximal bounds is optimal. The global stability estimates follow from the spectral argument in the linked derivation. [Proof and constants](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7560625162)
+
+### A transverse tilt of the five-by-five maximizer
+
+```sh
+python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py --five-by-five-orbit-tilt
+```
+
+Tilt the first octonion input vector to $ce_0+se_5$ with $c^2+s^2=1$. The replay verifies six rational tilts, including the unperturbed maximizer and both signs. The exact raw purity deficit is $8s^2$. The difference between two specified Gram entries equals $-s$ on the tilted family and vanishes on all twenty generators of the local rotation orbit tangent. The linked proof uses this transverse displacement to establish the sharp square-root order of matrix distance. [Distance proof](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7562270415)
+
+Write $u=s^2$. The output covariance has singleton eigenvalues $4$ and $2$. Its remaining eigenvalues occur in three pairs. One pair is $(7\pm\sqrt{9-8u})/2$. Each of the other two is $3\pm\sqrt{1-u}$. The replay checks the three quadratic factors with exact rational arithmetic. The raw Gram has these eight positive eigenvalues and seventeen zeros. As $u$ decreases to zero, the leading eigenvalue loss divided by the raw purity deficit tends to $1/12$. The ordered spectrum's $\ell^1$ distance from the maximizing spectrum divided by the same deficit tends to $5/12$.
 
 ### A four-dimensional restriction of five-by-five norm composition
 
@@ -889,6 +958,14 @@ python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py -
 
 This mode checks the two rational spectrum relaxations used after the real Grassmannian intersection. At leading eigenvalue `17/4` or higher, it applies the affine fifth-eigenvalue cap from the square-root chord and returns the unique relaxed maximizing spectrum `(5,4,4,4,2,2,2,2)` with raw squared trace 89. Between leading eigenvalues 4 and `17/4`, it checks the constant fifth cap 4. The argument for leading eigenvalues below 4 and the rank-two skew reduction are in the written proof. The octonion Gram realizes the maximizing spectrum. [Unrestricted derivation](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7552803848) · [Exact octonion witness](https://github.com/the-omega-institute/trureturing-experiments/pull/2354)
 
+### Same-prefix distances without an eigenvalue-five anchor
+
+At raw leading-five prefix $69/4$, two real product-flat Grams have attained squared Frobenius distances $49/24$ and $1$ to the full purity-maximizer orbit. The unanchored Gram is positive definite and satisfies the full raw product cap. Such pairs exist at every raw prefix in $[13,19)$. [Proof and exact rational replay](flat-product-unanchored-distance.md)
+
+### Fifth spectral prefix of a real flat Gram
+
+The five largest raw eigenvalues sum to strictly less than $19243/1000$. When the leading two eigenvalues are equal, the bound is $95681/5019$. The proof uses the residual of a singular direction in the leading plane and a rank-two alternating slice. [Proof and exact scalar replay](flat-product-fifth-prefix.md) An exact local product involution gives the sharp conditional bound $p_5≤19$, and a small cross-block norm yields the same bound without a symmetry assumption.
+
 ### Five-by-five spectra at leading eigenvalue five
 
 ~~~sh
@@ -899,6 +976,17 @@ In top-output aligned coordinates, the scalar component is the dot product. On a
 
 The replay builds rational Grams for $q=0,1/2,1,3/2,2$. It checks all 225 spanning product moments, a complete eigenbasis with nonnegative eigenvalues, and the rank and squared trace by exact arithmetic. [Leading-eigenvalue classification and registered replay](https://github.com/the-omega-institute/trureturing-requests/issues/1853#issuecomment-7550764129)
 
+### Exact distance to the five-by-five purity maximizers
+
+For a real product-flat PSD Gram with an exact eigenvalue-five anchor, the leading five raw eigenvalues determine the attained Frobenius distance to the full maximizer orbit. At four-form amplitude $q=0$, the nearest matrices form a $4$-sphere, with raw squared distance $24$ and trace-one squared distance $24/625$. [Proof and standard-library rational replay](flat-product-anchored-distance.md)
+
+### Sharp distance bound from the leading eigenvalue
+
+For a real product-flat positive semidefinite five-by-five Gram $R$, the Frobenius distance $d$ to the purity-maximizing product rotation orbit is attained. In raw trace-25 units,
+$d^2\ge(125/44)(5-\lambda_1(R))^2$, with strict inequality when $\lambda_1(R)<5$.
+An explicit rational positive definite sequence has a unique nearest maximizer and approaches the coefficient $125/44$.
+[Proof and exact replay](flat-product-maximizer-distance.md)
+
 ### Cross-block energy in three real two-level factors
 
 ~~~sh
@@ -906,3 +994,55 @@ python3 experiments/quantum-geometry/replay/klein64-rebit-throat-tomography.py -
 ~~~
 
 The two states have the same control sectors and match the uniform state's 27 basis moments for real product statistics. One has a zero cross block and the other a skew cross block made from two orthogonal support vectors. The raw states have trace eight. Their Schur complements are respectively the first sector and half of it, giving exact positivity certificates. The two-copy expectation of the half-weighted opposite-control exchange times the swap of the two joint spectators is respectively 0 and $1/32$. The normalized-square vertical readouts are $1/3$ and $1/4$ at retention one, and $1/9$ and $1/10$ at retention one half. [Registered comparison](https://github.com/the-omega-institute/trureturing-requests/issues/1828#issuecomment-7543600104)
+
+### Purity under positive partial transpose with flat real product readouts
+
+Let $C=d^2\rho$ be a real symmetric positive semidefinite matrix on $\mathbb R^d\otimes\mathbb R^d$, and impose $(x\otimes y)^TC(x\otimes y)=\|x\|^2\|y\|^2$ for every real $x,y$. Write $X=C-I$. Its entries are alternating in each factor's pair of indices by polarization. The frozen identity $C^\Gamma=I-X$ makes positivity of both $C$ and its complex partial transpose equivalent to $-I\preceq X\preceq I$. [Frozen partial-transpose identity](https://github.com/the-omega-institute/trureturing/blob/a8c5977ed0e9c4e9c0c22905e766f97bb4b060a0/D5/S3/Quantum/Entanglement/AbsolutePPT/RealProductFlatTranspose.lean#L101)
+
+For $d=3$, let $(K_r)_{ij}=\varepsilon_{rij}$ for the three oriented coordinate axes. The two alternating symmetries give $X=\sum_{r,s}T_{rs}K_r\otimes K_s$ for a unique real $3\times3$ matrix $T$. The skew matrices have $\operatorname{tr}(K_rK_s)=-2\delta_{rs}$, so $\operatorname{tr}(C^2)=9+4\|T\|_{\mathrm F}^2$. Proper rotations on the two local factors act by $T\mapsto R T S^T$. This follows from $x^TK(v)y=\det[v,x,y]$ for $K(v)=\sum_r v_rK_r$. A signed singular value decomposition therefore reduces $T$ to $\operatorname{diag}(a,b,c)$.
+
+On the diagonal cells $(1,1),(2,2),(3,3)$, $X$ has zero diagonal and upper entries $(c,b,a)$. It also has three isolated two-cell blocks on the swapped off-diagonal cells, with off-diagonal entries $-c,-b,-a$. Put $q=a^2+b^2+c^2$. The determinants of the two diagonal-cell blocks of $I\pm X$ are $1-q\pm2abc$. Thus positivity of both requires $q+2|abc|\le1$. Conversely this inequality gives $|a|,|b|,|c|\le1$, so all the smaller principal minors and the swapped-cell blocks are positive semidefinite in both signs. Hence the exact maximum of $\operatorname{tr}(\rho^2)$ is $13/81$. The maximizers are exactly the coefficient matrices $T$ of rank at most two and Frobenius norm one. A single unit rectangle gives $T=\operatorname{diag}(1,0,0)$.
+
+For $d=5$, the 25 eigenvalues of $X$ belong to $[-1,1]$ and sum to zero. At a maximum of the squared sum on this slice, two interior entries would admit an equal and opposite displacement that increases the squared sum in at least one direction. The 24 endpoint entries have even sum, leaving the one interior entry equal to zero. This yields the upper bound $49/625$ for the full five-by-five PPT class. The five cyclic rectangles with rows $(r,r+1)$ and columns $(r+2,r+4)$ modulo five partition the 20 off-diagonal cells. On each rectangle take $X=J_p\otimes J_q$, where each $J$ has upper entry $+1$ in the chosen ordered pair and is skew. This gives two signed edges on each rectangle, yielding eigenvalues $2,1,0$ of $C$ with multiplicities $10,5,10$ and purity $9/125$. A rank-nine projective bundle forces a large rectangle compression. Applying the contraction twice on two rectangles that share one factor gives a strict full-model upper bound. The five-by-five maximum remains open within $[9/125,12201613/156250000)$. [Proof and exact replay](flat-product-ppt-strict-gap.md)
+
+The 225 real settings also give a tolerance for the same model. With trace 25 and PPT, an absolute error at most $1/22000$ on the unnormalized settings, or $1/36000$ on the unit settings, still gives raw purity below 49. The same finite data bound the change in the upper estimate for negativity under positive semidefiniteness. [Calibration proof and exact replay](flat-product-calibration.md)
+
+Twenty-five product bases with calibrated quadrature recover the 100 signed odd rectangle coefficients. Real calibration and conjugate phases give a certified interval for the smallest partial-transpose eigenvalue when the real product readouts have finite error. [Phase readout proof and exact replay](flat-product-phase-readout.md)
+
+A simultaneous confidence bound uses the 16 distinct product bases that contribute to each matrix row. It also gives finite-copy budgets for the two exact PPT and NPT fixtures. [Confidence proof and exact replay](flat-product-phase-confidence.md)
+
+The same grouping with real sum and difference ports gives a finite calibration bound. Under PPT, a true probability deviation of at most $1/91281$ in each of the 400 signed ports gives raw purity strictly below 49. The four sign averages control the diagonal defect. [Four-port proof and exact replay](flat-product-four-port-calibration.md)
+
+The witness has a complex product decomposition. For an ordered coordinate pair $p$, write $P_p$ for its diagonal projector and $R_p^\pm=(P_p\pm iJ_p)/2$ for its two orthogonal rank-one projectors. The rectangle contribution to $C$ is $2(R_p^+\otimes R_q^-+R_p^-\otimes R_q^+)$. The five diagonal cells give coordinate product projectors. Thus the trace-one witness is a mixture of ten complex product vectors of weight $2/25$ and five coordinate product vectors of weight $1/25$. Its rank is 15, so 15 is the minimum number of product terms. Real product readouts of this mixture equal $1/25$. The complex product projectors $R_p^+\otimes R_q^-$ and $R_p^+\otimes R_q^+$ instead read $2/25$ and zero.
+
+The five-by-five lower bound is sharp in the family $C=I+\sum_R t_RJ_p\otimes J_q$ with $\sum_{R\ni(i,j)}|t_R|\le1$ at every cell. Each signed rectangle contributes its phase-sensitive mixture with weight $|t_R|$, with the phase choices reversed for a negative coefficient. The unused cell weights go to coordinate projectors. This proves complex separability and makes the same construction available for the partial transpose by reversing all signs. Distinct rectangle matrices are Frobenius-orthogonal with squared norm four, giving $\operatorname{tr}(C^2)=25+4\sum_R |t_R|^2$.
+
+Each row has incident weight at most $5/2$, since each rectangle uses two cells of that row. Call a weight heavy when it exceeds $1/2$. The heavy rectangles have disjoint cells. With zero or one heavy rectangle incident to a row, the row's squared weight sum is at most $5/4$ or $7/4$, respectively, by bounding each light square by half its weight and each heavy square by its weight. With two heavy weights $a,b$, every light rectangle in the row meets one of the four occupied cells, so their sum is bounded by $4-2a-2b$. The row's squared weight sum is then at most $2-a(1-a)-b(1-b)$. Summing over five rows counts each rectangle twice and gives $\sum_R|t_R|^2\le5$. Equality forces two unit weights in each row and is attained by the cyclic fixture.
+
+If the raw purity deficit $d_0=45-\operatorname{tr}(C^2)$ is less than $1/2$, the row bounds force two heavy weights in each row. Round the five heavy coefficients to their signs and drop the light ones to obtain a maximizer $C_*$. The row deficits sum to $d_0/2$. They bound the sum of heavy rounding errors by $d_0/2$ and the sum of light absolute weights by $d_0$, using the four occupied cell budgets in each row. Frobenius orthogonality then gives $\|C-C_*\|_{\mathrm F}^2\le5d_0^2$.
+
+The standard-library replay verifies the three-by-three block pattern, exact complex product decompositions for both signs of the partial transpose, the attaining spectra, and a rational example for the rounding estimate. The all-state upper bounds use the arguments above.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/flat-product-ppt-purity.py
+~~~
+
+#### Local maximality in the full PPT model
+
+In the five-by-five model, write $X_0$ for the centered five-rectangle witness. Let $d$ be the raw Frobenius distance of $X=C-I$ to the orbit of $X_0$ under independent $SO(5)$ rotations of the two factors. The bound
+$$45-\operatorname{tr}(C^2)\ \ge\ d/\sqrt{2}-d^2$$
+holds for every feasible $C$. Thus the witness has strictly greater purity than every feasible matrix at orbit distance $0<d<1/\sqrt{2}$. This bound applies to feasible directions with arbitrary real coefficients. In trace-one units, distance divides by $25$ and purity deficit divides by $625$.
+
+Choose a closest orbit point, which exists by compactness, and rotate both matrices so that this point is $X_0$. The difference $D=X-X_0$ is orthogonal to the twenty local commutators by first variation of the squared distance. Let $D_{++}$ and $D_{--}$ be its compressions to the $+1$ and $-1$ eigenspaces of $X_0$. Positivity of $I\pm X$ gives $D_{++}\preceq0$ and $D_{--}\succeq0$. Consequently $-\operatorname{tr}(X_0D)$ is at least the square root of $\|D_{++}\|_{\mathrm F}^2+\|D_{--}\|_{\mathrm F}^2$.
+
+Write $\theta$ for the coefficients of $D$ in the 100 orthogonal rectangle matrices, each of Frobenius norm two. The rows of $V$ are the rectangle coefficients of the twenty commutators. Let $M\theta$ list the entries of both compressions in the signed edge bases, using vectors of norm $\sqrt{2}$. The replay checks $\operatorname{rank} M=80$, $\operatorname{rank} V=20$, $MV^{\mathsf T}=0$, and $M^{\mathsf T}M+V^{\mathsf T}V\succeq2I$ by exact rational elimination. Then $V\theta=0$ implies $\|M\theta\|_2\ge\sqrt{2}\|\theta\|_2$. Converting to orthonormal bases divides the compression entries by two. Since $\|D\|_{\mathrm F}=2\|\theta\|_2$, we get $-\operatorname{tr}(X_0D)\ge d/(2\sqrt{2})$. Expanding $45-\operatorname{tr}(C^2)=-2\operatorname{tr}(X_0D)-\|D\|_{\mathrm F}^2$ proves the bound.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/flat-product-ppt-orbit.py
+~~~
+
+The two signs of the witness lie in distinct local rotation orbits. A crossed trace polynomial of degree five takes values $10$ and $-10$ on the anchors. If $d$ is the raw Frobenius distance to either orbit, then $45-\operatorname{tr}(C^2)\ge\sqrt{560/199}\,d-d^2$. This also holds for distance to their union. [Proof and exact replay](flat-product-ppt-signed-orbits.md)
+
+When some real orthonormal first-factor basis gives at most three nonzero blocks in each row, the exact maximum raw purity is 45. This subclass has at least four local orthogonal orbits at equality. The new pair has one product line in the centered kernel, while the two five-rectangle witnesses have five each. [Proof and exact replay](flat-product-ppt-degree-three.md)
+
+With a degree-four center, a matching on the leaves gives a raw PPT purity upper bound of $43+4/(3\sqrt3)$. A three-leaf path with one isolated leaf gives the sharp bound 43. An isolated four-leaf star has sharp bound 35. [Proof and exact replay](flat-product-ppt-degree-four.md)

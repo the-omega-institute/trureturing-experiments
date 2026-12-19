@@ -1,0 +1,10 @@
++ python3 -B -
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+  File "/tmp/ch39-8453-evidence/sshx-r656-forward-models.3kzpVUKf/c57-uniform-audit/jets.py", line 61, in __add__
+    return Series(tuple((a << (shift - self.shift)) + (b << (shift - other.shift))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ch39-8453-evidence/sshx-r656-forward-models.3kzpVUKf/c57-uniform-audit/jets.py", line 61, in <genexpr>
+    return Series(tuple((a << (shift - self.shift)) + (b << (shift - other.shift))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: zip() argument 2 is longer than argument 1

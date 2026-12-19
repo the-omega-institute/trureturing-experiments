@@ -1,0 +1,127 @@
+{
+  "accepted_delta": [
+    "experiments/quantum-geometry/replay/folded-singlet-cap1293-multiple-cylinders.md",
+    "experiments/quantum-geometry/replay/folded-singlet-cap1293-multiple-cylinders.py",
+    "experiments/quantum-geometry/replay/folded-singlet-cap1293-prefix-free-parents.md",
+    "experiments/quantum-geometry/replay/folded-singlet-cap1293-prefix-free-parents.py"
+  ],
+  "accepted_outputs": [
+    {
+      "capture_file": "folded-multiple-cylinders.json",
+      "sha256": "0d89f971a11da7f64b88b22a088ec0105c9c65744e5b696960c5a98a4829aea4"
+    },
+    {
+      "capture_file": "folded-prefix-free-parents.json",
+      "sha256": "01255da5ea1c3b413ceab75a321da0ce73127fcb85b846e033ede389fa52eaa5"
+    },
+    {
+      "capture_file": "single-cylinder.json",
+      "sha256": "431b68934b3dbb6a3a3d7092a8b93eca15118f87871af3d66bcfb1488939a684"
+    }
+  ],
+  "archived_inputs": [
+    {
+      "capture_file": "dispatch-risk.tsv",
+      "sha256": "a3583257eb6d8cdbaf2956b8bf665d2b2d54facb8fae6a07e168f939029c2494"
+    },
+    {
+      "capture_file": "repair-support.tsv",
+      "sha256": "b923aa39125fc97cceeb3d6609d42b4a6137e18babdc2ef79bd144a9d897aaa4"
+    }
+  ],
+  "git_files": [
+    {
+      "accepted_path": "experiments/quantum-geometry/replay/folded-singlet-cap1293-multiple-cylinders.md",
+      "also_byte_verified_at": [
+        "5f2b61acd71badb8f7e15eb39b89ae83e1bb4c8c"
+      ],
+      "git_blob": "d851018f81d45e241e956d71738a61a2569842db",
+      "sha256": "30eff5d2b97fcb7793e45bc198c1c7ec6df7e661facb3f40c89192d87eb5d34d"
+    },
+    {
+      "accepted_path": "experiments/quantum-geometry/replay/folded-singlet-cap1293-multiple-cylinders.py",
+      "also_byte_verified_at": [
+        "5f2b61acd71badb8f7e15eb39b89ae83e1bb4c8c"
+      ],
+      "git_blob": "9e04153ce96e529ca10753ddf22dde877c8c5694",
+      "sha256": "ed8b8b598e822d096211db017b4e32555b94588dd618f33427448c788b2d247c"
+    },
+    {
+      "accepted_path": "experiments/quantum-geometry/replay/folded-singlet-cap1293-prefix-free-parents.md",
+      "also_byte_verified_at": [
+        "5f2b61acd71badb8f7e15eb39b89ae83e1bb4c8c"
+      ],
+      "git_blob": "0b17b62b659aa185df46075b4d5de33c403be74b",
+      "sha256": "e4ce86577760beed1166a6a2852d6372173d19ab3d3c56eae5255c1a42719196"
+    },
+    {
+      "accepted_path": "experiments/quantum-geometry/replay/folded-singlet-cap1293-prefix-free-parents.py",
+      "also_byte_verified_at": [
+        "5f2b61acd71badb8f7e15eb39b89ae83e1bb4c8c"
+      ],
+      "git_blob": "5a3eb7e52f523a7835075cdb419828f32f23e409",
+      "sha256": "6ae02bda8ecf95d14582c5aacbbd8e5b941c7b8e91a184340513444da3e633f7"
+    },
+    {
+      "accepted_path": "experiments/quantum-geometry/replay/folded-singlet-cap1293-single-cylinder.py",
+      "also_byte_verified_at": [
+        "5f2b61acd71badb8f7e15eb39b89ae83e1bb4c8c",
+        "13d805964918b1f6573da3dc940d7c330d7c6699"
+      ],
+      "git_blob": "f975509faf0cb38ec63738f58f566a8ab8b258a2",
+      "sha256": "8e07305e4537ddc51d80e26a19e46cadb9649eb7916008d90cb3468c1b973b44"
+    },
+    {
+      "accepted_path": "experiments/quantum-geometry/replay/folded-singlet-cap1293-seven-feasible.bin.gz",
+      "also_byte_verified_at": [
+        "344f94a33c7eef44224e174c30585993ce575b07"
+      ],
+      "git_blob": "99a09652b2b6c96676fb0568f258ed9530d41b23",
+      "sha256": "d2a1fbacd8c5a947c1ca1eccac89cb685f09769f20f3e07cefa85e6ba20edfce"
+    },
+    {
+      "accepted_path": "experiments/quantum-geometry/replay/folded-singlet-charged-nine-symbol-tolerance.py",
+      "also_byte_verified_at": [
+        "c5342997335397e690865a3ae142f3cf61ca51cb"
+      ],
+      "git_blob": "eb675fa047bafaff2a58b7af997b38ae4fb88807",
+      "sha256": "796a81334d1985fd105ebc17a0105e5997d2dcf970b5c7cfc57d2022b04f28e7"
+    },
+    {
+      "accepted_path": "experiments/quantum-geometry/folded-singlet-herald-transport.md",
+      "also_byte_verified_at": [
+        "c5342997335397e690865a3ae142f3cf61ca51cb"
+      ],
+      "git_blob": "bca6b2413a2eaa1c1355a000f853cab588c2fcb8",
+      "sha256": "219455afa723123716c4fd50205c6d0f17244848628b3bbdf83352ffcae2848d"
+    }
+  ],
+  "independent_unequal_weight_comparison": {
+    "fixture_path": "baselines/unequal-weights.json",
+    "fixture_sha256": "260327095f31f28b6069ca6b768ee07ba56cbab6f4a3c3cc44695ab59f8c56ed",
+    "scope": "anchor weights, score and paid length, both cutoff counts, and charged floors",
+    "source_sha256": "c4583606b8e71d4ab17d96f34539201f2ca4a14e22db0bb777519b920b80c275"
+  },
+  "local_source_sha": "ddf00182ce718611afbaed7cd08c7917bd2278df",
+  "merge_parents": [
+    "c41932ad3cd38f929225d5a79a3940ec736c79a9",
+    "5f2b61acd71badb8f7e15eb39b89ae83e1bb4c8c"
+  ],
+  "r262_fixtures": [
+    {
+      "package_path": "baselines/r262-exact.json",
+      "scope": "unchanged profile, score, directed signed-mass, and paid-clock comparisons",
+      "sha256": "8cb158f1e8d391b0680f9b53246386108ab4b4b35243f2d2d3831f7ddb8950a9",
+      "source_sha256": "7e629afcdfd8a55a7c42a77c5c06b39fb8c86ee8a65d249d6fc32bd6063984f8"
+    }
+  ],
+  "r263_base_sha256": {
+    "cases.json": "711ef3bffbcd4d568db3ac7b51ca64bcde8543a532fd74ebe809bb821c129904",
+    "checker.py": "b340a1111f7b1215d222f4904b6243ff3a0bcf69e31e6f149ba193ed524904ef",
+    "exact.json": "c6d412906ddc2389b7d43f890d251d84eb253685c3e487d5e14ec4f802d389a1",
+    "verification.json": "c3f8e06f7e5671014de97bf7a792e2ce3694a9d8cd666f8824319e39d6f3caf8",
+    "verify.py": "b6205e15d25ad968bab79347983954acc39c865b67a5b6c003c0625bf67c6b95"
+  },
+  "repository": "the-omega-institute/trureturing-experiments",
+  "source_tree": "7137b2a75378bf37413b33e172fc1ac9c88c4ef2"
+}

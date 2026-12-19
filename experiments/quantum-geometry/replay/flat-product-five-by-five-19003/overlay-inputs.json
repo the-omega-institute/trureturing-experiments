@@ -1,0 +1,42 @@
+{
+  "boost/proof.md": {
+    "bytes": 9375,
+    "sha256": "f2495804729f601e7c5501a74ca08133dca3bbf96a5274820e72c3090a4118ed"
+  },
+  "boost/verify.py": {
+    "bytes": 13363,
+    "sha256": "edff09e9d11f6170e9620e47d44ab8a6b030aa7b9441e64de899900404d93507"
+  },
+  "largest/proof.md": {
+    "bytes": 6972,
+    "sha256": "4c57d214ca128b8a37c832df8a2d2a159391d6604c78a686c40597e6301c269d"
+  },
+  "largest/verified.json": {
+    "bytes": 68778,
+    "sha256": "f2ce72365925b05c84d09cca5a6aacceba91ed0d6ab5d3eb9d794c851c470ddb"
+  },
+  "reduced/certificate.json.gz": {
+    "bytes": 10636,
+    "sha256": "b943d6709a505c639c10a09405eee1d2c6d73b8ccd86679e86f6ad5524b3739d"
+  },
+  "reduced/partition.json": {
+    "bytes": 6877,
+    "sha256": "4e6363ae0c97c5bcb2e4b97fc86bb810694c223f63115009a4ebc3118580f1cb"
+  },
+  "reduced/proof.md": {
+    "bytes": 6466,
+    "sha256": "6ed9d342a9094841a235039a203e047d9328dbe58add561872578c45cc139458"
+  },
+  "reduced/remaining.jsonl.gz": {
+    "bytes": 474379,
+    "sha256": "435120ba5d396fa9199d999890d48a0371b2396026e55f140e0e416f62619cb5"
+  },
+  "reduced/verified.json": {
+    "bytes": 8494,
+    "sha256": "d3767346a22c8cec1fdbc3ba84317d829761b498c434587dcb12f9e950be00a4"
+  },
+  "reduced/verify_new.py": {
+    "bytes": 8495,
+    "sha256": "3af49e0e927c64982405828f2f62495d15ac0e7ff1b199fa8e1de4a6318db3f7"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "eta": "1/1073741824",
+  "duration": 6940592359,
+  "strict_lower_at_length_n_both_losses": {
+    "38": "2^-(130*2^6940592359+2379)",
+    "39": "2^-(130*2^6940592359+2439)"
+  },
+  "strict_shorter_word_lower_in_eta^4_over_10^16": {
+    "38": 56367047507451,
+    "39": 56367047507451
+  },
+  "shorter_bound_worst_suffix_up_to_reflection": "00021",
+  "common_closed_duration_budget_upper_in_eta^4_over_10^16": 56367047507451,
+  "suffix_exclusion_budget": "3443/1606938044258990275541962092341162602522202993782792835301376",
+  "suffix_refinement": [
+    {
+      "depth": 1,
+      "classes_checked_up_to_reflection": 1,
+      "classes_surviving_up_to_reflection": 1,
+      "excluded_class_strict_floor_units_2^-200": null
+    },
+    {
+      "depth": 2,
+      "classes_checked_up_to_reflection": 3,
+      "classes_surviving_up_to_reflection": 1,
+      "excluded_class_strict_floor_units_2^-200": 10141107002206271069469203077775
+    },
+    {
+      "depth": 3,
+      "classes_checked_up_to_reflection": 3,
+      "classes_surviving_up_to_reflection": 2,
+      "excluded_class_strict_floor_units_2^-200": 14166825928461413174560
+    },
+    {
+      "depth": 4,
+      "classes_checked_up_to_reflection": 6,
+      "classes_surviving_up_to_reflection": 2,
+      "excluded_class_strict_floor_units_2^-200": 3297770481280
+    },
+    {
+      "depth": 5,
+      "classes_checked_up_to_reflection": 6,
+      "classes_surviving_up_to_reflection": 3,
+      "excluded_class_strict_floor_units_2^-200": 4093
+    },
+    {
+      "depth": 6,
+      "classes_checked_up_to_reflection": 9,
+      "classes_surviving_up_to_reflection": 9,
+      "excluded_class_strict_floor_units_2^-200": null
+    }
+  ],
+  "surviving_suffixes_up_to_reflection": [
+    "001021",
+    "101021",
+    "201021",
+    "011021",
+    "111021",
+    "211021",
+    "021021",
+    "121021",
+    "221021"
+  ],
+  "surviving_depth_five_suffixes_up_to_reflection": [
+    "01021",
+    "11021",
+    "21021"
+  ],
+  "phase_distance_limit": "163/1237940039285380274899124224000",
+  "integer_lag_interval_before_run_and_switch_bounds": [
+    4509604102,
+    4509604111
+  ],
+  "required_integer_lag_interval": [
+    4509604103,
+    4509604106
+  ],
+  "per_lag_lower_in_2^-200_for_surviving_suffixes": {
+    "4509604103": {
+      "38": 221,
+      "39": 221
+    },
+    "4509604104": {
+      "38": 0,
+      "39": 0
+    },
+    "4509604105": {
+      "38": 77,
+      "39": 77
+    },
+    "4509604106": {
+      "38": 2923,
+      "39": 2923
+    }
+  },
+  "matched_suffix_interval_checks": 103
+}

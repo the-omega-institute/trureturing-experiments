@@ -1,0 +1,641 @@
+{
+  "archived_inputs": {
+    "ratio-input.txt": {
+      "path": "/tmp/ch39-8453-evidence/sshx-r529-tight-signed-and-delivery.E22D2tGn/first-depth-87/ratio-input.txt",
+      "sha256": "280ce0b84e1c1bebe40cf7414a2985cbe0ea00d91a0eb29c885e317eb92dc20a"
+    },
+    "signed-raw.json": {
+      "path": "/tmp/ch39-8453-evidence/sshx-r529-tight-signed-and-delivery.E22D2tGn/first-depth-87/signed-raw.json",
+      "sha256": "2df405e8596f3d9fca6cd40d4c497349986f18df14fc9859cda8517af459aa1b"
+    }
+  },
+  "bounds": {
+    "depth_from_which_d_minus_3K_is_at_most_minus_2": 151,
+    "signed_bounds": {
+      "L0": "477/500000",
+      "U0": "281/200000",
+      "U1": "239/12500000",
+      "cap": "1361/100000"
+    },
+    "unique_center_count_at_depth_124": 42
+  },
+  "depth_124": {
+    "all_suffix_records": {
+      "11123132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 18,
+        "live_classes_zero_gaps_repeats_count": [
+          [
+            30,
+            30,
+            21204
+          ],
+          [
+            31,
+            31,
+            38
+          ]
+        ],
+        "original_joins": 77539316133205010022400,
+        "retained_joins": 21242
+      },
+      "11223132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 18,
+        "live_classes_zero_gaps_repeats_count": [
+          [
+            30,
+            30,
+            21204
+          ],
+          [
+            31,
+            31,
+            38
+          ]
+        ],
+        "original_joins": 77539316133205010022400,
+        "retained_joins": 21242
+      },
+      "11323132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 17,
+        "live_classes_zero_gaps_repeats_count": [
+          [
+            30,
+            30,
+            3237888
+          ],
+          [
+            31,
+            31,
+            19584
+          ],
+          [
+            32,
+            31,
+            1152
+          ],
+          [
+            32,
+            32,
+            36
+          ]
+        ],
+        "original_joins": 84588344872587283660800,
+        "retained_joins": 3258660
+      },
+      "12123132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 18,
+        "live_classes_zero_gaps_repeats_count": [],
+        "original_joins": 77539316133205010022400,
+        "retained_joins": 0
+      },
+      "12223132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 18,
+        "live_classes_zero_gaps_repeats_count": [
+          [
+            30,
+            30,
+            21204
+          ],
+          [
+            31,
+            31,
+            38
+          ]
+        ],
+        "original_joins": 77539316133205010022400,
+        "retained_joins": 21242
+      },
+      "12323132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 17,
+        "live_classes_zero_gaps_repeats_count": [
+          [
+            32,
+            32,
+            36
+          ]
+        ],
+        "original_joins": 84588344872587283660800,
+        "retained_joins": 36
+      },
+      "13113132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 17,
+        "live_classes_zero_gaps_repeats_count": [
+          [
+            30,
+            30,
+            3237888
+          ],
+          [
+            31,
+            31,
+            19584
+          ],
+          [
+            32,
+            31,
+            1152
+          ],
+          [
+            32,
+            32,
+            36
+          ]
+        ],
+        "original_joins": 84588344872587283660800,
+        "retained_joins": 3258660
+      },
+      "13123132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 17,
+        "live_classes_zero_gaps_repeats_count": [
+          [
+            32,
+            32,
+            36
+          ]
+        ],
+        "original_joins": 84588344872587283660800,
+        "retained_joins": 36
+      },
+      "13223132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 17,
+        "live_classes_zero_gaps_repeats_count": [
+          [
+            30,
+            30,
+            3237888
+          ],
+          [
+            31,
+            31,
+            19584
+          ],
+          [
+            32,
+            31,
+            1152
+          ],
+          [
+            32,
+            32,
+            36
+          ]
+        ],
+        "original_joins": 84588344872587283660800,
+        "retained_joins": 3258660
+      },
+      "13323132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 16,
+        "live_classes_zero_gaps_repeats_count": [
+          [
+            31,
+            31,
+            2872320
+          ],
+          [
+            32,
+            32,
+            17952
+          ],
+          [
+            33,
+            32,
+            1122
+          ],
+          [
+            33,
+            33,
+            34
+          ]
+        ],
+        "original_joins": 84588344872587283660800,
+        "retained_joins": 2891428
+      },
+      "21123132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 18,
+        "live_classes_zero_gaps_repeats_count": [],
+        "original_joins": 77539316133205010022400,
+        "retained_joins": 0
+      },
+      "21223132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 18,
+        "live_classes_zero_gaps_repeats_count": [],
+        "original_joins": 77539316133205010022400,
+        "retained_joins": 0
+      },
+      "21323132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 17,
+        "live_classes_zero_gaps_repeats_count": [
+          [
+            32,
+            32,
+            36
+          ]
+        ],
+        "original_joins": 84588344872587283660800,
+        "retained_joins": 36
+      },
+      "22123132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 18,
+        "live_classes_zero_gaps_repeats_count": [],
+        "original_joins": 77539316133205010022400,
+        "retained_joins": 0
+      },
+      "22223132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 18,
+        "live_classes_zero_gaps_repeats_count": [
+          [
+            28,
+            28,
+            278761920
+          ],
+          [
+            29,
+            29,
+            3604680
+          ],
+          [
+            30,
+            29,
+            636120
+          ],
+          [
+            30,
+            30,
+            21204
+          ],
+          [
+            31,
+            30,
+            1178
+          ],
+          [
+            31,
+            31,
+            38
+          ]
+        ],
+        "original_joins": 77539316133205010022400,
+        "retained_joins": 283025140
+      },
+      "22323132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 17,
+        "live_classes_zero_gaps_repeats_count": [
+          [
+            30,
+            30,
+            3237888
+          ],
+          [
+            31,
+            31,
+            19584
+          ],
+          [
+            32,
+            31,
+            1152
+          ],
+          [
+            32,
+            32,
+            36
+          ]
+        ],
+        "original_joins": 84588344872587283660800,
+        "retained_joins": 3258660
+      },
+      "23113132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 17,
+        "live_classes_zero_gaps_repeats_count": [
+          [
+            30,
+            30,
+            3237888
+          ],
+          [
+            31,
+            31,
+            19584
+          ],
+          [
+            32,
+            31,
+            1152
+          ],
+          [
+            32,
+            32,
+            36
+          ]
+        ],
+        "original_joins": 84588344872587283660800,
+        "retained_joins": 3258660
+      },
+      "23123132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 17,
+        "live_classes_zero_gaps_repeats_count": [
+          [
+            32,
+            32,
+            36
+          ]
+        ],
+        "original_joins": 84588344872587283660800,
+        "retained_joins": 36
+      },
+      "23223132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 17,
+        "live_classes_zero_gaps_repeats_count": [
+          [
+            30,
+            30,
+            3237888
+          ],
+          [
+            31,
+            31,
+            19584
+          ],
+          [
+            32,
+            31,
+            1152
+          ],
+          [
+            32,
+            32,
+            36
+          ]
+        ],
+        "original_joins": 84588344872587283660800,
+        "retained_joins": 3258660
+      },
+      "23323132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 16,
+        "live_classes_zero_gaps_repeats_count": [
+          [
+            31,
+            31,
+            2872320
+          ],
+          [
+            32,
+            32,
+            17952
+          ],
+          [
+            33,
+            32,
+            1122
+          ],
+          [
+            33,
+            33,
+            34
+          ]
+        ],
+        "original_joins": 84588344872587283660800,
+        "retained_joins": 2891428
+      },
+      "31123132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 17,
+        "live_classes_zero_gaps_repeats_count": [
+          [
+            32,
+            32,
+            36
+          ]
+        ],
+        "original_joins": 84588344872587283660800,
+        "retained_joins": 36
+      },
+      "31223132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 17,
+        "live_classes_zero_gaps_repeats_count": [
+          [
+            32,
+            32,
+            36
+          ]
+        ],
+        "original_joins": 84588344872587283660800,
+        "retained_joins": 36
+      },
+      "31323132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 16,
+        "live_classes_zero_gaps_repeats_count": [
+          [
+            32,
+            32,
+            17952
+          ],
+          [
+            33,
+            33,
+            34
+          ]
+        ],
+        "original_joins": 84588344872587283660800,
+        "retained_joins": 17986
+      },
+      "32123132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 17,
+        "live_classes_zero_gaps_repeats_count": [],
+        "original_joins": 84588344872587283660800,
+        "retained_joins": 0
+      },
+      "32223132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 17,
+        "live_classes_zero_gaps_repeats_count": [
+          [
+            30,
+            30,
+            3237888
+          ],
+          [
+            31,
+            31,
+            19584
+          ],
+          [
+            32,
+            31,
+            1152
+          ],
+          [
+            32,
+            32,
+            36
+          ]
+        ],
+        "original_joins": 84588344872587283660800,
+        "retained_joins": 3258660
+      },
+      "32323132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 16,
+        "live_classes_zero_gaps_repeats_count": [
+          [
+            32,
+            32,
+            17952
+          ],
+          [
+            33,
+            33,
+            34
+          ]
+        ],
+        "original_joins": 84588344872587283660800,
+        "retained_joins": 17986
+      },
+      "33123132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 16,
+        "live_classes_zero_gaps_repeats_count": [
+          [
+            33,
+            33,
+            34
+          ]
+        ],
+        "original_joins": 84588344872587283660800,
+        "retained_joins": 34
+      },
+      "33223132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 16,
+        "live_classes_zero_gaps_repeats_count": [
+          [
+            31,
+            31,
+            2872320
+          ],
+          [
+            32,
+            32,
+            17952
+          ],
+          [
+            33,
+            32,
+            1122
+          ],
+          [
+            33,
+            33,
+            34
+          ]
+        ],
+        "original_joins": 84588344872587283660800,
+        "retained_joins": 2891428
+      },
+      "33323132231132231132231132231131322311322311322311322311322312312312132132": {
+        "centers": 15,
+        "live_classes_zero_gaps_repeats_count": [
+          [
+            32,
+            32,
+            2513280
+          ],
+          [
+            33,
+            33,
+            16320
+          ],
+          [
+            34,
+            33,
+            1088
+          ],
+          [
+            34,
+            34,
+            32
+          ]
+        ],
+        "original_joins": 77337915312079802204160,
+        "retained_joins": 2530720
+      }
+    },
+    "initial_joins": 2389419341829465555599360,
+    "remaining_joins_after_anchor_evaluation": 317140711,
+    "remaining_joins_before_anchor_evaluation": 317140712,
+    "remaining_suffixes": 24
+  },
+  "joined_batches": {
+    "529": {
+      "path": "/tmp/ch39-8453-evidence/sshx-r529-tight-signed-and-delivery.E22D2tGn/batch-report.json",
+      "sha256": "384b89ab75cfcaa2d555f7048a39c40d40343c241362928fe0a51ccf0b3cbed5"
+    },
+    "530": {
+      "path": "/tmp/ch39-8453-evidence/sshx-r530-structural-classification.PRNsQqOe/batch-report.json",
+      "sha256": "4066c16702331963c0749e66622ee05af9973a9d4f11203ddbcd93058b3f69bf"
+    },
+    "531": {
+      "path": "/tmp/ch39-8453-evidence/sshx-r531-finite-gates-and-freeze.zifrnkJU/batch-report.json",
+      "sha256": "86fd81b84dda8fe205ade2fdd5041bddf6da3642a68b7d23cde7593396b923dd"
+    },
+    "532": {
+      "path": "/tmp/ch39-8453-evidence/sshx-r532-depth101-and-gate-parity.PSvUmRzC/batch-report.json",
+      "sha256": "6dda5e2d4ce2c062e39f8e42bbfa1327fa6b8de2be5340dd17ac8ad855c1b029"
+    },
+    "533": {
+      "path": "/tmp/ch39-8453-evidence/sshx-r533-depth104-and-publication.dMc2ZEja/batch-report.json",
+      "sha256": "c54c9d4bfa12f49b0a68d3ae4e27941e39b879fe01c089037952858fe0609673"
+    },
+    "534": {
+      "path": "/tmp/ch39-8453-evidence/sshx-r534-depth104-finite-lifts.elXLTC4R/batch-report.json",
+      "sha256": "06b034ea5a0e346bfe1117d15dd5c09ba630228704f453ab256953809e7126a1"
+    },
+    "535": {
+      "path": "/tmp/ch39-8453-evidence/sshx-r535-depth104-and-model-closure.76V5xaFo/batch-report.json",
+      "sha256": "d8d0e372a0f282dfaec9552ddcadcd8220108c22d7c894a52def88645a414b50"
+    }
+  },
+  "model_sources": [
+    {
+      "path": "/tmp/ch39-8453-evidence/8453-pell-global-tail-threshold.H1DC2RwT/landed-tree/experiments/ch39-omega-research/replay/ch39-folded-pell-native-language.py",
+      "sha256": "f74f6971d261039df55f2c9f084964942fa3ee4aa513306ef15f9c60631d3f08"
+    },
+    {
+      "path": "/tmp/ch39-8453-evidence/8453-pell-global-tail-threshold.H1DC2RwT/landed-tree/experiments/ch39-omega-research/replay/ch39-folded-pell-fixed-retention.md",
+      "sha256": "1ebbf135641fb9c3997b987149e751860983aace924f0e9f1414af257ad48682"
+    },
+    {
+      "path": "/tmp/ch39-8453-evidence/8453-pell-global-tail-threshold.H1DC2RwT/landed-tree/experiments/ch39-omega-research/replay/ch39-folded-pell-all-tags-closure.md",
+      "sha256": "9b6d0ae2c7922ffbcd6d11ad79db09f928051178a274b6e91174905541d00d02"
+    }
+  ],
+  "r529_seat": {
+    "path": "/tmp/ch39-8453-evidence/sshx-r529-tight-signed-and-delivery.E22D2tGn/native-run-root/6b1f4fd7365eafc5b2d70986/attempt-1/result.json",
+    "sha256": "cdb01a7c3fa62b78cc41b5a86ca9fab001a931dbc79beede6b69e775e20f54a2"
+  },
+  "r5322_anchor": {
+    "cut_ratio": [
+      158774704993761294651758535745580017562002234229154621455740536421,
+      158774704993761294651758535745580017562002234361526798299751333603
+    ],
+    "grid": 100000000000000000000000000000000000000000000000000000000000000000,
+    "necessary_cut": [
+      "158718045555750781347062095491238921/100000000000000000000000000000000000",
+      "158718045703856519689665617553168491/100000000000000000000000000000000000"
+    ],
+    "physical_tag": 4,
+    "physical_word": "3333333333333332222222222222222222222222222222222233313231132231132231132231132232311322311322311322311322311321321321231231",
+    "terminal_ratio": [
+      100191411410258140030260555194280191526292603779162390081483908588,
+      100191411410258140030260555194280191526292603992805644047433371603
+    ]
+  },
+  "r5322_receipt": {
+    "path": "/tmp/ch39-8453-evidence/sshx-r532-depth101-and-gate-parity.PSvUmRzC/remaining-depths-mod-three/verification.json",
+    "sha256": "51aa04b887fe014049937918bc5f02c5b8ce0ae30d57d2f6fe81c3378114d84f"
+  },
+  "r5322_seat": {
+    "path": "/tmp/ch39-8453-evidence/sshx-r532-depth101-and-gate-parity.PSvUmRzC/native-run-root/6b1f5c0ece4aeb630a7b3f71/attempt-1/result.json",
+    "sha256": "00eda85387893d82eeb751c5448ba9433a9e7c83f4d069911c2e55842d1cf882"
+  },
+  "recurrence_cross_checks": 121,
+  "strength_bracket": [
+    ".1871010966621635361442339354994812366283408444686970436993084599703193",
+    ".187101096662163536144233935499481236628340844486726034276229843177192744057248"
+  ]
+}

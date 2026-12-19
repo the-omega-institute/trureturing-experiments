@@ -1,0 +1,125 @@
+{
+  "conclusion": {
+    "verdict": "propose",
+    "stage": "thinking",
+    "workstream": "remaining-depth91-endpoint",
+    "issue": 8453,
+    "statement": "At the full accepted fixed-Pell depth-tail crossing, the R564 residual has no weak hit at depths 91 through 112. At greater depths, one of two even contexts or their odd exchanges is necessary. An admitted primitive period-four profile also excludes the entire U^5 S cylinder at this crossing. Arbitrarily deep accepted rooted histories refute matched dominance by the entire specified period-31 family and the pure U repetition.",
+    "scope": {
+      "seed": [
+        2,
+        1,
+        1,
+        -2
+      ],
+      "inlet_R_s_squared_t_h": [
+        "3/4",
+        "0",
+        "0",
+        "0"
+      ],
+      "root_tag": 0,
+      "accepted_terminal_tags": {
+        "even": 4,
+        "odd": 10
+      },
+      "retention": "One common value per history",
+      "readout": "Fixed sheet-blind Bell squared score",
+      "squared_threshold": "196/25",
+      "eta": [
+        "1871010966621635361442339354994812366283408444686970436993084599703193/10000000000000000000000000000000000000000000000000000000000000000000000",
+        "5846909270692610504507310484358788644635651390210188571132182599287273251789/31250000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "terminal_ratio": [
+        "21300753418539183401230703031537601347/21267647932558653966460912964485513216",
+        "85203013674156733604922812141919779159/85070591730234615865843651857942052864"
+      ],
+      "S_even": "13223231132231132231132231132232311322311322311322311322311321321321231231"
+    },
+    "longer_profile": {
+      "even_ending": "1322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322311321321321231231",
+      "even_period": "3231",
+      "finite_guide_repetitions": 150,
+      "odd_ending": "2311322311322311322323113223113223113223113223113132231132231132231132231131322311322311322311322311322312312312132132",
+      "odd_period": "3132",
+      "tag_routes": "Even period fixes root tag 0 and its ending reaches 4. Odd connector 2 reaches tag 2, the exchanged period fixes 2, and the exchanged ending reaches 10.",
+      "comparison": "Every history or profile in the U^5 S cylinder is below W by more than 1.85e-114 at equal strength and terminal ratio on the inherited window. The invariant inlet and fixed cut carry this strict comparison through every older prepend.",
+      "block_U": "132231"
+    },
+    "dominance_counterexample": {
+      "family": "P_k=(31)^infinity U^k S for k>=0 with P_infinity=U^infinity S, including the odd exchanges",
+      "family_maximum_on_matched_window": "P_9",
+      "finite_family_bounds": "P_k-P_9<-1e-145 for 0<=k<9. Any candidate in U^10 S has score minus P_9<-6.8e-152, covering all k>=10 and P_infinity.",
+      "witness_suffix": "V=3113132231132 followed by 231132231132231 and S",
+      "strict_squared_score_gap_above_every_family_member": "1.83e-114",
+      "physical_realization": "Fixed-strength exact-tag root steering gives arbitrarily deep accepted rooted histories of both orientations at ratios in the interior of J+. The gap holds at each actual ratio.",
+      "difference_from_P9": {
+        "minimum_divisor_lower_times_1e12": 812898482373,
+        "score_difference_times_grid": [
+          1.8376649967887027e+52,
+          1.8595990392486722e+52
+        ],
+        "shared_rows": 98,
+        "transfer_error_upper_times_grid": 1
+      },
+      "even_root_steering_continuation": "311313223113223113223113223113223231132231132231132231132232311322311322311322311322311321321321231231",
+      "odd_root_steering_continuation": "2322323113223113223113223113223113132231132231132231132231131322311322311322311322311322312312312132132"
+    },
+    "residual": {
+      "excluded_depths_in_R564_scope_inclusive": [
+        91,
+        112
+      ],
+      "minimum_depth": 113,
+      "necessary_even_contexts_before_S": [
+        "13223113223113132231132231132231132231",
+        "23223113223113132231132231132231132231"
+      ],
+      "necessary_odd_contexts_before_exchanged_S": [
+        "23113223113223231132231132231132231132",
+        "13113223113223231132231132231132231132"
+      ],
+      "finite_endpoint_attainment": "open"
+    },
+    "verification": {
+      "method": "Outward integer interval replay with positive exact secant divisors, inherited matched score transfer and exact-tag profile admission, plus a written induction on prepend visits.",
+      "working_directory": "/tmp/ch39-8453-evidence/sshx-r566-final-context-and-proof.QdsaAD8b/remaining-depth91-endpoint",
+      "command": "set -o pipefail\n/home/heca/.local/bin/python3.13 -IBS compare_profiles.py | cmp - comparison-receipt.json",
+      "pipeline_exit_codes": [
+        0,
+        0
+      ],
+      "byte_identical": true,
+      "r564_receipt_byte_identical": true,
+      "audited_frontier": {
+        "child_comparisons": 132,
+        "permanent_cylinder_exclusions": 87,
+        "rooted_ratio_disjointness_checks": 45
+      },
+      "source_pins": {
+        "/tmp/ch39-8453-evidence/sshx-r564-optimizer-and-scope.mNr5Pfpo/alternating-period-dominance/prepend-receipt.json": "05854f50b189664e0310031bdb2bd9acf11762cb90c061c0ea6e1ebad6a59dd0",
+        "/tmp/ch39-8453-evidence/sshx-r564-optimizer-and-scope.mNr5Pfpo/alternating-period-dominance/prepend_automaton.py": "00343bdfa6d680b07c9c8cda272c4e9884f355024c2b36d1610a7c7b32384600",
+        "/tmp/ch39-8453-evidence/sshx-r564-optimizer-and-scope.mNr5Pfpo/alternating-period-dominance/proof.md": "4ae8b07ceb4c0e6e0c0b249b204e7ffe872ebd553466d5d249aee7fecb72d7ad",
+        "/tmp/ch39-8453-evidence/sshx-r564-optimizer-and-scope.mNr5Pfpo/native-run-root/6b1fdee5e3228be4e95d1cd8/attempt-1/result.json": "5689047c8d16e36a2d3891a1e1e07c2065907ad35818816f0c8b870a71edfce1",
+        "/tmp/ch39-8453-evidence/sshx-r564-optimizer-and-scope.mNr5Pfpo/native-run-root/6b1fdee5e3228be4e95d1cd8/attempt-1/status.json": "9954e30cf70cb52db06527bb07f5cc8f18873b52c2abfcbf5ca4fd752f9fcfd8"
+      },
+      "transitive_source_pins_ref": "/tmp/ch39-8453-evidence/sshx-r564-optimizer-and-scope.mNr5Pfpo/alternating-period-dominance/prepend-receipt.json",
+      "artifacts": {
+        "proof.md": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r566-final-context-and-proof.QdsaAD8b/remaining-depth91-endpoint/proof.md",
+          "sha256": "2c0d7c3274bbb98a0f7d7047b213ba6bf5d56c4c1bc2f7bdeb87654ccef02fee"
+        },
+        "compare_profiles.py": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r566-final-context-and-proof.QdsaAD8b/remaining-depth91-endpoint/compare_profiles.py",
+          "sha256": "746e0426835033be5eecacabca85f1b373a2fd48f25451d2ec990cc8673912cd"
+        },
+        "comparison-receipt.json": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r566-final-context-and-proof.QdsaAD8b/remaining-depth91-endpoint/comparison-receipt.json",
+          "sha256": "49c0de3edd65bc61e4fb89cb39e24557cd2c3009f728e6e7a97ac508c3de45c2"
+        }
+      },
+      "evidence_level": "Written proof and reproducible interval certificate"
+    }
+  },
+  "log_ref": "/tmp/ch39-8453-evidence/sshx-r566-final-context-and-proof.QdsaAD8b/native-run-root/6b1fe2d7d1b8a48c7de173f3/attempt-1/worker.stdout.log"
+}

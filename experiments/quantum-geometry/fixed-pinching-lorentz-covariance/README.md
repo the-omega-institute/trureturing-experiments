@@ -12,6 +12,108 @@ Conversely, a monomial \(M\) permutes the diagonal and off-diagonal matrix units
 
 The support condition in this proof is the invertible single-operator case of the strictly incoherent dephasing criterion. Normalization adds the common-trace step. This experiment applies the condition to a specified spin-frame action with fixed measurement data. [Yadin et al., Phys. Rev. X 6, 041028, Eqs. (1)–(3)](https://doi.org/10.1103/PhysRevX.6.041028)
 
+## Closure when both output parameters may change
+
+Fix the computational detector and an input strength \(0<\eta\le1\).
+Let \(W_\eta=\{D_\eta(P_\psi):\psi\ne0\}\), where \(P_\psi\) is the
+normalized pure-state projector. In dimension \(d\ge3\), an invertible
+complex congruence satisfies
+\[
+ F_M(W_\eta)\subseteq\bigcup_{0\le\eta'\le1} W_{\eta'}
+\]
+exactly when \(M\) is monomial. The same equivalence holds for rational
+real filters and the family with integer seed representatives and
+rational pinching strength. This tests closure even when the output
+seed and pinching strength can both be refitted.
+
+For each pair of distinct columns \(j,k\), use seed \(e_j+e_k\).
+Its pinched state is strictly positive on the two occupied coordinates
+and has rank two. The congruence preserves rank, and a row of the
+image has positive diagonal entry exactly when that row meets one of
+the two input columns. Every rank-two output of the prescribed form
+has positive output pinching strength and exactly two occupied
+coordinates. Consequently the union of supports of each pair of
+columns of \(M\) has exactly two rows. If a column had two occupied
+rows, every column would be confined to those rows, which contradicts
+invertibility in \(d\ge3\). Each column therefore has one occupied row,
+and these rows are distinct. Conversely, a monomial congruence maps
+\(D_\eta(P_\psi)\) to \(D_\eta(P_{M\psi})\) by the diagonal and trace
+identities above. For rational \(M\), clear the denominators of \(M\psi\).
+
+For a local filter on \(A\), lift \(g=I+\nu\,n\cdot\sigma\) to
+\(M=g\otimes I_4\) in bit order \(ABC\). In the strictly positive range
+\(0\le\nu<1\), \(M\) is monomial exactly when \(g\) is diagonal since
+\(g\) has strictly positive diagonal entries. Thus for \(\nu>0\) the
+axis must be parallel or antiparallel to the detector's \(Z\) axis.
+At \(\eta=0\) the input is pure and an invertible congruence carries
+it to another pure state. These conclusions use the specified
+single-cell congruence and a fixed detector. [Frozen normalized boost and order-defect result](https://github.com/the-omega-institute/trureturing/pull/40601)
+
+For the rational transverse choice \(g=I+X/2\), use
+\(\psi=e_0+e_1\) and \(\eta=1/2\). The replay finds unnormalized trace
+\(5/4\) and output support \(\{0,1,4,5\}\). For every candidate
+\(D_{\eta'}(P_\varphi)\) the ratio
+\[
+ \frac{|\rho_{ij}|^2}{\rho_{ii}\rho_{jj}}=(1-\eta')^2
+\]
+is constant among occupied pairs. The actual ratios for \((0,4)\) and
+\((0,1)\) are \(1\) and \(1/4\); their cleared residual
+\(|\rho_{04}|^2\rho_{11}-|\rho_{01}|^2\rho_{44}\) is \(3/250\).
+The computational populations and the expectations of
+\(X_A P_{B0}P_{C0}\) and \(P_{A0}P_{B0}X_C\) suffice for this real
+fixture. Both expectations are \(2/5\). The diagonal control
+\(g=I+Z/2\) keeps the same pinching strength and filters the seed.
+
+## Minimum number of two-slot preparations
+
+Fix \(d\ge3\), \(0<\eta\le1\), and an arbitrary graph \(G\) on the \(d\)
+detector coordinates. For each edge \(\{j,k\}\), prepare the pinched state
+with seed \(e_j+e_k\). Test whether its image under an invertible
+normalized congruence \(F_M\) lies in some \(W_{\eta'}\), allowing an
+arbitrary complex output seed and output \(0\le\eta'\le1\).
+
+These tests force \(M\) to be monomial for every invertible complex \(M\)
+if and only if every vertex has degree at least two.
+
+Each passing edge requires exactly two rows in the union of its two
+column supports, as in the family closure proof. Every column is
+nonzero. If a column \(j\) had two or more occupied rows, each neighbor
+would be supported on the same two rows and \(j\) would have exactly
+two occupied rows. Two distinct neighbors would put three columns in
+a two-dimensional subspace, contrary to invertibility.
+
+Conversely, suppose \(j\) has one neighbor \(k\). If \(j\) is isolated,
+choose any \(k\ne j\). Use the shear \(M=I+\alpha E_{kj}\) with
+\(\alpha\ne 0\). It is invertible and is not monomial. Every tested
+edge avoiding \(j\) is fixed as a state. If \(\{j,k\}\) is tested, its
+filtered state remains on that two-coordinate subspace. Every PSD
+density matrix of trace one on a two-coordinate subspace belongs
+to the union of the complex pinched pure families. For positive
+populations \(a,b\), take a pure seed with moduli \(\sqrt a,\sqrt b\)
+and relative phase matching the off-diagonal entry \(c\). The
+strength \(\eta'=1-|c|/\sqrt{ab}\) is in \([0,1]\), since positivity
+gives \(|c|\le\sqrt{ab}\). If one population vanishes, positivity
+forces zero coherence and the state is pure. The shear therefore
+passes the prescribed tests.
+
+The handshaking identity gives a lower limit of \(d\) tested edges.
+A cycle has degree two at every vertex and attains the limit. This
+count concerns two-slot input preparations and free complex refits.
+The dimension-eight protocol thus needs eight pair preparations for
+this certification criterion.
+For rational input strength the same minimum holds even with rational
+output strength and integer seed representatives. Put \(t=1-\eta\).
+On the only potentially changed edge the shear on its ordered pair is
+\(\begin{psmallmatrix}1&0\\s&1\end{psmallmatrix}\), and the raw image is
+\[
+ \frac12\begin{pmatrix}1&s+t\\s+t&s^2+2ts+1\end{pmatrix}.
+\]
+For \(0<t<1\), take \(s=-2t\). The image has trace one and is precisely the
+pinched state of \(e_j-e_k\) at the original strength. When \(t=0\), take
+\(s=4/3\). The image has diagonal ratio \(25/9\), and the refit uses
+seed \(3e_j+5e_k\) and \(\eta'=1/5\). Thus every failing graph admits a
+rational nonmonomial shear that passes all its pair tests.
+
 ## A sharp trace-distance lower bound along the boost ray
 
 Write \(P=\sigma_x\otimes I_4\) and \(B=e^{rP}\). On the spinor factor this is the real determinant-one matrix with diagonal \(\cosh r\) and off-diagonal \(\sinh r\). Its Lorentz action has rapidity \(2r\). Let \(t=\tanh(2r)\), \(\delta=1-\eta\) and \(x=\operatorname{tr}(P\rho)\). Since \(P^2=I\) and \(\Delta(P)=0\), cycling the trace gives \(x\mapsto(x+t)/(1+tx)\) under the boost and \(x\mapsto\delta x\) under pinching. The difference between the two expectation values is
@@ -64,3 +166,7 @@ For the fixed-channel inference, prepare the spin independently of the spectator
 2\delta_{\rm first}+2\frac{1+\beta}{1-\beta}\delta_{\rm last}
 \]
 to the error radius of the order difference before dividing by \(\beta\). At \(\beta=4/5\) this contribution is \(2\delta_{\rm first}+18\delta_{\rm last}\).
+
+## Ordered quaternion filters on the closed Bloch ball
+
+For two successive spin filters in the fixed Pauli chart, the right filter acts first. An exact noncentral input gives normalized \(Z\) readouts \(3/31\) and \(3/35\) in the two orders. A rank-one boundary input has first trace \(9/20\) and ordered product trace zero. [Premises, calculation, and exact replay](ordered-quaternion-bloch.md)

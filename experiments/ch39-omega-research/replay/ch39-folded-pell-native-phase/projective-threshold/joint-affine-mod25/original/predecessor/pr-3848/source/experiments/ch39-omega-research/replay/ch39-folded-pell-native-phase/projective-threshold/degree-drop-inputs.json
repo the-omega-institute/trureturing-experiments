@@ -1,0 +1,79 @@
+{
+  "r580_leading": {
+    "receipt": {
+      "original_path_under_ch39_8453_evidence": "sshx-r580-length-and-asymptotic-frontier.F1rdP6s5/algebraic-root-leading-coefficient/replay.json",
+      "sha256": "c65e1e5dd63e7997a1d5be85a74d39def385b065c78e3e5de1ebea2247c19969",
+      "portable_file": "leading-coefficient-r580.json"
+    },
+    "program": {
+      "original_path_under_ch39_8453_evidence": "sshx-r580-length-and-asymptotic-frontier.F1rdP6s5/algebraic-root-leading-coefficient/replay.py",
+      "sha256": "5ad9e9514b312063977befe658451e28774f0f8d73952faad26db62131063dd6"
+    },
+    "proof": {
+      "original_path_under_ch39_8453_evidence": "sshx-r580-length-and-asymptotic-frontier.F1rdP6s5/algebraic-root-leading-coefficient/proof.md",
+      "sha256": "8bfe85528549cc9fa6cbed87419b85d191f12ffb3682146e2e0e138427547182"
+    }
+  },
+  "r581_leading_review": {
+    "verdict": "approve",
+    "receipt": {
+      "original_path_under_ch39_8453_evidence": "sshx-r581-fifth-order-and-replay.O0jz3CvF/leading-coefficient-independent/independent-replay.json",
+      "sha256": "03170f56e6e488fd702d19aa1fdfce469d70e204e0762e5845ed717f232cf7de"
+    },
+    "reproduced_r580_stdout": {
+      "original_path_under_ch39_8453_evidence": "sshx-r581-fifth-order-and-replay.O0jz3CvF/leading-coefficient-independent/r580-replay.stdout.json",
+      "sha256": "c65e1e5dd63e7997a1d5be85a74d39def385b065c78e3e5de1ebea2247c19969"
+    },
+    "program": {
+      "original_path_under_ch39_8453_evidence": "sshx-r581-fifth-order-and-replay.O0jz3CvF/leading-coefficient-independent/verify_independent.py",
+      "sha256": "d25c1b8f293101d625fb5cd3d4e09797293baf0d73d5fd99a41d8affb7ed578a"
+    },
+    "review": {
+      "original_path_under_ch39_8453_evidence": "sshx-r581-fifth-order-and-replay.O0jz3CvF/leading-coefficient-independent/review.md",
+      "sha256": "b6ec3bbeba31396324cafaba0e27e2a9144522d3b35cfa2949a8c4ed3b9cd63b"
+    }
+  },
+  "mandatory_degree_drop": {
+    "receipt": {
+      "original_path_under_ch39_8453_evidence": "8453-leading-filter-root.4EZTMuGt/rows.json",
+      "sha256": "b2c0259e9dd98c6fd0a6322d381330b6b8f2ebbeb308d5dbced26d50544ffc16",
+      "portable_file": "degree-drop-root.json"
+    },
+    "program": {
+      "original_path_under_ch39_8453_evidence": "8453-leading-filter-root.4EZTMuGt/replay.py",
+      "sha256": "a637adff66f73ef7b0ae1b785327e0d6375ce6fdaa72b1160231906735dbf9e3"
+    },
+    "proof": {
+      "original_path_under_ch39_8453_evidence": "8453-leading-filter-root.4EZTMuGt/proof.md",
+      "sha256": "0a944d2cfc8948c8e9bb2e3eba2d5a094d1301ab2a21be6f05cb8a073e184445"
+    }
+  },
+  "mandatory_degree_drop_review": {
+    "verdict": "approve",
+    "receipt": {
+      "original_path_under_ch39_8453_evidence": "8453-leading-filter-independent.ifddU1Lh/receipt.json",
+      "sha256": "8c8a9ed972855e222422532a2caf486b89e899515df6d2bf961cb676455f2ee7",
+      "portable_file": "degree-drop-independent.json"
+    },
+    "program": {
+      "original_path_under_ch39_8453_evidence": "8453-leading-filter-independent.ifddU1Lh/audit.py",
+      "sha256": "babdc8fb7051e2aca82239bf4aee5de03d3faed784472c109617f69f18327522"
+    },
+    "review": {
+      "original_path_under_ch39_8453_evidence": "8453-leading-filter-independent.ifddU1Lh/review.md",
+      "sha256": "fa306442e4ce13c7e37038607ae09dc9d6a6c513a486adc59eca99d4ea301808"
+    },
+    "reproduced_endpoint_stdout": {
+      "original_path_under_ch39_8453_evidence": "8453-leading-filter-independent.ifddU1Lh/prior-replay.json",
+      "sha256": "b9767e4e4e8a854b26d9188be887905dcdcd7f291d6a89411bae781b8b698e73"
+    },
+    "reproduced_endpoint_exit": {
+      "original_path_under_ch39_8453_evidence": "8453-leading-filter-independent.ifddU1Lh/prior-replay.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "reproduced_endpoint_stderr": {
+      "original_path_under_ch39_8453_evidence": "8453-leading-filter-independent.ifddU1Lh/prior-replay.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "backward_gap_numerator_e35": 486437626250097177331241306197673,
+  "backward_root_boxes": 50,
+  "cut_counts": [
+    39,
+    169,
+    107
+  ],
+  "cut_maxima_e105": [
+    -1377990673443755755778493533123270932647103322407,
+    -38483180892813410614008417152263352547521549080,
+    -50740904632101464842
+  ],
+  "direct_screens": {
+    "113": {
+      "class_intervals": 57942,
+      "minimum_gap_numerator": 0,
+      "overlap_class_intervals": 1552,
+      "physical_terminal_tag": 10,
+      "words_by_interval_side": {
+        "above": 104136132588424134656,
+        "below": 100582442424705364606,
+        "overlap": 30329623861971124224
+      }
+    },
+    "116": {
+      "class_intervals": 62640,
+      "minimum_gap_numerator": 0,
+      "overlap_class_intervals": 286,
+      "physical_terminal_tag": 4,
+      "words_by_interval_side": {
+        "above": 3474315583149934903296,
+        "below": 2731048044453952443210,
+        "overlap": 140937742023829487616
+      }
+    },
+    "119": {
+      "class_intervals": 67338,
+      "minimum_gap_numerator": 2028364664876394624046610927752025273,
+      "overlap_class_intervals": 0,
+      "physical_terminal_tag": 10,
+      "words_by_interval_side": {
+        "above": 97237117551943547355136,
+        "below": 74113019428004807166158
+      }
+    }
+  },
+  "dyadic_denominator": 340282366920938463463374607431768211456,
+  "premise": "ratio enclosure conditional on the pinned native recurrence and invariant box",
+  "target_dyadic": [
+    340812054696626934419691248504601621552,
+    340812054696626934419691248567679116636
+  ],
+  "target_e105": [
+    1001556612470053551525904210712586329285033630297478027976506884939330142265232245062368030017124148387957,
+    1001556612470053551525904210897954427121004762783821972032070096947540872286443531530536476420000000000000
+  ]
+}

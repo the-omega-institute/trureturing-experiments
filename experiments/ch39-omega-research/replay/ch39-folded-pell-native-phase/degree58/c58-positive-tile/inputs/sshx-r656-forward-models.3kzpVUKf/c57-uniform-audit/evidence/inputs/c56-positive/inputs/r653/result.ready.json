@@ -1,0 +1,291 @@
+{
+  "conclusion": {
+    "status": "completed",
+    "scope": "Degree-56 critical reference ranking, leading mixed-inlet and terminal-phase corrections, and a uniform physical lower bound for the pinned Chapter 39 finite Pell model.",
+    "assumptions": {
+      "model_revision": "33b070763fe518b562f133e8d4abe9b2ea54f734",
+      "seed": "w*w^T/10 for w=(2,1,1,-2)^T",
+      "reader": "B=ZZ+ZX+XZ-XX",
+      "retention": "1-eta",
+      "row_convention": "Chronological, side reflection exchanges 0 and 1 and negates T."
+    },
+    "degree55_tie_at_depth54": {
+      "s": "101010101010101010101010101010101010101010101010101021",
+      "t": "001010101010101010101010101010101010101010101010101021",
+      "first_difference": {
+        "higher": "t",
+        "lower": "s",
+        "degree": 56,
+        "gap": "134217725/324518553658426726783156020576256",
+        "gap_formula": "134217725/2^108"
+      },
+      "C56_by_suffix": {
+        "101010101010101010101010101010101010101010101010101021": "1009562959110155735772433223231972141748200098035487308226487040339/23384026197294446691258957323460528314494920687616",
+        "001010101010101010101010101010101010101010101010101021": "1009562959110155735772433223231972141748209769441828052477770905939/23384026197294446691258957323460528314494920687616"
+      }
+    },
+    "degree56_ranking_at_depth55": {
+      "classes": [
+        {
+          "suffixes_ending_in_1": [
+            "0s",
+            "1s"
+          ],
+          "gap_from_minimum": "0",
+          "multiplicity_with_reflection": 4
+        },
+        {
+          "suffixes_ending_in_1": [
+            "2s"
+          ],
+          "gap_from_minimum": "3/2^112",
+          "multiplicity_with_reflection": 2
+        },
+        {
+          "suffixes_ending_in_1": [
+            "1t",
+            "0t"
+          ],
+          "gap_from_minimum": "134217725/2^108",
+          "multiplicity_with_reflection": 4
+        },
+        {
+          "suffixes_ending_in_1": [
+            "2t"
+          ],
+          "gap_from_minimum": "2147483603/2^112",
+          "multiplicity_with_reflection": 2
+        }
+      ],
+      "C56": "1009562959110155735772433223231972141748200098035491811826114410835/23384026197294446691258957323460528314494920687616",
+      "C56_numerator": "1009562959110155735772433223231972141748200098035491811826114410835",
+      "C56_denominator_power_of_two": 164,
+      "P56_low_to_high": [
+        "0",
+        "0",
+        "7/32",
+        "19/64",
+        "621/2048",
+        "2269/8192",
+        "15985/65536",
+        "8147/32768",
+        "1436639/4194304",
+        "19062249/33554432",
+        "131665715/134217728",
+        "908470699/536870912",
+        "50102424777/17179869184",
+        "173804898101/34359738368",
+        "4882184322501/549755813888",
+        "1085256269027/68719476736",
+        "3989643753390221/140737488355328",
+        "28779052168727927/562949953421312",
+        "415450938806449365/4503599627370496",
+        "748194148681583201/4503599627370496",
+        "42991309999525928349/144115188075855872",
+        "616176452095844629867/1152921504606846976",
+        "4414406098033311665169/4611686018427387904",
+        "15846115126991367625575/9223372036854775808",
+        "3653751445089615902873721/1180591620717411303424",
+        "6602135370126709463648755/1180591620717411303424",
+        "381729128261329194155258345/37778931862957161709568",
+        "1373174357077153206768748539/75557863725914323419136",
+        "78465481079418551915457511657/2417851639229258349412352",
+        "558404099176442216236121586477/9671406556917033397649408",
+        "8016236108369590087780261379981/77371252455336267181195264",
+        "7364681577585769245479045188563/38685626227668133590597632",
+        "7094903236598125744402760801996787/19807040628566084398385987584",
+        "105859537543538777096078903891353905/158456325028528675187087900672",
+        "735447707223223799382845087193854643/633825300114114700748351602688",
+        "4462765251027327067331075867749057229/2535301200456458802993406410752",
+        "198251716983575095594098536209643050991/81129638414606681695789005144064",
+        "812520794547386557027106645079951269029/162259276829213363391578010288128",
+        "47874110822378326792163292602962895571851/2596148429267413814265248164610048",
+        "158984891195930975439251103025669447645305/2596148429267413814265248164610048",
+        "37219625707150597965426668457080621700860491/332306998946228968225951765070086144",
+        "-143473694151704119729884050427571689533162435/1329227995784915872903807060280344576",
+        "-14763971931882061367198349216012914850877140717/10633823966279326983230456482242756608",
+        "-34822913651484349406206839951413238874915067809/10633823966279326983230456482242756608",
+        "2182921124755076108342421622721333760537840322413/340282366920938463463374607431768211456",
+        "192034962533941801672640911517033805628537996604943/2722258935367507707706996859454145691648",
+        "2101516589299802178061715872788115186952440102000861/10889035741470030830827987437816582766592",
+        "-2518622975619124124173911479734154629994403062559075/10889035741470030830827987437816582766592",
+        "-21110169224893482957831122184099625366291178199570549895/5575186299632655785383929568162090376495104",
+        "-33328777015336227304442305499643049234978568136811974289/2787593149816327892691964784081045188247552",
+        "1924139027289378459576356404199348522860177043315362411297/178405961588244985132285746181186892047843328",
+        "86761969942195236925016535609245287748301354301027112856721/356811923176489970264571492362373784095686656",
+        "9723409165890602875636530256178139966504854577275409720079183/11417981541647679048466287755595961091061972992",
+        "-28084286621780397499035815512965555072156035835819386004971721/45671926166590716193865151022383844364247891968",
+        "-6632496616707949123941008999780209100116370008619074818278174021/365375409332725729550921208179070754913983135744",
+        "-12553456028712077678405932091340748437985510745644169394160720723/182687704666362864775460604089535377456991567872",
+        "1009562959110155735772433223231972141748200098035491811826114410835/23384026197294446691258957323460528314494920687616"
+      ],
+      "degree57_splits": [
+        {
+          "lower": "0101010101010101010101010101010101010101010101010101021",
+          "higher": "1101010101010101010101010101010101010101010101010101021",
+          "degree": 57,
+          "gap": "167772157/1298074214633706907132624082305024"
+        },
+        {
+          "lower": "1001010101010101010101010101010101010101010101010101021",
+          "higher": "0001010101010101010101010101010101010101010101010101021",
+          "degree": 57,
+          "gap": "704643057/1298074214633706907132624082305024"
+        }
+      ],
+      "strict_reference_after_degree57": "0101010101010101010101010101010101010101010101010101021",
+      "strict_reference_reflection": "1010101010101010101010101010101010101010101010101010120"
+    },
+    "physical_correction": {
+      "physical_mass_at_matched_phase": "At depth 54 the degree-56 correction is 2^-106*x_b,in. A preceding side has x_b,in=1/64+O(eta), hence adds 2^-112 to C56. At depth 55 the matched-inlet correction starts at degree 57 with weight 2^-108*x_b,in.",
+      "new_attachment_addresses_zero_based": [
+        0,
+        10,
+        0,
+        0,
+        0,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        1,
+        37
+      ],
+      "new_attachment_rows": "00000101010101010101010101010101010101010101010101010101021",
+      "new_attachment_pullback": "+B",
+      "new_attachment_degree57_mass_correction": "1/20769187434139310514121985316880384",
+      "old_attachment_depth55_suffix": "0001010101010101010101010101010101010101010101010101021",
+      "old_attachment_C56_at_critical_phase": "1009562959110155735772433223231972141748209769441832556077398276435/23384026197294446691258957323460528314494920687616",
+      "Y28_low_to_high": [
+        "0",
+        "0",
+        "0",
+        "3/16",
+        "15/64",
+        "301/2048",
+        "253/2048",
+        "12055/65536",
+        "87001/262144",
+        "6888335/8388608",
+        "2198109/1048576",
+        "1287229717/268435456",
+        "10872414071/1073741824",
+        "350116602777/17179869184",
+        "339846702277/8589934592",
+        "615137185436087/8246337208320",
+        "302328782416367/2199023255552",
+        "35049868360745323/140737488355328",
+        "94142923601791091/211106232532992",
+        "3581934069476467037/4503599627370496",
+        "25673557152472516815/18014398509481984",
+        "15638322821597365078387/6052837899185946624",
+        "170962494612090561173/36028797018963968",
+        "80894782628113563790339/9223372036854775808",
+        "1781589030601195358303663/110680464442257309696",
+        "170663134903768637789227303/5902958103587056517120",
+        "7454400711046907457258987/147573952589676412928",
+        "9883341900212854715607706715/113336795588871485128704",
+        "164976090449987497312577313701/1057810092162800527867904"
+      ],
+      "a28": "164976090449987497312577313701/1057810092162800527867904",
+      "a28_formula": "164976090449987497312577313701/(7*2^77)",
+      "phase_penalty": "(lambda-a28)^2/8 at degree 56 for y_end=Y27+lambda*eta^28 and bounded lambda",
+      "omitted_Y28_penalty": "27217110420162455913517773811825593300298169834533362317401/8951697528651780373997569600387233495392586825728",
+      "accuracy_for_attainment": "y_end=Y28+o(eta^28) on the winning native suffix"
+    },
+    "uniform_physical_lower_bound": {
+      "losses": [
+        "D_plus",
+        "D_abs"
+      ],
+      "inequality": "D >= P56(eta)-(9*3^55+6*2^912)*eta^57",
+      "eta_max": "1/347103016820104669639682013262188072538242851788718203012862610454184483325834538747934831088432769749359540375737958645366784",
+      "eta_max_formula": "1/(2^30*54^2*124^54)",
+      "maximum_pruning_error_over_gap": "2048/67797"
+    },
+    "verification": {
+      "arithmetic": "Exact matched mass recurrence and independent unit-trace block-square Newton jets modulo eta^29. The critical loss is exact through degree 57.",
+      "compared": "Full inherited P55, depth-54 gap, all six depth-55 branches and reflections, critical Y28, matched mixed-inlet and phase controls.",
+      "repeat_exit": 0,
+      "repeat_stdout_byte_identical": true,
+      "source_sha256": {
+        "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-proof-recovery/runner-result.ready.json": "06fd99e146b011fbcb78ed55f409d2114f7facf104871d9751b204cf5e83b2b3",
+        "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-collision-structure/envelope.ready.json": "8b47623c416df7ad797310db25c3953694096a04edd6f135d50eb2c56f68dfa3",
+        "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-proof-recovery/PROOF.md": "9037a851c120a4441461508f96aecc09e764ff76118777c30014c163d1e0aaaf",
+        "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-collision-structure/PROOF.md": "86e4543cfa0b7e41273e80cbf87b4ec5ec090b56907c238f1e449b13bf7965f3",
+        "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-proof-recovery/derive_c55.py": "d31a5b3dfb0e7cf62d2ca53d03f41e686e056bfaf9b7c52b5e5b104d36143e92",
+        "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-proof-recovery/replay_evidence.py": "f65989b20003e121f3c65fa2bc6e154a70497a530bb7978f588a574defa7ee11",
+        "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-collision-structure/structure.py": "46b0f19fef7704e0d3192b9c78a1d31d34c1eeacf9c3d6aa3b3994807082e998",
+        "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-proof-recovery/sources/sshx-r649-coherent-order-and-depth805.Rmx069aY/pell-c53-positive/inputs/model/pinned.lean": "5f36daf71d2d4159c4a7863e8293ce9ccf014599f52e733def01335cb22fc2f7",
+        "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-proof-recovery/sources/sshx-r649-coherent-order-and-depth805.Rmx069aY/pell-c53-positive/inputs/model/u1_chart.py": "f71cc4390ff41a4a134056593d3301229ed4ad56398a2f2f77c489dcbadb3104",
+        "/tmp/ch39-8453-evidence/sshx-r652-frontier-reconcile.XHR4eBxz/c55-proof-recovery/sources/sshx-r649-coherent-order-and-depth805.Rmx069aY/pell-c53-positive/inputs/model/r623_audit.py": "d5029bef0a48cbedceca49098a308b3f4fa4a7d1c0025f7baf685cc2b4b7e2d1",
+        "/tmp/ch39-8453-evidence/sshx-r648-sharp-coherent-and-pell.tWNxh1TJ/pell-c52-uniform/uniform.py": "289d10fb73584f7fa642d7eddc3dbc6c626b28a58ff0bc7a88587ebdbfd76e5a",
+        "/tmp/ch39-8453-evidence/sshx-r648-sharp-coherent-and-pell.tWNxh1TJ/pell-c52-uniform/exact.py": "453199240277c7c95927fa2e064e8231c139270a3575e69efdc91235362b22b0",
+        "/tmp/ch39-8453-evidence/sshx-r647-frontier-and-registration.yYpNOfYN/pell-c51-uniform/inputs/r646-uniform/inputs/r645-uniform/inputs/r644-c48-uniform/inputs/interval.py": "0770ffc134d263d26934a5434489a6bb456114cdc78f2a480708252a615ff625",
+        "/tmp/ch39-8453-evidence/sshx-r647-frontier-and-registration.yYpNOfYN/pell-c51-uniform/inputs/r646-uniform/inputs/r645-uniform/inputs/r644-c48-uniform/bounds.py": "5d260f64a9414232e178ed69c6b4969b37350415562f5e075850141fed29aff8",
+        "/tmp/ch39-8453-evidence/sshx-r647-frontier-and-registration.yYpNOfYN/pell-c51-uniform/inputs/r646-uniform/inputs/r645-uniform/inputs/r644-c48-uniform/inputs/pinned.lean": "5f36daf71d2d4159c4a7863e8293ce9ccf014599f52e733def01335cb22fc2f7"
+      }
+    },
+    "first_failure": "An optional omitted-phase probe attempted to put a non-dyadic rational in a dyadic series. The corrected exact probe uses dyadic unit offsets and evaluates the omitted-term correction with the rational curvature formula.",
+    "remaining_question": "Physical attainment at degree 56 requires sharper phase selection than the archived degree-55 guarantee.",
+    "artifacts": {
+      "proof": "/tmp/ch39-8453-evidence/sshx-r653-thresholds-and-closure.cPgUT5zS/c56-first-split/PROOF.md",
+      "verifier": "/tmp/ch39-8453-evidence/sshx-r653-thresholds-and-closure.cPgUT5zS/c56-first-split/verify_c56.py",
+      "exact_output": "/tmp/ch39-8453-evidence/sshx-r653-thresholds-and-closure.cPgUT5zS/c56-first-split/exact-c56.json",
+      "sha256": {
+        "PROOF.md": "3029ae6f43dd23bbdae3f468f992a1cb9e02d2d77cbc1424baa0e339eaf710a7",
+        "verify_c56.py": "9721180366ecac8d0b6dbf6fbfc6f418c7041e4ef228306bf25b345f1d1ebc08",
+        "exact-c56.json": "d52e75095c2e233e92c4377cbb1364bfe1a5232d451ac8bd6760b9b0102d6703"
+      }
+    }
+  },
+  "log_ref": "/home/heca/.sshx/6b212fc0c21a63d36a1de154/attempt-1/worker.stdout.log"
+}

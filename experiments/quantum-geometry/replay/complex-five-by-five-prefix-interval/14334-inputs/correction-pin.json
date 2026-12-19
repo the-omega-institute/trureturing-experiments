@@ -1,0 +1,10 @@
+{
+  "commit": "9da576e9f526533de10828eaade7536c3e37b30d",
+  "pull_request": "https://github.com/the-omega-institute/trureturing-experiments/pull/3448",
+  "original_issue_correction": "https://github.com/the-omega-institute/trureturing-experiments/pull/3441#issuecomment-7644355435",
+  "blob_ids": {
+    "verify_residual_gram_crossing_14335.py": "d309063a6f11c5d70e62bfcdc59e2332ce9a535c",
+    "residual-gram-crossing-14335.md": "0b3a12aabe3a8b8f3824010c64d0674b77b3d62a",
+    "residual-gram-crossing-14335.replay.json": "f18a13f19369c28b7dd22ec29a86480da66e125a"
+  }
+}

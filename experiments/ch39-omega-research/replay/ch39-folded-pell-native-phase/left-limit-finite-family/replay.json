@@ -1,0 +1,130 @@
+{
+  "axis_pair": [
+    0,
+    10
+  ],
+  "exact_matrix_prefix_checks": 120,
+  "fine_cycle": [
+    11,
+    16,
+    11,
+    16,
+    0,
+    10
+  ],
+  "interval_replays": [
+    {
+      "axis_pairs": 2,
+      "beats": 82,
+      "eta": "1/10",
+      "fine_cycles": 13,
+      "loss_over_endpoint_eta_squared": [
+        "0.269602132647",
+        "0.269602132648"
+      ],
+      "precision_bits": 4096,
+      "ratio_excess": [
+        "0.005162136687",
+        "0.005162136688"
+      ],
+      "signed_score": [
+        "2.820801624897",
+        "2.820801624898"
+      ]
+    },
+    {
+      "axis_pairs": 8,
+      "beats": 388,
+      "eta": "1/32",
+      "fine_cycles": 62,
+      "loss_over_endpoint_eta_squared": [
+        "0.232855360601",
+        "0.232855360602"
+      ],
+      "precision_bits": 4096,
+      "ratio_excess": [
+        "0.000133916180",
+        "0.000133916181"
+      ],
+      "signed_score": [
+        "2.827783946603",
+        "2.827783946604"
+      ]
+    },
+    {
+      "axis_pairs": 36,
+      "beats": 1002,
+      "eta": "1/128",
+      "fine_cycles": 155,
+      "loss_over_endpoint_eta_squared": [
+        "0.222148473967",
+        "0.222148473968"
+      ],
+      "precision_bits": 4096,
+      "ratio_excess": [
+        "0.000016458165",
+        "0.000016458166"
+      ],
+      "signed_score": [
+        "2.828388774479",
+        "2.828388774480"
+      ]
+    },
+    {
+      "axis_pairs": 147,
+      "beats": 774,
+      "eta": "1/512",
+      "fine_cycles": 80,
+      "loss_over_endpoint_eta_squared": [
+        "0.219591885337",
+        "0.219591885338"
+      ],
+      "precision_bits": 4096,
+      "ratio_excess": [
+        "0.000001822952",
+        "0.000001822953"
+      ],
+      "signed_score": [
+        "2.828424755439",
+        "2.828424755440"
+      ]
+    },
+    {
+      "axis_pairs": 294,
+      "beats": 5142,
+      "eta": "1/1024",
+      "fine_cycles": 759,
+      "loss_over_endpoint_eta_squared": [
+        "0.219170260989",
+        "0.219170260990"
+      ],
+      "precision_bits": 16384,
+      "ratio_excess": [
+        "0.000000266271",
+        "0.000000266272"
+      ],
+      "signed_score": [
+        "2.828426533556",
+        "2.828426533557"
+      ]
+    }
+  ],
+  "mixed_pair": [
+    11,
+    16
+  ],
+  "normalized_leading_loss": "7/32",
+  "source_commit": "33b070763fe518b562f133e8d4abe9b2ea54f734",
+  "source_sha256": {
+    "HurwitzChiralParity.lean": "e306981c47437fe3d1183b9ecc53fa9070e1b7a1f92acb3d5e1113102b2b61d0",
+    "HurwitzGateRelation.lean": "d72f1c4c19f3289cd21f894c27a54c2528ceba4180f8e53625101c854954b80e",
+    "Klein64TwoSheetPurity.lean": "7d4bf6f79bef2e61e0f5f499f3e5c3fb22d9e380911072bbd98c561145c8823e",
+    "LabelledQubit/LaboratoryFrame.lean": "e8a5f647adb1f4dc685eced665c65d23db4d0305a275c8cf04862da2a66b4f0d",
+    "LabelledQubit/PhysicalMatrix.lean": "f212414e989e4983fc96f0543e3b434c27c9d00aa53eb4dc16692c141cc35846",
+    "NativeCyclicSpinObstruction.lean": "63c00f6206526f98b7be96059cd94eccb85c8fcd1be1feb976df63dbdba1dbd1",
+    "SheetBeat/Klein64NineMatrixSquare.lean": "5f36daf71d2d4159c4a7863e8293ce9ccf014599f52e733def01335cb22fc2f7",
+    "SheetBeat/PellBellReadoutCap.lean": "fcce9ad2fbd25797c81e247ab8b11796bda269ed18c8129762c74149c0cc79d3",
+    "SheetBeat/PellLaboratoryBellGap.lean": "bed89069622733e783a577c1059476e9088f1b3fec96009a71393d1dccc8f6dc",
+    "SheetBeat/PellLaboratoryTransport.lean": "a01b66efa2f8783028c3b0ca0effd49867dccd6ad0613a941d1869f883ed26ad"
+  }
+}

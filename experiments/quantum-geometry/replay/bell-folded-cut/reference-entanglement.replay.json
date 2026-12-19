@@ -1,0 +1,137 @@
+{
+  "source_calibration_sha256": "6389cbcb8794b2bae5736a1ac9b06fcc16b1217e2232f3374dde01c45bc090c5",
+  "reference_basis_order": [
+    16,
+    48,
+    "R"
+  ],
+  "contrast_nonzero_spectrum": {
+    "eigenvalue_square": "3/4",
+    "multiplicity_each_sign": 2
+  },
+  "singleton_zero_compressions": {
+    "S": [
+      [
+        "0",
+        "0",
+        "0",
+        "-1/2"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "1/2",
+        "0"
+      ],
+      [
+        "-1/2",
+        "0",
+        "0",
+        "-1/2"
+      ]
+    ],
+    "T": [
+      [
+        "0",
+        "0",
+        "0",
+        "1/2"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "-1/2",
+        "0"
+      ],
+      [
+        "1/2",
+        "0",
+        "0",
+        "1/2"
+      ]
+    ],
+    "R": [
+      [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "1/2",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "-1/2",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    ]
+  },
+  "fully_separable_max_abs_fidelity_gap": "1/2",
+  "biseparable_max_abs_fidelity_gap": "(1 + sqrt(5))/4",
+  "ab_joint_weight_factor": "361/2600",
+  "biseparable_max_abs_joint_gap": "361*(1 + sqrt(5))/10400",
+  "unrestricted_max_abs_joint_gap": "361*sqrt(3)/5200",
+  "witnesses": [
+    {
+      "unnormalized_amplitudes": [
+        2,
+        0,
+        0,
+        -1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "norm_squared": 9,
+      "fidelity_SR": "8/9",
+      "fidelity_TR": "1/18",
+      "fidelity_gap": "5/6",
+      "joint_click_SR": "361/2925",
+      "joint_click_TR": "361/46800",
+      "signed_joint_gap": "361/3120"
+    },
+    {
+      "unnormalized_amplitudes": [
+        6,
+        0,
+        0,
+        -2,
+        0,
+        9,
+        0,
+        0
+      ],
+      "norm_squared": 121,
+      "fidelity_SR": "225/242",
+      "fidelity_TR": "8/121",
+      "fidelity_gap": "19/22",
+      "joint_click_SR": "3249/25168",
+      "joint_click_TR": "361/39325",
+      "signed_joint_gap": "6859/57200"
+    }
+  ]
+}

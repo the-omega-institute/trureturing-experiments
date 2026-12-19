@@ -1,0 +1,150 @@
+{"conclusion":{"verdict":"propose","issue":8453,"depth":126,"claim":"At the full accepted fixed-strength depth-tail crossing tau, H_w(tau) < 196/25 for every accepted native root-0 word of chronological depth 126.","model":"Definite-sheet seed qq^T/10 with q=(2,1,1,-2), all 64 native J.5 addresses, chronological pinching followed by trace-normalized squaring, fixed sheet-blind ZZ+ZX+XZ-XX readout, and one retention c=1-eta throughout each word.","physical_terminal_tag_on_frontier":4,"residual_upper":0,"proof":{"inherited_premises":["At the full accepted fixed-strength depth-tail crossing tau, the independently verified depth-120–123 audit gives a depth-independent inclusive localization: for any accepted root-0 word of depth at least 74, H_w(tau) >= 196/25 implies that R_w(tau) is in the outward closed window J and its final 74 rows are on the signed frontier or its side exchange.","The same audit supplies the chart seed R=3/4, the invariant |h| <= M=137/10000 across the closed strength bracket, and the exact row multipliers. Row 3 multiplies R by c=1-eta. Row 1 or 2 with sign sigma=+1 or -1 multiplies R by (1+sigma*e*h)/(1-e), where e=eta/(2-eta).","The proposed depth-125 receipt supplies a matching window, strength bracket, and common 49-row canonical ending. The depth-126 exclusion uses the audited localization directly."],"ratio_bound":["Write [eta_lo,eta_hi] for the closed strength bracket and e_i=eta_i/(2-eta_i). Set c_lo=1-eta_hi, c_hi=1-eta_lo, a=(1-e_lo*M)/(1-e_lo), and b=(1+e_hi*M)/(1-e_hi).","For any u in [-M,M], the side factor (1+e*u)/(1-e) increases with e and u, since its two derivatives are (1+u)/(1-e)^2 > 0 and e/(1-e) > 0. Thus every side factor lies in [a,b]. Every center factor lies in [c_lo,c_hi].","For a 126-row word with k centers, R is between L(k)=(3/4)*c_lo^k*a^(126-k) and U(k)=(3/4)*c_hi^k*b^(126-k). Both product bounds decrease strictly with k because 0<c_lo<=c_hi<1<a<=b.","Exact rational evaluation gives U(43) < 97/100 < J_lo <= J_hi < 26/25 < L(42). Hence k<=42 implies R>J_hi and k>=43 implies R<J_lo. The split covers all 3^126 row words across the closed strength bracket.","The exact replay rounds L(42) down and U(43) up on 2^128. The smaller of the resulting positive distances to the closed window is 12801491247942266386302430750706430243/2^128. A weak score hit at tau would put R in J and contradict this separation."],"native_admission":["A row flips parity in the rooted native DFA. The reachable tags at the length-74 split (row 52) are exactly {0,4,5,6,7,8,14,15}. All 58 canonical endings send those tags to rejecting tag 14. Their exchanges send those tags to accepting physical tag 4.","The exchanged length-40 ending sends every reachable row-86 tag to 4. The exchanged length-49 ending sends every reachable row-77 tag to 4. The center-only prefixes of lengths 86 and 77 give tag paths (0,14,4) and (0,9,4) respectively.","For a physical suffix with m centers, its 52-row prefix contributes to the above-window count exactly when its center count is at most 42-m, as a classification by the certified bounds. A class of k prefix centers has binom(52,k)*2^(52-k) row words. The 58 disjoint physical suffixes give 374742749575147051338069978 accepted joins and zero ratio overlaps."]},"references":{"verified_audit":"/tmp/ch39-8453-evidence/sshx-r548-after-restart.6YwqxkxV/depth120-123-equality/AUDIT.md","proposed_depth125":"/tmp/ch39-8453-evidence/sshx-r550-native-threshold-and-formal.FAk1exv1/depth125-unmatched-endpoint/PROOF.md"},"replay":{"command":"env -i PATH=/usr/bin:/bin LC_ALL=C python3 -IBS - '/tmp/ch39-8453-evidence/sshx-r551-sharp-consumers.8Lb8AlWv/native-run-root/6b1fac161b5baad663a4e811/attempt-1/result.json' <<'PY'\nfrom contextlib import redirect_stdout\nimport io\nimport json\nfrom pathlib import Path\nimport sys\n\nresult = json.loads(Path(sys.argv[1]).read_bytes())\nconclusion = result[\"conclusion\"]\nstdout = io.StringIO()\nwith redirect_stdout(stdout):\n    exec(compile(conclusion[\"replay\"][\"source\"], \"<depth-126 replay>\", \"exec\"))\nassert json.loads(stdout.getvalue()) == conclusion[\"exact_evidence\"]\nprint(\"Depth-126 exact evidence verified.\")\nPY","source":"from collections import Counter\nfrom fractions import Fraction as Q\nfrom hashlib import sha256\nimport json\nfrom math import comb\nfrom pathlib import Path\nfrom runpy import run_path\n\nassert __debug__, \"Run without -O.\"\nROOT = Path(\"/tmp/ch39-8453-evidence\")\nAUDIT = ROOT / \"sshx-r548-after-restart.6YwqxkxV/depth120-123-equality\"\nPROPOSED = ROOT / \"sshx-r550-native-threshold-and-formal.FAk1exv1/depth125-unmatched-endpoint\"\nDEPTH = 126\nPHYSICAL_TAG = 4\nSCALE = 2**128\nEVEN = {0, 4, 5, 6, 7, 8, 14, 15}\nODD = set(range(16)) - EVEN\nHEX = {}\n\n\ndef pinned(path, expected):\n    data = path.read_bytes()\n    actual = sha256(data).hexdigest()\n    assert actual == expected, path\n    HEX[str(path)] = actual\n    return data\n\n\ndef center_census(prefix_length, suffix_centers=0):\n    above = sum(\n        comb(prefix_length, centers) * 2**(prefix_length - centers)\n        for centers in range(prefix_length + 1)\n        if centers + suffix_centers <= 42\n    )\n    return {\"above\": above, \"below\": 3**prefix_length - above, \"overlap\": 0}\n\n\naudit_script = AUDIT / \"audit_endpoint.py\"\npinned(audit_script, \"b67b26442bf4110dfbeb06f239c49255e8d9d468ae529e4c8a25dd8fa80ae378\")\naudit = run_path(str(audit_script))\naudited = json.loads(pinned(AUDIT / \"audit-data.json\",\n    \"a4bf9aa600349ce689e5faec31217cb5f3e9b08486bd4a46541faea9e22e4d32\"))\nprior = json.loads(pinned(PROPOSED / \"depth125-receipt.json\",\n    \"98f1bceb71107ae5d42743cfd2ec8aff1284b7075ad22b2d1b6e02289a7866b8\"))\n\npaths = [audit[\"PINNED\"] / (name + \".json\")\n         for name in (\"three-pair\", \"tight-gap\", \"finite\", \"adaptive\")]\nledgers = [json.loads(pinned(path, audit[\"PINS\"][path])) for path in paths]\nstrength, exact_window, canonical, _, signed = audit[\"signed_cover\"](*ledgers)\nwindow = list(audit[\"quantize\"](*exact_window, scale=SCALE))\nassert json.loads(json.dumps(signed)) == audited[\"signed_localization\"]\nassert list(map(str, strength)) == audited[\"strength_bracket\"] == prior[\"strength_bracket\"]\nassert SCALE == audited[\"dyadic_denominator\"] == prior[\"scale\"]\nassert window == audited[\"terminal_window_dyadic\"] == prior[\"window_in_units_of_inverse_scale\"]\n\neta_lo, eta_hi = strength\ne_lo, e_hi = audit[\"invariant_checks\"](strength)\nM = Q(137, 10000)\nassert M == audit[\"M\"]\ncenter_lo, center_hi = 1 - eta_hi, 1 - eta_lo\nside_lo = (1 - e_lo*M)/(1 - e_lo)\nside_hi = (1 + e_hi*M)/(1 - e_hi)\nassert 0 < center_lo <= center_hi < 1 < side_lo <= side_hi\nlower_42 = Q(3, 4) * center_lo**42 * side_lo**84\nupper_43 = Q(3, 4) * center_hi**43 * side_hi**83\nwindow_lo, window_hi = (Q(n, SCALE) for n in window)\nassert upper_43 < Q(97, 100) < window_lo <= window_hi < Q(26, 25) < lower_42\n\n# Check the two exact boundary products and the outward dyadic bounds.\nabove_bound = (lower_42*SCALE).__floor__()\nbelow_bound = (upper_43*SCALE).__ceil__()\nabove_gap = above_bound - window[1]\nbelow_gap = window[0] - below_bound\nassert (above_gap, below_gap) == (\n    14500517515578974724706489935940125504,\n    12801491247942266386302430750706430243,\n)\n\ntable_path = audit[\"RELOCATED\"] / \"supplier/ch39-folded-pell-native-language.py\"\nedges, accepting = audit[\"read_dfa\"](pinned(table_path, audit[\"PINS\"][table_path]))\nfollow = audit[\"follow\"]\nexchange = audit[\"EXCHANGE\"]\nassert accepting == {0, 2, 4, 10}\nassert len(edges) == 16 and all(len(outs) == 3 for outs in edges)\nassert all(out in range(16) and (tag in EVEN) != (out in EVEN)\n           for tag, outs in enumerate(edges) for out in outs)\nreachable = [{0}]\nfor _ in range(DEPTH):\n    reachable.append({out for tag in reachable[-1] for out in edges[tag]})\n\n\ndef tag_check(suffixes, length, physical_even, physical_odd,\n              canonical_even, canonical_odd):\n    inlet = reachable[DEPTH - length]\n    assert inlet == (ODD if length % 2 else EVEN)\n    for suffix in suffixes:\n        physical = suffix.translate(exchange)\n        for tags, p_end, c_end in ((EVEN, physical_even, canonical_even),\n                                   (ODD, physical_odd, canonical_odd)):\n            assert {follow(edges, physical, tag) for tag in tags} == {p_end}\n            assert {follow(edges, suffix, tag) for tag in tags} == {c_end}\n        assert {follow(edges, physical, tag) for tag in inlet} == {PHYSICAL_TAG}\n        assert not {follow(edges, suffix, tag) for tag in inlet} & accepting\n    return {\n        \"suffix_length\": length,\n        \"prefix_length\": DEPTH - length,\n        \"reachable_inlet_tags\": sorted(inlet),\n        \"physical_terminal_tag\": PHYSICAL_TAG,\n        \"canonical_terminal_tag\": canonical_odd if length % 2 else canonical_even,\n        \"images_by_inlet_parity\": {\n            \"physical\": {\"even\": physical_even, \"odd\": physical_odd},\n            \"canonical\": {\"even\": canonical_even, \"odd\": canonical_odd},\n        },\n    }\n\n\nassert len(canonical) == 58 and {len(suffix) for suffix in canonical} == {74}\nassert not canonical & {suffix.translate(exchange) for suffix in canonical}\nfrontier_tags = tag_check(canonical, 74, 4, 9, 14, 10)\nprojected = {}\nfor length in (40, 49):\n    suffix, = {word[-length:] for word in canonical}\n    if length == 40:\n        assert suffix == signed[\"canonical_early_suffix\"]\n        tags = tag_check({suffix}, length, 4, 9, 14, 10)\n    else:\n        assert suffix == prior[\"projected_frontier_screens\"][\"49\"][\"suffix\"]\n        tags = tag_check({suffix}, length, 9, 4, 10, 14)\n    physical = suffix.translate(exchange)\n    assert physical.endswith(\"231\")\n    prefix = \"3\" * (DEPTH-length)\n    census = center_census(DEPTH-length, physical.count(\"3\"))\n    assert follow(edges, prefix+physical, 0) == PHYSICAL_TAG\n    projected[str(length)] = tags | {\n        \"physical_suffix\": physical,\n        \"suffix_centers\": physical.count(\"3\"),\n        \"embedding_tag_path\": [0, follow(edges, prefix, 0), PHYSICAL_TAG],\n        \"row_word_counts\": census,\n    }\n\nfrontier_census = Counter()\nfor suffix in canonical:\n    frontier_census.update(center_census(52, suffix.count(\"3\")))\nassert sum(frontier_census.values()) == 58*3**52\nassert frontier_census == {\n    \"above\": 196889811602007129071812608,\n    \"below\": 177852937973139922266257370,\n    \"overlap\": 0,\n}\n\nprint(json.dumps({\n    \"depth\": DEPTH,\n    \"strength_bracket\": list(map(str, strength)),\n    \"terminal_window_numerators\": window,\n    \"denominator\": SCALE,\n    \"lower_bound_numerator_at_most_42_centers\": above_bound,\n    \"upper_bound_numerator_at_least_43_centers\": below_bound,\n    \"gap_numerators\": {\"above\": above_gap, \"below\": below_gap},\n    \"all_row_word_counts\": center_census(DEPTH),\n    \"projected_suffixes\": projected,\n    \"full_frontier\": frontier_tags | {\n        \"physical_suffix_count\": len(canonical),\n        \"suffix_counts_by_center_count\": dict(Counter(word.count(\"3\") for word in canonical)),\n        \"row_word_counts\": dict(frontier_census),\n        \"accepted_joins\": 58*3**52,\n    },\n    \"input_sha256\": HEX,\n}, allow_nan=False, indent=2, sort_keys=True))\n"},"exact_evidence":{
+  "all_row_word_counts": {
+    "above": 709715085659960241452543055130834794576278520195682807054336,
+    "below": 600305422977660110938665040581667279387967212279410649511993,
+    "overlap": 0
+  },
+  "denominator": 340282366920938463463374607431768211456,
+  "depth": 126,
+  "full_frontier": {
+    "accepted_joins": 374742749575147051338069978,
+    "canonical_terminal_tag": 14,
+    "images_by_inlet_parity": {
+      "canonical": {
+        "even": 14,
+        "odd": 10
+      },
+      "physical": {
+        "even": 4,
+        "odd": 9
+      }
+    },
+    "physical_suffix_count": 58,
+    "physical_terminal_tag": 4,
+    "prefix_length": 52,
+    "reachable_inlet_tags": [
+      0,
+      4,
+      5,
+      6,
+      7,
+      8,
+      14,
+      15
+    ],
+    "row_word_counts": {
+      "above": 196889811602007129071812608,
+      "below": 177852937973139922266257370,
+      "overlap": 0
+    },
+    "suffix_counts_by_center_count": {
+      "24": 16,
+      "25": 28,
+      "26": 12,
+      "27": 2
+    },
+    "suffix_length": 74
+  },
+  "gap_numerators": {
+    "above": 14500517515578974724706489935940125504,
+    "below": 12801491247942266386302430750706430243
+  },
+  "input_sha256": {
+    "/tmp/ch39-8453-evidence/sshx-r546-physical-closure-and-sharper-bound.yxuCor1a/strict-119-port-audit/relocated case/pinned/adaptive.json": "05ec03ccfd267830f2e2ed0e2ddef900e36939851773904a05193e6db1f394a1",
+    "/tmp/ch39-8453-evidence/sshx-r546-physical-closure-and-sharper-bound.yxuCor1a/strict-119-port-audit/relocated case/pinned/finite.json": "c5ae40b10c05ba2fe653cc29234240148939feee8c7eca0f6c9b8e591d847d09",
+    "/tmp/ch39-8453-evidence/sshx-r546-physical-closure-and-sharper-bound.yxuCor1a/strict-119-port-audit/relocated case/pinned/three-pair.json": "c74a75784ff12e9af872588304049eca12af416db940991d784289c0af4b84da",
+    "/tmp/ch39-8453-evidence/sshx-r546-physical-closure-and-sharper-bound.yxuCor1a/strict-119-port-audit/relocated case/pinned/tight-gap.json": "839827be782fb9acca00b8fcda316b52470c9fee778b5cf10eccbbb721eba23c",
+    "/tmp/ch39-8453-evidence/sshx-r546-physical-closure-and-sharper-bound.yxuCor1a/strict-119-port-audit/relocated case/supplier/ch39-folded-pell-native-language.py": "f74f6971d261039df55f2c9f084964942fa3ee4aa513306ef15f9c60631d3f08",
+    "/tmp/ch39-8453-evidence/sshx-r548-after-restart.6YwqxkxV/depth120-123-equality/audit-data.json": "a4bf9aa600349ce689e5faec31217cb5f3e9b08486bd4a46541faea9e22e4d32",
+    "/tmp/ch39-8453-evidence/sshx-r548-after-restart.6YwqxkxV/depth120-123-equality/audit_endpoint.py": "b67b26442bf4110dfbeb06f239c49255e8d9d468ae529e4c8a25dd8fa80ae378",
+    "/tmp/ch39-8453-evidence/sshx-r550-native-threshold-and-formal.FAk1exv1/depth125-unmatched-endpoint/depth125-receipt.json": "98f1bceb71107ae5d42743cfd2ec8aff1284b7075ad22b2d1b6e02289a7866b8"
+  },
+  "lower_bound_numerator_at_most_42_centers": 355312572212205909144397738503619242140,
+  "projected_suffixes": {
+    "40": {
+      "canonical_terminal_tag": 14,
+      "embedding_tag_path": [
+        0,
+        14,
+        4
+      ],
+      "images_by_inlet_parity": {
+        "canonical": {
+          "even": 14,
+          "odd": 10
+        },
+        "physical": {
+          "even": 4,
+          "odd": 9
+        }
+      },
+      "physical_suffix": "1322311322311322311322311321321321231231",
+      "physical_terminal_tag": 4,
+      "prefix_length": 86,
+      "reachable_inlet_tags": [
+        0,
+        4,
+        5,
+        6,
+        7,
+        8,
+        14,
+        15
+      ],
+      "row_word_counts": {
+        "above": 62531971392714399075548951789390706769920,
+        "below": 45220665250343779021875708451062717181209,
+        "overlap": 0
+      },
+      "suffix_centers": 13,
+      "suffix_length": 40
+    },
+    "49": {
+      "canonical_terminal_tag": 14,
+      "embedding_tag_path": [
+        0,
+        9,
+        4
+      ],
+      "images_by_inlet_parity": {
+        "canonical": {
+          "even": 10,
+          "odd": 14
+        },
+        "physical": {
+          "even": 9,
+          "odd": 4
+        }
+      },
+      "physical_suffix": "1132232311322311322311322311322311321321321231231",
+      "physical_terminal_tag": 4,
+      "prefix_length": 77,
+      "reachable_inlet_tags": [
+        1,
+        2,
+        3,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "row_word_counts": {
+        "above": 3201417659080655762763226354462752768,
+        "below": 2272983430339563619313929579106998995,
+        "overlap": 0
+      },
+      "suffix_centers": 16,
+      "suffix_length": 49
+    }
+  },
+  "strength_bracket": [
+    "1871010966621635361442339354994812366283408444686970436993084599703193/10000000000000000000000000000000000000000000000000000000000000000000000",
+    "5846909270692610504507310484358788644635651390210188571132182599287273251789/31250000000000000000000000000000000000000000000000000000000000000000000000000"
+  ],
+  "terminal_window_numerators": [
+    340812054696626934419691248504601621552,
+    340812054696626934419691248567679116636
+  ],
+  "upper_bound_numerator_at_least_43_centers": 328010563448684668033388817753895191309
+}},"log_ref":"/tmp/ch39-8453-evidence/sshx-r551-sharp-consumers.8Lb8AlWv/native-run-root/6b1fac161b5baad663a4e811/attempt-1/worker.stdout.log"}

@@ -1,0 +1,97 @@
+{
+  "bad_overlap_matrix_unit_mismatches_zero_based": {
+    "analyzer": {
+      "phi_minus": [],
+      "phi_plus": [],
+      "psi_minus": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "psi_plus": []
+    },
+    "composed": {
+      "phi_minus": [],
+      "phi_plus": [],
+      "psi_minus": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "psi_plus": []
+    }
+  },
+  "bell_label_order": [
+    "phi_plus",
+    "phi_minus",
+    "psi_plus",
+    "psi_minus"
+  ],
+  "branch_unit_effects_equal_at_analyzer_and_root": 4,
+  "compatible_overlap_matrix_unit_checks_per_branch_per_stage": 16,
+  "compatible_union_kraus_restrictions_checked_in_both_charts": true,
+  "composed_single_wing_matrix_unit_checks": 32,
+  "lab_source_sha256": "51e061dd243c919e8e62ff3bdc26e5b97c95ad254dee7a60cd0a5775bc2c4a63",
+  "release_order_commutation": true,
+  "site_orders": {
+    "left": [
+      0,
+      32,
+      16
+    ],
+    "overlap": [
+      0,
+      32
+    ],
+    "right": [
+      32,
+      0,
+      48
+    ],
+    "union": [
+      0,
+      32,
+      16,
+      48
+    ]
+  },
+  "witness": {
+    "bell_label_marginals_for_uniform_probe": [
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/4"
+    ],
+    "input_for_uniform_labels": "(I_AB/4) tensor P_phi_plus on S,T",
+    "planar_record_and_singlet_label_joint_for_uniform_probe": [
+      "1/320",
+      "9/320"
+    ],
+    "planar_record_for_uniform_probe": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "planar_single_wing_marginal_checks_in_singlet_branch": 8,
+    "pure_probe_input": "P_psi_minus on A,B tensor P_phi_plus on S,T",
+    "sharp_joint_singlet_for_pure_probe": [
+      "1",
+      "0"
+    ],
+    "sharp_joint_singlet_for_uniform_probe": [
+      "1/4",
+      "0"
+    ]
+  }
+}

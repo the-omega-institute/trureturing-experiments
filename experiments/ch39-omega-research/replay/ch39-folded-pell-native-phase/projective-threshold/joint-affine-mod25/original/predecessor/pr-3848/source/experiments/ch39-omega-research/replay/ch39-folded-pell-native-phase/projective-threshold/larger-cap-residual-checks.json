@@ -1,0 +1,369 @@
+{
+  "rational": {
+    "certificates": [
+      {
+        "modulus": 2290493,
+        "retention_residue": 0,
+        "prime_trial_division_through": 1513,
+        "numerator_quotient": 1593428566268151071,
+        "denominator_residue": 1340162,
+        "character_exponent": 572623,
+        "initial_ratio_characters": [
+          1,
+          1
+        ],
+        "forbidden_ratios": [
+          2290492,
+          2049388,
+          1272494
+        ],
+        "forbidden_ratio_characters": [
+          2290492,
+          2290492,
+          2290492
+        ]
+      },
+      {
+        "modulus": 11448060889,
+        "retention_residue": 0,
+        "prime_trial_division_through": 106995,
+        "numerator_quotient": 318808312816027,
+        "denominator_residue": 5811904202,
+        "character_exponent": 1431007611,
+        "initial_ratio_characters": [
+          1,
+          1
+        ],
+        "forbidden_ratios": [
+          11448060888,
+          602529520,
+          8904047356
+        ],
+        "forbidden_ratio_characters": [
+          11448060888,
+          4096576224,
+          7351484665
+        ]
+      }
+    ]
+  },
+  "quadratic_one": {
+    "status": "excluded_all_nonempty_words",
+    "source_commit": "33b070763fe518b562f133e8d4abe9b2ea54f734",
+    "model_sha256": "1e1b64fafb081f4f6103dc4b7107d801987ef81877e1703ca4e1f0e618636ad5",
+    "seed": [
+      2,
+      1,
+      1,
+      -2
+    ],
+    "reader": [
+      [
+        1,
+        1,
+        1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        -1,
+        1
+      ]
+    ],
+    "retention_closed": [
+      "25403090729307389495492689515641211355364348609789811428867817400712726748211/31250000000000000000000000000000000000000000000000000000000000000000000000000",
+      "8128989033378364638557660645005187633716591555313029563006915400296807/10000000000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "polynomial": [
+      25353309888005684,
+      12708569995392327,
+      -27084367097218902
+    ],
+    "primitive_height": 27084367097218902,
+    "discriminant": 2908221159872969301984744923430801,
+    "roots_mod_3": [
+      0
+    ],
+    "roots_mod_9": [],
+    "M_at_one": 10977512786179109,
+    "gcd_M_at_one_160": 1,
+    "endpoint_singleton_scaled_signed_readout_absolute_range": [
+      60,
+      220
+    ],
+    "endpoint_singleton_quadratic_form_absolute_bound": 16,
+    "gate_counts": {
+      "monomial": 32,
+      "first_full": 48,
+      "dense": 32,
+      "first_singleton": 16
+    },
+    "diagonal_transitions_checked": 320,
+    "full_diagonal_signed_readout_mod_3": {
+      "-1": 2,
+      "1": 1
+    },
+    "first_singleton_gates": [
+      {
+        "gate": 8,
+        "doubled_endpoint_vector": [
+          -2,
+          0,
+          0,
+          6
+        ]
+      },
+      {
+        "gate": 11,
+        "doubled_endpoint_vector": [
+          6,
+          0,
+          0,
+          2
+        ]
+      },
+      {
+        "gate": 13,
+        "doubled_endpoint_vector": [
+          0,
+          2,
+          6,
+          0
+        ]
+      },
+      {
+        "gate": 14,
+        "doubled_endpoint_vector": [
+          0,
+          -6,
+          2,
+          0
+        ]
+      },
+      {
+        "gate": 16,
+        "doubled_endpoint_vector": [
+          0,
+          6,
+          2,
+          0
+        ]
+      },
+      {
+        "gate": 19,
+        "doubled_endpoint_vector": [
+          0,
+          2,
+          -6,
+          0
+        ]
+      },
+      {
+        "gate": 21,
+        "doubled_endpoint_vector": [
+          6,
+          0,
+          0,
+          -2
+        ]
+      },
+      {
+        "gate": 22,
+        "doubled_endpoint_vector": [
+          2,
+          0,
+          0,
+          6
+        ]
+      },
+      {
+        "gate": 32,
+        "doubled_endpoint_vector": [
+          -6,
+          0,
+          0,
+          -2
+        ]
+      },
+      {
+        "gate": 35,
+        "doubled_endpoint_vector": [
+          -2,
+          0,
+          0,
+          6
+        ]
+      },
+      {
+        "gate": 37,
+        "doubled_endpoint_vector": [
+          0,
+          6,
+          -2,
+          0
+        ]
+      },
+      {
+        "gate": 38,
+        "doubled_endpoint_vector": [
+          0,
+          2,
+          6,
+          0
+        ]
+      },
+      {
+        "gate": 56,
+        "doubled_endpoint_vector": [
+          0,
+          -2,
+          6,
+          0
+        ]
+      },
+      {
+        "gate": 59,
+        "doubled_endpoint_vector": [
+          0,
+          6,
+          2,
+          0
+        ]
+      },
+      {
+        "gate": 61,
+        "doubled_endpoint_vector": [
+          -2,
+          0,
+          0,
+          -6
+        ]
+      },
+      {
+        "gate": 62,
+        "doubled_endpoint_vector": [
+          6,
+          0,
+          0,
+          -2
+        ]
+      }
+    ]
+  },
+  "quadratic_two": {
+    "zero_retention_exclusions": {
+      "351077": {
+        "root": 0,
+        "M_at_root": -34894857571472947,
+        "M_at_root_over_p": -99393744311,
+        "forbidden_ratios": [
+          351076,
+          78015,
+          36955
+        ],
+        "exponent": 87769,
+        "start_powers": [
+          1,
+          1
+        ],
+        "forbidden_powers": [
+          351076,
+          41603,
+          309474
+        ]
+      },
+      "35531": {
+        "root": 0,
+        "M_at_root": -34894857571472947,
+        "M_at_root_over_p": -982096129337,
+        "forbidden_ratios": [
+          35530,
+          31581,
+          16830
+        ],
+        "squaring_orbit_sizes": [
+          360,
+          360
+        ]
+      }
+    },
+    "singular_roots": {
+      "discriminant": 5042690122171528133218637937419040,
+      "discriminant_factorization": {
+        "2": 5,
+        "3": 4,
+        "5": 1,
+        "7": 1,
+        "31": 1,
+        "9413": 1,
+        "190488818064682284670169": 1
+      },
+      "finite_singular_roots": {
+        "5": {
+          "root": 3,
+          "M_at_root_over_p_mod_p": 4,
+          "lifts_mod_p_squared": 0
+        },
+        "7": {
+          "root": 1,
+          "M_at_root_over_p_mod_p": 3,
+          "lifts_mod_p_squared": 0
+        },
+        "31": {
+          "root": 29,
+          "M_at_root_over_p_mod_p": 15,
+          "lifts_mod_p_squared": 0
+        },
+        "9413": {
+          "root": 1000,
+          "M_at_root_over_p_mod_p": 867,
+          "lifts_mod_p_squared": 0
+        },
+        "190488818064682284670169": {
+          "root": 174173673713041099933483,
+          "M_at_root_over_p_mod_p": 120526750968764661900648,
+          "lifts_mod_p_squared": 0
+        }
+      },
+      "no_affine_root": [
+        2,
+        3
+      ],
+      "homogeneous_infinity_roots": {
+        "2": {
+          "derivative_of_reciprocal_mod_p": 0,
+          "singular": true
+        },
+        "3": {
+          "derivative_of_reciprocal_mod_p": 0,
+          "singular": true
+        },
+        "1117": {
+          "derivative_of_reciprocal_mod_p": 113,
+          "singular": false
+        },
+        "10453": {
+          "derivative_of_reciprocal_mod_p": 10450,
+          "singular": false
+        },
+        "36793": {
+          "derivative_of_reciprocal_mod_p": 14417,
+          "singular": false
+        }
+      }
+    }
+  }
+}

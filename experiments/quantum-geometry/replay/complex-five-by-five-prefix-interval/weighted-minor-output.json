@@ -1,0 +1,19 @@
+{
+  "cutoff": "71743/5000",
+  "threshold": "69/250",
+  "tiles": 340,
+  "budget_only_tiles": 27,
+  "pieces": 340,
+  "min_scaled_floor": "143781521/585937500000",
+  "min_uniform_unscaled_floor": "3019411941/42382398125000",
+  "worst_interval": [
+    "8/25",
+    "321/1000"
+  ],
+  "worst_branch": "descending",
+  "min_window_endpoint_margin": "450869/430000000",
+  "min_fifth_exclusion": "9789524607/77209153000000000",
+  "min_deficit_exclusion": "93486596196732141645949/149367403820755503864000000000",
+  "min_fifth_absorption": "7421460379/59691670275225000",
+  "min_spread_absorption": "39484413445/52347805734"
+}

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "check_duration.py",
+    "runs/reproduction"
+  ],
+  "cwd": "/tmp/ch39-8453-evidence/sshx-r645-finite-balance-and-tail.rNNttpPv/duration-packet-audit",
+  "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]"
+}

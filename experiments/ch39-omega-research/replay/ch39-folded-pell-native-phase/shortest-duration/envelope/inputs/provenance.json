@@ -1,0 +1,25 @@
+{
+  "r642_root": "/tmp/ch39-8453-evidence/sshx-r642-c46-and-certificate-review.oiu4zfI5/duration-uniform-bound",
+  "copies": {
+    "PROOF.md": {
+      "origin": "/tmp/ch39-8453-evidence/sshx-r642-c46-and-certificate-review.oiu4zfI5/duration-uniform-bound/PROOF.md",
+      "sha256": "89287e819e3930ac8b89ab1db6c8ffbe2f3e2b5f4de25c916caabcfc8468dd61"
+    },
+    "certify.py": {
+      "origin": "/tmp/ch39-8453-evidence/sshx-r642-c46-and-certificate-review.oiu4zfI5/duration-uniform-bound/certify.py",
+      "sha256": "da3da69f993b623d6951303627b53c192e75f1277df8e5de39c9c6c9173cdadd"
+    },
+    "capture.py": {
+      "origin": "/tmp/ch39-8453-evidence/sshx-r642-c46-and-certificate-review.oiu4zfI5/duration-uniform-bound/capture.py",
+      "sha256": "3d52e363d8e043508b3d6d77cf2f18846161a4a43a85518246559d4a8dd2fa80"
+    },
+    "result.prepared.json": {
+      "origin": "/tmp/ch39-8453-evidence/sshx-r642-c46-and-certificate-review.oiu4zfI5/duration-uniform-bound/result.prepared.json",
+      "sha256": "e178c7e36b4ed8bad5f5c12afe52d139729f6d2cc4a1220d38ab2f6641695a6f"
+    },
+    "inputs/origins.json": {
+      "origin": "/tmp/ch39-8453-evidence/sshx-r642-c46-and-certificate-review.oiu4zfI5/duration-uniform-bound/inputs/origins.json",
+      "sha256": "d89e43f36da0e3fc7f86b098e5f9e9c2d8d661fb595dbe4004753282c14ac7c2"
+    }
+  }
+}

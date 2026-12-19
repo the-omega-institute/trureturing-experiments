@@ -1,0 +1,1209 @@
+{
+  "boundaries": {
+    "negative_f": "rejected by the tiny and both signed branches",
+    "preliminary_scalar_probes": [
+      {
+        "Delta": "0",
+        "L": "499/1000000",
+        "a": "167/1250",
+        "delta": "499/1000000",
+        "f": "0",
+        "preliminary_margin": "1107587205119/34500000000000",
+        "q": "97/200",
+        "shifted_deficits": [
+          "103/800",
+          "309/800"
+        ],
+        "unmarked_squares": [
+          "1",
+          "999501/1000000",
+          "235549/1000000",
+          "0"
+        ],
+        "y": "9/25",
+        "z": "0"
+      },
+      {
+        "Delta": "0",
+        "L": "1/2000",
+        "a": "167/1250",
+        "delta": "1/2000",
+        "f": "0",
+        "preliminary_margin": "443013797/13800000000",
+        "q": "97/200",
+        "shifted_deficits": [
+          "103/800",
+          "309/800"
+        ],
+        "unmarked_squares": [
+          "1",
+          "1999/2000",
+          "4711/20000",
+          "0"
+        ],
+        "y": "9/25",
+        "z": "0"
+      },
+      {
+        "Delta": "0",
+        "L": "501/1000000",
+        "a": "167/1250",
+        "delta": "501/1000000",
+        "f": "0",
+        "preliminary_margin": "1107481780019/34500000000000",
+        "q": "97/200",
+        "shifted_deficits": [
+          "103/800",
+          "309/800"
+        ],
+        "unmarked_squares": [
+          "1",
+          "999499/1000000",
+          "235551/1000000",
+          "0"
+        ],
+        "y": "9/25",
+        "z": "0"
+      },
+      {
+        "Delta": "0",
+        "L": "499/1000000",
+        "a": "167/1250",
+        "delta": "499/1000000",
+        "f": "1/50000",
+        "preliminary_margin": "1107262175099/34500000000000",
+        "q": "97/200",
+        "shifted_deficits": [
+          "25749/199996",
+          "77247/199996"
+        ],
+        "unmarked_squares": [
+          "1",
+          "999501/1000000",
+          "235529/1000000",
+          "1/50000"
+        ],
+        "y": "9/25",
+        "z": "0"
+      },
+      {
+        "Delta": "0",
+        "L": "1/2000",
+        "a": "167/1250",
+        "delta": "1/2000",
+        "f": "1/50000",
+        "preliminary_margin": "11072094611/345000000000",
+        "q": "97/200",
+        "shifted_deficits": [
+          "25749/199996",
+          "77247/199996"
+        ],
+        "unmarked_squares": [
+          "1",
+          "1999/2000",
+          "23553/100000",
+          "1/50000"
+        ],
+        "y": "9/25",
+        "z": "0"
+      },
+      {
+        "Delta": "0",
+        "L": "501/1000000",
+        "a": "167/1250",
+        "delta": "501/1000000",
+        "f": "1/50000",
+        "preliminary_margin": "1107156747239/34500000000000",
+        "q": "97/200",
+        "shifted_deficits": [
+          "25749/199996",
+          "77247/199996"
+        ],
+        "unmarked_squares": [
+          "1",
+          "999499/1000000",
+          "235531/1000000",
+          "1/50000"
+        ],
+        "y": "9/25",
+        "z": "0"
+      }
+    ],
+    "rank_at_most_two_diagonal_contraction_controls": [
+      {
+        "bottom_coefficient_norm_square": "97/200",
+        "f": "0",
+        "gram_trace": "14957/5000",
+        "q": "97/200",
+        "retained_squares": [
+          "1",
+          "1",
+          "5427/20000",
+          "4701/20000"
+        ]
+      },
+      {
+        "bottom_coefficient_norm_square": "24251/50000",
+        "f": "1/50000",
+        "gram_trace": "14957/5000",
+        "q": "97/200",
+        "retained_squares": [
+          "1",
+          "1",
+          "5427/20000",
+          "23503/100000"
+        ]
+      }
+    ],
+    "samples": {
+      "f_positive": {
+        "moderate_above": {
+          "box": [
+            [
+              "3599/10000",
+              "3601/10000"
+            ],
+            [
+              "1/100000",
+              "1/50000"
+            ],
+            [
+              "12/25",
+              "49/100"
+            ],
+            [
+              "1/2000",
+              "501/1000000"
+            ]
+          ],
+          "depth": 0,
+          "floor_down_1e12": 1864083641,
+          "positive_leaves": 1,
+          "reflected_leaves": 0,
+          "trace_t_lower": "407/50000",
+          "tree_sha256": "7e755902bf4a8d7b659fc5df7e5a0d9c4db8bc41018c22b370fc77aa22844666"
+        },
+        "moderate_face": {
+          "box": [
+            [
+              "3599/10000",
+              "3601/10000"
+            ],
+            [
+              "1/100000",
+              "1/50000"
+            ],
+            [
+              "12/25",
+              "49/100"
+            ],
+            [
+              "1/2000",
+              "1/2000"
+            ]
+          ],
+          "depth": 0,
+          "floor_down_1e12": 1864137758,
+          "positive_leaves": 1,
+          "reflected_leaves": 0,
+          "trace_t_lower": "407/50000",
+          "tree_sha256": "701255d6e017fa1de69f71233db8eca6bd5d704d501ee333b5aef694835ba8d9"
+        },
+        "retained_credit_bracket_1e12": [
+          300182,
+          300183
+        ],
+        "tiny_below": {
+          "box": [
+            [
+              "3599/10000",
+              "3601/10000"
+            ],
+            [
+              "1/100000",
+              "1/50000"
+            ],
+            [
+              "12/25",
+              "49/100"
+            ],
+            [
+              "499/1000000",
+              "1/2000"
+            ]
+          ],
+          "depth": 0,
+          "floor_down_1e12": 1380681775,
+          "positive_leaves": 1,
+          "reflected_leaves": 0,
+          "trace_t_lower": "407/50000",
+          "tree_sha256": "a297dc2d0f06ffe4759b573ed3e6c3c0cade49eb78d1faf35827b6ed349b9fd1"
+        },
+        "tiny_face": {
+          "box": [
+            [
+              "3599/10000",
+              "3601/10000"
+            ],
+            [
+              "1/100000",
+              "1/50000"
+            ],
+            [
+              "12/25",
+              "49/100"
+            ],
+            [
+              "1/2000",
+              "1/2000"
+            ]
+          ],
+          "depth": 0,
+          "floor_down_1e12": 1380681775,
+          "positive_leaves": 1,
+          "reflected_leaves": 0,
+          "trace_t_lower": "407/50000",
+          "tree_sha256": "a297dc2d0f06ffe4759b573ed3e6c3c0cade49eb78d1faf35827b6ed349b9fd1"
+        }
+      },
+      "f_zero": {
+        "moderate_above": {
+          "box": [
+            [
+              "3599/10000",
+              "3601/10000"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "12/25",
+              "49/100"
+            ],
+            [
+              "1/2000",
+              "501/1000000"
+            ]
+          ],
+          "depth": 0,
+          "floor_down_1e12": 2350758757,
+          "positive_leaves": 1,
+          "reflected_leaves": 0,
+          "trace_t_lower": "163/20000",
+          "tree_sha256": "a5b6f0b143bf952c2434afd65ac5e80621fdfecfc33b2a0906bcbea281a53ee0"
+        },
+        "moderate_face": {
+          "box": [
+            [
+              "3599/10000",
+              "3601/10000"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "12/25",
+              "49/100"
+            ],
+            [
+              "1/2000",
+              "1/2000"
+            ]
+          ],
+          "depth": 0,
+          "floor_down_1e12": 2350796164,
+          "positive_leaves": 1,
+          "reflected_leaves": 0,
+          "trace_t_lower": "163/20000",
+          "tree_sha256": "f53486a6662bb9cf025fae97a925011b262d562472e9f0a7832bea0d24ca200a"
+        },
+        "retained_credit_bracket_1e12": [
+          0,
+          0
+        ],
+        "tiny_below": {
+          "box": [
+            [
+              "3599/10000",
+              "3601/10000"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "12/25",
+              "49/100"
+            ],
+            [
+              "499/1000000",
+              "1/2000"
+            ]
+          ],
+          "depth": 0,
+          "floor_down_1e12": 1856608238,
+          "positive_leaves": 1,
+          "reflected_leaves": 0,
+          "trace_t_lower": "163/20000",
+          "tree_sha256": "629c8e704d42d8ef246ac853a1d7d9473ea42b9a49c4f09afb8d99c54081d3ce"
+        },
+        "tiny_face": {
+          "box": [
+            [
+              "3599/10000",
+              "3601/10000"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "12/25",
+              "49/100"
+            ],
+            [
+              "1/2000",
+              "1/2000"
+            ]
+          ],
+          "depth": 0,
+          "floor_down_1e12": 1856608238,
+          "positive_leaves": 1,
+          "reflected_leaves": 0,
+          "trace_t_lower": "163/20000",
+          "tree_sha256": "629c8e704d42d8ef246ac853a1d7d9473ea42b9a49c4f09afb8d99c54081d3ce"
+        }
+      }
+    },
+    "tiny_trace_sign_probes": [
+      {
+        "box": [
+          [
+            "377999/1000000",
+            "377999/1000000"
+          ],
+          [
+            "17/5000",
+            "17/5000"
+          ],
+          [
+            "97/200",
+            "97/200"
+          ],
+          [
+            "0",
+            "1/2000"
+          ]
+        ],
+        "depth": 0,
+        "floor_down_1e12": 447537033,
+        "positive_leaves": 1,
+        "reflected_leaves": 0,
+        "trace_t_lower": "1/2000000",
+        "tree_sha256": "aeef7b7956c28f4997959f1620461054cf2d6948b21906a223ee1022c9fc902e"
+      },
+      {
+        "box": [
+          [
+            "189/500",
+            "189/500"
+          ],
+          [
+            "17/5000",
+            "17/5000"
+          ],
+          [
+            "97/200",
+            "97/200"
+          ],
+          [
+            "0",
+            "1/2000"
+          ]
+        ],
+        "depth": 3,
+        "floor_down_1e12": 204709963,
+        "positive_leaves": 4,
+        "reflected_leaves": 0,
+        "trace_t_lower": "0",
+        "tree_sha256": "56aba18bb80a520252c1ac24f91ed6ce46d404a2018268fd491aa21cdf342cae"
+      },
+      {
+        "box": [
+          [
+            "378001/1000000",
+            "378001/1000000"
+          ],
+          [
+            "17/5000",
+            "17/5000"
+          ],
+          [
+            "97/200",
+            "97/200"
+          ],
+          [
+            "0",
+            "1/2000"
+          ]
+        ],
+        "depth": 3,
+        "floor_down_1e12": 204800713,
+        "positive_leaves": 4,
+        "reflected_leaves": 0,
+        "trace_t_lower": "-1/2000000",
+        "tree_sha256": "f4208ae2b7b94da93891610b81a5898f0c17451350f9bd3ca5887e19a667879b"
+      }
+    ]
+  },
+  "geometry": {
+    "closed_joined_box": [
+      [
+        "357/1000",
+        "183/500"
+      ],
+      [
+        "0",
+        "3/1000"
+      ],
+      [
+        "2/5",
+        "49/100"
+      ],
+      [
+        "0",
+        "21/2000"
+      ]
+    ],
+    "closed_middle_join_strata": 105,
+    "closed_tiny_box": [
+      [
+        "89/250",
+        "77/200"
+      ],
+      [
+        "0",
+        "1/125"
+      ],
+      [
+        "12/25",
+        "49/100"
+      ],
+      [
+        "0",
+        "1/2000"
+      ]
+    ],
+    "closed_tiny_moderate_face_strata": 63,
+    "inherited_q_rows": [
+      [
+        "9/50",
+        "3/10",
+        "3/250"
+      ],
+      [
+        "3/10",
+        "2/5",
+        "11/1000"
+      ],
+      [
+        "2/5",
+        "49/100",
+        "21/2000"
+      ]
+    ],
+    "prior_joint_box": [
+      [
+        "9/25",
+        "3601/10000"
+      ],
+      [
+        "1/200",
+        "51/10000"
+      ],
+      [
+        "7/20",
+        "1751/5000"
+      ],
+      [
+        "0",
+        "1/2000"
+      ]
+    ],
+    "strata": 16731
+  },
+  "joint": {
+    "box": [
+      [
+        "9/25",
+        "3601/10000"
+      ],
+      [
+        "1/200",
+        "51/10000"
+      ],
+      [
+        "7/20",
+        "1751/5000"
+      ],
+      [
+        "0",
+        "1/2000"
+      ]
+    ],
+    "depth": 11,
+    "floor_down_1e12": 118868,
+    "positive_leaves": 104,
+    "reflected_leaves": 0,
+    "trace_t_lower": "151/2000",
+    "tree_sha256": "3cd603bf21a7340e7edff6c05724ba0dfd6befa1c755db5024b539e58a59fefa"
+  },
+  "middle": {
+    "cells": 2304,
+    "closed_box": [
+      [
+        "357/1000",
+        "183/500"
+      ],
+      [
+        "0",
+        "3/1000"
+      ],
+      [
+        "2/5",
+        "12/25"
+      ],
+      [
+        "0",
+        "21/2000"
+      ]
+    ],
+    "depth": 10,
+    "floor_down_1e12": 110232,
+    "positive_leaves": 11614,
+    "rows_sha256": "9870c02d357661d63338c2cd7693f5003a0e24fb88d3ee461086e09c806c1be3",
+    "seam_adjacent_cells": {
+      "cells": 288,
+      "depth": 7,
+      "floor_down_1e12": 919206,
+      "positive_leaves": 1007
+    }
+  },
+  "moderate": {
+    "cells": 6,
+    "depth": 9,
+    "floor_down_1e12": 993533,
+    "positive_leaves": 239,
+    "rows": [
+      {
+        "box": [
+          [
+            "357/1000",
+            "183/500"
+          ],
+          [
+            "0",
+            "1/1000"
+          ],
+          [
+            "12/25",
+            "49/100"
+          ],
+          [
+            "1/2000",
+            "21/2000"
+          ]
+        ],
+        "depth": 7,
+        "floor_down_1e12": 22715662,
+        "positive_leaves": 21,
+        "reflected_leaves": 0,
+        "trace_t_lower": "47/10000",
+        "tree_sha256": "0c575cb61db18be09012025acc6159878c044fcb18e599956670811a0365e030"
+      },
+      {
+        "box": [
+          [
+            "357/1000",
+            "361/1000"
+          ],
+          [
+            "1/1000",
+            "1/500"
+          ],
+          [
+            "12/25",
+            "49/100"
+          ],
+          [
+            "1/2000",
+            "21/2000"
+          ]
+        ],
+        "depth": 8,
+        "floor_down_1e12": 20238271,
+        "positive_leaves": 34,
+        "reflected_leaves": 0,
+        "trace_t_lower": "67/10000",
+        "tree_sha256": "16a83fe62331428e7ad5485d3a2a35e8b9d1460b30ee724b1948416f084f3b38"
+      },
+      {
+        "box": [
+          [
+            "361/1000",
+            "183/500"
+          ],
+          [
+            "1/1000",
+            "1/500"
+          ],
+          [
+            "12/25",
+            "49/100"
+          ],
+          [
+            "1/2000",
+            "21/2000"
+          ]
+        ],
+        "depth": 8,
+        "floor_down_1e12": 13466160,
+        "positive_leaves": 34,
+        "reflected_leaves": 0,
+        "trace_t_lower": "21/5000",
+        "tree_sha256": "ce2af13c3d09a1601715797baa2f17a9fa8337eb2297c73eeef143235ae18beb"
+      },
+      {
+        "box": [
+          [
+            "357/1000",
+            "361/1000"
+          ],
+          [
+            "1/500",
+            "3/1000"
+          ],
+          [
+            "12/25",
+            "49/100"
+          ],
+          [
+            "1/2000",
+            "1/500"
+          ]
+        ],
+        "depth": 9,
+        "floor_down_1e12": 3061689,
+        "positive_leaves": 53,
+        "reflected_leaves": 0,
+        "trace_t_lower": "31/5000",
+        "tree_sha256": "2d78cdf364aa1590e5ff447d4f344a29a117d8d2d475713d7e2b6ccb9431eacd"
+      },
+      {
+        "box": [
+          [
+            "361/1000",
+            "183/500"
+          ],
+          [
+            "1/500",
+            "3/1000"
+          ],
+          [
+            "12/25",
+            "49/100"
+          ],
+          [
+            "1/2000",
+            "1/500"
+          ]
+        ],
+        "depth": 9,
+        "floor_down_1e12": 993533,
+        "positive_leaves": 57,
+        "reflected_leaves": 0,
+        "trace_t_lower": "37/10000",
+        "tree_sha256": "aceffd92e7ebb8d71c48c2159de8aa85b97c865bac34c9263725014db74bfb15"
+      },
+      {
+        "box": [
+          [
+            "357/1000",
+            "183/500"
+          ],
+          [
+            "1/500",
+            "3/1000"
+          ],
+          [
+            "12/25",
+            "49/100"
+          ],
+          [
+            "1/500",
+            "21/2000"
+          ]
+        ],
+        "depth": 8,
+        "floor_down_1e12": 6546991,
+        "positive_leaves": 40,
+        "reflected_leaves": 0,
+        "trace_t_lower": "37/10000",
+        "tree_sha256": "aaf4ad5e04c5e36c38e882a22b3dfef642f03574b4c013bb222ecad5bf9fac0b"
+      }
+    ]
+  },
+  "scale": 1000000000000,
+  "tiny": {
+    "cells": 17,
+    "depth": 10,
+    "floor_down_1e12": 157781,
+    "positive_leaves": 1246,
+    "rows": [
+      {
+        "box": [
+          [
+            "89/250",
+            "3/8"
+          ],
+          [
+            "0",
+            "1/1000"
+          ],
+          [
+            "12/25",
+            "49/100"
+          ],
+          [
+            "0",
+            "1/2000"
+          ]
+        ],
+        "depth": 9,
+        "floor_down_1e12": 1601260,
+        "positive_leaves": 52,
+        "reflected_leaves": 0,
+        "trace_t_lower": "1/5000",
+        "tree_sha256": "8dbe82f84e26ede96d81ea0809ad1a643379c7fb6088b7e64b71872781c3975d"
+      },
+      {
+        "box": [
+          [
+            "89/250",
+            "183/500"
+          ],
+          [
+            "1/1000",
+            "1/500"
+          ],
+          [
+            "12/25",
+            "49/100"
+          ],
+          [
+            "0",
+            "1/2000"
+          ]
+        ],
+        "depth": 6,
+        "floor_down_1e12": 680257,
+        "positive_leaves": 12,
+        "reflected_leaves": 0,
+        "trace_t_lower": "21/5000",
+        "tree_sha256": "94361b0a8faabbe634d5a4b386277acb16f4291b6dff649beea77d4e6c82c96c"
+      },
+      {
+        "box": [
+          [
+            "89/250",
+            "183/500"
+          ],
+          [
+            "1/500",
+            "1/250"
+          ],
+          [
+            "12/25",
+            "193/400"
+          ],
+          [
+            "0",
+            "1/2000"
+          ]
+        ],
+        "depth": 10,
+        "floor_down_1e12": 322520,
+        "positive_leaves": 113,
+        "reflected_leaves": 0,
+        "trace_t_lower": "139/20000",
+        "tree_sha256": "40627e19db5371e2b878e312194d9f6a9de5eb2742550d82704291b5cc1a12c1"
+      },
+      {
+        "box": [
+          [
+            "89/250",
+            "183/500"
+          ],
+          [
+            "1/500",
+            "1/250"
+          ],
+          [
+            "193/400",
+            "97/200"
+          ],
+          [
+            "0",
+            "1/2000"
+          ]
+        ],
+        "depth": 10,
+        "floor_down_1e12": 2916799,
+        "positive_leaves": 104,
+        "reflected_leaves": 0,
+        "trace_t_lower": "57/10000",
+        "tree_sha256": "fb6b7d91594444186a1e41d43dab7cf76e23213bc504d1b75fc381ac7b3fc8f4"
+      },
+      {
+        "box": [
+          [
+            "89/250",
+            "183/500"
+          ],
+          [
+            "1/500",
+            "1/250"
+          ],
+          [
+            "97/200",
+            "49/100"
+          ],
+          [
+            "0",
+            "1/2000"
+          ]
+        ],
+        "depth": 10,
+        "floor_down_1e12": 3958764,
+        "positive_leaves": 110,
+        "reflected_leaves": 0,
+        "trace_t_lower": "2/625",
+        "tree_sha256": "89fbbe3818af945277e73f9950db4bc0e1d50b40e2f26c50d2e628ea5bdd0bbb"
+      },
+      {
+        "box": [
+          [
+            "89/250",
+            "183/500"
+          ],
+          [
+            "1/250",
+            "3/500"
+          ],
+          [
+            "12/25",
+            "49/100"
+          ],
+          [
+            "0",
+            "1/2000"
+          ]
+        ],
+        "depth": 10,
+        "floor_down_1e12": 266042,
+        "positive_leaves": 91,
+        "reflected_leaves": 0,
+        "trace_t_lower": "11/5000",
+        "tree_sha256": "a9e83597562967ef9933f1d22d53ff47bef5a13cf3526f39f864c43915a748eb"
+      },
+      {
+        "box": [
+          [
+            "89/250",
+            "183/500"
+          ],
+          [
+            "3/500",
+            "1/125"
+          ],
+          [
+            "12/25",
+            "49/100"
+          ],
+          [
+            "0",
+            "1/2000"
+          ]
+        ],
+        "depth": 8,
+        "floor_down_1e12": 1800101,
+        "positive_leaves": 35,
+        "reflected_leaves": 0,
+        "trace_t_lower": "3/2500",
+        "tree_sha256": "7b8719e4dcfcf576ce5af3f90f5cb3d1f2f208442fcb7f2dbadec1075e861e61"
+      },
+      {
+        "box": [
+          [
+            "183/500",
+            "37/100"
+          ],
+          [
+            "1/1000",
+            "1/250"
+          ],
+          [
+            "12/25",
+            "49/100"
+          ],
+          [
+            "0",
+            "1/2000"
+          ]
+        ],
+        "depth": 10,
+        "floor_down_1e12": 987337,
+        "positive_leaves": 84,
+        "reflected_leaves": 0,
+        "trace_t_lower": "3/2500",
+        "tree_sha256": "832464ef62ff8b3db76afee6e158b148fabea4e193ddf1e611ddfdbf48573206"
+      },
+      {
+        "box": [
+          [
+            "37/100",
+            "3/8"
+          ],
+          [
+            "1/1000",
+            "1/500"
+          ],
+          [
+            "12/25",
+            "49/100"
+          ],
+          [
+            "0",
+            "1/2000"
+          ]
+        ],
+        "depth": 9,
+        "floor_down_1e12": 5176090,
+        "positive_leaves": 57,
+        "reflected_leaves": 0,
+        "trace_t_lower": "-3/10000",
+        "tree_sha256": "0a0a99403a39635db12c669233ddfdfb990553bf5ed78dbb6d1970966ac21e86"
+      },
+      {
+        "box": [
+          [
+            "37/100",
+            "3/8"
+          ],
+          [
+            "1/500",
+            "1/250"
+          ],
+          [
+            "12/25",
+            "49/100"
+          ],
+          [
+            "0",
+            "1/2000"
+          ]
+        ],
+        "depth": 10,
+        "floor_down_1e12": 157781,
+        "positive_leaves": 92,
+        "reflected_leaves": 0,
+        "trace_t_lower": "-13/10000",
+        "tree_sha256": "506567c25a6f792a8f963ed1c8c3f76b50b5a134143af2fdf7fac32348831069"
+      },
+      {
+        "box": [
+          [
+            "183/500",
+            "3/8"
+          ],
+          [
+            "1/250",
+            "3/500"
+          ],
+          [
+            "12/25",
+            "49/100"
+          ],
+          [
+            "0",
+            "1/2000"
+          ]
+        ],
+        "depth": 10,
+        "floor_down_1e12": 1031367,
+        "positive_leaves": 75,
+        "reflected_leaves": 0,
+        "trace_t_lower": "-23/10000",
+        "tree_sha256": "3046bd63d2cc8dbc2b6ead08a995c14cc0733b0027c863745d1caa1c65cef5a7"
+      },
+      {
+        "box": [
+          [
+            "183/500",
+            "3/8"
+          ],
+          [
+            "3/500",
+            "1/125"
+          ],
+          [
+            "12/25",
+            "49/100"
+          ],
+          [
+            "0",
+            "1/2000"
+          ]
+        ],
+        "depth": 6,
+        "floor_down_1e12": 7620647,
+        "positive_leaves": 16,
+        "reflected_leaves": 0,
+        "trace_t_lower": "-33/10000",
+        "tree_sha256": "7c6b9906d55bebafbafeefa3d3b370b01efc4d5474676baeb999c05172af8784"
+      },
+      {
+        "box": [
+          [
+            "3/8",
+            "77/200"
+          ],
+          [
+            "0",
+            "3/10000"
+          ],
+          [
+            "12/25",
+            "49/100"
+          ],
+          [
+            "0",
+            "1/2000"
+          ]
+        ],
+        "depth": 10,
+        "floor_down_1e12": 792929,
+        "positive_leaves": 61,
+        "reflected_leaves": 0,
+        "trace_t_lower": "-89/20000",
+        "tree_sha256": "8462d493c69b6f1921bfc65c04b664add5e4a56068737b28d9dc7b74ed6520f3"
+      },
+      {
+        "box": [
+          [
+            "3/8",
+            "77/200"
+          ],
+          [
+            "3/10000",
+            "1/1000"
+          ],
+          [
+            "12/25",
+            "49/100"
+          ],
+          [
+            "0",
+            "1/2000"
+          ]
+        ],
+        "depth": 10,
+        "floor_down_1e12": 423809,
+        "positive_leaves": 77,
+        "reflected_leaves": 0,
+        "trace_t_lower": "-3/625",
+        "tree_sha256": "23bc0cb80065ebd71671dd99c177e58ed5cfecbee0db957f19f86cd824c25562"
+      },
+      {
+        "box": [
+          [
+            "3/8",
+            "77/200"
+          ],
+          [
+            "1/1000",
+            "1/500"
+          ],
+          [
+            "12/25",
+            "49/100"
+          ],
+          [
+            "0",
+            "1/2000"
+          ]
+        ],
+        "depth": 9,
+        "floor_down_1e12": 2333403,
+        "positive_leaves": 54,
+        "reflected_leaves": 0,
+        "trace_t_lower": "-53/10000",
+        "tree_sha256": "2fedd5dee5088f8648da85ed5e91dce0e3a7c700425170a02c3595a0e2fc04a3"
+      },
+      {
+        "box": [
+          [
+            "3/8",
+            "77/200"
+          ],
+          [
+            "1/500",
+            "1/250"
+          ],
+          [
+            "12/25",
+            "49/100"
+          ],
+          [
+            "0",
+            "1/2000"
+          ]
+        ],
+        "depth": 10,
+        "floor_down_1e12": 758929,
+        "positive_leaves": 91,
+        "reflected_leaves": 0,
+        "trace_t_lower": "-63/10000",
+        "tree_sha256": "21ceb3c578957266d6c7bcd3e93879a158a0544ec8d6299d3a6fbf6e3c2d5433"
+      },
+      {
+        "box": [
+          [
+            "3/8",
+            "77/200"
+          ],
+          [
+            "1/250",
+            "1/125"
+          ],
+          [
+            "12/25",
+            "49/100"
+          ],
+          [
+            "0",
+            "1/2000"
+          ]
+        ],
+        "depth": 10,
+        "floor_down_1e12": 243480,
+        "positive_leaves": 122,
+        "reflected_leaves": 0,
+        "trace_t_lower": "-83/10000",
+        "tree_sha256": "4c61e7fc3d0978bc97cd877e549efc2d587fb99037bb45e4de050f08550008b4"
+      }
+    ]
+  }
+}

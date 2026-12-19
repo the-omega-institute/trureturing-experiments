@@ -1,0 +1,263 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "stage": "review",
+    "issue": 8453,
+    "workstream": "remaining-depth91-audit",
+    "statement": "The R566 strict exclusion of the R564 residual at depths 91 through 112 and its two necessary suffix contexts are verified in both physical orientations. An additional check excludes all six possible rooted stops at depth 113. Any remaining finite weak hit or tie has depth at least 114 and must use one of the same contexts in its physical orientation.",
+    "scope": {
+      "eta_closed": [
+        "1871010966621635361442339354994812366283408444686970436993084599703193/10000000000000000000000000000000000000000000000000000000000000000000000",
+        "5846909270692610504507310484358788644635651390210188571132182599287273251789/31250000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "exact_pauli_to_projective_cross_checks": 8,
+      "pauli_seed_x_a_b_z": [
+        "4/5",
+        "3/5",
+        "3/5",
+        "1"
+      ],
+      "physical_terminal_tags": {
+        "even": 4,
+        "odd": 10
+      },
+      "ratio": "(a+b)/(2*x) = v/u",
+      "ratio_window_closed": [
+        "21300753418539183401230703031537601347/21267647932558653966460912964485513216",
+        "85203013674156733604922812141919779159/85070591730234615865843651857942052864"
+      ],
+      "root_tag": 0,
+      "seed": [
+        2,
+        1,
+        1,
+        -2
+      ],
+      "squared_threshold": "196/25",
+      "retention": "One retention c=1-eta per history",
+      "readout": "Fixed sheet-blind Bell readout ZZ+ZX+XZ-XX with threshold on its squared score",
+      "crossing": "Full accepted fixed-Pell depth-tail crossing"
+    },
+    "audited_original_native_attempt": {
+      "path": "/tmp/ch39-8453-evidence/sshx-r566-final-context-and-proof.QdsaAD8b/native-run-root/6b1fe2d7d1b8a48c7de173f3/attempt-1",
+      "status": "COMPLETE",
+      "stage": "thinking",
+      "verdict": "propose",
+      "carrier_exit": 0,
+      "source_sha256": {
+        "result.json": "6225b5ef0920f222ea29a9fb38ef6478c1156f527ccf5a9853f1aeac7c978e78",
+        "status.json": "b8397acf48489dba104ab804c557e7586fd2bc7d2ecd6c2b16b36dcacd4736b5"
+      },
+      "source_artifacts_sha256": {
+        "compare_profiles.py": "746e0426835033be5eecacabca85f1b373a2fd48f25451d2ec990cc8673912cd",
+        "comparison-receipt.json": "49c0de3edd65bc61e4fb89cb39e24557cd2c3009f728e6e7a97ac508c3de45c2",
+        "proof.md": "2c0d7c3274bbb98a0f7d7047b213ba6bf5d56c4c1bc2f7bdeb87654ccef02fee"
+      }
+    },
+    "findings": {
+      "excluded_depths_in_R564_scope_inclusive": [
+        91,
+        112
+      ],
+      "per_layer_counting": "Counts are normalized context branches. The signed comparison was also directly rerun after exchanging rows 1 and 2. The physical rooted stop at each depth uses its native parity.",
+      "strict_depth_counts": {
+        "children": 129,
+        "permanent_score_discards": 86,
+        "rooted_ratio_checks": 43
+      },
+      "initialization_depth_90": {
+        "children": 3,
+        "permanent_score_discards": 1,
+        "rooted_ratio_checks": 2
+      },
+      "largest_strict_score_upper": {
+        "numerator": "-487126929429744051749188906619674777962",
+        "denominator": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "minimum_rooted_ratio_separation": "3119535442109268794347468294624443961929267/5192296858534827628530496329220096000000000000",
+      "score_exclusion": "The period 3231 fixes tag 0 and its ending reaches tag 4. In the odd orientation, connector 2 reaches tag 2, the exchanged period 3132 fixes tag 2, and its ending reaches tag 10. The admitted profile is bounded by 196/25 at the crossing. The full-bracket matched score comparison charges the guide transfer outward. A strict negative upper at the fixed suffix cut excludes every older prepend whose terminal ratio belongs to the closed window.",
+      "coverage": "Every live context has all three one-row prepends at the next visit. Comparisons with upper endpoint zero or greater were retained for the rooted test and subsequent visits. The rooted tests start from the actual Pell seed and establish strict separation from the closed ratio window, including both endpoints.",
+      "physical_ratio": "The normalized Pauli recurrence gives R=(a+b)/(2*x)=v/u with inlet 3/4. Exact rational Pauli checks validate the independent projective recurrence. The row exchange swaps a and b, sends h to -h, and preserves R and the squared Bell arm. Both literal branches were evaluated, and the quotient selects the even tag 4 or odd tag 10 at the rooted depth.",
+      "family_checks": "The original exact receipt and the direct exchanged replay agree on the strict P9 maximum within the specified family, the witness gap above that family, and the strict U^5 S comparison against the admitted period-four profile."
+    },
+    "residual": {
+      "original_minimum_depth": 113,
+      "audited_minimum_depth": 114,
+      "even_suffix_S": "13223231132231132231132231132232311322311322311322311322311321321321231231",
+      "exchanged_suffix_S": "23113132231132231132231132231131322311322311322311322311322312312312132132",
+      "necessary_contexts": [
+        {
+          "even_before_S": "13223113223113132231132231132231132231",
+          "even_cut_tags": [
+            0,
+            4,
+            5,
+            6,
+            7,
+            8,
+            14,
+            15
+          ],
+          "odd_before_exchanged_S": "23113223113223231132231132231132231132",
+          "odd_cut_tags": [
+            1,
+            2,
+            3,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "even_before_S": "23223113223113132231132231132231132231",
+          "even_cut_tags": [
+            0,
+            4,
+            5,
+            6,
+            7,
+            8,
+            14,
+            15
+          ],
+          "odd_before_exchanged_S": "13113223113223231132231132231132231132",
+          "odd_cut_tags": [
+            1,
+            2,
+            3,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        }
+      ],
+      "depth_113_boundary_checks": [
+        {
+          "both_literal_ratios_times_1e12": [
+            1039281126523,
+            1039281126524
+          ],
+          "even_context_before_S": "13223113223113132231132231132231132231",
+          "even_literal_root_tag": 9,
+          "exchanged_literal_root_tag": 10,
+          "normalized_prepend": "1",
+          "relative_to_closed_window": "above",
+          "strict_separation_lower": "783507503227467209770836767282827027820590457/20769187434139310514121985316880384000000000000"
+        },
+        {
+          "both_literal_ratios_times_1e12": [
+            1037002550617,
+            1037002550618
+          ],
+          "even_context_before_S": "13223113223113132231132231132231132231",
+          "even_literal_root_tag": 9,
+          "exchanged_literal_root_tag": 10,
+          "normalized_prepend": "2",
+          "relative_to_closed_window": "above",
+          "strict_separation_lower": "736183333152839414985905938794897609754162553/20769187434139310514121985316880384000000000000"
+        },
+        {
+          "both_literal_ratios_times_1e12": [
+            756840831414,
+            756840831415
+          ],
+          "even_context_before_S": "13223113223113132231132231132231132231",
+          "even_literal_root_tag": 9,
+          "exchanged_literal_root_tag": 10,
+          "normalized_prepend": "3",
+          "relative_to_closed_window": "below",
+          "strict_separation_lower": "254127396241210248291071198163888337738261207/1038459371706965525706099265844019200000000000"
+        },
+        {
+          "both_literal_ratios_times_1e12": [
+            1037022907468,
+            1037022907469
+          ],
+          "even_context_before_S": "23223113223113132231132231132231132231",
+          "even_literal_root_tag": 9,
+          "exchanged_literal_root_tag": 10,
+          "normalized_prepend": "1",
+          "relative_to_closed_window": "above",
+          "strict_separation_lower": "736606128406827261243284653445817531516073337/20769187434139310514121985316880384000000000000"
+        },
+        {
+          "both_literal_ratios_times_1e12": [
+            1039308995172,
+            1039308995173
+          ],
+          "even_context_before_S": "23223113223113132231132231132231132231",
+          "even_literal_root_tag": 9,
+          "exchanged_literal_root_tag": 10,
+          "normalized_prepend": "2",
+          "relative_to_closed_window": "above",
+          "strict_separation_lower": "784086312422084448832656842434806321017271673/20769187434139310514121985316880384000000000000"
+        },
+        {
+          "both_literal_ratios_times_1e12": [
+            756854207571,
+            756854207572
+          ],
+          "even_context_before_S": "23223113223113132231132231132231132231",
+          "even_literal_root_tag": 9,
+          "exchanged_literal_root_tag": 10,
+          "normalized_prepend": "3",
+          "relative_to_closed_window": "below",
+          "strict_separation_lower": "1270567528228080872811028829221254116999654963/5192296858534827628530496329220096000000000000"
+        }
+      ],
+      "minimum_depth_113_ratio_separation": "736183333152839414985905938794897609754162553/20769187434139310514121985316880384000000000000",
+      "finite_endpoint_attainment": "Open from depth 114 within those two contexts. These are necessary suffix conditions."
+    },
+    "verification": {
+      "python": "/home/heca/.local/bin/python3.13 (3.13.18)",
+      "original_replay": {
+        "working_directory": "/tmp/ch39-8453-evidence/sshx-r566-final-context-and-proof.QdsaAD8b/remaining-depth91-endpoint",
+        "command": "set -o pipefail\n/home/heca/.local/bin/python3.13 -IBS compare_profiles.py | cmp - comparison-receipt.json",
+        "pipeline_exit_codes": [
+          0,
+          0
+        ],
+        "byte_identical": true
+      },
+      "inherited_replay": {
+        "working_directory": "/tmp/ch39-8453-evidence/sshx-r564-optimizer-and-scope.mNr5Pfpo/alternating-period-dominance",
+        "command": "set -o pipefail\n/home/heca/.local/bin/python3.13 -IBS prepend_automaton.py | cmp - prepend-receipt.json",
+        "pipeline_exit_codes": [
+          0,
+          0
+        ],
+        "byte_identical": true
+      },
+      "independent_replay": {
+        "working_directory": "/tmp/ch39-8453-evidence/sshx-r567-prepare-and-endpoint.SmtgFsMZ/remaining-depth91-audit",
+        "command": "set -o pipefail\n/home/heca/.local/bin/python3.13 -IBS audit_endpoint.py | cmp - audit-receipt.json",
+        "pipeline_exit_codes": [
+          0,
+          0
+        ],
+        "byte_identical": true
+      },
+      "odd_matched_recheck": {
+        "all_original_interval_records_matched": true,
+        "family_and_cylinder_comparisons": 12,
+        "frontier_comparisons": 132
+      },
+      "artifacts": {
+        "audit_endpoint.py": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r567-prepare-and-endpoint.SmtgFsMZ/remaining-depth91-audit/audit_endpoint.py",
+          "sha256": "48ae057efe6d4bcd86675bd2d9205be5438b09a93dfbc6fb9b7e1f7a06f62f2c"
+        },
+        "audit-receipt.json": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r567-prepare-and-endpoint.SmtgFsMZ/remaining-depth91-audit/audit-receipt.json",
+          "sha256": "f2a7a70e812de3801ad2e5fad4d0333cebb005587cd2cf5e7773914bc838f440"
+        }
+      },
+      "precision_note": "The original native envelope serializes the witness interval in rounded scientific notation. Exact witness numerators are in the pinned original comparison receipt and were reproduced byte for byte."
+    }
+  },
+  "log_ref": "/tmp/ch39-8453-evidence/sshx-r567-prepare-and-endpoint.SmtgFsMZ/native-run-root/6b1fe6aba86a394810ad4b4d/attempt-1/worker.stdout.log"
+}

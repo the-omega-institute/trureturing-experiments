@@ -1,0 +1,151 @@
+{
+  "conclusion": {
+    "disposition": "confirmed_with_empty_word_wording_qualification",
+    "owning_repository": "the-omega-institute/trureturing-experiments",
+    "delivery_area": "experiments/ch39-omega-research/replay/ch39-folded-pell-native-phase/shortest-duration",
+    "delivery_owner": "root",
+    "model_commit": "33b070763fe518b562f133e8d4abe9b2ea54f734",
+    "loss_conventions": [
+      "signed",
+      "absolute"
+    ],
+    "all_word_envelope": {
+      "eta_range": [
+        "0",
+        "2^-30"
+      ],
+      "lower_bound": "P39(eta) - 4096 eta^7 + min((y-Y20(eta))^2,2^-26)/32",
+      "also_for_P38": true,
+      "independent_check": "Both side-ending orientations were recomputed in gauge U=1 with a rational pure inlet and matching V/U to exp(Y20).",
+      "first_degrees_for_81_reflection_pairs": {
+        "3": 54,
+        "6": 4,
+        "5": 12,
+        "4": 9,
+        "7": 2
+      },
+      "degree_seven_cases": {
+        "01021": {
+          "degree": 7,
+          "coefficient": "-1/16384"
+        },
+        "11021": {
+          "degree": 7,
+          "coefficient": "31/16384"
+        }
+      },
+      "total_error_eta7_strictly_below": 2188,
+      "deficit_billionths_ceiling": 61036
+    },
+    "incompatible_readers": {
+      "cumulative_products": 576,
+      "counts": {
+        "compatible row 0 sign +1": 4,
+        "positive chart required": 48,
+        "bounded by 2I": 1088,
+        "compatible row 1 sign +1": 4,
+        "compatible row 1 sign -1": 4,
+        "compatible row 0 sign -1": 4
+      },
+      "example_addresses": {
+        "-2,-2": {
+          "addresses": [],
+          "sign": -1
+        },
+        "-2,2": {
+          "addresses": [
+            25
+          ],
+          "sign": 1
+        },
+        "2,-2": {
+          "addresses": [
+            25
+          ],
+          "sign": -1
+        }
+      },
+      "loss_floor": "D > 1/5",
+      "qualification": "The empty word is sign-compatible and has no last row. The short-word floor covers it."
+    },
+    "exact_dyadic_duration": {
+      "eta": "2^-30",
+      "polynomial_degrees": [
+        38,
+        39
+      ],
+      "C38_closed_M_range": [
+        "2^994",
+        "2^1039"
+      ],
+      "C39_closed_M_range": [
+        "2^1024",
+        "2^1069"
+      ],
+      "closest_rejected_count": "k=617792545, m<=2107599937, y<=-0.212352639 eta^2 < -eta^2/5",
+      "loss_check": "Outward-rounded real inlet bracketing and secant bounds with R635 curvature and physical transfer. The matched central loss and slope were bounded directly.",
+      "minimum_length": 6940592359,
+      "centers": 2107599938,
+      "k": 617792545,
+      "native_witness_suffix": "00101010101010101010101010101010101021",
+      "count_exclusions_phase_billionths": [
+        -536870912254019306,
+        9970926787378616,
+        -212352639
+      ],
+      "near_phase_billionths": [
+        -7,
+        7
+      ],
+      "alternate_phase_billionths": [
+        -125000007,
+        -124999993
+      ],
+      "Y20_phase_billionths": [
+        0,
+        1
+      ],
+      "near_loss_minus_polynomial_units_eta4_2_to_minus60": [
+        [
+          -1,
+          11
+        ],
+        [
+          -1,
+          11
+        ]
+      ],
+      "alternate_loss_minus_polynomial_units_eta4_2_to_minus60": [
+        [
+          1125899792369920,
+          3377700102060676
+        ],
+        [
+          1125899792369920,
+          3377700102060676
+        ]
+      ],
+      "central_slope_max_units_2_to_minus100_ceiling": 1,
+      "window_budget_over_eta4": [
+        "1/72057594037927936",
+        "1/2048"
+      ]
+    },
+    "evidence": {
+      "audit": "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-envelope-critic/AUDIT.md",
+      "source": "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-envelope-critic/audit.py",
+      "independent_run": "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-envelope-critic/runs/verified",
+      "independent_stdout_sha256": "583f9bc178fc9042abfb3e2e88a4a6292cc5a16a17218366c6fee04454b07e64",
+      "exit": 0,
+      "inputs": "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-envelope-critic/inputs",
+      "source_hashes_verified": 41,
+      "byte_identical_stream_and_exit_replays": [
+        "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-envelope-critic/runs/replay-r635",
+        "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-envelope-critic/runs/replay-r641",
+        "/tmp/ch39-8453-evidence/sshx-r643-c47-and-duration-guard.9gRFCCN3/duration-envelope-critic/runs/replay-r642"
+      ]
+    },
+    "scope": "Finite all-word envelope, exact duration over the stated closed budget interval at eta=2^-30. Other duration windows and the global fixed-retention crossing remain open."
+  },
+  "log_ref": "/home/heca/.sshx/6b210770c2148da4f2b13448/attempt-1/worker.stdout.log"
+}

@@ -1,0 +1,188 @@
+{
+  "frame.chirality_axis_on_body_diagonal": {
+    "ok": true
+  },
+  "frame.pair_axes_on_face_diagonals": {
+    "ok": true
+  },
+  "frame.s1_s2_is_i_s3_and_cyclic": {
+    "ok": true
+  },
+  "frame.s_k_squared_is_Q": {
+    "ok": true
+  },
+  "hurwitz.count_is_24": {
+    "ok": true
+  },
+  "hurwitz.cyclic_relabelling_is_a_hurwitz_gate": {
+    "ok": true
+  },
+  "hurwitz.g_is_multiplicative_on_generators": {
+    "ok": true
+  },
+  "hurwitz.gate_set_invariant_under_cyclic_relabelling": {
+    "ok": true
+  },
+  "hurwitz.gate_set_invariant_under_swapping_cells_1_2": {
+    "ok": true
+  },
+  "seed.ZX_XZ_ZY_YZ_vanish_for_both_third_cell_states": {
+    "ok": true
+  },
+  "seed.diagonal_correlations_match_closed_form_for_both_third_cell_states": {
+    "ok": true
+  },
+  "seed.direction_free_third_cell.every_nontrivial_gate_gives_max_CHSH_below_2": {
+    "ok": true,
+    "value": {
+      "max_(CHSH/2)^2": "80/81"
+    }
+  },
+  "seed.direction_free_third_cell_gives_a_diagonal_correlation_matrix_and_no_local_bias": {
+    "ok": true
+  },
+  "seed.identity_is_the_first_unit": {
+    "ok": true
+  },
+  "seed.in_the_ZX_plane.every_nontrivial_gate_gives_max_CHSH_below_2": {
+    "ok": true,
+    "value": {
+      "max_(CHSH/2)^2": "8/9"
+    }
+  },
+  "seed.readings_of_the_3_4_5_setting": {
+    "ok": true,
+    "value": [
+      "14/5",
+      "28/15",
+      "56/45",
+      "14/15",
+      "28/45",
+      "14/45",
+      "0"
+    ]
+  },
+  "seed.strengths_take_seven_values": {
+    "ok": true,
+    "value": {
+      "0": 4,
+      "1": 1,
+      "1/3": 4,
+      "1/9": 3,
+      "2/3": 4,
+      "2/9": 4,
+      "4/9": 4
+    }
+  },
+  "seed.third_cell_up_along_Z.XY_plane_can_exceed_2": {
+    "ok": true,
+    "value": {
+      "XX": "2/3",
+      "XY_over_sqrt2": "-1/3",
+      "YX_over_sqrt2": "-1/3",
+      "YY": "-2/3",
+      "lower_bound_on_(CHSH/2)^2": "4/3"
+    }
+  },
+  "table": {
+    "ok": true,
+    "value": {
+      "(-1,0,0,0)": {
+        "YY": "7/9",
+        "ZZ=XX": "1/9"
+      },
+      "(-1/2,-1/2,-1/2,-1/2)": {
+        "YY": "0",
+        "ZZ=XX": "0"
+      },
+      "(-1/2,-1/2,-1/2,1/2)": {
+        "YY": "0",
+        "ZZ=XX": "0"
+      },
+      "(-1/2,-1/2,1/2,-1/2)": {
+        "YY": "2/9",
+        "ZZ=XX": "2/9"
+      },
+      "(-1/2,-1/2,1/2,1/2)": {
+        "YY": "2/9",
+        "ZZ=XX": "2/9"
+      },
+      "(-1/2,1/2,-1/2,-1/2)": {
+        "YY": "2/9",
+        "ZZ=XX": "2/9"
+      },
+      "(-1/2,1/2,-1/2,1/2)": {
+        "YY": "2/9",
+        "ZZ=XX": "2/9"
+      },
+      "(-1/2,1/2,1/2,-1/2)": {
+        "YY": "0",
+        "ZZ=XX": "0"
+      },
+      "(-1/2,1/2,1/2,1/2)": {
+        "YY": "0",
+        "ZZ=XX": "0"
+      },
+      "(0,-1,0,0)": {
+        "YY": "-1/3",
+        "ZZ=XX": "1/3"
+      },
+      "(0,0,-1,0)": {
+        "YY": "-1/3",
+        "ZZ=XX": "1/3"
+      },
+      "(0,0,0,-1)": {
+        "YY": "-5/9",
+        "ZZ=XX": "1/9"
+      },
+      "(0,0,0,1)": {
+        "YY": "-5/9",
+        "ZZ=XX": "1/9"
+      },
+      "(0,0,1,0)": {
+        "YY": "-1/3",
+        "ZZ=XX": "1/3"
+      },
+      "(0,1,0,0)": {
+        "YY": "-1/3",
+        "ZZ=XX": "1/3"
+      },
+      "(1,0,0,0)": {
+        "YY": "-1",
+        "ZZ=XX": "1"
+      },
+      "(1/2,-1/2,-1/2,-1/2)": {
+        "YY": "-8/9",
+        "ZZ=XX": "4/9"
+      },
+      "(1/2,-1/2,-1/2,1/2)": {
+        "YY": "-8/9",
+        "ZZ=XX": "4/9"
+      },
+      "(1/2,-1/2,1/2,-1/2)": {
+        "YY": "-2/3",
+        "ZZ=XX": "2/3"
+      },
+      "(1/2,-1/2,1/2,1/2)": {
+        "YY": "-2/3",
+        "ZZ=XX": "2/3"
+      },
+      "(1/2,1/2,-1/2,-1/2)": {
+        "YY": "-2/3",
+        "ZZ=XX": "2/3"
+      },
+      "(1/2,1/2,-1/2,1/2)": {
+        "YY": "-2/3",
+        "ZZ=XX": "2/3"
+      },
+      "(1/2,1/2,1/2,-1/2)": {
+        "YY": "-8/9",
+        "ZZ=XX": "4/9"
+      },
+      "(1/2,1/2,1/2,1/2)": {
+        "YY": "-8/9",
+        "ZZ=XX": "4/9"
+      }
+    }
+  }
+}

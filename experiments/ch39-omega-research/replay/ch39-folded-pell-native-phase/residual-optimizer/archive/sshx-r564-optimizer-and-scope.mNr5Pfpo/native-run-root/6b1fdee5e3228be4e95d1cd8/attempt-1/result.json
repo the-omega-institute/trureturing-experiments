@@ -1,0 +1,106 @@
+{
+  "conclusion": {
+    "comparison_outcomes": {
+      "original_comparator": "Left-infinite period 31 followed by two 132231 blocks and the 74-row suffix",
+      "original_optimizer_dominance": "False for context 1132231132231. Native fixed-strength steering realizes ratios arbitrarily close to the original optimizer in the positive 3223 prepend cylinder at arbitrarily large depths in both physical orientations. Those histories can strictly exceed its optimized squared score.",
+      "pure_guide_cross_check_tail_gap_times_1e107": [
+        50266,
+        50267
+      ],
+      "second_context_strict_upper_relative_to_original_profile": "-3e-102",
+      "upgrade_uniform_strict_squared_score_gap": "4e-103",
+      "upgraded_comparator": "Left-infinite period 31 followed by three 132231 blocks and the 74-row suffix"
+    },
+    "method": {
+      "comparison": "Matched terminal two-point score secants with positive divisors and two-sided weighted guide-to-profile errors. A second score-and-jet comparison checks the improved admitted profile.",
+      "prepend_automaton": {
+        "directed_edges": 264,
+        "label_induction": "Track exact native reverse preimages under each earlier row. After entering a signed suffix cylinder, every further visit supplies an inlet in the invariant chart at the same cut, so the interval comparison is uniform in the number of prepends.",
+        "new_rooted_stops": 6,
+        "reachable_states": 88,
+        "signed_suffix_cylinders": 18
+      }
+    },
+    "open_scope": "Finite attainment of the squared threshold remains open in the necessary depth-91-and-later class with 23 immediately before 1132231132231 and the inherited suffix, or its odd side exchange.",
+    "publication": {
+      "completion_sentinel_ref": "/tmp/ch39-8453-evidence/sshx-r564-optimizer-and-scope.mNr5Pfpo/native-run-root/6b1fdee5e3228be4e95d1cd8/attempt-1/completion.sentinel",
+      "result_ref": "/tmp/ch39-8453-evidence/sshx-r564-optimizer-and-scope.mNr5Pfpo/native-run-root/6b1fdee5e3228be4e95d1cd8/attempt-1/result.json",
+      "work_target": "/tmp/ch39-8453-evidence/sshx-r564-optimizer-and-scope.mNr5Pfpo/alternating-period-dominance"
+    },
+    "scope": {
+      "chart_inlet_R_s_squared_t_h": [
+        "3/4",
+        "0",
+        "0",
+        "0"
+      ],
+      "comparison_parameter_domain": "entire inherited closed R562 strength bracket and closed terminal-ratio window J+",
+      "exact_strength_and_window_ref": "/tmp/ch39-8453-evidence/sshx-r564-optimizer-and-scope.mNr5Pfpo/alternating-period-dominance/prepend-receipt.json",
+      "physical_terminal_tags": {
+        "even": 4,
+        "odd": 10
+      },
+      "readout": "fixed sheet-blind Bell readout",
+      "retention": "one fixed value per history",
+      "root_tag": 0,
+      "seed": [
+        2,
+        1,
+        1,
+        -2
+      ],
+      "squared_threshold": "196/25",
+      "terminal_suffix_length": 74
+    },
+    "stage": "thinking",
+    "statement": "Visit induction excludes every further prepend of context 2132231132231 at the full accepted depth-tail crossing. For context 1132231132231, threshold attainment at greater depth requires depth at least 91 and chronological context 231132231132231 before the 74-row suffix starting 1322. Exchange side rows at odd depths.",
+    "verdict": "propose",
+    "verification": {
+      "artifacts": {
+        "prepend-receipt.json": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r564-optimizer-and-scope.mNr5Pfpo/alternating-period-dominance/prepend-receipt.json",
+          "sha256": "05854f50b189664e0310031bdb2bd9acf11762cb90c061c0ea6e1ebad6a59dd0"
+        },
+        "prepend_automaton.py": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r564-optimizer-and-scope.mNr5Pfpo/alternating-period-dominance/prepend_automaton.py",
+          "sha256": "00343bdfa6d680b07c9c8cda272c4e9884f355024c2b36d1610a7c7b32384600"
+        },
+        "proof.md": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r564-optimizer-and-scope.mNr5Pfpo/alternating-period-dominance/proof.md",
+          "sha256": "4ae8b07ceb4c0e6e0c0b249b204e7ffe872ebd553466d5d249aee7fecb72d7ad"
+        }
+      },
+      "checks": [
+        {
+          "command": "set -o pipefail; /home/heca/.local/bin/python3.13 -IBS optimizer.py | cmp - optimizer-receipt.json",
+          "cwd": "/tmp/ch39-8453-evidence/sshx-r562-structural-and-delivery.AOheYuGZ/residual-tail-optimizer-derivative",
+          "outcome": "byte-for-byte match",
+          "pipeline_exit_codes": [
+            0,
+            0
+          ]
+        },
+        {
+          "command": "set -o pipefail; /home/heca/.local/bin/python3.13 -IBS prepend_automaton.py | cmp - prepend-receipt.json",
+          "cwd": "/tmp/ch39-8453-evidence/sshx-r564-optimizer-and-scope.mNr5Pfpo/alternating-period-dominance",
+          "outcome": "byte-for-byte match",
+          "pipeline_exit_codes": [
+            0,
+            0
+          ]
+        }
+      ],
+      "native_R562": {
+        "artifact_and_source_hashes_verified": 24,
+        "carrier_exit": 0,
+        "observed_status": "COMPLETE",
+        "result_ref": "/tmp/ch39-8453-evidence/sshx-r562-structural-and-delivery.AOheYuGZ/native-run-root/6b1fd9cfb680729bc614162d/attempt-1/result.json",
+        "sentinel": "complete",
+        "status_ref": "/tmp/ch39-8453-evidence/sshx-r562-structural-and-delivery.AOheYuGZ/native-run-root/6b1fd9cfb680729bc614162d/attempt-1/status.json"
+      },
+      "verification_kind": "Outward rational interval replay and a written induction using pinned native admission, steering, contraction and localization. No Lean or book CI job ran in this stage. Single worker self-check."
+    },
+    "workstream": "#8453 fixed Pell endpoint"
+  },
+  "log_ref": "/tmp/ch39-8453-evidence/sshx-r564-optimizer-and-scope.mNr5Pfpo/native-run-root/6b1fdee5e3228be4e95d1cd8/attempt-1/worker.stdout.log"
+}

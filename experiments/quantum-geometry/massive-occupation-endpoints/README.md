@@ -1,0 +1,64 @@
+# Occupation endpoints and two further local metric derivatives
+
+Use the finite-weight solution of the [homogeneous Friedmann constraint](../massive-friedmann-nonlinear/README.md) with the repaired finite signed list, physical fourth-order subtraction, and weight \(\sigma=16\). The [local regularity estimate](../massive-friedmann-regularity/README.md) gives \(a\in C^7_{\mathrm{loc}}\). Let \(h=a-a_0\), with \(a_0\) the smooth anomaly radiation branch, and \(q=U[a]-U[a_0]\) for one massive species, where \(U[a]=m^2a^2+\alpha a''/a\) and \(\alpha=6\xi-1\). Time is conformal and \(\epsilon>0\) is fixed in the range of the existence result. Constants below may depend on \(\epsilon\).
+
+The coupled equation gives \(q^{(j)}(t)=O_\epsilon(t^{j-\sigma})\) for \(j=2,3\). It also gives two additional local derivatives, so \(a\in C^9_{\mathrm{loc}}\) and the conserved pressure of this solution is \(C^7_{\mathrm{loc}}\). The fifth raw occupation moment still diverges logarithmically at observation times where \(q'\ne0\). Its coefficient is a local endpoint of the oscillatory mode equation. Keeping that endpoint explicitly gives the additional regularity.
+
+## Weighted derivative estimates from the constraint
+
+Use \(C=\bar A_k B_k e^{2i\theta}\), \(n=|B_k|^2\), and the exact \(d,W\) of the out-mode basis. Then \(n'=2d\,\operatorname{Re}C\) and \(C'=2iWC+d(1+2n)\). Decompose \(C=C_1+C_3\), where \(C_1=-\int_t^\infty d(s)e^{-2i\int_t^sW}\,ds\) and \(C_3\) has the additional factor \(2n(s)\) in its integrand. Let \(R[a]\) be the massive energy normalized as in the Friedmann fixed point, with the local coefficient of \(h'''\) extracted. The divided radial prefactor is bounded and has symbol derivatives in \(t\). The extracted coefficient is positive and of order \(t^{-2}\), with time derivatives up to two of orders \(t^{-3},t^{-4}\). Indeed its normalized metric dependence is a smooth function of \(a/a_0,a'/a_0'\) times \(t^{-2}\), and the known weighted jets give those bounds.
+
+We first obtain
+\[
+ |\partial_t(R[a]-R[a_0])|\le C_\epsilon t^{1-\sigma}.
+ \tag{1}
+\]
+In the first derivative of the leading mixed integral the interior coefficient is \((M'+2iWM)d\), and the moving endpoint uses \(\operatorname{Re}(M d)\). Use the same radial partition and free comparison as for the [weighted linear estimate](../massive-friedmann-ray/README.md). For \(k\le Ct\) the measure, including the observation phase derivative, gives the bound \(C_\epsilon t^3s^{-1-\sigma}(1+t^2\log(s/t))^{-3/2}\). Its integral is \(O_\epsilon(t^{1-\sigma})\). For \(k\asymp K\ge t\), \(r=s-t\le K\), the free imaginary and real coefficients in \(k^2 M d\) are proportional to \(\alpha q'(s)\); both cancel by the two matched mixed moments. The same holds when their observation factors are differentiated. The shell after comparison and radial integration is bounded by \(C_N t s^{1-\sigma}(1+Kr)^{-N}\): relative errors give \((t/K)^2\) up to powers of \(1+Kr\), and one observation derivative costs at most \(K\). The derivative of the free phase error at the lower endpoint is \(O(t^2/K)\) and obeys the same bound. The moving real free term cancels, leaving \(O_\epsilon(t^{1-\sigma}/K^2)\) per shell. For \(r\ge K\), the phase parameter is at least \(cK^2\log(1+r/K)\). Two radial integrations applied to the unintegrated envelope \(C K^4s^{-1-\sigma}/t\) give a summable \(O_\epsilon(K^{-\sigma}/t)\) after the \(s\) integration. These bounds give (1) for the leading mixed part.
+
+The first derivative on \(C_3\) is absolutely controlled by \(C_3=O_\epsilon(t^{6-3\sigma}/(t+k)^6)\) and its exact differential equation. At high momentum the shell norms in measure \(k^3dk\) satisfy \(\|B_k\|\le C_\epsilon t^{(3-2\sigma)/2}K^{-1/2}\) and \(\|B_k'\|\le C_\epsilon t^{1-\sigma}\) by the occupation estimate and the mode equation. Thus the first occupation derivative is summable and decays as \(O_\epsilon(t^{2-2\sigma})\) after summing over \(K\ge t\). The low-momentum pointwise bound also decays faster than \(t^{1-\sigma}\). In the local radial integrals after extracting \(h'''\), use the smooth variables \(F=a/t,G=t a'/a,J=t^2a''/a\) from the energy proof. The difference of \(G'\) is \(O_\epsilon(t^{1-\sigma})\) and that of \(J'\) is \(O_\epsilon(t^{3-\sigma})\), with the latter appearing in the row multiplied by \(t^{-4}\). Differentiated background coefficients obey the same symbol bounds by the outgoing expansion. This completes (1).
+
+The first derivative of the geometric constraint after normalization uses up to \(h''=O_\epsilon(t^{1-\sigma})\). The differentiated background vacuum source satisfies \(O(t^{1-\sigma})\) at the weight \(16\), by the high-order outgoing expansion and the previously canceled \(a^{-12}\) and \(a^{-16}\) terms. Differentiate the normalized constraint and isolate \(h^{(4)}\) using the coefficient of order \(t^{-2}\). Equation (1), with the known third derivative bound, yields \(h^{(4)}=O_\epsilon(t^{3-\sigma})\), hence \(q''=O_\epsilon(t^{2-\sigma})\).
+
+For the second derivative of the leading mixed term localize the future time to \(s\le3t_0\) at each observation \(t_0\), with a smooth cutoff equal to one for \(s\le2t_0\). Keep this cutoff fixed while differentiating with respect to \(t\) near \(t_0\). First differentiate the near integral at fixed lag, consuming \(d'(s)=O_\epsilon(s^{2-\sigma}/(s+k)^2)\), and then differentiate at fixed \(s\). The joint phase derivative is \(2(W(s)-W(t))\) and on high shells in this range is \(O(tr/K)\). After the second derivative the same free comparison and moving-endpoint cancellations apply. The extra near derivative costs at most a factor \(t_0\) in the preceding integrated bound. The low block has the same factor. The separated far piece uses two fixed-\(s\) derivatives, with extra radial integrations to absorb the observation factors. The estimate is \(O_\epsilon(t^{2-\sigma})\).
+
+The first endpoint decomposition proved below gives \(C=P_0+R_1\), with \(P_0=i d/(2W)\), \(C=O_\epsilon(t^{3-\sigma}/(t+k)^3)\), and \(\|k^3R_1\|_{L^2(k\ge t)}=O_\epsilon(t^{11/2-\sigma})\). In particular \(C_3=O_\epsilon(t^{8-3\sigma}/(t+k)^8)\). Then \(C'=2iW R_1+2dn\) and \(n'=2d\,\operatorname{Re}R_1\), since \(P_0\) is imaginary. This removes the bare local term from \(n''\). With the high-momentum radial energy weight, use
+\[
+ t^{2-\sigma}\int_t^\infty k|R_1|\,dk
+ +t^{1-\sigma}\int_t^\infty k^2|R_1|\,dk
+ \le C_\epsilon t^{6-2\sigma}
+\]
+by Cauchy–Schwarz. The remaining \(d^2 n\) term and the low-momentum occupation terms are smaller. The \(C_3\) mixed integral is absolutely controlled after two derivatives by its improved bound and its equation. The local radial integral has the same \(t^{2-\sigma}\) bound using \(h^{(4)}\) in its second derivatives; the highest new \(J\) derivative is multiplied by \(t^{-4}\). Differentiated background sources follow from the same trial expansion. Thus \(\partial_t^2(R[a]-R[a_0])=O_\epsilon(t^{2-\sigma})\). Differentiating the constraint twice gives \(h^{(5)}=O_\epsilon(t^{4-\sigma})\), and \(q'''=O_\epsilon(t^{3-\sigma})\). All the derivatives used to get these weighted bounds already exist locally from the preceding \(C^7_{\mathrm{loc}}\) result.
+
+## Endpoint contributions and improved local regularity
+
+The actual mode frequency is positive along the ray. Integrate the \(C_1\) future integral by parts using \(\partial_s e^{-2i\int_t^s W}=-2iW(s)e^{-2i\int_t^sW}\). At the first step,
+\[
+ P_0=\frac{i d}{2W},\qquad
+ R_1=C-P_0=i\int_t^\infty(d/(2W))'(s)e^{-2i\int_t^sW}\,ds+C_3 .
+\]
+The pointwise estimates on \(q''\) and the lower jets give \((d/W)'=O_\epsilon(s^{2-\sigma}/(s+k)^3)\). The far boundary vanishes. The resulting bound on \(C\) improves to \(O_\epsilon(t^{3-\sigma}/(t+k)^3)\). For \(k\ge t\), replace \(k^3(d/(2W))'\) in the interior by \(q''/8\), and its phase by \(2k(s-t)\). The integrated phase error is bounded by \(C_\epsilon t^{6-\sigma}/k\), since \(|W-k|\le C s^2/k\) and \(\int_t^\infty s^3|q''(s)|ds<\infty\). The integrated amplitude error is bounded by \(C_\epsilon t^{5-\sigma}/k^2\), by the radial expansion of \(W,B_0\) and their needed derivatives. The Volterra correction is of smaller order. Plancherel then gives the stated weighted \(L^2\) bound on \(R_1\).
+
+At every fixed \(s\), \(P_0=i q'(s)/(8k^3)+O_s(k^{-5})\). The identity \(n+n^2=|C|^2\) and weighted Cauchy–Schwarz show \(\int_1^\infty k^5|n-|P_0|^2|\,dk<\infty\). For the cross term, \(k^5|P_0R_1|=O_s(k^{-1}|k^3 R_1|)\). Thus
+\[
+ \int_1^K k^5 n(s,k)\,dk
+   = \frac{|q'(s)|^2}{64}\log K +O_s(1).
+\]
+One more integration by parts gives
+\[
+ P_1=\frac{(d/(2W))'}{2W},\qquad
+ C=P_0+P_1+R_2,\qquad
+ R_2=\int_t^\infty P_1'(s)e^{-2i\int_t^sW}\,ds+C_3 .
+\]
+Here \(P_1\) is real. The new \(q'''\) bound gives \(R_2=O_\epsilon(t^{4-\sigma}/(t+k)^4)\). Replace \(k^4P_1'\) by \(q'''/16\) in the future integral, with the same comparison and Plancherel. The phase comparison requires \(\sigma>7\), and yields \(\|k^4R_2\|_{L^2(k\ge t)}=O_\epsilon(t^{13/2-\sigma})\). The cross term of \(P_0,P_1\) is purely imaginary and disappears from \(n\). The \(P_0,R_2\) term is integrable against \(k^6 dk\) since \(k^6|P_0R_2|=O_s(k^{-1}|k^4R_2|)\). The \(P_1,R_2\) squared terms and \(n^2\) are integrable there as well. These moment integrals have decaying \(s\) bounds on the relevant future ray by the displayed weighted estimates.
+
+For five observation derivatives in the mixed \(C_3\) energy use \(n-|P_0|^2\) under the integral absolutely. The \(|P_0|^2\) term is an explicit radial symbol of size \(O(k^{-6})\). Its interior shell, with five fixed-\(s\) phase factors, is bounded on compact times by a constant times \((1+K(s-t))^{-N}\) after radial integrations. The lag integral is \(O(K^{-1})\). Far lags use the same radial phase derivative and the original decay of the symbols. To take six derivatives, the corresponding term on the bounded near piece uses one fixed-lag differentiation before five fixed-\(s\) differentiations. The fixed-lag derivative hits the explicit local symbol and cutoff or costs \(O(r/K)\) in the phase. This gives an \(O(K^{-1})\) shell again, and its moving endpoints have gained one inverse power of \(k\). On separated future lags all six derivatives keep \(s\) fixed. They are absorbed by radial integrations, as the symbol has no mixing phase. The interior \(n-|P_0|^2\) contribution is absolutely integrable by its sixth moment.
+
+The moving terms with derivatives on \(n-|P_0|^2\) also converge. At the first step \(n^{(j)}=O_s(k^{j-6})\) for \(j\ge1\) through the needed orders, using \(n'=2d\operatorname{Re}C\) and \(C=O_s(k^{-3})\) with its differential equation. At the second step the bound improves to \(O_s(k^{j-7})\). In fact \(P_0'=2iWP_1\) and \(R_2'=2iW R_2+2dn-P_1'\), so the first derivative of \(C\) is \(O_s(k^{-3})\) after its exact leading cancellation, with further derivatives costing at most one factor of \(k\) each. The equations for \(n\) give the improved bound. Once the remaining phase factors in a moving term are included, the integrand is \(O(k^{-2})\) before radial integration. Terms where the derivative falls on the explicit endpoint symbol have the bound just given for that symbol.
+
+The occupation energy uses the same \(n'\) identity as in the preceding local estimate. Its \(C_1\) part needs at most five fixed-lag derivatives on the bounded near term and fixed-\(s\) derivatives on the separated tail. The \(C_3\) part is absolutely summable since its exact equation gives \(C_3^{(l)}=O_s(k^{l-8})\). The leading mixed \(C_1\) energy uses the near differentiation rule of the previous proof, with \(j-1\) at fixed lag and the final one at fixed \(s\), for \(j=5,6\). Its signed bounds use only local metric regularity \(C^{j+2}_{\mathrm{loc}}\) and the original decay in the separated future region. All the cutoff derivatives are taken with a smooth radial partition. The common zeroth-order energy is the sharp-cutoff energy. Thus the fifth noncontact derivative is continuous on the \(C^7_{\mathrm{loc}}\) solution, and isolation of the local third derivative gives \(C^8_{\mathrm{loc}}\). The sixth gives \(C^9_{\mathrm{loc}}\) by the same argument. The geometry then gives \(C^8_{\mathrm{loc}}\) energy through the exact constraint and \(C^7_{\mathrm{loc}}\) pressure through conservation.
+
+These estimates give finitely many derivatives. A free-phase comparison with \(q^{(j)}=O(t^{j-16})\) and phase error \(O(t^3/k)\) would require \(j<12\) to use the corresponding absolute time integral. Further control of the coupled state, including the standard smooth Hadamard property, remains open.
+
+## Replay
+
+Run the Python 3 companion. It uses an exponentially decaying model coefficient with a closed future integral to check both endpoint coefficients and the logarithmic occupation moment. The weighted and local derivative estimates above use the physical modes.

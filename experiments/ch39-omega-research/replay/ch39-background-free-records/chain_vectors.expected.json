@@ -1,0 +1,324 @@
+{
+ "checks": {
+  "closed_form.gap_sum_plane": {
+   "ok": true,
+   "value": {
+    "13": {
+     "G": "83/325",
+     "G_decimal": "0.255385",
+     "dynamic_programme_equal_from_n": 5,
+     "dynamic_programme_minimum_by_n": {
+      "2": "0.585799",
+      "3": "0.415385",
+      "4": "0.323077",
+      "5": "0.255385",
+      "6": "0.255385"
+     },
+     "equals_plane_K35_I": true,
+     "gaps": 10,
+     "smallest_n": 5
+    },
+    "17": {
+     "G": "1251/5525",
+     "G_decimal": "0.226425",
+     "dynamic_programme_equal_from_n": 7,
+     "dynamic_programme_minimum_by_n": {
+      "2": "0.585799",
+      "3": "0.404844",
+      "4": "0.319457",
+      "5": "0.255385",
+      "6": "0.240905",
+      "7": "0.226425",
+      "8": "0.226425"
+     },
+     "equals_plane_K35_I": true,
+     "gaps": 14,
+     "smallest_n": 7
+    },
+    "25": {
+     "G": "911/5525",
+     "G_decimal": "0.164887",
+     "equals_plane_K35_I": true,
+     "gaps": 18,
+     "smallest_n": 9
+    },
+    "29": {
+     "G": "129981/929305",
+     "G_decimal": "0.139869",
+     "equals_plane_K35_I": true,
+     "gaps": 22,
+     "smallest_n": 11
+    },
+    "41": {
+     "G": "150229829/1409755685",
+     "G_decimal": "0.106564",
+     "equals_plane_K35_I": true,
+     "gaps": 30,
+     "smallest_n": 15
+    },
+    "5": {
+     "G": "11/25",
+     "G_decimal": "0.440000",
+     "dynamic_programme_equal_from_n": 3,
+     "dynamic_programme_minimum_by_n": {
+      "2": "0.600000",
+      "3": "0.440000",
+      "4": "0.440000"
+     },
+     "equals_plane_K35_I": true,
+     "gaps": 6,
+     "smallest_n": 3
+    }
+   }
+  },
+  "vectors.plane_K35": {
+   "ok": true,
+   "value": {
+    "K": 35,
+    "rows": [
+     {
+      "C": 5,
+      "I": "11/25",
+      "I_decimal": "0.440000",
+      "chain_steps": 5,
+      "end": "(-4,-3,0)/5",
+      "margin": "28/25",
+      "points": 12,
+      "start": "(1,0,0)/1",
+      "start_representatives": 2
+     },
+     {
+      "C": 13,
+      "I": "83/325",
+      "I_decimal": "0.255385",
+      "chain_steps": 9,
+      "end": "(-12,-5,0)/13",
+      "margin": "484/325",
+      "points": 20,
+      "start": "(1,0,0)/1",
+      "start_representatives": 3
+     },
+     {
+      "C": 17,
+      "I": "1251/5525",
+      "I_decimal": "0.226425",
+      "chain_steps": 13,
+      "end": "(-12,-5,0)/13",
+      "margin": "8548/5525",
+      "points": 28,
+      "start": "(1,0,0)/1",
+      "start_representatives": 4
+     },
+     {
+      "C": 25,
+      "I": "911/5525",
+      "I_decimal": "0.164887",
+      "chain_steps": 17,
+      "end": "(-24,-7,0)/25",
+      "margin": "9228/5525",
+      "points": 36,
+      "start": "(1,0,0)/1",
+      "start_representatives": 5
+     },
+     {
+      "C": 29,
+      "I": "129981/929305",
+      "I_decimal": "0.139869",
+      "chain_steps": 21,
+      "end": "(-24,-7,0)/25",
+      "margin": "1598648/929305",
+      "points": 44,
+      "start": "(1,0,0)/1",
+      "start_representatives": 6
+     },
+     {
+      "C": 37,
+      "I": "23017101/171921425",
+      "I_decimal": "0.133882",
+      "chain_steps": 25,
+      "end": "(-24,-7,0)/25",
+      "margin": "297808648/171921425",
+      "points": 52,
+      "start": "(1,0,0)/1",
+      "start_representatives": 7
+     },
+     {
+      "C": 38,
+      "I": "23017101/171921425",
+      "I_decimal": "0.133882",
+      "chain_steps": 25,
+      "end": "(-24,-7,0)/25",
+      "margin": "297808648/171921425",
+      "points": 52,
+      "start": "(1,0,0)/1",
+      "start_representatives": 7
+     },
+     {
+      "C": 39,
+      "I": "23017101/171921425",
+      "I_decimal": "0.133882",
+      "chain_steps": 25,
+      "end": "(-24,-7,0)/25",
+      "margin": "297808648/171921425",
+      "points": 52,
+      "start": "(1,0,0)/1",
+      "start_representatives": 7
+     },
+     {
+      "C": 40,
+      "I": "23017101/171921425",
+      "I_decimal": "0.133882",
+      "chain_steps": 25,
+      "end": "(-24,-7,0)/25",
+      "margin": "297808648/171921425",
+      "points": 52,
+      "start": "(1,0,0)/1",
+      "start_representatives": 7
+     },
+     {
+      "C": 41,
+      "I": "150229829/1409755685",
+      "I_decimal": "0.106564",
+      "chain_steps": 29,
+      "end": "(-40,-9,0)/41",
+      "margin": "2519051712/1409755685",
+      "points": 60,
+      "start": "(1,0,0)/1",
+      "start_representatives": 8
+     },
+     {
+      "C": 65,
+      "I": "375520203777/4557740129605",
+      "I_decimal": "0.082392",
+      "chain_steps": 35,
+      "end": "(-60,-11,0)/61",
+      "margin": "8364439851656/4557740129605",
+      "points": 92,
+      "start": "(1,0,0)/1",
+      "start_representatives": 12
+     }
+    ]
+   }
+  },
+  "vectors.space_K35": {
+   "ok": true,
+   "value": {
+    "K": 35,
+    "rows": [
+     {
+      "C": 3,
+      "I": "1/2",
+      "I_decimal": "0.500000",
+      "chain_steps": 6,
+      "end": "(-2,-2,-1)/3",
+      "margin": "1",
+      "points": 30,
+      "start": "(2,2,1)/3",
+      "start_representatives": 2
+     },
+     {
+      "C": 5,
+      "I": "11/30",
+      "I_decimal": "0.366667",
+      "chain_steps": 8,
+      "end": "(-4,-3,0)/5",
+      "margin": "19/15",
+      "points": 54,
+      "start": "(2,2,1)/3",
+      "start_representatives": 3
+     },
+     {
+      "C": 7,
+      "I": "321/1225",
+      "I_decimal": "0.262041",
+      "chain_steps": 11,
+      "end": "(-6,-3,-2)/7",
+      "margin": "1808/1225",
+      "points": 102,
+      "start": "(4,3,0)/5",
+      "start_representatives": 4
+     },
+     {
+      "C": 9,
+      "I": "37279/198450",
+      "I_decimal": "0.187851",
+      "chain_steps": 16,
+      "end": "(-7,-4,-4)/9",
+      "margin": "161171/99225",
+      "points": 174,
+      "start": "(2,2,1)/3",
+      "start_representatives": 6
+     },
+     {
+      "C": 11,
+      "I": "2019707/12006225",
+      "I_decimal": "0.168222",
+      "chain_steps": 17,
+      "end": "(-9,-6,-2)/11",
+      "margin": "19973036/12006225",
+      "points": 246,
+      "start": "(4,3,0)/5",
+      "start_representatives": 8
+     },
+     {
+      "C": 13,
+      "I": "5008271/32207175",
+      "I_decimal": "0.155502",
+      "chain_steps": 19,
+      "end": "(-8,-4,-1)/9",
+      "margin": "54397808/32207175",
+      "points": 318,
+      "start": "(4,3,0)/5",
+      "start_representatives": 10
+     },
+     {
+      "C": 15,
+      "I": "4649/38025",
+      "I_decimal": "0.122262",
+      "chain_steps": 30,
+      "end": "(-14,-5,-2)/15",
+      "margin": "66752/38025",
+      "points": 414,
+      "start": "(8,4,1)/9",
+      "start_representatives": 12
+     },
+     {
+      "C": 17,
+      "I": "38846939/328513185",
+      "I_decimal": "0.118251",
+      "chain_steps": 26,
+      "end": "(-15,-8,0)/17",
+      "margin": "579332492/328513185",
+      "points": 510,
+      "start": "(4,3,0)/5",
+      "start_representatives": 15
+     },
+     {
+      "C": 19,
+      "I": "246940523/2395823430",
+      "I_decimal": "0.103071",
+      "chain_steps": 29,
+      "end": "(-15,-10,-6)/19",
+      "margin": "2148882907/1197911715",
+      "points": 630,
+      "start": "(2,2,1)/3",
+      "start_representatives": 18
+     },
+     {
+      "C": 21,
+      "I": "13346919959/144744593994",
+      "I_decimal": "0.092210",
+      "chain_steps": 33,
+      "end": "(-19,-8,-4)/21",
+      "margin": "131397674035/72372296997",
+      "points": 822,
+      "start": "(6,3,2)/7",
+      "start_representatives": 22
+     }
+    ]
+   }
+  }
+ },
+ "failed": [],
+ "ok": true
+}

@@ -1,0 +1,82 @@
+{
+ "checks": {
+  "copy.a_complete_copy_over_Q(sqrt(-2))_has_denominator_4": {
+   "ok": true
+  },
+  "copy.every_word_of_at_most_2_gates_is_incomplete": {
+   "ok": true,
+   "value": {
+    "largest_w": "25/27"
+   }
+  },
+  "copy.word_of_4_gates": {
+   "ok": true
+  },
+  "copy.word_of_5_gates": {
+   "ok": true
+  },
+  "copy.words_preserving_S12.at_most_4_gates": {
+   "ok": true,
+   "value": {
+    "distinct_gates": 170,
+    "write_probability_counts": {
+     "0": 10,
+     "1048/2187": 16,
+     "1496/2187": 16,
+     "200/729": 12,
+     "32/243": 24,
+     "32/81": 24,
+     "6272/6561": 4,
+     "64/243": 24,
+     "8/9": 40
+    }
+   }
+  },
+  "copy.words_preserving_S12.one_gate": {
+   "ok": true
+  },
+  "copy.words_preserving_S12.two_gates": {
+   "ok": true
+  },
+  "frame.cyclic_relabelling_is_a_hurwitz_gate": {
+   "ok": true
+  },
+  "frame.gate_set_invariant_under_swapping_cells_1_2": {
+   "ok": true
+  },
+  "frame.gate_x_minus_1_is_2P_minus_1": {
+   "ok": true
+  },
+  "frame.gates_multiply_like_quaternions": {
+   "ok": true
+  },
+  "gates.count": {
+   "ok": true,
+   "value": {
+    "distinct_non_identity_gates": 92,
+    "gates_per_triple": 24,
+    "triples": 4
+   }
+  },
+  "gates.entries_are_(m+n*sqrt(-2))/3": {
+   "ok": true
+  },
+  "gates.unitary": {
+   "ok": true
+  },
+  "mod.each_gate_reduces_to_identity_or_cycle_of_its_triple": {
+   "ok": true
+  },
+  "mod.every_word_of_at_most_2_gates_reduces_to_an_even_relabelling": {
+   "ok": true
+  },
+  "words.at_most_2_gates": {
+   "ok": true,
+   "value": {
+    "distinct": 4560
+   }
+  }
+ },
+ "failed": [],
+ "ok": true
+}

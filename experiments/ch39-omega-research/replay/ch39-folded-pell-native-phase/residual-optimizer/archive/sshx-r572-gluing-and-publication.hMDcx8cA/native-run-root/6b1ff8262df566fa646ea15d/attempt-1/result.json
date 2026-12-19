@@ -1,0 +1,380 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "issue": 8453,
+    "stage": "review",
+    "scope": "R571 finite cut and native route cover",
+    "hypotheses": {
+      "seed": [
+        2,
+        1,
+        1,
+        -2
+      ],
+      "inlet_R_s_squared_t_h": [
+        "3/4",
+        "0",
+        "0",
+        "0"
+      ],
+      "root_tag": 0,
+      "retention": "One fixed c=1-tau throughout each physical history. The independently replayed rooted exclusion is uniform for c=1-eta over the whole inherited strength bracket.",
+      "crossing": "tau is the full accepted fixed-strength depth-tail crossing, with squared Bell score supremum 196/25. The R567 reduction constrains each remaining finite weak hit to the exact J+ and eight depth-153 cylinders.",
+      "readout": "Fixed sheet-blind squared Bell score H. Weak hit means H >= 196/25. The extra native x+z branch at tags 4 and 10 has absolute value <= 2.",
+      "eta_closed": [
+        "1871010966621635361442339354994812366283408444686970436993084599703193/10000000000000000000000000000000000000000000000000000000000000000000000",
+        "5846909270692610504507310484358788644635651390210188571132182599287273251789/31250000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "terminal_ratio_J_plus_closed": [
+        "21300753418539183401230703031537601347/21267647932558653966460912964485513216",
+        "85203013674156733604922812141919779159/85070591730234615865843651857942052864"
+      ],
+      "convention": "Words run chronologically from left to right. Use the displayed words physically at even total depth, and exchange 1 and 2 throughout at odd total depth.",
+      "accepting_terminal_tags": {
+        "even": 4,
+        "odd": 10
+      },
+      "eight_even_suffixes": [
+        "131132231132231132231132231131322311322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322311321321321231231",
+        "231132231132231132231132231131322311322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322311321321321231231",
+        "113132231132231132231132231131322311322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322311321321321231231",
+        "213132231132231132231132231131322311322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322311321321321231231",
+        "313132231132231132231132231131322311322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322311321321321231231",
+        "123132231132231132231132231131322311322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322311321321321231231",
+        "223132231132231132231132231131322311322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322311321321321231231",
+        "323132231132231132231132231131322311322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322311321321321231231"
+      ],
+      "eight_odd_suffixes": [
+        "232231132231132231132231132232311322311322311322311322323113223113223113223113223113132231132231132231132231131322311322311322311322311322312312312132132",
+        "132231132231132231132231132232311322311322311322311322323113223113223113223113223113132231132231132231132231131322311322311322311322311322312312312132132",
+        "223231132231132231132231132232311322311322311322311322323113223113223113223113223113132231132231132231132231131322311322311322311322311322312312312132132",
+        "123231132231132231132231132232311322311322311322311322323113223113223113223113223113132231132231132231132231131322311322311322311322311322312312312132132",
+        "323231132231132231132231132232311322311322311322311322323113223113223113223113223113132231132231132231132231131322311322311322311322311322312312312132132",
+        "213231132231132231132231132232311322311322311322311322323113223113223113223113223113132231132231132231132231131322311322311322311322311322312312312132132",
+        "113231132231132231132231132232311322311322311322311322323113223113223113223113223113132231132231132231132231131322311322311322311322311322312312312132132",
+        "313231132231132231132231132232311322311322311322311322323113223113223113223113223113132231132231132231132231131322311322311322311322311322312312312132132"
+      ],
+      "inherited_invariant_transverse_box_s_squared_t_h": [
+        [
+          "0",
+          "1/16"
+        ],
+        [
+          "0",
+          "137/10000"
+        ],
+        [
+          "-137/10000",
+          "137/10000"
+        ]
+      ]
+    },
+    "statement": "Under the inherited crossing and reduction hypotheses, rooted weak hits at depths 258, 259 and 260 are excluded. Every surviving finite weak hit has depth at least 261 and one of the two length-257 endings in the specified native orientation.",
+    "rooted_boundary": [
+      {
+        "count": 6,
+        "depth": 258,
+        "minimum_enclosure": [
+          77467880735852324875266494764714153445677225656763534219476,
+          77467880735852324875266494764714153445677226076881927375095
+        ],
+        "minimum_separation_strict_lower": "0.07746788",
+        "minimum_separation_strict_upper": "0.07746789",
+        "minimum_enclosure_denominator": 1000000000000000000000000000000000000000000000000000000000000
+      },
+      {
+        "count": 18,
+        "depth": 259,
+        "minimum_enclosure": [
+          122418400795647280017316407699331374771384154780890885353893,
+          122418400795647280017316407699331374771384155108055513384871
+        ],
+        "minimum_separation_strict_lower": "0.12241840",
+        "minimum_separation_strict_upper": "0.12241841",
+        "minimum_enclosure_denominator": 1000000000000000000000000000000000000000000000000000000000000
+      },
+      {
+        "count": 54,
+        "depth": 260,
+        "minimum_enclosure": [
+          20002625625669745595963536210237345504778884767108377734958,
+          20002625625669745595963536210237345504778885137714649707715
+        ],
+        "minimum_separation_strict_lower": "0.020002625",
+        "minimum_separation_strict_upper": "0.020002626",
+        "minimum_enclosure_denominator": 1000000000000000000000000000000000000000000000000000000000000
+      }
+    ],
+    "residual": {
+      "minimum_depth": 261,
+      "necessary_suffix_length": 257,
+      "even_symbolic_suffixes": [
+        "131 U^3 D^2 E7",
+        "231 U^3 D^2 E7"
+      ],
+      "definitions": {
+        "U": "132231",
+        "B": "13223231",
+        "D": "B U^3",
+        "E6": "13 F",
+        "E7": "B U^4 E6",
+        "F": "132231132231132231132231131322311322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322311321321321231231"
+      },
+      "even_literal_suffixes": [
+        "13113223113223113223113223231132231132231132231132232311322311322311322311322323113223113223113223113223113132231132231132231132231131322311322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322311321321321231231",
+        "23113223113223113223113223231132231132231132231132232311322311322311322311322323113223113223113223113223113132231132231132231132231131322311322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322311321321321231231"
+      ],
+      "odd_literal_suffixes": [
+        "23223113223113223113223113132231132231132231132231131322311322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322323113223113223113223113223113132231132231132231132231131322311322311322311322311322312312312132132",
+        "13223113223113223113223113132231132231132231132231131322311322311322311322311313223113223113223113223113223231132231132231132231132232311322311322311322311322323113223113223113223113223113132231132231132231132231131322311322311322311322311322312312312132132"
+      ],
+      "older_prefix_tags_by_total_depth_parity": {
+        "even": [
+          1,
+          2,
+          3,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "odd": [
+          0,
+          4,
+          5,
+          6,
+          7,
+          8,
+          14,
+          15
+        ]
+      },
+      "cut_lengths_before_terminal": [
+        236,
+        210,
+        184,
+        152,
+        0
+      ],
+      "cut_blocks_even": [
+        "D",
+        "D",
+        "B U^4",
+        "E6"
+      ],
+      "interpretation": "Both suffixes reach the required native terminal tag from every reachable older-prefix tag of the complementary parity. Any actual weak hit must trace one physical orbit through the chronological cuts."
+    },
+    "remaining_unknowns": [
+      "Whether an arbitrary older prefix in either surviving cylinder realizes a weak hit at tau, including equality.",
+      "The R571 slope, curvature and quantitative joint strength-ratio claim lie beyond this finite-cut and route review. The independent rooted exclusion used the full original rectangle."
+    ],
+    "premise_identity_checks": [
+      "R567, R569, R570 and R571 share the exact rational eta and J+ endpoints, seed, chart inlet, threshold and parity-specific tags. The eight length-153 cylinder endings reconstructed from the R567 cover agree with the R569, R570 and R571 receipts.",
+      "R569 covers 105 layers with 578 records, 386 strict permanent cylinder exclusions and 192 rooted stops. The final two surviving words agree with the R569 native envelope and the R571 envelope and receipt.",
+      "The native language source transition table matches the R569 table. Recomputed breadth-first reachability gives 16 rooted tag-parity pairs. All ten reference routes for P6 through P10 verify their root connector, fixed loop and accepting ending in the appropriate parity.",
+      "The original native language replay checked coefficientwise squaring, 64 gates, 576 frames and 36,864 generator transitions."
+    ],
+    "independent_path": {
+      "method": "Direct co-moving Pauli coefficient pinch and normalized square with outward integer intervals. Block Jacobians enclose fixed-retention sensitivity about the exact bracket midpoint. The physical words were reflected explicitly at odd depths.",
+      "command_from_assigned_target": "/home/heca/.local/bin/python3.13 -IBS verify_boundary.py",
+      "python_version": "3.13.18",
+      "exit": 0,
+      "arithmetic_grid": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+      "artifacts": {
+        "verify_boundary.py": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r572-gluing-and-publication.hMDcx8cA/d261-cut-independent/verify_boundary.py",
+          "sha256": "8834b1fa86bd358e3b9663ecdcad46b9824b256ca2c36ffa3348df7bd697d97d"
+        },
+        "independent-boundary.json": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r572-gluing-and-publication.hMDcx8cA/d261-cut-independent/independent-boundary.json",
+          "sha256": "a9925c29c1458f1ae138a815adf103510daf0221c1aaedc362a6851c25be23b8"
+        },
+        "input-pins.json": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r572-gluing-and-publication.hMDcx8cA/d261-cut-independent/input-pins.json",
+          "sha256": "1ef6bc96eac5e28a3cf44c20e93b29aa1a2ae21b20810cf870080430eaaa19fa"
+        },
+        "review.md": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r572-gluing-and-publication.hMDcx8cA/d261-cut-independent/review.md",
+          "sha256": "630c653764144d5168bbc7e48888cf65f1283c1c315439f3b25388de9b157e84"
+        }
+      }
+    },
+    "pinned_input_identities": {
+      "archived_root": "/tmp/ch39-8453-evidence",
+      "sha256_manifest": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r572-gluing-and-publication.hMDcx8cA/d261-cut-independent/input-pins.json",
+        "sha256": "1ef6bc96eac5e28a3cf44c20e93b29aa1a2ae21b20810cf870080430eaaa19fa"
+      },
+      "sha256_manifest_entries": 53,
+      "native_language_git_commit": "ee58c7288d659e0cab908bf3742f634d098b9837",
+      "native_git_blob_sha256": {
+        "flat-product-fixed-herald-singlet.py": "c820b80f56d9fa77fc97e41b7bc1bada449a4e64f6db085701f8d33fb1444693",
+        "folded-singlet-herald-transport.py": "44bd7b29169dcd667efa9fdeb7a4c5ce4ccaf4eb723061038eaa21d4a391530e"
+      }
+    },
+    "original_replays": {
+      "R571 coupled gluing": {
+        "native": {
+          "result.json": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r571-asymptotic-and-closure.d5VYQZ2d/native-run-root/6b1ff20ba0dff45bc979fe22/attempt-1/result.json",
+            "sha256": "bd2f29c4a98d8d096b20127bec9baaaa09f85a6d4d7c1d4c7b3d7e059172f31a"
+          },
+          "status.json": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r571-asymptotic-and-closure.d5VYQZ2d/native-run-root/6b1ff20ba0dff45bc979fe22/attempt-1/status.json",
+            "sha256": "958ad39bb697a2ab1eb6b748c25f52fc5b3c3fcff9f3a08328ff950f034e4311"
+          },
+          "carrier.exit": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r571-asymptotic-and-closure.d5VYQZ2d/native-run-root/6b1ff20ba0dff45bc979fe22/attempt-1/carrier.exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "completion.sentinel": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r571-asymptotic-and-closure.d5VYQZ2d/native-run-root/6b1ff20ba0dff45bc979fe22/attempt-1/completion.sentinel",
+            "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+          }
+        },
+        "original_working_directory": "/tmp/ch39-8453-evidence/sshx-r571-asymptotic-and-closure.d5VYQZ2d/eight-cylinder-coupled-gluing",
+        "original_script": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r571-asymptotic-and-closure.d5VYQZ2d/eight-cylinder-coupled-gluing/replay-gluing.py",
+          "sha256": "e5c8e686074bb00015284836a3abc67ab347fdc110d1959d695fd31401a6f151"
+        },
+        "original_receipt": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r571-asymptotic-and-closure.d5VYQZ2d/eight-cylinder-coupled-gluing/gluing-receipt.json",
+          "sha256": "2671dd74397b8be2cc76a49cc5a8858cd9d4b1b40b02ce2fc0a842f11a288853"
+        },
+        "replay_command_from_original_working_directory": "set -o pipefail\n/home/heca/.local/bin/python3.13 -IBS replay-gluing.py | cmp - gluing-receipt.json",
+        "rerun_exit": 0,
+        "receipt_byte_identical": true
+      },
+      "R571 native gate and sign check": {
+        "native": {
+          "result.json": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r571-asymptotic-and-closure.d5VYQZ2d/native-run-root/6b1ff20b10d512870c5a936f/attempt-1/result.json",
+            "sha256": "2dcb970044ae961d8d94c6b17e47c3e7529800f1c0f62f4519387b08275ae9b1"
+          },
+          "status.json": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r571-asymptotic-and-closure.d5VYQZ2d/native-run-root/6b1ff20b10d512870c5a936f/attempt-1/status.json",
+            "sha256": "a4b0acf4a308e91fb4c82c4450bbae384b2913dd33ba046b6ef2948f56e91a91"
+          },
+          "carrier.exit": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r571-asymptotic-and-closure.d5VYQZ2d/native-run-root/6b1ff20b10d512870c5a936f/attempt-1/carrier.exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "completion.sentinel": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r571-asymptotic-and-closure.d5VYQZ2d/native-run-root/6b1ff20b10d512870c5a936f/attempt-1/completion.sentinel",
+            "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+          }
+        },
+        "original_working_directory": "/tmp/ch39-8453-evidence/sshx-r571-asymptotic-and-closure.d5VYQZ2d/eight-cylinder-preterminal-sign",
+        "original_script": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r571-asymptotic-and-closure.d5VYQZ2d/eight-cylinder-preterminal-sign/verify_sign.py",
+          "sha256": "dac7d026f8f6143ffe5d5847cccb535ac200dc1622dd0b49542d28482249779e"
+        },
+        "original_receipt": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r571-asymptotic-and-closure.d5VYQZ2d/eight-cylinder-preterminal-sign/sign-receipt.json",
+          "sha256": "86efc7aaf1f817a1dd0360f25c88165fa791c048166db0f5987dbf2b2676e741"
+        },
+        "replay_command_from_original_working_directory": "set -o pipefail\n/home/heca/.local/bin/python3.13 -IBS verify_sign.py | cmp - sign-receipt.json",
+        "rerun_exit": 0,
+        "receipt_byte_identical": true
+      },
+      "R570 preterminal": {
+        "native": {
+          "result.json": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r570-full-retention-and-eight.zm5PxHE6/native-run-root/6b1fef4e1c387d5ab0d5771f/attempt-1/result.json",
+            "sha256": "08b3eb9e341fc74f4d0414f9d00480a58873287c7ae12f39042b679127108429"
+          },
+          "status.json": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r570-full-retention-and-eight.zm5PxHE6/native-run-root/6b1fef4e1c387d5ab0d5771f/attempt-1/status.json",
+            "sha256": "5caa15adf880771c42092a01c271f59dc826723a0c8dbadeb6940bf2949bdfd3"
+          },
+          "carrier.exit": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r570-full-retention-and-eight.zm5PxHE6/native-run-root/6b1fef4e1c387d5ab0d5771f/attempt-1/carrier.exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "completion.sentinel": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r570-full-retention-and-eight.zm5PxHE6/native-run-root/6b1fef4e1c387d5ab0d5771f/attempt-1/completion.sentinel",
+            "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+          }
+        },
+        "original_working_directory": "/tmp/ch39-8453-evidence/sshx-r570-full-retention-and-eight.zm5PxHE6/eight-cylinders-preterminal-kernel",
+        "original_script": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r570-full-retention-and-eight.zm5PxHE6/eight-cylinders-preterminal-kernel/verify_preterminal.py",
+          "sha256": "774f75d7bf621b8b4b1827477c14f0f24f6fced91d2381f217d1df664ed59a36"
+        },
+        "original_receipt": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r570-full-retention-and-eight.zm5PxHE6/eight-cylinders-preterminal-kernel/preterminal-receipt.json",
+          "sha256": "0910fbeef58f9b327517f819fd67241ced0e133a1e9c6d9b3e42af613770dd7a"
+        },
+        "replay_command_from_original_working_directory": "set -o pipefail\n/home/heca/.local/bin/python3.13 -IBS verify_preterminal.py | cmp - preterminal-receipt.json",
+        "rerun_exit": 0,
+        "receipt_byte_identical": true
+      },
+      "R569 through depth 257": {
+        "native": {
+          "result.json": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r569-eight-suffixes-and-formal.V57uJ6Li/native-run-root/6b1febee8b34f1b4f043bb51/attempt-1/result.json",
+            "sha256": "be531b12ebad72c6c732781c174416fd04d613ea46bc8df3529651cece0262a4"
+          },
+          "status.json": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r569-eight-suffixes-and-formal.V57uJ6Li/native-run-root/6b1febee8b34f1b4f043bb51/attempt-1/status.json",
+            "sha256": "77d5aa4c8cb3d33e7b6d6f74269095d481a8d027ac3b23c2685e30284caa9266"
+          },
+          "carrier.exit": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r569-eight-suffixes-and-formal.V57uJ6Li/native-run-root/6b1febee8b34f1b4f043bb51/attempt-1/carrier.exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "completion.sentinel": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r569-eight-suffixes-and-formal.V57uJ6Li/native-run-root/6b1febee8b34f1b4f043bb51/attempt-1/completion.sentinel",
+            "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+          }
+        },
+        "original_working_directory": "/tmp/ch39-8453-evidence/sshx-r569-eight-suffixes-and-formal.V57uJ6Li/eight-suffix-admitted-profile-dominance",
+        "original_script": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r569-eight-suffixes-and-formal.V57uJ6Li/eight-suffix-admitted-profile-dominance/verify_profiles.py",
+          "sha256": "84dcbb08ce7670069a4af31d564f5f0a450f40168b72466a203e991f939e374d"
+        },
+        "original_receipt": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r569-eight-suffixes-and-formal.V57uJ6Li/eight-suffix-admitted-profile-dominance/profile-receipt.json",
+          "sha256": "58075f7e0b7f7fd962db966b858ef81071c711fae23b1ea1b9eaeee128ec2c4c"
+        },
+        "replay_command_from_original_working_directory": "set -o pipefail\n/home/heca/.local/bin/python3.13 -IBS verify_profiles.py | cmp - profile-receipt.json",
+        "rerun_exit": 0,
+        "receipt_byte_identical": true
+      },
+      "R567 through depth 153": {
+        "native": {
+          "result.json": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r567-prepare-and-endpoint.SmtgFsMZ/native-run-root/6b1fe6ab287bbcf8ad0fb3a7/attempt-1/result.json",
+            "sha256": "3285d8b04bca6cb060af06a3edb7bfb7fb76365783b9d4404194d07de713b036"
+          },
+          "status.json": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r567-prepare-and-endpoint.SmtgFsMZ/native-run-root/6b1fe6ab287bbcf8ad0fb3a7/attempt-1/status.json",
+            "sha256": "9fe12ccd9f1135b01d82396a6a63c333909c6f7798a6d36a29645ee72783d87b"
+          },
+          "carrier.exit": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r567-prepare-and-endpoint.SmtgFsMZ/native-run-root/6b1fe6ab287bbcf8ad0fb3a7/attempt-1/carrier.exit",
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "completion.sentinel": {
+            "path": "/tmp/ch39-8453-evidence/sshx-r567-prepare-and-endpoint.SmtgFsMZ/native-run-root/6b1fe6ab287bbcf8ad0fb3a7/attempt-1/completion.sentinel",
+            "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+          }
+        },
+        "original_working_directory": "/tmp/ch39-8453-evidence/sshx-r567-prepare-and-endpoint.SmtgFsMZ/post112-context-dominance",
+        "original_script": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r567-prepare-and-endpoint.SmtgFsMZ/post112-context-dominance/verify_dominance.py",
+          "sha256": "ab2d206436a0d6e19f6adfb67e2d99061f1342c07be769904509c42841aaa4b1"
+        },
+        "original_receipt": {
+          "path": "/tmp/ch39-8453-evidence/sshx-r567-prepare-and-endpoint.SmtgFsMZ/post112-context-dominance/dominance-receipt.json",
+          "sha256": "d3e10795d840dd85c9547b39294d46b2c7b5613144586927b0c833da890c1c1a"
+        },
+        "replay_command_from_original_working_directory": "set -o pipefail\n/home/heca/.local/bin/python3.13 -IBS verify_dominance.py | cmp - dominance-receipt.json",
+        "rerun_exit": 0,
+        "receipt_byte_identical": true
+      }
+    }
+  },
+  "log_ref": "/home/heca/.sshx/6b1ff8262df566fa646ea15d/attempt-1/worker.stdout.log"
+}

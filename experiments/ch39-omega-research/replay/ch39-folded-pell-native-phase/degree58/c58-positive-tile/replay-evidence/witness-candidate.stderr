@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/tmp/ch39-8453-evidence/sshx-r658-physical-and-finite.rZzYFKmb/c58-positive-tile/verify_c58_positive.py", line 227, in <module>
+    main()
+  File "/tmp/ch39-8453-evidence/sshx-r658-physical-and-finite.rZzYFKmb/c58-positive-tile/verify_c58_positive.py", line 220, in main
+    certificate = dict(model_revision=JET["model_revision"], native=native_certificate(native, prior["native"]),
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ch39-8453-evidence/sshx-r658-physical-and-finite.rZzYFKmb/c58-positive-tile/verify_c58_positive.py", line 81, in native_certificate
+    assert phase.upper - phase.lower < enclosure_width_bound < eta**30 / 2
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

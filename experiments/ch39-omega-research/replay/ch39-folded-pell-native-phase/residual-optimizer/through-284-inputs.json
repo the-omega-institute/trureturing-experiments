@@ -1,0 +1,23 @@
+{
+  "prior_tree": "edbf921c63f88bc4b53795c06f6a10dd629734f8",
+  "prior": {
+    "path": "through-284-receipts/through-282.json",
+    "sha256": "38ff4ecae55ec61c6ec42357fb2c086462087760a3fde6b3b1be8a8aa9e680bc"
+  },
+  "original": {
+    "path": "through-284-receipts/rooted-283-284.json",
+    "sha256": "a98d1f81d95c79481448bc3239840111a8da45d7b855957d38726b9d30562680"
+  },
+  "independent": {
+    "path": "through-284-receipts/r585-rooted-283-284-audit.json",
+    "sha256": "ddf0a2f7c840487b48a3c89408958a7eb0664a26421ab83c65c76db79982405e"
+  },
+  "original_source": {
+    "path": "through-284-receipts/replay_rooted_283_284.py",
+    "sha256": "2ba8ca7d54168ef590d05998c753e5202322cff7533eda680ef4899fa2f2ab8f"
+  },
+  "independent_source": {
+    "path": "through-284-receipts/audit.py",
+    "sha256": "b62d5067e42413962a77293114ef6d99e60ad6c6dc47a879655de0edeeebf16a"
+  }
+}

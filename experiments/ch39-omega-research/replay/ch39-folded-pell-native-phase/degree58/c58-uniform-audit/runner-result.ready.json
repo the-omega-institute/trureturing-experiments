@@ -1,0 +1,241 @@
+{
+  "conclusion": {
+    "status": "verified",
+    "source": "/tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet",
+    "model": {
+      "revision": "33b070763fe518b562f133e8d4abe9b2ea54f734",
+      "pinned_native_literals_sha256": "5f36daf71d2d4159c4a7863e8293ce9ccf014599f52e733def01335cb22fc2f7",
+      "seed": {
+        "sheet": "definite",
+        "w": [
+          2,
+          1,
+          1,
+          -2
+        ],
+        "density": "w*w^T/10"
+      },
+      "steps": "Finite chronological native addresses 0 through 63, each applying the gate, diagonal pinch with common retention 1-eta, and square with trace normalization",
+      "reader": "B=ZZ+ZX+XZ-XX, sheet-blind, S=tr(B*rho)"
+    },
+    "lower_bound": {
+      "inequality": "D >= P58(eta) - (9*3^57 + 6*2^944)*eta^59",
+      "losses": [
+        "D_+=1-S/(2*sqrt(2))",
+        "D_abs=1-|S|/(2*sqrt(2))"
+      ],
+      "word_scope": "all finite native words including the empty word",
+      "eta_min_included": "0",
+      "eta_max_included": "1/(2^30*54^2*124^54)",
+      "eta_max_exact": "1/347103016820104669639682013262188072538242851788718203012862610454184483325834538747934831088432769749359540375737958645366784",
+      "complex_radius": "2^-16",
+      "equal_phase_error": "9*3^57*eta^59",
+      "pure_taylor_error": "6*2^944*eta^59",
+      "floors": {
+        "incompatible": "1/5",
+        "length_at_most_56": "1/1000",
+        "distant_phase": "2^-30"
+      }
+    },
+    "coefficient_ranking": {
+      "P58_low_to_high": [
+        "0",
+        "0",
+        "7/32",
+        "19/64",
+        "621/2048",
+        "2269/8192",
+        "15985/65536",
+        "8147/32768",
+        "1436639/4194304",
+        "19062249/33554432",
+        "131665715/134217728",
+        "908470699/536870912",
+        "50102424777/17179869184",
+        "173804898101/34359738368",
+        "4882184322501/549755813888",
+        "1085256269027/68719476736",
+        "3989643753390221/140737488355328",
+        "28779052168727927/562949953421312",
+        "415450938806449365/4503599627370496",
+        "748194148681583201/4503599627370496",
+        "42991309999525928349/144115188075855872",
+        "616176452095844629867/1152921504606846976",
+        "4414406098033311665169/4611686018427387904",
+        "15846115126991367625575/9223372036854775808",
+        "3653751445089615902873721/1180591620717411303424",
+        "6602135370126709463648755/1180591620717411303424",
+        "381729128261329194155258345/37778931862957161709568",
+        "1373174357077153206768748539/75557863725914323419136",
+        "78465481079418551915457511657/2417851639229258349412352",
+        "558404099176442216236121586477/9671406556917033397649408",
+        "8016236108369590087780261379981/77371252455336267181195264",
+        "7364681577585769245479045188563/38685626227668133590597632",
+        "7094903236598125744402760801996787/19807040628566084398385987584",
+        "105859537543538777096078903891353905/158456325028528675187087900672",
+        "735447707223223799382845087193854643/633825300114114700748351602688",
+        "4462765251027327067331075867749057229/2535301200456458802993406410752",
+        "198251716983575095594098536209643050991/81129638414606681695789005144064",
+        "812520794547386557027106645079951269029/162259276829213363391578010288128",
+        "47874110822378326792163292602962895571851/2596148429267413814265248164610048",
+        "158984891195930975439251103025669447645305/2596148429267413814265248164610048",
+        "37219625707150597965426668457080621700860491/332306998946228968225951765070086144",
+        "-143473694151704119729884050427571689533162435/1329227995784915872903807060280344576",
+        "-14763971931882061367198349216012914850877140717/10633823966279326983230456482242756608",
+        "-34822913651484349406206839951413238874915067809/10633823966279326983230456482242756608",
+        "2182921124755076108342421622721333760537840322413/340282366920938463463374607431768211456",
+        "192034962533941801672640911517033805628537996604943/2722258935367507707706996859454145691648",
+        "2101516589299802178061715872788115186952440102000861/10889035741470030830827987437816582766592",
+        "-2518622975619124124173911479734154629994403062559075/10889035741470030830827987437816582766592",
+        "-21110169224893482957831122184099625366291178199570549895/5575186299632655785383929568162090376495104",
+        "-33328777015336227304442305499643049234978568136811974289/2787593149816327892691964784081045188247552",
+        "1924139027289378459576356404199348522860177043315362411297/178405961588244985132285746181186892047843328",
+        "86761969942195236925016535609245287748301354301027112856721/356811923176489970264571492362373784095686656",
+        "9723409165890602875636530256178139966504854577275409720079183/11417981541647679048466287755595961091061972992",
+        "-28084286621780397499035815512965555072156035835819386004971721/45671926166590716193865151022383844364247891968",
+        "-6632496616707949123941008999780209100116370008619074818278174021/365375409332725729550921208179070754913983135744",
+        "-12553456028712077678405932091340748437985510745644169394160720723/182687704666362864775460604089535377456991567872",
+        "1009562959110155735772433223231972141748200098035491811826114410835/23384026197294446691258957323460528314494920687616",
+        "293321892840666590942588660561428363556539750497189673762795201958333/187072209578355573530071658587684226515959365500928",
+        "4722541931852681611495824711233865609168746277957891025481819655738015/748288838313422294120286634350736906063837462003712"
+      ],
+      "C58": "4722541931852681611495824711233865609168746277957891025481819655738015/2^169",
+      "negative_degrees": [
+        41,
+        42,
+        43,
+        47,
+        48,
+        49,
+        53,
+        54,
+        55
+      ],
+      "zero_degrees": [
+        0,
+        1
+      ],
+      "positive_coefficient_count": 48,
+      "parent_notation": {
+        "s": "(10)^26 21",
+        "a": "10s",
+        "b": "00s"
+      },
+      "depth56_parent_gap_at_58": "268435453/2^112",
+      "side_and_center_prepend_increments_at_58": [
+        "2^-116",
+        "2^-114"
+      ],
+      "depth57_gap_classes_including_reflection": [
+        {
+          "suffixes_ending_in_1": [
+            "0a",
+            "1a"
+          ],
+          "gap": "0",
+          "count": 4
+        },
+        {
+          "suffixes_ending_in_1": [
+            "2a"
+          ],
+          "gap": "3/2^116",
+          "count": 2
+        },
+        {
+          "suffixes_ending_in_1": [
+            "1b",
+            "0b"
+          ],
+          "gap": "268435453/2^112",
+          "count": 4
+        },
+        {
+          "suffixes_ending_in_1": [
+            "2b"
+          ],
+          "gap": "268435453/2^112+3/2^116",
+          "count": 2
+        }
+      ],
+      "strict_order_ending_in_1_for_positive_eta": [
+        "0a",
+        "1a",
+        "2a",
+        "1b",
+        "0b",
+        "2b"
+      ],
+      "pure_minimizing_suffixes": [
+        "010101010101010101010101010101010101010101010101010101021",
+        "101010101010101010101010101010101010101010101010101010120"
+      ],
+      "degree59_tie_breaks": {
+        "G_1a-G_0a": "335544317/2^114",
+        "G_0b-G_1b": "1409286129/2^114"
+      }
+    },
+    "separation": {
+      "earlier_first_loss_tests": 211,
+      "depth56_first_loss_tests": 4,
+      "depth57_pairwise_tests": 15,
+      "maximum_error_over_first_gap": "961/8748",
+      "maximum_pair": [
+        "0a",
+        "2a"
+      ]
+    },
+    "reader_signs": {
+      "native_frames": 576,
+      "transitions": 36864,
+      "compatible_frames_per_sign": 8,
+      "incompatible_frames_per_sign": 568,
+      "incompatible_plus_score_conditions": [
+        "c <= 2",
+        "(2-c)^2 >= max(d,0)^2 + max(e,0)^2"
+      ],
+      "minimum_squared_slack_by_sign": {
+        "1": "0",
+        "-1": "0"
+      },
+      "signed_loss_uses": "positive reader sign",
+      "absolute_loss_uses": "score sign, with D_abs=1 when S=0"
+    },
+    "phase": {
+      "degree29_coefficient": "736839821802076641151737173897/2^81",
+      "matched_degree58_excess": "partition gap + lambda^2/8 for terminal Y29 + lambda*eta^29 with bounded lambda",
+      "exact_controls": {
+        "Y28": "542932922993316059032381444387875271405301449896248418166609/46768052394588893382517914646921056628989841375232",
+        "Y29": "0",
+        "Y29_minus_eta29": "1/8",
+        "Y29_plus_eta29": "1/8"
+      },
+      "side_mixed_inlet_degree59_increment": "2^-118",
+      "archived_bank_selected_phase": "y_end <= Y28-eta^29, giving excess at least (1+c29)^2/8 on the 61-address attachment",
+      "claim_scope": "The degree-58 result is a lower bound. The phase implication for the archived attachment uses the archived selector inequality."
+    },
+    "verification": {
+      "method": "Independent trace-normalized reader-coordinate recurrence, reusing the archived exact series and inlet derivative types. Earlier jets reproduced with the archived degree-57 verifier, with independent pruning-margin calculations. Exact rational analytic margins and native graph replay.",
+      "source_degree58_and_degree57_ranking_replays": "byte-for-byte match",
+      "input_sha256_before_and_after": {
+        "/tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/PROOF.md": "5fb905e0828c93e2ebeebf62e0aa90c1712eaf51c53a813cd0b22653b1a0cd05",
+        "/tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/brief.md": "9e5b1ab5c70d178510ff9de1d0535481195292d395c395a9caacb0d05f89650d",
+        "/tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/c58-certificate.json": "e12f94e2674490dd7894ad90bda969d6ad101f6b58e49d724672cce63649a48a",
+        "/tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/c58-verification.txt": "b88618a15c8452d5fb06885b61d227584d54b9fffb9c2c4cbcab341b93fe8cb6",
+        "/tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/derive_c58.py": "7357f7f63d0e268dc4ca78a11ce1c76d54e0efd25a2e9282f5dfb632de4b2d07",
+        "/tmp/ch39-8453-evidence/sshx-r657-portable-boundaries.oDCY95ku/c58-separating-jet/input-verification.txt": "b5271382e0a141b3cca2dcd8ad2ccc430a000a9d1d3146a3e27726fd8df2d2bc"
+      }
+    },
+    "artifacts": {
+      "proof": "/tmp/ch39-8453-evidence/sshx-r658-physical-and-finite.rZzYFKmb/c58-uniform-audit/AUDIT.md",
+      "independent_program": "/tmp/ch39-8453-evidence/sshx-r658-physical-and-finite.rZzYFKmb/c58-uniform-audit/audit_c58.py",
+      "exact_output": "/tmp/ch39-8453-evidence/sshx-r658-physical-and-finite.rZzYFKmb/c58-uniform-audit/exact-audit.json",
+      "source_replay": "/tmp/ch39-8453-evidence/sshx-r658-physical-and-finite.rZzYFKmb/c58-uniform-audit/replay.txt",
+      "margin_replay": "/tmp/ch39-8453-evidence/sshx-r658-physical-and-finite.rZzYFKmb/c58-uniform-audit/margin-replay.txt",
+      "frontier_probe": "/tmp/ch39-8453-evidence/sshx-r658-physical-and-finite.rZzYFKmb/c58-uniform-audit/frontier-probe.txt",
+      "verification": "/tmp/ch39-8453-evidence/sshx-r658-physical-and-finite.rZzYFKmb/c58-uniform-audit/verification.txt",
+      "artifact_digests": "/tmp/ch39-8453-evidence/sshx-r658-physical-and-finite.rZzYFKmb/c58-uniform-audit/audit.sha256"
+    }
+  },
+  "log_ref": "/home/heca/.sshx/6b21471e0596f74624cf9cbb/attempt-1/worker.stdout.log"
+}

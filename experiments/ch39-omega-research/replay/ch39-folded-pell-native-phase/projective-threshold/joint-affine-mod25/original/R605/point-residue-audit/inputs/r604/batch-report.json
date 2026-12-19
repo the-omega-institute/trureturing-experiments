@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "all_workers_waited": true,
+  "interrupted": false,
+  "workers": [
+    {
+      "flight_id": "6b2062a187c928d57d0a8db8",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a187c928d57d0a8db8/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a187c928d57d0a8db8/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b2062a1056f2dbb006bda8c",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a1056f2dbb006bda8c/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a1056f2dbb006bda8c/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b2062a15df39c55c0300690",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a15df39c55c0300690/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a15df39c55c0300690/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b2062a188aa1ad688c58e26",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a188aa1ad688c58e26/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a188aa1ad688c58e26/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b2062a1394b05bd2127a272",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a1394b05bd2127a272/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a1394b05bd2127a272/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b2062a1bff835b4a2349c3f",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a1bff835b4a2349c3f/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a1bff835b4a2349c3f/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b2062a1433d549c6c8bc40f",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a1433d549c6c8bc40f/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a1433d549c6c8bc40f/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b2062a180fe53fba76dd54e",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a180fe53fba76dd54e/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a180fe53fba76dd54e/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b2062a12a434a6b86b5db6e",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a12a434a6b86b5db6e/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a12a434a6b86b5db6e/attempt-1/status.json",
+      "receipt_error": null
+    },
+    {
+      "flight_id": "6b2062a14ed417955a6330f3",
+      "attempt": 1,
+      "runner_exit_code": 0,
+      "run_dir": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a14ed417955a6330f3/attempt-1",
+      "status_ref": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/native-run-root/6b2062a14ed417955a6330f3/attempt-1/status.json",
+      "receipt_error": null
+    }
+  ],
+  "resolved_manifest": {
+    "schema_version": 1,
+    "workers": [
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/c17-phase-review",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/c17-phase-review/brief.md",
+        "stage": "review",
+        "flight_id": "6b2062a187c928d57d0a8db8",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/c18-lower-candidates",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/c18-lower-candidates/brief.md",
+        "stage": "thinking",
+        "flight_id": "6b2062a1056f2dbb006bda8c",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/c18-phase-mesh",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/c18-phase-mesh/brief.md",
+        "stage": "thinking",
+        "flight_id": "6b2062a15df39c55c0300690",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/rooted-304-refine",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/rooted-304-refine/brief.md",
+        "stage": "implementation",
+        "flight_id": "6b2062a188aa1ad688c58e26",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/actual-178-independent",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/actual-178-independent/brief.md",
+        "stage": "review",
+        "flight_id": "6b2062a1394b05bd2127a272",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/actual-179-window",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/actual-179-window/brief.md",
+        "stage": "implementation",
+        "flight_id": "6b2062a1bff835b4a2349c3f",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/second-factor-review/brief.md",
+        "stage": "review",
+        "flight_id": "6b2062a1433d549c6c8bc40f",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/first-factor-lift-residual/brief.md",
+        "stage": "thinking",
+        "flight_id": "6b2062a180fe53fba76dd54e",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/long-period-independent",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/long-period-independent/brief.md",
+        "stage": "review",
+        "flight_id": "6b2062a12a434a6b86b5db6e",
+        "attempt": 1
+      },
+      {
+        "work_target": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/archive-12-consumer",
+        "brief_ref": "/tmp/ch39-8453-evidence/sshx-r604-c18-and-open-windows.PVUzXzWo/archive-12-consumer/brief.md",
+        "stage": "review",
+        "flight_id": "6b2062a14ed417955a6330f3",
+        "attempt": 1
+      }
+    ]
+  }
+}

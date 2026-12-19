@@ -1,0 +1,96 @@
+{
+  "conclusion": {
+    "verdict": "propose",
+    "workstream": "all-depth-frontier-invariant",
+    "result_type": "justified proof fragment",
+    "statement": "At the full accepted tail crossing, a rooted weak hit of depth at least 74 in the inherited inclusive cover must end in one of two suffix pairs, pass the preceding-row restriction, and satisfy its refined closed ratio-product window. The signed score comparison forbids the other 56 pairs at arbitrary depth.",
+    "method": "Start from the common dyadic window in the disjoint depth-124 and depth-126 receipts. Pull it back using outward row gains, propagate over the invariant transverse box, and bound the signed matched-score secant product relative to the admitted periodic comparator. Curvature converts the signed upper budget into the required closeness to the comparator optimizer. The finite quotient checks orientation and comparator admission.",
+    "threshold": "196/25",
+    "strength_bracket": [
+      "1871010966621635361442339354994812366283408444686970436993084599703193/10000000000000000000000000000000000000000000000000000000000000000000000",
+      "5846909270692610504507310484358788644635651390210188571132182599287273251789/31250000000000000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "depth124_counts": {
+      "above": 38,
+      "below": 3258586,
+      "overlap": 0
+    },
+    "depth126": {
+      "classes": 78300,
+      "gap_denominator": "340282366920938463463374607431768211456",
+      "minimum_gap_numerator": "29096353062299160854745423032649403900"
+    },
+    "original_ratio_window": {
+      "numerators": [
+        "340812054696626934419691248504601621552",
+        "340812054696626934419691248567679116636"
+      ],
+      "denominator": "340282366920938463463374607431768211456"
+    },
+    "terminal_tags": {
+      "even": 4,
+      "odd": 10
+    },
+    "excluded_suffix_pairs": 56,
+    "largest_negative_score_upper_numerator_e100": "-11715433558888857",
+    "excluded_context": {
+      "even_last_76_rows": "3323223231132231132231132231132232311322311322311322311322311321321321231231",
+      "odd_last_76_rows": "3313113132231132231132231132231131322311322311322311322311322312312312132132",
+      "score_advantage_upper_numerator_e100": "-118634521016891"
+    },
+    "comparator_optimizer_numerators_e100": [
+      "10015566124700535515259042108052703782030171064962539268717686884192314749265397174277619112680258800",
+      "10015566124700535515259042108052703782030172875015175179012914321807994289347808220888409234768202913"
+    ],
+    "survivors": [
+      {
+        "even_suffix": "13223231132231132231132231132232311322311322311322311322311321321321231231",
+        "odd_suffix": "23113132231132231132231132231131322311322311322311322311322312312312132132",
+        "score_advantage_upper_numerator_e100": "1658067749344433",
+        "log_radius_upper": "19/50000000000000000000000000000000000000000000",
+        "refined_ratio_numerators_e100": [
+          "10015566124700535515259042108052703782030167259047411882514191085756313689237960002812614426915336687",
+          "10015566124700535515259042108052703782030176680930302565216410120243995349375245392355547988283177696"
+        ]
+      },
+      {
+        "even_suffix": "23223231132231132231132231132232311322311322311322311322311321321321231231",
+        "odd_suffix": "13113132231132231132231132231131322311322311322311322311322312312312132132",
+        "score_advantage_upper_numerator_e100": "1350352159680071",
+        "log_radius_upper": "17/50000000000000000000000000000000000000000000",
+        "refined_ratio_numerators_e100": [
+          "10015566124700535515259042108052703782030167659670056870535611696117998011346111284019457025416907435",
+          "10015566124700535515259042108052703782030176280307657577194989509882311027267094111148344539371779160"
+        ]
+      }
+    ],
+    "ratio_product": "Jprime_lo*q^K <= (3/4)*g^d*F <= Jprime_hi*q^K, with K the actual center count, e=eta/(2-eta), g=1/(1-e), q=g/(1-eta), and F the chronological product of the side factors (1+sigma*e*h_in).",
+    "score_condition": "At a weak hit, H_word-H_tail >= T*(1-exp(-(3/20)*log(R_word/R_tail_optimizer)^2)). For each surviving suffix the signed product bounds the same advantage by its exact U, implying log(R_word/R_tail_optimizer)^2 <= 20*U/(3*(T-U)).",
+    "infinite_family": "The landed steering lemma realizes the original ratio window for every excluded suffix at every sufficiently large compatible depth at fixed strength. These words are strictly below threshold at the crossing by the new signed bounds.",
+    "premises": [
+      "Inherited inclusive weak-hit suffix and ratio localization",
+      "Exact-tag admission for the periodic matched comparator",
+      "Fixed-retention chart invariant, weighted transfer and strong curvature"
+    ],
+    "open_scope": "The two surviving pairs have positive signed budgets. Whether a rooted word in either refined window attains the required score remains open.",
+    "verification": {
+      "command": "python3 -IBS frontier.py | cmp - frontier-receipt.json",
+      "mode": "Exact outward integer arithmetic, with the original receipt and input bytes checked against their recorded hashes."
+    },
+    "artifacts": {
+      "proof.md": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r560-real-gap.Mix1LIfX/all-depth-frontier-invariant/proof.md",
+        "sha256": "e740a5ef04b28a7ee1adf446cacdbcf9119729c4f4efbaf27543b89fb8bc0cae"
+      },
+      "frontier.py": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r560-real-gap.Mix1LIfX/all-depth-frontier-invariant/frontier.py",
+        "sha256": "3250249f8b3c5f0b9bb126f24eee57d8bae84c11f48ea45c17e41bd3b63abf8f"
+      },
+      "frontier-receipt.json": {
+        "path": "/tmp/ch39-8453-evidence/sshx-r560-real-gap.Mix1LIfX/all-depth-frontier-invariant/frontier-receipt.json",
+        "sha256": "2a119a614d5285acf983523bf11609a038928f58ef13a5e15e470dc0ce77939d"
+      }
+    }
+  },
+  "log_ref": "/tmp/ch39-8453-evidence/sshx-r560-real-gap.Mix1LIfX/native-run-root/6b1fd3e3cd8818f8724c8da7/attempt-1/worker.stdout.log"
+}

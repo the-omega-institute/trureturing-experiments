@@ -1,0 +1,325 @@
+{
+  "accepted_experiment": {
+    "head": "22bbadabc9af2b497cf4efeb7407439bc06ca51f",
+    "merge": "9e005eda9f9927c0181340fb07d6556af9f56a06",
+    "number": 3449
+  },
+  "accepted_replays_byte_equal": [
+    "exact.json",
+    "overlap-instruments.replay.json"
+  ],
+  "analyzer": {
+    "accepted_and_split": {
+      "compared_as": [
+        "accepted_left",
+        "accepted_right",
+        "split_right"
+      ],
+      "full_corner_pass": true,
+      "singlet_choi": [
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "total_leakage_trace": 0,
+      "total_retained_trace": 2
+    },
+    "accepted_full_flip": {
+      "singlet_choi_equals_zero_branch": true,
+      "singlet_leakage_trace": 2,
+      "singlet_outside_code_joint_mass": 1,
+      "total_retained_trace": 0
+    },
+    "ambient_label_effects_equal_for_all_variants": [
+      "phi_plus",
+      "phi_minus",
+      "psi_plus",
+      "psi_minus"
+    ],
+    "complete_ambient_instruments": [
+      "accepted_left",
+      "accepted_right",
+      "split_right",
+      "dephased_right",
+      "accepted_flipped_right",
+      "partial_x_left",
+      "partial_z_right"
+    ],
+    "false_projected_pass": {
+      "all_projected_labels_equal": true,
+      "compared_as": [
+        "partial_x_left",
+        "partial_z_right"
+      ],
+      "full_corner_pass": false,
+      "singlet_and_psi_plus_joint_masses": [
+        0,
+        "16/25"
+      ],
+      "singlet_choi": [
+        [
+          "9/25",
+          0,
+          0,
+          "9/25"
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "9/25",
+          0,
+          0,
+          "9/25"
+        ]
+      ],
+      "singlet_outside_code_joint_mass": [
+        "16/25",
+        "16/25"
+      ],
+      "total_leakage_trace": [
+        "32/25",
+        "32/25"
+      ],
+      "total_retained_trace": [
+        "18/25",
+        "18/25"
+      ]
+    },
+    "spectator_dephasing": {
+      "coherence_entry_output_input_00_to_11": [
+        1,
+        0
+      ],
+      "compared_as": [
+        "accepted_left",
+        "dephased_right"
+      ],
+      "diagonal_sectors_equal": [
+        0,
+        1
+      ],
+      "full_corner_pass": false,
+      "shared_matrix_units_per_label": 16,
+      "shared_pullbacks_equal": 64,
+      "spectator_plus_joint_masses": [
+        1,
+        "1/2"
+      ],
+      "spectator_reference_phi_plus_joint_masses": [
+        1,
+        "1/2"
+      ],
+      "total_leakage_trace": [
+        0,
+        0
+      ]
+    }
+  },
+  "input_rank": 2,
+  "output_rank_per_label": 2,
+  "root": {
+    "accepted_and_split": {
+      "compared_as": [
+        "accepted_left",
+        "accepted_right",
+        "split_right"
+      ],
+      "full_corner_pass": true,
+      "singlet_choi": [
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "total_leakage_trace": 0,
+      "total_retained_trace": 2
+    },
+    "accepted_full_flip": {
+      "singlet_choi_equals_zero_branch": true,
+      "singlet_leakage_trace": 2,
+      "singlet_outside_code_joint_mass": 1,
+      "total_retained_trace": 0
+    },
+    "ambient_label_effects_equal_for_all_variants": [
+      "phi_plus",
+      "phi_minus",
+      "psi_plus",
+      "psi_minus"
+    ],
+    "complete_ambient_instruments": [
+      "accepted_left",
+      "accepted_right",
+      "split_right",
+      "dephased_right",
+      "accepted_flipped_right",
+      "partial_x_left",
+      "partial_z_right"
+    ],
+    "false_projected_pass": {
+      "all_projected_labels_equal": true,
+      "compared_as": [
+        "partial_x_left",
+        "partial_z_right"
+      ],
+      "full_corner_pass": false,
+      "singlet_and_psi_plus_joint_masses": [
+        0,
+        "16/25"
+      ],
+      "singlet_choi": [
+        [
+          "9/25",
+          0,
+          0,
+          "9/25"
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "9/25",
+          0,
+          0,
+          "9/25"
+        ]
+      ],
+      "singlet_outside_code_joint_mass": [
+        "16/25",
+        "16/25"
+      ],
+      "total_leakage_trace": [
+        "32/25",
+        "32/25"
+      ],
+      "total_retained_trace": [
+        "18/25",
+        "18/25"
+      ]
+    },
+    "spectator_dephasing": {
+      "coherence_entry_output_input_00_to_11": [
+        1,
+        0
+      ],
+      "compared_as": [
+        "accepted_left",
+        "dephased_right"
+      ],
+      "diagonal_sectors_equal": [
+        0,
+        1
+      ],
+      "full_corner_pass": false,
+      "shared_matrix_units_per_label": 16,
+      "shared_pullbacks_equal": 64,
+      "spectator_plus_joint_masses": [
+        1,
+        "1/2"
+      ],
+      "spectator_reference_phi_plus_joint_masses": [
+        1,
+        "1/2"
+      ],
+      "total_leakage_trace": [
+        0,
+        0
+      ]
+    }
+  },
+  "site_orders": {
+    "left": [
+      0,
+      32,
+      16
+    ],
+    "right": [
+      32,
+      0,
+      48
+    ],
+    "union": [
+      0,
+      32,
+      16,
+      48
+    ]
+  },
+  "verified_inputs": {
+    "exact.json": {
+      "git_blob_at_head_and_merge": "5ec8fcc4cf1c53609136551b9c2acfa32ca0c9c6",
+      "sha256": "7ad40f305073c4e4d879e7f75065d95417aa7a771d9a455daeb00ba3f9d6dfca"
+    },
+    "overlap-instruments.replay.json": {
+      "git_blob_at_head_and_merge": "cb1e6505b2eaa59cea7457625cd75ec37df66b65",
+      "sha256": "d600a6a0968bce050f57b886f73d2b4836bac85a3859210d25eacf8d803f7ee6"
+    },
+    "verify_bell_cut.py": {
+      "git_blob_at_head_and_merge": "3471d40fad8cd2be419b4eaedcc3daddc4120465",
+      "sha256": "51e061dd243c919e8e62ff3bdc26e5b97c95ad254dee7a60cd0a5775bc2c4a63"
+    },
+    "verify_overlap_instruments.py": {
+      "git_blob_at_head_and_merge": "799732be04d2b9546f480fdd904780aeeecb3af8",
+      "sha256": "eea8752dbe5b94a88d62f4e784e0ee0f7696dda6ad0c4afd04185797bee579c6"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "reference_filter": {
+    "wrong_R": {
+      "Z+": "0",
+      "Z-": "0",
+      "X+": "1/16"
+    },
+    "wrong_ST": {
+      "0": "0",
+      "1": "0",
+      "2": "0",
+      "3": "0",
+      "flat": "0"
+    },
+    "observed_ST_basis_mean_selection": "5/16",
+    "projected_ST_mean_selection": "1/4",
+    "reduced_CP_difference_on_I_over_4": "1/16"
+  },
+  "spectator_phase": {
+    "wrong_R": {
+      "Z+": "0",
+      "Z-": "0",
+      "X+": "0"
+    },
+    "wrong_ST": {
+      "0": "0",
+      "1": "0",
+      "2": "0",
+      "3": "0",
+      "flat": "9/25"
+    },
+    "observed_ST_basis_mean_selection": "9/25",
+    "projected_ST_mean_selection": "9/25",
+    "reduced_CP_difference_on_I_over_4": "0"
+  },
+  "scalar_transport": {
+    "wrong_R": {
+      "Z+": "0",
+      "Z-": "0",
+      "X+": "0"
+    },
+    "wrong_ST": {
+      "0": "0",
+      "1": "0",
+      "2": "0",
+      "3": "0",
+      "flat": "0"
+    },
+    "observed_ST_basis_mean_selection": "9/25",
+    "projected_ST_mean_selection": "9/25",
+    "reduced_CP_difference_on_I_over_4": "0"
+  }
+}

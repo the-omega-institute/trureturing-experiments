@@ -1,0 +1,80 @@
+{
+  "placements_site_start_finish": {
+    "analyzer": [
+      32,
+      44,
+      45
+    ],
+    "matcher": [
+      16,
+      64,
+      65
+    ],
+    "AB_only": [
+      32,
+      46,
+      47
+    ],
+    "switch": [
+      26,
+      46,
+      47
+    ],
+    "reference_only": [
+      24,
+      50,
+      51
+    ],
+    "joint": [
+      28,
+      50,
+      51
+    ],
+    "T_release": [
+      48,
+      28,
+      29
+    ]
+  },
+  "leg_margins": {
+    "shared_AB_record": [
+      1,
+      1
+    ],
+    "reference_only": [
+      21,
+      15,
+      1,
+      5
+    ],
+    "reference_to_pair": [
+      21,
+      15,
+      1,
+      1
+    ],
+    "S_to_pair": [
+      9,
+      1
+    ],
+    "T_to_pair": [
+      1,
+      1
+    ],
+    "coherent_AB_to_shifted_detector_if_needed": [
+      1,
+      1
+    ]
+  },
+  "spacelike_support_gaps": {
+    "switch_to_analyzer": 3,
+    "reference_reader_to_analyzer": 1,
+    "switch_to_AB_reader": 5,
+    "reference_reader_to_AB_reader": 3,
+    "reference_only_and_pair_arms": 3
+  },
+  "latest_T_release_finish": 29,
+  "old_detector_switch_requires_arrival_expression_at_most": 45,
+  "avoid_influence_to_analyzer_requires_arrival_expression_above": 45,
+  "collocated_post_cut_gate_earliest_T_return_even_without_padding": 31
+}

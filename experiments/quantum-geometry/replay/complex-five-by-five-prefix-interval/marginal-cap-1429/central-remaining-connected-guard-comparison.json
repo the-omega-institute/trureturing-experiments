@@ -1,0 +1,69 @@
+{
+  "strict_guard_comparison": {
+    "strict": {
+      "outside_3687_exchange_below_fourth_lower": true,
+      "satisfies_3687_fourth_ceilings": true,
+      "outside_3690_high_trace": true,
+      "satisfies_3690_joint_fifth_ceiling": true,
+      "outside_3693_3695_3698_high_tail": true,
+      "outside_3699_high_tail": true,
+      "outside_3700_3697_latitude_tails": true,
+      "outside_3702_rank_four": true,
+      "outside_3705_three_plane_box": true,
+      "outside_3707_all_seven": true,
+      "outside_3709_and_R451_wider_square": true,
+      "outside_3711_first_box": true,
+      "outside_3711_second_box_and_first_strip": true,
+      "outside_3711_other_strips": true,
+      "outside_R450_Gram_panel": true,
+      "outside_R451_extended_upper_gap": true
+    },
+    "strict_between_box_bounds": {
+      "outside_3687_exchange_below_fourth_lower": true,
+      "satisfies_3687_fourth_ceilings": true,
+      "outside_3690_high_trace": true,
+      "satisfies_3690_joint_fifth_ceiling": true,
+      "outside_3693_3695_3698_high_tail": true,
+      "outside_3699_high_tail": true,
+      "outside_3700_3697_latitude_tails": true,
+      "outside_3702_rank_four": true,
+      "outside_3705_three_plane_box": true,
+      "outside_3707_all_seven": true,
+      "outside_3709_and_R451_wider_square": true,
+      "outside_3711_first_box": true,
+      "outside_3711_second_box_and_first_strip": true,
+      "outside_3711_other_strips": true,
+      "outside_R450_Gram_panel": true,
+      "outside_R451_extended_upper_gap": true
+    }
+  },
+  "old_scalar_model_at_strict_profile": {
+    "tau": "14290001/1000000",
+    "delta_spread": "1/1000000",
+    "N": [
+      "133/250",
+      "2641/1000",
+      "189/50"
+    ],
+    "M": "209/500",
+    "n12": "0",
+    "rectangle_caps_lower": [
+      "121966341/100000000",
+      "3305908947/1250000000",
+      "9455687979/2500000000"
+    ],
+    "Mstar_upper": "83400709/200000000",
+    "leading_trace": "1095263/100000",
+    "leading_floor": "150593198090953/14610476500000",
+    "alpha": "3793531/1000000",
+    "old_r451_lhs_upper": "14357046673/100000000000",
+    "budget": "363472330001/2500000000000",
+    "strict_slack": "568270397/312500000000",
+    "all_radius": {
+      "leaf_count": 14,
+      "maximum_depth": 10,
+      "minimum_slack": "5133043765226287865400797768255593703110707637589/2764194875196715488633670184140800000000000000000000",
+      "leaf_sha256": "a8a3e779dad693dc54eb8dc6677edef39e590e529190272c287731bad1d209b1"
+    }
+  }
+}

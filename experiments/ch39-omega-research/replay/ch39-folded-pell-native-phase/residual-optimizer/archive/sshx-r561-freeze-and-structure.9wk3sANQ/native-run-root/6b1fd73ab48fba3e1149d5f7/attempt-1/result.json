@@ -1,0 +1,136 @@
+{
+  "conclusion": {
+    "claim": "At the archived crossing, the 2322 suffix pair is excluded at every covered depth. The 1322 pair is excluded at depths 74 through 83. At greater depths it is confined to 18 nine-row contexts and a strict log-ratio radius of 2.9e-47 about the original comparator optimizer.",
+    "exact_witness": {
+      "comparison_domain": "All matched ratios in the original closed J+ over the inherited strength bracket",
+      "even_ending": "3113223113223231132231132231132231132232311322311322311322311322311321321321231231",
+      "even_period": "31",
+      "even_terminal_tag": 4,
+      "kind": "admitted left-infinite comparator profile",
+      "matched_score_minus_original_comparator_bounds_e100": [
+        363922743837628,
+        363922755365751
+      ],
+      "odd_ending": "3223113223113132231132231132231132231131322311322311322311322311322312312312132132",
+      "odd_period": "32",
+      "odd_terminal_tag": 10
+    },
+    "residual_pairs": [
+      {
+        "all_covered_depths_excluded": true,
+        "bare_word_certificate": {
+          "excluded": true,
+          "ratio_e100": [
+            8.91551879490256e+99,
+            8.91551879490256e+99
+          ],
+          "score_e100": [
+            7.813357502504304e+100,
+            7.813357502504304e+100
+          ]
+        },
+        "even_suffix": "23223231132231132231132231132232311322311322311322311322311321321321231231",
+        "odd_suffix": "13113132231132231132231132231131322311322311322311322311322312312312132132",
+        "one_preceding_row_max_upper_e100": 347965344695848
+      },
+      {
+        "even_suffix": "13223231132231132231132231132232311322311322311322311322311321321321231231",
+        "inclusive_excluded_depth_range": [
+          74,
+          83
+        ],
+        "minimum_depth": 84,
+        "necessary_contexts_at_greater_depth": [
+          "111132231",
+          "112132231",
+          "121132231",
+          "122132231",
+          "131132231",
+          "132132231",
+          "211132231",
+          "212132231",
+          "221132231",
+          "222132231",
+          "231132231",
+          "232132231",
+          "311132231",
+          "312132231",
+          "321132231",
+          "322132231",
+          "331132231",
+          "332132231"
+        ],
+        "odd_suffix": "23113132231132231132231132231131322311322311322311322311322312312312132132",
+        "optimizer_ratio_e100": [
+          1.0015566124700536e+100,
+          1.0015566124700536e+100
+        ],
+        "score_minus_old_tail_upper_e100": 363922753451173,
+        "squared_log_radius_upper": "64090300/78399999999999999999999999999999999999999999999999999999999999999999999999999999999999636077246548827",
+        "strict_log_radius": "29/1000000000000000000000000000000000000000000000000",
+        "symbolic_phase_test": "J_minus*q0^K <= (3/4)*g^d*F_w <= J_plus*q0^K, with q0=g/(1-eta), g=1/(1-e), and actual chronological side factors.",
+        "terminal_ratio_e100": [
+          1.0015566124700536e+100,
+          1.0015566124700536e+100
+        ]
+      }
+    ],
+    "scope": {
+      "eta_closed_bracket": [
+        "1871010966621635361442339354994812366283408444686970436993084599703193/10000000000000000000000000000000000000000000000000000000000000000000000",
+        "5846909270692610504507310484358788644635651390210188571132182599287273251789/31250000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "even_accepting_tag": 4,
+      "first_covered_depth": 74,
+      "inherited_premises": [
+        "Full accepted depth-tail crossing",
+        "Inclusive weak-hit suffix and closed ratio localization",
+        "Invariant Pell chart and matched signed transfer",
+        "Exact-tag tail admission",
+        "Strong log-score curvature"
+      ],
+      "native_root_tag": 0,
+      "odd_accepting_tag": 10,
+      "odd_orientation": "Exchange rows 1 and 2 in each even suffix and context.",
+      "threshold_squared_score": "196/25",
+      "weak_hit_audit": "The earlier-strength matched-guide inequality is strict for H_w(tau) = 196/25 as well as for strict excess. The inherited signed cuts discard strictly negative uppers and the new cuts discard only uppers strictly below the comparator margin."
+    },
+    "steering": {
+      "amplification_upper": 1073741824,
+      "block_parameter_m": 22,
+      "claim": "At each fixed strength and at every sufficiently large compatible depth, the rooted loop construction reaches the narrowed 1322 ratio interval for each surviving context and the old 2322 refined window. It can also target an inner interval about the actual threshold-strength optimizer.",
+      "interior_ratio_windows_1322_then_2322": [
+        [
+          "10015566124700535515259042108052703782030171969988857223865300603000154519306602697583014199974205623/10000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000",
+          "10015566124700535515259042108052703782030171969998872789990001138515413561414655401365044371944194480223865300603000154519306602697583014199974205623/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        [
+          "4006226449880214206103616843221081512812068787995542889546120241200061807722641079033560312957737319/4000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000",
+          "4006226449880214206103616843221081512812068787999549115996000455406165424565862160546372381745732861889546120241200061807722641079033560312957737319/4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        ]
+      ],
+      "inverse_margin_lower": "1/1073741824000000000000000000000000000000000000001073741824",
+      "maximum_continuation_length": 84,
+      "remaining_question": "Finite weak-hit score attainment for the surviving higher-depth contexts remains open."
+    },
+    "verdict": "propose",
+    "verification": {
+      "archive_inputs_sha256": {
+        "/tmp/ch39-8453-evidence/sshx-r546-physical-closure-and-sharper-bound.yxuCor1a/strict-119-port-audit/AUDIT.md": "b293ecd95f0a0631414b5c26be6f5d908d0b69877ce30c8d6bd864ece06e6050",
+        "/tmp/ch39-8453-evidence/sshx-r547-rooted-bound-and-layer-cuts.V3UFkQuh/depth119-to-122-endpoint/PROOF.md": "58d36d7863070d4061678a026fce2fbc62f2fb21310388fb942b8c911a968e8b",
+        "/tmp/ch39-8453-evidence/sshx-r547-rooted-bound-and-layer-cuts.V3UFkQuh/depth119-to-122-endpoint/endpoint-data.json": "7c8937dc2f3df2acef8ea6678dc950e057eed5ab77b8e56a883899f738d35d27",
+        "/tmp/ch39-8453-evidence/sshx-r560-real-gap.Mix1LIfX/all-depth-frontier-invariant/frontier-receipt.json": "2a119a614d5285acf983523bf11609a038928f58ef13a5e15e470dc0ce77939d",
+        "/tmp/ch39-8453-evidence/sshx-r560-real-gap.Mix1LIfX/all-depth-frontier-invariant/frontier.py": "3250249f8b3c5f0b9bb126f24eee57d8bae84c11f48ea45c17e41bd3b63abf8f",
+        "/tmp/ch39-8453-evidence/sshx-r560-real-gap.Mix1LIfX/all-depth-frontier-invariant/proof.md": "e740a5ef04b28a7ee1adf446cacdbcf9119729c4f4efbaf27543b89fb8bc0cae"
+      },
+      "artifacts": {
+        "/tmp/ch39-8453-evidence/sshx-r561-freeze-and-structure.9wk3sANQ/two-residual-suffix-pairs/proof.md": "849d9e7b7dcf1f0de533e2a44bb38c4aacc8c1d4ad538a69558ea9cbd9942554",
+        "/tmp/ch39-8453-evidence/sshx-r561-freeze-and-structure.9wk3sANQ/two-residual-suffix-pairs/replay_residual.py": "9711bb3c1bdd824533b471629d719342b9c710b74aebaa8b0eef81ab11b1f87d",
+        "/tmp/ch39-8453-evidence/sshx-r561-freeze-and-structure.9wk3sANQ/two-residual-suffix-pairs/residual-receipt.json": "0c223fc951ad942e1de3adb7df5086fd560e0446299f3332e088de48ab80b81e"
+      },
+      "new_receipt_replayed_byte_for_byte": true,
+      "original_56_of_58_archive_replayed_byte_for_byte": true
+    }
+  },
+  "log_ref": "/tmp/ch39-8453-evidence/sshx-r561-freeze-and-structure.9wk3sANQ/native-run-root/6b1fd73ab48fba3e1149d5f7/attempt-1/worker.stdout.log"
+}

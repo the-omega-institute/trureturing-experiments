@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/tmp/ch39-8453-evidence/sshx-r645-finite-balance-and-tail.rNNttpPv/duration-window-sharpen/certify.py", line 177, in <module>
+    main()
+  File "/tmp/ch39-8453-evidence/sshx-r645-finite-balance-and-tail.rNNttpPv/duration-window-sharpen/certify.py", line 83, in main
+    _, _, trace = r644["native_data"](band, jets)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ch39-8453-evidence/sshx-r645-finite-balance-and-tail.rNNttpPv/duration-window-sharpen/inputs/r644-certificate.py", line 41, in native_data
+    blob = (INPUTS / "pinned-model.lean").read_bytes()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1051, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1045, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/ch39-8453-evidence/sshx-r645-finite-balance-and-tail.rNNttpPv/duration-window-sharpen/inputs/inputs/pinned-model.lean'

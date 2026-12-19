@@ -1,0 +1,163 @@
+{
+  "depth": 124,
+  "e_e52_binary": [
+    464796149226477,
+    464796149226478
+  ],
+  "eta_closed_bracket": [
+    "1871010966621635361442339354994812366283408444686970436993084599703193/10000000000000000000000000000000000000000000000000000000000000000000000",
+    "5846909270692610504507310484358788644635651390210188571132182599287273251789/31250000000000000000000000000000000000000000000000000000000000000000000000000"
+  ],
+  "exchange_suffix": "13113132231132231132231132231131322311322311322311322311322312312312132132",
+  "minimum_gap_lower_numerator": 28978163054,
+  "native_interval_source_sha256": "4559fbf4849c9ce9eb44dbfc244ef3110203876892d98e564eb23e3df6ef97ea",
+  "newly_excluded_joins": 1020160,
+  "phase_cells": [
+    {
+      "census": {
+        "above": {
+          "joins": 0
+        },
+        "below": {
+          "joins": 1015808,
+          "minimum_gap_lower_numerator": 3734812077896,
+          "nearest": {
+            "independent_terminal_ratio_e35": [
+              100072731759768512217152547082355813,
+              100072731759768512217152547082355814
+            ],
+            "prefix": "11111111111111111111111111111113133333333333333332",
+            "tags_0_50_124": [
+              0,
+              14,
+              4
+            ]
+          }
+        },
+        "overlap": {
+          "joins": 0
+        }
+      },
+      "full_joins": 3237888,
+      "previously_excluded_joins": 2222080,
+      "u": 30,
+      "z": 30
+    },
+    {
+      "census": {
+        "above": {
+          "joins": 42,
+          "minimum_gap_lower_numerator": 31166018684,
+          "nearest": {
+            "independent_terminal_ratio_e35": [
+              100156353271642008667374783820097110,
+              100156353271642008667374783820097111
+            ],
+            "prefix": "11111111111111111111111113333333333333333322222222",
+            "tags_0_50_124": [
+              0,
+              14,
+              4
+            ]
+          }
+        },
+        "below": {
+          "joins": 4182,
+          "minimum_gap_lower_numerator": 28978163054,
+          "nearest": {
+            "independent_terminal_ratio_e35": [
+              100155017802522236853206605633689336,
+              100155017802522236853206605633689337
+            ],
+            "prefix": "33111111111111111111111111111133333333333333322222",
+            "tags_0_50_124": [
+              0,
+              14,
+              4
+            ]
+          }
+        },
+        "overlap": {
+          "joins": 0
+        }
+      },
+      "full_joins": 19584,
+      "previously_excluded_joins": 15360,
+      "u": 31,
+      "z": 31
+    },
+    {
+      "census": {
+        "above": {
+          "joins": 0
+        },
+        "below": {
+          "joins": 128,
+          "minimum_gap_lower_numerator": 11209611959692,
+          "nearest": {
+            "independent_terminal_ratio_e35": [
+              99906757861097907364557040191969416,
+              99906757861097907364557040191969417
+            ],
+            "prefix": "33333333333333333122222222222222222222222222222222",
+            "tags_0_50_124": [
+              0,
+              14,
+              4
+            ]
+          }
+        },
+        "overlap": {
+          "joins": 0
+        }
+      },
+      "full_joins": 1152,
+      "previously_excluded_joins": 1024,
+      "u": 31,
+      "z": 32
+    }
+  ],
+  "physical_suffix": "23223231132231132231132231132232311322311322311322311322311321321321231231",
+  "previously_excluded_context": "50-row prefix ends in 33",
+  "prior_conditional_ceiling": 4278784,
+  "ratio_grid_denominator": 4503599627370496,
+  "remaining_conditional_ceiling": 3258624,
+  "retention_c_e52_binary": [
+    3660971198162165,
+    3660971198162166
+  ],
+  "root_cut_terminal_tags": [
+    0,
+    [
+      0,
+      4,
+      5,
+      6,
+      7,
+      8,
+      14,
+      15
+    ],
+    4
+  ],
+  "source_sha256": {
+    "/tmp/ch39-8453-evidence/8453-depth124-phase-root.jHIPuDjY/landed-replay.RbK9beYV/experiments/ch39-omega-research/replay/ch39-folded-pell-native-language.py": "f74f6971d261039df55f2c9f084964942fa3ee4aa513306ef15f9c60631d3f08",
+    "/tmp/ch39-8453-evidence/sshx-r542-reachable-122-and-tail-sign.pQpV5o4J/tail-comparator-improvement-audit/independent_tail.py": "2bf59fab70454f3230f3ccd83a41abafb12bf826b3ba56fca23970e2cf699925",
+    "/tmp/ch39-8453-evidence/sshx-r547-rooted-bound-and-layer-cuts.V3UFkQuh/depth119-to-122-endpoint/endpoint-data.json": "7c8937dc2f3df2acef8ea6678dc950e057eed5ab77b8e56a883899f738d35d27",
+    "/tmp/ch39-8453-evidence/sshx-r547-rooted-bound-and-layer-cuts.V3UFkQuh/port-phase-124-refinements/combined-data.json": "cc76eba54e17fc97c30c3f80c2613c2da9cf170ffbab51e700dcca2d2f16b2e9",
+    "/tmp/ch39-8453-evidence/sshx-r548-after-restart.6YwqxkxV/depth124-equality-next/depth124-receipt.json": "02e210ddc7193083316ff305e567f2644f8d8086208e71cca49e3317e88ca338"
+  },
+  "terminal_window_e128_binary": [
+    340812054696626934419691248504601621552,
+    340812054696626934419691248567679116636
+  ],
+  "terminal_window_e52_binary": [
+    4510609986710589,
+    4510609986710590
+  ],
+  "totals": {
+    "above": 42,
+    "below": 1020118,
+    "overlap": 0
+  }
+}

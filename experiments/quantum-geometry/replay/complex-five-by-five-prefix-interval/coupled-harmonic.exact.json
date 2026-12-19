@@ -1,0 +1,64 @@
+{
+  "local": {
+    "bracket_gaps": [
+      "342097/812500000",
+      "113905301/26496000000"
+    ],
+    "depth": 20,
+    "floors_at_1e_minus_12": {
+      "harmonic 15/16": 1530244,
+      "harmonic 47/50": 1278901,
+      "latitude": 1321819,
+      "mean": 195594268
+    },
+    "leaves": {
+      "geometry": 2,
+      "harmonic 15/16": 317,
+      "harmonic 47/50": 102,
+      "latitude": 267,
+      "mean": 1
+    }
+  },
+  "lower_variance_gap": "36104483771089/91875000000000000000000000000",
+  "marked": {
+    "bracket_gaps": [
+      "19466173/26000000000",
+      "24769973/6210000000"
+    ],
+    "depth": 24,
+    "floors_at_1e_minus_12": {
+      "harmonic 15/16": 135351,
+      "harmonic 47/50": 8693,
+      "latitude": 113020,
+      "mean": 196877354
+    },
+    "leaves": {
+      "geometry": 2,
+      "harmonic 15/16": 425,
+      "harmonic 47/50": 601,
+      "latitude": 611,
+      "mean": 1
+    }
+  },
+  "middle": {
+    "bracket_gaps": [
+      "103020763/2600000000000",
+      "9683471/8625000000000"
+    ],
+    "depth": 7,
+    "f_cap": "1/20",
+    "floors_at_1e_minus_12": {
+      "harmonic 15/16": 185774189,
+      "harmonic 47/50": 109805047
+    },
+    "leaves": {
+      "geometry": 4,
+      "harmonic 15/16": 14,
+      "harmonic 47/50": 1
+    },
+    "y": [
+      "7/20",
+      "71/200"
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+exact rational bounds, charge fixture and 243 weighted-profile endpoint boxes passed

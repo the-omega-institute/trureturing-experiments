@@ -1,0 +1,13 @@
+[package]
+name = "trureturing-gpu5040-replay"
+version = "0.1.0-alpha.2"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+nalgebra = { version = "0.33.2", default-features = false, features = ["std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10"
+verus_builtin_macros = "=0.0.0-2026-11-22-0344"

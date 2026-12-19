@@ -1,0 +1,17 @@
+{
+  "strict_slope_bound": "395279/10000",
+  "excluded_m": "345279/250000",
+  "c": "26683/50000",
+  "budget_at_target": "418295940569/312500000000000",
+  "variance_tangent_constant_squared": "427864336622699623/15625000000000000000000",
+  "certified_surplus_lower": "11/500000000",
+  "frozen_certificate_gap_at_39_5278_between": [
+    "-31/200000000",
+    "-153/1000000000"
+  ],
+  "exact_nonlinear_relaxation_deficit_at_39_5278_exceeds": "7/50000000",
+  "frozen_certificate_decay_per_slope_unit_between": [
+    "7/4000",
+    "177/100000"
+  ]
+}

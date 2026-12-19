@@ -1,0 +1,136 @@
+{
+  "conclusion": {
+    "disposition": "Extended the common certified budget window upward and strictly enclosed its open upper endpoint at eta = 2^-30.",
+    "eta": "2^-30",
+    "minimum_duration_in_certified_range": 6940592359,
+    "scope": {
+      "polynomials": [
+        "P38",
+        "P39"
+      ],
+      "losses": [
+        "signed",
+        "absolute"
+      ],
+      "seed": "ww^T/10 with w=(2,1,1,-2)",
+      "reader": "B=ZZ+ZX+XZ-XX",
+      "alphabet_and_action": "64 native addresses at model revision 33b070763fe518b562f133e8d4abe9b2ea54f734, chronological left action",
+      "step": "Shared retention 1-eta and normalized squaring"
+    },
+    "certified_closed_budget_range": [
+      "3443 * 2^-200",
+      "5636704331 * eta^4 / 10^12"
+    ],
+    "previous_certified_upper_budget": "2^-11 * eta^4",
+    "exact_window": {
+      "shape": "[b_n, b_<n)",
+      "b_n": "Attained minimum of |D-P_d(eta)| over length-n words, included",
+      "b_<n": "Attained minimum of |D-P_d(eta)| over shorter words, excluded",
+      "r644_strict_lower_bounds_on_b_n": {
+        "P38": "2^(-(136*2^6940592359+2378))",
+        "P39": "2^(-(136*2^6940592359+2438))"
+      },
+      "r644_common_strict_upper_bound_on_b_n": "3443 * 2^-200",
+      "strict_enclosure_of_b_<n": {
+        "units": "eta^4 / 10^12",
+        "per_polynomial_for_either_loss": {
+          "38": {
+            "strict_lower": 5636704331,
+            "strict_upper": 5636707633
+          },
+          "39": {
+            "strict_lower": 5636704331,
+            "strict_upper": 5636707633
+          }
+        },
+        "width_in_units": 3302
+      }
+    },
+    "method": "R644 count guard and R642 five-row transfer bound combined with exact slope jets and improved near-center curvature give the all-shorter lower bound. A compressed native word of length n-3 gives the upper bound.",
+    "shorter_witness": {
+      "length": 6940592356,
+      "center_count": 2107599937,
+      "k": 617792545,
+      "center_clusters": [
+        2107599935,
+        1
+      ],
+      "A_pairs": 2416496189,
+      "attachment": [
+        0,
+        0,
+        0,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        1,
+        37
+      ],
+      "suffix": "01010101010101010101010101010101010120",
+      "phase_minus_Y_in_billionths_of_eta_squared": [
+        -212352662,
+        -212352648
+      ]
+    },
+    "remaining_scope": "The precise values of the four open upper endpoints are enclosed. This calculation is at the fixed dyadic defect.",
+    "verification": {
+      "replay": "python3 -I -B certify.py",
+      "exits": [
+        0,
+        0
+      ],
+      "matching": [
+        "source",
+        "stdin",
+        "stdout",
+        "stderr",
+        "exit"
+      ],
+      "matched_suffix_slope_checks": 162,
+      "recovered_initial_failure": "The archived R644 input path needed to be pointed at the retained local inputs."
+    },
+    "evidence": {
+      "proof": "/tmp/ch39-8453-evidence/sshx-r645-finite-balance-and-tail.rNNttpPv/duration-window-sharpen/EVIDENCE.md",
+      "proof_sha256": "047d55af095304976ba9fef6089403a3cec813ec76c85b6f73c4d82675de20e2",
+      "certificate_source": "/tmp/ch39-8453-evidence/sshx-r645-finite-balance-and-tail.rNNttpPv/duration-window-sharpen/certify.py",
+      "certificate_source_sha256": "765a2d8a22ba6a8ae67694c4f58a1201c2f8caf0b39f542f046fec7c34da3b59",
+      "input_provenance": "/tmp/ch39-8453-evidence/sshx-r645-finite-balance-and-tail.rNNttpPv/duration-window-sharpen/inputs/provenance.json",
+      "verified_certificate_run": "/tmp/ch39-8453-evidence/sshx-r645-finite-balance-and-tail.rNNttpPv/duration-window-sharpen/runs/certificate",
+      "repeat_run": "/tmp/ch39-8453-evidence/sshx-r645-finite-balance-and-tail.rNNttpPv/duration-window-sharpen/runs/replay",
+      "retained_initial_run": "/tmp/ch39-8453-evidence/sshx-r645-finite-balance-and-tail.rNNttpPv/duration-window-sharpen/runs/failed-input-root"
+    }
+  },
+  "log_ref": "/home/heca/.sshx/6b210ec71c3f9fe419542cce/attempt-1/worker.stdout.log"
+}

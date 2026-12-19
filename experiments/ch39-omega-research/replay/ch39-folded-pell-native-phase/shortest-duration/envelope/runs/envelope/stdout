@@ -1,0 +1,1 @@
+{'first_degrees_for_81_reflection_pairs': Counter({3: 54, 5: 12, 4: 9, 6: 4, 7: 2}), 'degree_seven_cases': {'01021': {'degree': 7, 'coefficient': '-1/16384'}, '11021': {'degree': 7, 'coefficient': '31/16384'}}, 'total_error_eta7_strictly_below': 2188, 'deficit_billionths_ceiling': 61036}
