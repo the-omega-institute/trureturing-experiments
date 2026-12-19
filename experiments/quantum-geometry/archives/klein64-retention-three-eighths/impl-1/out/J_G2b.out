@@ -1,0 +1,12 @@
+G2b c=[37/100:3/8] b=3/4 k=19 g=33/32 lam=4 bs=5/16 h2=1/8 h3=4 h4=1/4,1/2 h5=25/16 flags=I1,I2,I3,I4,I6,I7,PM,JT,MIX,WB,LIN,CLIP,QT,UCY,GAP nit=4 choice=-1
+  s_max(chi)<=0.32852426056819512 W(chi)<=0.86811551310065572
+  initial box: [0.37,0.375] [0,0.21702887827516393] [0,1.1031903182475654] [-1.5237029492781575,1.5237029492781576] [0,4] [0,1] [-0.32852426056819511,0]
+  review: boxes where the original lower-end slack test would discard but the upper-end test does not: 0
+  tree nodes 14014741, box evaluations 65813199, leaves verified 5936703, leaves empty 1070668, max depth 45, failed 0, 162s -> PASS
+  empty by code: 3:2467 4:61311 5:1255 7:552183 8:453068 9:384
+  passed by writing: A 5936703, B 0
+  passed by choice: 0:36673 1:162308 2:16509 3:68180 4:2465473 5:3187560
+  min over verified leaves: bracket=6.05e-09 C_Q=0.1512 2(w-m)=0.8592 den=0.2122 mL=inf S2=0.373 CS+=-2.711 CS-=inf CN=-0.5525 gd=0.5269 bracket(no coupling)=-9.615 max s^+=0.3288
+  leaf with smallest bracket (writing A, choice 0, depth 27): [0.371876,0.3725] [0,0.0135644] [0.651516,0.714058] [0.666621,0.761852] [3,3.5] [0.90625,0.9375] [-0.0410655,0]
+  deepest verified leaf (writing A, depth 45): [0.374922,0.375] [0.00169554,0.00339108] [0.915985,0.922968] [0.904699,0.952315] [0,0.0625] [0.984375,1] [-0.182228,-0.179661]
+  verified leaves by depth: 13:16 14:25 15:243 16:181 17:993 18:333 19:1901 20:1303 21:7694 22:7842 23:24377 24:13439 25:53993 26:28030 27:119563 28:96843 29:242422 30:114677 31:427760 32:147365 33:518655 34:167898 35:767021 36:161447 37:1004976 38:82911 39:694879 40:121053 41:563994 42:374243 43:186230 44:348 45:4048

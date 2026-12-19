@@ -21,6 +21,9 @@ sha256sum -c SHA256SUMS
 | `riemann-spectral-polishing` | 31.6, spectral polishing | none | 2026-11-23 |
 | `math-omega-finite-rational` | 32.7, finite rational mathematics | `math_omega_finite_rational_check.lean` | 2026-11-24 |
 | `omega-math-extensions` | 32.8, OmegaMath extensions | `omega_math_extensions_check.lean` | 2026-11-23 |
+| `klein64-one-cell-nine-twentieths` | Appendix J.5.23, one cell in the second share | none | 2026-12-19 |
+| `klein64-retention-three-eighths` | Appendix J.5.24, retention up to 3/8 | none | 2026-12-19 |
+| `klein64-one-cell-high-619-800` | Appendix J.5.25, one cell in the second share up to 619/800 | none | 2026-12-19 |
 | `nyman-beurling-gram-solver` | Appendix N, Nyman-Beurling Gram solver | none | 2026-11-22 |
 | `paley-wiener-gram-certificates` | Appendix N, Paley-Wiener Gram certificates | none | 2026-11-22 |
 | `open-mps-quotient-witness` | not cited by the book; open-boundary matrix product states at five sites | `open_mps_quotient_witness_check.lean` | 2026-11-25 |
@@ -30,6 +33,8 @@ Section numbers follow the book at the time of archiving. The book links to the 
 ## Two incomplete checksum lists
 
 In `nyman-beurling-gram-solver` and `paley-wiener-gram-certificates`, `SHA256SUMS` also lists run logs and helper files that were never part of the published bundle. `sha256sum -c` reports those entries as missing. Every file that is present matches its entry.
+
+In `klein64-one-cell-high-619-800`, the bundle-level `SHA256SUMS` is complete. The inner file `impl-1/SHA256SUMS` is the list written at run time; it also names the compiled program and seven numerical scripts that are not in the bundle, so `sha256sum -c` run inside `impl-1/` reports eight entries as missing.
 
 ## The Lean files
 

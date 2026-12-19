@@ -1,0 +1,8 @@
+  PIECE nu_o 0/2: [-0x1.4ceb4dc46d7a1p-2, -0x1.4ceb4dc46d7a1p-3] (full [-0x1.4ceb4dc46d7a1p-2, 0x0p+0])
+cert16 R1 c in [37/100,299/800] b=3/4 k=19 g=33/32 ell=4 bs=5/16 h2=1/8 h3=4 h4=1/4,1/2 h5=25/16 flags: nit=4 choice=-1 part=2:0
+  L_Q(chi)<=0.8605128751 s_max(chi)<=0.3251163627 initial box: [0.37,0.3737500001] [0,0.2151282188] [0,1.102328544] [-1,1] [0,4] [0,1] [-0.3251163626,-0.1625581813]
+  tree nodes 32280643, boxes evaluated 148049527, leaves passed 13523018, leaves discarded 2617304 (codes 1:0 2:228471 3:2736 4:106996 5:168383 7:0 8:320270 9:1095 10:1789353 11:0), max depth 45, failed 0, 344s -> PASS
+  passed leaves by h4: 1/4-slot 54, 2nd-slot 13522964 (list: 0.25 0.5)
+  passed leaves by (writing,choice): w1:max 261 route 0 routeL 0 | w2:max 1073091 route 382844 routeL 12066822
+  over passed leaves: min bracket 3.08e-06, min CS(used) -1.81, min CN(used) -0.204, min m_L(used) -0.441, max s+ 0.3256, max s'+ 0.2755
+  deepest passed leaf (depth 45): [0.373692,0.373751] [0.00336138,0.00504207] [0.990374,0.998986] [0.953125,0.96875] [0.03125,0.0625] [0.984375,1] [-0.304796,-0.299716]
