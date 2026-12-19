@@ -8,6 +8,8 @@ The quadratic octant-edge replay checks the cycle trace equation through 36 bloc
 
 An explicit pair of spherical stars has identical optical arrival times and angles. A massive test particle distinguishes the two sources. [Conformal optical control](conformal-optical-control/README.md)
 
+Sections 38.33 to 38.41 state worked ledgers in their definitions, examples and remarks: counts, ranks, hexadecimal codes and bit streams. Nine standard-library programs, one per section, recompute the statements that a finite exact computation can decide and compare each with the value printed in the book, in 1180 checks. [Worked ledgers of §38.33–§38.41](ch38-s33-s41-ledgers/README.md)
+
 The [archives](archives/README.md) directory holds fourteen earlier verification bundles. The book cites thirteen of them by checksum. They are stored unchanged, each with its own `SHA256SUMS`.
 
 Most programs use the Python standard library. The certificates that import `flint` use python-flint, and the JavaScript variance certificate runs with Node.js. Keep adjacent programs and data together when reproducing a result.
