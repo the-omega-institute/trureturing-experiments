@@ -1,0 +1,11 @@
+c=0.4250 d1 reg 1 U=7.67189e-11 E=0.0214180493032 E/(L+|Q|+c2xy2)=0.090882454 E/Sc=498.273 | cert point result 1 bound 497.137
+c=0.4250 d1 reg 1 U=8.66476e-11 E=0.24498765844 E/(L+|Q|+c2xy2)=0.17856026 E/Sc=1.5456e+14 | cert point result 1 bound 1.54561e+14
+c=0.4250 d1 reg 2 U=1.05288 E=-0.0245282914091 E/(L+|Q|+c2xy2)=-0.020365366 E/Sc=-0.0185462 | cert point result -1 bound -0.0291541
+c=0.4250 d1 reg 3 U=0.497032 E=-0.025825115391 E/(L+|Q|+c2xy2)=-0.049653728 E/Sc=-68.593 | cert point result -1 bound -68.7105
+c=0.4250 d1 reg 2 U=0.887815 E=-0.103262609565 E/(L+|Q|+c2xy2)=-0.08994361 E/Sc=-0.0926688 | cert point result -1 bound -0.104213
+c=0.4250 d1 reg 2 U=0.949514 E=-0.121599421971 E/(L+|Q|+c2xy2)=-0.1046598 E/Sc=-0.104173 | cert point result -1 bound -0.107885
+c=0.4250 d1 reg 3 U=1.05961 E=-0.00344529248245 E/(L+|Q|+c2xy2)=-0.0031265665 E/Sc=-0.364651 | cert point result -1 bound -0.377465
+c=0.4250 d1 reg 1 U=5.51996e-12 E=3.48929458559e-5 E/(L+|Q|+c2xy2)=0.32868544 E/Sc=8.24133 | cert point result 1 bound 7.37527
+c=0.4250 d1 reg 2 U=0.809826 E=-0.100154079774 E/(L+|Q|+c2xy2)=-0.091231141 E/Sc=-0.0863378 | cert point result -1 bound -0.0955706
+c=0.4250 d1 reg 3 U=0.000564938 E=-0.000156762914913 E/(L+|Q|+c2xy2)=-0.25485349 E/Sc=-173182 | cert point result -1 bound -173197
+points: 10, certificate bound above the 50-digit true value: 0

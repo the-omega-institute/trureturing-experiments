@@ -1,0 +1,14 @@
+mut/G_R1_h4h exit=0 tree nodes 901523 max depth 29 7s -> PASS 
+mut/G_R2_h4h exit=0 tree nodes 455133 max depth 33 4s -> PASS 
+mut/G_R3_h4h exit=0 tree nodes 151371 max depth 29 1s -> PASS 
+mut/H1_R1_h4h exit=0 tree nodes 1333859 max depth 31 10s -> PASS 
+mut/H1_R2_h4h exit=0 tree nodes 709003 max depth 35 5s -> PASS 
+mut/H1_R3_h4h exit=0 tree nodes 244187 max depth 31 2s -> PASS 
+mut/H2_R1_h4h exit=0 tree nodes 2421133 max depth 33 20s -> PASS 
+mut/H2_R2_h4h exit=0 tree nodes 994001 max depth 36 8s -> PASS 
+mut/H2_R3_h4h exit=0 tree nodes 483829 max depth 33 4s -> PASS 
+mut/I1_R1_h4h exit=0 tree nodes 5283975 max depth 35 42s -> PASS 
+mut/I1_R2_h4h exit=0 tree nodes 1632247 max depth 37 12s -> PASS 
+mut/I1_R3_h4h exit=0 tree nodes 1145389 max depth 35 9s -> PASS 
+mut/I2_R2_h4h exit=0 tree nodes 2554455 max depth 39 18s -> PASS 
+mut/I2_R3_h4h exit=0 tree nodes 3433849 max depth 39 28s -> PASS 

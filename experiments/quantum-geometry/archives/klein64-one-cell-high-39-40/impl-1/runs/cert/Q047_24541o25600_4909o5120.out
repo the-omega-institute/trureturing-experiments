@@ -1,0 +1,9 @@
+  fine (P') check on
+  box contraction on
+c in [24541/25600,4909/5120] k=42/1 TH=525/1024 rho=65537/65536 xlo=121/128 W=161/32 LW=10425/2048
+  side: k-1 >= 41 (>0), 1-c^2-k eps^2 >= 0.00885128 (>0), 2c-(k-1)eps >= 0.221211 (>0), c - xlo >= 0.0133204 (>0)
+  kappa_eff in [331.8041517, 341.7438289]
+  initial box: [0.9586328125,0.9587890626] [0,1.2578125] [0.9453125,1.440678277] [0,1.167666053] [0,0.1561737619] [0,1] [0,2]
+  boxes evaluated 19980, leaves verified 6247 (of which V2 skipped by gap 62), leaves empty 3744, max depth 47, failed 0, 5s -> PASS
+  min over verified leaves of lower bounds: BI 0.8837  B2 7.521e-07  Bm 25.14  hx 0.01062
+rc=0

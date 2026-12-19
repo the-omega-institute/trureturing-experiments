@@ -1,0 +1,11 @@
+d1 R1: 4 PASS runs, covered [21/50,11/25]: YES; boxes 7,319,812, max depth 34, 888 s
+d1 R2: 4 PASS runs, covered [21/50,11/25]: YES; boxes 3,937,228, max depth 50, 924 s
+d1 R3: 4 PASS runs, covered [21/50,11/25]: YES; boxes 6,922,734, max depth 36, 862 s
+d1 RS: 1 PASS runs, covered [21/50,11/25]: YES; boxes 5, max depth 2, 1 s
+d2 R1: 4 PASS runs, covered [11/25,9/20]: YES; boxes 5,000,104, max depth 39, 587 s
+d2 R2: 4 PASS runs, covered [11/25,9/20]: YES; boxes 2,675,436, max depth 47, 685 s
+d2 R3: 4 PASS runs, covered [11/25,9/20]: YES; boxes 4,212,790, max depth 35, 470 s
+d2 RS: 1 PASS runs, covered [11/25,9/20]: YES; boxes 1, max depth 0, 1 s
+total over PASS runs used: 30,068,110 boxes, 4418 s, max depth 50
+runs not used (timeout/fail/mutation): 0
+COVERAGE OK

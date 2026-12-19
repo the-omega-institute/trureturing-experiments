@@ -1,0 +1,3 @@
+mut/I1_R1_NOQT exit=0 tree nodes 4998303 max depth 35 46s -> PASS 
+mut/I1_R2_NOQT exit=0 tree nodes 2999707 max depth 37 30s -> PASS 
+mut/I1_R3_NOQT exit=0 tree nodes 4463975 max depth 42 41s -> PASS 
