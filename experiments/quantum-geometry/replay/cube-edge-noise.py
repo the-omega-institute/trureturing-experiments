@@ -35,12 +35,18 @@ def interval(edges):
 def realize(edges, target):
     # Split each axis budget into common and opposite signs on every parallel edge.
     slack = target - sum(abs(target - a) for a in edges)
-    jumps = []
+    powers = {}
     for axis, a in zip(AXES, edges):
         delta = target - a
         budget = abs(delta) + Q(slack, 3)
-        for sign in (1, -1):
-            weight = (budget + sign * delta) / 4
+        powers[axis] = (budget + delta) / 4, (budget - delta) / 4
+    return edge_jumps(powers)
+
+
+def edge_jumps(powers):
+    jumps = []
+    for axis, pair in powers.items():
+        for sign, weight in zip((1, -1), pair):
             check("nonnegative intensity", weight >= 0, True)
             if not weight:
                 continue
@@ -96,9 +102,13 @@ def check_asymmetric():
         print(f"difference {s}: rates={classes[s]} product={prod(factors)} mean={sum(factors)/4}")
 
 
+def parity_jumps(weights):
+    return [(w, [(m & i).bit_count() % 2 for i in range(8)])
+            for m, w in weights.items() if w]
+
+
 def parity_control(scale):
-    return [(scale * (Q(1, 2) if m == 7 else Q(1, 4)),
-             [(m & i).bit_count() % 2 for i in range(8)]) for m in DIAGONALS]
+    return parity_jumps({m: scale * (Q(1, 2) if m == 7 else Q(1, 4)) for m in DIAGONALS})
 
 
 def check_nonlocal():
@@ -155,7 +165,88 @@ def walsh_weights(means):
                       for s, rate in means.items()), 4) for m in range(1, 8)}
 
 
-def check_residual():
+def decompose(weights):
+    """Return an edge realization and residual power for the seven class means."""
+    if min(weights.values()) < 0:
+        raise ValueError("negative Walsh weight")
+    x = [weights[i] for i in AXES]
+    y = [weights[7 ^ i] for i in AXES]
+    z = weights[7]
+    total = min(min(a+b for a, b in zip(x, y)), sum(x), sum(y),
+                Q(z+sum(x), 2), z+sum(x)-max(x))
+    singles = [max(0, total-b) for b in y]
+    opposite = min(z, total, 2*total-sum(singles))
+    common = total-opposite
+    missing = 2*total-opposite-sum(singles)
+    for j, a in enumerate(x):
+        add = min(missing, min(total, a)-singles[j])
+        singles[j] += add
+        missing -= add
+    check("allocated single masks", missing, 0)
+    slack = common - sum(max(0, common-u) for u in singles)
+    check("unassigned power", slack >= 0, True)
+    powers = {i: (max(0, common-u) + Q(slack, 3), max(0, u-common) + Q(slack, 3))
+              for i, u in zip(AXES, singles)}
+    return edge_jumps(powers), sum(weights.values()) - 3*total - opposite
+
+
+def dual_prices():
+    # Each edge sign uses either the three masks avoiding its axis or the four
+    # masks meeting it. Work in half units and keep only undominated prices.
+    masks = (*AXES, *(7 ^ i for i in AXES), 7)
+    supports = [tuple(j for j, m in enumerate(masks) if bool(m & i) == hit)
+                for i in AXES for hit in (False, True)]
+    for x in product(range(9), repeat=3):
+        # The three-mask inequalities give a lower bound on each double.
+        ranges = [range(max(0, 6-sum(x)+u), 9) for u in x]
+        for y in product(*ranges):
+            z = max(0, max(8-u-sum(y)+v for u, v in zip(x, y)))
+            prices = (*x, *y, z)
+            tight = set()
+            for support in supports:
+                paid = sum(prices[j] for j in support)
+                check("covers edge sign", paid >= 2*len(support), True)
+                if paid == 2*len(support):
+                    tight.update(support)
+            if all(not p or j in tight for j, p in enumerate(prices)):
+                yield tuple(zip(masks, prices))
+
+
+def check_decomposition(weights, prices):
+    local, power = decompose(weights)
+    _, measured = measurements(local)
+    used = walsh_weights(measured)
+    residual = {m: w-used[m] for m, w in weights.items()}
+    check("residual feasible", min(residual.values()) >= 0, True)
+    check("residual total", sum(residual.values()), power)
+    _, rebuilt = measurements(local + parity_jumps(residual))
+    check("seven weights recovered", walsh_weights(rebuilt), weights)
+    doubled = 2*sum(used.values())
+    check("matching dual certificate",
+          any(sum(p*weights[m] for m, p in price) == doubled for price in prices), True)
+    return power
+
+
+def check_seven_masks(prices):
+    for values in product((0, 1), repeat=7):
+        power = check_decomposition(dict(enumerate(values, 1)), prices)
+        if sum(values) <= 1:
+            check("zero or one mask", power, sum(values))
+    asymmetric = dict(enumerate([Q(n, 3) for n in (1, 5, 7, 2, 3, 4, 6)], 1))
+    power = check_decomposition(asymmetric, prices)
+    check("asymmetric", power, Q(8, 3))
+    fractional = {m: 2 if m < 7 else 1 for m in range(1, 8)}
+    half = check_decomposition(fractional, prices)
+    check("half-integral bound", half, Q(3, 2))
+    print(f"128 binary spectra, asymmetric minimum={power}, fractional minimum={half}")
+    try:
+        decompose({**asymmetric, 7: -1})
+    except ValueError:
+        return
+    raise AssertionError("negative weight accepted")
+
+
+def check_residual(prices):
     feasible = positive = 0
     for edges in product(range(5), repeat=3):
         for numerator in range(26):
@@ -175,6 +266,7 @@ def check_residual():
             _, residual = measurements(remainder)
             power = sum(residual.values()) / 4
             check("attained minimum", power, 5*excess/4)
+            check("seven-mask reduction", check_decomposition(weights, prices), power)
             # Directly compute four times each profile's variance.
             centered = sum(w * sum((z - Q(sum(v), 8))**2 for z in v) / 2
                            for w, v in remainder)
@@ -205,5 +297,7 @@ if __name__ == "__main__":
     check_asymmetric()
     check_nonlocal()
     check_intervals()
-    check_residual()
+    covers = list(dual_prices())
+    check_residual(covers)
+    check_seven_masks(covers)
     check_contrast()
