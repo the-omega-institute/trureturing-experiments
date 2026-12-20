@@ -140,11 +140,15 @@ def check_channels():
         print(f"record bound p={p}, rank(C-pI)=1")
 
 
-def check_sharp_bound():
-    signs = [1] * 4 + [-1] * 4
+def walsh_basis():
     walsh = [[(-1)**((i & j).bit_count()) for i in range(8)] for j in range(8)]
     for i, j in product(range(8), repeat=2):
         check("Walsh basis", sum(a*b for a, b in zip(walsh[i], walsh[j])), 8 * (i == j))
+    return walsh
+
+
+def check_sharp_bound(walsh):
+    signs = [1] * 4 + [-1] * 4
     for k in range(6):
         t = Q(k, 70)
 
@@ -171,7 +175,99 @@ def check_sharp_bound():
         print(f"t={t} purity={purity} return={returned} D={deviation} p={p}")
 
 
+def seventh_interval(walsh, six):
+    # For each nontrivial character, 4*w_m = -sum_s chi_m(s)*r_s >= 0.
+    lower, upper = [], []
+    for chi in walsh[1:]:
+        known = sum(chi[s] * six[s-1] for s in range(1, 7))
+        if chi[7] == -1:
+            lower.append(known)
+        else:
+            upper.append(-known)
+    lo, hi = max(lower), min(upper)
+    return (lo, hi) if lo <= hi else None
+
+
+def phase_rates(weights):
+    return [sum(w for m, w in enumerate(weights, 1) if (m & s).bit_count() % 2)
+            for s in range(1, 8)]
+
+
+def check_rate_inverse(walsh):
+    interval = seventh_interval(walsh, [1]*6)
+    check("symmetric inputs", interval, (0, 2))
+    check("one phase jump", seventh_interval(walsh, [1, 0, 1, 0, 1, 0]), (1, 1))
+    check("broken triangle", seventh_interval(walsh, [1, 0, 0, 0, 0, 0]), None)
+    for weights in product((0, 1), repeat=7):
+        rates = phase_rates(weights)
+        lo, hi = seventh_interval(walsh, rates[:6])
+        check("known seventh rate", lo <= rates[6] <= hi, True)
+        for r7 in {lo, hi, rates[6]}:
+            completed = rates[:6] + [r7]
+            recovered = [Q(-sum(a*b for a, b in zip(chi[1:], completed)), 4)
+                         for chi in walsh[1:]]
+            check("nonnegative generator", min(recovered) >= 0, True)
+            if r7 == rates[6]:
+                check("recovered weights", tuple(recovered), weights)
+            check("endpoint reconstruction", phase_rates(recovered), completed)
+    print(f"six unit rates give {interval[0]} <= r7 <= {interval[1]}")
+
+
+def output_spectrum(walsh, x, r7):
+    # x = exp(-t). Difference classes 1 through 6 have rate 1.
+    factors = [Q(1)] + [x]*6 + [x**r7]
+    rho, purity = uniform_output(lambda i, j: factors[i ^ j])
+    probabilities = []
+    for chi in walsh:
+        image = [sum(a*b for a, b in zip(row, chi)) for row in rho]
+        check("output eigenvector", image, [image[0]*v for v in chi])
+        probabilities.append(image[0])
+    check("normalization", sum(probabilities), 1)
+    return rho, purity, probabilities
+
+
+def check_holdout(walsh):
+    x = Q(1, 2)
+    for r7, expected in enumerate((Q(7, 16), Q(11, 32), Q(41, 128))):
+        rho, purity, probabilities = output_spectrum(walsh, x, r7)
+        check("phase mixture", min(probabilities) >= 0, True)
+        check("purity", purity, expected)
+        check("return", probabilities[0], sum(map(sum, rho)) / 8)
+        flips = [sum(rho[i][i ^ s] for i in range(8)) for s in range(1, 8)]
+        check("X flips", flips, [x]*6 + [x**r7])
+        for mask in (1, 2, 4):
+            kept = [i for i in range(8) if i & mask == 0]
+            for i, j in product(kept, repeat=2):
+                check("two-site marginal", rho[i][j] + rho[i | mask][j | mask],
+                      Q(1, 4) if i == j else Q(1, 8))
+        print(f"r7={r7} XXX={flips[-1]} purity={purity} return={probabilities[0]}")
+    for x, minimum in ((Q(1, 2), Q(1, 64)), (Q(3, 4), Q(-5, 512))):
+        _, purity, spectrum = output_spectrum(walsh, x, 3)
+        check("outside the generator cone", min(spectrum), minimum)
+        if x == Q(1, 2):
+            check("covariant purity", purity, Q(161, 512))
+        print(f"r7=3 exp(-t)={x} minimum eigenvalue={min(spectrum)}")
+
+
+def check_covariance_control():
+    # The quadratic sign is negative exactly on addresses of weight 2 or 3.
+    signs = [1 if i.bit_count() < 2 else -1 for i in range(8)]
+
+    def gram(i, j):
+        if i == j:
+            return 1
+        return Q(7, 8) * (Q(4, 7) + Q(3, 7)*signs[i]*signs[j])
+
+    check("translation by 2", (gram(0, 1), gram(2, 3)), (Q(7, 8), Q(1, 8)))
+    readouts("noncovariant", gram,
+             (Q(215, 512), [Q(1, 2)]*6 + [Q(1, 8)], Q(27, 256)))
+
+
 if __name__ == "__main__":
     check_codes()
     check_channels()
-    check_sharp_bound()
+    basis = walsh_basis()
+    check_sharp_bound(basis)
+    check_rate_inverse(basis)
+    check_holdout(basis)
+    check_covariance_control()
