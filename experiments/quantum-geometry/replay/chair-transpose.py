@@ -97,10 +97,15 @@ def check_codes():
     print(f"rank histogram (real, imaginary): {dict(ranks)}")
 
 
-def readouts(name, gram, expected):
+def uniform_output(gram):
     # On the uniform pure input the output density matrix is gram / 8.
     rho = [[Q(gram(i, j), 8) for j in range(8)] for i in range(8)]
     purity = sum(rho[i][j] * rho[j][i] for i, j in product(range(8), repeat=2))
+    return rho, purity
+
+
+def readouts(name, gram, expected):
+    rho, purity = uniform_output(gram)
     flips = [sum(rho[i][i ^ s] for i in range(8)) for s in range(8)]
     check("trace", flips[0], 1)
     gap = purity - sum(x*x for x in flips) / 8
@@ -135,6 +140,38 @@ def check_channels():
         print(f"record bound p={p}, rank(C-pI)=1")
 
 
+def check_sharp_bound():
+    signs = [1] * 4 + [-1] * 4
+    walsh = [[(-1)**((i & j).bit_count()) for i in range(8)] for j in range(8)]
+    for i, j in product(range(8), repeat=2):
+        check("Walsh basis", sum(a*b for a, b in zip(walsh[i], walsh[j])), 8 * (i == j))
+    for k in range(6):
+        t = Q(k, 70)
+
+        def gram(i, j):
+            return Q(1) if i == j else Q(1, 2) - t * signs[i] * signs[j]
+
+        rho, purity = uniform_output(gram)
+        returned = sum(map(sum, rho)) / 8
+        deviation = Q(8, 7) * (purity - returned) + Q(1, 4)
+        direct = sum((gram(i, j) - Q(1, 2))**2
+                     for i, j in product(range(8), repeat=2) if i != j) / 56
+        check("two observables", deviation, direct)
+        check("squared deviation", deviation, t*t)
+
+        spectrum = []
+        for vector in walsh:
+            image = [sum(gram(i, j) * vector[j] for j in range(8)) for i in range(8)]
+            # Each vector starts with 1, so its image starts with its eigenvalue.
+            check("Walsh eigenvector", image, [image[0] * x for x in vector])
+            spectrum.append(image[0])
+        p = min(spectrum)
+        check("record probability", p, Q(5-k, 10))
+        check("sharp bound", (Q(1, 2) - p)**2, 49 * deviation)
+        print(f"t={t} purity={purity} return={returned} D={deviation} p={p}")
+
+
 if __name__ == "__main__":
     check_codes()
     check_channels()
+    check_sharp_bound()

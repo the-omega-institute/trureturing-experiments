@@ -41,3 +41,24 @@ The first pair agrees on all seven flips. The last pair agrees on purity. Both m
 For pure record states with Gram matrix $C$, unambiguous identification with worst-case success at least $p$ requires $C-pI\succeq0$. Subtract the diagonal Gram matrix of the orthogonal successful branches and the failure Gram matrix remains positive. Conversely, factor $C-pI$ as a failure Gram matrix and add success branches of norm $\sqrt p$ with distinct orthogonal flags. The combined vectors have the original Gram matrix, giving an isometry on the input span.
 
 For the first two rows the replay checks $C-pI=(1-p)vv^\mathsf{T}$ entry by entry. The all-ones vector gives $p=1/2$ for the first row. Negating its first entry gives $p=0$ for the second. In both cases $e_1-e_2$ is a nonzero null vector of this remainder, so no larger $p$ works.
+
+## How small can the record probability be?
+
+Keep the phase reference fixed. On the same uniform input, measure the purity $P$ and the probability $F$ of returning to the input ray. Expanding the squares using $C_{ii}=1$ gives
+
+$$
+D=\frac1{56}\sum_{i\ne j}|C_{ij}-1/2|^2=\frac87(P-F)+\frac14.
+$$
+
+The [two-observable bound](https://github.com/the-omega-institute/trureturing-books/issues/10988#issuecomment-7888094998) gives $p\ge\max(0,1/2-7\sqrt D)$. Indeed $A=C-(I+J)/2$ is traceless. If its least eigenvalue is $-a$, the remaining seven sum to $a$. Thus $56D=\operatorname{tr}(A^2)\ge a^2+a^2/7$, and $C\succeq(1/2-a)I$.
+
+For $s=(1,1,1,1,-1,-1,-1,-1)^\mathsf{T}$ take $C=(I+J)/2+t(I-ss^\mathsf{T})$. The replay evaluates $F$ by summing the output entries and dividing by eight. It compares both expressions for $D$, checks all eight orthogonal Walsh vectors against the matrix, and takes the smallest of their eigenvalues. Each of these six matrices is positive semidefinite and attains the bound, so the coefficient seven cannot be reduced.
+
+| $t$ | $P$ | $F$ | $D$ | $p$ |
+|---|---|---|---|---|
+| 0 | 11/32 | 9/16 | 0 | 1/2 |
+| 1/70 | 121/350 | 79/140 | 1/4900 | 2/5 |
+| 1/35 | 1949/5600 | 317/560 | 1/1225 | 3/10 |
+| 3/70 | 491/1400 | 159/280 | 9/4900 | 1/5 |
+| 2/35 | 283/800 | 319/560 | 4/1225 | 1/10 |
+| 1/14 | 5/14 | 4/7 | 1/196 | 0 |
