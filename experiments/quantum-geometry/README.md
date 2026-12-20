@@ -8,6 +8,8 @@ The quadratic octant-edge replay checks the cycle trace equation through 36 bloc
 
 For the 64 matrix units of Chapter 38, a signed graph checks which linear maps can act identically within every chair and preserve Hermiticity. Four channels test which features purity and XOR readouts distinguish. [Chair transposition and coherence](chair-transpose.md)
 
+For independent noise on the twelve cube edges, three mean edge rates bound four unseen mean rates. An exact replay reconstructs all 28 pairs and tests the effect of dropping locality. [Cube-edge noise and the three-site flip](cube-edge-noise.md)
+
 An explicit pair of spherical stars has identical optical arrival times and angles. A massive test particle distinguishes the two sources. [Conformal optical control](conformal-optical-control/README.md)
 
 Sections 38.33 to 38.41 state worked ledgers in their definitions, examples and remarks: counts, ranks, hexadecimal codes and bit streams. Nine standard-library programs, one per section, recompute the statements that a finite exact computation can decide and compare each with the value printed in the book, in 1180 checks. [Worked ledgers of §38.33–§38.41](ch38-s33-s41-ledgers/README.md)
