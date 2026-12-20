@@ -80,6 +80,29 @@ The edge part has $S-4T\le0$, and the remaining part still has equal non-edge me
 
 This cost is attainable for Walsh-compatible data. When $E=0$, mask $7$ gives $S\ge2T$, the three single-bit masks give $a_k\ge S/2-T$, and their complementary two-bit masks give $2a_k\le S$. These are sufficient for the local interval above. When $E>0$, subtract the parity control scaled by $E$. Each remaining edge rate $a_k-E$ is at least the remaining common mean $T'=T-E/2$ by the single-bit inequalities. Their sum is $4T'$, and $T'\ge0$ follows from $6T-S\ge0$. The edge construction applies with zero slack. On the same rate grid, 417 profiles pass Walsh positivity and 22 require strictly positive extra power. The replay reconstructs all 417 and checks costs directly from the centered jump amplitudes.
 
+## What if the four non-edge means differ?
+
+The [general seven-weight calculation](https://github.com/the-omega-institute/trureturing-books/issues/11045) still fits the seven class means. Prescribing each of the 28 individual pair rates would impose more constraints. A negative Walsh weight rules out this independent real diagonal model.
+
+For $i=1,2,4$ write $x_i=W_i$, $y_i=W_{7\oplus i}$ and $z=W_7$. Let $X=\sum_i x_i$ and $Y=\sum_i y_i$. The replay computes
+
+$$
+L=\min\left(\min_i(x_i+y_i),X,Y,(z+X)/2,z+X-\max_i x_i\right),
+\qquad Q=\min\left(z,L,2L-\sum_i(L-y_i)_+\right).
+$$
+
+It tests the proposed minimum residual power $X+Y+z-3L-Q$ in two independent ways.
+
+1. **Construct jumps.** Use per-edge weights $p_i,q_i$ for common and opposite signs on each parallel edge. Target sums are $P=L-Q$ and $Q$. Fill the three single-mask weights $\ell_i$ from $(L-y_i)_+$ towards $\min(L,x_i)$ until their sum is $2L-Q$. Start with $p_i=(P-\ell_i)_+$ and $q_i=(\ell_i-P)_+$ and split the unused common budget equally among the axes, adding the same amount to both signs. Recompute the Walsh weights from the resulting pair rates, check the residual component by component and use parity profiles to restore the full spectrum.
+2. **Bound the local part.** A common sign on axis $i$ contributes equal weight to the three nonzero masks missing bit $i$. An opposite sign contributes equally to the four masks containing it. This follows by squaring the sum or difference of two Walsh signs at the endpoints. Arbitrary endpoint amplitudes give a nonnegative combination of these two patterns. Hence any nonnegative prices $c_m$ summing to at least three and four on the respective supports bound the local power above by $\sum_m c_m W_m$. The program searches prices in half units from zero through four. It requires a price vector attaining the constructed local power for every test. Each match certifies that case independently of how the prices were found.
+
+The checks cover 128 binary spectra, the 417 compatible equal-mean grid cases above and two further spectra in numeric mask order. For a single nonzero mask the entire power is residual, including for mask $111$ in binary.
+
+| Weights $W_1,\ldots,W_7$ | Upper bound attained by edge jumps | Residual |
+|---|---|---|
+| $(1,5,7,2,3,4,6)/3$ | $4(W_1+W_6)=20/3$ | $8/3$ |
+| $(2,2,2,2,2,2,1)$ | $(3X+5z)/2=23/2$ | $3/2$ |
+
 ## An independent-pair measurement
 
 For each pair $i,j$, prepare $(|i\rangle+|j\rangle)/\sqrt{2}$, apply dephasing for time $t$ and measure in the plus/minus basis of that pair. The expected sign is $f_{ij}$. Use [independent preparations](https://github.com/the-omega-institute/trureturing-books/issues/11037) and independent noise draws. Subtract the product of the twelve edge signs from the product of the sixteen non-edge signs. For equal non-edge means its expectation is
