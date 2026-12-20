@@ -45,3 +45,47 @@ On the uniform pure input the three-site flip $X\otimes X\otimes X$ measures the
 ## A nonlocal control
 
 Allow profiles $v_m(i)=m\cdot i\bmod 2$ with the binary inner product. Each profile has support on four vertices. Give masks $3,5,6$ weight $1/4$ each and mask $7$ weight $1/2$. Every edge rate equals one, and every non-edge rate equals $1/2$. Thus equality of the four means alone cannot certify edge locality. This example also fits the [seven-mask dephasing model](chair-transpose.md), which allows such profiles. The replay tests mathematical consequences of the chosen support assumption. It supplies no experimental evidence that a physical device obeys that assumption.
+
+## How much error hides this control?
+
+Assume [simultaneous closed intervals](https://github.com/the-omega-institute/trureturing-books/issues/11035) for the seven mean rates. Intersect the four non-edge intervals with one another and with $[0,\infty)$ to get $J$. An empty $J$ rules out the model. Given $T\in J$, choose the nearest point to $T$ in each edge interval $I_k$. These choices minimize the left side of the budget inequality. The remaining test is
+
+$$
+\min_{T\in J}\left(\sum_k \operatorname{dist}(T,I_k)-T\right)\le0 .
+$$
+
+The slope starts at $-4$ and increases by one at each of the six endpoints, counting ties. Project the fourth smallest endpoint onto $J$ to get a minimizer. The replay compares this rule with every breakpoint for 10,000 systems whose three edge intervals and common non-edge interval have endpoints in $\{-1,0,1,2\}$. It also checks disjoint non-edge intervals.
+
+Within maximum coordinate error $\epsilon$ of the control, $S\ge3-3\epsilon$ and $T\le1/2+\epsilon$. Locality needs $S\le4T$, hence $\epsilon\ge1/7$. At equality the three edge rates $6/7$ and non-edge rate $9/14$ give a local realization.
+
+## How much unrestricted noise is necessary?
+
+Fit the seven **class means**, with all four non-edge means equal to $T$. Add independent unrestricted real diagonal jumps to the edge jumps. To measure the [extra power](https://github.com/the-omega-institute/trureturing-books/issues/11036), give each unrestricted profile cost $4w\operatorname{Var}(v)$ over the uniform vertex distribution. Adding a constant to that profile leaves the cost and rates unchanged.
+
+For a group of jumps with mean rates $r_s$, let $P$ denote its total cost computed this way. With normalized Walsh coefficients $\hat v_m=\sum_i(-1)^{m\cdot i}v_i/8$, averaging the squared differences removes the cross terms. This gives
+
+$$
+W_m=4\sum_{\rm jumps} w\hat v_m^2,\quad
+r_s=\sum_{m\cdot s=1} W_m,\quad
+P=\sum_{m\ne0}W_m=\frac14\sum_{s=1}^7r_s.
+$$
+
+Every nonnegative set of $W_m$ for $m\ne0$ is realized by parity profiles with these weights. When the four non-edge means agree, inversion gives $4W_k=2a_k-S+2T$ for $k=1,2,4$. Thus
+
+$$
+P-\frac54(S-4T)=4(W_1+W_2+W_4)\ge0 .
+$$
+
+The edge part has $S-4T\le0$, and the remaining part still has equal non-edge means. Applying the inequality to that remainder bounds its cost below by $5E/4$ with $E=\max(0,S-4T)$ computed from the total means.
+
+This cost is attainable for Walsh-compatible data. When $E=0$, mask $7$ gives $S\ge2T$, the three single-bit masks give $a_k\ge S/2-T$, and their complementary two-bit masks give $2a_k\le S$. These are sufficient for the local interval above. When $E>0$, subtract the parity control scaled by $E$. Each remaining edge rate $a_k-E$ is at least the remaining common mean $T'=T-E/2$ by the single-bit inequalities. Their sum is $4T'$, and $T'\ge0$ follows from $6T-S\ge0$. The edge construction applies with zero slack. On the same rate grid, 417 profiles pass Walsh positivity and 22 require strictly positive extra power. The replay reconstructs all 417 and checks costs directly from the centered jump amplitudes.
+
+## An independent-pair measurement
+
+For each pair $i,j$, prepare $(|i\rangle+|j\rangle)/\sqrt{2}$, apply dephasing for time $t$ and measure in the plus/minus basis of that pair. The expected sign is $f_{ij}$. Use [independent preparations](https://github.com/the-omega-institute/trureturing-books/issues/11037) and independent noise draws. Subtract the product of the twelve edge signs from the product of the sixteen non-edge signs. For equal non-edge means its expectation is
+
+$$
+\exp(-16Tt)-\exp(-4St).
+$$
+
+This is nonpositive for edge noise. At $t=\log(3/2)/4$, the control gives $4/9-8/27=4/27$. Unit edges at the local boundary $T=3/4$ give $8/27-8/27=0$. The replay computes the two products from the 28 individual rates, using $\exp(-4t)=2/3$. These are exact expectations. A positive single observation cannot reject the model. Shared noise across shots or biased signs would require a separate calibration.
