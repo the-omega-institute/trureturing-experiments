@@ -888,3 +888,9 @@ Appendix O.2.6 of the book treats the open Tribonacci hopping chain of free ferm
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/tribonacci-gap-filling-area-law-certificate.py
 ~~~
+
+Section 38.59 of the book asks for a designated-value consequence relation on the four states of an axis that is not explosive and is compatible with the eight coordinate projections. If conjunction and disjunction are lattice operations, the two classical states form a Boolean subalgebra and disjunction is the De Morgan dual of conjunction, the algebra is unique and is Belnap's four-valued lattice, and exactly two such relations exist: one validates adjunction and has no theorems, the other validates excluded middle and fails adjunction. The [proof note](four-valued-consequence-on-one-cell.md) proves this, gives a sound and complete calculus for the first relation, counts the relations that appear when the lattice laws are dropped, and compares both with the two orthomodular lattices on the cell. The [replay](replay/four-valued-consequence-certificate.py) uses only the standard library and takes under a minute.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/four-valued-consequence-certificate.py
+~~~
