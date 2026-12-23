@@ -912,3 +912,9 @@ Section 39.20 asks how the chart transitions between cells with their own centre
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/chart-transition-holonomy-group-certificate.py
 ~~~
+
+Section 38.59.2.2 computes the first cohomology of the octahedral arc complex and of its punctured version with coefficients in $\mathbb F_2$, and the problem that closes the section asks for a compatible lift to torsion-free integral cohomology along subdivisions. With integer coefficients the two complexes have cohomology $(\mathbb Z,0,\mathbb Z)$ and $(\mathbb Z,\mathbb Z,0)$, without torsion. With every arc oriented from the pole on the first axis of its plane to the pole on the second, the cochain $e_0+e_6+e_{11}$ is an integer cocycle of the punctured complex, its class generates the first cohomology, and its reduction mod 2 is the code 2113 of the book. Along the tower of midpoint subdivisions the summation maps on cochains are onto, an explicit compatible family of cocycles lifts the generator to every level, and the inverse limit of the first cohomology groups is $\mathbb Z$. The [note](octahedral-arc-complex-integer-cohomology.md) gives the derivations for every level; the [exact replay](replay/octahedral-arc-complex-integer-cohomology-certificate.py) checks levels up to 5 with integer Smith normal forms, needs only the Python standard library and takes a few seconds. The identification of the limit with Čech cohomology is stated in the note from memory of standard results and was not checked against a source.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/octahedral-arc-complex-integer-cohomology-certificate.py
+~~~
