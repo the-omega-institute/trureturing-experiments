@@ -1,0 +1,12 @@
+# Outer slices x2 in [4,17/4] and [15/4,4] of Lemma 8 (README sections 4.4, 6.2 and 9), RESULT lines produced by an
+# earlier version of the programs.  Files of that version (full sha256):
+#   cert_outer2.py  853e99b94f089f1e9b072beb839ed3bf227cf5c6d1d76c4364c9510604af105c
+#   kfit.py         5abec007f509f0b9a5200e11c69491e1af22dc113b74756f80945b339ac0a44b
+#   lpcert.py       0043d2e92a2ac7ead503f2fa1561b9031b29821dd70ed0b0f5457c4966c0f656
+#   gmodel.pkl      bd08c9a93ecf014f7eacb23ea5bb3f091cdcc1306cc47da9d7e4206a8746cc4a  (src/gmodel.py produces the same bytes)
+# Differences from src/ (comments ignored): cert_outer2.py had one more mutation mode, off by default, and printed
+# no sha list; kfit.krawczyk_mv had no optional argument t0f, which cert_outer2.py never passes; lpcert.py had a
+# mutation switch, off by default, and one function check in place of rows + check_rows.
+# The slice [4,17/4] was rerun with src/ (recorded/new_runs.out): every field agrees except the time.
+RESULT outer2 x2 in [4,17/4] ok=True {'leaves': 73275, 'skipped': 1006, 'maxdepth': 25, 'kfail': 113130, 'why': {'LP': 38850, 'K:X1<1': 34425}} 829.8s
+RESULT outer2 x2 in [15/4,4] ok=True {'leaves': 311577, 'skipped': 3282, 'maxdepth': 27, 'kfail': 425105, 'why': {'K:X+Z1<2': 5345, 'K:X1<1': 192245, 'LP': 113975, 'K:X+Z3<2': 1, 'K:X2<1': 1, 'K:X+Z2<2': 4, 'K:Z2>1': 4, 'K:Z3>1': 2}} 2060.8s

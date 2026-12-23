@@ -3253,4 +3253,6 @@ python3 ch39-heldout-schur-threshold.py
 
 **附录 D.8.2：三条相同臂。** 十二射线标定下，$x\ge4$ 的臂在锥内没有拟合，$x\le4$ 时读数满足 $q>q_{\triangle}$，除非 $(x,z)=(1,1)$。程序复算证明引用的每一步，前三部分精确，第四部分用球算术。[三条相同臂](replay/native-symmetric-arm-certificate.py)，另需 SymPy 与 NumPy。
 
+**附录 D.8.2：两条相同的臂。** 同一标定下，四点径向锥图有两条臂相同时，可行配置都满足 $q\ge q_{\triangle}$，等号当且仅当某条臂是常数臂；三条臂任意时，可行配置的第二大同射线权小于 $15/4$，而有一个取 $3.41$ 的有理可行点。证明把区域切成六十片，每片由球算术的盒证书覆盖，模型与坐标卡恒等式用精确有理运算。`sh run.sh quick` 约数分钟，重算模型、恒等式、三个可行点、四片证书与两次必须失败的改坏对照，并核对记录结果的覆盖；`sh run.sh full OUT` 从空缓存重算全部证书片，按记录约需七至八小时，这一模式没有整体重跑过。三条臂互不相同的一般情形没有判定。[两条相同的臂](replay/native-two-equal-arms/README.md)，另需 python-flint、SymPy、NumPy 与 SciPy。
+
 **附录 A：原生 Haar 矩。** 添上两枚无理标签 $(1+i)/\sqrt2$ 与 $(1+j)/\sqrt2$ 后，$100$ 个地址落在 $24$ 条射线上，对称律满足六阶矩的全部 $84$ 个方程。公分母不超过给定上界的两枚有理标签都不满足，程序用精确有理秩逐对排除。[两枚标签与六阶矩](replay/two-label-sixth-moment-certificate.py)。
