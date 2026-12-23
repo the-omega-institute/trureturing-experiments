@@ -244,6 +244,7 @@ class Counter:
         for k in range(n):
             u = arb(width * k + width / 2, width / 2)
             v = self.real(u).lower()
+            assert v.is_finite(), 'non-finite enclosure'      # a NaN cell must not be skipped by the comparison
             lo = v if lo is None or v < lo else lo
         return lo
 
@@ -303,6 +304,7 @@ class LowerCount:
         for k in range(n):
             u = arb(width * k + width / 2, width / 2)
             v = self.real(u).upper()
+            assert v.is_finite(), 'non-finite enclosure'      # a NaN cell must not be skipped by the comparison
             hi = v if hi is None or v > hi else hi
         return hi
 

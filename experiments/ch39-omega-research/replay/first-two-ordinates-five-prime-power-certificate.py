@@ -307,6 +307,14 @@ def prime_powers(band):
         n += 1
 
 
+def bmax(a, b):
+    """an exact point that bounds both balls from above (the comparison of two overlapping balls is undecided,
+    so the larger upper endpoint is taken); a non-finite ball is an error"""
+    assert a.is_finite() and b.is_finite(), 'non-finite enclosure'
+    ua, ub = a.upper(), b.upper()
+    return ub if ub > ua else ua
+
+
 def D_real(u):
     return acb(arb(1) / 4, u / 2).digamma().real - arb.pi().log()
 
@@ -387,7 +395,7 @@ class Locator:
         xa, xb, v = arb(xa), arb(xb), arb(1)
         for a in self.af:
             s1, s2 = abs(xa * xa - a), abs(xb * xb - a)
-            v *= s1 if s1 > s2 else s2
+            v *= bmax(s1, s2)
         for c, M in self.ker:
             if c * xa > 1:
                 v *= (c * xa) ** (-M)
@@ -397,7 +405,7 @@ class Locator:
         xa, xb, v = arb(xa), arb(xb), arb(1)
         for a in self.af:
             s1, s2 = (xa * xa - TAU ** 2 - a) ** 2, (xb * xb - TAU ** 2 - a) ** 2
-            v *= ((s1 if s1 > s2 else s2) + 4 * xb * xb * TAU ** 2).sqrt()
+            v *= (bmax(s1, s2) + 4 * xb * xb * TAU ** 2).sqrt()
         for c, M in self.ker:
             v *= (c * TAU).exp() ** M
             if c * xa > 1:

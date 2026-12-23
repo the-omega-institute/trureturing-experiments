@@ -98,7 +98,7 @@ $$b=c_R\lVert\Gamma\rVert^2+\int_{-R}^R\Bigl(\frac{W}{4\pi u^4}-c_R\Bigr)\Gamma^
 
 $$\lvert I-I_N\rvert\le\frac{64}{15}\,M\,\frac{\rho^{2-2N}}{\rho^2-1}.$$
 
-程序取椭圆的短半轴为 $0.4$（按单位长段计），这时 $\rho=0.8+\sqrt{1.64}$，长半轴约为 $0.6403$。$M$ 取被积函数在包含椭圆的矩形上的上界：$e_n(z)/z^2$ 是某个 $f\in H^2_0$ 的傅里叶变换，在 $\lvert\operatorname{Im}z\rvert\le0.4$ 上 $\lvert e_n(z)/z^2\rvert\le\frac{e^{0.4\tau}}{2\pi}4\tau^2\sqrt{4\pi\tau}<1.81$；$\lvert W(z)/4\pi-c_Rz^4\rvert$ 在矩形上用复球封装取上界，矩形内 $\operatorname{Re}(\tfrac14\pm\tfrac{iz}2)\ge0.05$，离开 $\psi$ 的极点。
+程序取椭圆的短半轴为 $0.4$（按单位长段计），这时 $\rho=0.8+\sqrt{1.64}$，长半轴约为 $0.6403$。$M$ 取被积函数在包含椭圆的矩形上的上界：$e_n(z)/z^2$ 是某个 $f\in H^2_0$ 的傅里叶变换，在 $\lvert\operatorname{Im}z\rvert\le0.4$ 上 $\lvert e_n(z)/z^2\rvert\le\frac{e^{0.4\tau}}{2\pi}4\tau^2\sqrt{4\pi\tau}<1.81$；$\lvert W(z)/4\pi-c_Rz^4\rvert$ 在矩形上用复球封装取上界，矩形内 $\operatorname{Re}(\tfrac14\pm\tfrac{iz}2)\ge0.05$，离开 $\psi$ 的极点。封装的做法：第 $0$、$1$、$2$ 段把矩形切成 $16\times8$ 个盒，其余各段先取整个矩形为一个盒；盒上的封装若不是有限的（双伽马函数的球算术在宽盒上会这样，第 $3$ 到 $35$ 段的整盒都是），就把盒四等分再算，直到每一块都得到有限的封装，上界取各块上端点的最大值。程序里所有的上确界都这样取：只比较精确的上端点，遇到非有限的封装就细分或报错，不会把它当作零。
 
 **正定性与点值。** 用中点算术求近似的 $LDL^{\mathsf T}$ 分解，取浮点矩阵 $Z\approx D^{-1/2}L^{-1}$，再在球算术里算 $S=ZAZ^{\mathsf T}$，$A=T-(\delta_1+\lambda_0)I$，$\lambda_0=10^{-20}$，并检查 $\eta=\lVert S-I\rVert_\infty<1$。由惯性律 $A\succ0$，并且对任何向量 $k$，$k^{\mathsf T}A^{-1}k\le\lVert Zk\rVert^2/(1-\eta)$。取框中点 $x_m$，点值泛函的坐标是 $k_n=-e_n(x_m)/x_m^2$，导数泛函的坐标是 $d_n=\frac{d}{du}\bigl(-e_n/u^2\bigr)(x_m)$；截面之外的部分用同一个 $j_n$ 界与 $j_n'=(nj_{n-1}-(n+1)j_{n+1})/(2n+1)$ 控制，贡献记为 $\varepsilon_k$。于是每个扇区有
 
@@ -130,9 +130,9 @@ $a_k$ 是写在程序里的 $14$ 个精确有理数，两个框各一组。它�
 | :--- | :--- | :--- |
 | $\Omega(R)-c_2$ | $0.76532622\ldots>0$ | 同左 |
 | $c_R$ | $0.0600841\ldots$ | $0.0605319\ldots$ |
-| 每个矩阵元的求积误差 | $\le4.53\times10^{-29}$ | $\le4.58\times10^{-29}$ |
+| 每个矩阵元的求积误差 | $\le7.47\times10^{-29}$ | $\le5.36\times10^{-29}$ |
 | $\delta_1$，$\delta_2$ | $1.74\times10^{-44}$，$1.44\times10^{-96}$ | $1.76\times10^{-44}$，$1.45\times10^{-96}$ |
-| $\eta$（偶扇区，奇扇区） | $2.76\times10^{-12}$，$1.85\times10^{-14}$ | $2.80\times10^{-11}$，$2.12\times10^{-13}$ |
+| $\eta$（偶扇区，奇扇区） | $4.54\times10^{-12}$，$3.04\times10^{-14}$ | $3.27\times10^{-11}$，$2.48\times10^{-13}$ |
 | $\mu_0$，$\mu_1$ | $\le6.52\times10^{6}$，$\le2.31\times10^{6}$ | $\le1.07\times10^{10}$，$\le2.59\times10^{9}$ |
 | $\Phi_1$ | $\le4.77\times10^{6}$ | $\le2.06\times10^{5}$ |
 | $\mathcal Q(\psi_0)$ | 在 $[0.000899,\,0.000903]$ 内 | 在 $[2.90\times10^{-6},\,2.92\times10^{-6}]$ 内 |
@@ -163,7 +163,7 @@ python3 -B experiments/ch39-omega-research/replay/first-two-ordinates-log5-obstr
 
 第一行是第二个框，第二行是第一个框。
 
-需要 Python 与 python-flint 0.9.0，不读任何文件，每个框单核约三分钟（四核机器在其他任务占用下，第二个框实测 191 秒）。
+需要 Python 与 python-flint 0.9.0，不读任何文件，每个框单核约三分钟（四核机器在其他任务占用下，第二个框实测 138 秒，第一个框 157 秒）。
 
 ## 没有覆盖的范围
 

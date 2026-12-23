@@ -18,6 +18,11 @@ Structure (the proof is in first-two-ordinates-log5-obstruction.md, next to this
           rigorous upper bound for Q(psi0) on the whole real line, Phi1 = sup_box |(psi0^2)'|.
   Part C  w sqrt(mu0 mu1) Q(psi0)^+ < 1 - (w/2) Phi1.
 
+Suprema are taken as the largest exact upper endpoint of the enclosures.  A non-finite enclosure is never
+skipped: in the rectangle bounds of the quadrature error (Parts A and B) a box whose enclosure is not finite
+is split into four until every piece is finite, and everywhere else a non-finite ball stops the program.
+(With one box per segment arb's digamma returns a non-finite enclosure on the segments 3 <= s <= 35.)
+
 Usage:
   python3 experiments/ch39-omega-research/replay/first-two-ordinates-log5-obstruction-certificate.py
                   [--preset second|first] [--box L U] [--R 256] [--Mh 185] [--N 64] [--prec 600]
@@ -90,19 +95,53 @@ def gl_data(N):
     assert N >= 2
     fac = arb(64) / 15 * rho ** (2 - 2 * N) / (rho * rho - 1)
     return nodes, a_half, fac
+def up(x):
+    """exact upper endpoint of a ball; a non-finite enclosure is an error and never counts as zero"""
+    assert x.is_finite(), 'non-finite enclosure'
+    return x.upper()
+def sup2(a, b):
+    """the larger of two exact points (balls of radius zero, so the comparison is decided)"""
+    assert a.is_finite() and b.is_finite() and a.rad() == 0 and b.rad() == 0
+    return b if b > a else a
+BOXES = [0, 0]   # boxes evaluated, boxes split because their enclosure was not finite
+def box_sup(x0, x1, y0, y1, cR, cosh_b, depth=0):
+    """upper bound of |q(z)| (|Omega(z)| + c2 cosh_b)/4pi + |cR| |z|^4 on the box [x0, x1] x [y0, y1];
+    x0, x1, y0, y1 are floats, i.e. exact dyadic numbers.  On a wide box arb's digamma can return a non-finite
+    enclosure (it does for the one-box rectangles of the segments 3 <= s <= 35).  Such a box is split at its
+    float midpoints into four boxes, which share their edges and therefore cover it."""
+    BOXES[0] += 1
+    z = acb(arb(x0).union(arb(x1)), arb(y0).union(arb(y1)))
+    val = abs(q(z)) * (abs(Omega(z)) + c2 * cosh_b) / (4 * pi) + abs(cR) * abs(z) ** 4
+    if val.is_finite():
+        return val.upper()
+    BOXES[1] += 1
+    assert depth < 12, 'enclosure not finite after 12 subdivisions'
+    xmid = (x0 + x1) / 2; ymid = (y0 + y1) / 2
+    assert x0 < xmid < x1 and y0 < ymid < y1
+    best = arb(0)
+    for xa, xb in ((x0, xmid), (xmid, x1)):
+        for ya, yb in ((y0, ymid), (ymid, y1)):
+            best = sup2(best, box_sup(xa, xb, ya, yb, cR, cosh_b, depth + 1))
+    return best
 def rect_sup_Wtilde(s, a_half, cR):
-    """upper bound of |W(z)/4pi - cR z^4| on [s+1/2-a, s+1/2+a] x [-B_ELL, B_ELL] (box enclosures)"""
+    """upper bound of |W(z)/4pi - cR z^4| on [s+1/2-a, s+1/2+a] x [-B_ELL, B_ELL] (box enclosures).
+    The rectangle is enlarged by 1e-9 on each side before it is cut at float points, so the float boxes
+    cover it; the bound holds on the larger rectangle, where the functions are still analytic."""
     old = ctx.prec; ctx.prec = 128
     nx = 1 if s >= 3 else 16; ny = 1 if s >= 3 else 8
+    pad = 1e-9
+    xlo = float((arb(s) + arb(1) / 2 - a_half).lower()) - pad; xhi = float((arb(s) + arb(1) / 2 + a_half).upper()) + pad
+    yhi = float(B_ELL.upper()) + pad; ylo = -yhi
+    assert arb(xlo) < arb(s) + arb(1) / 2 - a_half and arb(xhi) > arb(s) + arb(1) / 2 + a_half and arb(yhi) > B_ELL
+    assert yhi < 0.45                                   # stays inside |Im z| < 1/2, away from the poles of Omega
+    xs = [xlo + (xhi - xlo) * i / nx for i in range(nx)] + [xhi]
+    ys = [ylo + (yhi - ylo) * i / ny for i in range(ny)] + [yhi]
+    assert all(a < b for a, b in zip(xs, xs[1:])) and all(a < b for a, b in zip(ys, ys[1:]))
     best = arb(0)
-    cosh_b = (B_ELL * arb(4).log()).cosh()
+    cosh_b = (yhi * arb(4).log()).cosh()                # |cos(z log n)| <= cosh(|Im z| log 4) for n <= 4
     for ix in range(nx):
         for iy in range(ny):
-            cx = arb(s) + arb(1) / 2 - a_half + (2 * ix + 1) * a_half / nx
-            cy = -B_ELL + (2 * iy + 1) * B_ELL / ny
-            z = acb(arb(cx.mid(), (a_half / nx).upper() * 1.0001), arb(cy.mid(), (B_ELL / ny).upper() * 1.0001))
-            val = abs(q(z)) * (abs(Omega(z)) + c2 * cosh_b) / (4 * pi) + abs(cR) * abs(z) ** 4
-            best = arb(max(best.upper(), val.upper()))
+            best = sup2(best, box_sup(xs[ix], xs[ix + 1], ys[iy], ys[iy + 1], cR, cosh_b))
     ctx.prec = old
     return best
 
@@ -161,7 +200,9 @@ for s0 in range(0, R, CH):
         quad_err += glfac * rect_sup_Wtilde(s, a_half, cR) * E2 * E2      # (1/2 jacobian)*(2 symmetry)
     if s0 % 64 == 0:
         log('  assembled segments up to', min(R, s0 + CH))
+assert quad_err.is_finite()
 log('A: quadrature error per entry <=', quad_err.str(5))
+log('A: rectangle boxes evaluated', BOXES[0], ' split because the enclosure was not finite', BOXES[1])
 
 # P term: e_n(i/2) = c_n i^n i_n(tau/2), i_n = modified spherical Bessel (positive series)
 def iseries(n, y):
@@ -196,9 +237,9 @@ def dfact(n):
     d = arb(1)
     for m in range(1, 2 * n + 2, 2): d *= m
     return d
-qabs_max = max([abs(q(arb(0))).upper(), abs(q(Rb)).upper(), (((U * U - L * L) / 2) ** 2).upper()])
+qabs_max = sup2(sup2(up(abs(q(arb(0)))), up(abs(q(Rb)))), up(((U * U - L * L) / 2) ** 2))
 Om0 = Omega(arb(0))
-Hmax = arb(qabs_max) * (arb(max((-Om0).upper(), OmR.upper())) + c2) / (4 * pi) + cR * Rb ** 4
+Hmax = qabs_max * (sup2(up(-Om0), up(OmR)) + c2) / (4 * pi) + cR * Rb ** 4
 eps_t = 2 * Hmax * tail_sum(lambda n: (2 * n + 1) * tau / pi * tau ** (2 * n) * Rb ** (2 * n - 3) / ((2 * n - 3) * dfact(n) ** 2), nmax)
 CA = Hmax * (2 * tau / pi) ** 4
 epsP = tail_sum(lambda n: (2 * n + 1) * tau / pi * (tau / 2) ** (2 * n) * tau.exp() / dfact(n) ** 2, nmax)
@@ -258,7 +299,7 @@ for sec in (0, 1):
         row = arb(0)
         for j in range(Mh):
             row += abs(S[i, j] - (1 if i == j else 0))
-        eta = arb(max(eta.upper(), row.upper()))
+        eta = sup2(eta, up(row))                       # a non-finite row is an error, not a zero
     log('A: sector', ['even', 'odd'][sec], '|Z A Z^T - I|_inf <=', eta.str(5))
     assert eta < 1, 'sector %d: B - (delta1+lam0) I not certified positive definite' % sec
     k = arb_mat([[kx[n]] for n in idxs[sec]]); d = arb_mat([[dx[n]] for n in idxs[sec]])
@@ -409,11 +450,12 @@ Ctail = OmR2 + arb('1.3') / R2 + c2
 tail = A6 ** 2 / (2 * pi) * (Ctail / (7 * arb(R2) ** 7) + 1 / (49 * arb(R2) ** 7))
 Ppsi = p * PSIGN * P0.at_i(arb(1) / 2) ** 2
 Qpsi = Ppsi + Qint + arb(0, (Qerr + tail).upper())
+assert Qerr.is_finite() and tail.is_finite() and Qint.is_finite()
 log('B: P(psi0)', Ppsi.str(10), ' integral', Qint.str(10), ' quad err', Qerr.str(3), ' tail', tail.str(3))
 log('B: Q(psi0) in', Qpsi.str(10))
 
 # ================================================================= Part C
-Qplus = arb(max(Qpsi.upper(), 0))
+Qplus = sup2(up(Qpsi), arb(0))
 lhs = w * sq_mu0 * sq_mu1 * Qplus
 rhs = 1 - w / 2 * Phi1
 log('C: w sqrt(mu0 mu1) Q(psi0)^+ <=', lhs.upper().str(6), '  1-(w/2)Phi1 >=', rhs.lower().str(12))
