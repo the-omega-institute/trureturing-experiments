@@ -876,3 +876,9 @@ Section 38.59 asks how the eight-element Boolean algebra of coordinate subspaces
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/f4-cell-orthocomplement-certificate.py
 ~~~
+
+The same section asks which complements on one cell do not come from an inclusion-reversing involution. A compatible family is a set of subspaces of $\mathbb F_4^3$ that contains the eight coordinate subspaces, with an inclusion-reversing involution that equals the coordinate complement on them and sends every member to a complementary subspace. These families are the cliques of a graph on 81 pairs of a point and a line. There are 155870 of them, in 1704 classes under the group of order 108 that preserves the coordinate subspaces. Each is an orthocomplemented lattice with a two-valued state. The 3079 maximal ones have between 16 and 34 elements, and the ten lattices of the involutions above are the only maximal ones that come from an involution. Of the 532 maximal orthomodular families, 522 are not restrictions of an involution, and for 72 of them even the set of subspaces lies in the domain of none of the 1288 involutions. The [classification note](f4-cell-compatible-complements.md) gives the derivations and two tables of representatives, and the [exact replay](replay/f4-cell-compatible-complements-certificate.py) needs only the Python standard library and takes about twenty seconds.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/f4-cell-compatible-complements-certificate.py
+~~~
