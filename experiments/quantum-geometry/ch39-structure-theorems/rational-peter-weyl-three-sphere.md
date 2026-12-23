@@ -1,0 +1,379 @@
+# The rational Peter–Weyl theorem on the three-sphere
+
+The unit quaternions form the three-sphere, and Fourier analysis on this group splits functions into blocks, one for each spin $0,\tfrac12,1,\tfrac32,\dots$ Over the complex numbers the block of spin $j$ is a full algebra of $(2j+1)\times(2j+1)$ matrices. This note asks what the blocks are when only rational numbers are allowed. For integer spin the block is again a full matrix algebra, now with rational entries. For half-integer spin it consists of $(j+\frac12)\times(j+\frac12)$ matrices whose entries are rational quaternions, and no change of basis turns them into rational matrices of size $2j+1$. The note proves the corresponding statement for every quaternion algebra over every field of characteristic 0. It then determines the fields over which the half-integer spins become ordinary matrices, the subgroups that already generate the full blocks, and the blocks seen by the two finite groups with 8 and 24 elements.
+
+Most of the ingredients are classical. Section 11 says which.
+
+## 1. The question
+
+[Section 39.7](https://github.com/the-omega-institute/trureturing-books/blob/a30b17083510b838393d29c577143d399642d50c/books/quantum-geometry/en/ch39-s37-spherical-fourier-transform-peter-weyl-synthesis.md) of *Geometric Intuition for Quantum Computing* builds a Fourier transform on the unit quaternions with rational coordinates. In the monomial basis the matrices of every spin have entries in $\mathbb Q(\mathrm i)$. For the group $2T$ of the 24 Hurwitz units the section lists seven irreducible representations of degrees $1,1,1,2,2,2,3$, with $3\cdot1^2+3\cdot2^2+3^2=24$, and it speaks of rational blocks of sizes $1\times1$, $2\times2$ and $3\times3$.
+
+This raises general questions. What is the block of spin $j$ for every $j$ when the coefficients are rational numbers? What becomes of the seven blocks of $2T$? Is the imaginary unit needed for half-integer spin, or can another number take its place? Which subgroups of the rational unit quaternions already generate the whole block, so that a transform restricted to them loses nothing? Theorems 1 to 3 answer the first and the third question, Theorem 4 the second, and Theorems 5 and 6 the last. Theorem 7 gives explicit models of all blocks.
+
+## 2. Definitions
+
+**Quaternion algebras.** $F$ is a field of characteristic 0 and $a,b\in F$ are nonzero. $B=(a,b)_F$ is the algebra with basis $e_0=1$, $e_1=i$, $e_2=j$, $e_3=k=ij$ and the rules $i^2=a$, $j^2=b$, $ji=-ij$. It is either a division algebra or isomorphic to $M_2(F)$, and in the second case $B$ is called *split*. The conjugate of $x=x_0+x_1i+x_2j+x_3k$ is $\bar x=x_0-x_1i-x_2j-x_3k$. The *reduced trace* is $\mathrm{trd}(x)=x+\bar x=2x_0$. The *reduced norm* is
+
+$$
+\mathrm{nrd}(x)=x\bar x=x_0^2-ax_1^2-bx_2^2+abx_3^2 .
+$$
+
+$B^1$ is the group of all $x\in B$ with $\mathrm{nrd}(x)=1$. For a field $K\supseteq F$ write $B_K=B\otimes_FK$. For a vector space $W$ over $F$ let $L_F(W)$ be the algebra of $F$-linear maps $W\to W$. For a right $B$-module $M$ let $L_B(M)$ be the algebra of $B$-linear maps $M\to M$. The algebra of *Hamilton quaternions* over a field $K$ is the case $a=b=-1$ over $K$. It is denoted $H_K$. The group $H_{\mathbb Q}^1$ is the set of rational points of the unit sphere $x_0^2+x_1^2+x_2^2+x_3^2=1$.
+
+**Representations.** $\Omega\supseteq F$ is an algebraically closed field and $V=\Omega^2$. Fix an isomorphism $B\otimes_F\Omega\cong\mathrm{End}(V)=M_2(\Omega)$. Any two choices differ by conjugation (Skolem–Noether). It turns $\mathrm{nrd}$ into the determinant and $\mathrm{trd}$ into the trace. Let $\rho_n$ be the action of $B$ on the symmetric power $\mathrm{Sym}^nV$, which has dimension $n+1$. On $B^1$ this is the representation of *spin* $j=n/2$. Integer spin means $n$ even. Its character is $\chi_n$. If $u$ has eigenvalues $t^{\pm1}$, then $\chi_n(u)=t^n+t^{n-2}+\dots+t^{-n}$. The *block* of $\rho_n$ over $F$ is
+
+$$
+A_n=\text{the set of all finite sums }\textstyle\sum c_m\rho_n(u_m),\quad c_m\in F,\ u_m\in B^1 .
+$$
+
+This is an algebra over $F$, the image of the group algebra $F[B^1]$. Up to isomorphism it does not depend on the choices.
+
+**Realisability.** Let $K\supseteq F$ be a field and take $\Omega\supseteq K$. The representation $\rho_n$ is *realisable over $K$* if some homomorphism $B^1\to GL_{n+1}(K)$ becomes equivalent to $\rho_n$ over $\Omega$. The same words are used for representations of finite groups. A field is *formally real* if $-1$ is not a sum of squares in it.
+
+**Finite groups.** $Q_8=\lbrace\pm1,\pm i,\pm j,\pm k\rbrace\subset H_{\mathbb Q}^1$. Put $c=(1+i+j+k)/2$. The group $2T$ consists of $Q_8$ and the 16 elements $(\pm1\pm i\pm j\pm k)/2$. The *Hurwitz order* $\mathcal H$ is the ring of all quaternions whose coordinates are all integers or all halves of odd integers, and $2T$ is its group of units. The number $\omega$ is a primitive cube root of 1, so $\mathbb Q(\omega)=\mathbb Q(\sqrt{-3})$. The group $2O$ is generated by $2T$ and $(1+i)/\sqrt2$ and has 48 elements. The group $2I$ is the group of 120 icosians. It contains $2T$, its coordinates lie in $\mathbb Q(\sqrt5)$, and $2I/\lbrace\pm1\rbrace\cong A_5$.
+
+**Arithmetic groups.** Let $F$ be a number field, $S$ a finite set of places of $F$ that contains all archimedean ones, and $R$ the ring of $S$-integers of $F$. An *$R$-order* in a finite-dimensional $F$-algebra is a subring that contains $R$, is finitely generated as an $R$-module and spans the algebra over $F$. For an $R$-order $\mathcal O$ in $B$ let $\mathcal O^1=\mathcal O\cap B^1$. For a finite set $S$ of primes, $\mathcal H[1/S]$ is the ring generated by $\mathcal H$ and the inverses of the primes in $S$.
+
+## 3. Results
+
+**Theorem 1 (blocks).** For every $n\ge0$ we have $\dim_FA_n=(n+1)^2$, and
+
+$$
+A_n\cong M_{n+1}(F)\ \text{ for } n \text{ even},\qquad A_n\cong M_{(n+1)/2}(B)\ \text{ for } n \text{ odd}.
+$$
+
+For every $N$ the map $F[B^1]\to\prod_{n\le N}A_n$ is surjective.
+
+For $F=\mathbb Q$ and $B=H_{\mathbb Q}$ the blocks are $\mathbb Q$, $H_{\mathbb Q}$, $M_3(\mathbb Q)$, $M_2(H_{\mathbb Q})$, $M_5(\mathbb Q)$, $M_3(H_{\mathbb Q})$ and so on.
+
+**Theorem 2 (fields of realisation).** Let $K\supseteq F$ be a field.
+
+- (a) For $n$ even, $\rho_n$ is realisable over $K$. For $n$ odd it is realisable over $K$ if and only if $B_K\cong M_2(K)$.
+- (b) For $B=H_{\mathbb Q}$ and $n$ odd the condition says that $-1$ is a sum of two squares in $K$. No formally real field satisfies it. For squarefree $d>0$ the field $\mathbb Q(\sqrt{-d})$ satisfies it if and only if $d\not\equiv7\pmod8$.
+- (c) For $B=H_{\mathbb Q}$ and $n$ odd there is no smallest field of realisation. The fields $\mathbb Q(\mathrm i)$ and $\mathbb Q(\sqrt{-2})$ both work, and their only common subfield $\mathbb Q$ does not. Section 12 extends this to every division algebra $B$.
+
+**Theorem 3 (rational Peter–Weyl).** Let $\mathcal P$ be the ring of all functions $B^1\to F$ given by polynomials over $F$ in the four coordinates. Let $C_n$ be the space of the functions $u\mapsto\lambda(\rho_n(u))$, where $\lambda$ runs over the $F$-linear forms on $A_n$. Then
+
+$$
+\mathcal P=\bigoplus_{n\ge0}C_n,\qquad \dim_FC_n=(n+1)^2,
+$$
+
+and $C_n$ is isomorphic to the dual space of $A_n$ as a representation of $B^1\times B^1$. Moreover $C_n$ is the space of restrictions to $B^1$ of the homogeneous polynomials $f$ of degree $n$ over $F$ with $\Delta f=0$, where
+
+$$
+\Delta=\partial_0^2-\tfrac1a\partial_1^2-\tfrac1b\partial_2^2+\tfrac1{ab}\partial_3^2 .
+$$
+
+**Theorem 4 (the groups with 8 and 24 elements).**
+
+- (a) $\mathbb Q[Q_8]\cong\mathbb Q^4\times H_{\mathbb Q}$.
+- (b) $\mathbb Q[2T]\cong\mathbb Q\times\mathbb Q(\omega)\times M_3(\mathbb Q)\times H_{\mathbb Q}\times M_2(\mathbb Q(\omega))$. An isomorphism is $g\mapsto(1,\ \omega^{\pi(g)},\ R(g),\ g,\ \omega^{\pi(g)}\sigma(g))$. Here $\pi:2T\to2T/Q_8\cong\mathbb Z/3$ with $\pi(c)=1$, $R(g)$ is the matrix of $x\mapsto gxg^{-1}$ on the span of $i,j,k$, and $\sigma:H_{\mathbb Q}\to M_2(\mathbb Q(\omega))$ is the ring map (3) below with $\alpha=\omega$, $\beta=\omega^2$.
+- (c) A field $K$ of characteristic 0 realises all seven irreducible representations of $2T$ if and only if it contains $\omega$. So $\mathbb Q(\sqrt{-3})$ is the smallest such field. A field realises all irreducible representations of $Q_8$ if and only if $-1$ is a sum of two squares in it. There is no smallest such field.
+- (d) The $\mathbb Q$-span of $\rho_n(2T)$ is
+
+| $n$ | span | dimension |
+| --- | --- | ---: |
+| 0 | $\mathbb Q$ | 1 |
+| 1 | $H_{\mathbb Q}$ | 4 |
+| 2 | $M_3(\mathbb Q)$ | 9 |
+| 3 | $M_2(\mathbb Q(\omega))$ | 8 |
+| 4 and 10 | $\mathbb Q(\omega)\times M_3(\mathbb Q)$ | 11 |
+| 6 | $\mathbb Q\times M_3(\mathbb Q)$ | 10 |
+| every odd $n\ge5$ | $H_{\mathbb Q}\times M_2(\mathbb Q(\omega))$ | 12 |
+| 8 and every even $n\ge12$ | $\mathbb Q\times\mathbb Q(\omega)\times M_3(\mathbb Q)$ | 12 |
+
+**Theorem 5 (which subgroups suffice).** Put $n_0(F)=6$ if $\sqrt5\in F$, $n_0(F)=4$ if $\sqrt5\notin F$ and $\sqrt2\in F$, and $n_0(F)=3$ if neither root is in $F$. For a subgroup $\Gamma$ of $B^1$ the following are equivalent.
+
+1. $\rho_n(\Gamma)$ spans $A_n$ over $F$ for every $n$.
+2. $\rho_n(\Gamma)$ spans $A_n$ over $F$ for one $n\ge n_0(F)$.
+3. $\Gamma$ is Zariski dense in $SL_2(\Omega)$. That is, a polynomial function that vanishes on $\Gamma$ vanishes on $SL_2(\Omega)$.
+4. $\Gamma$ is infinite, spans $B$ over $F$, and has no commutative subgroup of index 2.
+
+If they hold, $F[\Gamma]\to\prod_{n\le N}A_n$ is surjective for every $N$. For $B=H_{\mathbb Q}$ a single number decides: the conditions hold if and only if $\rho_3(\Gamma)$ spans a space of dimension 16. For $B=H_F$ the number $n_0(F)$ cannot be lowered, whatever $F$ is: the finite groups $2T$, $2O$ (if $\sqrt2\in F$) and $2I$ (if $\sqrt5\in F$) span $A_n$ for all $n\le2$, $n\le3$ and $n\le5$ respectively.
+
+**Theorem 6 ($S$-arithmetic groups).** Let $F$ be a number field, $R$ a ring of $S$-integers, $\mathcal O$ an $R$-order in $B$ and $\Gamma$ a subgroup of finite index in $\mathcal O^1$.
+
+- (a) If $\Gamma$ is infinite, it satisfies the conditions of Theorem 5. So for every $N$ the group algebra $F[\Gamma]$ maps onto the product of the blocks $A_n$, $n\le N$, of Theorem 1, and the image of $R[\Gamma]$ is an $R$-order in this product.
+- (b) For a finite set $S$ of primes, $\mathcal H[1/S]^1$ is infinite if and only if $S$ contains an odd prime. If $S\subseteq\lbrace2\rbrace$, the group is $2T$, and its spans are those of Theorem 4(d).
+
+**Theorem 7 (explicit models).** Write a pure quaternion as $x=x_1e_1+x_2e_2+x_3e_3$. Let $\mathsf P_\ell$ be the space of homogeneous polynomials of degree $\ell$ in $x_1,x_2,x_3$ over $F$, and
+
+$$
+\Delta_3=\sum_{m=1}^3e_m^{-2}\partial_m^2=\tfrac1a\partial_1^2+\tfrac1b\partial_2^2-\tfrac1{ab}\partial_3^2,\qquad D=\sum_{m=1}^3e_m^{-1}\partial_m .
+$$
+
+- (a) Let $W_\ell=\lbrace f\in\mathsf P_\ell:\Delta_3f=0\rbrace$ with the action $(uf)(x)=f(u^{-1}xu)$ of $B^1$. Then $\dim_FW_\ell=2\ell+1$, over $\Omega$ it becomes $\rho_{2\ell}$, and $A_{2\ell}\cong L_F(W_\ell)$.
+- (b) Let $M_\ell=\lbrace f\in\mathsf P_\ell\otimes_FB:Df=0\rbrace$ with the action $(uf)(x)=u\cdot f(u^{-1}xu)$. This is a free right $B$-module of rank $\ell+1$. Over $\Omega$ it becomes the sum of two copies of $\rho_{2\ell+1}$, and $A_{2\ell+1}\cong L_B(M_\ell)\cong M_{\ell+1}(B)$.
+
+For $B=H_{\mathbb Q}$ the elements of $W_\ell$ are the solid spherical harmonics with rational coefficients, and those of $M_\ell$ are homogeneous polynomial solutions of a Dirac equation with values in the rational quaternions. A state of half-integer spin $j=\ell+\frac12$ is thus described by $j+\frac12$ rational quaternions.
+
+## 4. Two lemmas
+
+**Lemma 1.** Let $g=\frac12\sum_{m=0}^3e_m\otimes e_m^{-1}\in B\otimes_FB$. As an operator on $V\otimes V$, $g$ is the swap $v\otimes w\mapsto w\otimes v$.
+
+*Proof.* For $m\ne l$ the product $e_me_l^{-1}$ is a multiple of one of $i,j,k$, so $\mathrm{trd}(e_me_l^{-1})=2\delta_{ml}$. Hence $\frac12e_m^{-1}$ is the basis dual to $(e_m)$ for the nondegenerate symmetric form $\mathrm{trd}(xy)$. For any basis $(b_m)$ of $B\otimes\Omega=M_2(\Omega)$ with dual basis $(b_m^\ast)$, the element $\sum b_m\otimes b_m^\ast$ is the same. Take the matrix units. Since $\mathrm{tr}(E_{pq}E_{rs})=\delta_{qr}\delta_{ps}$, the dual of $E_{pq}$ is $E_{qp}$, so $g=\sum_{p,q}E_{pq}\otimes E_{qp}$. This sends $v_r\otimes v_s$ to $v_s\otimes v_r$ for the standard basis $v_1,v_2$ of $V$. ∎
+
+Fix $n$ and let $C=B^{\otimes n}$, with $C=F$ for $n=0$. It acts on $V^{\otimes n}$, and $C\otimes_F\Omega=\mathrm{End}(V^{\otimes n})$. By Lemma 1 the operators that swap two neighbouring factors lie in $C$. So $C$ contains all permutations of the factors, and the symmetriser
+
+$$
+e=\frac1{n!}\sum_{\tau\in S_n}\tau\in C,\qquad e^2=e,\qquad eV^{\otimes n}=\mathrm{Sym}^nV .
+$$
+
+For $x\in B$ the operator $x^{\otimes n}$ commutes with $e$, and on $\mathrm{Sym}^nV$ we have $\rho_n(x)=ex^{\otimes n}=ex^{\otimes n}e\in eCe$. The algebra $eCe$ acts faithfully on $eV^{\otimes n}$, and
+
+$$
+eCe\otimes_F\Omega=e\mathrm{End}(V^{\otimes n})e=\mathrm{End}(\mathrm{Sym}^nV),\qquad \dim_FeCe=(n+1)^2 . \tag{1}
+$$
+
+**Lemma 2.** The $\Omega$-span of $\rho_n(B^1)$ is $\mathrm{End}(\mathrm{Sym}^nV)$.
+
+*Proof.* Let $\lambda$ be a linear form on $\mathrm{End}(\mathrm{Sym}^nV)$ that vanishes on $\rho_n(B^1)$. We show $\lambda=0$ in three steps.
+
+*Step 1: $\lambda(\rho_n(x^2))=0$ for all $x\in M_2(\Omega)$.* If $x\in B$ and $\nu=\mathrm{nrd}(x)\ne0$, then $x^2/\nu\in B^1$, and $\rho_n(x^2/\nu)=\nu^{-n}\rho_n(x^2)$. So the polynomial $\mathrm{nrd}(x)\lambda(\rho_n(x^2))$ in the four coordinates of $x$ vanishes on $F^4$. As $F$ is infinite, it is the zero polynomial. The first factor is not zero, so the second one is.
+
+*Step 2: $\lambda(\rho_n(y))=0$ for all $y\in M_2(\Omega)$.* If $\mathrm{tr}(y)^2-4\det y\ne0$, then $y$ is diagonalisable, hence a square, and Step 1 applies. So the product of this discriminant with $\lambda(\rho_n(y))$ is the zero polynomial, and again the second factor is zero.
+
+*Step 3: the span $\mathcal S$ of $\rho_n(M_2(\Omega))$ is everything.* It is closed under products. Let $X,Y$ be the standard basis of $V$ and use the basis $X^{n-k}Y^k$, $0\le k\le n$. The matrix $\mathrm{diag}(1,t)$ acts as $\mathrm{diag}(1,t,\dots,t^n)$. With $n+1$ different values of $t$, the Vandermonde determinant shows that $\mathcal S$ contains all diagonal matrix units $E_{kk}$. Let $J$ be the matrix with all four entries 1. It sends $X^{n-l}Y^l$ to $(X+Y)^n$, so $E_{kk}\rho_n(J)E_{ll}=\binom nkE_{kl}$, and $\binom nk\ne0$ in $\Omega$. So $\mathcal S$ contains all $E_{kl}$. ∎
+
+## 5. Proof of Theorem 1
+
+By the formula $\rho_n(u)=eu^{\otimes n}e$ we have $A_n\subseteq eCe$. By Lemma 2 and (1), $A_n$ spans $eCe\otimes_F\Omega$ over $\Omega$. So $A_n=eCe$, and $\dim_FA_n=(n+1)^2$. It remains to identify $eCe$. The map
+
+$$
+B\otimes_FB\to L_F(B),\qquad x\otimes y\mapsto(z\mapsto xz\bar y) \tag{2}
+$$
+
+is a homomorphism of $F$-algebras. The algebra $B\otimes_FB$ is simple, since it becomes $M_4(\Omega)$ over $\Omega$. Both sides have dimension 16, so (2) is an isomorphism.
+
+*Even $n=2\ell$.* By (2), $C\cong L_F(W)$ with $W=B^{\otimes\ell}$. So $eCe\cong L_F(eW)\cong M_r(F)$ with $r=\dim_FeW$. By (1), $r=n+1$.
+
+*Odd $n=2\ell+1$, $B$ a division algebra.* Now $C\cong L_F(W)\otimes_FB$. This algebra acts on the right $B$-space $W_B=W\otimes_FB$ of dimension $4^\ell$ and is thereby identified with $L_B(W_B)$. So $eCe\cong L_B(eW_B)\cong M_r(B)$, where $r$ is the dimension of $eW_B$ over $B$. By (1), $4r^2=(n+1)^2$, so $r=(n+1)/2$.
+
+*Odd $n=2\ell+1$, $B\cong M_2(F)$.* Then $C\cong L_F(W\otimes_FF^2)$. As in the even case $eCe\cong M_{n+1}(F)$, and this is isomorphic to $M_{(n+1)/2}(M_2(F))\cong M_{(n+1)/2}(B)$.
+
+*Joint surjectivity.* Each map $F[B^1]\to A_n$ is onto a simple ring, so its kernel is a maximal two-sided ideal. The dimensions $(n+1)^2$ are different, so these ideals are different, and any two of them together generate the whole ring. By the Chinese remainder theorem $F[B^1]\to\prod_{n\le N}A_n$ is surjective. ∎
+
+If $B$ is a division algebra and $n$ is odd, then $A_n\not\cong M_{n+1}(F)$ by the uniqueness part of Wedderburn's theorem. The simple module of $A_n$ is $B^{(n+1)/2}$, so the smallest representation of $B^1$ over $F$ that contains $\rho_n$ after extension to $\Omega$ has dimension $2(n+1)$.
+
+## 6. Proof of Theorem 2
+
+**(a)** We claim that $\rho_n$ is realisable over $K$ if and only if $A_n\otimes_FK\cong M_{n+1}(K)$.
+
+Let $\varphi:A_n\otimes_FK\to M_{n+1}(K)$ be an isomorphism and $\tau=\varphi\circ\rho_n$ on $B^1$. Over $\Omega$, the map $\varphi$ and the inclusion $A_n\subset\mathrm{End}(\mathrm{Sym}^nV)$ give two isomorphisms $A_n\otimes_F\Omega\to M_{n+1}(\Omega)$. They differ by a conjugation (Skolem–Noether), so $\tau$ is equivalent to $\rho_n$. Conversely let $\tau=P\rho_nP^{-1}$ have entries in $K$. Then $x\mapsto PxP^{-1}$ maps $A_n$ into $M_{n+1}(K)$ and extends to a homomorphism $A_n\otimes_FK\to M_{n+1}(K)$. The left side is simple, since it becomes a matrix algebra over $\Omega$. Both sides have dimension $(n+1)^2$, so this is an isomorphism.
+
+For $n$ even, $A_n\otimes_FK\cong M_{n+1}(K)$. For $n$ odd it is $M_{(n+1)/2}(B_K)$. If $B_K\cong M_2(K)$, this is $M_{n+1}(K)$. Otherwise $B_K$ is a division algebra, and by the uniqueness in Wedderburn's theorem it is not.
+
+**(b)** *$H_K\cong M_2(K)$ if and only if $-1$ is a sum of two squares in $K$.* If $-1=\alpha^2+\beta^2$, the matrices
+
+```math
+I=\begin{pmatrix}\alpha&\beta\\ \beta&-\alpha\end{pmatrix},\qquad J=\begin{pmatrix}0&1\\ -1&0\end{pmatrix} \tag{3}
+```
+
+satisfy $I^2=J^2=-1$ and $IJ=-JI$. So $i\mapsto I$, $j\mapsto J$ defines a ring map $H_K\to M_2(K)$. It is an isomorphism, since $H_K$ is simple of dimension 4. Conversely, if $H_K\cong M_2(K)$, then $H_K$ contains an element $x\ne0$ of norm 0, so $x_0^2+x_1^2+x_2^2+x_3^2=0$. We may assume $x_3\ne0$. Put $N=x_2^2+x_3^2$. If $N=0$, then $-1=(x_2/x_3)^2+0^2$. If $N\ne0$, then
+
+$$
+-1=\frac{(x_0^2+x_1^2)(x_2^2+x_3^2)}{N^2}=\Bigl(\frac{x_0x_2+x_1x_3}N\Bigr)^2+\Bigl(\frac{x_0x_3-x_1x_2}N\Bigr)^2 . \tag{4}
+$$
+
+In a formally real field $-1$ is not a sum of squares at all. Now let $K=\mathbb Q(s)$ with $s^2=-d$, where $d>0$ is squarefree. If $d\not\equiv7\pmod8$, then $d$ is not of the form $4^\alpha(8\beta+7)$, and by the theorem of Legendre and Gauss $d=x^2+y^2+z^2$ with integers. So $s^2+x^2+y^2+z^2=0$ in $K$, and by (4) $-1$ is a sum of two squares in $K$. Conversely let $-1=(p+qs)^2+(r+ts)^2$ with rational $p,q,r,t$. Comparing coefficients gives $pq+rt=0$ and $d(q^2+t^2)=1+p^2+r^2$, so $q^2+t^2\ne0$. Multiply by $q^2+t^2$ and use $(p^2+r^2)(q^2+t^2)=(pq+rt)^2+(pt-rq)^2$. The result is
+
+$$
+d(q^2+t^2)^2=q^2+t^2+(pt-rq)^2 .
+$$
+
+So $d$ is a sum of three rational squares, and $dm^2$ is a sum of three integer squares for some integer $m\ge1$. If $d\equiv7\pmod8$, then $dm^2$ has the form $4^\alpha(8\beta+7)$, and such a number is not a sum of three squares.
+
+**(c)** The fields $\mathbb Q(\mathrm i)$ and $\mathbb Q(\sqrt{-2})$ have $d=1$ and $d=2$. A smallest field would embed in both, so it would be $\mathbb Q$. But $\mathbb Q$ is formally real. ∎
+
+## 7. Proof of Theorem 3
+
+Let $P_n$ be the space of homogeneous polynomials of degree $n$ over $F$ in four variables, so that $\dim P_n=\binom{n+3}3$. Let $\mathrm{res}:P_n\to\mathcal P$ be the restriction to $B^1$.
+
+*The sum of the $C_n$ is direct.* Suppose $\sum_{n\le N}\lambda_n(\rho_n(u))=0$ for all $u\in B^1$. Then the linear form with components $\lambda_n$ vanishes on the image of $F[B^1]$ in $\prod_{n\le N}A_n$. By Theorem 1 this image is everything, so all $\lambda_n$ are 0. In particular $\lambda\mapsto\lambda\circ\rho_n$ is an isomorphism from the dual of $A_n$ to $C_n$. It respects left and right translations.
+
+*Counting.* The function $\lambda(\rho_n(x))=\lambda(ex^{\otimes n}e)$ is a homogeneous polynomial of degree $n$ in $x$, so $C_n\subseteq\mathrm{res} P_n$. Since $\mathrm{nrd}=1$ on $B^1$, multiplication by powers of $\mathrm{nrd}$ gives $\mathrm{res} P_{n-2k}\subseteq\mathrm{res} P_n$. So $\mathrm{res} P_n$ contains the direct sum of $C_n,C_{n-2},C_{n-4},\dots$, whose dimension is
+
+$$
+(n+1)^2+(n-1)^2+(n-3)^2+\dots=\tbinom{n+3}3=\dim P_n .
+$$
+
+The first equality holds for $n=0,1$, and $\binom{n+3}3-\binom{n+1}3=(n+1)^2$ gives the rest by induction. Therefore $\mathrm{res}$ is injective on $P_n$, and $\mathrm{res} P_n=C_n\oplus C_{n-2}\oplus\cdots$. Since $\mathcal P$ is the sum of the spaces $\mathrm{res} P_n$, it is the direct sum of the $C_n$.
+
+*Harmonic polynomials.* The operator $\Delta$ is the quadratic form dual to $\mathrm{nrd}$, evaluated on derivatives. So it commutes with every linear change of variables that preserves $\mathrm{nrd}$, in particular with $x\mapsto u^{-1}xv$ for $u,v\in B^1$. The map $\Delta:P_n\to P_{n-2}$ is surjective. To see this, use the pairing $\langle f,h\rangle=f(\partial)h$ on forms of the same degree. Different monomials are orthogonal, and $\langle x^\alpha,x^\alpha\rangle=\alpha!\ne0$. Under this pairing $\Delta$ is adjoint to multiplication by a nonzero quadratic polynomial, which is injective. So the kernel of $\Delta$ on $P_n$ has dimension $\binom{n+3}3-\binom{n+1}3=(n+1)^2$.
+
+Let $\widetilde C_n\subset P_n$ be the subspace with $\mathrm{res} \widetilde C_n=C_n$. The representation $C_n$ of $B^1\times B^1$ is irreducible, because $A_n$ is a simple ring and so has no two-sided ideals except 0 and itself. The map $\Delta$ sends $\widetilde C_n$ into $P_{n-2}\cong C_{n-2}\oplus C_{n-4}\oplus\cdots$ and commutes with $B^1\times B^1$. All summands on the right are irreducible of smaller dimension, so $\Delta\widetilde C_n=0$. By dimension $\widetilde C_n$ is the whole kernel. ∎
+
+## 8. Proof of Theorem 4
+
+Let $z=-1\in Q_8\subset2T$ and $e_\pm=(1\pm z)/2$. These are central idempotents with sum 1. The group $Q_8$ is normal in $2T$, and the quotient is generated by the class of $c$, with $c^3=-1$.
+
+**(a)** $\mathbb Q[Q_8]e_+\cong\mathbb Q[Q_8/\lbrace\pm1\rbrace]=\mathbb Q[\mathbb Z/2\times\mathbb Z/2]\cong\mathbb Q^4$, because all characters of this quotient have values $\pm1$. The inclusion $Q_8\subset H_{\mathbb Q}$ gives a ring map $\mathbb Q[Q_8]\to H_{\mathbb Q}$. It is onto and kills $e_+$. Since $\mathbb Q[Q_8]e_-$ has dimension 4, it is isomorphic to $H_{\mathbb Q}$.
+
+**(b)** *Odd part.* Consider the ring map $\Psi:\mathbb Q[2T]\to H_{\mathbb Q}\otimes\mathbb Q[\mathbb Z/3]$, $g\mapsto g\otimes\pi(g)$. It kills $e_+$. It is onto: $Q_8$ spans $H_{\mathbb Q}$, so the image of the coset $c^kQ_8$ spans $c^kH_{\mathbb Q}\otimes k=H_{\mathbb Q}\otimes k$. Both $\mathbb Q[2T]e_-$ and the target have dimension 12. As $\mathbb Q[\mathbb Z/3]\cong\mathbb Q\times\mathbb Q(\omega)$, we get $\mathbb Q[2T]e_-\cong H_{\mathbb Q}\times H_{\mathbb Q(\omega)}$. Since $\omega^2+(\omega^2)^2=\omega^2+\omega=-1$, the second factor is $M_2(\mathbb Q(\omega))$ by (3).
+
+*Even part.* $\mathbb Q[2T]e_+\cong\mathbb Q[A_4]$ with $A_4=2T/\lbrace\pm1\rbrace$. Let $V_4=Q_8/\lbrace\pm1\rbrace$ and $\varepsilon=\frac14\sum_{v\in V_4}v$, a central idempotent. Then $\mathbb Q[A_4]\varepsilon\cong\mathbb Q[\mathbb Z/3]\cong\mathbb Q\times\mathbb Q(\omega)$. The matrices $R(v)$, $v\in V_4$, are $1$, $\mathrm{diag}(1,-1,-1)$, $\mathrm{diag}(-1,1,-1)$ and $\mathrm{diag}(-1,-1,1)$. So $R(\varepsilon)=0$, and the span of $R(V_4)$ contains $\frac12(1+\mathrm{diag}(1,-1,-1))=E_{11}$ and likewise $E_{22}$ and $E_{33}$. The matrix $R(c)$ permutes $i\to j\to k\to i$, so the products $E_{pp}R(c)^k$ give all matrix units. Hence $R$ maps $\mathbb Q[A_4](1-\varepsilon)$, of dimension $12-3=9$, isomorphically onto $M_3(\mathbb Q)$.
+
+Collecting the factors gives the map in the theorem.
+
+**(c)** Over an algebraically closed field the five factors split into $1+2+1+1+2$ matrix algebras of sizes $1$; $1,1$; $3$; $2$; $2,2$. So $2T$ has seven irreducible representations. Write $1,w,w'$ for the linear characters $1,\omega^\pi,\omega^{2\pi}$, write $3$ for $R$, write $2$ for the inclusion $2T\subset H_{\mathbb Q}$, which is $\rho_1$ restricted to $2T$, and write $2w,2w'$ for its twists by $w$ and $w'$. The character $w$ is realisable over $K$ only if $\omega\in K$. If $\omega\in K$, then $1,w,w'$ are defined over $K$, $R$ is defined over $\mathbb Q$, and $\sigma$ realises $2$, hence also its twists. A field that contains $\omega$ contains exactly one copy of $\mathbb Q(\sqrt{-3})$. For $Q_8$ the linear characters are rational. The $\mathbb Q$-span of $Q_8$ is $H_{\mathbb Q}$, so the argument of Theorem 2(a) shows that the two-dimensional representation is realisable over $K$ if and only if $H_K\cong M_2(K)$. The rest is Theorem 2(b) and (c).
+
+**(d)** The span of $\rho_n(2T)$ is the image of $\mathbb Q[2T]$, that is, the product of those simple factors in (b) that do not act as zero. A factor acts nontrivially exactly when one of its irreducible representations occurs in $\rho_n$. So we have to decompose $\rho_n$ on $2T$.
+
+By the Clebsch–Gordan rule $\rho_1\otimes\rho_n=\rho_{n+1}\oplus\rho_{n-1}$. On $2T$ we have $\rho_0=1$, $\rho_1=2$ and $\rho_2=3$, so $2\otimes2=1+3$. Twisting gives $2\otimes2w=w+3$ and $2\otimes2w'=w'+3$, because $3$ is the only irreducible representation of degree 3 and so absorbs $w$ and $w'$. The representation $2$ is self-dual, so the multiplicity of $2w$ in $2\otimes3$ equals that of $3$ in $2\otimes2w$, which is 1. The same holds for $2$ and $2w'$. Counting dimensions, $2\otimes3=2+2w+2w'$. With $\rho_{n+1}=\rho_1\otimes\rho_n-\rho_{n-1}$ these rules give
+
+| $n$ | $\rho_n$ on $2T$ | $n$ | $\rho_n$ on $2T$ |
+| ---: | --- | ---: | --- |
+| 0 | $1$ | 6 | $1+2\cdot3$ |
+| 1 | $2$ | 7 | $2\cdot2+2w+2w'$ |
+| 2 | $3$ | 8 | $1+w+w'+2\cdot3$ |
+| 3 | $2w+2w'$ | 9 | $2+2\cdot2w+2\cdot2w'$ |
+| 4 | $w+w'+3$ | 10 | $w+w'+3\cdot3$ |
+| 5 | $2+2w+2w'$ | 11 | $2\cdot2+2\cdot2w+2\cdot2w'$ |
+
+where $m\cdot X$ means $m$ copies of $X$. This proves the list for $n\le11$. For all $n\ge0$,
+
+$$
+\rho_{n+12}=\rho_n+(\text{the part of the regular representation of }2T\text{ on which }-1\text{ acts as }(-1)^n). \tag{5}
+$$
+
+To prove (5) compare characters. Let $g\in2T$ have eigenvalues $\zeta^{\pm1}$. Then $\chi_{n+12}(g)-\chi_n(g)=\sum_{k=1}^6(\zeta^{n+2k}+\zeta^{-n-2k})$. If $g\ne\pm1$, its order is 3, 4 or 6, so $\zeta^2\ne1$ and $\zeta^{12}=1$, and the sum is 0. If $g=\pm1$, the sum is $12(\pm1)^n$. These are the values of the character of the second summand. Every irreducible representation of the right parity occurs in that summand, so all factors of this parity occur in $\rho_n$ for $n\ge12$. ∎
+
+## 9. Proof of Theorem 5
+
+The numbers 1 to 4 below are the four conditions of the theorem.
+
+**Condition 3 implies 1.** Let $\lambda$ be a linear form on $A_n$ that vanishes on $\rho_n(\Gamma)$. Extend it to $\mathrm{End}(\mathrm{Sym}^nV)$. Then $\lambda(\rho_n(x))$ is a polynomial function that vanishes on $\Gamma$, hence on $SL_2(\Omega)\supseteq B^1$. By Lemma 2, $\lambda=0$.
+
+**Condition 1 implies 2.** This is clear.
+
+**Condition 2 implies 3.** Let $G$ be the Zariski closure of $\Gamma$ in $SL_2(\Omega)$ and suppose $G\ne SL_2(\Omega)$. We first show that one of three cases holds.
+
+- (B) $G$ maps some line of $V$ to itself.
+- (N) $G$ permutes two different lines of $V$.
+- (E) $G$ is finite and its image in $PGL_2(\Omega)$ is isomorphic to $A_4$, $S_4$ or $A_5$.
+
+Suppose $\dim G>0$ and let $G^\circ$ be the identity component. Its Lie algebra is a proper subalgebra of $\mathfrak{sl}_2$, so it has dimension 1 or 2 and is solvable. By Lie's theorem it maps some line of $V$ to itself, and in characteristic 0 the connected group $G^\circ$ does the same. Since $G^\circ$ is normal in $G$, the set of lines mapped to themselves by $G^\circ$ is preserved by $G$. This set has at most two elements, since a group that maps three lines to themselves consists of scalars, the only scalars in $SL_2$ are $\pm1$, and $G^\circ$ is infinite. So (B) or (N) holds.
+
+Suppose $G$ is finite. By Klein's classification its image in $PGL_2(\Omega)$ is cyclic, dihedral, $A_4$, $S_4$ or $A_5$. If the image is cyclic, $G$ is commutative, hence diagonalisable, and (B) holds. If it is dihedral of order $2m$ with $m\ge2$, the preimage of the cyclic normal subgroup of order $m$ is commutative and not scalar. It has exactly two common eigenlines, and $G$ permutes them, so (N) holds.
+
+Now we show that $\rho_n$ restricted to $\Gamma$ is reducible for every $n\ge n_0(F)$. Then the $\Omega$-span of $\rho_n(\Gamma)$ is not $\mathrm{End}(\mathrm{Sym}^nV)$, so the $F$-span is not $A_n$, against condition 2.
+
+*Case (B), $n\ge1$.* If the line of $v$ is mapped to itself, so is the line of $v^n$ in $\mathrm{Sym}^nV$.
+
+*Case (N), $n\ge2$.* If the lines of $v$ and $w$ are permuted, the span of $v^n$ and $w^n$ is stable, and $2<n+1$.
+
+*Case (E).* Now $G=\Gamma$. Let $\bar\Gamma$ be the image in $PGL_2(\Omega)$ and $q\in\lbrace12,24,60\rbrace$ its order. Since $\rho_n(-1)=\pm1$, the span of $\rho_n(\Gamma)$ has dimension at most $q$. If $\rho_n$ is irreducible on $\Gamma$, this span is $\mathrm{End}(\mathrm{Sym}^nV)$ by Burnside's theorem, so $(n+1)^2\le q$. This gives $n\le2$ for $A_4$, $n\le3$ for $S_4$ and $n\le6$ for $A_5$. For $A_5$ the value $n=6$ is impossible as well. Indeed $\rho_6$ would be an irreducible representation of $A_5$ of degree 7. The group $A_5$ has five conjugacy classes, so the other three nontrivial degrees $a,b,c$ would satisfy $1+49+a^2+b^2+c^2=60$. But $A_5$ equals its commutator subgroup, so $a,b,c\ge2$ and $a^2+b^2+c^2\ge12$. Hence $\rho_n$ is reducible for $n\ge3$, $n\ge4$ and $n\ge6$ in the three cases.
+
+The elements of $\Gamma\subset B^1$ have reduced traces in $F$. If $\bar\Gamma\cong S_4$, take an element of order 4 in $\bar\Gamma$. It comes from an element of $\Gamma$ with eigenvalues $\zeta^{\pm1}$, where $\zeta^2$ has order 4. Its trace $\zeta+\zeta^{-1}=\pm\sqrt2$ lies in $F$. If $\bar\Gamma\cong A_5$, an element of order 5 gives in the same way a trace $\pm(\eta+\eta^{-1})$ with $\eta$ of order 5, that is $\pm(-1\pm\sqrt5)/2$, so $\sqrt5\in F$. So if neither root is in $F$, only $A_4$ can occur and $n\ge3$ suffices. If $\sqrt2\in F$ and $\sqrt5\notin F$, only $A_4$ and $S_4$ can occur and $n\ge4$ suffices. In general $n\ge6$ suffices.
+
+**Condition 3 implies 4.** A dense subgroup is infinite, and by condition 1 it spans $A_1=B$. If $\Gamma'$ is a commutative subgroup of index 2, its closure is commutative and has index at most 2 in $SL_2(\Omega)$. This group is connected, so it would be commutative, which is false.
+
+**Condition 4 implies 3.** Suppose $G\ne SL_2(\Omega)$. Case (E) contradicts that $\Gamma$ is infinite. In case (B), $\Gamma$ lies in a conjugate of the upper triangular matrices, a space of dimension 3, so $\Gamma$ does not span $B$. In case (N) the elements that map each of the two lines to itself form a commutative subgroup of index at most 2. Index 2 is excluded by condition 4. If the index is 1, $\Gamma$ is commutative and does not span $B$.
+
+**Joint surjectivity** follows from condition 1 as in Section 5. For $B=H_{\mathbb Q}$ we have $n_0(\mathbb Q)=3$ and $\dim A_3=16$. So a span of dimension 16 is condition 2 with $n=3$, and condition 1 implies it.
+
+**The bound cannot be lowered for $B=H_F$.** The group $2T$ lies in $H_F^1$ for every $F$, $2O$ does if $\sqrt2\in F$, and $2I$ does if $\sqrt5\in F$. All three are finite, so condition 4 fails for them. By Burnside's theorem it is enough to show that $\rho_n$ is irreducible on them in the stated ranges. For $2T$ and $n\le2$ this is in the table of Section 8.
+
+By Clebsch–Gordan $\mathrm{End}(\mathrm{Sym}^nV)\cong\rho_n\otimes\rho_n\cong\rho_0\oplus\rho_2\oplus\dots\oplus\rho_{2n}$. So $\rho_n$ is irreducible on a finite group if and only if none of $\rho_2,\rho_4,\dots,\rho_{2n}$ contains a nonzero invariant vector. By Theorem 7(a), $\rho_{2k}$ is the space of harmonic forms of degree $k$ in $x_1,x_2,x_3$. The table of Section 8 shows that on $2T$ there is no invariant for $k=1,2,5$, and that the space of invariants is a line for $k=3,4$. The invariant line is spanned by $x_1x_2x_3$ for $k=3$. For $k=4$ it is spanned by the harmonic form $h=x_1^4+x_2^4+x_3^4-\frac35(x_1^2+x_2^2+x_3^2)^2$.
+
+*$2O$.* It contains $2T$, so there is no invariant for $k=1,2$. The element $(1+i)/\sqrt2$ acts as the quarter turn $x_2\mapsto x_3$, $x_3\mapsto-x_2$, which changes the sign of $x_1x_2x_3$. So there is no invariant for $k=3$ either, and $\rho_n$ is irreducible for $n\le3$.
+
+*$2I$.* It contains $2T$, so only $k=3$ and $k=4$ have to be checked. The rotations of $2I$ form a group isomorphic to $A_5$, with matrices over $\mathbb Q(\sqrt5)\subset\mathbb R$. Suppose $x_1x_2x_3$ is invariant. Then $A_5$ permutes the three planes $x_m=0$. A homomorphism from the simple group $A_5$ to $S_3$ is trivial, so every plane is mapped to itself. This contradicts the irreducibility of $\rho_2$ on $2T$. Suppose $h$ is invariant. Then so is $x_1^4+x_2^4+x_3^4$. On the real unit sphere this form is at most 1, with equality exactly at the six points on the coordinate axes. So $A_5$ permutes the three axes, again trivially, and we get the same contradiction. Hence there is no invariant for $1\le k\le5$, and $\rho_n$ is irreducible for $n\le5$. ∎
+
+*Example.* An infinite subgroup $\Gamma$ of $H_{\mathbb Q}^1$ that contains $2T$ satisfies the conditions, since $\rho_2$ is irreducible on $2T$, which excludes (B) and (N), and (E) is excluded because $\Gamma$ is infinite. This applies to the group generated by $i$, $j$, $c$ and $(3+4i)/5$. The last element has infinite order, because its trace $6/5$ is not an algebraic integer, whereas an element of finite order has as trace a sum of two roots of unity.
+
+## 10. Proofs of Theorems 6 and 7
+
+**Theorem 6(a).** *$\mathcal O^1$ is a group.* The elements of $\mathcal O$ are integral over $R$, so their reduced traces lie in the integrally closed ring $R$. For $x\in\mathcal O^1$ the inverse $\bar x=\mathrm{trd}(x)-x$ therefore lies in $\mathcal O$.
+
+*Commensurability.* Let $h\in B^1$ and $\mathcal O'=h\mathcal Oh^{-1}$. Both are finitely generated $R$-modules that span $B$, so there is a nonzero $r\in R$ with $r\mathcal O\subseteq\mathcal O'$. The ring $\mathcal O/r\mathcal O$ is finite, because $R/rR$ is. So the elements $\gamma\in\mathcal O^1$ with $\gamma-1\in r\mathcal O$ form a subgroup of finite index in $\mathcal O^1$, and this subgroup lies in $\mathcal O'^1$. By symmetry $\mathcal O^1\cap\mathcal O'^1$ has finite index in both groups. The same then holds for $\Gamma$ and $h\Gamma h^{-1}$.
+
+*Density.* Let $\Gamma$ be infinite, $G$ its Zariski closure and $G^\circ$ the identity component, which has positive dimension. The closure of a subgroup of finite index in $\Gamma$ has finite index in $G$, so it has the same identity component $G^\circ$. Apply this to $\Gamma\cap h\Gamma h^{-1}$, which has finite index in $\Gamma$ and in $h\Gamma h^{-1}$. It gives $G^\circ=hG^\circ h^{-1}$ for every $h\in B^1$. The normaliser of $G^\circ$ is Zariski closed and contains $B^1$. The group $B^1$ is dense in $SL_2(\Omega)$, because it satisfies condition 1 of Theorem 5 by definition. So $G^\circ$ is normal in $SL_2(\Omega)$. Its Lie algebra is a nonzero ideal of the simple Lie algebra $\mathfrak{sl}_2$, hence all of it, and $G^\circ=SL_2(\Omega)$. This is condition 3 of Theorem 5.
+
+*The order.* The element $\rho_n(\gamma)=e\gamma^{\otimes n}$, $\gamma\in\Gamma$, lies in $e$ times the image of $\mathcal O^{\otimes n}$ in $C$. This is a finitely generated $R$-module. So the image of $R[\Gamma]$ in the product of the blocks is contained in a finitely generated module over the noetherian ring $R$, and is finitely generated. It is a subring that contains $R$, and by the first part it spans the product over $F$.
+
+**Theorem 6(b).** *An odd prime $p\in S$.* By Lagrange's theorem $p=a^2+b^2+c^2+d^2$ with integers, and we may take $a\ne0$. Let $y=a+bi+cj+dk$ and $u=y^2/p\in\mathcal H[1/S]$. Then $\mathrm{nrd}(u)=1$ and $\mathrm{trd}(u)=(\mathrm{trd}(y)^2-2\mathrm{nrd}(y))/p=4a^2/p-2$. Since $0<a^2\le p<p^2$, $p$ does not divide $a$, so this trace is not an integer. An element of finite order has as trace a sum of two roots of unity, which is an algebraic integer, and a rational algebraic integer is an integer. So $u$ has infinite order.
+
+*$S\subseteq\lbrace2\rbrace$.* Let $\varpi=1+i$, of norm 2. Conjugation by $\varpi$ sends $i\mapsto i$, $j\mapsto k$, $k\mapsto-j$ and $c\mapsto(1+i-j+k)/2$, so it is an automorphism of $\mathcal H$. Hence $\varpi\mathcal H=\mathcal H\varpi$ is a two-sided ideal. Its index is $\mathrm{nrd}(\varpi)^2=4$, and it contains $2=\varpi\bar\varpi$. The ring $\mathcal H/\varpi\mathcal H$ has four elements and characteristic 2, and $-c$ is a root of $x^2+x+1$ in it, because $c^2-c+1=0$. So it is the field with four elements. Let $y\in\mathcal H$ have even norm $y\bar y$. Then $y$ or $\bar y$ lies in the ideal, and since $\bar\varpi=-i\varpi$, the ideal is stable under conjugation. So $y\in\varpi\mathcal H$.
+
+Now let $x\in\mathcal H[1/2]$ with $\mathrm{nrd}(x)=1$. Write $x=2^{-m}y$ with $y\in\mathcal H$ and $\mathrm{nrd}(y)=4^m$. Dividing $2m$ times by $\varpi$ gives $y=\varpi^{2m}v$ with $v\in\mathcal H$ and $\mathrm{nrd}(v)=1$, so $v\in2T$. As $\varpi^2=2i$, we get $x=i^mv\in2T$. ∎
+
+**Theorem 7.** *Equivariance.* Let $u\in B^1$. By Lemma 1, $g$ commutes with $u\otimes u$. Since $e_0\otimes e_0^{-1}=1\otimes1$, we have $2g-1\otimes1=\sum_{m=1}^3e_m\otimes e_m^{-1}$. Write $u^{-1}e_mu=\sum_pR_{pm}e_p$ with $p$ from 1 to 3. Hence $\sum_{m=1}^3u^{-1}e_mu\otimes u^{-1}e_m^{-1}u=\sum_{p=1}^3e_p\otimes e_p^{-1}$. Comparing the coefficients of $e_p$ gives $\sum_mR_{pm}e_m^{-1}=ue_p^{-1}u^{-1}$. The coordinate number $p$ of $u^{-1}xu$ is $\sum_mR_{pm}x_m$. So by the chain rule
+
+$$
+D(uf)(x)=\sum_{m,p}e_m^{-1}uR_{pm}(\partial_pf)(u^{-1}xu)=u\sum_pe_p^{-1}(\partial_pf)(u^{-1}xu)=u\cdot(Df)(x) .
+$$
+
+The elements $e_1^{-1},e_2^{-1},e_3^{-1}$ anticommute, so $D^2=\Delta_3$, and $\Delta_3$ is equivariant as well. The operator $D$ commutes with right multiplication by $B$.
+
+*Dimensions.* As in Section 7, $\Delta_3:\mathsf P_\ell\to\mathsf P_{\ell-2}$ is surjective, so $\dim W_\ell=\binom{\ell+2}2-\binom\ell2=2\ell+1$. The composite $D\circ D=\Delta_3$ from $\mathsf P_{\ell+1}\otimes B$ to $\mathsf P_{\ell-1}\otimes B$ is surjective, so $D$ is surjective from $\mathsf P_\ell\otimes B$ to $\mathsf P_{\ell-1}\otimes B$. Hence $\dim_FM_\ell=4\bigl(\binom{\ell+2}2-\binom{\ell+1}2\bigr)=4(\ell+1)$. A right $B$-module of this dimension is free of rank $\ell+1$. This is clear if $B$ is a division algebra. If $B\cong M_2(F)$, the module is a sum of $2(\ell+1)$ copies of the simple module, and $B$ itself is a sum of two.
+
+*Characters.* The actions on $W_\ell$ and $M_\ell$ are given by polynomials, so over $\Omega$ they extend to $SL_2(\Omega)$. Let $u$ have eigenvalues $t^{\pm1}$. Conjugation by $u$ on pure quaternions has eigenvalues $t^2,1,t^{-2}$, so the characters of the spaces $\mathsf P_\ell$ have the generating function $\bigl((1-t^2s)(1-s)(1-t^{-2}s)\bigr)^{-1}$. Left multiplication by $u$ on $B$ has trace $2(t+t^{-1})$. With the two surjections this gives
+
+$$
+\sum_\ell\mathrm{ch}(W_\ell)s^\ell=\frac{1+s}{(1-t^2s)(1-t^{-2}s)},\qquad \sum_\ell\mathrm{ch}(M_\ell)s^\ell=\frac{2(t+t^{-1})}{(1-t^2s)(1-t^{-2}s)} .
+$$
+
+The coefficients of $s^\ell$ are $\sum_{k=-\ell}^\ell t^{2k}=\chi_{2\ell}(u)$ and $2(t+t^{-1})\sum_{k=0}^\ell t^{2\ell-4k}=2\chi_{2\ell+1}(u)$. A polynomial representation of $SL_2(\Omega)$ in characteristic 0 is determined by its character on diagonal matrices. So $W_\ell$ becomes $\rho_{2\ell}$ and $M_\ell$ becomes $\rho_{2\ell+1}\oplus\rho_{2\ell+1}$ over $\Omega$.
+
+*Blocks.* So the image of $F[B^1]$ in $L_F(W_\ell)$ is isomorphic to $A_{2\ell}$, and its image in $L_B(M_\ell)\cong M_{\ell+1}(B)$ is isomorphic to $A_{2\ell+1}$. By Theorem 1 the dimensions of these images are $(2\ell+1)^2$ and $(2\ell+2)^2=4(\ell+1)^2$. The target algebras have the same dimensions, so both maps are onto. ∎
+
+The last step uses only $\dim_FA_n\ge(n+1)^2$, which follows from Lemma 2. So Theorem 7 gives a second proof of the block structure in Theorem 1, without the tensor powers $B^{\otimes n}$.
+
+## 11. Literature and what is new
+
+- The decomposition of functions on a compact group into matrix coefficients is due to F. Peter and H. Weyl, *Die Vollständigkeit der primitiven Darstellungen einer geschlossenen kontinuierlichen Gruppe*, Math. Ann. 97 (1927), 737–755, [doi:10.1007/BF01447892](https://doi.org/10.1007/BF01447892). Theorem 3 is the algebraic form of it for polynomial functions, over the base field $F$.
+- Theorem 1 is the case of the group $B^1$ in the theory of J. Tits, *Représentations linéaires irréductibles d'un groupe réductif sur un corps quelconque*, J. reine angew. Math. 247 (1971), 196–220, [doi:10.1515/crll.1971.247.196](https://doi.org/10.1515/crll.1971.247.196). The block $A_n$ is the Tits algebra of highest weight $n$, and its class in the Brauer group of $F$ is $n$ times the class of $B$. A textbook account is M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, *The Book of Involutions*, AMS Colloquium Publications 44, 1998, [doi:10.1090/coll/044](https://doi.org/10.1090/coll/044), section 27.A and Theorem 27.7. The element $g$ of Lemma 1 is the Goldman element of Definition 3.5 and Proposition 3.6 there, and section 10.A uses it in a similar way to construct exterior powers of an algebra.
+- Theorem 2 for quaternion algebras is textbook material: J. Voight, *Quaternion Algebras*, Graduate Texts in Mathematics 288, Springer, 2021, open access, [doi:10.1007/978-3-030-56694-4](https://doi.org/10.1007/978-3-030-56694-4), Main Theorem 5.4.4. The same book contains Lagrange's four-square theorem (Theorem 11.4.3), the three-square theorem of Legendre and Gauss (Theorem 14.3.8) and the finite subgroups (section 11.5 and Propositions 32.4.1 and 32.7.1). Proposition 32.7.1 already contains the two square roots of Theorem 5, for number fields $F$: the group $B^1/\lbrace\pm1\rbrace$ contains $A_4$ if and only if $B\cong H_F$, it contains $S_4$ if and only if also $\sqrt2\in F$, and it contains $A_5$ if and only if $B\cong H_F$ and $\sqrt5\in F$. The numbers refer to the author's online edition 1.0.7u. The connection between three-square sums and the least number of squares that add up to $-1$ in a quadratic field is the subject of C. Small, *Sums of three squares and levels of quadratic number fields*, Amer. Math. Monthly 93 (1986), 276–279, [doi:10.1080/00029890.1986.11971803](https://doi.org/10.1080/00029890.1986.11971803).
+- The decompositions in Theorem 4(a) and (b) are standard examples of rational group algebras.
+- The numbers 2, 3, 5 in Theorem 5 are known from the study of symmetric powers of automorphic forms and Galois representations. L. Lomelí and J. Navarro, *Cuspidality criterion for symmetric powers of automorphic representations of GL(2) over function fields*, [arXiv:2310.02458](https://arxiv.org/abs/2310.02458), Theorem 4.9, consider an irreducible two-dimensional $\ell$-adic Galois representation over a function field. They prove that the sixth symmetric power is reducible if and only if some symmetric power of order at least 2 is reducible, if and only if the projective image is finite, and that the last irreducible symmetric power is then the first, second, third or fifth for dihedral, tetrahedral, octahedral and icosahedral image. They build on H. H. Kim and F. Shahidi, *Cuspidality of symmetric powers with applications*, Duke Math. J. 112 (2002), 177–197, [doi:10.1215/S0012-9074-02-11215-0](https://doi.org/10.1215/S0012-9074-02-11215-0), and D. Ramakrishnan, *Remarks on the symmetric powers of cusp forms on GL(2)*, Contemp. Math. 488 (2009), 237–256, [doi:10.1090/conm/488/09570](https://doi.org/10.1090/conm/488/09570), [arXiv:0710.0676](https://arxiv.org/abs/0710.0676).
+- The density in Theorem 6(a) belongs to the circle of A. Borel, *Density properties for certain subgroups of semi-simple groups without compact components*, Ann. of Math. 72 (1960), 179–188, [doi:10.2307/1970150](https://doi.org/10.2307/1970150). The proof above treats the present case directly. By Proposition 32.3.7 in Voight's book the group $\mathcal O^1$ is infinite if and only if $B$ is split at some place in $S$.
+- Theorem 7 is the classical theory of spherical harmonics and of spherical monogenics, that is, homogeneous polynomial solutions of the Dirac equation, written over $F$. For the real and complex theory see R. Lávička, V. Souček and P. Van Lancker, *Orthogonal basis for spherical monogenics by step two branching*, Ann. Global Anal. Geom. 41 (2012), 161–186, [doi:10.1007/s10455-011-9276-y](https://doi.org/10.1007/s10455-011-9276-y), [arXiv:1010.1620](https://arxiv.org/abs/1010.1620).
+
+What this note adds is mainly the assembly: one elementary proof for all fields of characteristic 0 and all quaternion algebras, split or not, the application to the transform of section 39.7, the list of spans for $2T$ at every spin, and the form of Theorem 5, in which the test is a dimension over $F$ and the threshold is read off from whether $\sqrt2$ and $\sqrt5$ lie in $F$. A limited search found no source that states Theorem 5 in this form, but it follows quickly from Klein's classification. No claim of priority is made. The theorems are written proofs. They have not been checked by a proof assistant.
+
+The proofs use the following standard facts without proof: the theorems of Wedderburn, Skolem–Noether and Burnside, the Chinese remainder theorem for two-sided ideals, the Clebsch–Gordan rule, the complete reducibility of polynomial representations of $SL_2$ in characteristic 0 and their determination by characters, Lie's theorem and the correspondence between connected algebraic groups and Lie algebras in characteristic 0 (J. E. Humphreys, *Linear Algebraic Groups*, Graduate Texts in Mathematics 21, Springer, 1975, [doi:10.1007/978-1-4684-9443-3](https://doi.org/10.1007/978-1-4684-9443-3)), Klein's list of finite subgroups of $PGL_2$, and the theorems on sums of three and four squares.
+
+## 12. Consequences and scope
+
+**For section 39.7.** For integer spin the transform has rational matrix blocks in a suitable basis, for example a basis of rational solid harmonics. For half-integer spin the natural rational value of the transform is a matrix of rational quaternions. The section writes these spins with entries in $\mathbb Q(\mathrm i)$. By Theorem 2 some extension of this kind is unavoidable, and no real field will do. But the imaginary unit has no special role, since $\sqrt{-2}$ or $\sqrt{-3}$ serve as well. For $2T$ the words "rational blocks" have the following exact meaning by Theorem 4(b). Over $\mathbb Q$ there are five blocks, not seven. The trivial block and the $3\times3$ block have rational matrix entries, and spin $\frac12$ gives $H_{\mathbb Q}$. The other two blocks are $\mathbb Q(\sqrt{-3})$ and $M_2(\mathbb Q(\sqrt{-3}))$. All seven irreducible representations together can be written as unitary matrices over $\mathbb Q(\mathrm i,\sqrt3)$: take the usual $2\times2$ matrices over $\mathbb Q(\mathrm i)$ for spin $\frac12$, their multiples by the characters $\omega^{\pi}$ and $\omega^{2\pi}$, and the rotations $R(g)$. If the matrices need not be unitary, $\mathbb Q(\sqrt{-3})$ is enough. The matrix $I$ in (3) with $\alpha=\omega$, $\beta=\omega^2$ is not unitary. Spin $\frac32$ is the first spin at which $2T$ no longer generates the full block: it reaches 8 of 16 dimensions.
+
+**Signature.** Let $F\subset\mathbb R$. The symmetric form $(x,y)\mapsto\mathrm{Tr}(xy)$ on $A_n$, with the trace taken on $\mathrm{Sym}^nV$, has rank $(n+1)^2$. Its signature (positive minus negative squares) is $(-1)^n(n+1)$ if $B\otimes_F\mathbb R$ is a division algebra, and $n+1$ otherwise. To see this, use $A_n\otimes_F\mathbb R\cong M_{n+1}(\mathbb R)$ or $M_{(n+1)/2}(H_{\mathbb R})$. Pairs of positions off the diagonal contribute 0. Each diagonal entry $\mathbb R$ contributes 1. Each diagonal entry $H_{\mathbb R}$ contributes $1-3=-2$.
+
+**Other algebras.** If $B\not\cong H_F$, condition 2 of Theorem 5 may be weakened to one $n\ge2$. For then case (E) cannot occur. Each of $A_4$, $S_4$, $A_5$ contains a Klein four-group. Let $x,y\in\Gamma$ map to two generators of it. Their squares are $\pm1$, and an element of norm 1 with square 1 is $\pm1$, so $x^2=y^2=-1$. They commute up to sign. If $xy=yx$, then $x$ and $y$ have the same eigenlines, so $y=\pm x$, against the choice. So $xy=-yx$, and $x,y$ generate a copy of $H_F$ in $B$.
+
+**Smallest fields.** Theorem 2(c) holds for every division algebra $B$: if $n$ is odd, no extension of $F$ over which $\rho_n$ is realisable embeds over $F$ into all the others. To see this, compare two fields that split $B$. The first is $F(\sqrt a)$, because $(i-\sqrt a)(i+\sqrt a)=0$ in $B\otimes_FF(\sqrt a)$. The second is $K=F(x,y)$, where $x$ is a variable and $y^2=f$ with $f=(1-ax^2)/b$. In $B_K$ we have $(xi+yj)^2=ax^2+by^2=1$, so $xi+yj-1$ is a zero divisor. The polynomial $1-ax^2$ has degree 2 and no repeated root, so no constant multiple of $f$ is a square in $F(x)$. Now let $L$ be a field over $F$ that embeds into both. Then $L=F$ or $L=F(\sqrt d)$ with $d\in F$ not a square. In the second case $K=F(x)(\sqrt d)$, so $f/d$ is a square in $F(x)$, which is false. So $L=F$, and $F$ does not split $B$. For example, let $F=\mathbb R$ and $B=H_{\mathbb R}$. Then $\mathbb C$ is the only algebraic extension of $\mathbb R$ that works, up to isomorphism. The field $\mathbb R(x,\sqrt{-1-x^2})$ works as well and does not contain $\sqrt{-1}$.
+
+**Characteristic $p$.** Lemmas 1 and 2 and Theorem 1 hold with the same proofs for blocks with $n<p$ over an infinite field of odd characteristic $p$. The proofs use only that 2, $n!$ and $\binom nk$ are invertible and that $F$ is infinite. For $n=p$ the statement fails, because the span of $X^p$ and $Y^p$ is a proper stable subspace of $\mathrm{Sym}^pV$.
+
+**Not determined.** The order in Theorem 6(a) is not identified further. The proof shows neither whether it is maximal nor what its index in a maximal order is.
+
+## 13. Finite checks
+
+The program [rational-peter-weyl-three-sphere.py](rational-peter-weyl-three-sphere.py) uses only the Python standard library and reads no files. Run it from the repository root:
+
+```sh
+python3 experiments/quantum-geometry/ch39-structure-theorems/rational-peter-weyl-three-sphere.py
+```
+
+It prints one line per check and ends with `111 checks, 0 failures`. The exit status is 1 if a check fails. With Python 3.13 it needs about 5 seconds of processor time. The number at the start of a line is the number of the theorem. All arithmetic is exact. Only the ranks over $\mathbb Q(\sqrt2)$, in one line for Theorem 6, are computed modulo the prime $2^{61}-1$. A rank modulo a prime is a lower bound for the true rank, and here it equals the upper bound $(n+1)^2$ from Theorem 1.
+
+| Statement | Range checked |
+| --- | --- |
+| Lemma 1, symmetriser, dimension of $eCe$ | $(-1,-1)$, $(-1,-3)$, $(2,3)$, $(1,1)$ over $\mathbb Q$; $n\le3$, and $n=4$ for the symmetriser over $H_{\mathbb Q}$ |
+| Theorem 1, dimension of the span of $\rho_n(B^1)$ | the same four and $(1,-1)$, $(-2,-5)$, $(5,7)$, $(3,-1)$; $n\le5$, and jointly for $n\le4$ |
+| signature of the trace form | four algebras, $n\le4$; $H_{\mathbb Q}$ also $n=5$ |
+| Theorem 2(b) | all 243 squarefree $d<400$; explicit $\alpha,\beta$ for the 201 values with $d\not\equiv7\pmod8$ |
+| Theorem 2, matrices over $\mathbb Q(\sqrt{-d})$ | $d=1,2,3,5,6,11$; $n\le5$ |
+| Theorem 3 | injectivity of the restriction for $n\le5$ over $H_{\mathbb Q}$; harmonic forms, their stability and character for four algebras, $n\le4$, three pairs $(u,v)$ each |
+| Theorem 4(a), (b) | all 64 and 576 products, both ranks |
+| Theorem 4(d) | multiplicities for $n\le60$ from the characters; dimensions of the spans for $n\le24$ |
+| Theorem 5, finite groups | $2T$, $2O$, $2I$ for $n\le40$; invariant harmonic forms of degree at most 6 |
+| Theorem 5, infinite groups | four dense groups, two normalisers of a torus, one group of triangular matrices; $n\le5$ or 6 |
+| Theorem 6(b) | Hurwitz quaternions of norm $4^k$, $k\le3$; $S=\lbrace3\rbrace,\lbrace5\rbrace,\lbrace7\rbrace,\lbrace13\rbrace$ with $n\le5$ |
+| Theorem 6(a) over a larger field | $F=\mathbb Q(\sqrt2)$, $B=(-1,\sqrt2)_F$, the order $\mathbb Z[\sqrt2]\langle1,i,j,k\rangle$, $n\le5$ |
+| Theorem 7 | four algebras; $W_\ell$ for $\ell\le3$, $M_\ell$ for $\ell\le2$ |
+
+For the groups that are not dense the spans are visibly smaller. The group generated by $(3+4i)/5$ and $j$ gives the dimensions $1,4,5,8,9,12,13$ for $n=0,\dots,6$, and upper triangular matrices give $(n+1)(n+2)/2$. The group $2T$ reaches the full dimension $1,4,9$ for $n\le2$ and only 8 of 16 for $n=3$. This is why the test for $H_{\mathbb Q}$ has to use $n\ge3$.
+
+The checks cover finitely many algebras, spins and group elements. The spans of infinite groups are computed from finite samples, which can only show that a span is at least as large as found. For the groups that are not dense the upper bound comes from the block form of the matrices. The statements for all fields, all spins and all arithmetic groups rest on the proofs above. The program does not test the statement about the image of $R[\Gamma]$ in Theorem 6(a) or the remarks in Section 12 on algebras other than $H_F$, on smallest fields and on characteristic $p$.

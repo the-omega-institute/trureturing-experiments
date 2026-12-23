@@ -14,7 +14,7 @@ An explicit pair of spherical stars has identical optical arrival times and angl
 
 Sections 38.33 to 38.41 state worked ledgers in their definitions, examples and remarks: counts, ranks, hexadecimal codes and bit streams. Nine standard-library programs, one per section, recompute the statements that a finite exact computation can decide and compare each with the value printed in the book, in 1180 checks. [Worked ledgers of §38.33–§38.41](ch38-s33-s41-ledgers/README.md)
 
-Seven notes prove the general statements behind finite examples of Chapter 38: field degrees in the octant subdivision, uniqueness of the chair dissection, commuting FRACTRAN rules, Frobenius-invariant subspaces, two-term nullities in Cayley–Dickson algebras, flux spectra on a Klein bottle and visible dimensions in symmetric nets. Each note has a program that recomputes its finite cases. [Structure theorems behind Chapter 38](ch38-structure-theorems/README.md)
+Two sets of notes prove the general statements behind finite examples of Chapters 38 and 39, such as field degrees in the octant subdivision, uniqueness of the chair dissection, commuting FRACTRAN rules, the ranks that ternary comparison allows and the rational Peter–Weyl theorem on the three-sphere. Each note has a program that recomputes its finite cases. [Chapter 38](ch38-structure-theorems/README.md) · [Chapter 39](ch39-structure-theorems/README.md)
 
 The [archives](archives/README.md) directory holds fourteen earlier verification bundles. The book cites thirteen of them by checksum. They are stored unchanged, each with its own `SHA256SUMS`.
 
