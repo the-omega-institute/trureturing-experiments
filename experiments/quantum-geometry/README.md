@@ -948,3 +948,9 @@ Appendix M constructs two degree-twenty-nine sources with the same canonical mom
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/opposite-clock-sources-minimal-degree-certificate.py
 ~~~
+
+Appendix J.3 proves that $\rho_{ii}>N(R)$ forces the orbit of the throat beat into slot $i$ for every continuous function $N$ on positive semidefinite matrices that is homogeneous and subadditive, satisfies $N(Q(R))\le N(R)^2$, and lies above $c^2\lambda_{\max}$ and below the squared length on rank-one matrices. It proves subadditivity for the rungs $N_0$, $N_1$ and $N_2$ of the ladder $N_n(R)=\mu(Q^n(R))^{1/2^n}$ and leaves $n\ge3$ open. The note proves a squaring lemma: if $F$ is convex, homogeneous of degree one, and has a positive semidefinite gradient on the image of $Q$, then $F(Q(\cdot))^{1/2}$ is convex. With it, $N_1$ and $N_2$ are subadditive in every dimension by a second proof, and $N_3$ is subadditive on matrices that occupy two slots, for every strength; the last step is an exact certificate that a $2\times2$ polynomial gradient is positive semidefinite, by 120 nonnegative Bernstein coefficients. For a state on three slots the criterion $\rho_{ii}>N_3(R)$ is therefore proved, and in the example of the page the proved range moves from $c<0.5885$ to $c<0.6021$. Two exact examples show that the hypothesis of the lemma fails for $N_2$ on four slots and for $N_3$ on three, so this argument stops there. They are not counterexamples to subadditivity, which stays open for $N_3$ on three or more slots, for every $n\ge4$ and for the limit $G$. The replay needs only the standard library; `--samples` adds an exact test at random rational points, which is evidence and not a proof. [Statement and proofs](weight-ladder-subadditivity.md)
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/weight-ladder-subadditivity-certificate.py
+~~~
