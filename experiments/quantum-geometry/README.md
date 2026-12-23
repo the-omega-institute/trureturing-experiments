@@ -942,3 +942,9 @@ Appendix E.8.1.15 asks, for $5\le d\le22$ and $1\le p\le2$, where a chordal reco
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/lp-sign-projection-gap-certificate.py
 ~~~
+
+Appendix M constructs two degree-twenty-nine sources with the same canonical moments of orders one through seven and opposite signs of $D=175p_8-3r^4$, and leaves the minimal degree open. On the balanced doubly critical slice the squares $w_j=v_j^2$ satisfy $\sum w=1$, $\sum w^2=1/5$, $\sum w^3=2/35$ and $p_8=\sum w^4$, so a lower bound for $D$ is a minimum of $\sum w^4$ over a compact set. A Lagrange argument shows that a minimiser takes exactly three distinct positive values, which leaves finitely many multiplicity types; the replay solves all 406 types of total multiplicity at most 24 by resultants and ball arithmetic. Results: among symmetric sources $z\prod_j(1-cq_jz^2)$ the minimal degree of a pair with opposite signs of $D$ is exactly $23$; every real-rooted source on the slice with at most $17$ nonzero roots has $D>0$, and an explicit pair of degree $19$ with common drift $117/100$ exists, so $19$ is the minimum when a common nonzero drift is allowed; with zero drift an explicit pair of degree $21$ exists, so the minimum is $19$, $20$ or $21$; with $p_1=p_5=p_7=0$ and no symmetry it lies between $19$ and $23$. The explicit pairs are given by rational data and checked with Newton's identities in rational arithmetic. The default run prints 32 checks in a few seconds and needs python-flint; `--full` repeats the elimination with sympy and mpmath. [Statement and proofs](opposite-clock-sources-minimal-degree.md)
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/opposite-clock-sources-minimal-degree-certificate.py
+~~~
