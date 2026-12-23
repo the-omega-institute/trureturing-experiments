@@ -15,8 +15,12 @@ Part 4.  n = 4, both forms: no assignment of 0/1 to the non-isotropic points has
          orthogonal frame.  Forty explicit vectors over Z[w] in C^4 reduce mod 2 to the forty Hermitian
          points with the same orthogonality relation.
 Part 5.  The affine maps x -> Ax + b of F_4^3: 4^12 = 4096^2 maps, their idempotents and images.
+Part 6.  For both forms on F_4^3: the idempotent matrices that are self-adjoint for the form, their images,
+         and which pairs commute.
+Part 7.  Twelve subspaces of F_4^3 with a complement that extends the coordinate complement, is an
+         orthocomplement on them, and is not the restriction of any polarity.
 
-Run:  python3 f4-cell-orthocomplement-certificate.py          (about ten seconds)
+Run:  python3 f4-cell-orthocomplement-certificate.py          (a few seconds)
 The last line is `RESULT: as stated` and the exit status is 0 when every count below is reproduced."""
 import itertools
 import sys
@@ -67,6 +71,36 @@ def frames(n, herm):
     for i in range(len(good)):
         extend([i], orth[i])
     return good, orth, sorted(found)
+
+
+KNESER = list(itertools.combinations(range(5), 2))
+KADJ = [set(j for j, t in enumerate(KNESER) if not set(s) & set(t)) for s in KNESER]
+
+
+def iso_to_kneser(adj):
+    """a bijection from the vertices of `adj` onto the 2-subsets of a 5-set under which two vertices are
+    adjacent exactly when the subsets are disjoint, or None if there is none"""
+    verts = sorted(adj)
+    if len(verts) != 10:
+        return None
+    image = {}
+    used = set()
+
+    def rec(k):
+        if k == 10:
+            return True
+        v = verts[k]
+        for c in range(10):
+            if c not in used and all((image[u] in KADJ[c]) == (u in adj[v]) for u in verts[:k]):
+                image[v] = c
+                used.add(c)
+                if rec(k + 1):
+                    return True
+                used.discard(c)
+                del image[v]
+        return False
+
+    return dict(image) if rec(0) else None
 
 
 def count_by_frames(npts, fr):
@@ -157,6 +191,8 @@ pol_collinear = {}
 pol_frame = {}
 pol_census = {}
 pol_petersen = {}
+pol_kneser = {}
+pol_far = {}
 E = [P3.index(e) for e in ((1, 0, 0), (0, 1, 0), (0, 0, 1))]
 
 
@@ -212,6 +248,18 @@ for pol in all_polarities():
             and all(not (adj[x] & adj[y]) for x in adj for y in adj[x]) \
             and all(len(adj[x] & adj[y]) == 1 for x in adj for y in adj if x != y and y not in adj[x])
         pol_petersen[ok] = pol_petersen.get(ok, 0) + 1
+        found = iso_to_kneser(adj) is not None
+        pol_kneser[found] = pol_kneser.get(found, 0) + 1
+    if a == 9:                                           # points of different triples: the pole of their line lies on it
+        pole = {pol[p]: p for p in range(21)}
+        tri_of = {i: t for t in tri for i in t}
+        ok = True
+        for i in range(len(off)):
+            for j in range(i + 1, len(off)):
+                if tri_of[i] != tri_of[j]:
+                    l = next(m for m in range(21) if inc[off[i]][m] and inc[off[j]][m])
+                    ok = ok and inc[pole[l]][l] == 1
+        pol_far[ok] = pol_far.get(ok, 0) + 1
 check("polarities, by number of points p on pol(p)", (n_pol, dict(sorted(pol_hist.items()))), (1288, {5: 1008, 9: 280}))
 check("polarities without such a point", pol_hist.get(0, 0), 0)
 check("the five points are collinear", pol_collinear, {True: 1008})
@@ -219,6 +267,8 @@ check("polarities with pol(e_i) = {x_i = 0}, by the same number", dict(sorted(po
 check("census (points on own polar, points off it, conjugate triples, triples through a point, two-valued assignments): polarities",
       dict(sorted(pol_census.items())), {(5, 16, 10, (0, 2), 12): 1008, (9, 12, 4, (1,), 81): 280})
 check("five such points: the ten triples form a 3-regular graph without triangle or 4-cycle and of diameter 2", pol_petersen, {True: 1008})
+check("five such points: an explicit isomorphism of that graph with the graph of disjoint 2-subsets of a 5-set was found", pol_kneser, {True: 1008})
+check("nine such points: for two points of different triples, the pole of the line through them lies on that line", pol_far, {True: 280})
 
 
 
@@ -256,8 +306,8 @@ check("polarities they define (a symmetric matrix up to a scalar)", (len(from_sy
 check("these are exactly the polarities found by the search", from_sym | from_her == found_pol, True)
 
 # ---------------------------------------------------------------- Parts 2 and 3
-for herm, label, want in ((True, "Part 2: Hermitian form on F_4^3", dict(iso=9, good=12, nfr=4, per=[1], framed=12, states=81, elements=26)),
-                          (False, "Part 3: form sum x_i y_i on F_4^3", dict(iso=5, good=16, nfr=10, per=[2], framed=15, states=12, elements=34))):
+for herm, label, want in ((True, "Part 2: Hermitian form on F_4^3", dict(iso=9, good=12, nfr=4, per=[1], framed=12, states=81, elements=26, nonmod=(432, 54, 66, 21), closed=({0: 1, 1: 12, 3: 4}, {3: 4}, 1))),
+                          (False, "Part 3: form sum x_i y_i on F_4^3", dict(iso=5, good=16, nfr=10, per=[2], framed=15, states=12, elements=34, nonmod=(360, 30, 120, 21), closed=({0: 1, 1: 16, 3: 10, 5: 15}, {1: 1, 5: 15}, 3)))):
     print(label)
     good, orth, fr = frames(3, herm)
     per = {}
@@ -282,6 +332,11 @@ for herm, label, want in ((True, "Part 2: Hermitian form on F_4^3", dict(iso=9, 
     perp1 = [frozenset(v for v in vecs if form(v, p, herm) == 0) for p in good]
     elems = [frozenset([(0, 0, 0)])] + span1 + perp1 + [frozenset(vecs)]
     check("elements of N (all distinct)", (len(elems), len(set(elems))), (want["elements"], want["elements"]))
+    subs = [frozenset([(0, 0, 0)])] + [frozenset(tuple(MUL[c][a] for a in p) for c in range(4)) for p in points(3)] \
+        + [frozenset(v for v in vecs if form(v, l, False) == 0) for l in points(3)] + [frozenset(vecs)]
+    by_def = set(U for U in subs if len(U & frozenset(v for v in vecs if all(form(u, v, herm) == 0 for u in U))) == 1)
+    check("all linear subspaces; those with U ∩ U^perp = 0, taken from the definition, are exactly these elements",
+          (len(set(subs)), by_def == set(elems)), (44, True))
     perp_of = {elems[0]: elems[-1], elems[-1]: elems[0]}
     for i in range(G):
         perp_of[span1[i]] = perp1[i]
@@ -304,6 +359,34 @@ for herm, label, want in ((True, "Part 2: Hermitian form on F_4^3", dict(iso=9, 
     if is_lattice:
         check("orthomodular law  a <= b  =>  b = a v (b ^ a^perp)",
               all(lub(a, glb(b, perp_of[a])) == b for a in elems for b in elems if a <= b), True)
+        # N is neither modular nor a sublattice of the lattice of all subspaces
+        not_modular = sum(1 for a in elems for c in elems if a <= c for b_ in elems if lub(a, glb(b_, c)) != glb(lub(a, b_), c))
+        lines_all = set(frozenset(tuple(MUL[c1][x] ^ MUL[c2][y] for x, y in zip(u, v)) for c1 in range(4) for c2 in range(4))
+                        for u, v in itertools.combinations(points(3), 2))
+        outside = sum(1 for i in range(G) for j in range(i + 1, G)
+                      if frozenset(tuple(MUL[c1][x] ^ MUL[c2][y] for x, y in zip(good[i], good[j])) for c1 in range(4) for c2 in range(4)) not in set(elems))
+        check("triples a <= c, b violating the modular law; pairs of atoms whose line is not in N (out of all pairs); lines of the plane",
+              (not_modular, outside, G * (G - 1) // 2, len(lines_all)), want["nonmod"])
+        # sets of atoms closed under (p, q) -> pole of the line pq: with their polar lines, 0 and the whole space they are
+        # exactly the families inside N closed under sum, intersection and perp (sublattices of the lattice of all subspaces)
+        in_N = set(elems)
+        pole = {}
+        for i, j in itertools.combinations(range(G), 2):
+            line = frozenset(tuple(MUL[c1][x] ^ MUL[c2][y] for x, y in zip(good[i], good[j])) for c1 in range(4) for c2 in range(4))
+            pole[(i, j)] = perp1.index(line) if line in in_N else -1
+        closed = [bits for bits in range(1 << G)
+                  if all(pole[(i, j)] >= 0 and bits >> pole[(i, j)] & 1
+                         for i, j in itertools.combinations([k for k in range(G) if bits >> k & 1], 2))]
+        maximal = [A for A in closed if not any(A != B and A & B == A for B in closed)]
+        size = lambda bits: bin(bits).count("1")
+        hist = lambda sets: dict(sorted((k, sum(1 for A in sets if size(A) == k)) for k in set(size(A) for A in sets)))
+        coord = sum(1 << good.index(e) for e in ((1, 0, 0), (0, 1, 0), (0, 0, 1)))
+        check("families inside N closed under sum, intersection and perp, by number of atoms; the maximal ones; maximal ones containing the coordinate frame",
+              (hist(closed), hist(maximal), sum(1 for A in maximal if A & coord == coord)), want["closed"])
+        if not herm:                               # a maximal family with five atoms: a point r and the four non-isotropic points of r^perp
+            shape = all(any(all(k == r or good[k] in perp1[r] for k in range(G) if A >> k & 1) for r in range(G) if A >> r & 1)
+                        for A in maximal if size(A) == 5)
+            check("each maximal family with five atoms is a point r with the four non-isotropic points of its line r^perp", shape, True)
     if herm:
         disjoint = all(not set(f) & set(g) for f in fr for g in fr if f != g)
         joins_top = all(lub(span1[p], span1[q]) == elems[-1] for f in fr for g in fr if f != g for p in f for q in g)
@@ -324,6 +407,8 @@ for herm, label, want in ((True, "Part 2: Hermitian form on F_4^3", dict(iso=9, 
         diam2 = all(b in adj[a] or adj[a] & adj[b] for a in adj for b in adj if a != b)
         check("frame graph: 10 vertices, 3-regular, no triangle or 4-cycle, diameter 2 (the Petersen graph)",
               (len(adj), regular, girth5, diam2), (10, True, True, True))
+        check("an explicit isomorphism of the frame graph with the graph of disjoint 2-subsets of a 5-set was found",
+              iso_to_kneser(adj) is not None, True)
         lone = [good[p] for p in range(G) if p not in per]
         check("the non-isotropic point in no frame", lone, [(1, 1, 1)])
     # two-valued states: brute force over the atoms, additivity on every orthogonal pair of atoms
@@ -409,6 +494,7 @@ def apply(A, x):
 
 
 rank_hist = {}
+IDEM = {}
 n_aff_idem = 0
 images = set()
 diag_idem = 0
@@ -417,6 +503,7 @@ for A in itertools.product(range(4), repeat=9):
     if any(apply(A, c) != c for c in cols):       # A^2 = A  <=>  A fixes its columns
         continue
     img = frozenset(apply(A, x) for x in V3)
+    IDEM[A] = img
     r = {1: 0, 4: 1, 16: 2, 64: 3}[len(img)]
     rank_hist[r] = rank_hist.get(r, 0) + 1
     kernel = [x for x in V3 if apply(A, x) == (0, 0, 0)]
@@ -433,6 +520,105 @@ for im in images:
     size_hist[len(im)] = size_hist.get(len(im), 0) + 1
 check("their images, by size: all 485 non-empty affine subspaces", dict(sorted(size_hist.items())), {1: 64, 4: 336, 16: 84, 64: 1})
 check("idempotents with a diagonal matrix (the 125 of the axis-wise monoid)", diag_idem, 125)
+
+# ---------------------------------------------------------------- Part 6
+print("Part 6: self-adjoint idempotent matrices")
+ID3 = (1, 0, 0, 0, 1, 0, 0, 0, 1)
+ZERO3 = (0,) * 9
+
+
+def matmul(A, B):
+    return tuple(MUL[A[3 * i]][B[j]] ^ MUL[A[3 * i + 1]][B[3 + j]] ^ MUL[A[3 * i + 2]][B[6 + j]] for i in range(3) for j in range(3))
+
+
+def adjoint(A, herm):
+    return tuple((CONJ[A[3 * j + i]] if herm else A[3 * j + i]) for i in range(3) for j in range(3))
+
+
+for herm, label, want in ((True, "Hermitian", (26, 244, 432)), (False, "sum x_i y_i", (34, 436, 720))):
+    sa = [A for A in IDEM if adjoint(A, herm) == A]
+    family = set()                                 # subspaces U with U ∩ U^perp = 0, as sets of vectors
+    for A in IDEM:                                 # every linear subspace is the image of some idempotent
+        U = IDEM[A]
+        Uperp = frozenset(y for y in V3 if all(form(x, y, herm) == 0 for x in U))
+        if len(U & Uperp) == 1:
+            family.add(U)
+    imgs = [IDEM[A] for A in sa]
+    kernel_is_perp = all(frozenset(x for x in V3 if apply(A, x) == (0, 0, 0))
+                         == frozenset(y for y in V3 if all(form(x, y, herm) == 0 for x in IDEM[A])) for A in sa)
+    check(f"{label}: matrices with P^2 = P = P^adjoint; their images are distinct and are the subspaces with U ∩ U^perp = 0; kernel = perp of image",
+          (len(sa), len(set(imgs)) == len(sa) and set(imgs) == family, kernel_is_perp), (want[0], True, True))
+    check(f"{label}: the diagonal ones", sum(1 for A in sa if all(A[3 * i + j] == 0 for i in range(3) for j in range(3) if i != j)), 8)
+    pts = [A for A in sa if len(IDEM[A]) == 4]
+    compl = {A: tuple(x ^ y for x, y in zip(ID3, A)) for A in sa}
+    conj_pairs = set((i, j) for i in range(len(pts)) for j in range(len(pts)) if i != j
+                     and all(form(x, y, herm) == 0 for x in IDEM[pts[i]] for y in IDEM[pts[j]]))
+    blocks = []
+    for f in itertools.combinations(range(len(pts)), 3):
+        if all((i, j) in conj_pairs for i, j in itertools.combinations(f, 2)):
+            blocks.append({ZERO3, ID3} | {pts[i] for i in f} | {compl[pts[i]] for i in f})
+    for A in pts:                                  # a point in no frame spans the block {0, P, 1 - P, 1}
+        if not any(A in blk for blk in blocks):
+            blocks.append({ZERO3, ID3, A, compl[A]})
+    n_comm = n_non = 0
+    comm_is_block = meet_is_product = non_comm_not_sa = True
+    for A in sa:
+        for B in sa:
+            AB = matmul(A, B)
+            together = any(A in blk and B in blk for blk in blocks)
+            if AB == matmul(B, A):
+                n_comm += 1
+                comm_is_block &= together
+                meet_is_product &= AB in IDEM and adjoint(AB, herm) == AB and IDEM[AB] == IDEM[A] & IDEM[B]
+            else:
+                n_non += 1
+                comm_is_block &= not together
+                non_comm_not_sa &= adjoint(AB, herm) != AB
+    check(f"{label}: ordered pairs that commute, that do not", (n_comm, n_non), want[1:])
+    check(f"{label}: two of them commute exactly when they lie in one Boolean block", comm_is_block, True)
+    check(f"{label}: if they commute, PQ is self-adjoint idempotent with image im P ∩ im Q; if not, PQ is not self-adjoint",
+          (meet_is_product, non_comm_not_sa), (True, True))
+
+# ---------------------------------------------------------------- Part 7
+print("Part 7: an orthocomplemented family that no polarity induces")
+span = lambda p: frozenset(tuple(MUL[c][a] for a in p) for c in range(4))
+zero_set = lambda l: frozenset(v for v in V3 if form(v, l, False) == 0)
+COORD = [frozenset(v for v in V3 if all(v[i] == 0 for i in range(3) if not mask >> i & 1)) for mask in range(8)]
+Q1, M1 = (1, 1, 1), (1, 1, 1)                     # the point (1, 1, 1) and the line x_1 + x_2 + x_3 = 0
+Q2, M2 = (1, 3, 3), (1, 2, 1)                     # the point (1, w^2, w^2) and the line x_1 + w x_2 + x_3 = 0
+FAM = COORD + [span(Q1), zero_set(M1), span(Q2), zero_set(M2)]
+COMP = {COORD[mask]: COORD[7 - mask] for mask in range(8)}
+COMP.update({span(Q1): zero_set(M1), zero_set(M1): span(Q1), span(Q2): zero_set(M2), zero_set(M2): span(Q2)})
+
+
+def fam_lub(a, b):
+    ups = [c for c in FAM if a <= c and b <= c]
+    least = [c for c in ups if all(c <= d for d in ups)]
+    return least[0] if least else None
+
+
+def fam_glb(a, b):
+    downs = [c for c in FAM if c <= a and c <= b]
+    greatest = [c for c in downs if all(d <= c for d in downs)]
+    return greatest[0] if greatest else None
+
+
+fam_lattice = all(fam_lub(a, b) is not None and fam_glb(a, b) is not None for a in FAM for b in FAM)
+check("twelve distinct subspaces; a lattice under inclusion", (len(set(FAM)), fam_lattice), (12, True))
+check("the complement is an involution, reverses inclusion, and U ∩ U' = 0, U + U' = F_4^3, U v U' = F_4^3 for every U",
+      (all(COMP[COMP[U]] == U for U in FAM),
+       all(COMP[b] <= COMP[a] for a in FAM for b in FAM if a <= b),
+       all(len(U & COMP[U]) == 1 and len(U) * len(COMP[U]) == 64 and fam_lub(U, COMP[U]) == COORD[7] for U in FAM)),
+      (True, True, True))
+check("orthomodular law on the twelve", all(fam_lub(a, fam_glb(b, COMP[a])) == b for a in FAM for b in FAM if a <= b), True)
+extending = [pol for pol in found_pol if all(pol[E[i]] == E[i] for i in range(3))]
+i1, i2, m1, m2 = P3.index(Q1), P3.index(Q2), L3.index(M1), L3.index(M2)
+check("polarities extending the coordinate complement; those sending the first point to its line, the second to its line, both",
+      (len(extending), sum(1 for pol in extending if pol[i1] == m1), sum(1 for pol in extending if pol[i2] == m2),
+       sum(1 for pol in extending if pol[i1] == m1 and pol[i2] == m2)), (10, 2, 1, 0))
+both = [pol for pol in found_pol if pol[i1] == m1 and pol[i2] == m2]
+check("polarities among all 1288 sending both points to their lines; those of them that extend the coordinate complement",
+      (len(both), sum(1 for pol in both if all(pol[E[i]] == E[i] for i in range(3)))), (3, 0))
 
 print(f"time {time.time() - T0:.0f} s")
 if all(CHECKS):
