@@ -1,4 +1,4 @@
-"""No second locator window with half bandwidth B <= 1121/1000 (Appendix C.14.5).
+"""No second locator window with half bandwidth B <= 1121/1000, by the spacing of the zeta ordinates.
 
 Claim.  Let H be even, integrable, with Fourier support in [-B, B], non-positive on the positive half-line
 outside the open box (L2, U2) and zero at its ends.  If B <= 1121/1000, the sum S(H) over the positive zeta
@@ -6,7 +6,7 @@ ordinates is <= 0.  Since 1121/1000 > log 3, the support of such a window must r
 With q(u) = (u^2 - L2^2)(U2^2 - u^2), w = U2 - L2 and the auxiliary function
     Theta(u) = u^2 (u^2 - a1^2)^2 (u^2 - a2^2)^2 (u^2 - b^2)^2 sinc(eps u)^10,
     a1 = 6517/2000, a2 = 43483/5000, b = 12233/625, eps = 7/2500,
-the appendix reduces the claim to the inequality
+the note first-two-ordinates-band-lower-bound.md, next to this file, reduces the claim to the inequality
     q_max * 2 A' delta * rho  <  Theta_min * (1 - A' (w/2) Bt Phi),
 which this program checks in Arb ball arithmetic.  Notation: Bt = B + 10 eps; delta = 27191/5000 bounds every
 gap of the set Lambda made of 0, +-a1, +-a2, +-b and all ordinates other than +-gamma_2;
@@ -25,7 +25,7 @@ Inputs beyond the frozen theorem D5/S3/Zeros/GRH.riemannHypothesis:
       F(T) = (T/2pi) log(T/2pi) - T/2pi + 7/8 (Rosser 1941; literature result), used only for T >= T0 - 10.
 
 Run with Python and python-flint 0.9.0:
-    python first-two-ordinates-band-lower-bound-certificate.py [B] [T0] [delta]
+    python3 experiments/ch39-omega-research/replay/first-two-ordinates-band-lower-bound-certificate.py [B] [T0] [delta]
 Defaults B = 1121/1000, T0 = 160000 and delta = 27191/5000; the sign-change pass then evaluates Z at about
 six hundred and forty thousand points and takes about ten minutes on one core."""
 import sys, time

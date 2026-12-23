@@ -3249,7 +3249,7 @@ python3 ch39-heldout-schur-threshold.py
 
 **附录 C.14：首两枚正纵标。** 三个偶窗的认证依次把半带宽降到 $64/25<\log13$、$41/20<\log8$ 与 $15/8<\log7$，素数和依次只含八个、五个与四个素数幂。[八个素数幂](replay/first-two-ordinates-eight-prime-power-certificate.py) · [五个素数幂](replay/first-two-ordinates-five-prime-power-certificate.py) · [四个素数幂](replay/first-two-ordinates-four-prime-power-certificate.py)。放宽定位框后，三个、两个、一个与零个素数幂各有一份证书。[放宽定位框](replay/first-two-ordinates-box-width-ladder-certificate.py)。
 
-反方向有两条结论。半带宽不超过 $1121/1000$ 时，第二个框没有第二定位窗；证明用到零点纵标的间隔。[半带宽下界 $1121/1000$](replay/first-two-ordinates-band-lower-bound-certificate.py)。半带宽严格小于 $\log5$ 时同样没有，证明只用显式公式的素数一侧，不用任何零点的位置；这条结论覆盖前一条。[证明](replay/first-two-ordinates-log5-obstruction.md) · [区间证书](replay/first-two-ordinates-log5-obstruction-certificate.py)。$\log5$ 与 $15/8$ 之间没有严格结论，只有有限维空间里的浮点极值比，它不是证明。[极值比的数值](replay/first-two-ordinates-extremal-ratio.py)。
+反方向有两条结论。半带宽不超过 $1121/1000$ 时，第二个框没有第二定位窗；证明用到零点纵标的间隔。[证明](replay/first-two-ordinates-band-lower-bound.md) · [区间证书](replay/first-two-ordinates-band-lower-bound-certificate.py)。半带宽严格小于 $\log5$ 时，两个框都没有定位窗，证明只用显式公式的素数一侧，不用任何零点的位置；这条结论覆盖前一条。[证明](replay/first-two-ordinates-log5-obstruction.md) · [区间证书](replay/first-two-ordinates-log5-obstruction-certificate.py)。$\log5$ 与 $15/8$ 之间没有严格结论，只有有限维空间里的浮点极值比，它不是证明。[极值比的数值](replay/first-two-ordinates-extremal-ratio.py)。
 
 **附录 D.8.2：三条相同臂。** 十二射线标定下，$x\ge4$ 的臂在锥内没有拟合，$x\le4$ 时读数满足 $q>q_{\triangle}$，除非 $(x,z)=(1,1)$。程序复算证明引用的每一步，前三部分精确，第四部分用球算术。[三条相同臂](replay/native-symmetric-arm-certificate.py)，另需 SymPy 与 NumPy。
 

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """
-Ball-arithmetic certificate (python-flint 0.9.0): no second localisation window with Fourier
-support inside (-log 5, log 5) for the box (L2, U2) = (21.022039636, 21.022039642).
+Ball-arithmetic certificate (python-flint 0.9.0): no localisation window with Fourier
+support inside (-log 5, log 5), for either of the two boxes
+  second (default)  (L2, U2) = (21.022039636, 21.022039642)
+  first             (L1, U1) = (14.134725139, 14.134725145)   (--preset first)
 
 Only the prime side of the Guinand-Weil formula is used (Lemma 5 of arXiv:1309.1526v1, the form quoted in
 Appendix C.14 of the Omega unification volume); no zero of zeta enters.
@@ -18,7 +20,7 @@ Structure (the proof is in first-two-ordinates-log5-obstruction.md, next to this
 
 Usage:
   python3 experiments/ch39-omega-research/replay/first-two-ordinates-log5-obstruction-certificate.py
-                  [--box L U] [--R 256] [--Mh 185] [--N 64] [--prec 600]
+                  [--preset second|first] [--box L U] [--R 256] [--Mh 185] [--N 64] [--prec 600]
                   [--R2 400] [--N2 96] [--psi0 builtin|FILE] [--mutate none|noP|logpi|prime2x]
 Exit status 0 and the line 'CERTIFIED' on success; an AssertionError otherwise.
 """
@@ -26,7 +28,8 @@ import sys, time, argparse
 from flint import arb, acb, arb_mat, ctx, fmpq
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--box', nargs=2, default=['21.022039636', '21.022039642'])
+ap.add_argument('--preset', default='second', choices=['second', 'first'])
+ap.add_argument('--box', nargs=2, default=None)
 ap.add_argument('--R', type=int, default=256)
 ap.add_argument('--Mh', type=int, default=185)
 ap.add_argument('--N', type=int, default=64)
@@ -37,6 +40,9 @@ ap.add_argument('--psi0', default='builtin')
 ap.add_argument('--lam0', default='1e-20')
 ap.add_argument('--mutate', default='none', choices=['none', 'noP', 'logpi', 'prime2x'])
 args = ap.parse_args()
+BOXES = {'second': ['21.022039636', '21.022039642'], 'first': ['14.134725139', '14.134725145']}
+if args.box is None:
+    args.box = BOXES[args.preset]
 ctx.prec = args.prec
 T0 = time.time()
 def log(*a):
@@ -331,7 +337,7 @@ class Psi0:
             s+=abs(arb(self.d1[i]))*x0**(self.mexp-i)
         return arb(self.tau0)/arb.pi()*s/arb(self.tau0)**(self.mexp+1)
 
-PSI0_COEFFS = [
+PSI0_SECOND = [
     '4521351675371596816934833009533517493/15625000000000000000000000000000000',
     '6584601991242080290294695199602578551/15625000000000000000000000000000000',
     '-728366204773487346194889868609597657913/1000000000000000000000000000000000000',
@@ -347,18 +353,43 @@ PSI0_COEFFS = [
     '-48817280605399914386504338991120613/500000000000000000000000000000000000',
     '-8172201104110921017847687467587609/1000000000000000000000000000000000000',
 ]
+PSI0_FIRST = [
+    '-26068172731936820864162625075342069791/1000000000000000000000000000000000000',
+    '-26749989678211061555689652021137464793/1000000000000000000000000000000000000',
+    '80797463842184076909035691868840865257/1000000000000000000000000000000000000',
+    '-18765784415633971865133857738101926241/250000000000000000000000000000000000',
+    '13091440574299675819556284413580050243/500000000000000000000000000000000000',
+    '-9216199897875440350688199328842399309/1000000000000000000000000000000000000',
+    '-99317346394946317594499110302215043/1000000000000000000000000000000000000',
+    '-71683039226068247622637842152320219/100000000000000000000000000000000000',
+    '-103216000032613838382763409010743269/500000000000000000000000000000000000',
+    '-91884926898937506070919283560315133/1000000000000000000000000000000000000',
+    '-458540108255380030497107253792487/200000000000000000000000000000000000',
+    '792779306904973035702737810828567/250000000000000000000000000000000000',
+    '5210529009286147280027158941641263/1000000000000000000000000000000000000',
+    '624393030885942480074747967761429/1000000000000000000000000000000000000',
+]
+PSI0_COEFFS = {'second': PSI0_SECOND, 'first': PSI0_FIRST}[args.preset]
 _cl = PSI0_COEFFS if args.psi0 == 'builtin' else open(args.psi0).read().split()
 coef = [fmpq(*map(int, l.split('/'))) if '/' in l else fmpq(int(l)) for l in _cl]
 P0 = Psi0(coef)
 boxball = arb(xm.mid(), (w / 2 + xm.rad() + arb(10) ** -40).upper())
 assert boxball.contains(L) and boxball.contains(U)
-low = P0(boxball).lower()
+def on_box(P):
+    # Enclosure of psi0 on [L, U].  Direct evaluation on the ball is used when it already proves
+    # positivity.  Otherwise (the closed form loses too much to cancellation on a wide ball) use the
+    # mean-value enclosure: value on the midpoint ball, plus or minus (w/2) sup_R |psi0'|.
+    direct = P(boxball)
+    if direct.lower() > 0:
+        return direct
+    return P(xm) + arb(0, ((w / 2 + xm.rad()) * P.deriv_bound()).upper())
+low = on_box(P0).lower()
 if not (arb(low) >= 1):   # rescale (rational) so that psi0 >= 1 on the box
     assert arb(low) > 0, 'psi0 not positive on box'
     sc = fmpq(int((1 / arb(low)).upper().mid().__float__() * 10 ** 12) + 1, 10 ** 12)
-    coef = [c * sc for c in coef]; P0 = Psi0(coef); low = P0(boxball).lower()
+    coef = [c * sc for c in coef]; P0 = Psi0(coef); low = on_box(P0).lower()
 assert arb(low) >= 1, 'psi0 >= 1 on box failed'
-psi_box = P0(boxball)
+psi_box = on_box(P0)
 Phi1 = 2 * abs(psi_box) * P0.deriv_bound()
 log('B: psi0 on box in', psi_box.str(12), ' Phi1 <=', Phi1.str(5), ' Fourier degree', P0.deg)
 R2 = args.R2; N2 = args.N2
@@ -387,4 +418,4 @@ lhs = w * sq_mu0 * sq_mu1 * Qplus
 rhs = 1 - w / 2 * Phi1
 log('C: w sqrt(mu0 mu1) Q(psi0)^+ <=', lhs.upper().str(6), '  1-(w/2)Phi1 >=', rhs.lower().str(12))
 assert lhs < rhs, 'final inequality fails'
-log('CERTIFIED: every admissible second localisation window with Fourier support in (-log5,log5) has S(H) <= 0')
+log('CERTIFIED: every admissible localisation window for the box (%s, %s) with Fourier support in (-log5,log5) has S(H) <= 0' % tuple(args.box))
