@@ -936,3 +936,9 @@ Section 38.59.2.2 computes the first cohomology of the octahedral arc complex an
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/octahedral-arc-complex-integer-cohomology-certificate.py
 ~~~
+
+Appendix E.8.1.15 asks, for $5\le d\le22$ and $1\le p\le2$, where a chordal reconstruction cap lies strictly below the projection constant $\lambda(\ell_p^d)$. The note proves a lower bound for the projection constant near $p=1$: with $M_d(x)$ the mean of $\lvert\sum_i\varepsilon_ix_i\rvert$ over signs and $A_d=\lambda(\ell_1^d)$, the inequality $\Lambda_{d,p}\lVert x\rVert_p\le d^{1/p}M_d(x)$ holds for $1\le p\le p_1(d)$, where $\Lambda_{d,p}=A_d$ for even $d$ and $A_{d-1}(d/(d-1))^{1/p}$ for odd $d$, and $p_1(d)$ runs from $1.338$ at $d=5$ to $1.775$ at $d=22$. Hence $\lambda(\ell_p^d)\ge\Lambda_{d,p}$ there; for even $d$ this reads $\lambda(\ell_p^d)\ge\lambda(\ell_1^d)$. The proof writes $M_d$ as a Fourier integral, applies the weighted arithmetic-geometric mean inequality to the product of cosines, and reduces the claim to one-dimensional inequalities, which the replay checks at $p_1(d)$ with 160-bit interval arithmetic; log-convexity of $\lVert x\rVert_{1/t}$ carries them to the whole interval. For $d=16,18,20,21,22$ the convex-hull cap $2(2d/(d+1))^{1/p}$ is then strictly below $\lambda(\ell_p^d)$ for every $p^C_d<p\le2$, with $p^C_d$ about $1.40019$, $1.24731$, $1.13757$, $1.05544$, $1.05441$; for $d=10$ and $12\le d\le19$ except $16$ and $18$ there are new intervals that do not reach the known ones. The endpoint $p=1$ stays open in every dimension. The replay prints 46 checks and takes about one minute; it needs mpmath. [Statement and method](lp-sign-projection-gap.md)
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/lp-sign-projection-gap-certificate.py
+~~~
