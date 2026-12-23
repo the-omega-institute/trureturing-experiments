@@ -95,9 +95,10 @@ with a nonzero status on any failure. A run takes roughly one minute.
   reconstruction cap below `A_d`, and no new cap is proved here.
 - For `d <= 9` and `d = 11` no new gap interval is obtained. For `d = 10, 12, ..., 15, 17, 19` a
   gap interval is obtained, but it does not reach the previously known interval.
-- Beyond `p_1(d)` the one-dimensional inequality fails near `u = U`, where one coordinate carries
-  almost half of the `l_p` mass. This is a limit of the separable estimate, not a statement about
-  `lambda(l_p^d)`.
+- The certificate passes at the tabulated `p_1(d)` and fails at `p_1(d) + 0.001`. The interval
+  test breaks down for `u` near `U` (for `d = 5` near `u = 1/3`), where `U` lies between `0.41`
+  and `0.47`, so one coordinate carries more than two fifths of the `l_p` mass. This is a limit
+  of the separable estimate, not a statement about `lambda(l_p^d)`.
 - The first step follows the idea behind Haagerup's proof of the optimal Khintchine constant. The
   derivation above is self-contained; that paper was not consulted.
 - The trace estimate and `M_d(x) >= (A_d/d)||x||_1` are taken from appendix E.8.1.15.3 of the book,
