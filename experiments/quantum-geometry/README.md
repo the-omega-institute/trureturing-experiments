@@ -853,6 +853,12 @@ A Gaussian-damped sinc kernel with wider support passes with fewer zeros. For $N
 python3 -B experiments/quantum-geometry/replay/explicit-truncation-wide-kernel-certificate.py 100
 ~~~
 
+Three further results on the wide kernels are proved in the [note](replay/explicit-truncation-per-zero-and-n0-certificate.md) and checked by a third replay. First, a lower bound: for kernels that vanish at every other integer and satisfy a mass condition, every certificate of the form supremum times tail mass needs $K\ge91$ at the node $100$ and $K\ge2247$ at the node $1000$, and asymptotically the number of zeros used by the wide-kernel certificate cannot be improved even in its second term. Second, bounding the zeros up to a larger index $K'$ one at a time lowers the thresholds to $5$ on $[2,10]$, to $154$ on $[2,100]$ and to $2693$ on $[2,1000]$; for the eight kernel parameter sets used, $154$ is the true threshold. Third, a frozen theorem of trureturing that counts zeros in unit windows makes the threshold $N_0$ of the asymptotic statement explicit, for example $N_0=24392$ with the frozen classical Riemann hypothesis and $N_0=32345971$ without it; the counting bound is about 800 times the true density of zeros, so these values are far from minimal. The default run takes a few minutes on one core; `--n1000` adds the interval $[2,1000]$ and takes several minutes more. The assumptions on the zeros returned by Arb are listed in the note.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/explicit-truncation-per-zero-and-n0-certificate.py
+~~~
+
 Appendix E.8.1.15 bounds the Jung constant of $\ell_1^5$ and $\ell_1^6$ above by $3/4$. If the radius of a point cloud of diameter at most one exceeded $3/4$, every weight of a minimal contact certificate would be below $1/4$, which leaves six labels split $3|3$ in every coordinate, or seven labels split $3|4$ in dimension six. The replay lists these sign patterns up to relabelling. For one pattern of each class it finds antisymmetric vectors by an exact rational simplex run and checks the balance identity and the value of the bound in exact arithmetic. It uses only the standard library and takes about two minutes.
 
 ~~~sh
