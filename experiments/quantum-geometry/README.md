@@ -838,3 +838,23 @@ The two signs of the witness lie in distinct local rotation orbits. A crossed tr
 When some real orthonormal first-factor basis gives at most three nonzero blocks in each row, the exact maximum raw purity is 45. This subclass has at least four local orthogonal orbits at equality. The new pair has one product line in the centered kernel, while the two five-rectangle witnesses have five each. [Proof and exact replay](flat-product-ppt-degree-three.md)
 
 With a degree-four center, a matching on the leaves gives a raw PPT purity upper bound of $43+4/(3\sqrt3)$. A three-leaf path with one isolated leaf gives the sharp bound 43. An isolated four-leaf star has sharp bound 35. [Proof and exact replay](flat-product-ppt-degree-four.md)
+
+Appendix M of the book asks how many zeta zeros decide, for every integer $n$ in $[2,N]$, whether $n$ is a prime power. A truncation to the first $K$ zeros decides it once the error bound satisfies $B(n;K)<\tfrac12\log2$ at every node. Two replays certify this inequality in Arb ball arithmetic on two tracks. One uses the frozen classical Riemann hypothesis for the zeros beyond $\gamma_K$. The other uses only $0<\beta<1$ there. The thresholds are values that pass for the listed parameters, with no claim that they are minimal.
+
+For kernels supported in $[n-1,n+1]$ the replay runs three certificates: a B-spline difference on a uniform grid, a B-spline on a logarithmic grid, and a Kaiser–Bessel type window. Mode `10` takes about three minutes and mode `100` about 42 minutes on one core.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/explicit-truncation-narrow-kernel-certificate.py 10
+~~~
+
+A Gaussian-damped sinc kernel with wider support passes with fewer zeros. For $N=10$, $100$ and $1000$ the replay certifies $K=13$, $199$ and $2880$ on the first track and $K=15$, $213$ and $2954$ on the second. It also evaluates a lower bound for every certificate of the form supremum times tail mass with support in $[n-1,n+1]$. At node $N$ that form cannot pass for $K\le5$, $320$ and $7121$ on the first track. On the second it cannot pass for $K\le10$ and $511$ when $N=10$ and $100$, and for every $K\le9000$ when $N=1000$, where the computation stops.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/explicit-truncation-wide-kernel-certificate.py 100
+~~~
+
+Appendix E.8.1.15 bounds the Jung constant of $\ell_1^5$ and $\ell_1^6$ above by $3/4$. If the radius of a point cloud of diameter at most one exceeded $3/4$, every weight of a minimal contact certificate would be below $1/4$, which leaves six labels split $3|3$ in every coordinate, or seven labels split $3|4$ in dimension six. The replay lists these sign patterns up to relabelling. For one pattern of each class it finds antisymmetric vectors by an exact rational simplex run and checks the balance identity and the value of the bound in exact arithmetic. It uses only the standard library and takes about two minutes.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/l1-jung-five-six-certificate.py
+~~~

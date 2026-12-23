@@ -3240,3 +3240,17 @@ python3 ch39-heldout-schur-threshold.py
 负尺度上，归一化 Choi 配对的超额控制右支撑的单重态重叠和到圆偏振取等族的距离。复算直接构造物理 Choi 配对，并验证秩一、秩三及零尺度对照。 [证明与复算](replay/ch39-cyclic-rank-two-stability/README.md)
 
 在同一模型的负射线上，固定任意复右核射线后，归一化 Choi 配对的最小值由压缩矩阵的特征多项式给出。即使固定不变量 \(\tau\) 和 \(\sigma\)，相对相位仍可改变最小配对的符号。 [固定右核的精确公式与复算](replay/ch39-cyclic-qutrit-amplification/negative-phase.md)
+
+## 《OMEGA 统一》附录的有理句子、首两枚纵标与原生读数证书
+
+下列程序由《OMEGA 统一》的附录页逐个引用，每个程序的文件头写明它检查的命题、记号与运行方式。区间证书用 python-flint 0.9.0 的球算术，精确证书只用整数与有理数。
+
+**附录 C.13：有理句子。** 规范句子的欧拉乘积形式在 $x\ge5000$ 时由一组常数不等式推出，$2\le x<5000$ 逐个检查。[欧拉乘积形式](replay/euler-product-sentence-certificate.py)。狄利克雷 GRH 句子在 $1\le m\le65280$ 上无条件检查，显式界的常数与 $s=0$ 处的常数用区间算术给出。[狄利克雷 GRH 句子](replay/dirichlet-grh-sentence-certificate.py)。大素数的两层移除界及其下侧、乘性权的双侧界与二进估计的比值形式用精确算术检查。[大素数移除](replay/large-prime-removal-certificate.py)。窄带 $M/q-261/250\le\Upsilon_M\le(1+1/q)M/q-283/500$ 归结为对一切整数 $N\ge2^7$ 的不等式，由两条 $36$ 项阶梯函数证明，程序检查阶梯、常数与有限范围。[窄带与细深度比值](replay/narrow-band-certificate.py)。有界秩的有理 Robin 句子用整数判定：先列出压缩形的全部违例，再列出同秩的全部违例；默认参数是 $g=177/100$、$K=1024$、秩 $23$。[有界秩 Robin 句子](replay/bounded-rank-robin-certificate.py)。
+
+**附录 C.14：首两枚正纵标。** 三个偶窗的认证依次把半带宽降到 $64/25<\log13$、$41/20<\log8$ 与 $15/8<\log7$，素数和依次只含八个、五个与四个素数幂。[八个素数幂](replay/first-two-ordinates-eight-prime-power-certificate.py) · [五个素数幂](replay/first-two-ordinates-five-prime-power-certificate.py) · [四个素数幂](replay/first-two-ordinates-four-prime-power-certificate.py)。放宽定位框后，三个、两个、一个与零个素数幂各有一份证书。[放宽定位框](replay/first-two-ordinates-box-width-ladder-certificate.py)。
+
+反方向有两条结论。半带宽不超过 $1121/1000$ 时，第二个框没有第二定位窗；证明用到零点纵标的间隔。[半带宽下界 $1121/1000$](replay/first-two-ordinates-band-lower-bound-certificate.py)。半带宽严格小于 $\log5$ 时同样没有，证明只用显式公式的素数一侧，不用任何零点的位置；这条结论覆盖前一条。[证明](replay/first-two-ordinates-log5-obstruction.md) · [区间证书](replay/first-two-ordinates-log5-obstruction-certificate.py)。$\log5$ 与 $15/8$ 之间没有严格结论，只有有限维空间里的浮点极值比，它不是证明。[极值比的数值](replay/first-two-ordinates-extremal-ratio.py)。
+
+**附录 D.8.2：三条相同臂。** 十二射线标定下，$x\ge4$ 的臂在锥内没有拟合，$x\le4$ 时读数满足 $q>q_{\triangle}$，除非 $(x,z)=(1,1)$。程序复算证明引用的每一步，前三部分精确，第四部分用球算术。[三条相同臂](replay/native-symmetric-arm-certificate.py)，另需 SymPy 与 NumPy。
+
+**附录 A：原生 Haar 矩。** 添上两枚无理标签 $(1+i)/\sqrt2$ 与 $(1+j)/\sqrt2$ 后，$100$ 个地址落在 $24$ 条射线上，对称律满足六阶矩的全部 $84$ 个方程。公分母不超过给定上界的两枚有理标签都不满足，程序用精确有理秩逐对排除。[两枚标签与六阶矩](replay/two-label-sixth-moment-certificate.py)。
