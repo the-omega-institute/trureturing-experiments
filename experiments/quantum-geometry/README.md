@@ -882,3 +882,9 @@ The same section asks which complements on one cell do not come from an inclusio
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/f4-cell-compatible-complements-certificate.py
 ~~~
+
+Appendix O.2.6 of the book treats the open Tribonacci hopping chain of free fermions at half filling, at the strong-bond filling and at the two dimer fillings. For every other chemical potential in a gap of the bulk spectrum, the entropy of every interval of every finite chain is at most $12/\delta+2\log2\,(\lvert n-n_F\rvert+2)$, where $\delta$ is the distance to the bulk spectrum, $n$ the particle number and $n_F$ the number of levels below the chemical potential; the strong-bond filling gets the explicit bound $8/(1-\rho-\rho^2)$ without an area-law theorem. The [proof note](tribonacci-gap-filling-area-law.md) gives the derivations and the numerics at rational fillings inside the spectrum, where the entropy grows with the logarithm of the interval length except for one case that the numerics do not decide. The [replay](replay/tribonacci-gap-filling-area-law-certificate.py) needs numpy and scipy; its default run tests the lemmas and inequalities on sample chains in about one minute, and `--full` recomputes the numerical tables.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/tribonacci-gap-filling-area-law-certificate.py
+~~~
