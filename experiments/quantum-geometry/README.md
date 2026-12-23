@@ -870,3 +870,9 @@ In §38.58 the 4096 coordinatewise $\mathbb F_4$-affine maps of $\{0,\dots,63\}$
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/two-probe-monoid-certificate.py
 ~~~
+
+Section 38.59 asks how the eight-element Boolean algebra of coordinate subspaces of one cell $\mathbb F_4^3$ extends to the subspaces that are not parallel to the axes. The lattice of all linear subspaces of $\mathbb F_4^n$ has no orthocomplement for any $n\ge2$. For $n=3$ exactly ten inclusion-reversing involutions extend the coordinate complement, two up to rescaling the axes; the subspaces on which each is an orthocomplement form an orthomodular lattice with 81 or 12 two-valued states. With four or more axes there are none. The [proof note](f4-cell-orthocomplement.md) gives the derivations, and the [exact replay](replay/f4-cell-orthocomplement-certificate.py) needs only the Python standard library and takes about ten seconds.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/f4-cell-orthocomplement-certificate.py
+~~~
