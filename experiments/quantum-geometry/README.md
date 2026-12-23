@@ -900,3 +900,9 @@ Appendix N of the book preconditions the Nyman–Beurling Gram matrix $G$ of siz
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/nb-truncation-preconditioner-bounds-certificate.py
 ~~~
+
+Section 38.59 asks whether effective realizability assemblies built from the monoid $\mathcal M_{4096}$ and payload throat coalgebras are closed under constructive power objects without ambient power sets. No category of assemblies over at least two realizers has a subobject classifier, whatever its trackers are, so none has power objects; the counterexample uses two-element sets and needs no power set. With trackers from $\mathcal M_{4096}$ there are not even binary products or a natural numbers object, and $\mathcal M_{4096}$ is not a partial combinatory algebra. Left $\mathcal M_{4096}$-sets form a topos whose 20 truth values are the down-sets of the Boolean core $\mathcal B_8$. The finite ones form a topos without a natural numbers object, in which the power object of the 64 constants has exactly 679239251011112448750894929895195968870 elements; this value comes from a counting formula that the replay compares with direct enumeration only in the smaller cases. Its $\neg\neg$-separated objects are just sets. The [proof note](m4096-assemblies-power-objects.md) gives the derivations and what each reading of "without ambient power sets" yields. The [exact replay](replay/m4096-assemblies-power-objects-certificate.py) needs only the Python standard library and takes under a minute.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/m4096-assemblies-power-objects-certificate.py
+~~~
