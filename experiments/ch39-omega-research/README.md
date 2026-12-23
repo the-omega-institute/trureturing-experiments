@@ -3259,4 +3259,6 @@ python3 ch39-heldout-schur-threshold.py
 
 **附录 D.9：余弦读数方差的首项常数。** 两条矩上界下用有噪余弦读数估计方差时，定中心二阶矩估计的常数至少是 $2\cdot3^{-5/4}$；四个节点 $(\theta_0,\pi-\theta_0,\pi+\theta_0,2\pi-\theta_0)$（$\theta_0=\arccos(1/\sqrt3)$）恰好取到，整数节点 $(7,16,30,39)$ 的常数介于 $0.5065573$ 与 $0.50655746$ 之间。说明写出全部证明，另含律可放在任意实数高度时的精确首项常数、实际纵标上由整数关系决定的两种情形，以及读数时刻与测点数的下界。程序用球算术与精确有理运算复算两组节点的界，约一秒。[证明](replay/cosine-variance-leading-constant.md) · [区间证书](replay/cosine-variance-leading-constant-certificate.py)。
 
+**附录 A：原观测窗实现字的重量。** 只观测到滞后 $363$ 的原窗口里，实现字的长度是 $729r$。窗口计数的 Cauchy–Schwarz 不等式、自相关的总和恒等式与半计数的次可加性，加上五张傅里叶对偶证书，给出：长 $2\cdot729$ 的实现字取补后重量只能是 $58$ 或 $59$，长 $3\cdot729$ 的在 $87$ 与 $92$ 之间。说明同时证明这些线性条件排除不了任何长度：表 $r\,A_1(d\bmod729)$ 对每个 $r$ 都满足它们。最短周期的上下界 $2\cdot729$ 与 $21\cdot729$ 不变。程序用精确整数与球算术核对 $45$ 项，约两分钟，需要 `python-flint`。[说明](replay/waist-original-window-word-weights.md) · [证书](replay/waist-original-window-word-weights-certificate.py)。
+
 **附录 A：原生 Haar 矩。** 添上两枚无理标签 $(1+i)/\sqrt2$ 与 $(1+j)/\sqrt2$ 后，$100$ 个地址落在 $24$ 条射线上，对称律满足六阶矩的全部 $84$ 个方程。公分母不超过给定上界的两枚有理标签都不满足，程序用精确有理秩逐对排除。[两枚标签与六阶矩](replay/two-label-sixth-moment-certificate.py)。
