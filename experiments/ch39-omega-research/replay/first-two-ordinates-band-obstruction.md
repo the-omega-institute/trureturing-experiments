@@ -4,6 +4,8 @@
 
 复算程序是同目录的 `first-two-ordinates-band-obstruction-certificate.py`。
 
+**后续。** 换一组数值参数后，同一证明把两个上限推到 $3731/2000$ 与 $8831/5000$，见同目录的 `first-two-ordinates-band-obstruction-supplement.md`；另一侧，半带宽 $747/400$ 与 $17683/10000$ 的定位窗存在，见 `first-two-ordinates-fourier-locator.md`。本文其余部分记录的是原参数下的结果。
+
 ## 证据怎么标
 
 每一步后面用括号注明它靠什么成立。
@@ -304,7 +306,7 @@ python3 -B first-two-ordinates-band-obstruction-certificate.py --B0 log5 --prese
 | 第二个框，$B_0=\log5$ | 200 秒 | 105 秒 |
 | 第一个框，$B_0=\log5$ | 251 秒 | 111 秒 |
 
-单核独占时用时接近 CPU 一列。同目录的 `run-output/` 存有这四次运行与全部对照运行的完整输出。
+单核独占时用时接近 CPU 一列。各次运行的输出没有随本文发布。
 
 ## 没有覆盖的部分
 

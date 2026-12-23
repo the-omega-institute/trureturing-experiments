@@ -174,6 +174,8 @@ ap.add_argument('--B0', default=None, help='log5 or a rational p/q (default 3727
 ap.add_argument('--box', nargs=2, default=None, help='decimal box endpoints (control runs)')
 ap.add_argument('--R', type=int, default=None, help='tail radius R (control runs)')
 ap.add_argument('--R1', type=int, default=None, help='end of the bisection interval [R, R1] (control runs)')
+ap.add_argument('--Mh', type=int, default=None, help='basis functions per sector')
+ap.add_argument('--prec', type=int, default=None, help='working precision in bits')
 ap.add_argument('--mutate', default='none', choices=['none', 'noP', 'drop5', 'half5', 'logpi', 'nofarerr', 'notail'])
 args = ap.parse_args()
 BOXES = {'second': ('21.022039636', '21.022039642'), 'first': ('14.134725139', '14.134725145')}
@@ -188,6 +190,8 @@ else:
     PAR = dict(R=496, R1=704, Mh=360, N=64, far=(16, 8, 48, 10), prec=900, R2=800, N2=64, lam0='1e-26')
 if args.R is not None: PAR['R'] = args.R
 if args.R1 is not None: PAR['R1'] = args.R1
+if args.Mh is not None: PAR['Mh'] = args.Mh
+if args.prec is not None: PAR['prec'] = args.prec
 MUT = args.mutate
 ctx.prec = PAR['prec']
 T0 = time.time(); C0 = time.process_time()
