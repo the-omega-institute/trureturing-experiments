@@ -895,6 +895,18 @@ Appendix O.2.6 of the book treats the open Tribonacci hopping chain of free ferm
 python3 -B experiments/quantum-geometry/replay/tribonacci-gap-filling-area-law-certificate.py
 ~~~
 
+Two further gaps of the same chain come from pairs of $B$ dimers joined by one $A$ bond. The [note on pair-block gaps](tribonacci-pair-block-gaps.md) proves that for $0<\rho\le1/4$ no finite open chain has an eigenvalue in $[-\rho-\rho^2/2+\rho^4,\,-\rho-8\rho^3/5]$, with exactly $\#C+\#BAB$ levels below it, and that for $0<\rho\le3/10$ none has an eigenvalue in $[-\rho+3\rho^4/2,\,-\rho+\rho^2/2-11\rho^3/10]$, with exactly $\#B+\#C-\#BAB$ levels below it. Rational interval certificates along the pivot recursion extend the two statements to $\rho\le403/1000$ and $\rho\le401/1000$ for all chains, and for long chains to $\rho\le0.474082109375$ and $\rho\le1/2$. The bulk gaps with integrated density of states $\beta^{-3}+\beta^{-5}$ and $\beta^{-2}+\beta^{-3}-\beta^{-5}$ are therefore open in these ranges, and the interval entropy at the corresponding fillings is bounded uniformly in the chain. For $0.474082109375<\rho\le1/2$ the first of the two gaps is seen only in floating point. The default run takes about two minutes on one core; `--full` adds the long certificates and the floating-point scans and takes about 40 minutes, and `--only` runs one stage.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/tribonacci-pair-block-gaps-certificate.py
+~~~
+
+A third [note](tribonacci-in-spectrum-entropy.md) treats a chemical potential inside the bulk spectrum. It proves directly that the integrated density of states in every gap lies in $\mathbb Z[\beta]$, so every rational density has its Fermi energy inside the spectrum, and it bounds the interval entropy by the logarithm of the transfer-matrix norms over the interval. Neither unboundedness of the entropy nor a logarithmic bound is proved at any energy of the spectrum other than zero. The replay also certifies, by integer Sturm counts, that the near-degenerate Fermi level at density $1/3$ and $\rho=1/2$ on the chains of 10608 sites is a triplet with splittings of about $3.7\times10^{-14}$. The derivations of this note have not been checked by a second reader. The run takes about one minute on one core.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/tribonacci-in-spectrum-entropy-certificate.py
+~~~
+
 Section 38.59 of the book asks for a designated-value consequence relation on the four states of an axis that is not explosive and is compatible with the eight coordinate projections. If conjunction and disjunction are lattice operations, the two classical states form a Boolean subalgebra and disjunction is the De Morgan dual of conjunction, the algebra is unique and is Belnap's four-valued lattice, and exactly two such relations exist: one validates adjunction and has no theorems, the other validates excluded middle and fails adjunction. The [proof note](four-valued-consequence-on-one-cell.md) proves this, gives a sound and complete calculus for the first relation, counts the relations that appear when the lattice laws are dropped, and compares both with the two orthomodular lattices on the cell. The [replay](replay/four-valued-consequence-certificate.py) uses only the standard library and takes under a minute.
 
 ~~~sh
