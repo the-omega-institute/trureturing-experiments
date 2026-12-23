@@ -864,3 +864,9 @@ Section 38.33 asks whether a symmetry of the eight-address model selects a decoh
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/covariant-generator-cone-certificate.py
 ~~~
+
+In §38.58 the 4096 coordinatewise $\mathbb F_4$-affine maps of $\{0,\dots,63\}$ are recovered from their values at the two probes $0$ and $21$. Call a pair of points good when its two values determine every element of a transformation monoid and every pair of values occurs. Three-axis independence together with goodness of every pair that differs in all three coordinates forces this 4096-element monoid, and neither condition can be dropped. Without three-axis independence there are 529 monoids whose good pairs are exactly these pairs, in 28 conjugacy classes; all have unit group $A_4^3$ and contain the constants, and only the coordinatewise affine monoid is regular. The standard-library replay checks the one-axis case on two to six points, a graph-colouring count, the reading data and one explicit monoid per class, a cross-axis counterexample and two further examples. [Proof and exact replay](two-probe-monoid.md)
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/two-probe-monoid-certificate.py
+~~~
