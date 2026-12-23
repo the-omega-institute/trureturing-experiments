@@ -894,3 +894,9 @@ Section 38.59 of the book asks for a designated-value consequence relation on th
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/four-valued-consequence-certificate.py
 ~~~
+
+Appendix N of the book preconditions the Nyman–Beurling Gram matrix $G$ of size $N$ with its spatial truncation $M_N$ and asks for an upper bound $N^{o(1)}$, or a power of $\ln N$, for the largest eigenvalue $\Lambda_N$ of $M_N^{-1/2}GM_N^{-1/2}$. The note [nb-truncation-preconditioner-bounds.md](nb-truncation-preconditioner-bounds.md) proves an explicit lower bound for $\Lambda_N$ by a window sum of the Mertens function, from which $\Lambda_N=O(N^\theta)$ with $\theta<1$ gives a zero-free half-plane $\operatorname{Re}s>\frac{1+\theta}{2}$; an unconditional upper bound $1+24N(\ln N)^2+118N\ln N+350N$ that uses no information about the zeros; and a lower bound $\exp((\sqrt2+o(1))\sqrt{\ln N}/\ln\ln N)$, so no power of $\ln N$ bounds $\Lambda_N$. The three proofs are written out in the note. The replay checks the identities behind the first bound in exact arithmetic, the lemmas of the other two on instances in floating point, and the table of computed $\Lambda_N$ for $N$ up to $512$; `--rows 1024 2048 3072 4096` repeats the table checks for the larger sizes. Whether $\Lambda_N=N^{o(1)}$ holds is not decided.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/nb-truncation-preconditioner-bounds-certificate.py
+~~~
