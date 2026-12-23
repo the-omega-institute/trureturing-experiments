@@ -906,3 +906,9 @@ Section 38.59 asks whether effective realizability assemblies built from the mon
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/m4096-assemblies-power-objects-certificate.py
 ~~~
+
+Section 39.20 asks how the chart transitions between cells with their own centres and the gated three-phase rotations combine into a discrete gauge field. With the base-4 digits of an address read as elements of $\mathbb F_4$, the gated phase about the centre $a$ is the homothety $w\mapsto a+\omega(w+a)$, and the 64 charts together with the 64 gated phases generate the group of translations and homotheties of $\mathbb F_4^3$, of order 192; its commutator subgroup is the 64 translations, the quotient is cyclic of order 3, and it has 24 conjugacy classes. A connection made of chart transitions alone is pure gauge. Composed literally as in the problem statement, the centres drop out of every gauge-invariant quantity and the holonomy of a closed path is a power of one gated phase, the exponent being the net gate count; a translation-valued field strength needs a different transport rule. Flat connections on a periodic three-dimensional lattice fall into 87408 gauge classes, and into 1374 on a two-dimensional one. The [note](chart-transition-holonomy-group.md) gives the derivations and states what remains a modelling choice or open: the transport rule, the dynamics of the centres, the action and the continuum limit. The [exact replay](replay/chart-transition-holonomy-group-certificate.py) needs only the Python standard library and takes under half a minute.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/chart-transition-holonomy-group-certificate.py
+~~~
