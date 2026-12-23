@@ -20,7 +20,7 @@
 
    其中 $\Omega(r)=\operatorname{Re}\psi(\tfrac14+\tfrac{ir}2)-\log\pi$，$\psi$ 是双伽马函数，$\widehat H(x)=\int H(u)e^{-ixu}\,du$。这是 Carneiro–Chandee–Milinovich 的引理 5（arXiv:1309.1526v1）对偶函数除以 $2$ 的写法，以黎曼猜想为前提；附录 C.14 用同一写法，前提由冻结定理 `D5/S3/Zeros/GRH.riemannHypothesis` 提供。
 2. **Akhiezer 分解定理。** 指数型为 $\sigma$、在实轴上非负且可积的整函数可写成 $\lvert F\rvert^2$（在实轴上），$F$ 是指数型 $\sigma/2$ 的整函数。
-3. **半平面上的 Phragmén–Lindelöf 原理。**
+3. **半平面上的 Phragmén–Lindelöf 原理。** 设 $f$ 在闭上半平面解析且有指数型，在实轴上 $\lvert f\rvert\le M$，记 $h=\limsup_{y\to+\infty}y^{-1}\log\lvert f(iy)\rvert$。则在上半平面 $\lvert f(z)\rvert\le Me^{h\operatorname{Im}z}$。
 4. **Bernstein 椭圆上的切比雪夫系数界。** $f$ 在焦点为 $\pm1$、半轴之和为 $\rho$ 的椭圆内解析且 $\lvert f\rvert\le M$ 时，$f=\sum_k a_kT_k$ 的系数满足 $\lvert a_k\rvert\le2M\rho^{-k}$。
 5. **球贝塞尔函数与勒让德多项式的标准恒等式**，用到的每一条在证明里写出。
 
@@ -48,7 +48,7 @@ $$\mathcal Q(F):=-S(qF^2)=p\,F(i/2)^2+\frac1{4\pi}\int_{\mathbb R}W(r)F(r)^2\,dr
 
 $$\widetilde K=G_e^2+G_o^2+J_e^2+J_o^2 .$$
 
-**第 4 步：衰减。** 实轴上四个部分的平方都不超过 $\widetilde K$（对偶部分用 $G_e(u)^2\le\tfrac12(G(u)^2+G(-u)^2)$ 与 $\widetilde K$ 的偶性），所以每个部分 $\ll(1+\lvert u\rvert)^{-(5+\delta)/2}$。设 $g$ 是指数型 $s$ 的整函数，在实轴上 $\lvert g(x)\rvert\le M(1+\lvert x\rvert)^{-a}$。函数 $g(z)(z+i)^ae^{isz}$ 在上半平面有指数型，在实轴与正虚轴上有界，由 Phragmén–Lindelöf 原理它在上半平面有界；下半平面同理。所以在每个水平带内 $\lvert g(x+iy)\rvert\ll(1+\lvert x\rvert)^{-a}$。取 $a=(5+\delta)/2$：四个 $qG_\bullet^2$ 都满足 (GW) 的条件，$\int r^4G_\bullet^2<\infty$，并且 $\widehat{qG_\bullet^2}$ 的支撑含于 $[-\sigma,\sigma]\subset(-\log5,\log5)$。
+**第 4 步：衰减。** 实轴上四个部分的平方都不超过 $\widetilde K$（对偶部分用 $G_e(u)^2\le\tfrac12(G(u)^2+G(-u)^2)$ 与 $\widetilde K$ 的偶性），所以每个部分 $\ll(1+\lvert u\rvert)^{-(5+\delta)/2}$。设 $g$ 是指数型 $s$ 的整函数，在实轴上 $\lvert g(x)\rvert\le M(1+\lvert x\rvert)^{-a}$。函数 $f(z)=g(z)(z+i)^ae^{isz}$ 在闭上半平面解析（$z+i$ 在那里不为零），有指数型。在实轴上 $\lvert f\rvert\le M$，因为 $\lvert x+i\rvert\le1+\lvert x\rvert$。沿正虚轴，$g$ 的增长率不超过 $s$，$e^{isz}$ 贡献 $-s$，$(z+i)^a$ 只有多项式增长，所以上面第 3 条里的 $h$ 满足 $h\le0$，上半平面里 $\lvert f\rvert\le M$。下半平面用 $g(z)(z-i)^ae^{-isz}$ 同样处理。又 $\lvert z\pm i\rvert\ge(1+\lvert x\rvert)/\sqrt2$，所以在每个水平带 $\lvert y\rvert\le c$ 内 $\lvert g(x+iy)\rvert\le2^{a/2}Me^{sc}(1+\lvert x\rvert)^{-a}$。取 $a=(5+\delta)/2$：四个 $qG_\bullet^2$ 都满足 (GW) 的条件，$\int r^4G_\bullet^2<\infty$，并且 $\widehat{qG_\bullet^2}$ 的支撑含于 $[-\sigma,\sigma]\subset(-\log5,\log5)$。
 
 **第 5 步：线性。** $H=q\widetilde K-cq\varphi$，各项都满足 (GW) 的条件，于是
 
@@ -131,7 +131,7 @@ $a_k$ 是写在程序里的 $14$ 个精确有理数，两个框各一组。它�
 | $\Omega(R)-c_2$ | $0.76532622\ldots>0$ | 同左 |
 | $c_R$ | $0.0600841\ldots$ | $0.0605319\ldots$ |
 | 每个矩阵元的求积误差 | $\le7.47\times10^{-29}$ | $\le5.36\times10^{-29}$ |
-| $\delta_1$，$\delta_2$ | $1.74\times10^{-44}$，$1.44\times10^{-96}$ | $1.76\times10^{-44}$，$1.45\times10^{-96}$ |
+| $\delta_1$，$\delta_2$ | $\le1.74\times10^{-44}$，$\le1.44\times10^{-96}$ | $\le1.76\times10^{-44}$，$\le1.45\times10^{-96}$ |
 | $\eta$（偶扇区，奇扇区） | $4.54\times10^{-12}$，$3.04\times10^{-14}$ | $3.27\times10^{-11}$，$2.48\times10^{-13}$ |
 | $\mu_0$，$\mu_1$ | $\le6.52\times10^{6}$，$\le2.31\times10^{6}$ | $\le1.07\times10^{10}$，$\le2.59\times10^{9}$ |
 | $\Phi_1$ | $\le4.77\times10^{6}$ | $\le2.06\times10^{5}$ |
