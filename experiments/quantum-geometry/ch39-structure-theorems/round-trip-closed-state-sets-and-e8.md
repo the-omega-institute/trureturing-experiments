@@ -1,0 +1,468 @@
+# Round-trip closed sets of states: root systems, the 240 roots of $E_8$, or whole spheres
+
+Two unit vectors $x,w$ determine a third one: go from $w$ to $x$ and continue by the same step on the great circle through both. The result is $s_x(w)=2\langle x,w\rangle x-w$. A set of states that contains such a *round trip* with any two of its states can be finite, and this note determines when. States *generate* the smallest topologically closed set that contains them and is closed under round trips and under $x\mapsto-x$.
+
+- **All closed sets.** A topologically closed set of unit vectors that is closed under round trips and under $x\mapsto-x$ splits into mutually orthogonal pieces. Each piece is a whole sphere or the finite root system of a reflection group.
+- **Two qubits.** Take the six stabiliser states of a qubit with suitable phases, 24 vectors in all. The products of two of them generate the 240 roots of $E_8$, up to a common factor. Of these, 144 are products and 96 are maximally entangled. One more state makes the set the whole sphere $S^7$.
+- **Three qubits or more.** Give each qubit its own set of states. Suppose each set spans the real four-dimensional space of the qubit and does not split into two mutually orthogonal parts. Then the products generate every state of the register. Four suitable vectors per qubit are enough, and no choice of the states or their phases leads to a finite closed set.
+
+## 1. The question
+
+[Section 39.3](https://github.com/the-omega-institute/trureturing-books/blob/e22ddf536be1e19489a086063aa8823e2acd1623/books/quantum-geometry/en/ch39-s26-axiom-omega-quantum-mechanics-five-postulates.md) of *Geometric Intuition for Quantum Computing* builds the state space of several qubits from the comparison of unit vectors. The *round-trip reflection* $s_x(w)=2\thinspace\mathrm{Re}\langle x,w\rangle x-w$ is one of its basic operations. (The book calls a single system with the state space $S^3\subset\mathbb C^2$ a ternion. Here it is called a qubit.) Two remarks of that section are the starting point.
+
+- The remark "Systems of Other Dimensions" shows that a topologically closed, *connected* set of unit vectors that is closed under round trips is a single point or a great sphere. It also treats sets that are invariant under all global phases. Closed sets that are neither connected nor invariant under phases are left out.
+- The remark "One Clock for Composites" assumes, as its input (5), that *all* product unit vectors are states and that the set of states is closed under round trips. Entangled states then follow.
+
+This leaves four questions.
+
+1. What are all topologically closed sets that are closed under round trips?
+2. Is there a finite set of states for one qubit, and for two, that contains enough product states and is closed?
+3. Can input (5) be weakened to finitely many product states? For how many qubits, and which states?
+4. The six stabiliser states are rays. How does the answer depend on the phases chosen for them?
+
+Theorem 1 answers the first question, Theorems 2 and 6 the second, Theorems 3 and 4 the third, Theorem 5 the fourth.
+
+## 2. Definitions
+
+**Spaces.** $V$ is a real inner product space of finite dimension and $S(V)$ its unit sphere. $\mathbb C^n$ is regarded as $\mathbb R^{2n}$ with the coordinates $(\mathrm{Re}\thinspace z_1,\mathrm{Im}\thinspace z_1,\mathrm{Re}\thinspace z_2,\dots)$ and the real inner product $\langle x,w\rangle=\mathrm{Re}\langle x\mid w\rangle$. The Hermitian product $\langle x\mid w\rangle$ is conjugate-linear in $x$, so $\mathrm{Im}\langle x\mid w\rangle=\langle ix,w\rangle$. The number $\langle x,w\rangle$ for unit vectors is called their *overlap*. *Orthogonal* refers to $\langle\cdot,\cdot\rangle$ unless rays are meant. *Spanning* means over $\mathbb R$.
+
+**Round trips.** For $x\in S(V)$ put
+
+$$
+s_x(w)=2\langle x,w\rangle x-w,\qquad r_x(w)=w-2\langle x,w\rangle x=-s_x(w). \tag{1}
+$$
+
+$r_x$ is the reflection in the hyperplane orthogonal to $x$. Both maps are orthogonal and are their own inverse. A set $A\subseteq S(V)$ is *round-trip closed* if it is topologically closed, $A=-A$, and $s_x(w)\in A$ for all $x,w\in A$. Because $A=-A$, the last condition says $r_x(A)=A$ for all $x\in A$. The symmetry $A=-A$ costs little: if a topologically closed $A$ satisfies only the last condition, then $A\cup(-A)$ is round-trip closed, since $s_{-x}=s_x$ and $s_x(-w)=-s_x(w)$. Intersections of round-trip closed sets are round-trip closed. So every $S\subseteq S(V)$ lies in a smallest round-trip closed set, its *hull* $\mathrm{hull}(S)$. If $g$ is an orthogonal map, $gs_xg^{-1}=s_{gx}$ and $\mathrm{hull}(gS)=g\thinspace\mathrm{hull}(S)$.
+
+**Connected sets.** Join $x,y\in S$ by an edge if $\langle x,y\rangle\ne0$. $S$ is *connected* if this graph is connected, and the *components* of $S$ are those of the graph. The word *topologically connected* is used for the usual notion.
+
+**Unit normals.** A finite reflection group $W$ on $V$ is a finite group generated by reflections. It is *irreducible* if it contains a reflection and $0$ and $V$ are its only invariant subspaces. $\hat\Phi(W)$ is the set of all unit vectors $x$ with $r_x\in W$, the *unit normals* of $W$. The *rank* of a set of vectors is the dimension of its span. By Coxeter's classification the irreducible finite reflection groups have the types $A_n$, $B_n$, $D_n$, $E_6$, $E_7$, $E_8$, $F_4$, $H_3$, $H_4$ and $I_2(m)$ with $m\ge5$ (the symmetry group of the regular $m$-gon), and two groups of the same type are conjugate by an isometry. The following facts are used. $\varphi=\frac{1+\sqrt5}2$.
+
+| Type | Unit normals, up to an isometry | Number | Possible overlaps |
+| --- | --- | ---: | --- |
+| $A_n$ | $(e_i-e_j)/\sqrt2$, $i\ne j$, in the span of these vectors in $\mathbb R^{n+1}$ | $n(n+1)$ | $0,\pm\frac12,\pm1$ |
+| $D_n$ | $(\pm e_i\pm e_j)/\sqrt2$, $i<j$ | $2n(n-1)$ | $0,\pm\frac12,\pm1$ |
+| $B_n$ | the vectors of $D_n$ and $\pm e_i$ | $2n^2$ | $0,\pm\frac12,\pm\frac1{\sqrt2},\pm1$ |
+| $E_8$ | the vectors of $D_8$ and $\frac1{2\sqrt2}(\pm1,\dots,\pm1)$ with an even number of minus signs | $240$ | $0,\pm\frac12,\pm1$ |
+| $F_4$ | the vectors of $B_4$ and $\frac12(\pm1,\pm1,\pm1,\pm1)$ | $48$ | $0,\pm\frac12,\pm\frac1{\sqrt2},\pm1$ |
+| $H_4$ | $\pm e_i$, $\frac12(\pm1,\pm1,\pm1,\pm1)$ and the even permutations of $\frac12(\pm\varphi,\pm1,\pm\varphi^{-1},0)$ | $120$ | $0,\pm\frac12,\pm1,\pm\frac\varphi2,\pm\frac1{2\varphi}$ |
+
+Here $n\ge1$ for $A_n$, $n\ge2$ for $B_n$ and $n\ge4$ for $D_n$. The irreducible types of rank 4 are $A_4,B_4,D_4,F_4,H_4$, with $20,32,24,48,120$ unit normals. Those of rank 8 are $A_8,B_8,D_8,E_8$, with $72,128,112,240$. In rank $n\ge9$ there are only $A_n,B_n,D_n$. Put
+
+$$
+J=\lbrace0,\pm\tfrac12,\pm\tfrac1{\sqrt2},\pm1\rbrace .
+$$
+
+So in an irreducible set of unit normals of rank at least 8 all overlaps lie in $J$. A set of vectors is said to be *of type* $X$ if it is the image of the set $X$ of the table under an isometry of its span. For the types that are not in the table, the set of unit normals of a group of type $X$ takes the place of the table entry.
+
+**Local states.** The six stabiliser rays of a qubit have the representatives $\lvert0\rangle$, $\lvert1\rangle$, $\lvert\pm\rangle=(\lvert0\rangle\pm\lvert1\rangle)/\sqrt2$ and $\lvert\pm i\rangle=(\lvert0\rangle\pm i\lvert1\rangle)/\sqrt2$. They form three pairs of orthogonal rays, $\lbrace0,1\rbrace$, $\lbrace+,-\rbrace$ and $\lbrace+i,-i\rbrace$. Two rays of different pairs satisfy $\lvert\langle r\mid s\rangle\rvert=\frac1{\sqrt2}$. Let $\mu_4=\lbrace1,i,-1,-i\rbrace$ and $\omega=e^{i\pi/4}=\frac{1+i}{\sqrt2}$. For six phases $\lambda=(\lambda_r)$ let
+
+$$
+L_\lambda=\bigcup_r\lambda_r\mu_4\lvert r\rangle\subset S(\mathbb C^2),
+$$
+
+a set of 24 vectors that depends on each $\lambda_r$ only up to a factor in $\mu_4$. The *tetrahedral set* $T$ is $L_\lambda$ with $\lambda_0=\lambda_1=\omega$ and the other four phases equal to 1. For $a,b\in\lbrace0,1,2,3\rbrace$ its elements are
+
+$$
+i^a\omega\lvert0\rangle,\qquad i^a\omega\lvert1\rangle,\qquad\tfrac1{\sqrt2}\bigl(i^a\lvert0\rangle+i^b\lvert1\rangle\bigr).
+$$
+
+In real coordinates $\sqrt2\thinspace T=\lbrace\pm e_a\pm e_b\rbrace$, so $T$ is of type $D_4$. (These are the vertices of the 24-cell, and an isometry sends them to the binary tetrahedral group, see Section 11.) A *pattern* is a choice $\varepsilon\in\lbrace0,1\rbrace^6$, with $L_\varepsilon=L_\lambda$ for $\lambda_r=\omega^{\varepsilon_r}$. In the order $0,1,+,-,+i,-i$ the pattern of $T$ is $(1,1,0,0,0,0)$ and that of $\omega T$ is $(0,0,1,1,1,1)$, since $\omega^2=i\in\mu_4$.
+
+**Products.** For $L_1,\dots,L_N\subseteq S(\mathbb C^2)$ let $L_1\otimes\dots\otimes L_N$ be the set of all $x_1\otimes\dots\otimes x_N$ with $x_k\in L_k$. It lies in $S(\mathbb C^{2^N})=S^{2^{N+1}-1}$. For equal factors write $P_N(L)$. The *concurrence* of a unit vector $\psi\in\mathbb C^4$ is $C(\psi)=2\lvert\psi_{00}\psi_{11}-\psi_{01}\psi_{10}\rvert\in[0,1]$. It is 0 exactly for product vectors and 1 exactly for maximally entangled ones.
+
+## 3. Results
+
+**Theorem 1 (all round-trip closed sets).** Let $A\subseteq S(V)$ be round-trip closed.
+
+1. $A$ has at most $\dim V$ components $A_1,\dots,A_m$. Their spans $V_1,\dots,V_m$ are mutually orthogonal, every $A_i$ is round-trip closed, and $A_i=A\cap V_i$.
+2. Each $A_i$ is the whole sphere $S(V_i)$ or finite. If it is finite, the restrictions to $V_i$ of the reflections $r_x$, $x\in A_i$, generate a finite reflection group $W_i$ that is irreducible on $V_i$, and $A_i=\hat\Phi(W_i)$. So $A_i$ is of one of the types $A_n$, $B_n$, $D_n$, $E_6$, $E_7$, $E_8$, $F_4$, $H_3$, $H_4$, $I_2(m)$.
+3. Conversely, let $V_1,\dots,V_m$ be mutually orthogonal nonzero subspaces and let each $A_i\subseteq V_i$ be $S(V_i)$ or $\hat\Phi(W_i)$ for an irreducible finite reflection group $W_i$ on $V_i$. Then $\bigcup A_i$ is round-trip closed, and the $A_i$ are its components.
+4. Let $\dim V\ge2$ and let $S\subseteq S(V)$ be connected and spanning. Then $\mathrm{hull}(S)$ is $S(V)$ or $\hat\Phi(W)$ for an irreducible finite reflection group $W$ on $V$. It is $S(V)$ if and only if it contains $x,y$ with $\frac1\pi\arccos\langle x,y\rangle$ irrational. It is enough that some overlap is rational and not in $\lbrace0,\pm\frac12,\pm1\rbrace$.
+5. A topologically connected round-trip closed set with more than one point is $S(U)$ for a subspace $U$ of dimension at least 2.
+
+**Theorem 2 (two qubits with tetrahedral states).** Let $E=\mathrm{hull}(P_2(T))\subseteq S^7$, and let $\Phi_{E_8}\subset\mathbb R^8=\mathbb C^4$ be the standard root system $\lbrace\pm e_a\pm e_b\rbrace\cup\lbrace\frac12(\pm1,\dots,\pm1)\rbrace$, with an even number of minus signs in the second set.
+
+1. $E=\frac{1+i}2\Phi_{E_8}$. So $E$ is of type $E_8$ and has 240 vectors.
+2. One round trip is enough: $E=P_2(T)\cup\lbrace s_x(w):x,w\in P_2(T)\rbrace$.
+3. The product vectors in $E$ are exactly the 144 vectors of $P_2(T)$. The other 96 have concurrence 1.
+4. The 240 vectors lie on 60 rays, four on each. These rays are the 60 stabiliser states of two qubits. More precisely, write such a ray with the vector $c$ whose first nonzero coordinate is 1. Then $c$ has $2^k$ nonzero coordinates, $k\in\lbrace0,1,2\rbrace$, all in $\mu_4$, and the four vectors of $E$ on the ray are $i^a\thinspace\omega^k2^{-k/2}c$.
+5. $E$ and $S^7$ are the only round-trip closed sets that contain $P_2(T)$. So adding any unit vector outside $E$ gives $S^7$.
+
+**Theorem 3 (three qubits or more, six stabiliser rays).** Let $N\ge3$ and let $\lambda$ be any six phases. Then $\mathrm{hull}(P_N(L_\lambda))=S^{2^{N+1}-1}$. The products over the three rays $\lvert0\rangle$, $\lvert+\rangle$, $\lvert+i\rangle$ alone have the same hull.
+
+The proof uses one pair of product states with overlap $\frac14$ and no classification. The next theorem covers all connected spanning local sets.
+
+**Theorem 4 (arbitrary local sets).** Let $N\ge2$, and let $L_1,\dots,L_N\subseteq S(\mathbb C^2)$ each be connected and span $\mathbb C^2$ over $\mathbb R$. They may be different.
+
+- (a) If $N\ge3$, then $\mathrm{hull}(L_1\otimes\dots\otimes L_N)=S^{2^{N+1}-1}$.
+- (b) If $N=2$, then $\mathrm{hull}(L_1\otimes L_2)$ is finite if and only if there are unitary matrices $U_1,U_2$ with $\mathrm{hull}(L_1)=U_1T$ and $\mathrm{hull}(L_2)=U_2T$. In this case it is $(U_1\otimes U_2)E$. Otherwise it is $S^7$.
+
+Each $L_k$ may consist of only four vectors, for example of any four that are linearly independent over $\mathbb R$ and pairwise not orthogonal.
+
+**Theorem 5 (phases of the six stabiliser rays).** Let $\lambda$ be any six phases.
+
+1. $\mathrm{hull}(L_\lambda)$ is finite if and only if $L_\lambda=\nu L_\varepsilon$ for a phase $\nu$ and a pattern $\varepsilon$. For 2 of the 64 patterns it is of type $D_4$, for 18 of type $B_4$ and for 44 of type $F_4$. The two are the patterns of $T$ and $\omega T$. The 18 are those that differ from one of these two on one or both rays of a single orthogonal pair and agree with it elsewhere.
+2. $\mathrm{hull}(P_2(L_\lambda))$ is finite if and only if $L_\lambda=\nu T$ for a phase $\nu$. It is then $\nu^2E$.
+
+**Theorem 6 (one qubit with tetrahedral states).** For an orthogonal pair $p=\lbrace r,r'\rbrace$ of stabiliser rays let $T_p$ be the set of the eight vectors of $T$ on these rays. Exactly eight round-trip closed sets contain $T$:
+
+- $T$ itself, of type $D_4$;
+- the three sets $T\cup\omega T_p$, of type $B_4$;
+- $T\cup\omega T$, of type $F_4$;
+- two sets of type $H_4$, the vertices of two regular 600-cells;
+- $S^3$.
+
+So the number of finite round-trip closed sets containing all $N$-fold products of tetrahedral states is 7 for $N=1$, 1 for $N=2$ and 0 for $N\ge3$.
+
+**Proposition 7 (finite sets of product states for every $N$).** For $N\ge1$ let $S_N$ consist of the vectors $i^a\lvert b\rangle$ and $(i^a\lvert b\rangle+i^c\lvert b'\rangle)/\sqrt2$, where $b,b'\in\lbrace0,1\rbrace^N$ differ in exactly one bit. $S_N$ is a connected spanning set of product vectors, and its hull is finite, of type $B_{2^{N+1}}$ with $2\cdot4^{N+1}$ vectors.
+
+So Theorem 4 needs all products of the local states, not just some connected and spanning set of product vectors.
+
+**Use of the classification.** Coxeter's classification enters through the list of types in Theorem 1(2) and through the table of Section 2. It is used for Theorem 2(5), Theorem 4, Theorem 6 and the "only if" parts and the types in Theorem 5. The rest does not depend on it. This includes the split into spheres and finite reflection groups, Theorem 2(1) to (4), Theorem 3 and Proposition 7.
+
+## 4. Two reflections make a rotation
+
+Let $x,y\in S(V)$ and $y=\cos\theta\thinspace x+\sin\theta\thinspace u$ with a unit vector $u\perp x$ and $\theta\in(0,\pi)$. The map $r_yr_x$ fixes all vectors orthogonal to $x$ and $u$. Also $r_x(x)=-x$, $r_x(u)=u$ and
+
+$$
+r_y(-x)=-x+2\cos\theta\,y=\cos2\theta\,x+\sin2\theta\,u,\qquad r_y(u)=u-2\sin\theta\,y=-\sin2\theta\,x+\cos2\theta\,u .
+$$
+
+So $r_yr_x$ is the rotation by $2\theta$ in the plane of $x$ and $u$, and
+
+$$
+(r_yr_x)^kx=\cos(2k\theta)\,x+\sin(2k\theta)\,u\qquad(k\ge0). \tag{2}
+$$
+
+If $x$ and $y$ lie in a round-trip closed set $A$, all these points lie in $A$. If $A$ is finite, $\theta/\pi$ is rational.
+
+**Rational cosines.** If $\theta/\pi$ and $\cos\theta$ are both rational, then $\cos\theta\in\lbrace0,\pm\frac12,\pm1\rbrace$. Indeed $2\cos\theta=e^{i\theta}+e^{-i\theta}$ is a sum of two roots of unity, hence an algebraic integer. A rational algebraic integer is an integer, and $\lvert2\cos\theta\rvert\le2$. This is Niven's theorem.
+
+## 5. Proof of Theorem 1
+
+**Lemma 1 (components).** Let $A$ be round-trip closed and let $Q$ be a component of $A$ with span $V_Q$. Then $Q=-Q$, $r_x(Q)=Q$ for all $x\in A$, and $Q=A\cap V_Q$. In particular $Q$ is round-trip closed. The spans of different components are orthogonal.
+
+*Proof.* For $y\in Q$ we have $\langle y,-y\rangle=-1\ne0$, so $-y\in Q$. Let $x\in A$ and $y\in Q$. If $\langle x,y\rangle=0$, then $r_x(y)=y$. Otherwise $x\in Q$, and $\langle r_x(y),x\rangle=-\langle x,y\rangle\ne0$ shows $r_x(y)\in Q$. So $r_x(Q)\subseteq Q$, with equality because $r_x$ is its own inverse. Vectors of different components are orthogonal by definition, hence so are the spans. Let $y\in A\cap V_Q$. As $y\ne0$ lies in the span of $Q$, some $q\in Q$ has $\langle y,q\rangle\ne0$. So $y\in Q$. Thus $Q=A\cap V_Q$, which is topologically closed. $\square$
+
+**Lemma 2 (accumulation gives a circle).** Let $A$ be round-trip closed, $x\in A$, and let $x_n\in A\setminus\lbrace\pm x\rbrace$ converge to $x$. Write $x_n=\cos\theta_n\thinspace x+\sin\theta_n\thinspace u_n$ with unit vectors $u_n\perp x$ and $\theta_n\in(0,\pi)$. If $u_n\to u$, then $\cos\psi\thinspace x+\sin\psi\thinspace u\in A$ for all $\psi$.
+
+*Proof.* $\theta_n\to0$. Let $\psi\in[0,2\pi)$ and let $k_n$ be the integer part of $\psi/2\theta_n$. Then $\lvert2k_n\theta_n-\psi\rvert\le2\theta_n\to0$. By (2) the point $\cos(2k_n\theta_n)\thinspace x+\sin(2k_n\theta_n)\thinspace u_n$ lies in $A$. It converges to $\cos\psi\thinspace x+\sin\psi\thinspace u$, and $A$ is topologically closed. $\square$
+
+The unit vectors $u_n$ lie in a compact set, so $u_n\to u$ can always be achieved by passing to a subsequence.
+
+**Lemma 3 (irrational angle).** Let $A$ be round-trip closed and let $x,y\in A$ have the overlap $\cos\theta$, $\theta\in(0,\pi)$, with $\theta/\pi$ irrational. Then $A$ contains the great circle through $x$ and $y$.
+
+*Proof.* The multiples $2k\theta$, $k\ge1$, are dense modulo $2\pi$. By (2) the set $A$ contains a dense subset of the circle, and $A$ is topologically closed. $\square$
+
+**Lemma 4 (growth).** Let $A$ be round-trip closed, and let $U$ be a subspace with $\dim U\ge2$ and $S(U)\subseteq A$. Let $a\in A$ lie neither in $U$ nor in $U^\perp$. Then $S(U+\mathbb Ra)\subseteq A$.
+
+*Proof.* Write $a=cf+se$ with unit vectors $f\in U$, $e\in U^\perp$ and $c,s>0$, $c^2+s^2=1$.
+
+*Step 1.* If $b=b_U+b_\perp\in A$ with $b_U\in U$ and $b_\perp\in U^\perp$, then $u'+b_\perp\in A$ for every $u'\in U$ with $\lvert u'\rvert=\lvert b_U\rvert$. For $u'\ne b_U$ let $d$ be the unit vector in the direction of $b_U-u'$. It lies in $S(U)\subseteq A$, and $r_d$ sends $b_U$ to $u'$ and fixes $b_\perp$.
+
+*Step 2.* Choose a unit vector $t\in U$ with $t\perp f$ and put $a_\psi=c(\cos\psi\thinspace f+\sin\psi\thinspace t)+se$, which lies in $A$ by Step 1. For $0<\psi<\pi$ it differs from $\pm a$. A direct computation gives $\langle a_\psi,a\rangle=1-c^2(1-\cos\psi)$ and
+
+$$
+a_\psi-\langle a_\psi,a\rangle a=c(1-\cos\psi)\bigl(-s^2f+cs\,e\bigr)+c\sin\psi\,t .
+$$
+
+For $\psi\to0$ the direction of this vector tends to $t$, since $(1-\cos\psi)/\sin\psi\to0$. By Lemma 2, $A$ contains $\cos\psi\thinspace a+\sin\psi\thinspace t$ for all $\psi$. The $e$-component of this vector is $s\cos\psi$, and its component in $U$ is $c\cos\psi\thinspace f+\sin\psi\thinspace t$. By Step 1, $\sqrt{1-\sigma^2}\thinspace f+\sigma e\in A$ for all $\sigma\in[0,s]$.
+
+*Step 3.* Put $p(\beta)=\cos\beta\thinspace f+\sin\beta\thinspace e$ and $\beta_0=\arcsin s>0$. So $p(\beta)\in A$ for $0\le\beta\le\beta_0$. By (2) with $x=f$ and $y=p(\beta)$, also $p(2k\beta)\in A$ for all $k$. Every angle in $(0,2\pi)$ has the form $2k\beta$ with $0<\beta\le\beta_0$. So $A$ contains the circle through $f$ and $e$.
+
+*Step 4.* Let $v=v_U+\sigma e$ be a unit vector in $U+\mathbb Re=U+\mathbb Ra$. The point $\lvert v_U\rvert f+\sigma e$ lies on the circle of Step 3. By Step 1, $v\in A$. $\square$
+
+**Lemma 5 (infinite components).** An infinite component $Q$ of a round-trip closed set $A$ is the sphere $S(V_Q)$ of its span.
+
+*Proof.* $Q$ is an infinite closed subset of a compact sphere. So there are $x\in Q$ and $x_n\in Q\setminus\lbrace\pm x\rbrace$ with $x_n\to x$. Lemma 2 gives a great circle in $A$, and it lies in $V_Q$ because $u_n\in\mathrm{span}(x,x_n)$. By Lemma 1 it lies in $Q$. Let $U\subseteq V_Q$ be a subspace of largest dimension with $S(U)\subseteq Q$. Then $\dim U\ge2$. Suppose $U\ne V_Q$. If every element of $Q$ were in $U$ or in $U^\perp$, connectedness would give $Q\subseteq U$, because $S(U)\subseteq Q$ is not empty. This contradicts $\mathrm{span}\thinspace Q=V_Q\ne U$. So some $a\in Q$ is in neither, and Lemma 4 gives $S(U+\mathbb Ra)\subseteq A\cap V_Q=Q$, contrary to the choice of $U$. $\square$
+
+**Lemma 6 (finite components).** Let $Q$ be a finite component of $A$. The restrictions $r_x|_{V_Q}$, $x\in Q$, generate a finite reflection group $W$ that is irreducible on $V_Q$, and $Q=\hat\Phi(W)$.
+
+*Proof.* $W$ permutes the finite set $Q$, and an element that fixes $Q$ pointwise is the identity on $V_Q$. So $W$ is finite. The set $Q$ satisfies the axioms of a root system for $W$: $Q\cap\mathbb Rx=\lbrace\pm x\rbrace$ and $r_x(Q)=Q$ for $x\in Q$. By a standard fact [Humphreys, Section 1.14], every reflection in $W$ is $r_x$ for some $x\in Q$. So $Q=\hat\Phi(W)$. Let $U\subseteq V_Q$ be invariant under $W$ and let $x\in Q$. From $r_x(u)=u-2\langle x,u\rangle x\in U$ for $u\in U$ we get $x\in U$ or $x\perp U$. So $Q$ is the union of $Q\cap U$ and $Q\cap U^\perp$, and one of them is empty because $Q$ is connected. Hence $U=V_Q$ or $U=0$. $\square$
+
+*Proof of Theorem 1.* Part 1 is Lemma 1, where mutually orthogonal nonzero spans number at most $\dim V$. Part 2 is Lemmas 5 and 6 together with the classification.
+
+*Part 3.* The union is topologically closed and symmetric. Let $x\in A_i$ and $w\in A_j$. For $i\ne j$ we get $s_x(w)=-w\in A_j$. For $i=j$ the case of a sphere is clear. In the other case $r_x\in W_i$, and for $r_w\in W_i$ also $r_xr_wr_x=r_{r_x(w)}\in W_i$. So $r_x(w)\in\hat\Phi(W_i)$. The pieces are mutually orthogonal, so it remains to see that each is connected. In a sphere of positive dimension two orthogonal vectors $x,y$ are both joined to $(x+y)/\sqrt2$, and $\lbrace\pm x\rbrace$ is connected. If $\hat\Phi(W_i)$ were a disjoint union of two nonempty mutually orthogonal parts, the span of one part would be invariant under all reflections in $W_i$, which generate it. This subspace is neither 0 nor $V_i$, contrary to irreducibility.
+
+*Part 4.* $S$ is connected, so it lies in one component $Q$ of $H=\mathrm{hull}(S)$. The span of $Q$ is $V$, so by Part 1 there is no other component and $H=Q$. By Part 2 it is $S(V)$ or finite. If $H$ contains a pair with an irrational angle, it is infinite by Lemma 3, so it is $S(V)$. If $H=S(V)$ and $\dim V\ge2$, all angles occur. If $H$ is finite, all angles are rational multiples of $\pi$ by Section 4. The last statement of Part 4 is Niven's theorem.
+
+*Part 5.* The components are finitely many disjoint topologically closed sets. So a topologically connected $A$ has only one component. A topologically connected set with more than one point is infinite, so $A=S(U)$ by Part 2, and $\dim U\ge2$ because $S^0$ is not topologically connected. $\square$
+
+## 6. Local sets and their products
+
+**Lemma 7.** For every $\lambda$ the set $L_\lambda$ is connected and spans $\mathbb C^2$ over $\mathbb R$. The same holds for its 12 vectors on the rays $\lvert0\rangle,\lvert+\rangle,\lvert+i\rangle$. If $v\in L_\lambda$ and $cv\in L_\lambda$ with $c\in\mathbb C$, then $c\in\mu_4$.
+
+*Proof.* The last statement holds because different rays are different lines. A set that contains $u,iu,v,iv$ with $u,v$ linearly independent over $\mathbb C$ spans. For connectedness put $u_r=\lambda_r\lvert r\rangle$, $H_r^0=\lbrace\pm u_r\rbrace$ and $H_r^1=\lbrace\pm iu_r\rbrace$. Each of these pairs is connected. Let $r,s$ be rays that are neither equal nor orthogonal and let $z=\langle u_r\mid u_s\rangle\ne0$. Since $\langle i^pu_r,i^qu_s\rangle=\mathrm{Re}(i^{q-p}z)$, the pair $H_r^p$ is joined to $H_s^p$ if $\mathrm{Re}\thinspace z\ne0$ and to $H_s^{1-p}$ if $\mathrm{Im}\thinspace z\ne0$. If both hold, call $rs$ a *full* edge. In that case all four pairs $H_r^0,H_r^1,H_s^0,H_s^1$ lie in one component.
+
+The product
+
+$$
+\Delta=\langle u_0\mid u_+\rangle\langle u_+\mid u_{+i}\rangle\langle u_{+i}\mid u_0\rangle=\tfrac1{\sqrt2}\cdot\tfrac{1+i}2\cdot\tfrac1{\sqrt2}=\tfrac{1+i}4 \tag{3}
+$$
+
+does not depend on $\lambda$, since each phase occurs once with its conjugate. Its argument is $\frac\pi4$. If none of the three edges were full, each factor would be real or purely imaginary, and so would $\Delta$. So one edge $rs$ among these three rays is full. From any pair $H_q^p$, a path of rays from $q$ to $r$ leads through joined pairs to $H_r^0$ or $H_r^1$. Both lie in the same component. Any two rays are joined by such a path, both in the triangle $0,+,+i$ and among all six rays. $\square$
+
+**Lemma 8 (products).** Let $L_1,\dots,L_N\subseteq S(\mathbb C^2)$ and $P=L_1\otimes\dots\otimes L_N$.
+
+1. If all $L_k$ are connected, so is $P$.
+2. If all $L_k$ span $\mathbb C^2$ over $\mathbb R$, then $P$ spans $\mathbb C^{2^N}$ over $\mathbb R$.
+3. $\lvert P_N(L_\lambda)\rvert=4\cdot6^N$.
+
+*Proof.* (1) If two products differ only in the factor $k$, their overlap is $\langle x_k,x_k'\rangle$, because the other factors contribute $\langle x_j\mid x_j\rangle=1$. So one can change one factor at a time along paths in $L_k$. (2) The tensor product is bilinear over $\mathbb R$. By induction the real span of $P$ contains $v\otimes w$ for all $v\in\mathbb C^2$, $w\in\mathbb C^{2^{N-1}}$, and these vectors span. (3) Two products of unit vectors are equal if and only if $y_k=c_kx_k$ with $\prod c_k=1$. By Lemma 7 all $c_k$ lie in $\mu_4$. So each product arises from $4^{N-1}$ of the $24^N$ tuples. $\square$
+
+**Lemma 9 (cyclic overlap).** For $a,b,c\in S(\mathbb C^2)$ and any unit vector $q$ in the remaining factors,
+
+$$
+\langle a\otimes b\otimes c\otimes q,\ b\otimes c\otimes a\otimes q\rangle=\mathrm{Re}\bigl(\langle a\mid b\rangle\langle b\mid c\rangle\langle c\mid a\rangle\bigr).
+$$
+
+For $a,b,c\in L_\lambda$ on the rays $\lvert0\rangle,\lvert+\rangle,\lvert+i\rangle$ the value is $\frac14$ for every $\lambda$.
+
+*Proof.* Multiply the overlaps of the factors and use (3). The factors in $\mu_4$ cancel in the same way as the $\lambda_r$. $\square$
+
+## 7. Proof of Theorem 3
+
+Let $P$ be the set of all $N$-fold products of $L_\lambda$, or of its 12 vectors on $\lvert0\rangle,\lvert+\rangle,\lvert+i\rangle$. By Lemmas 7 and 8, $P$ is connected and spanning. By Lemma 9 it contains two vectors with overlap $\frac14$. By Theorem 1(4), $\mathrm{hull}(P)$ is the whole sphere. $\square$
+
+Only Lemmas 1 to 5 and Niven's theorem enter, not the classification. The same proof works for any connected spanning $L$ that contains $a,b,c$ for which $\mathrm{Re}(\langle a\mid b\rangle\langle b\mid c\rangle\langle c\mid a\rangle)$ is not the cosine of a rational multiple of $\pi$.
+
+*Why three qubits.* For two qubits an overlap of products is $\mathrm{Re}(\langle a\mid c\rangle\langle b\mid d\rangle)$, and a change of the phases of the states can change it. The shortest product of overlaps that no choice of phases affects is $\lvert\langle a\mid b\rangle\rvert^2$, which is only $0$, $\frac12$ or $1$ for the six rays. The next one is the cyclic product $\langle a\mid b\rangle\langle b\mid c\rangle\langle c\mid a\rangle$, and Lemma 9 needs three factors to obtain it as an overlap. Its argument $\frac\pi4$ is half the area of the octant of the Bloch sphere with the corners $\lvert0\rangle,\lvert+\rangle,\lvert+i\rangle$.
+
+## 8. Proof of Theorem 2
+
+Use the doubled vectors $X=2\psi$. Then $s_x(w)$ becomes $\frac12\langle X,W\rangle X-W$. Let $E'=\frac{1+i}2\Phi_{E_8}$ and $D=2E'=(1+i)\Phi_{E_8}$. A vector $X\in\mathbb C^4$ lies in $D$ if and only if $\frac{1-i}2X\in\Phi_{E_8}$. We index the four complex coordinates by $00,01,10,11$.
+
+**The three families of $D$.**
+
+- $D_1$: $2u\lvert jk\rangle$ with $u\in\mu_4$. These are the images of the roots $\pm e_a\pm e_b$ with both coordinates in the same complex coordinate, since $(1+i)(\pm1\pm i)$ runs through $2\mu_4$. There are 16.
+- $D_2$: $(1+i)(u\lvert jk\rangle+u'\lvert j'k'\rangle)$ with $u,u'\in\mu_4$ and different basis states. These are the images of the other roots $\pm e_a\pm e_b$. There are $6\cdot16=96$.
+- $D_3$: $\sum i^{m_{jk}}\lvert jk\rangle$ with $m_{00}+m_{01}+m_{10}+m_{11}$ even. These are the images of the roots $\frac12(\pm1,\dots,\pm1)$. The numbers $\frac{1-i}2i^m$ for $m=0,1,2,3$ are $\frac{1-i}2,\frac{1+i}2,\frac{-1+i}2,\frac{-1-i}2$ and have $1,0,1,2$ minus signs. This number has the parity of $m+1$, so the total number of minus signs has the parity of $\sum m_{jk}$. There are 128.
+
+**$E'$ is round-trip closed.** $E'=\omega\cdot\frac1{\sqrt2}\Phi_{E_8}$, and multiplication by $\omega$ is orthogonal. $\Phi_{E_8}$ is the set of vectors of squared length 2 in the lattice $D_8^+$ of all $x\in\mathbb Z^8\cup(\mathbb Z+\frac12)^8$ with even coordinate sum. (A vector $\frac12(\pm1,\dots,\pm1)$ with $q$ minus signs has the sum $4-q$.) Inner products in this lattice are integers. This is clear for two integer vectors. With $h=(\frac12,\dots,\frac12)$ and integer vectors $m,n$ of even coordinate sum it follows from $\langle h,n\rangle\in\mathbb Z$ and $\langle h+m,h+n\rangle=2+\langle h,m\rangle+\langle h,n\rangle+\langle m,n\rangle$. So for roots $\alpha,\beta$ the vector $\beta-\langle\alpha,\beta\rangle\alpha$ is again a lattice vector of squared length 2.
+
+**$P_2(T)\subseteq E'$.** Double the products of two states of $T$.
+
+- Basis state with basis state: $(1+i)^2uu'\lvert jk\rangle=2iuu'\lvert jk\rangle$. These are the 16 vectors of $D_1$.
+- Basis state with superposition, in either order: $(1+i)(u\lvert j0\rangle+u'\lvert j1\rangle)$ or $(1+i)(u\lvert0k\rangle+u'\lvert1k\rangle)$. These are the 64 vectors of $D_2$ for the four pairs $\lbrace00,01\rbrace,\lbrace10,11\rbrace,\lbrace00,10\rbrace,\lbrace01,11\rbrace$.
+- Superposition with superposition: $\sum i^{a_j+b_k}\lvert jk\rangle$. These are the vectors of $D_3$ with $m_{00}+m_{11}\equiv m_{01}+m_{10}\pmod4$, since this condition is exactly that $m_{jk}=a_j+b_k$ has a solution. There are $4^3=64$.
+
+So $\lvert P_2(T)\rvert=16+64+64=144$, as in Lemma 8(3).
+
+**The rest of $D$ is one round trip away.** If $X$ is in $D_3$ but not of the last kind, then $m_{00}+m_{11}\equiv m_{01}+m_{10}+2\pmod4$, since the sum of all $m_{jk}$ is even. Take $x=i^{m_{00}}\lvert00\rangle\in P_2(T)$ and $w=X/2$. Then $\langle x,w\rangle=\frac12$, and $s_x(w)=x-w$ has the same coordinate as $w$ at $00$ and the opposite ones elsewhere. This changes $m_{00}+m_{11}-m_{01}-m_{10}$ by $2-4\equiv2$, so $w'=s_x(w)\in P_2(T)$. And $w=s_x(w')$.
+
+It remains to reach the vectors of $D_2$ for the pairs $\lbrace00,11\rbrace$ and $\lbrace01,10\rbrace$. Take $X=(1+i)(u\lvert00\rangle+\lvert01\rangle)$ and $W=(1+i)(\lvert01\rangle-u'\lvert11\rangle)$, both of the second kind above. Then $\langle X,W\rangle=2$, and the round trip is $X-W=(1+i)(u\lvert00\rangle+u'\lvert11\rangle)$. In the same way $X=(1+i)(u\lvert01\rangle+\lvert11\rangle)$ and $W=(1+i)(\lvert11\rangle-u'\lvert10\rangle)$ give $(1+i)(u\lvert01\rangle+u'\lvert10\rangle)$.
+
+Together $E'\subseteq P_2(T)\cup\lbrace s_x(w)\rbrace\subseteq\mathrm{hull}(P_2(T))\subseteq E'$. This proves Parts 1 and 2.
+
+**Part 3.** In doubled coordinates $C=\frac12\lvert X_{00}X_{11}-X_{01}X_{10}\rvert$. It is 0 on the 144 products. On the 32 vectors of $D_2$ for $\lbrace00,11\rbrace$ and $\lbrace01,10\rbrace$ it is $\frac12\lvert(1+i)^2\rvert=1$. On the 64 other vectors of $D_3$ it is $\frac12\lvert i^q-i^{q+2}\rvert=1$ with $q=m_{00}+m_{11}$.
+
+**Part 4.** From the three families, the vectors of $E$ on a given ray are $\psi$ times $\mu_4$. Indeed $D_1$, $D_2$, $D_3$ are invariant under $\mu_4$, and if $\psi$ and $c\psi$ both lie in $E$, comparison of one nonzero coordinate shows $c\in\mu_4$. So there are $240/4=60$ rays. The normal form can be read off: $\psi$ is $u\lvert jk\rangle$, $\frac\omega{\sqrt2}(u\lvert jk\rangle+u'\lvert j'k'\rangle)$ or $\frac12\sum i^{m_{jk}}\lvert jk\rangle$, and in the last case $\omega^2=i\in\mu_4$ can be split off.
+
+The 36 rays of products are products of stabiliser states. The rays of $\lvert00\rangle+i^k\lvert11\rangle$ and $\lvert01\rangle+i^k\lvert10\rangle$ arise from Bell states by the gate $\mathrm{diag}(1,i)$ on one qubit. The remaining 16 rays are $\frac12(1,i^a,i^b,-i^{a+b})$, which is the controlled $Z$ gate applied to a product. So all 60 rays are stabiliser states. The number of two-qubit stabiliser states is $2^2(2+1)(2^2+1)=60$ [Aaronson and Gottesman], so there are no others.
+
+**Part 5.** Let $A\supseteq P_2(T)$ be round-trip closed and $A\ne E$. Then $A\supseteq E$. Take $v\in A\setminus E$ and let $H=\mathrm{hull}(E\cup\lbrace v\rbrace)\subseteq A$. $E$ is connected and spans $\mathbb R^8$ by Lemma 8, applied to $T$, and Theorem 1(4). The vector $v$ is not orthogonal to all of $E$, so $E\cup\lbrace v\rbrace$ is connected and spanning. By Theorem 1(4), $H$ is $S^7$ or an irreducible set of unit normals of rank 8 with more than 240 elements. By the table there is no such set. So $H=S^7$ and $A=S^7$. $\square$
+
+## 9. Lemmas for arbitrary local sets
+
+**Lemma 10.** Every irreducible finite set $R$ of unit normals of rank 4 contains a set of type $A_4$ or $D_4$. If $D$ is of type $A_4$ or $D_4$ and $a\in D$, the vectors $b\in D$ with $\langle a,b\rangle=\frac12$ span $\mathrm{span}\thinspace D$.
+
+*Proof.* For the types $A_4$ and $D_4$ take $R$ itself. $B_4$ and $F_4$ contain the set $D_4$ of the table. $H_4$ contains the 24 vectors $\pm e_i$, $\frac12(\pm1,\pm1,\pm1,\pm1)$, which are of type $D_4$ (Section 11). For the second statement drop the common factor $\frac1{\sqrt2}$. In type $A_4$ let $a=e_1-e_2$. The vectors in question are $e_1-e_k$ and $e_k-e_2$ for $k=3,4,5$. Their span contains $a=(e_1-e_3)+(e_3-e_2)$ and the three vectors $e_1-e_k$, so it has dimension 4. In type $D_4$ let $a=e_1+e_2$. The vectors are $e_1\pm e_k$ and $e_2\pm e_k$ for $k=3,4$, and they span $e_1,e_2,e_3,e_4$. All elements of $D$ are equivalent under its symmetries. $\square$
+
+**Lemma 11 (constant imaginary part).** Let $D\subset S(\mathbb C^2)$ be of type $A_4$ or $D_4$ and rank 4. Assume that there is a number $t$ with $\lvert\mathrm{Im}\langle a\mid b\rangle\rvert=t$ for all $a,b\in D$ with $\langle a,b\rangle=\frac12$.
+
+- (a) If $D$ is of type $A_4$, then $t^2\in\lbrace\frac5{28},\frac5{12}\rbrace$.
+- (b) If $D$ is of type $D_4$, then $t=\frac12$ and $D=UT$ for a unitary matrix $U$.
+
+*Proof of (a).* Identify the span of $D$ with the sum-zero space in $\mathbb R^5$, and let $a=(e_1-e_2)/\sqrt2$, $b_k=(e_1-e_k)/\sqrt2$ for $k=3,4,5$. Then $\langle a,b_k\rangle=\frac12$, and $w_k=b_k-\frac12a=(e_1+e_2-2e_k)/(2\sqrt2)$ is orthogonal to $a$. We have $\lvert w_k\rvert^2=\frac34$ and $\langle w_k,w_l\rangle=\frac14$ for $k\ne l$. So $w_3,w_4,w_5$ is a basis of the orthogonal complement of $a$, with the Gram matrix $G=\frac12I+\frac14K$, where $K$ is the $3\times3$ matrix of ones. Its inverse is $G^{-1}=2I-\frac25K$. The vector $v=ia$ is a unit vector orthogonal to $a$, and $\mathrm{Im}\langle a\mid b_k\rangle=\langle ia,b_k\rangle=\langle v,w_k\rangle$. By assumption $\langle v,w_k\rangle=\sigma_kt$ with signs $\sigma_k$. Hence
+
+$$
+1=\lvert v\rvert^2=t^2\sigma^{\mathsf T}G^{-1}\sigma=t^2\left(6-\tfrac25(\sigma_3+\sigma_4+\sigma_5)^2\right).
+$$
+
+The square is 1 or 9. This gives $t^2=\frac5{28}$ or $t^2=\frac5{12}$.
+
+*Proof of (b).* Let $\mathbb H$ be the quaternions with the basis $1,\mathbf i,\mathbf j,\mathbf k$ and $\langle p,q\rangle=\mathrm{Re}(\bar pq)$. Let $2T\subset\mathbb H$ be the group of the 24 unit quaternions $\pm1,\pm\mathbf i,\pm\mathbf j,\pm\mathbf k,\frac12(\pm1\pm\mathbf i\pm\mathbf j\pm\mathbf k)$. It is of type $D_4$ (Section 11). So there is an isometry $h:\mathbb C^2\to\mathbb H$ with $h(D)=2T$. Let $I'=h\circ i\circ h^{-1}$ be the map that corresponds to multiplication by $i$. It is orthogonal and $I'^2=-1$.
+
+*Every such map is $q\mapsto uq$ or $q\mapsto qu$ with a purely imaginary unit quaternion $u$.* A linear map with square $-1$ has determinant 1, so it has the form $I'(q)=pqp'$ with unit quaternions $p,p'$. Then $p^2qp'^2=-q$ for all $q$. With $q=1$ we get $p'^2=-p^{-2}$, so $p^2$ commutes with all $q$ and $p^2=\pm1$. If $p^2=1$, then $p=\pm1$ and $p'^2=-1$. If $p^2=-1$, then $p'^2=1$ and $p'=\pm1$.
+
+Let $I'(q)=uq$. For $g_1,g_2\in2T$ put $g=g_2\bar g_1\in2T$. Then $\langle g_1,g_2\rangle=\mathrm{Re}\thinspace g$ and $\langle ug_1,g_2\rangle=\langle u,g_2\bar g_1\rangle=\langle u,\mathrm{Im}\thinspace g\rangle$. For $I'(q)=qu$ the same holds with $g=\bar g_1g_2$. In both cases $g$ runs through all of $2T$. The elements with real part $\frac12$ are $\frac12(1+\epsilon_1\mathbf i+\epsilon_2\mathbf j+\epsilon_3\mathbf k)$ for all eight choices of signs. With $u=u_1\mathbf i+u_2\mathbf j+u_3\mathbf k$ the assumption reads
+
+$$
+4t^2=(\epsilon_1u_1+\epsilon_2u_2+\epsilon_3u_3)^2=1+2(\epsilon_1\epsilon_2u_1u_2+\epsilon_1\epsilon_3u_1u_3+\epsilon_2\epsilon_3u_2u_3)\qquad\text{for all }\epsilon .
+$$
+
+The mean over the eight choices is 1, so $t=\frac12$. The bracket therefore vanishes for all signs, which gives $u_1u_2=u_1u_3=u_2u_3=0$. So $u\in\lbrace\pm\mathbf i,\pm\mathbf j,\pm\mathbf k\rbrace$, and $I'$ is one of 12 maps.
+
+*The 12 maps are equivalent.* For $p=(1+\mathbf i)/\sqrt2$ the map $q\mapsto pq\bar p$ fixes $\mathbf i$ and sends $\mathbf j\mapsto\mathbf k\mapsto-\mathbf j$. It preserves $2T$ and conjugates left multiplication by $u$ into left multiplication by $pu\bar p$, and right multiplication likewise. The same holds with $\mathbf j$ or $\mathbf k$ in place of $\mathbf i$. These rotations act transitively on $\lbrace\pm\mathbf i,\pm\mathbf j,\pm\mathbf k\rbrace$. The map $q\mapsto\bar q$ preserves $2T$ and conjugates left multiplication by $u$ into right multiplication by $-u$, because $\overline{u\bar q}=-qu$.
+
+*Conclusion.* $T$ itself satisfies the assumption. If $a,b\in T$ have the overlap $\frac12$, they lie on different nonorthogonal rays. (On one ray the overlaps are $0,\pm1$.) So $\lvert\langle a\mid b\rangle\rvert^2=\frac12$, and the imaginary part is $\pm\frac12$. Hence there is an isometry $h_T$ with $h_T(T)=2T$ for which $h_T\circ i\circ h_T^{-1}$ is one of the 12 maps. By transitivity there is an isometry $\tau$ of $\mathbb H$ with $\tau(2T)=2T$ and $\tau I'\tau^{-1}=h_T\circ i\circ h_T^{-1}$. Put $U=h^{-1}\tau^{-1}h_T$. Then $U(T)=D$, and
+
+$$
+U\circ i\circ U^{-1}=h^{-1}\tau^{-1}(\tau I'\tau^{-1})\tau h=h^{-1}I'h=i .
+$$
+
+So the orthogonal map $U$ is complex linear, that is, unitary. $\square$
+
+**Lemma 12 (slices).** For all $L_1,\dots,L_N\subseteq S(\mathbb C^2)$,
+
+$$
+\mathrm{hull}(L_1)\otimes\dots\otimes\mathrm{hull}(L_N)\subseteq\mathrm{hull}(L_1\otimes\dots\otimes L_N).
+$$
+
+*Proof.* Let $H$ be the hull on the right. Fix unit vectors in all factors except the $k$-th. The map $\phi(v)=y_1\otimes\dots\otimes v\otimes\dots\otimes y_N$ is linear over $\mathbb R$ and preserves overlaps. So $\phi(s_vw)=s_{\phi(v)}\phi(w)$, and the set of all $v\in S(\mathbb C^2)$ with $\phi(v)\in H$ is round-trip closed. If it contains $L_k$, it contains $\mathrm{hull}(L_k)$. Replace $L_k$ by $\mathrm{hull}(L_k)$ in this way for $k=1,\dots,N$, one after the other. $\square$
+
+## 10. Proof of Theorem 4
+
+Let $P=L_1\otimes\dots\otimes L_N$ and $H=\mathrm{hull}(P)$. By Lemma 8, $P$ is connected and spanning. By Theorem 1(4), $H$ is the whole sphere or finite.
+
+**Assume that $H$ is finite.** Then it is an irreducible set of unit normals of rank $2^{N+1}\ge8$, and all its overlaps lie in $J$. By Lemma 12 the sets $R_k=\mathrm{hull}(L_k)$ are finite. By Theorem 1(4) they are irreducible of rank 4. Choose $R_k'\subseteq R_k$ of type $A_4$ or $D_4$, by Lemma 10.
+
+*Step 1. For every $k$ there is a number $t_k>0$ such that $\lvert\mathrm{Im}\langle a\mid b\rangle\rvert=t_k$ for all $a,b\in R_k'$ with $\langle a,b\rangle=\frac12$. For $k\ne l$ we have $t_kt_l=\frac14$.*
+
+Let $a,b\in R_k'$ and $c,d\in R_l'$ have the overlaps $\langle a,b\rangle=\langle c,d\rangle=\frac12$, and let $\langle a\mid b\rangle=\frac12+is$, $\langle c\mid d\rangle=\frac12+is'$. Then $s^2,s'^2\le\frac34$ by the Cauchy–Schwarz inequality. By Lemma 12, $H$ contains the products with $a,b$ in the factor $k$, with $c,d$ in the factor $l$ and with fixed vectors elsewhere. So the overlaps
+
+$$
+\mathrm{Re}\langle a\mid b\rangle\langle c\mid d\rangle=\tfrac14-ss',\qquad\mathrm{Re}\langle a\mid b\rangle\langle d\mid c\rangle=\tfrac14+ss'
+$$
+
+lie in $J$. Suppose $\lvert ss'\rvert<\frac34$. Then $\frac14-\lvert ss'\rvert$ lies in $J$ and in the interval $(-\frac12,\frac14]$. The only element of $J$ in this interval is 0. So $\lvert ss'\rvert=\frac14$.
+
+By Lemma 10 the vectors $b\in R_k'$ with $\langle a,b\rangle=\frac12$ do not all lie in the plane $\mathbb Ca$. So some pair $a,b\in R_k'$ is linearly independent over $\mathbb C$ and has $s^2<\frac34$. For this pair the supposition holds with every pair $c,d\in R_l'$. So $\lvert s'\rvert=1/(4\lvert s\rvert)$ is the same number $t_l>0$ for all pairs in $R_l'$. The roles of $k$ and $l$ can be exchanged.
+
+*Step 2. $N\ge3$ is impossible.* From $t_1t_2=t_1t_3=t_2t_3=\frac14$ we get $t_1=t_2=t_3=\frac12$. Take one pair in each of $R_1',R_2',R_3'$, with $z_k=\frac12+\frac i2\sigma_k$ and signs $\sigma_k$. By Lemma 12 the overlap
+
+$$
+\mathrm{Re}(z_1z_2z_3)=\tfrac18-\tfrac18(\sigma_1\sigma_2+\sigma_1\sigma_3+\sigma_2\sigma_3)
+$$
+
+lies in $J$. The bracket is $3$ or $-1$, so the value is $-\frac14$ or $\frac14$. Neither lies in $J$. This contradiction proves (a).
+
+*Step 3. $N=2$.* By Step 1 and Lemma 11, $t_1^2$ and $t_2^2$ lie in $\lbrace\frac14,\frac5{28},\frac5{12}\rbrace$ and have the product $\frac1{16}$. The products of two elements of this set other than $\frac14\cdot\frac14$ are $\frac5{112},\frac5{48},\frac{25}{784},\frac{25}{336},\frac{25}{144}$. None of them is $\frac1{16}$. So $t_1=t_2=\frac12$, both $R_k'$ are of type $D_4$, and $R_k'=U_kT$ with unitary $U_k$. The map $U_1\otimes U_2$ is unitary, and by Lemma 12
+
+$$
+H\supseteq R_1'\otimes R_2'=(U_1\otimes U_2)P_2(T).
+$$
+
+By Theorem 2(5), $H=(U_1\otimes U_2)E$, since $H$ is finite. By Theorem 2(3) the product vectors in $H$ are exactly those of $R_1'\otimes R_2'$. Let $x\in R_1$ and $y\in R_2'$. Then $x\otimes y\in H$ is a product vector, so $x\otimes y=x'\otimes y'$ with $x'\in R_1'$, $y'\in R_2'$. Hence $y'=cy$ and $x=cx'$ for some $c\in\mathbb C$, and $c\in\mu_4$ by Lemma 7 for $T$. So $x\in R_1'$. This shows $R_1=R_1'=U_1T$, and in the same way $R_2=U_2T$.
+
+**Conversely** let $\mathrm{hull}(L_k)=U_kT$ for $k=1,2$. Then $L_1\otimes L_2\subseteq(U_1\otimes U_2)P_2(T)$, so $H\subseteq(U_1\otimes U_2)E$. By Lemma 12, $H$ contains $(U_1\otimes U_2)P_2(T)$ and therefore its hull $(U_1\otimes U_2)E$. $\square$
+
+## 11. Proof of Theorem 6
+
+**Quaternion coordinates.** Let $M$ be the isometry
+
+$$
+(x_0,x_1,x_2,x_3)\mapsto\tfrac1{\sqrt2}(x_0+x_1,\ x_0-x_1,\ x_2+x_3,\ x_2-x_3).
+$$
+
+It sends $T=\lbrace(\pm e_a\pm e_b)/\sqrt2\rbrace$ to $2T=\lbrace\pm e_a\rbrace\cup\lbrace\frac12(\pm1,\pm1,\pm1,\pm1)\rbrace$. So $2T$ is of type $D_4$. Identify $T$ with its image. Every $R\supseteq T$ that is round-trip closed is $S^3$ or irreducible of rank 4 with at least 24 vectors, by Theorem 1(4) and because $T$ is connected and spanning. By the table a finite $R$ is of type $D_4$, $B_4$, $F_4$ or $H_4$.
+
+**The set $\omega T$.** Since $\omega t=(t+it)/\sqrt2$ and $t\perp it$, every element of $\omega T$ has the form $(t+t')/\sqrt2$ with orthogonal $t,t'\in T$. In the coordinates above, orthogonal $t,t'$ are two vectors $\pm e_a,\pm e_b$ with $a\ne b$, or two vectors $\frac12(\pm1,\dots)$ that differ in exactly two signs. In both cases $(t+t')/\sqrt2=(\pm e_a\pm e_b)/\sqrt2$. There are 24 such vectors, so
+
+$$
+\omega T=\lbrace(\pm e_a\pm e_b)/\sqrt2:a<b\rbrace,\qquad T\cup\omega T\text{ is the set }F_4\text{ of the table.} \tag{4}
+$$
+
+The overlaps between $T$ and $\omega T$ are $0$ and $\pm\frac1{\sqrt2}$.
+
+**Type $D_4$.** $\lvert R\rvert=24=\lvert T\rvert$, so $R=T$.
+
+**Types $B_4$ and $F_4$.** The set $R$ consists of 24 vectors of type $D_4$ and of a second set $K$ of 8 or 24 vectors. For $F_4$ take for these two sets the images of $D_4$ and of $\lbrace\pm e_i\rbrace\cup\lbrace\frac12(\pm1,\dots)\rbrace$. The overlaps between the two sets are $0,\pm\frac1{\sqrt2}$. As $T$ is connected and has only the overlaps $0,\pm\frac12,\pm1$, it lies in one of the two sets. In type $B_4$ it has too many elements for $K$, so it is the first set. In type $F_4$ both have 24 elements, and we may call the one that equals $T$ the first. Every $v\in K$ has coordinates $\langle v,e_a\rangle\in\lbrace0,\pm\frac1{\sqrt2}\rbrace$, since $e_a\in T$. So exactly two coordinates are not 0, and $v\in\omega T$ by (4).
+
+For $F_4$ this gives $K=\omega T$ and $R=T\cup\omega T$, which is of type $F_4$ by (4).
+
+For $B_4$ the set $K$ consists of the vectors $\pm f_1,\dots,\pm f_4$ of an orthonormal frame. Two vectors of $\omega T$ whose supports have exactly one index in common have the overlap $\pm\frac12$. So the supports of the $f_i$ are pairwise equal or disjoint, and $K=\lbrace\pm(e_a\pm e_b)/\sqrt2,\pm(e_c\pm e_d)/\sqrt2\rbrace$ for one of the three partitions $\lbrace\lbrace a,b\rbrace,\lbrace c,d\rbrace\rbrace$ of the four indices. For each of the three, the 24 vectors $(\pm f_i\pm f_j)/\sqrt2$ are $\pm e_a,\dots,\pm e_d$ and $\frac12(\pm1,\pm1,\pm1,\pm1)$, so $T\cup K$ is of type $B_4$. The three frames are the sets $\omega T_p$. For $p=\lbrace r,r'\rbrace$ the eight vectors of $T_p$ are $i^au$ and $i^av$ with $\langle u\mid v\rangle=0$, so they are an orthonormal frame with signs, and the three pairs $p$ give three different frames in $\omega T$.
+
+**Type $H_4$.** Let $2I\supset2T$ be the binary icosahedral group, the set $H_4$ of the table. $R$ is the image of $2I$ under an isometry of $\mathbb H$. Every isometry is $q\mapsto pqp'$ or $q\mapsto p\bar qp'$ with unit quaternions $p,p'$, and $2I$ is closed under conjugation. So $R=p\thinspace(2I)\thinspace p'$. From $1\in T\subseteq R$ we get $p'=g^{-1}p^{-1}$ with $g\in2I$, and $R=p\thinspace(2I)\thinspace p^{-1}$. This is a group that contains $2T$ and $-1$. Such groups $R$ correspond to the subgroups $I_R$ of $SO(3)$ that are conjugate to the rotation group $I_0$ of the icosahedron and contain the image $T_0$ of $2T$, the rotation group of a tetrahedron.
+
+Any two such $I_R,I_{R'}$ are related by an element of the normaliser $N(T_0)$. Indeed $gI_Rg^{-1}=I_{R'}$ for some rotation $g$. The groups $gT_0g^{-1}$ and $T_0$ are both subgroups of $I_{R'}\cong A_5$ isomorphic to $A_4$, so they are conjugate in $I_{R'}$, and $g$ can be corrected. The group $N(T_0)$ is the rotation group of the cube, of order 24. The elements of $N(T_0)$ that map $I_R$ to itself lie in $N(I_R)=I_R$, so they form the normaliser of $T_0$ in $I_R$. This is $T_0$, of order 12, because $A_4$ is a maximal subgroup of $A_5$ and not normal. So there are $24/12=2$ groups $R$. One is $2I$, that is, $2T$ together with the even permutations of $\frac12(\pm\varphi,\pm1,\pm\varphi^{-1},0)$. The other is its image under $q\mapsto pq\bar p$ with $p=(1+\mathbf i)/\sqrt2$. This map preserves $2T$ and exchanges the last two coordinates up to a sign, so the image consists of $2T$ and the odd permutations.
+
+This gives $1+3+1+2$ finite sets and $S^3$. $\square$
+
+## 12. Proof of Theorem 5
+
+**Lemma 13.** Let $\lambda$ be six phases.
+
+- (i) If all overlaps in $L_\lambda$ lie in $\lbrace0,\pm\frac12,\pm1\rbrace$, then $L_\lambda=\nu T$ for a phase $\nu$.
+- (ii) If all overlaps in $L_\lambda$ lie in $J\cup\lbrace\pm\frac\varphi2,\pm\frac1{2\varphi}\rbrace$, then $L_\lambda=\nu L_\varepsilon$ for a phase $\nu$ and a pattern $\varepsilon$.
+
+*Proof.* Let $r,s$ be different nonorthogonal rays, $u=\lambda_r\lvert r\rangle$ and $v=\lambda_s\lvert s\rangle$. Write $\langle u\mid v\rangle=\frac1{\sqrt2}e^{i\alpha}$. The overlaps $X=\langle u,v\rangle=\frac1{\sqrt2}\cos\alpha$ and $Y=\langle iu,v\rangle=\frac1{\sqrt2}\sin\alpha$ satisfy $X^2+Y^2=\frac12$.
+
+In case (i) the squares $X^2,Y^2$ lie in $\lbrace0,\frac14\rbrace$, so both are $\frac14$ and $\alpha$ is an odd multiple of $\frac\pi4$. In case (ii) they are at most $\frac12$ and lie in $\lbrace0,\frac14,\frac12,\frac1{4\varphi^2}\rbrace$, because $\frac{\varphi^2}4>\frac12$. Here $\frac1{4\varphi^2}=0.0954\dots$, and $\frac12-\frac1{4\varphi^2}=0.4045\dots$ is not in the list. So the squares are $0$ and $\frac12$ or both $\frac14$, and $\alpha$ is a multiple of $\frac\pi4$.
+
+The products $\langle r\mid s\rangle$ of the standard representatives are $\frac1{\sqrt2}$ times a power of $\omega$. In case (ii) all $\bar\lambda_r\lambda_s$ are therefore powers of $\omega$, first for nonorthogonal rays and then for all, since any two rays have a common nonorthogonal one. With $\nu=\lambda_0$ this is the claim. In case (i) put $\nu=\lambda_0\bar\omega$. For the four rays $s\in\lbrace+,-,+i,-i\rbrace$ we have $\langle0\mid s\rangle=\frac1{\sqrt2}$, so $\bar\lambda_0\lambda_s$ is an odd power of $\omega$ and $\lambda_s\in\nu\mu_4$. From $\langle1\mid+\rangle=\frac1{\sqrt2}$ it follows that $\bar\lambda_1\lambda_+$ is an odd power of $\omega$, so $\lambda_1\in\nu\omega\mu_4$. And $\lambda_0=\nu\omega$. So $L_\lambda=\nu T$. $\square$
+
+*Proof of Theorem 5(1).* By Lemma 7 and Theorem 1(4) a finite $\mathrm{hull}(L_\lambda)$ is an irreducible set of unit normals of rank 4. By the table its overlaps lie in the set of Lemma 13(ii), so $L_\lambda=\nu L_\varepsilon$. Conversely, $T\cup\omega T$ consists of all vectors $i^a\lvert r\rangle$ and $i^a\omega\lvert r\rangle$. So $L_\varepsilon\subseteq T\cup\omega T$ for every pattern, and $T\cup\omega T$ is finite and round-trip closed by Theorem 6. So $\mathrm{hull}(\nu L_\varepsilon)=\nu\thinspace\mathrm{hull}(L_\varepsilon)$ is finite.
+
+The types: $R=\mathrm{hull}(L_\varepsilon)$ has at least 24 and at most 48 vectors, so it is of type $D_4$, $B_4$ or $F_4$.
+
+- If $R$ is of type $D_4$, it equals $L_\varepsilon$ and has only the overlaps $0,\pm\frac12,\pm1$. By Lemma 13(i) $L_\varepsilon=\nu T$, and comparison of the phases with the pattern shows that $\varepsilon$ is the pattern of $T$ or of $\omega T$. Both are round-trip closed.
+- If $R$ is of type $B_4$, it contains a connected set $D$ of 24 vectors with the overlaps $0,\pm\frac12,\pm1$. By (4) the overlaps between $T$ and $\omega T$ are $0,\pm\frac1{\sqrt2}$. So $D$ lies in $T$ or in $\omega T$ and is equal to it. By Theorem 6, $R=T\cup\omega T_p$ in the first case. In the second case Theorem 6 applies to $\omega^{-1}R$ and gives $R=\omega T\cup T_p$, since $\omega^2T_p=T_p$. Hence $L_\varepsilon\subseteq T\cup\omega T_p$ or $L_\varepsilon\subseteq\omega T\cup T_p$. This means that $\varepsilon$ agrees with the pattern of $T$, or of $\omega T$, outside the pair $p$. It is not one of these two patterns, because their hulls have 24 elements.
+- Conversely, let $\varepsilon$ differ from the pattern of $T$ exactly on one or both rays of $p$. Then $R\subseteq T\cup\omega T_p$ has at most 32 elements and is not of type $D_4$ by the first case. So it is of type $B_4$. The same holds for $\omega T$.
+
+There are 3 pairs and 3 nonempty subsets of each, so 9 patterns for $T$ and 9 for $\omega T$. These are different, because the first differ from the pattern of $T$ in at most two places and the others in at least four. The remaining $64-2-18=44$ patterns have type $F_4$.
+
+*Proof of (2).* If $L_\lambda=\nu T$, then $P_2(L_\lambda)=\nu^2P_2(T)$, and the hull is $\nu^2E$. Conversely, let the hull be finite. By Lemmas 7 and 8 it is irreducible of rank 8 with at least 144 vectors. By the table it is of type $E_8$, so its overlaps are $0,\pm\frac12,\pm1$. For a fixed $b\in L_\lambda$ the overlap of $u\otimes b$ and $v\otimes b$ is $\langle u,v\rangle$. So the overlaps in $L_\lambda$ lie in the same list, and $L_\lambda=\nu T$ by Lemma 13(i). $\square$
+
+## 13. Proof of Proposition 7, and which hypotheses are needed
+
+*Proof of Proposition 7.* If $b$ and $b'$ differ only in bit $k$, then $(i^a\lvert b\rangle+i^c\lvert b'\rangle)/\sqrt2$ is a product with a superposition in the factor $k$ and basis states elsewhere. In the $r=2^{N+1}$ real coordinates $\mathrm{Re}\thinspace\psi_b$, $\mathrm{Im}\thinspace\psi_b$ every element of $S_N$ is $\pm e$ or $(\pm e\pm e')/\sqrt2$ with basis vectors $e,e'$. So $S_N$ lies in the finite round-trip closed set $B_r$ of the table. It contains all $\pm e$, so it spans. Join two basis vectors $e,e'$ if they belong to adjacent $b,b'$. This graph on the $r$ basis vectors is connected, since $\mathrm{Re}\thinspace\psi_b$ is joined to both coordinates of $\psi_{b'}$ and conversely. For joined $e,e'$ the vector $(e+e')/\sqrt2\in S_N$ has nonzero overlap with both, so $S_N$ is connected. The reflection in $(e-e')/\sqrt2$ exchanges $e$ and $e'$ and fixes the other basis vectors. The exchanges along the edges of a connected graph generate all permutations. So the hull contains $(\pm e\pm e')/\sqrt2$ for all pairs, and it is all of $B_r$. $\square$
+
+**Connectedness is needed in Theorem 4.** The $4\cdot2^N$ vectors $i^a\lvert b\rangle$ are the products of the local set $\lbrace i^a\lvert0\rangle,i^a\lvert1\rangle\rbrace$, which spans and is not connected. They are round-trip closed for every $N$.
+
+**Spanning is needed.** Take the eight real vectors $L=\lbrace\pm\lvert0\rangle,\pm\lvert1\rangle,(\pm\lvert0\rangle\pm\lvert1\rangle)/\sqrt2\rbrace$ of type $B_2$. The 32 products of two of them are $\pm e$, $(\pm e\pm e')/\sqrt2$ for adjacent basis states and eight vectors $\frac12(\pm1,\pm1,\pm1,\pm1)$ in $\mathbb R^4\subset\mathbb C^4$. They lie in the set $F_4$ of the table. They are connected and span $\mathbb R^4$, as in Lemma 8. The round trip of $(\lvert00\rangle+\lvert01\rangle)/\sqrt2$ and $(\lvert00\rangle+\lvert10\rangle)/\sqrt2$ is $(\lvert01\rangle-\lvert10\rangle)/\sqrt2$, which is not a product. So the hull has more than 32 and at most 48 vectors, and by the table it is of type $F_4$ with 48.
+
+**Phases matter.** For all phases equal to 1 the hull of the 24 local states is of type $B_4$. But $\lvert0\rangle\lvert+\rangle$ and $\lvert+\rangle\lvert+i\rangle$ have the overlap $\frac1{2\sqrt2}\notin J$, so the products of two of these states generate $S^7$.
+
+**Limits.** The hull is a topologically closed set. Let $S'$ be the smallest set that contains $S$ and $-S$ and is closed under round trips, without limits. Its topological closure is closed under round trips by continuity, so it is $\mathrm{hull}(S)$. In Theorems 3 and 4(a), finitely many round trips that start from finitely many product states therefore come arbitrarily close to every state.
+
+**Open.** The case of local sets that are not connected or do not span is not classified, nor are arbitrary finite sets of product vectors as in Proposition 7. Systems with local dimension above 2 are not considered.
+
+## 14. What this means for the book
+
+The remark "Systems of Other Dimensions" of Section 39.3 treats topologically connected sets and sets that are invariant under all global phases. Theorem 1 describes all topologically closed ones. Without the assumption of connectedness exactly two things are added: the set may split into mutually orthogonal pieces, and a piece may be a finite root system.
+
+Input (5) of the remark "One Clock for Composites" asks that all product unit vectors are states. For three or more qubits it is enough to ask that the set of states is topologically closed, closed under round trips and $x\mapsto-x$, and contains the products of finitely many local states, for example $4\cdot6^N$ products of tetrahedral states or at most $4^N$ products of four states per qubit as in Theorem 4. For two qubits this is not enough. $E$ contains all products of tetrahedral states, is closed and has only 240 elements. If in addition the set of states is invariant under all global phases, it is $S^7$ by Theorem 2(5), because $E$ is invariant only under the four phases in $\mu_4$.
+
+## 15. Literature and what is new
+
+**Known.**
+
+- H. S. M. Coxeter, *Discrete groups generated by reflections*, Ann. of Math. 35 (1934), 588–621, [doi:10.2307/1968753](https://doi.org/10.2307/1968753): the classification of finite reflection groups. J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge University Press, 1990, [doi:10.1017/CBO9780511623646](https://doi.org/10.1017/CBO9780511623646): root systems (Section 1.2), every reflection of the group belongs to a root (Section 1.14), classification and explicit root systems (Chapter 2). The finite part of Theorem 1 is this theory in other words.
+- M. L. Eaton, M. D. Perlman, *Generating $O(n)$ with reflections*, Pacific J. Math. 73 (1977), 73–80, [doi:10.2140/pjm.1977.73.73](https://doi.org/10.2140/pjm.1977.73.73), Theorem 1: if the closed group generated by a set of reflections is infinite and irreducible, it is $O(n)$. The infinite part of Theorem 1(2) also follows from this. For an infinite component $Q$ the closed group generated by the $r_x$, $x\in Q$, is infinite and irreducible on $V_Q$, so it is transitive on $S(V_Q)$ and preserves the closed set $Q$. Lemmas 2 to 5 give a direct proof.
+- I. Niven, *Irrational Numbers*, Mathematical Association of America, 1956, [doi:10.5948/9781614440116](https://doi.org/10.5948/9781614440116): rational cosines of rational angles. That $2\cos\theta$ is an algebraic integer, and its degree, are in D. H. Lehmer, *A note on trigonometric algebraic numbers*, Amer. Math. Monthly 40 (1933), 165–166, [doi:10.2307/2301023](https://doi.org/10.2307/2301023).
+- J. H. Conway, D. A. Smith, *On Quaternions and Octonions*, A K Peters, 2003, [doi:10.1201/9781439864180](https://doi.org/10.1201/9781439864180): orthogonal maps of $\mathbb R^4$ as $q\mapsto pqp'$ and $q\mapsto p\bar qp'$, and the finite groups of quaternions used in Section 11.
+- S. Aaronson, D. Gottesman, *Improved simulation of stabilizer circuits*, Phys. Rev. A 70 (2004), 052328, [doi:10.1103/PhysRevA.70.052328](https://doi.org/10.1103/PhysRevA.70.052328): the number $2^n\prod_{k=1}^n(2^k+1)$ of stabiliser states.
+- V. Bargmann, *Note on Wigner's theorem on symmetry operations*, J. Math. Phys. 5 (1964), 862–868, [doi:10.1063/1.1704188](https://doi.org/10.1063/1.1704188): the cyclic product $\langle a\mid b\rangle\langle b\mid c\rangle\langle c\mid a\rangle$ as a quantity that does not depend on phases.
+- The connection of $E_8$ with two-qubit stabiliser states is known. M. Ohta, K. Sakurai, *Extremal magic states from symmetric lattices*, Quantum Inf. Process. 25 (2026), 318, [doi:10.1007/s11128-026-05337-4](https://doi.org/10.1007/s11128-026-05337-4), [arXiv:2506.11725](https://arxiv.org/abs/2506.11725), Result 1.1 in Section 2.2 and Section 5: the 240 shortest vectors of the $E_8$ lattice map to all 60 stabiliser states, four vectors to each, which differ by the phases $\pm1,\pm i$. V. Kliuchnikov, S. Schönnenbeck, *Stabilizer operators and Barnes–Wall lattices*, [arXiv:2404.17677](https://arxiv.org/abs/2404.17677), Theorem 3.4: the minimal vectors of the Barnes–Wall lattices over $\mathbb Z[i]$ are stabiliser states for every number of qubits. Their relation to the Clifford groups is the subject of G. Nebe, E. M. Rains, N. J. A. Sloane, *The invariants of the Clifford groups*, Des. Codes Cryptogr. 24 (2001), 99–122, [doi:10.1023/A:1011233615437](https://doi.org/10.1023/A:1011233615437). The 60 rays are also studied in M. Waegell, P. K. Aravind, *Parity proofs of the Kochen–Specker theorem based on 60 complex rays in four dimensions*, J. Phys. A 44 (2011), 505303, [doi:10.1088/1751-8113/44/50/505303](https://doi.org/10.1088/1751-8113/44/50/505303). That 36 of the 60 states are products and the other 24 are maximally entangled is also known. Section 5 of the paper by Ohta and Sakurai says so, and the 60 states are listed in this way in H. J. García, I. L. Markov, A. W. Cross, *On the geometry of stabilizer states*, [arXiv:1711.07848](https://arxiv.org/abs/1711.07848), Table 2. So Theorem 2(1), (3) and (4) state known facts about the 240 roots and the 60 stabiliser states with explicit phases.
+
+*Barnes–Wall lattices.* In the coordinates of Kliuchnikov and Schönnenbeck the lattice for $N$ qubits is generated over $\mathbb Z[i]$ by the $N$-fold products of $(1+i)\lvert0\rangle$ and $\lvert0\rangle+\lvert1\rangle$. For one qubit its minimal vectors are exactly the 24 vectors of $\sqrt2\thinspace T$ (their formula (6)), and for $N$ qubits the minimal squared length is $2^N$. So all vectors of $2^{N/2}P_N(T)$ are minimal vectors. For every $N$ the normalised minimal vectors form a finite set that contains $P_N(T)$. It is $T$ for $N=1$ and $E$ for $N=2$. (For $N=2$ the lattice lies in $(1+i)D_8^+$, whose vectors of squared length 4 are the set $D$ of Section 8. It contains $D$, because it contains $2P_2(T)$ and the round trips of Section 8 are integral combinations.) By Theorem 3 it is not closed under round trips for any $N\ge3$.
+
+**Checked by the Lean kernel.** For the standard roots of $E_8$ in $\mathbb R^8$ the number 240 is [`e8Roots_card`](https://github.com/the-omega-institute/trureturing/blob/1590d03294793a9d482e37f543c1dd3b0af0b4e4/D5/S3/Quantum/Gauge/E8RootSystemUnification4D.lean#L32), and closure under the reflections in roots is [`e8Roots_weyl_reflection_closed`](https://github.com/the-omega-institute/trureturing/blob/1590d03294793a9d482e37f543c1dd3b0af0b4e4/D5/S3/Quantum/Gauge/E8RootSystemUnification4D.lean#L46). Nothing else in this note is checked there.
+
+**New relative to the book and to the sources above, as far as is known:** the generation of $E$ from its 144 product vectors in one step and the maximality of $E$ (Theorem 2(2), (5)), the second being a short consequence of the classification; the statement for three or more qubits and every choice of phases (Theorem 3) and for arbitrary connected spanning local sets, with the exact exception for two qubits (Theorem 4); the phase classification (Theorem 5); the list of round-trip closed sets that contain $T$ (Theorem 6), which is an elementary consequence of the classification; and Proposition 7. No source was found that states Theorems 3, 4 or 5. The search was short, and no claim of priority is made.
+
+## 16. Finite checks
+
+The program [round-trip-closed-state-sets-and-e8.py](round-trip-closed-state-sets-and-e8.py) uses only the Python standard library and reads no files. Run it from the repository root:
+
+```sh
+python3 experiments/quantum-geometry/ch39-structure-theorems/round-trip-closed-state-sets-and-e8.py
+```
+
+It prints one line per check and ends with `64 checks, 0 failures`. The exit status is 1 if a check fails. With Python 3.13 it needs about 10 seconds of processor time. All arithmetic is exact, in $\mathbb Z$, $\mathbb Q$, $\mathbb Z[\sqrt2]$ and $\mathbb Z[\varphi]$.
+
+| Statement | What is computed |
+| --- | --- |
+| Section 2, table | number of vectors, closure, connectedness and the exact list of overlaps for $A_4,B_4,D_4,F_4,H_4,A_8,B_8,D_8,E_8$ |
+| formula (2), Lemma 4 | the rotation formula for 4 rational angles and $k\le12$; the identities of Step 2 in 9 rational cases |
+| Theorem 2 | 576 pairs of states, the 144 products, one round trip, closure of the 240 vectors, equality with $\frac{1+i}2\Phi_{E_8}$, concurrences, the three families, the 60 rays as the orbit of $\lvert00\rangle$ under Hadamard, phase and controlled $Z$ gates, the phase rule |
+| Theorem 3 | the 864 products for $N=3$, their overlaps $0,\pm\frac14,\pm\frac12,\pm1$, connectedness and rank; the pair with overlap $\frac14$; the value $\frac{1+i}4$ for 125 choices of rational phases |
+| Lemma 10, Lemma 11 | the neighbours at 60 degrees for every vector of $A_4$ and $D_4$; the values $\frac5{28},\frac5{12}$; for $D_4$ all 414 rational unit vectors $u$ with denominator at most 15; the 12 complex structures, their transitivity and the position of $T$ among them |
+| Theorem 4 | all pairs and triples of patterns (the 64 patterns have only two different sets of overlaps); $T$ on one qubit and a rational rotation of $T$ on the other; four states of $T$ on different rays with 16 products that generate $E$ and with 64 triple products that lead to an overlap $\pm\frac14$ |
+| Theorem 5 | the closure for all 64 patterns and one or two qubits |
+| Theorem 6 | an exhaustive search. Since $\pm e_a\in T$, every coordinate of a further vector is an overlap. This leaves 48 candidate vectors for $B_4,F_4$ and 216 for $H_4$. Adding them one at a time and closing gives exactly the sets of the theorem |
+| Proposition 7, Section 13 | $N=1,2,3$ with 24, 80 and 224 vectors and hulls of 32, 128 and 512; the example of type $F_4$; the 32 vectors $i^a\lvert b\rangle$ for $N=3$ |
+
+*Not covered.* The computations concern particular sets. The statements for all round-trip closed sets, all $N$, all phases and all local sets rest on the proofs, and these rest on Coxeter's classification where Section 3 says so. The search for Theorem 6 also relies on it, because the lists of possible overlaps come from the table. The closure of an infinite hull is never computed. The program stops when an overlap leaves the list of possible values, and Theorem 1 together with the table of Section 2 gives the conclusion.
