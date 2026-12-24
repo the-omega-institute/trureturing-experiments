@@ -34,7 +34,7 @@ Theorems 1 and 2 answer the first question. Theorem 4 answers the other two: the
 
 An *isomorphism* is a bijection that preserves transfer and reading.
 
-**Groups.** Fix $e\in M$ and put $xy=[x,e,y]$. Then $M$ is a group with unit $e$ and inverse $x^{-1}=[e,x,e]$, and $[x,y,z]=xy^{-1}z$. Indeed $(xy)z=[[x,e,y],e,z]=[x,e,[y,e,z]]=x(yz)$ and $x\,[e,x,e]=[x,e,[e,x,e]]=[[x,e,e],x,e]=[x,x,e]=e$, similarly on the other side, and $xy^{-1}z=[[x,e,[e,y,e]],e,z]=[[x,y,e],e,z]=[x,y,[e,e,z]]=[x,y,z]$. The group is abelian if and only if the structure is commutative. Conversely, a group $G$ with a function $f:G\to\mathbb R$ is read as the pair $[x,y,z]=xy^{-1}z$, $\kappa(x,y)=f(y^{-1}x)$.
+**Groups.** Fix $e\in M$ and put $xy=[x,e,y]$. Then $M$ is a group with unit $e$ and inverse $x^{-1}=[e,x,e]$, and $[x,y,z]=xy^{-1}z$. Indeed $(xy)z=[[x,e,y],e,z]=[x,e,[y,e,z]]=x(yz)$ and $x [e,x,e]=[x,e,[e,x,e]]=[[x,e,e],x,e]=[x,x,e]=e$, similarly on the other side, and $xy^{-1}z=[[x,e,[e,y,e]],e,z]=[[x,y,e],e,z]=[x,y,[e,e,z]]=[x,y,z]$. The group is abelian if and only if the structure is commutative. Conversely, a group $G$ with a function $f:G\to\mathbb R$ is read as the pair $[x,y,z]=xy^{-1}z$, $\kappa(x,y)=f(y^{-1}x)$.
 
 **Quaternions.** $\mathbb H=\operatorname{span}(1,\mathbf i,\mathbf j,\mathbf k)$, $\operatorname{Sp}(1)=S^3$ is the group of unit quaternions, also written $SU(2)$, and $\langle x,y\rangle=\operatorname{Re}(\bar xy)$ is the Euclidean product. $S^d$ is the unit sphere of $\mathbb R^{d+1}$. The *unit-quaternion model* is $\operatorname{Sp}(1)$ with $\kappa(x,y)=\frac{1+\langle x,y\rangle}2$.
 
@@ -230,7 +230,7 @@ and $s$ reverses the transfer. So exactly one of $F_1$, $F_1\circ s$ preserves i
 
 ## 5. Proof of Proposition 5
 
-**(a)** For $r\le8$ both statements hold by Theorem 4. Let $r\ge9$. On $\operatorname{Sp}(1)^2$ take $\kappa=\frac12+w_1\langle x_1,y_1\rangle+w_2\langle x_2,y_2\rangle$ with $w_1,w_2>0$ and $w_1+w_2=\frac12$. The features $(\frac1{\sqrt2},\sqrt{w_1}\,x_1,\sqrt{w_2}\,x_2)$ span $\mathbb R^9$, so this is a ternary comparison structure of exact rank 9, hence of feature rank at most $r$.
+**(a)** For $r\le8$ both statements hold by Theorem 4. Let $r\ge9$. On $\operatorname{Sp}(1)^2$ take $\kappa=\frac12+w_1\langle x_1,y_1\rangle+w_2\langle x_2,y_2\rangle$ with $w_1,w_2>0$ and $w_1+w_2=\frac12$. The features $(\frac1{\sqrt2},\sqrt{w_1} x_1,\sqrt{w_2} x_2)$ span $\mathbb R^9$, so this is a ternary comparison structure of exact rank 9, hence of feature rank at most $r$.
 
 - $j(x)=(x,\bar x)$ satisfies $\kappa(j(x),j(y))=\frac{1+\langle x,y\rangle}2$. For $(x,y,z)=(\mathbf i,1,\mathbf j)$ we get $j(x\bar yz)=(\mathbf k,-\mathbf k)$, while $[j(x),j(y),j(z)]=(\mathbf k,\mathbf k)$ and $[j(z),j(y),j(x)]=(-\mathbf k,-\mathbf k)$. So $j$ neither preserves nor reverses the transfer. It is not onto either.
 - $j(x)=(x,x)$ preserves transfer and reading and is not onto.
