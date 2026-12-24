@@ -174,7 +174,7 @@ Let $N\ge3$. For a multiple of a delta function the left side of (2) is $0$. For
 
 *Proof of Theorem 2.* By the Cauchy–Schwarz inequality $\sum_x\lvert\psi(x)\rvert^4\ge\frac1N\lVert\psi\rVert^4$, with equality exactly when $\lvert\psi\rvert$ is constant. The same holds for $\hat\psi$. So $f\ge\frac2N$, with equality exactly when both moduli are constant. A real vector of constant modulus is $\lambda s$ with $s$ of values $\pm1$.
 
-Let $G=\mathbb Z_2^n$ and let $s$ have values $\pm1$ and $\lvert\hat s\rvert$ constant. The numbers $W(u)=\sum_xs(x)(-1)^{u\cdot x}=\sqrt d\,\hat s(u)$ are integers. Since $\sum_u\hat s(u)^2=d$, constancy gives $\hat s(u)^2=1$ and $W(u)^2=2^n$. So $n$ is even. Conversely, let $n=2k$ and $s(x,y)=(-1)^{x\cdot y}$ with $x,y\in\mathbb F_2^k$. Summing first over $y$ gives $W(u,v)=2^k(-1)^{u\cdot v}$.
+Let $G=\mathbb Z_2^n$ and let $s$ have values $\pm1$ and $\lvert\hat s\rvert$ constant. The numbers $W(u)=\sum_xs(x)(-1)^{u\cdot x}=\sqrt d\thinspace \hat s(u)$ are integers. Since $\sum_u\hat s(u)^2=d$, constancy gives $\hat s(u)^2=1$ and $W(u)^2=2^n$. So $n$ is even. Conversely, let $n=2k$ and $s(x,y)=(-1)^{x\cdot y}$ with $x,y\in\mathbb F_2^k$. Summing first over $y$ gives $W(u,v)=2^k(-1)^{u\cdot v}$.
 
 For $n=1$ and $\psi=(x,y)$ we have $x^4+y^4+\frac14\bigl((x+y)^4+(x-y)^4\bigr)=\frac32(x^2+y^2)^2$. ∎
 
@@ -287,7 +287,7 @@ With the table, the left sides are $\frac{27+12\sqrt2}{56}$, $\frac{36\sqrt2-3}{
 
 ## 6. Eight cells: the minimisers
 
-*$\psi^\ast$ attains the bound.* Let $r=2\sqrt2-1$ and $v=\psi^\ast/a=(-r,1,\dots,1)$. Then $r^2=9-4\sqrt2$, so $7a^2+b^2=(16-4\sqrt2)a^2=1$. For $u\ne0$ we have $\sum_{x\ne0}(-1)^{u\cdot x}=-1$, so $(Hv)_u=-r-1=-2\sqrt2$. Also $(Hv)_0=7-r=8-2\sqrt2=2\sqrt2\,r$. Hence $Hv=-\sqrt8\,v$ and $\hat\psi^\ast=-\psi^\ast$. It follows that
+*$\psi^\ast$ attains the bound.* Let $r=2\sqrt2-1$ and $v=\psi^\ast/a=(-r,1,\dots,1)$. Then $r^2=9-4\sqrt2$, so $7a^2+b^2=(16-4\sqrt2)a^2=1$. For $u\ne0$ we have $\sum_{x\ne0}(-1)^{u\cdot x}=-1$, so $(Hv)_u=-r-1=-2\sqrt2$. Also $(Hv)_0=7-r=8-2\sqrt2=2\sqrt2\thinspace r$. Hence $Hv=-\sqrt8\thinspace v$ and $\hat\psi^\ast=-\psi^\ast$. It follows that
 
 $$
 f(\psi^\ast)=\frac{2(7+r^4)}{(7+r^2)^2}=\frac{2(120-72\sqrt2)}{(16-4\sqrt2)^2}=\frac{15-9\sqrt2}{18-8\sqrt2}=\frac{9-3\sqrt2}{14}=m .
@@ -332,7 +332,7 @@ $$
 
 *Step 4.* The vector $\hat\psi$ is also a unit vector with $f(\hat\psi)=m$, so $\widehat P(\psi)$ lies in the same set. The sum of the two purities is $m\approx0.3398$. The six possible sums are $0.25$, $0.2949$, $2\cdot\frac m2=m$, $0.4232$, $0.4681$ and $0.5964$. So $P(\psi)=\widehat P(\psi)=\frac m2$, and both $\psi$ and $\hat\psi$ have $j=1$. Each has one coordinate of absolute value $b$ and seven of absolute value $a$.
 
-*Step 5.* Let $c$ be the place of the large coordinate of $\psi$ and $u$ that of $\hat\psi$. By section 2 the vector $\varphi=Z^uX^c\psi$ and its transform have their large coordinates at $0$. Write $\varphi_0=\varepsilon b$ and $\varphi_x=s_xa$ for $x\ne0$ with signs $\varepsilon,s_x$. For $y\in\mathbb F_2^3$ put $T(y)=\sum_{x\ne0}s_x(-1)^{y\cdot x}$, an integer. Then $\sqrt8\,\hat\varphi(y)=a(\varepsilon r+T(y))$. For $y\ne0$ the left side is $\pm\sqrt8\,a$, so
+*Step 5.* Let $c$ be the place of the large coordinate of $\psi$ and $u$ that of $\hat\psi$. By section 2 the vector $\varphi=Z^uX^c\psi$ and its transform have their large coordinates at $0$. Write $\varphi_0=\varepsilon b$ and $\varphi_x=s_xa$ for $x\ne0$ with signs $\varepsilon,s_x$. For $y\in\mathbb F_2^3$ put $T(y)=\sum_{x\ne0}s_x(-1)^{y\cdot x}$, an integer. Then $\sqrt8\thinspace \hat\varphi(y)=a(\varepsilon r+T(y))$. For $y\ne0$ the left side is $\pm\sqrt8\thinspace a$, so
 
 $$
 T(y)=\pm2\sqrt2-\varepsilon(2\sqrt2-1)=\varepsilon+(\pm1-\varepsilon)\,2\sqrt2 .
@@ -362,15 +362,15 @@ A concrete rational approximation is $[q-2p:q:\dots:q]$, where $p/q$ is a contin
 
 *Proof.* Let $D=\lbrace x:s(x)=-1\rbrace$ and $D_u=\lbrace x:u\cdot x=1\rbrace$. The sign $s(x)(-1)^{u\cdot x}$ is $-1$ exactly on the symmetric difference of $D$ and $D_u$. So $W(u)=2^n-2\bigl(\lvert D\rvert+\lvert D_u\rvert-2\lvert D\cap D_u\rvert\bigr)$. Since $\lvert D_u\rvert\in\lbrace0,2^{n-1}\rbrace$ is even, $W(u)\equiv2^n-2\lvert D\rvert$ modulo $4$. ∎
 
-*Proof of $d\,m(n)\ge2+\delta_n$.* Let $n\ge3$ be odd and $\psi$ a real unit vector. Put $\varepsilon_1=dP(\psi)-1$ and $\varepsilon_2=d\widehat P(\psi)-1$. Both are nonnegative and $df(\psi)-2=\varepsilon_1+\varepsilon_2$. Write $\mathbb E$ for the average over the $d$ points. The idea is to replace $\psi$ by its signs. If $\varepsilon_1$ is small, little is lost, but the transform of a sign vector cannot be flat.
+*Proof of $d\thinspace m(n)\ge2+\delta_n$.* Let $n\ge3$ be odd and $\psi$ a real unit vector. Put $\varepsilon_1=dP(\psi)-1$ and $\varepsilon_2=d\widehat P(\psi)-1$. Both are nonnegative and $df(\psi)-2=\varepsilon_1+\varepsilon_2$. Write $\mathbb E$ for the average over the $d$ points. The idea is to replace $\psi$ by its signs. If $\varepsilon_1$ is small, little is lost, but the transform of a sign vector cannot be flat.
 
-*Step 1.* Let $a_x=\sqrt d\,\lvert\psi_x\rvert$, let $\tau_x$ be the sign of $\psi_x$, with $\tau_x=1$ if $\psi_x=0$, and let $\varphi=\tau/\sqrt d$. Then $\mathbb Ea^2=1$. Since $\lvert a_x-1\rvert\le\lvert a_x-1\rvert(a_x+1)=\lvert a_x^2-1\rvert$,
+*Step 1.* Let $a_x=\sqrt d\thinspace \lvert\psi_x\rvert$, let $\tau_x$ be the sign of $\psi_x$, with $\tau_x=1$ if $\psi_x=0$, and let $\varphi=\tau/\sqrt d$. Then $\mathbb Ea^2=1$. Since $\lvert a_x-1\rvert\le\lvert a_x-1\rvert(a_x+1)=\lvert a_x^2-1\rvert$,
 
 $$
 \lVert\psi-\varphi\rVert^2=\mathbb E(a-1)^2\le\mathbb E(a^2-1)^2=\mathbb Ea^4-1=\varepsilon_1 .
 $$
 
-*Step 2.* Let $b_u=\sqrt d\,\lvert\hat\psi_u\rvert$ and $w_u=\sqrt d\,\lvert\hat\varphi_u\rvert=\lvert W(u)\rvert/\sqrt d$ with $W(u)=\sum_x\tau_x(-1)^{u\cdot x}$. The transform preserves the norm, so $\mathbb E(b-w)^2\le\lVert\hat\psi-\hat\varphi\rVert^2\le\varepsilon_1$. As in step 1, $\mathbb E(b-1)^2\le\varepsilon_2$.
+*Step 2.* Let $b_u=\sqrt d\thinspace \lvert\hat\psi_u\rvert$ and $w_u=\sqrt d\thinspace \lvert\hat\varphi_u\rvert=\lvert W(u)\rvert/\sqrt d$ with $W(u)=\sum_x\tau_x(-1)^{u\cdot x}$. The transform preserves the norm, so $\mathbb E(b-w)^2\le\lVert\hat\psi-\hat\varphi\rVert^2\le\varepsilon_1$. As in step 1, $\mathbb E(b-1)^2\le\varepsilon_2$.
 
 *Step 3.* By the triangle inequality $\sqrt{\mathbb E(w-1)^2}\le\sqrt{\varepsilon_1}+\sqrt{\varepsilon_2}\le\sqrt{2(\varepsilon_1+\varepsilon_2)}$. Since $\mathbb Ew^2=\lVert\varphi\rVert^2=1$,
 
@@ -391,7 +391,7 @@ So $df(\psi)-2\ge\delta_n$ for every real unit vector. ∎
 *Proof of $\delta_n\ge\frac2{d(\sqrt d+2)}$.* Fix $\rho$ and put $W=W_\rho$, $p=s-W$ and $q=W+4-s$. Then $p,q>0$ and $p+q=4$, so $p\ge2$ or $q\ge2$. The numbers $d$, $W^2$ and $(W+4)^2$ are divisible by $4$, and $d$ is not a square. So $d-W^2\ge4$ and $(W+4)^2-d\ge4$.
 
 - Let $p\ge2$. Then $W+4=s+q\le s+2$, so $q=\frac{(W+4)^2-d}{W+4+s}\ge\frac4{2s+2}$ and $pq\ge\frac4{s+1}$. Also $2W+4\le2(s-2)+4=2s$. The term is at least $\frac4{(s+1)\cdot s\cdot2s}=\frac2{d(s+1)}$.
-- Let $q\ge2$. Then $p=\frac{d-W^2}{s+W}\ge\frac4{2s}$ and $pq\ge\frac4s$. Also $2W+4\le2s+4$. The term is at least $\frac4{s\cdot s\,(2s+4)}=\frac2{d(s+2)}$. ∎
+- Let $q\ge2$. Then $p=\frac{d-W^2}{s+W}\ge\frac4{2s}$ and $pq\ge\frac4s$. Also $2W+4\le2s+4$. The term is at least $\frac4{s\cdot s\thinspace (2s+4)}=\frac2{d(s+2)}$. ∎
 
 This proves Theorem 5(a). For $n=1$ and $\rho=2$ the formula for $\delta_n$ makes no sense, because then $W_\rho=-2$. For $n=3$ the bound is $2.1161$, well below the exact value $2.7184\ldots$.
 
@@ -409,9 +409,9 @@ $$
 
 *Proof.* The sum $\sum_t(-1)^{(\mu(y)+w)\cdot t}$ is $2^k$ if $\mu(y)=w$ and $0$ otherwise. So $\hat\psi(u,w)=2^{-(q+k)/2}2^{-k/2}2^k\sum_{\mu(y)=w}g(y)(-1)^{u\cdot y}=\hat g_w(u)$. The other formulas are immediate. ∎
 
-*Proof of the bound for $n=2k+1$.* Take $q=k+1$ and let $h=\lfloor2^k/3\rfloor$. In $\mathbb F_2^{k+1}$ choose $h$ different cosets of one subgroup of order $4$ (planes) and $2^k-h$ further points. For $k\le1$ we have $h=0$ and no plane is needed. For $k\ge2$ there are $2^{k-1}\ge h$ cosets, and there is room for the points because $4h+(2^k-h)=2^k+3h\le2^{k+1}$. Give the $2^k$ chosen sets different values of $\mu$. On each plane let $g$ be $\gamma$ times a bent sign pattern such as $(1,1,1,-1)$. On each single point let $g=\sqrt2\,\gamma$. Put $g=0$ and $\mu=0$ elsewhere, which does not change the $g_w$.
+*Proof of the bound for $n=2k+1$.* Take $q=k+1$ and let $h=\lfloor2^k/3\rfloor$. In $\mathbb F_2^{k+1}$ choose $h$ different cosets of one subgroup of order $4$ (planes) and $2^k-h$ further points. For $k\le1$ we have $h=0$ and no plane is needed. For $k\ge2$ there are $2^{k-1}\ge h$ cosets, and there is room for the points because $4h+(2^k-h)=2^k+3h\le2^{k+1}$. Give the $2^k$ chosen sets different values of $\mu$. On each plane let $g$ be $\gamma$ times a bent sign pattern such as $(1,1,1,-1)$. On each single point let $g=\sqrt2\thinspace \gamma$. Put $g=0$ and $\mu=0$ elsewhere, which does not change the $g_w$.
 
-For a plane, $\hat g_w(u)=\pm2\gamma\cdot2^{-q/2}$ for all $u$, so $\sum_u\hat g_w(u)^4=16\gamma^4\,2^{-q}$. For a point, $\hat g_w(u)=\pm\sqrt2\,\gamma\,2^{-q/2}$, so $\sum_u\hat g_w(u)^4=4\gamma^4\,2^{-q}$. Let $e=2^k-h$. By Lemma 5,
+For a plane, $\hat g_w(u)=\pm2\gamma\cdot2^{-q/2}$ for all $u$, so $\sum_u\hat g_w(u)^4=16\gamma^4\thinspace 2^{-q}$. For a point, $\hat g_w(u)=\pm\sqrt2\thinspace \gamma\thinspace 2^{-q/2}$, so $\sum_u\hat g_w(u)^4=4\gamma^4\thinspace 2^{-q}$. Let $e=2^k-h$. By Lemma 5,
 
 $$
 \sum\psi^4+\sum\hat\psi^4=2^{-k}\gamma^4(4h+4e)+2^{-k-1}\gamma^4(16h+4e)=6\cdot2^{-k}\gamma^4(2h+e),
@@ -423,7 +423,7 @@ $$
 
 So $f(\psi)=\frac{3\cdot2^{-k}}{2(2h+e)}$, and $2h+e=2^k+h$ gives $2^{2k+1}f(\psi)=\frac{3\cdot2^k}{2^k+h}$. ∎
 
-For $k=2$ there are one plane and three points, and the value is $\frac{12}5$, so $m(5)\le\frac1{32}\cdot\frac{12}5=\frac3{40}$. The numbers $32\,\psi^2$ of this unit vector are $0$, $\frac45$, $\frac85$, and those of its transform are $\frac45$, $\frac85$. So $\psi$ and $\hat\psi$ attain the same value with different lists of weights, unlike for $n=3$. For $k=0$ and $k=1$ the value is $3$. That is optimal for $n=1$ but not for $n=3$. For $k=2,3,4,5$ it is $\frac{12}5,\frac{12}5,\frac{16}7,\frac{16}7$.
+For $k=2$ there are one plane and three points, and the value is $\frac{12}5$, so $m(5)\le\frac1{32}\cdot\frac{12}5=\frac3{40}$. The numbers $32\thinspace \psi^2$ of this unit vector are $0$, $\frac45$, $\frac85$, and those of its transform are $\frac45$, $\frac85$. So $\psi$ and $\hat\psi$ attain the same value with different lists of weights, unlike for $n=3$. For $k=0$ and $k=1$ the value is $3$. That is optimal for $n=1$ but not for $n=3$. For $k=2,3,4,5$ it is $\frac{12}5,\frac{12}5,\frac{16}7,\frac{16}7$.
 
 *The bounds for $n\ge7$.* The program contains two integer vectors, `CERT7` with 128 entries and `CERT9` with 512 entries. They were found by numerical minimisation and rounded. For them $2^nf$ is a rational number, which the program computes exactly and compares with $2.22989$ and $2.22092$. Lemma 4 extends the second bound to all odd $n\ge9$. The value $2.22092$ is below the limit $\frac94$ of the explicit family. So the family is not optimal. ∎
 

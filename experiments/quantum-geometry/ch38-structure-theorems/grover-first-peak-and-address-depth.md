@@ -91,7 +91,7 @@ The bounds in (a) are for the real number $x_N$. For $t^\ast(N)$ they give $\lfl
 
 ## 3. Closed form
 
-*Proof of Theorem 1.* Let $a_t=A_t/N^{t+1/2}$ and $b_t=\sqrt{N-1}\,B_t/N^{t+1/2}$. Since $\sin\theta=1/\sqrt N$ and $\cos\theta=\sqrt{(N-1)/N}$, we have
+*Proof of Theorem 1.* Let $a_t=A_t/N^{t+1/2}$ and $b_t=\sqrt{N-1}\thinspace B_t/N^{t+1/2}$. Since $\sin\theta=1/\sqrt N$ and $\cos\theta=\sqrt{(N-1)/N}$, we have
 
 $$
 \cos2\theta=1-2\sin^2\theta=\frac{N-2}N,\qquad\sin2\theta=\frac{2\sqrt{N-1}}N .
@@ -151,7 +151,7 @@ $$
 \Bigl(1+\frac{2u}5\Bigr)\Bigl(1-\frac u6\Bigr)^2=1+\frac u{15}-\frac{19u^2}{180}+\frac{u^3}{90}>1,
 $$
 
-because $\frac{19u}{180}<\frac1{15}$ for $u<\frac{12}{19}$. So $\sin^2x\,(1+\frac{2u}5)>u$. Dividing by $u\sin^2x$ gives the upper bound.
+because $\frac{19u}{180}<\frac1{15}$ for $u<\frac{12}{19}$. So $\sin^2x\thinspace (1+\frac{2u}5)>u$. Dividing by $u\sin^2x$ gives the upper bound.
 
 For the lower bound use $\cos y\ge1-\frac{y^2}2+\frac{y^4}{24}-\frac{y^6}{720}$ with $y=2x$. It gives $\sin^2x=\frac12(1-\cos2x)\le u\bigl(1-\frac u3+\frac{2u^2}{45}\bigr)$. Next
 
@@ -159,7 +159,7 @@ $$
 \Bigl(1+\frac u3\Bigr)\Bigl(1-\frac u3+\frac{2u^2}{45}\Bigr)=1-\frac{u^2}{15}+\frac{2u^3}{135}<1,
 $$
 
-because $u<\frac92$. So $\sin^2x\,(1+\frac u3)<u$, and dividing by $u\sin^2x$ gives the lower bound. ∎
+because $u<\frac92$. So $\sin^2x\thinspace (1+\frac u3)<u$, and dividing by $u\sin^2x$ gives the lower bound. ∎
 
 *Proof of Theorem 3.* (a) Take $x=\theta_N$. Then $1/\sin^2x=N$. Since $\theta<\tan\theta=1/\sqrt{N-1}$, we have $x^2<\frac1{N-1}\le\frac12<\frac{12}{19}$. Lemma B gives $N-\frac25<1/\theta^2<N-\frac13$. Take square roots and multiply by $\frac\pi4$.
 
@@ -208,7 +208,7 @@ For $k=3$ the bounds do not decide on which side of 15 the threshold lies. The e
 | 8 | 129 to 131 | 8, because $c_8<129$ and $131<c_9$ | $t^\ast=d$ |
 | 8 | 132 to 256 | at least 9, because $c_9<132$ | $t^\ast>d$ |
 
-Now let $d\ge9$. Then $N\ge2^{d-1}+1$, and Theorem 3(a) gives $x_N>\frac\pi4\sqrt{N-1}\ge g(d)$ with $g(d)=\frac\pi42^{(d-1)/2}$. We claim $g(d)\ge d+1$ for all $d\ge9$. For $d=9$ we have $g(9)=4\pi>12>10$. If $g(d)\ge d+1$, then $g(d+1)=\sqrt2\,g(d)\ge\sqrt2(d+1)>d+2$, because $2(d+1)^2-(d+2)^2=d^2-2>0$. So $x_N>d+1$ and $t^\ast(N)=\lfloor x_N\rfloor\ge d+1$. ∎
+Now let $d\ge9$. Then $N\ge2^{d-1}+1$, and Theorem 3(a) gives $x_N>\frac\pi4\sqrt{N-1}\ge g(d)$ with $g(d)=\frac\pi42^{(d-1)/2}$. We claim $g(d)\ge d+1$ for all $d\ge9$. For $d=9$ we have $g(9)=4\pi>12>10$. If $g(d)\ge d+1$, then $g(d+1)=\sqrt2\thinspace g(d)\ge\sqrt2(d+1)>d+2$, because $2(d+1)^2-(d+2)^2=d^2-2>0$. So $x_N>d+1$ and $t^\ast(N)=\lfloor x_N\rfloor\ge d+1$. ∎
 
 *Proof of Theorem 4.* By Theorem 1, $t^\ast(2)$ does not exist. Table 1 gives $c_1=2<4<c_2<8<c_3<16<c_4<32<c_5$ and $c_6<64<c_7$. So $t^\ast(4),t^\ast(8),t^\ast(16),t^\ast(32),t^\ast(64)$ are $1,2,3,4,6$. For $n\ge7$ the size $2^n$ is $128$ or at least $132$, and Theorem 5 gives $t^\ast(2^n)>d(2^n)=n$. Finally $t^\ast(2^n)>x_{2^n}-1>\frac\pi4\sqrt{2^n-1}-1$, and the right side minus $n$ tends to infinity. ∎
 

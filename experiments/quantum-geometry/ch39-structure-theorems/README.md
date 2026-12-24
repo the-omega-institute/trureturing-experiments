@@ -21,7 +21,7 @@ Chapter 39 of *Geometric Intuition for Quantum Computing* starts from the compar
 | [Lie algebras in which $X$, $Y$, $[X,Y]$ close](bracket-closure-over-fields-and-generic-triples.md) | §39.5, §39.1 | Over every field of characteristic other than 3 these algebras form four explicit types. In a compact Lie algebra the largest closure error is 0 or half the squared maximal operator norm, never anything between. | 104 |
 | [Round spheres inside comparison structures](round-sphere-patches-in-comparison-structures.md) | §39.4 | Points whose mutual readings are those of a small patch of a round sphere generate one of an explicit list of Clifford-algebra models. In feature rank at most 8 a patch of dimension at least 2 gives the unit quaternions, and 8 is sharp. | 53 |
 | [Digit matrices without a rational fixed point](digit-matrices-without-rational-fixed-points.md) | §39.1, §38.1, §24.3 | Modulo 2 the two nonsingular 0/1 matrices without a rational fixed point are the elements of order 3. For digits $0,\dots,p-1$ irreducibility modulo $p$ is sufficient, and it is necessary only for $p=2$. | 100 |
-| [Finite sets closed under complement and doubling](complement-doubling-closed-sets.md) | §39.6 | Exactly five finite sets of rational readings are closed under $s\mapsto1-s$ and $s\mapsto4s(1-s)$. The only one with three elements is $\{0,\frac12,1\}$. | 52 |
+| [Finite sets closed under complement and doubling](complement-doubling-closed-sets.md) | §39.6 | Exactly five finite sets of rational readings are closed under $s\mapsto1-s$ and $s\mapsto4s(1-s)$. The only one with three elements is $\lbrace 0,\frac12,1\rbrace $. | 52 |
 
 ## Kinds of evidence
 

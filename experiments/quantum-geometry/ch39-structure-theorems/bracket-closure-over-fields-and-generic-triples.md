@@ -64,7 +64,7 @@ All finite fields and all fields of characteristic 2 are included, also the fiel
 **Theorem 2 (three-dimensional closure).** Let $\operatorname{char}K\ne3$ and $\dim\mathfrak g\ge2$, possibly infinite. Then (C₃) holds if and only if $\mathfrak g\cong\mathfrak g(S)$ with a symmetric anisotropic matrix $S$.
 
 1. If $\operatorname{char}K\ne2$, this means $\mathfrak g\cong Q_0$ for a quaternion **division** algebra $Q$ over $K$. Over $\mathbb R$ only $\mathfrak{su}(2)$ remains.
-2. Over $\mathbb Q$ there are infinitely many. For $p=1$ and for every prime $p\equiv3\pmod4$ let $\mathfrak g_p$ have the basis $e_1,e_2,e_3$ with $[e_1,e_2]=e_3$, $[e_3,e_1]=e_2$, $[e_2,e_3]=p\,e_1$. All $\mathfrak g_p$ satisfy (C₃) and become $\mathfrak{su}(2)$ over $\mathbb R$. No two of them are isomorphic over $\mathbb Q$. The algebra $\mathfrak g_1$ is the space of rational trace-zero quaternions, the tangent algebra of the rational points of $S^3$.
+2. Over $\mathbb Q$ there are infinitely many. For $p=1$ and for every prime $p\equiv3\pmod4$ let $\mathfrak g_p$ have the basis $e_1,e_2,e_3$ with $[e_1,e_2]=e_3$, $[e_3,e_1]=e_2$, $[e_2,e_3]=p\thinspace e_1$. All $\mathfrak g_p$ satisfy (C₃) and become $\mathfrak{su}(2)$ over $\mathbb R$. No two of them are isomorphic over $\mathbb Q$. The algebra $\mathfrak g_1$ is the space of rational trace-zero quaternions, the tangent algebra of the rational points of $S^3$.
 3. If $\operatorname{char}K=2$, a symmetric $S$ is anisotropic if and only if $S_{11},S_{22},S_{33}$ are linearly independent over the subfield $K^2$ of squares. So algebras with (C₃) exist if and only if $[K:K^2]>2$. An example is $S=\operatorname{diag}(1,s,t)$ over $\mathbb F_2(s,t)$. Over perfect fields there is none.
 4. Over an algebraically closed field and over a finite field, of any characteristic including 3, no Lie algebra of dimension at least 2 satisfies (C₃).
 
@@ -142,11 +142,11 @@ Suppose that the wedge product vanishes. If $X,Y,[X,Y]$ are independent, then $[
 
 (a) Every alternating bilinear map $K^3\times K^3\to K^3$ has the form $S(x\times y)$ for exactly one matrix $S$. Its columns are $[e_2,e_3],[e_3,e_1],[e_1,e_2]$, and its image spans $SK^3$.
 
-(b) $[x,y]=S(x\times y)$ satisfies the Jacobi identity if and only if $Sa=0$ for $a=(S_{32}-S_{23},\,S_{13}-S_{31},\,S_{21}-S_{12})$. So an invertible $S$ gives a Lie algebra if and only if it is symmetric.
+(b) $[x,y]=S(x\times y)$ satisfies the Jacobi identity if and only if $Sa=0$ for $a=(S_{32}-S_{23},\thinspace S_{13}-S_{31},\thinspace S_{21}-S_{12})$. So an invertible $S$ gives a Lie algebra if and only if it is symmetric.
 
 (c) $\det(x,y,[x,y])=z^TSz$ with $z=x\times y$. As $(x,y)$ runs over all independent pairs, $z$ takes every nonzero value.
 
-(d) In the basis $Pe_1,Pe_2,Pe_3$ with invertible $P$ the matrix of the bracket is $(\det P)\,P^{-1}SP^{-T}$. In particular $P=t$ replaces $S$ by $tS$.
+(d) In the basis $Pe_1,Pe_2,Pe_3$ with invertible $P$ the matrix of the bracket is $(\det P)\thinspace P^{-1}SP^{-T}$. In particular $P=t$ replaces $S$ by $tS$.
 
 (e) Let $\operatorname{char}K\ne2$ and $Q=(a,b)_K$. In the basis $i,j,k$ the bracket of $Q_0$ has $S=\operatorname{diag}(-2b,-2a,2)$, and $n(Sz)=2ab\cdot z^TSz$.
 
@@ -331,7 +331,7 @@ We use the representations of $\mathfrak{su}(2)$ of finite dimension. The comple
 
 By invariance $\mathfrak a^\perp$ is a module over $\mathfrak a$. There $\lVert\operatorname{ad}_{e_1}\rVert\le1$, so only the spins $0,\frac12,1$ occur. Spins 0 and 1 would give a nonzero element of $\mathfrak a^\perp$ that commutes with $X$. So all spins are $\frac12$, and $T^2=-\frac{L^2}4$ on $\mathfrak a^\perp$. Suppose that $\mathfrak a^\perp\ne0$. Take a unit vector $p\in\mathfrak a^\perp$ and $q=\frac2LTp\in\mathfrak a^\perp$, a unit vector orthogonal to $p$. Then $Tp=\frac L2q$, $Tq=-\frac L2p$ and $T[p,q]=\frac L2([q,q]-[p,p])=0$. So $[p,q]\in\mathbb RX$, and $\langle[p,q],X\rangle=\langle q,Tp\rangle=\frac L2$ gives $[p,q]=\frac L2X$. So $e_1'=\frac2LX$, $e_2'=\frac2Lp$, $e_3'=\frac2Lq$ satisfy the same relations as $e_1,e_2,e_3$ and span a subalgebra $\mathfrak a'$. The vectors $u,v$ lie in the module $\mathfrak a'^\perp$, and $[e_1',u]=2v$, $[e_1',v]=-2u$. So $e_1'$ has the eigenvalue $2i$ there, and a summand of integral spin at least 2 occurs. It contains a nonzero vector annihilated by $e_1'$, that is, an element of $X^\perp$ that commutes with $X$. This contradicts the assumption.
 
-**Part 4.** For $\mathfrak{su}(2)$ the quotient is 0. Let $T=\operatorname{ad}_X$. If $TY\ne0$, then $T^2Y\ne0$ because $\langle T^2Y,Y\rangle=-\lvert TY\rvert^2$. By Part 2 the square of the quotient is $1-\lvert TY\rvert^4/\lvert T^2Y\rvert^2<1$. If $\mathfrak g\not\cong\mathfrak{su}(2)$, take $X,u$ as in Part 3 and a unit vector $z\in X^\perp$ with $[X,z]=0$. For $Y=\sqrt\varepsilon\,u+\sqrt{1-\varepsilon}\,z$ the square is $1-\frac{\varepsilon^2L^4}{\varepsilon L^4}=1-\varepsilon$. ∎
+**Part 4.** For $\mathfrak{su}(2)$ the quotient is 0. Let $T=\operatorname{ad}_X$. If $TY\ne0$, then $T^2Y\ne0$ because $\langle T^2Y,Y\rangle=-\lvert TY\rvert^2$. By Part 2 the square of the quotient is $1-\lvert TY\rvert^4/\lvert T^2Y\rvert^2<1$. If $\mathfrak g\not\cong\mathfrak{su}(2)$, take $X,u$ as in Part 3 and a unit vector $z\in X^\perp$ with $[X,z]=0$. For $Y=\sqrt\varepsilon\thinspace u+\sqrt{1-\varepsilon}\thinspace z$ the square is $1-\frac{\varepsilon^2L^4}{\varepsilon L^4}=1-\varepsilon$. ∎
 
 **Example.** In $\mathfrak{su}(2)\oplus\mathbb R$ let $[e_1,e_2]=e_3$ and cyclic, and let $z$ be a central unit vector. Then $L=1$. For $X=e_1$ and $Y=\frac{e_2+z}{\sqrt2}$ the span contains $e_1$, $e_2+z$ and $e_3$. The vector $[X,[X,Y]]=-\frac{e_2}{\sqrt2}$ has distance $\frac12$ from it.
 
