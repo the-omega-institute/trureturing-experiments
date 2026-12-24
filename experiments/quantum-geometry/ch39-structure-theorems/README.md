@@ -1,6 +1,6 @@
 # Structure theorems behind Chapter 39
 
-Chapter 39 of *Geometric Intuition for Quantum Computing* starts from the comparison of points on the three-sphere and ends with small finite machines. Along the way it states numbers and laws for particular cases: ranks up to five, a grid of 64 faces, gates on a Klein bottle with quaternion labels. For twenty-six of these cases this directory answers the general question. What happens in every other case, and what decides it? Each note states a theorem with all definitions, gives a complete written proof, names earlier work and lists what a finite computation has checked. The program with the same name recomputes the finite cases. The notes for Chapter 38 are [next to this directory](../ch38-structure-theorems/README.md).
+Chapter 39 of *Geometric Intuition for Quantum Computing* starts from the comparison of points on the three-sphere and ends with small finite machines. Along the way it states numbers and laws for particular cases: ranks up to five, a grid of 64 faces, gates on a Klein bottle with quaternion labels. For thirty-two of these cases this directory answers the general question. What happens in every other case, and what decides it? Each note states a theorem with all definitions, gives a complete written proof, names earlier work and lists what a finite computation has checked. The program with the same name recomputes the finite cases. The notes for Chapter 38 are [next to this directory](../ch38-structure-theorems/README.md).
 
 | Note | Section | Result in one sentence | Checks |
 | --- | --- | --- | ---: |
@@ -30,6 +30,12 @@ Chapter 39 of *Geometric Intuition for Quantum Computing* starts from the compar
 | [Repeatable yes/no settings](repeatable-binary-settings-rank.md) | §39.3 | The matrix of sequential readings has largest rank 3 for $d=2$, 6 for $d=3$, $d^2-1$ for even $d$ and $d^2-2$ for odd $d\ge7$. For $d=5$ it is 22 or 23. | 133 |
 | [Six-beat fountains and axis symmetry](equivariant-fountains-over-finite-fields.md) | §39.18 | Over $\mathbb F_q^n$ a fountain that crosses once per turn on every fibre and commutes with the cyclic exchange of the axes exists exactly when $\gcd(n,q-1)=1$. The 4096-state fountain therefore has no such version. | 128 |
 | [Sums of light segments](sums-of-integer-null-vectors.md) | §39.20 | Every future integer vector of even norm in $d$ space dimensions is a sum of future integer null vectors if and only if $d\le6$. The exceptions form 1, 2, 1 and 3 orbits for $d=7,8,10,11$ and infinitely many for $d=9$. The counts for $d=10$ and $11$ are computer-assisted. | 195 |
+| [Levels needed for a state of given rank](levels-needed-for-a-state-of-given-rank.md) | §39.2 | A state of rank $k$ reproduces the fifteen-setting table in $d$ levels exactly when $d\ge k+\varepsilon$, where $\varepsilon=0,2,2,1$ for $k\equiv0,1,2,3\pmod4$. | 114 |
+| [Fixed mixtures of single rotors](single-rotor-mixtures-fifteen-settings.md) | §39.2 | The least possible largest error with which mixtures of assignments in four dimensions imitate the fifteen settings is an algebraic number of degree 16, about 0.0020095. The optimum is unique up to symmetry. | 39 |
+| [How far the equal-step law reaches](equal-step-law-thresholds.md) | §39.9 | Equal steps are the cheapest way to divide a fixed total angle beyond a half-turn too. The note gives the exact threshold for every number of steps and all optima after it. | 51 |
+| [Sectional readings that determine the Ricci tensor](ricci-from-sectional-readings-by-signature.md) | §39.13 | In dimension four 14 planes are needed in Euclidean signature, 15 in Lorentzian signature and in signature (2,2), and 16 in Lorentzian signature if all planes are of one type. | 49 |
+| [Folds of the rational three-sphere](folds-of-the-rational-three-sphere.md) | §39.15 | A fold of the rational unit quaternions survives every change of centre exactly when its classes are the left cosets of a subgroup. Finite classes then have 1, 2, 3, 4, 6, 8 or 24 members. | 52 |
+| [Holonomy with moving centres](holonomy-with-moving-centres.md) | §39.20 | If every cell rotates about its own moving centre, all holonomies in space-time are translations and form an explicit group of at most 64 elements. With NAND steps they can generate all even permutations of the 64 states. | 80 |
 
 ## Kinds of evidence
 
@@ -49,4 +55,4 @@ To run all of them and stop at the first failure:
 for f in experiments/quantum-geometry/ch39-structure-theorems/*.py; do python3 "$f" > /dev/null || { echo "$f failed"; break; }; done
 ```
 
-Each program needs at most half a minute of processor time. It prints `ok   <claim>` or `FAIL <claim>: got ..., expected ...` for every check, ends with `<N> checks, <F> failures`, and exits with status 1 when a check fails.
+Most programs need at most half a minute of processor time and the slowest about 50 seconds. Each program prints `ok   <claim>` or `FAIL <claim>: got ..., expected ...` for every check, ends with `<N> checks, <F> failures`, and exits with status 1 when a check fails.

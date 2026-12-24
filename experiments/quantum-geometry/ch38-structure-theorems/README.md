@@ -1,6 +1,6 @@
 # Structure theorems behind Chapter 38
 
-Chapter 38 of *Geometric Intuition for Quantum Computing* works out many finite examples: a subdivided octant, a chair that tiles itself, a flux grid on a Klein bottle, pairs of sedenions, small rewriting programs. For forty-four of these examples this directory answers the general question. Does the pattern hold at every size, and what decides it? Each note states a theorem with all definitions, gives a complete written proof, names earlier work and lists what a finite computation has checked. The program with the same name recomputes the finite cases. The notes for Chapter 39 are [next to this directory](../ch39-structure-theorems/README.md).
+Chapter 38 of *Geometric Intuition for Quantum Computing* works out many finite examples: a subdivided octant, a chair that tiles itself, a flux grid on a Klein bottle, pairs of sedenions, small rewriting programs. For fifty-one of these examples this directory answers the general question. Does the pattern hold at every size, and what decides it? Each note states a theorem with all definitions, gives a complete written proof, names earlier work and lists what a finite computation has checked. The program with the same name recomputes the finite cases. The notes for Chapter 39 are [next to this directory](../ch39-structure-theorems/README.md).
 
 | Note | Section | Result in one sentence | Checks |
 | --- | --- | --- | ---: |
@@ -48,6 +48,13 @@ Chapter 38 of *Geometric Intuition for Quantum Computing* works out many finite 
 | [Orders of remainder cuts](remainder-cut-orders-and-acyclic-orientations.md) | §38.22 | For independent directions one pass records which of two non-orthogonal cuts came first and nothing else. The number of different results is the number of acyclic orientations of the non-orthogonality graph. | 89 |
 | [Flooding through an eight-bit window](two-scale-flooding-through-an-eight-bit-window.md) | §38.43 | The final coarse word does not depend on the budget of the fine tile. It depends on the fine wall only through the blocked octants, and two path conditions decide when it is exact. | 62 |
 | [Exact refinement of nested grids](exact-refinement-of-nested-grids.md) | §38.2 | Every cell except the first contains exactly one point of the earlier grids $l-s$, $s\in S$, only for $S=\lbrace i,j\rbrace$ with $\beta^{-i}+\beta^{-j}=1$. With consecutive levels only the golden ratio works. | 33 |
+| [Dephasing with a memoryless past](memoryless-dephasing-walsh-cone.md) | §38.33 | A dephasing map on $n$ bits whose coherence factors depend only on the address difference can come from a memoryless evolution exactly when all $2^n-1$ Walsh weights of its rates are nonnegative. | 54 |
+| [Eleven lines with the sixth moments of the sphere](eleven-line-sixth-moment-designs.md) | §38.18 | The eleven-line design of Reznick has rational directions only in frames similar to $x^2+y^2+3z^2$, never in the standard one. Whether 11, 12 or 13 rational lines are needed there stays open. | 64 |
+| [Rational coordinates of a Gram matrix](rational-gram-coordinates.md) | §38.12 | A rational Gram matrix of rank $r$ needs $r+e$ rational coordinates, and $e\in\lbrace0,1,2,3\rbrace$ is read off from its discriminant and Hasse symbols. | 48 |
+| [Cheapest masks that steer a Feistel cell](feistel-cell-cheapest-steering-masks.md) | §38.54 | The axes of the position two ticks later depend on separate digits of the mask. On $d$ axes one mask costs at most $d+\lfloor d/2\rfloor$ flips, and two or three masks cost at most $d$. | 69 |
+| [Local clocks for second-order rules](local-clocks-for-second-order-rules.md) | §38.54 | One bit per cell, or one counter modulo 3 per cell, replaces the global tick on every finite graph. A slice in which neighbours are two ticks apart at one level belongs to exactly $2^\delta$ histories. | 52 |
+| [Ladders of idempotent channels](ladders-of-idempotent-channels.md) | §38.36 | The longest chains of unital idempotent channels on $d\times d$ matrices have $2d-2$ steps. Each one determines one orthonormal frame, and full decoherence in that frame is a stage exactly when all splits come before all merges. | 40 |
+| [Twisted clocks with equally long cycles](equal-cycle-twisted-clocks.md) | §38.56 | If the seam permutation of a ring over $q$ letters has only cycles of length $n\ge2$, the longest clock read through $j\ge2$ letters has $q^j-n$ ticks, with one exception for $n=j=2$. | 158 |
 
 ## Kinds of evidence
 
@@ -67,4 +74,4 @@ To run all of them and stop at the first failure:
 for f in experiments/quantum-geometry/ch38-structure-theorems/*.py; do python3 "$f" > /dev/null || { echo "$f failed"; break; }; done
 ```
 
-Each program needs at most half a minute of processor time. It prints `ok   <claim>` or `FAIL <claim>: got ..., expected ...` for every check, ends with `<N> checks, <F> failures`, and exits with status 1 when a check fails.
+Most programs need at most half a minute of processor time and the slowest about 50 seconds. Each program prints `ok   <claim>` or `FAIL <claim>: got ..., expected ...` for every check, ends with `<N> checks, <F> failures`, and exits with status 1 when a check fails.
