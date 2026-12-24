@@ -1,0 +1,7 @@
+-- 动机不对第二变量推广时，O7、S1 的后继步证不出来：归纳假设停在外层的 succ b 上
+fail theorem neg_O7_fixed_b (b : Nat) : (a : Nat) → le (succ a) b ∨ a = b ∨ le (succ b) a :=
+  Nat.ind (fun a => le (succ a) b ∨ a = b ∨ le (succ b) a)
+    (Or.elim (natEM 0 b) (fun h => Or.inr (Or.inl h)) (fun h => Or.inr (Or.inl refl)))
+    (fun a ih => Or.elim ih (fun ⟨d, h⟩ => Or.inl ⟨d, trans (N3 (succ a) d) (congrArg succ h)⟩) (fun h => Or.inr ih))
+-- 对 1 + d = j 直接代换后 isZero (1 + d) 卡住
+fail theorem neg_isZero_one_add (d : Nat) : isZero (1 + d) = false := refl

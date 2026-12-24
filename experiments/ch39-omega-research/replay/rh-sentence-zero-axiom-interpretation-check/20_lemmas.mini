@@ -1,0 +1,228 @@
+-- ================================================================ L1
+def isSucc (n : Nat) : Prop := Nat.rec (fun _ => Prop) False (fun _ _ => True) n
+theorem succ_ne_zero (n : Nat) (h : succ n = zero) : False := subst isSucc h trivial
+def pred (n : Nat) : Nat := Nat.rec (fun _ => Nat) zero (fun m _ => m) n
+theorem succ_inj {n : Nat} {m : Nat} (h : succ n = succ m) : n = m := congrArg pred h
+def isTrue (b : Bool) : Prop := Bool.rec (fun _ => Prop) False True b
+theorem false_ne_true (h : false = true) : False := subst isTrue (symm h) trivial
+
+theorem natEM : (n : Nat) → (m : Nat) → n = m ∨ ¬ n = m :=
+  cases (cases (Or.inl refl) (fun m _ => Or.inr (fun h => succ_ne_zero m (symm h))))
+        (fun n ih => cases (Or.inr (fun h => succ_ne_zero n h))
+           (fun m _ => Or.elim (ih m) (fun h => Or.inl (congrArg succ h)) (fun h => Or.inr (fun h' => h (succ_inj h')))))
+theorem boolEM : (a : Bool) → (b : Bool) → a = b ∨ ¬ a = b :=
+  cases (cases (Or.inl refl) (Or.inr false_ne_true)) (cases (Or.inr (fun h => false_ne_true (symm h))) (Or.inl refl))
+theorem idxEM : (p : Idx) → (q : Idx) → p = q ∨ ¬ p = q :=
+  fun ⟨a, n⟩ ⟨b, m⟩ =>
+    Or.elim (boolEM a b)
+      (fun h1 => Or.elim (natEM n m)
+        (fun h2 => Or.inl (Eq.ind (fun b _ => (a, n) = (b, m)) (Eq.ind (fun m _ => (a, n) = (a, m)) refl h2) h1))
+        (fun h2 => Or.inr (fun h => h2 (congrArg psnd h))))
+      (fun h1 => Or.inr (fun h => h1 (congrArg pfst h)))
+theorem stab_of_em {P : Prop} (d : P ∨ ¬ P) (nn : ¬ ¬ P) : P := Or.elim d (fun p => p) (fun np => False.elim (nn np))
+
+-- ================================================================ L2（前两条）
+theorem S_tr {p : Idx} {q : Idx} (h : p = q) (x : Ty p) (s : S (seTy p) x) : S (seTy q) (trTy h x) :=
+  Eq.ind (fun q h => S (seTy q) (trTy h x)) s h
+theorem S_tr' {p : Idx} {q : Idx} (h : p = q) (x : Ty p) : S (seTy q) (trTy h x) → S (seTy p) x :=
+  Eq.ind (fun q h => S (seTy q) (trTy h x) → S (seTy p) x) (fun s => s) h
+
+-- ================================================================ L3：只用 J 的路线（Hedberg）；这里没有证明无关性可用
+theorem symmP {A : Prop} {a : A} {b : A} (h : EqP a b) : EqP b a := EqP.ind (fun b _ => EqP b a) reflP h
+theorem transP {A : Prop} {a : A} {b : A} {c : A} (h : EqP a b) (k : EqP b c) : EqP a c := EqP.ind (fun c _ => EqP a c) h k
+theorem congrArgP {A : Prop} {B : Prop} (f : A → B) {a : A} {b : A} (h : EqP a b) : EqP (f a) (f b) :=
+  EqP.ind (fun b _ => EqP (f a) (f b)) reflP h
+def hf {A : Type} {p : A} {q : A} (d : p = q ∨ ¬ p = q) (h : p = q) : p = q :=
+  Or.ind (fun _ => p = q) (fun e => e) (fun ne => False.elim (ne h)) d
+theorem hf_const {A : Type} {p : A} {q : A} (d : p = q ∨ ¬ p = q) (h1 : p = q) (h2 : p = q) : EqP (hf d h1) (hf d h2) :=
+  Or.ind (fun d => EqP (hf d h1) (hf d h2)) (fun e => reflP) (fun ne => False.elim (ne h1)) d
+theorem symm_trans_self {A : Type} {p : A} {q : A} (h : p = q) : EqP (trans (symm h) h) refl :=
+  Eq.ind (fun q h => EqP (trans (symm h) h) refl) reflP h
+theorem hedberg_aux {A : Type} (dec : (p : A) → (q : A) → p = q ∨ ¬ p = q) {p : A} {q : A} (h : p = q) :
+  EqP h (trans (symm (hf (dec p p) refl)) (hf (dec p q) h)) :=
+  Eq.ind (fun q h => EqP h (trans (symm (hf (dec p p) refl)) (hf (dec p q) h))) (symmP (symm_trans_self (hf (dec p p) refl))) h
+theorem uip {A : Type} (dec : (p : A) → (q : A) → p = q ∨ ¬ p = q) {p : A} {q : A} (h1 : p = q) (h2 : p = q) : EqP h1 h2 :=
+  transP (hedberg_aux dec h1) (transP
+    (congrArgP (fun t => trans (symm (hf (dec p p) refl)) t) (hf_const (dec p q) h1 h2)) (symmP (hedberg_aux dec h2)))
+theorem trTy_self {p : Idx} (h : p = p) (x : Ty p) : trTy h x = x :=
+  EqP.ind (fun h' _ => trTy h' x = x) refl (uip idxEM refl h)
+theorem trN_self {j : Nat} (h : j = j) (x : N j) : trN h x = x :=
+  EqP.ind (fun h' _ => trN h' x = x) refl (uip natEM refl h)
+
+-- L2 第三条：稳健写法（cases h 之后用 L3）
+theorem trTy_mk {j : Nat} {j' : Nat} (h : j = j') (v : N j) : trTy (congrArg (pair false) h) v = trN h v :=
+  Eq.ind (fun j' h => trTy (congrArg (pair false) h) v = trN h v) (trTy_self (congrArg (pair false) refl) v) h
+theorem trTy_mk1 {j : Nat} {j' : Nat} (h : j = j') (v : M j) (w : M j') (P : (p : Idx) → Ty p → Prop) :
+  P (true, j') (trTy (congrArg (pair true) h) v) → P (true, j') (trTy (congrArg (pair true) h) v) := fun x => x
+
+-- ================================================================ L4（后继层对两座塔写成一条通用引理）
+theorem sE_refl {A : Type} (p : SE A) (X : A → Prop) : E (succSE p) X X := fun x sx => Iff.rfl
+theorem sE_symm {A : Type} (p : SE A) (X : A → Prop) (Y : A → Prop) (e : E (succSE p) X Y) : E (succSE p) Y X :=
+  fun x sx => Iff.symm (e x sx)
+theorem sE_trans {A : Type} (p : SE A) (X : A → Prop) (Y : A → Prop) (Z : A → Prop)
+  (e1 : E (succSE p) X Y) (e2 : E (succSE p) Y Z) : E (succSE p) X Z := fun x sx => Iff.trans (e1 x sx) (e2 x sx)
+theorem sE_stab {A : Type} (p : SE A) (X : A → Prop) (Y : A → Prop) (sX : S (succSE p) X) (sY : S (succSE p) Y)
+  (nn : ¬ ¬ E (succSE p) X Y) : E (succSE p) X Y := fun x sx =>
+    ⟨fun hx => And.l (And.r sY) x sx (fun ny => nn (fun e => ny (Iff.mp (e x sx) hx))),
+     fun hy => And.l (And.r sX) x sx (fun nx => nn (fun e => nx (Iff.mpr (e x sx) hy)))⟩
+
+theorem EN_refl : (k : Nat) → (x : N k) → E (seN k) x x := cases (fun x => refl) (fun k _ => sE_refl (seN k))
+theorem EN_symm : (k : Nat) → (x : N k) → (y : N k) → E (seN k) x y → E (seN k) y x :=
+  cases (fun x y e => symm e) (fun k _ => sE_symm (seN k))
+theorem EN_trans : (k : Nat) → (x : N k) → (y : N k) → (z : N k) → E (seN k) x y → E (seN k) y z → E (seN k) x z :=
+  cases (fun x y z e1 e2 => trans e1 e2) (fun k _ => sE_trans (seN k))
+theorem EN_stab : (k : Nat) → (x : N k) → (y : N k) → S (seN k) x → S (seN k) y → ¬ ¬ E (seN k) x y → E (seN k) x y :=
+  cases (fun x y _ _ nn => stab_of_em (natEM x y) nn) (fun k _ => sE_stab (seN k))
+
+theorem EM0_refl (a : M zero) : E (seM zero) a a := ⟨refl, EN_refl (fst a) (snd a)⟩
+theorem EM0_symm : (a : M zero) → (b : M zero) → E (seM zero) a b → E (seM zero) b a :=
+  fun ⟨j, v⟩ ⟨j', w⟩ ⟨h, e⟩ =>
+    Eq.ind (fun j' h => (w : N j') → E (seN j') (trN h v) w → E (seM zero) ⟨j', w⟩ ⟨j, v⟩)
+      (fun w e => ⟨refl, EN_symm j v w e⟩) h w e
+theorem EM0_trans : (a : M zero) → (b : M zero) → (c : M zero) → E (seM zero) a b → E (seM zero) b c → E (seM zero) a c :=
+  fun ⟨j, u⟩ ⟨j', v⟩ ⟨j'', w⟩ ⟨h1, e1⟩ ⟨h2, e2⟩ =>
+    Eq.ind (fun j' h1 => (v : N j') → E (seN j') (trN h1 u) v → (h2 : j' = j'') → E (seN j'') (trN h2 v) w → E (seM zero) ⟨j, u⟩ ⟨j'', w⟩)
+      (fun v e1 h2 e2 => Eq.ind (fun j'' h2 => (w : N j'') → E (seN j'') (trN h2 v) w → E (seM zero) ⟨j, u⟩ ⟨j'', w⟩)
+        (fun w e2 => ⟨refl, EN_trans j u v w e1 e2⟩) h2 w e2) h1 v e1 h2 e2
+theorem EM0_stab : (a : M zero) → (b : M zero) → S (seM zero) a → S (seM zero) b → ¬ ¬ E (seM zero) a b → E (seM zero) a b :=
+  fun ⟨j, v⟩ ⟨j', w⟩ sa sb nn => Or.elim (natEM j j')
+    (fun h => Eq.ind (fun j' _ => (w : N j') → S (seN j') w → ¬ ¬ E (seM zero) ⟨j, v⟩ ⟨j', w⟩ → E (seM zero) ⟨j, v⟩ ⟨j', w⟩)
+      (fun w sb nn => ⟨refl, EN_stab j v w sa sb (fun ne => nn (fun ⟨h', e⟩ => ne (subst (fun t => E (seN j) t w) (trN_self h' v) e)))⟩) h w sb nn)
+    (fun ne => False.elim (nn (fun ⟨h, _⟩ => ne h)))
+theorem EM_refl : (k : Nat) → (x : M k) → E (seM k) x x := cases EM0_refl (fun k _ => sE_refl (seM k))
+theorem EM_symm : (k : Nat) → (x : M k) → (y : M k) → E (seM k) x y → E (seM k) y x := cases EM0_symm (fun k _ => sE_symm (seM k))
+theorem EM_trans : (k : Nat) → (x : M k) → (y : M k) → (z : M k) → E (seM k) x y → E (seM k) y z → E (seM k) x z :=
+  cases EM0_trans (fun k _ => sE_trans (seM k))
+theorem EM_stab : (k : Nat) → (x : M k) → (y : M k) → S (seM k) x → S (seM k) y → ¬ ¬ E (seM k) x y → E (seM k) x y :=
+  cases EM0_stab (fun k _ => sE_stab (seM k))
+
+theorem ETy_refl : (p : Idx) → (x : Ty p) → E (seTy p) x x :=
+  fun ⟨b, k⟩ => Bool.ind (fun b => (x : Ty (b, k)) → E (seTy (b, k)) x x) (EN_refl k) (EM_refl k) b
+theorem ETy_symm : (p : Idx) → (x : Ty p) → (y : Ty p) → E (seTy p) x y → E (seTy p) y x :=
+  fun ⟨b, k⟩ => Bool.ind (fun b => (x : Ty (b, k)) → (y : Ty (b, k)) → E (seTy (b, k)) x y → E (seTy (b, k)) y x) (EN_symm k) (EM_symm k) b
+theorem ETy_trans : (p : Idx) → (x : Ty p) → (y : Ty p) → (z : Ty p) → E (seTy p) x y → E (seTy p) y z → E (seTy p) x z :=
+  fun ⟨b, k⟩ => Bool.ind (fun b => (x : Ty (b, k)) → (y : Ty (b, k)) → (z : Ty (b, k)) → E (seTy (b, k)) x y → E (seTy (b, k)) y z → E (seTy (b, k)) x z)
+    (EN_trans k) (EM_trans k) b
+theorem ETy_stab : (p : Idx) → (x : Ty p) → (y : Ty p) → S (seTy p) x → S (seTy p) y → ¬ ¬ E (seTy p) x y → E (seTy p) x y :=
+  fun ⟨b, k⟩ => Bool.ind (fun b => (x : Ty (b, k)) → (y : Ty (b, k)) → S (seTy (b, k)) x → S (seTy (b, k)) y → ¬ ¬ E (seTy (b, k)) x y → E (seTy (b, k)) x y)
+    (EN_stab k) (EM_stab k) b
+
+-- ================================================================ L5
+theorem eqv_refl (a : D) : eqv a a := ⟨refl, ETy_refl (fst a) (snd a)⟩
+theorem eqv_fst {a : D} {b : D} (e : eqv a b) : fst a = fst b := ExP.ind (fun h _ => h) e
+theorem eqv_symm0 : (a : D) → (b : D) → eqv a b → eqv b a :=
+  fun ⟨p, v⟩ ⟨q, w⟩ ⟨h, e⟩ =>
+    Eq.ind (fun q h => (w : Ty q) → E (seTy q) (trTy h v) w → eqv ⟨q, w⟩ ⟨p, v⟩) (fun w e => ⟨refl, ETy_symm p v w e⟩) h w e
+theorem eqv_symm {a : D} {b : D} (e : eqv a b) : eqv b a := eqv_symm0 a b e
+theorem eqv_trans0 : (a : D) → (b : D) → (c : D) → eqv a b → eqv b c → eqv a c :=
+  fun ⟨p, u⟩ ⟨q, v⟩ ⟨r, w⟩ ⟨h1, e1⟩ ⟨h2, e2⟩ =>
+    Eq.ind (fun q h1 => (v : Ty q) → E (seTy q) (trTy h1 u) v → (h2 : q = r) → E (seTy r) (trTy h2 v) w → eqv ⟨p, u⟩ ⟨r, w⟩)
+      (fun v e1 h2 e2 => Eq.ind (fun r h2 => (w : Ty r) → E (seTy r) (trTy h2 v) w → eqv ⟨p, u⟩ ⟨r, w⟩)
+        (fun w e2 => ⟨refl, ETy_trans p u v w e1 e2⟩) h2 w e2) h1 v e1 h2 e2
+theorem eqv_trans {a : D} {b : D} {c : D} (e1 : eqv a b) (e2 : eqv b c) : eqv a c := eqv_trans0 a b c e1 e2
+theorem eqv_stab0 : (a : D) → (b : D) → SD a → SD b → ¬ ¬ eqv a b → eqv a b :=
+  fun ⟨p, v⟩ ⟨q, w⟩ sa sb nn => Or.elim (idxEM p q)
+    (fun h => Eq.ind (fun q _ => (w : Ty q) → SD ⟨q, w⟩ → ¬ ¬ eqv ⟨p, v⟩ ⟨q, w⟩ → eqv ⟨p, v⟩ ⟨q, w⟩)
+      (fun w sb nn => ⟨refl, ETy_stab p v w sa sb (fun ne => nn (fun ⟨h', e⟩ => ne (subst (fun t => E (seTy p) t w) (trTy_self h' v) e)))⟩) h w sb nn)
+    (fun ne => False.elim (nn (fun ⟨h, _⟩ => ne h)))
+theorem eqv_stab {a : D} {b : D} (sa : SD a) (sb : SD b) (nn : ¬ ¬ eqv a b) : eqv a b := eqv_stab0 a b sa sb nn
+
+-- ================================================================ L6（两座塔都写出）
+theorem mem_stab0 : (a : D) → (b : D) → SD a → SD b → ¬ ¬ mem a b → mem a b :=
+  fun ⟨p, v⟩ ⟨⟨i, l⟩, X⟩ sa sb nn =>
+    Bool.ind (fun i => (X : Ty (i, l)) → SD ⟨(i, l), X⟩ → ¬ ¬ mem ⟨p, v⟩ ⟨(i, l), X⟩ → mem ⟨p, v⟩ ⟨(i, l), X⟩)
+      (Nat.ind (fun l => (X : Ty (false, l)) → SD ⟨(false, l), X⟩ → ¬ ¬ mem ⟨p, v⟩ ⟨(false, l), X⟩ → mem ⟨p, v⟩ ⟨(false, l), X⟩)
+        (fun X _ nn => False.elim (nn (fun x => x)))
+        (fun l _ X sb nn => Or.elim (idxEM p (false, l))
+          (fun h0 => JL (fun p _ => (v : Ty p) → SD ⟨p, v⟩ → ¬ ¬ mem ⟨p, v⟩ ⟨(false, succ l), X⟩ → mem ⟨p, v⟩ ⟨(false, succ l), X⟩)
+            (fun v sa nn => ⟨refl, And.l (And.r sb) v sa (fun nx => nn (fun ⟨h', x⟩ => nx (subst X (trTy_self h' v) x)))⟩) h0 v sa nn)
+          (fun ne => False.elim (nn (fun ⟨h, _⟩ => ne h)))) l)
+      (Nat.ind (fun l => (X : Ty (true, l)) → SD ⟨(true, l), X⟩ → ¬ ¬ mem ⟨p, v⟩ ⟨(true, l), X⟩ → mem ⟨p, v⟩ ⟨(true, l), X⟩)
+        (fun X _ nn => False.elim (nn (fun x => x)))
+        (fun l _ X sb nn => Or.elim (idxEM p (true, l))
+          (fun h0 => JL (fun p _ => (v : Ty p) → SD ⟨p, v⟩ → ¬ ¬ mem ⟨p, v⟩ ⟨(true, succ l), X⟩ → mem ⟨p, v⟩ ⟨(true, succ l), X⟩)
+            (fun v sa nn => ⟨refl, And.l (And.r sb) v sa (fun nx => nn (fun ⟨h', x⟩ => nx (subst X (trTy_self h' v) x)))⟩) h0 v sa nn)
+          (fun ne => False.elim (nn (fun ⟨h, _⟩ => ne h)))) l)
+      i X sb nn
+theorem mem_stab {a : D} {b : D} (sa : SD a) (sb : SD b) (nn : ¬ ¬ mem a b) : mem a b := mem_stab0 a b sa sb nn
+
+theorem mem_right1 (a : D) (sa : SD a) : (q : Idx) → (X : Ty q) → (Y : Ty q) → mem a ⟨q, X⟩ → E (seTy q) X Y → mem a ⟨q, Y⟩ :=
+  fun ⟨i, l⟩ => Bool.ind (fun i => (X : Ty (i, l)) → (Y : Ty (i, l)) → mem a ⟨(i, l), X⟩ → E (seTy (i, l)) X Y → mem a ⟨(i, l), Y⟩)
+    (Nat.ind (fun l => (X : Ty (false, l)) → (Y : Ty (false, l)) → mem a ⟨(false, l), X⟩ → E (seTy (false, l)) X Y → mem a ⟨(false, l), Y⟩)
+      (fun X Y hm _ => hm)
+      (fun l _ X Y ⟨h1, x⟩ e => ⟨h1, Iff.mp (e (trTy h1 (snd a)) (S_tr h1 (snd a) sa)) x⟩) l)
+    (Nat.ind (fun l => (X : Ty (true, l)) → (Y : Ty (true, l)) → mem a ⟨(true, l), X⟩ → E (seTy (true, l)) X Y → mem a ⟨(true, l), Y⟩)
+      (fun X Y hm _ => hm)
+      (fun l _ X Y ⟨h1, x⟩ e => ⟨h1, Iff.mp (e (trTy h1 (snd a)) (S_tr h1 (snd a) sa)) x⟩) l) i
+theorem mem_right0 (a : D) (sa : SD a) : (b : D) → (b' : D) → mem a b → eqv b b' → mem a b' :=
+  fun ⟨q, X⟩ ⟨q', Y⟩ hm ⟨h, e⟩ =>
+    Eq.ind (fun q' h => (Y : Ty q') → E (seTy q') (trTy h X) Y → mem a ⟨q', Y⟩) (fun Y e => mem_right1 a sa q X Y hm e) h Y e
+theorem mem_right {a : D} {b : D} {b' : D} (sa : SD a) (hm : mem a b) (e : eqv b b') : mem a b' := mem_right0 a sa b b' hm e
+
+theorem mem_left1 (p : Idx) (v : Ty p) (v' : Ty p) (sa : SD ⟨p, v⟩) (sa' : SD ⟨p, v'⟩) (e : E (seTy p) v v') :
+  (q : Idx) → (X : Ty q) → SD ⟨q, X⟩ → mem ⟨p, v⟩ ⟨q, X⟩ → mem ⟨p, v'⟩ ⟨q, X⟩ :=
+  fun ⟨i, l⟩ => Bool.ind (fun i => (X : Ty (i, l)) → SD ⟨(i, l), X⟩ → mem ⟨p, v⟩ ⟨(i, l), X⟩ → mem ⟨p, v'⟩ ⟨(i, l), X⟩)
+    (Nat.ind (fun l => (X : Ty (false, l)) → SD ⟨(false, l), X⟩ → mem ⟨p, v⟩ ⟨(false, l), X⟩ → mem ⟨p, v'⟩ ⟨(false, l), X⟩)
+      (fun X _ hm => hm)
+      (fun l _ X sb ⟨h1, x⟩ => JL (fun p h1 => (v : Ty p) → (v' : Ty p) → SD ⟨p, v⟩ → SD ⟨p, v'⟩ → E (seTy p) v v' → X (trTy h1 v) → mem ⟨p, v'⟩ ⟨(false, succ l), X⟩)
+        (fun v v' sa sa' e x => ⟨refl, And.r (And.r sb) v v' sa sa' e x⟩) h1 v v' sa sa' e x) l)
+    (Nat.ind (fun l => (X : Ty (true, l)) → SD ⟨(true, l), X⟩ → mem ⟨p, v⟩ ⟨(true, l), X⟩ → mem ⟨p, v'⟩ ⟨(true, l), X⟩)
+      (fun X _ hm => hm)
+      (fun l _ X sb ⟨h1, x⟩ => JL (fun p h1 => (v : Ty p) → (v' : Ty p) → SD ⟨p, v⟩ → SD ⟨p, v'⟩ → E (seTy p) v v' → X (trTy h1 v) → mem ⟨p, v'⟩ ⟨(true, succ l), X⟩)
+        (fun v v' sa sa' e x => ⟨refl, And.r (And.r sb) v v' sa sa' e x⟩) h1 v v' sa sa' e x) l) i
+theorem mem_left0 : (a : D) → (a' : D) → (b : D) → SD a → SD a' → SD b → mem a b → eqv a a' → mem a' b :=
+  fun ⟨p, v⟩ ⟨p', v'⟩ ⟨q, X⟩ sa sa' sb hm ⟨h, e⟩ =>
+    Eq.ind (fun p' h => (v' : Ty p') → SD ⟨p', v'⟩ → E (seTy p') (trTy h v) v' → mem ⟨p', v'⟩ ⟨q, X⟩)
+      (fun v' sa' e => mem_left1 p v v' sa sa' e q X sb hm) h v' sa' e
+theorem mem_left {a : D} {a' : D} {b : D} (sa : SD a) (sa' : SD a') (sb : SD b) (hm : mem a b) (e : eqv a a') : mem a' b :=
+  mem_left0 a a' b sa sa' sb hm e
+
+-- ================================================================ L8
+theorem toNat_cong1 : (p : Idx) → (v : Ty p) → (w : Ty p) → E (seTy p) v w → toNat ⟨p, v⟩ = toNat ⟨p, w⟩ :=
+  fun ⟨i, k⟩ => Bool.ind (fun i => (v : Ty (i, k)) → (w : Ty (i, k)) → E (seTy (i, k)) v w → toNat ⟨(i, k), v⟩ = toNat ⟨(i, k), w⟩)
+    (Nat.ind (fun k => (v : Ty (false, k)) → (w : Ty (false, k)) → E (seTy (false, k)) v w → toNat ⟨(false, k), v⟩ = toNat ⟨(false, k), w⟩)
+      (fun v w e => e) (fun k _ v w e => refl) k)
+    (fun v w e => refl) i
+theorem toNat_cong0 : (a : D) → (b : D) → eqv a b → toNat a = toNat b :=
+  fun ⟨p, v⟩ ⟨q, w⟩ ⟨h, e⟩ =>
+    Eq.ind (fun q h => (w : Ty q) → E (seTy q) (trTy h v) w → toNat ⟨p, v⟩ = toNat ⟨q, w⟩) (fun w e => toNat_cong1 p v w e) h w e
+theorem toNat_cong {a : D} {b : D} (e : eqv a b) : toNat a = toNat b := toNat_cong0 a b e
+theorem nat_norm : (a : D) → IsNat a → a = natD (toNat a) :=
+  fun ⟨p, v⟩ h => JL (fun p h => (v : Ty p) → mk {_} {Ty} p v = natD (toNat ⟨p, v⟩)) (fun v => refl) h v
+theorem eqv_nat0 : (a : D) → (b : D) → IsNat a → IsNat b → toNat a = toNat b → eqv a b :=
+  fun ⟨p, v⟩ ⟨q, w⟩ ha hb =>
+    JL (fun p _ => (v : Ty p) → toNat ⟨p, v⟩ = toNat ⟨q, w⟩ → eqv ⟨p, v⟩ ⟨q, w⟩)
+      (fun v => JL (fun q _ => (w : Ty q) → toNat ⟨(false, zero), v⟩ = toNat ⟨q, w⟩ → eqv ⟨(false, zero), v⟩ ⟨q, w⟩)
+        (fun w h => ⟨refl, h⟩) hb w) ha v
+theorem eqv_nat_iff {a : D} {b : D} (ha : IsNat a) (hb : IsNat b) : eqv a b ↔ toNat a = toNat b := ⟨toNat_cong, eqv_nat0 a b ha hb⟩
+-- L8 末尾：DF5、DF6 给出的四条 rfl，对任意 a b
+theorem IsNat_natD (n : Nat) : IsNat (natD n) := refl
+theorem IsNat_succD (a : D) : IsNat (succD a) := refl
+theorem IsNat_addD (a : D) (b : D) : IsNat (addD a b) := refl
+theorem IsNat_mulD (a : D) (b : D) : IsNat (mulD a b) := refl
+
+-- ================================================================ L7
+theorem Lv0_cong {a : D} {a' : D} {k : D} {k' : D} (ea : eqv a a') (ek : eqv k k') (h : Lv0 a k) : Lv0 a' k' :=
+  ⟨trans (symm (eqv_fst ek)) (And.l h), trans (symm (eqv_fst ea)) (trans (And.r h) (congrArg (pair false) (toNat_cong ek)))⟩
+theorem Lv1_cong {a : D} {a' : D} {k : D} {k' : D} (ea : eqv a a') (ek : eqv k k') (h : Lv1 a k) : Lv1 a' k' :=
+  ⟨trans (symm (eqv_fst ek)) (And.l h), trans (symm (eqv_fst ea)) (trans (And.r h) (congrArg (pair true) (toNat_cong ek)))⟩
+
+-- ================================================================ L9
+theorem SD_natD (n : Nat) : SD (natD n) := trivial
+theorem SD_iotaD (k : D) : (a : D) → SD a → SD (iotaD k a) :=
+  fun ⟨⟨i, j⟩, v⟩ => Bool.ind (fun i => (v : Ty (i, j)) → SD ⟨(i, j), v⟩ → SD (iotaD k ⟨(i, j), v⟩)) (fun v sa => sa) (fun v _ => trivial) i v
+theorem succD_cong {a : D} {b : D} (e : eqv a b) : eqv (succD a) (succD b) :=
+  Iff.mpr (eqv_nat_iff refl refl) (congrArg succ (toNat_cong e))
+theorem addD_cong {a : D} {a' : D} {b : D} {b' : D} (e1 : eqv a a') (e2 : eqv b b') : eqv (addD a b) (addD a' b') :=
+  Iff.mpr (eqv_nat_iff refl refl)
+    (trans (congrArg (fun t => t + toNat b) (toNat_cong e1)) (congrArg (fun t => toNat a' + t) (toNat_cong e2)))
+theorem mulD_cong {a : D} {a' : D} {b : D} {b' : D} (e1 : eqv a a') (e2 : eqv b b') : eqv (mulD a b) (mulD a' b') :=
+  Iff.mpr (eqv_nat_iff refl refl)
+    (trans (congrArg (fun t => t * toNat b) (toNat_cong e1)) (congrArg (fun t => toNat a' * t) (toNat_cong e2)))
+theorem iotaD_cong1 (k : D) (k' : D) : (p : Idx) → (v : Ty p) → (w : Ty p) → E (seTy p) v w → eqv (iotaD k ⟨p, v⟩) (iotaD k' ⟨p, w⟩) :=
+  fun ⟨i, j⟩ => Bool.ind (fun i => (v : Ty (i, j)) → (w : Ty (i, j)) → E (seTy (i, j)) v w → eqv (iotaD k ⟨(i, j), v⟩) (iotaD k' ⟨(i, j), w⟩))
+    (fun v w e => ⟨refl, ⟨refl, e⟩⟩) (fun v w e => eqv_refl zeroD) i
+theorem iotaD_cong0 (k : D) (k' : D) : (a : D) → (a' : D) → eqv a a' → eqv (iotaD k a) (iotaD k' a') :=
+  fun ⟨p, v⟩ ⟨q, w⟩ ⟨h, e⟩ =>
+    Eq.ind (fun q h => (w : Ty q) → E (seTy q) (trTy h v) w → eqv (iotaD k ⟨p, v⟩) (iotaD k' ⟨q, w⟩)) (fun w e => iotaD_cong1 k k' p v w e) h w e
+theorem iotaD_cong {k : D} {k' : D} {a : D} {a' : D} (e : eqv a a') : eqv (iotaD k a) (iotaD k' a') := iotaD_cong0 k k' a a' e

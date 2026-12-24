@@ -1,0 +1,171 @@
+-- ================================================================ §5.1 组合子
+def Stab (P : Prop) : Prop := ¬ ¬ P → P
+theorem stab_false : Stab False := fun nn => nn (fun x => x)
+theorem stab_and {P : Prop} {Q : Prop} (hP : Stab P) (hQ : Stab Q) : Stab (P ∧ Q) :=
+  fun nn => ⟨hP (fun np => nn (fun h => np (And.l h))), hQ (fun nq => nn (fun h => nq (And.r h)))⟩
+theorem stab_imp {P : Prop} {Q : Prop} (hQ : Stab Q) : Stab (P → Q) := fun nn p => hQ (fun nq => nn (fun f => nq (f p)))
+theorem stab_all {F : D → Prop} (h : ∀ a : D, SD a → Stab (F a)) : Stab (∀ a : D, SD a → F a) :=
+  fun nn a sa => h a sa (fun nf => nn (fun f => nf (f a sa)))
+theorem stab_not {P : Prop} : Stab (¬ P) := stab_imp {P} {False} stab_false
+
+def Rep (F : D → Prop) : Prop := ∀ a b : D, SD a → SD b → eqv a b → F a → F b
+theorem rep_const (P : Prop) : Rep (fun _ => P) := fun _ _ _ _ _ p => p
+theorem rep_and {F : D → Prop} {G : D → Prop} (hF : Rep F) (hG : Rep G) : Rep (fun a => F a ∧ G a) :=
+  fun a b sa sb e h => ⟨hF a b sa sb e (And.l h), hG a b sa sb e (And.r h)⟩
+theorem rep_imp {F : D → Prop} {G : D → Prop} (hF : Rep F) (hG : Rep G) : Rep (fun a => F a → G a) :=
+  fun a b sa sb e f x => hG a b sa sb e (f (hF b a sb sa (eqv_symm e) x))
+theorem rep_all {F : D → D → Prop} (h : ∀ c : D, SD c → Rep (fun a => F a c)) : Rep (fun a => ∀ c : D, SD c → F a c) :=
+  fun a b sa sb e f c sc => h c sc a b sa sb e (f c sc)
+
+def TermOK (t : D → D) : Prop := (∀ a : D, SD a → SD (t a)) ∧ (∀ a b : D, eqv a b → eqv (t a) (t b))
+theorem termOK_id : TermOK (fun a => a) := ⟨fun _ s => s, fun _ _ e => e⟩
+theorem termOK_const (c : D) (sc : SD c) : TermOK (fun _ => c) := ⟨fun _ _ => sc, fun _ _ _ => eqv_refl c⟩
+theorem termOK_succ {t : D → D} (ht : TermOK t) : TermOK (fun a => succD (t a)) :=
+  ⟨fun _ _ => trivial, fun a b e => succD_cong (And.r ht a b e)⟩
+theorem termOK_add {t : D → D} {u : D → D} (ht : TermOK t) (hu : TermOK u) : TermOK (fun a => addD (t a) (u a)) :=
+  ⟨fun _ _ => trivial, fun a b e => addD_cong (And.r ht a b e) (And.r hu a b e)⟩
+theorem termOK_mul {t : D → D} {u : D → D} (ht : TermOK t) (hu : TermOK u) : TermOK (fun a => mulD (t a) (u a)) :=
+  ⟨fun _ _ => trivial, fun a b e => mulD_cong (And.r ht a b e) (And.r hu a b e)⟩
+theorem termOK_iota {t : D → D} {u : D → D} (ht : TermOK t) (hu : TermOK u) : TermOK (fun a => iotaD (t a) (u a)) :=
+  ⟨fun a sa => SD_iotaD _ _ (And.l hu a sa), fun a b e => iotaD_cong (And.r hu a b e)⟩
+
+theorem rep_mem {t : D → D} {u : D → D} (ht : TermOK t) (hu : TermOK u) : Rep (fun a => mem (t a) (u a)) :=
+  fun a b sa sb e h =>
+    mem_right (And.l ht b sb) (mem_left (And.l ht a sa) (And.l ht b sb) (And.l hu a sa) h (And.r ht a b e)) (And.r hu a b e)
+theorem rep_eqv {t : D → D} {u : D → D} (ht : TermOK t) (hu : TermOK u) : Rep (fun a => eqv (t a) (u a)) :=
+  fun a b _ _ e h => eqv_trans (eqv_symm (And.r ht a b e)) (eqv_trans h (And.r hu a b e))
+theorem rep_Lv0 {t : D → D} {u : D → D} (ht : TermOK t) (hu : TermOK u) : Rep (fun a => Lv0 (t a) (u a)) :=
+  fun a b _ _ e h => Lv0_cong (And.r ht a b e) (And.r hu a b e) h
+theorem rep_Lv1 {t : D → D} {u : D → D} (ht : TermOK t) (hu : TermOK u) : Rep (fun a => Lv1 (t a) (u a)) :=
+  fun a b _ _ e h => Lv1_cong (And.r ht a b e) (And.r hu a b e) h
+-- L7 的稳定，对任意 a k
+theorem Lv0_stab (a : D) (k : D) : Stab (Lv0 a k) := stab_and (stab_of_em (idxEM _ _)) (stab_of_em (idxEM _ _))
+theorem Lv1_stab (a : D) (k : D) : Stab (Lv1 a k) := stab_and (stab_of_em (idxEM _ _)) (stab_of_em (idxEM _ _))
+
+-- ================================================================ §7.1 (T0)
+theorem T0a {x : D} {k : D} : Lv0 x k → Lv0 k zeroD := fun h => ⟨refl, And.l h⟩
+theorem T0b {x : D} {k : D} : Lv1 x k → Lv0 k zeroD := fun h => ⟨refl, And.l h⟩
+
+-- ================================================================ §7.2 (T1)
+theorem T1a : (x : D) → SD x → ¬ ∀ k : D, SD k → ¬ (Lv0 k zeroD ∧ ¬ (¬ Lv0 x k ∧ ¬ Lv1 x k)) :=
+  fun ⟨⟨i, j⟩, v⟩ _ f => f (natD j) trivial ⟨⟨refl, refl⟩, fun ⟨n0, n1⟩ =>
+    Bool.ind (fun i => (v : Ty (i, j)) → ¬ Lv0 ⟨(i, j), v⟩ (natD j) → ¬ Lv1 ⟨(i, j), v⟩ (natD j) → False)
+      (fun v n0 _ => n0 ⟨refl, refl⟩) (fun v _ n1 => n1 ⟨refl, refl⟩) i v n0 n1⟩
+theorem T1b0 {x : D} {k : D} {k' : D} : Lv0 x k → Lv0 x k' → eqv k k' :=
+  fun ⟨hk, hx⟩ ⟨hk', hx'⟩ => Iff.mpr (eqv_nat_iff hk hk') (congrArg psnd (trans (symm hx) hx'))
+theorem T1b1 {x : D} {k : D} {k' : D} : Lv1 x k → Lv1 x k' → eqv k k' :=
+  fun ⟨hk, hx⟩ ⟨hk', hx'⟩ => Iff.mpr (eqv_nat_iff hk hk') (congrArg psnd (trans (symm hx) hx'))
+theorem T1c {x : D} {k : D} {k' : D} : ¬ (Lv0 x k ∧ Lv1 x k') :=
+  fun ⟨⟨_, h0⟩, ⟨_, h1⟩⟩ => false_ne_true (congrArg pfst (trans (symm h0) h1))
+
+-- ================================================================ §7.3 (T2)，每条都是公理的译式
+theorem T2a_0 : Lv0 zeroD zeroD := ⟨refl, refl⟩
+theorem T2a_S : ∀ n : D, SD n → Lv0 n zeroD → Lv0 (succD n) zeroD := fun n _ _ => ⟨refl, refl⟩
+theorem T2a_op : ∀ n : D, SD n → ∀ m : D, SD m → Lv0 n zeroD ∧ Lv0 m zeroD → Lv0 (addD n m) zeroD ∧ Lv0 (mulD n m) zeroD :=
+  fun n _ m _ _ => ⟨⟨refl, refl⟩, ⟨refl, refl⟩⟩
+theorem T2b_0 : ∀ n : D, SD n → Lv0 n zeroD → ¬ eqv zeroD (succD n) := fun n _ _ e => succ_ne_zero (toNat n) (symm (toNat_cong e))
+theorem T2b_inj : ∀ n : D, SD n → ∀ m : D, SD m → (Lv0 n zeroD ∧ Lv0 m zeroD) ∧ eqv (succD n) (succD m) → eqv n m :=
+  fun n _ m _ ⟨⟨hn, hm⟩, e⟩ => Iff.mpr (eqv_nat_iff (And.r hn) (And.r hm)) (succ_inj (toNat_cong e))
+theorem T2c_add0 : ∀ n : D, SD n → Lv0 n zeroD → eqv (addD n zeroD) n := fun n _ hn => Iff.mpr (eqv_nat_iff refl (And.r hn)) refl
+theorem T2c_addS : ∀ n : D, SD n → ∀ m : D, SD m → Lv0 n zeroD ∧ Lv0 m zeroD → eqv (addD n (succD m)) (succD (addD n m)) :=
+  fun n _ m _ _ => eqv_refl _
+theorem T2c_mul0 : ∀ n : D, SD n → Lv0 n zeroD → eqv (mulD n zeroD) zeroD := fun n _ _ => eqv_refl _
+theorem T2c_mulS : ∀ n : D, SD n → ∀ m : D, SD m → Lv0 n zeroD ∧ Lv0 m zeroD → eqv (mulD n (succD m)) (addD (mulD n m) n) :=
+  fun n _ m _ _ => eqv_refl _
+
+-- ================================================================ §7.4 (T3)
+theorem T3 : (x : D) → (X : D) → mem x X → ¬ ∀ k : D, SD k → ¬ (Lv0 k zeroD ∧
+    ¬ (¬ (Lv0 X (succD k) ∧ Lv0 x k) ∧ ¬ (Lv1 X (succD k) ∧ Lv1 x k))) :=
+  fun x ⟨⟨i, l⟩, F⟩ hm f =>
+    Bool.ind (fun i => (F : Ty (i, l)) → mem x ⟨(i, l), F⟩ →
+        (∀ k : D, SD k → ¬ (Lv0 k zeroD ∧ ¬ (¬ (Lv0 ⟨(i, l), F⟩ (succD k) ∧ Lv0 x k) ∧ ¬ (Lv1 ⟨(i, l), F⟩ (succD k) ∧ Lv1 x k)))) → False)
+      (Nat.ind (fun l => (F : Ty (false, l)) → mem x ⟨(false, l), F⟩ →
+          (∀ k : D, SD k → ¬ (Lv0 k zeroD ∧ ¬ (¬ (Lv0 ⟨(false, l), F⟩ (succD k) ∧ Lv0 x k) ∧ ¬ (Lv1 ⟨(false, l), F⟩ (succD k) ∧ Lv1 x k)))) → False)
+        (fun F hm _ => hm)
+        (fun l _ F ⟨h, _⟩ f => f (natD l) trivial ⟨⟨refl, refl⟩, fun ⟨n0, n1⟩ => n0 ⟨⟨refl, refl⟩, ⟨refl, h⟩⟩⟩) l)
+      (Nat.ind (fun l => (F : Ty (true, l)) → mem x ⟨(true, l), F⟩ →
+          (∀ k : D, SD k → ¬ (Lv0 k zeroD ∧ ¬ (¬ (Lv0 ⟨(true, l), F⟩ (succD k) ∧ Lv0 x k) ∧ ¬ (Lv1 ⟨(true, l), F⟩ (succD k) ∧ Lv1 x k)))) → False)
+        (fun F hm _ => hm)
+        (fun l _ F ⟨h, _⟩ f => f (natD l) trivial ⟨⟨refl, refl⟩, fun ⟨n0, n1⟩ => n1 ⟨⟨refl, refl⟩, ⟨refl, h⟩⟩⟩) l)
+      i F hm f
+
+-- ================================================================ §7.5 (T4)
+theorem T4a : (x : D) → (k : D) → Lv0 x k → Lv1 (iotaD k x) zeroD :=
+  fun ⟨p, v⟩ k ⟨_, hx⟩ => JL (fun p _ => (v : Ty p) → Lv1 (iotaD k ⟨p, v⟩) zeroD) (fun v => ⟨refl, refl⟩) hx v
+theorem T4b : (y : D) → SD y → Lv1 y zeroD →
+    ¬ ∀ k : D, SD k → ¬ (Lv0 k zeroD ∧ ¬ ∀ x : D, SD x → ¬ (Lv0 x k ∧ eqv y (iotaD k x))) :=
+  fun ⟨p, w⟩ sy ⟨_, hp⟩ =>
+    JL {_} {(true, toNat zeroD)} (fun p _ => (w : Ty p) → SD ⟨p, w⟩ →
+        ¬ ∀ k : D, SD k → ¬ (Lv0 k zeroD ∧ ¬ ∀ x : D, SD x → ¬ (Lv0 x k ∧ eqv ⟨p, w⟩ (iotaD k x))))
+      (Sigma.ind (fun w => SD ⟨(true, zero), w⟩ →
+          ¬ ∀ k : D, SD k → ¬ (Lv0 k zeroD ∧ ¬ ∀ x : D, SD x → ¬ (Lv0 x k ∧ eqv ⟨(true, zero), w⟩ (iotaD k x))))
+        (fun j v sy f => f (natD j) trivial ⟨⟨refl, refl⟩, fun g => g ⟨(false, j), v⟩ sy ⟨⟨refl, refl⟩, eqv_refl _⟩⟩)) hp w sy
+theorem T4c : (x : D) → (x' : D) → (k : D) → (k' : D) → Lv0 x k → Lv0 x' k' →
+    eqv (iotaD k x) (iotaD k' x') → eqv k k' ∧ eqv x x' :=
+  fun ⟨p, v⟩ ⟨p', v'⟩ k k' ⟨hk, hx⟩ ⟨hk', hx'⟩ e =>
+    JL (fun p _ => (v : Ty p) → eqv (iotaD k ⟨p, v⟩) (iotaD k' ⟨p', v'⟩) → eqv k k' ∧ eqv ⟨p, v⟩ ⟨p', v'⟩)
+      (fun v => JL (fun p' _ => (v' : Ty p') → eqv (iotaD k ⟨(false, toNat k), v⟩) (iotaD k' ⟨p', v'⟩) → eqv k k' ∧ eqv ⟨(false, toNat k), v⟩ ⟨p', v'⟩)
+        (fun v' ⟨h0, e0⟩ =>
+          let e1 : E (seM zero) ⟨toNat k, v⟩ ⟨toNat k', v'⟩ :=
+            subst {Sigma N} (fun t => E (seM zero) t ⟨toNat k', v'⟩) (trTy_self {(true, zero)} h0 ⟨toNat k, v⟩) e0;
+          let ⟨h', e'⟩ := e1;
+          ⟨Iff.mpr (eqv_nat_iff hk hk') h', ⟨congrArg (pair false) h', subst (fun t => E (seN (toNat k')) t v') (symm (trTy_mk h' v)) e'⟩⟩)
+        hx' v') hx v e
+
+-- ================================================================ §7.6 (T5)
+def compN (n : Nat) (F : D → Prop) : D := ⟨(false, succ n), fun v => S (seN n) v ∧ F ⟨(false, n), v⟩⟩
+def compM (n : Nat) (F : D → Prop) : D := ⟨(true, succ n), fun v => S (seM n) v ∧ F ⟨(true, n), v⟩⟩
+theorem compN_SD (n : Nat) (F : D → Prop) (hst : ∀ a : D, SD a → ¬ ¬ F a → F a)
+  (hrep : ∀ a b : D, SD a → SD b → eqv a b → F a → F b) : SD (compN n F) :=
+  ⟨fun v hv => And.l hv,
+   fun v sv nn => ⟨sv, hst ⟨(false, n), v⟩ sv (fun nf => nn (fun hv => nf (And.r hv)))⟩,
+   fun v w sv sw e hv => ⟨sw, hrep ⟨(false, n), v⟩ ⟨(false, n), w⟩ sv sw ⟨refl, e⟩ (And.r hv)⟩⟩
+theorem compM_SD (n : Nat) (F : D → Prop) (hst : ∀ a : D, SD a → ¬ ¬ F a → F a)
+  (hrep : ∀ a b : D, SD a → SD b → eqv a b → F a → F b) : SD (compM n F) :=
+  ⟨fun v hv => And.l hv,
+   fun v sv nn => ⟨sv, hst ⟨(true, n), v⟩ sv (fun nf => nn (fun hv => nf (And.r hv)))⟩,
+   fun v w sv sw e hv => ⟨sw, hrep ⟨(true, n), v⟩ ⟨(true, n), w⟩ sv sw ⟨refl, e⟩ (And.r hv)⟩⟩
+theorem compN_mem (n : Nat) (F : D → Prop) : (a : D) → (mem a (compN n F) ↔ (fst a = (false, n) ∧ SD a ∧ F a)) :=
+  fun ⟨p, v⟩ =>
+    ⟨fun ⟨h, sf⟩ => JL (fun p h => (v : Ty p) → S (seN n) (trTy h v) ∧ F ⟨(false, n), trTy h v⟩ → fst (mk {_} {Ty} p v) = (false, n) ∧ SD ⟨p, v⟩ ∧ F ⟨p, v⟩)
+        (fun v sf => ⟨refl, sf⟩) h v sf,
+     fun ⟨h, sf⟩ => JL (fun p h => (v : Ty p) → SD ⟨p, v⟩ ∧ F ⟨p, v⟩ → mem ⟨p, v⟩ (compN n F)) (fun v sf => ⟨refl, sf⟩) h v sf⟩
+theorem compM_mem (n : Nat) (F : D → Prop) : (a : D) → (mem a (compM n F) ↔ (fst a = (true, n) ∧ SD a ∧ F a)) :=
+  fun ⟨p, v⟩ =>
+    ⟨fun ⟨h, sf⟩ => JL (fun p h => (v : Ty p) → S (seM n) (trTy h v) ∧ F ⟨(true, n), trTy h v⟩ → fst (mk {_} {Ty} p v) = (true, n) ∧ SD ⟨p, v⟩ ∧ F ⟨p, v⟩)
+        (fun v sf => ⟨refl, sf⟩) h v sf,
+     fun ⟨h, sf⟩ => JL (fun p h => (v : Ty p) → SD ⟨p, v⟩ ∧ F ⟨p, v⟩ → mem ⟨p, v⟩ (compM n F)) (fun v sf => ⟨refl, sf⟩) h v sf⟩
+theorem T5_0 (F : D → D → Prop) (hst : ∀ k : D, SD k → ∀ a : D, SD a → ¬ ¬ F a k → F a k)
+  (hrep : ∀ k : D, SD k → ∀ a b : D, SD a → SD b → eqv a b → F a k → F b k) :
+  ∀ k : D, SD k → Lv0 k zeroD → ¬ ∀ X : D, SD X → ¬ (Lv0 X (succD k) ∧ ∀ x : D, SD x → (mem x X ↔ (Lv0 x k ∧ F x k))) :=
+  fun k sk hk f => f (compN (toNat k) (fun a => F a k)) (compN_SD _ _ (hst k sk) (hrep k sk))
+    ⟨⟨refl, refl⟩, fun x sx =>
+      ⟨fun hm => let ⟨h1, hr⟩ := Iff.mp (compN_mem _ _ x) hm; ⟨⟨And.r hk, h1⟩, And.r hr⟩,
+       fun ⟨hl, hf⟩ => Iff.mpr (compN_mem _ _ x) ⟨And.r hl, sx, hf⟩⟩⟩
+theorem T5_1 (F : D → D → Prop) (hst : ∀ k : D, SD k → ∀ a : D, SD a → ¬ ¬ F a k → F a k)
+  (hrep : ∀ k : D, SD k → ∀ a b : D, SD a → SD b → eqv a b → F a k → F b k) :
+  ∀ k : D, SD k → Lv0 k zeroD → ¬ ∀ X : D, SD X → ¬ (Lv1 X (succD k) ∧ ∀ x : D, SD x → (mem x X ↔ (Lv1 x k ∧ F x k))) :=
+  fun k sk hk f => f (compM (toNat k) (fun a => F a k)) (compM_SD _ _ (hst k sk) (hrep k sk))
+    ⟨⟨refl, refl⟩, fun x sx =>
+      ⟨fun hm => let ⟨h1, hr⟩ := Iff.mp (compM_mem _ _ x) hm; ⟨⟨And.r hk, h1⟩, And.r hr⟩,
+       fun ⟨hl, hf⟩ => Iff.mpr (compM_mem _ _ x) ⟨And.r hl, sx, hf⟩⟩⟩
+
+-- ================================================================ §7.7 (T6)
+theorem T6_0 : (X : D) → (Y : D) → (k : D) → Lv0 X (succD k) → Lv0 Y (succD k) → (∀ x : D, SD x → (mem x X ↔ mem x Y)) → eqv X Y :=
+  fun ⟨p, F⟩ ⟨q, G⟩ k ⟨_, hp⟩ ⟨_, hq⟩ hm =>
+    JL {_} {(false, succ (toNat k))} (fun p _ => (F : Ty p) → (∀ x : D, SD x → (mem x ⟨p, F⟩ ↔ mem x ⟨q, G⟩)) → eqv ⟨p, F⟩ ⟨q, G⟩)
+      (fun F => JL {_} {(false, succ (toNat k))} (fun q _ => (G : Ty q) → (∀ x : D, SD x → (mem x ⟨(false, succ (toNat k)), F⟩ ↔ mem x ⟨q, G⟩)) → eqv ⟨(false, succ (toNat k)), F⟩ ⟨q, G⟩)
+        (fun G hm => ⟨refl, fun v sv =>
+          ⟨fun f => let ⟨h', g⟩ := Iff.mp (hm ⟨(false, toNat k), v⟩ sv) ⟨refl, f⟩; subst G (trTy_self h' v) g,
+           fun g => let ⟨h', f⟩ := Iff.mpr (hm ⟨(false, toNat k), v⟩ sv) ⟨refl, g⟩; subst F (trTy_self h' v) f⟩⟩) hq G) hp F hm
+theorem T6_1 : (X : D) → (Y : D) → (k : D) → Lv1 X (succD k) → Lv1 Y (succD k) → (∀ x : D, SD x → (mem x X ↔ mem x Y)) → eqv X Y :=
+  fun ⟨p, F⟩ ⟨q, G⟩ k ⟨_, hp⟩ ⟨_, hq⟩ hm =>
+    JL {_} {(true, succ (toNat k))} (fun p _ => (F : Ty p) → (∀ x : D, SD x → (mem x ⟨p, F⟩ ↔ mem x ⟨q, G⟩)) → eqv ⟨p, F⟩ ⟨q, G⟩)
+      (fun F => JL {_} {(true, succ (toNat k))} (fun q _ => (G : Ty q) → (∀ x : D, SD x → (mem x ⟨(true, succ (toNat k)), F⟩ ↔ mem x ⟨q, G⟩)) → eqv ⟨(true, succ (toNat k)), F⟩ ⟨q, G⟩)
+        (fun G hm => ⟨refl, fun v sv =>
+          ⟨fun f => let ⟨h', g⟩ := Iff.mp (hm ⟨(true, toNat k), v⟩ sv) ⟨refl, f⟩; subst G (trTy_self h' v) g,
+           fun g => let ⟨h', f⟩ := Iff.mpr (hm ⟨(true, toNat k), v⟩ sv) ⟨refl, g⟩; subst F (trTy_self h' v) f⟩⟩) hq G) hp F hm
+
+-- ================================================================ §7.8 (T7)
+theorem T7 (P : D → Prop) (h0 : P zeroD) (hs : ∀ n : D, SD n → Lv0 n zeroD → P n → P (succD n)) : ∀ n : D, SD n → Lv0 n zeroD → P n :=
+  fun n _ hn => subst P (symm (nat_norm n (And.r hn))) (Nat.ind (fun m => P (natD m)) h0 (fun m ih => hs (natD m) trivial ⟨refl, refl⟩ ih) (toNat n))

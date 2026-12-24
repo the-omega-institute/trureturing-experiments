@@ -1,0 +1,256 @@
+-- 第 9.1 节函数的取值核对：右边的数由 Python 按数学定义算出，等式由 refl 检查（检查器自己求值）。
+theorem ev_isq_0 : isq 0 = 0 := refl
+theorem ev_isq_1 : isq 1 = 1 := refl
+theorem ev_isq_2 : isq 2 = 1 := refl
+theorem ev_isq_3 : isq 3 = 1 := refl
+theorem ev_isq_4 : isq 4 = 2 := refl
+theorem ev_isq_5 : isq 5 = 2 := refl
+theorem ev_isq_6 : isq 6 = 2 := refl
+theorem ev_isq_7 : isq 7 = 2 := refl
+theorem ev_isq_8 : isq 8 = 2 := refl
+theorem ev_isq_9 : isq 9 = 3 := refl
+theorem ev_isq_10 : isq 10 = 3 := refl
+theorem ev_isq_11 : isq 11 = 3 := refl
+theorem ev_isq_12 : isq 12 = 3 := refl
+theorem ev_isq_13 : isq 13 = 3 := refl
+theorem ev_isq_14 : isq 14 = 3 := refl
+theorem ev_isq_15 : isq 15 = 3 := refl
+theorem ev_isq_16 : isq 16 = 4 := refl
+theorem ev_isq_17 : isq 17 = 4 := refl
+theorem ev_isq_18 : isq 18 = 4 := refl
+theorem ev_isq_19 : isq 19 = 4 := refl
+theorem ev_isq_20 : isq 20 = 4 := refl
+theorem ev_isq_21 : isq 21 = 4 := refl
+theorem ev_isq_22 : isq 22 = 4 := refl
+theorem ev_isq_23 : isq 23 = 4 := refl
+theorem ev_isq_24 : isq 24 = 4 := refl
+theorem ev_isq_25 : isq 25 = 5 := refl
+theorem ev_isq_26 : isq 26 = 5 := refl
+theorem ev_isq_35 : isq 35 = 5 := refl
+theorem ev_isq_36 : isq 36 = 6 := refl
+theorem ev_isq_37 : isq 37 = 6 := refl
+theorem ev_isq_48 : isq 48 = 6 := refl
+theorem ev_isq_49 : isq 49 = 7 := refl
+theorem ev_isq_63 : isq 63 = 7 := refl
+theorem ev_isq_64 : isq 64 = 8 := refl
+theorem ev_isq_65 : isq 65 = 8 := refl
+theorem ev_bl_0 : bl 0 = 0 := refl
+theorem ev_bl_1 : bl 1 = 1 := refl
+theorem ev_bl_2 : bl 2 = 2 := refl
+theorem ev_bl_3 : bl 3 = 2 := refl
+theorem ev_bl_4 : bl 4 = 3 := refl
+theorem ev_bl_5 : bl 5 = 3 := refl
+theorem ev_bl_6 : bl 6 = 3 := refl
+theorem ev_bl_7 : bl 7 = 3 := refl
+theorem ev_bl_8 : bl 8 = 4 := refl
+theorem ev_bl_9 : bl 9 = 4 := refl
+theorem ev_bl_10 : bl 10 = 4 := refl
+theorem ev_bl_11 : bl 11 = 4 := refl
+theorem ev_bl_12 : bl 12 = 4 := refl
+theorem ev_bl_13 : bl 13 = 4 := refl
+theorem ev_bl_14 : bl 14 = 4 := refl
+theorem ev_bl_15 : bl 15 = 4 := refl
+theorem ev_bl_16 : bl 16 = 5 := refl
+theorem ev_bl_17 : bl 17 = 5 := refl
+theorem ev_bl_31 : bl 31 = 5 := refl
+theorem ev_bl_32 : bl 32 = 6 := refl
+theorem ev_bl_33 : bl 33 = 6 := refl
+theorem ev_fact_0 : fact 0 = 1 := refl
+theorem ev_fact_1 : fact 1 = 1 := refl
+theorem ev_fact_2 : fact 2 = 2 := refl
+theorem ev_fact_3 : fact 3 = 6 := refl
+theorem ev_fact_4 : fact 4 = 24 := refl
+theorem ev_fact_5 : fact 5 = 120 := refl
+theorem ev_pw_0_0 : pw 0 0 = 1 := refl
+theorem ev_pw_0_1 : pw 0 1 = 0 := refl
+theorem ev_pw_0_2 : pw 0 2 = 0 := refl
+theorem ev_pw_0_3 : pw 0 3 = 0 := refl
+theorem ev_pw_0_4 : pw 0 4 = 0 := refl
+theorem ev_pw_1_0 : pw 1 0 = 1 := refl
+theorem ev_pw_1_1 : pw 1 1 = 1 := refl
+theorem ev_pw_1_2 : pw 1 2 = 1 := refl
+theorem ev_pw_1_3 : pw 1 3 = 1 := refl
+theorem ev_pw_1_4 : pw 1 4 = 1 := refl
+theorem ev_pw_2_0 : pw 2 0 = 1 := refl
+theorem ev_pw_2_1 : pw 2 1 = 2 := refl
+theorem ev_pw_2_2 : pw 2 2 = 4 := refl
+theorem ev_pw_2_3 : pw 2 3 = 8 := refl
+theorem ev_pw_2_4 : pw 2 4 = 16 := refl
+theorem ev_pw_3_0 : pw 3 0 = 1 := refl
+theorem ev_pw_3_1 : pw 3 1 = 3 := refl
+theorem ev_pw_3_2 : pw 3 2 = 9 := refl
+theorem ev_pw_3_3 : pw 3 3 = 27 := refl
+theorem ev_pw_3_4 : pw 3 4 = 81 := refl
+theorem ev_rhsA_0_0 : rhsA 0 0 = 1 := refl
+theorem ev_rhsA_0_1 : rhsA 0 1 = 1 := refl
+theorem ev_rhsA_0_2 : rhsA 0 2 = 2 := refl
+theorem ev_rhsA_0_3 : rhsA 0 3 = 6 := refl
+theorem ev_rhsA_0_4 : rhsA 0 4 = 24 := refl
+theorem ev_rhsA_1_0 : rhsA 1 0 = 1 := refl
+theorem ev_rhsA_1_1 : rhsA 1 1 = 2 := refl
+theorem ev_rhsA_1_2 : rhsA 1 2 = 5 := refl
+theorem ev_rhsA_1_3 : rhsA 1 3 = 16 := refl
+theorem ev_rhsA_1_4 : rhsA 1 4 = 65 := refl
+theorem ev_rhsA_2_0 : rhsA 2 0 = 1 := refl
+theorem ev_rhsA_2_1 : rhsA 2 1 = 3 := refl
+theorem ev_rhsA_2_2 : rhsA 2 2 = 10 := refl
+theorem ev_rhsA_2_3 : rhsA 2 3 = 38 := refl
+theorem ev_rhsA_2_4 : rhsA 2 4 = 168 := refl
+theorem ev_rhsA_3_0 : rhsA 3 0 = 1 := refl
+theorem ev_rhsA_3_1 : rhsA 3 1 = 4 := refl
+theorem ev_rhsA_3_2 : rhsA 3 2 = 17 := refl
+theorem ev_rhsA_3_3 : rhsA 3 3 = 78 := refl
+theorem ev_rhsA_3_4 : rhsA 3 4 = 393 := refl
+theorem ev_leb_0_0 : leb 0 0 = true := refl
+theorem ev_eqb_0_0 : eqb 0 0 = true := refl
+theorem ev_dvd_0_0 : dvdb 0 0 = true := refl
+theorem ev_leb_0_1 : leb 0 1 = true := refl
+theorem ev_eqb_0_1 : eqb 0 1 = false := refl
+theorem ev_dvd_0_1 : dvdb 0 1 = false := refl
+theorem ev_leb_0_2 : leb 0 2 = true := refl
+theorem ev_eqb_0_2 : eqb 0 2 = false := refl
+theorem ev_dvd_0_2 : dvdb 0 2 = false := refl
+theorem ev_leb_0_3 : leb 0 3 = true := refl
+theorem ev_eqb_0_3 : eqb 0 3 = false := refl
+theorem ev_dvd_0_3 : dvdb 0 3 = false := refl
+theorem ev_leb_0_4 : leb 0 4 = true := refl
+theorem ev_eqb_0_4 : eqb 0 4 = false := refl
+theorem ev_dvd_0_4 : dvdb 0 4 = false := refl
+theorem ev_leb_0_5 : leb 0 5 = true := refl
+theorem ev_eqb_0_5 : eqb 0 5 = false := refl
+theorem ev_dvd_0_5 : dvdb 0 5 = false := refl
+theorem ev_leb_0_6 : leb 0 6 = true := refl
+theorem ev_eqb_0_6 : eqb 0 6 = false := refl
+theorem ev_dvd_0_6 : dvdb 0 6 = false := refl
+theorem ev_leb_1_0 : leb 1 0 = false := refl
+theorem ev_eqb_1_0 : eqb 1 0 = false := refl
+theorem ev_dvd_1_0 : dvdb 1 0 = true := refl
+theorem ev_leb_1_1 : leb 1 1 = true := refl
+theorem ev_eqb_1_1 : eqb 1 1 = true := refl
+theorem ev_dvd_1_1 : dvdb 1 1 = true := refl
+theorem ev_leb_1_2 : leb 1 2 = true := refl
+theorem ev_eqb_1_2 : eqb 1 2 = false := refl
+theorem ev_dvd_1_2 : dvdb 1 2 = true := refl
+theorem ev_leb_1_3 : leb 1 3 = true := refl
+theorem ev_eqb_1_3 : eqb 1 3 = false := refl
+theorem ev_dvd_1_3 : dvdb 1 3 = true := refl
+theorem ev_leb_1_4 : leb 1 4 = true := refl
+theorem ev_eqb_1_4 : eqb 1 4 = false := refl
+theorem ev_dvd_1_4 : dvdb 1 4 = true := refl
+theorem ev_leb_1_5 : leb 1 5 = true := refl
+theorem ev_eqb_1_5 : eqb 1 5 = false := refl
+theorem ev_dvd_1_5 : dvdb 1 5 = true := refl
+theorem ev_leb_1_6 : leb 1 6 = true := refl
+theorem ev_eqb_1_6 : eqb 1 6 = false := refl
+theorem ev_dvd_1_6 : dvdb 1 6 = true := refl
+theorem ev_leb_2_0 : leb 2 0 = false := refl
+theorem ev_eqb_2_0 : eqb 2 0 = false := refl
+theorem ev_dvd_2_0 : dvdb 2 0 = true := refl
+theorem ev_leb_2_1 : leb 2 1 = false := refl
+theorem ev_eqb_2_1 : eqb 2 1 = false := refl
+theorem ev_dvd_2_1 : dvdb 2 1 = false := refl
+theorem ev_leb_2_2 : leb 2 2 = true := refl
+theorem ev_eqb_2_2 : eqb 2 2 = true := refl
+theorem ev_dvd_2_2 : dvdb 2 2 = true := refl
+theorem ev_leb_2_3 : leb 2 3 = true := refl
+theorem ev_eqb_2_3 : eqb 2 3 = false := refl
+theorem ev_dvd_2_3 : dvdb 2 3 = false := refl
+theorem ev_leb_2_4 : leb 2 4 = true := refl
+theorem ev_eqb_2_4 : eqb 2 4 = false := refl
+theorem ev_dvd_2_4 : dvdb 2 4 = true := refl
+theorem ev_leb_2_5 : leb 2 5 = true := refl
+theorem ev_eqb_2_5 : eqb 2 5 = false := refl
+theorem ev_dvd_2_5 : dvdb 2 5 = false := refl
+theorem ev_leb_2_6 : leb 2 6 = true := refl
+theorem ev_eqb_2_6 : eqb 2 6 = false := refl
+theorem ev_dvd_2_6 : dvdb 2 6 = true := refl
+theorem ev_leb_3_0 : leb 3 0 = false := refl
+theorem ev_eqb_3_0 : eqb 3 0 = false := refl
+theorem ev_dvd_3_0 : dvdb 3 0 = true := refl
+theorem ev_leb_3_1 : leb 3 1 = false := refl
+theorem ev_eqb_3_1 : eqb 3 1 = false := refl
+theorem ev_dvd_3_1 : dvdb 3 1 = false := refl
+theorem ev_leb_3_2 : leb 3 2 = false := refl
+theorem ev_eqb_3_2 : eqb 3 2 = false := refl
+theorem ev_dvd_3_2 : dvdb 3 2 = false := refl
+theorem ev_leb_3_3 : leb 3 3 = true := refl
+theorem ev_eqb_3_3 : eqb 3 3 = true := refl
+theorem ev_dvd_3_3 : dvdb 3 3 = true := refl
+theorem ev_leb_3_4 : leb 3 4 = true := refl
+theorem ev_eqb_3_4 : eqb 3 4 = false := refl
+theorem ev_dvd_3_4 : dvdb 3 4 = false := refl
+theorem ev_leb_3_5 : leb 3 5 = true := refl
+theorem ev_eqb_3_5 : eqb 3 5 = false := refl
+theorem ev_dvd_3_5 : dvdb 3 5 = false := refl
+theorem ev_leb_3_6 : leb 3 6 = true := refl
+theorem ev_eqb_3_6 : eqb 3 6 = false := refl
+theorem ev_dvd_3_6 : dvdb 3 6 = true := refl
+theorem ev_leb_4_0 : leb 4 0 = false := refl
+theorem ev_eqb_4_0 : eqb 4 0 = false := refl
+theorem ev_dvd_4_0 : dvdb 4 0 = true := refl
+theorem ev_leb_4_1 : leb 4 1 = false := refl
+theorem ev_eqb_4_1 : eqb 4 1 = false := refl
+theorem ev_dvd_4_1 : dvdb 4 1 = false := refl
+theorem ev_leb_4_2 : leb 4 2 = false := refl
+theorem ev_eqb_4_2 : eqb 4 2 = false := refl
+theorem ev_dvd_4_2 : dvdb 4 2 = false := refl
+theorem ev_leb_4_3 : leb 4 3 = false := refl
+theorem ev_eqb_4_3 : eqb 4 3 = false := refl
+theorem ev_dvd_4_3 : dvdb 4 3 = false := refl
+theorem ev_leb_4_4 : leb 4 4 = true := refl
+theorem ev_eqb_4_4 : eqb 4 4 = true := refl
+theorem ev_dvd_4_4 : dvdb 4 4 = true := refl
+theorem ev_leb_4_5 : leb 4 5 = true := refl
+theorem ev_eqb_4_5 : eqb 4 5 = false := refl
+theorem ev_dvd_4_5 : dvdb 4 5 = false := refl
+theorem ev_leb_4_6 : leb 4 6 = true := refl
+theorem ev_eqb_4_6 : eqb 4 6 = false := refl
+theorem ev_dvd_4_6 : dvdb 4 6 = false := refl
+theorem ev_leb_5_0 : leb 5 0 = false := refl
+theorem ev_eqb_5_0 : eqb 5 0 = false := refl
+theorem ev_dvd_5_0 : dvdb 5 0 = true := refl
+theorem ev_leb_5_1 : leb 5 1 = false := refl
+theorem ev_eqb_5_1 : eqb 5 1 = false := refl
+theorem ev_dvd_5_1 : dvdb 5 1 = false := refl
+theorem ev_leb_5_2 : leb 5 2 = false := refl
+theorem ev_eqb_5_2 : eqb 5 2 = false := refl
+theorem ev_dvd_5_2 : dvdb 5 2 = false := refl
+theorem ev_leb_5_3 : leb 5 3 = false := refl
+theorem ev_eqb_5_3 : eqb 5 3 = false := refl
+theorem ev_dvd_5_3 : dvdb 5 3 = false := refl
+theorem ev_leb_5_4 : leb 5 4 = false := refl
+theorem ev_eqb_5_4 : eqb 5 4 = false := refl
+theorem ev_dvd_5_4 : dvdb 5 4 = false := refl
+theorem ev_leb_5_5 : leb 5 5 = true := refl
+theorem ev_eqb_5_5 : eqb 5 5 = true := refl
+theorem ev_dvd_5_5 : dvdb 5 5 = true := refl
+theorem ev_leb_5_6 : leb 5 6 = true := refl
+theorem ev_eqb_5_6 : eqb 5 6 = false := refl
+theorem ev_dvd_5_6 : dvdb 5 6 = false := refl
+theorem ev_leb_6_0 : leb 6 0 = false := refl
+theorem ev_eqb_6_0 : eqb 6 0 = false := refl
+theorem ev_dvd_6_0 : dvdb 6 0 = true := refl
+theorem ev_leb_6_1 : leb 6 1 = false := refl
+theorem ev_eqb_6_1 : eqb 6 1 = false := refl
+theorem ev_dvd_6_1 : dvdb 6 1 = false := refl
+theorem ev_leb_6_2 : leb 6 2 = false := refl
+theorem ev_eqb_6_2 : eqb 6 2 = false := refl
+theorem ev_dvd_6_2 : dvdb 6 2 = false := refl
+theorem ev_leb_6_3 : leb 6 3 = false := refl
+theorem ev_eqb_6_3 : eqb 6 3 = false := refl
+theorem ev_dvd_6_3 : dvdb 6 3 = false := refl
+theorem ev_leb_6_4 : leb 6 4 = false := refl
+theorem ev_eqb_6_4 : eqb 6 4 = false := refl
+theorem ev_dvd_6_4 : dvdb 6 4 = false := refl
+theorem ev_leb_6_5 : leb 6 5 = false := refl
+theorem ev_eqb_6_5 : eqb 6 5 = false := refl
+theorem ev_dvd_6_5 : dvdb 6 5 = false := refl
+theorem ev_leb_6_6 : leb 6 6 = true := refl
+theorem ev_eqb_6_6 : eqb 6 6 = true := refl
+theorem ev_dvd_6_6 : dvdb 6 6 = true := refl
+theorem ev_core_0 : core 0 = true := refl
+theorem ev_core_1 : core 1 = true := refl
+theorem ev_Rpsi_1 : Rpsi 1 = true := refl
+fail theorem neg_isq_8 : isq 8 = 3 := refl
+fail theorem neg_bl_8 : bl 8 = 3 := refl
+fail theorem neg_rhsA : rhsA 2 4 = 167 := refl

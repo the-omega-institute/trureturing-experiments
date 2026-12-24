@@ -1,0 +1,27 @@
+-- 反面测试：下列各条都应当被拒绝。
+fail theorem neg_false : False := trivial
+fail theorem neg_uip_refl {p : Idx} (h : p = p) : EqP h refl := reflP
+fail theorem neg_trTy_self_refl {p : Idx} (h : p = p) (x : Ty p) : trTy h x = x := refl
+-- trTy_mk 照原文写成 cases h; rfl：congrArg 不可展开时被拒（见 22_mk_positive.mini 的正面对照）
+fail theorem neg_trTy_mk_refl {j : Nat} {j' : Nat} (h : j = j') (v : N j) : trTy (congrArg (pair false) h) v = trN h v :=
+  Eq.ind (fun j' h => trTy (congrArg (pair false) h) v = trN h v) refl h
+fail theorem neg_funext (f : Nat → Nat) (g : Nat → Nat) (h : (x : Nat) → f x = g x) : f = g := refl
+fail theorem neg_eta (f : Nat → Nat) : f = (fun x => f x) := refl
+fail theorem neg_propext (A : Prop) (B : Prop) (h : A ↔ B) : A = B := refl
+fail theorem neg_em (A : Prop) : A ∨ ¬ A := Or.inr (fun a => trivial)
+-- 加法对第二参数递归：1 + d 不定义等于 succ d；0 + n 不定义等于 n
+fail theorem neg_one_add (d : Nat) : 1 + d = succ d := refl
+fail theorem neg_zero_add (n : Nat) : 0 + n = n := refl
+-- 层号或指标是变量时确实卡住
+fail theorem neg_toNat_stuck (a : D) : toNat a = zero := refl
+fail theorem neg_mem_stuck (a : D) (q : Idx) (X : Ty q) : mem a ⟨q, X⟩ = False := refl
+fail theorem neg_Ty_stuck (p : Idx) : Eq1 (Ty p) Nat := refl1
+fail theorem neg_SD_stuck (a : D) : SD a := trivial
+-- 宇宙
+fail def neg_univ : Type := (X : Type) → X
+fail def neg_univ2 : Type := Type
+-- 类型不匹配
+fail def neg_iota (k : D) (x : D) : D := ⟨(true, zero), ⟨toNat k, x⟩⟩
+fail theorem neg_stab_noS (k : Nat) (x : N k) (y : N k) (nn : ¬ ¬ E (seN k) x y) : E (seN k) x y := EN_stab k x y trivial trivial nn
+fail theorem neg_wrong_dir {p : Idx} {q : Idx} (h : p = q) (x : Ty q) : Ty q := trTy h x
+fail theorem neg_mem_left_noS {a : D} {a' : D} {b : D} (hm : mem a b) (e : eqv a a') : mem a' b := mem_left trivial trivial trivial hm e
