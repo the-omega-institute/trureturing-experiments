@@ -46,11 +46,11 @@ Zero padding changes nothing: $Q(X\oplus0)=Q(X)\oplus0$ and $\mu(X\oplus0)=\mu(X
 | C2 | The appendix's three-slot example (slot 3, $a=\tfrac{10}{23}$, $R=\tfrac1{23}\bigl(\begin{smallmatrix}9&6\\6&4\end{smallmatrix}\bigr)$) satisfies $\rho_{33}>N_3(R)$ exactly for $c<c_3$, with $0.6021<c_3<0.6022$. Since $\rho$ occupies three slots, the ladder theorem applies with $N=N_3$, and slot 3 provably wins for $c<0.6021$. Previously this was proved only up to $c<0.5885$ (via $N_2$). | [derivation] + [exact], Part 5 |
 | O1 | $d=4$, $c=\tfrac15$: $N_2$ is **not** monotone at an explicit point of $Q(C)$. By zero padding the same holds for every $d\ge4$. | [exact], Part 3, W1 |
 | O2 | $d=3$, $c=\tfrac{21}{50}$: $N_3$ is **not** monotone at an explicit point of $Q(C)$. By zero padding the same holds for every $d\ge3$. | [exact], Part 3, W2 |
-| E1 | $d=3$: $\nabla p^{(k)}_2\succeq0$ on $C$ for every $k$. If true, L and T1 would give: $N_3$ subadditive for $d=3$. | [float]; [sampled] at 3000 points |
+| E1 | $d=3$: $\nabla p^{(k)}_2\succeq0$ on $C$ for every $k$. **False**: at $c=\tfrac1{20}$ it fails at an explicit point of $Q(C)$, so L cannot give $N_3$ for $d=3$. The floating-point scans and the 3000 exact random points did not reach the failure region. | [exact], [supplement](weight-ladder-three-slot-gradient.md) |
 | E2 | $d=2$: $\nabla p^{(k)}_n\succeq0$ on $C$ for $n=2,\dots,12$. If true for all $n$, $N_n$ would be subadditive for all $n$, and so would $G$, for $d=2$. | [float], 40 digits; [sampled] for $n=3,\dots,6$ |
 | E3 | No counterexample was found to the convexity of $N_3$ ($d=2,3,4,5,7$), $N_4$ or $N_6$ ($d=2$), or $G$ near the centre. | [float] |
 
-O1 and O2 say only that the hypothesis of the squaring lemma fails. They are not counterexamples to subadditivity. Subadditivity of $N_3$ for $d\ge3$, of $N_n$ for $n\ge4$, and of $G$ remain open.
+O1, O2 and the witness against E1 say only that the hypothesis of the squaring lemma fails. They are not counterexamples to subadditivity. Subadditivity of $N_3$ for $d\ge3$, of $N_n$ for $n\ge4$, and of $G$ remain open.
 
 ## 3. The squaring lemma [derivation]
 
@@ -169,14 +169,14 @@ The program computes $X=Q(X_0)\in Q(C)$ exactly, with $X_0\succeq0$ rational, an
 
 Both relative effects are small: about $8\cdot10^{-9}$ and $6\cdot10^{-8}$ in $\mu(Q^n)$.
 
-W1 shows that the lemma cannot give $N_3$ for $d\ge4$. W2 shows that it cannot give $N_4$ for $d\ge3$. The obstruction depends on the number of slots competing with the dominant one.
+W1 shows that the lemma cannot give $N_3$ for $d\ge4$; the [supplement](weight-ladder-three-slot-gradient.md) gives a witness with $d=3$, $n=2$ and $c=\tfrac1{20}$, so the lemma cannot give $N_3$ for $d=3$ either. W2 shows that it cannot give $N_4$ for $d\ge3$. The obstruction depends on the number of slots competing with the dominant one.
 
 - Among rank-one starts $w=(1,-\beta,\dots,-\beta)$ with $m$ equal minor slots, $N_2$ fails to be monotone for $m=3,4,5,6$ but not for $m=2$ [float].
 - Over random samples, the worst relative eigenvalue of $\nabla p_2$ is about $-1.8\cdot10^{-7}$ for $d=4$ and about $-4.8\cdot10^{-6}$, $-1.6\cdot10^{-5}$, $-2.1\cdot10^{-5}$ and $-2.7\cdot10^{-5}$ for $d=5$, 6, 7 and 8 [float].
 
 ## 7. Floating-point evidence [float]
 
-- **E1 ($d=3$, $\nabla p^{(k)}_2\succeq0$).** 40000 random PSD $X$ for every slot: the worst relative minimum eigenvalue is $-2.1\cdot10^{-16}$. Sixty Nelder–Mead minimizations: the best is $-1.1\cdot10^{-16}$. Both are at rounding level. $d=2$ agrees with T2, and $d=4$ fails as in W1.
+- **E1 ($d=3$, $\nabla p^{(k)}_2\succeq0$).** 40000 random PSD $X$ for every slot: the worst relative minimum eigenvalue is $-2.1\cdot10^{-16}$. Sixty Nelder–Mead minimizations: the best is $-1.1\cdot10^{-16}$. Both are at rounding level. $d=2$ agrees with T2, and $d=4$ fails as in W1. These searches missed the failure region: the statement is false ([supplement](weight-ladder-three-slot-gradient.md)).
 - **E2 ($d=2$, monotonicity of $N_n$).** Use the Lorentz form $X=s(I+t\sigma_z+b\sigma_x)$. The normalized gradient direction obeys $\omega_{n+1}(x)=D_c(D_cx+\omega)/(1+\omega\cdot D_cx)$, where $\omega=\omega_n\bigl(2D_cx/(1+\lvert D_cx\rvert^2)\bigr)$, $\omega_0=\bigl((1-c^2)/(1+c^2),0\bigr)$ and $D_c=\operatorname{diag}(1,c)$. The gradient is PSD if and only if $\lvert\omega_n\rvert\le1$. With 40-digit arithmetic, $1500$ to $3000$ random $(c,x)$ for each $n=2,\dots,12$ give a minimum margin $1-\lvert\omega_n\rvert$ between $4\cdot10^{-13}$ and $1.2\cdot10^{-8}$, always positive. The recursion agrees with directly computed gradients.
 - **E3 (convexity).** The following found no negative Hessian direction (apart from rounding noise near flat directions):
   - $d=2$, $n=3$: polar-grid Hessian scans of $h_3$ over the disk for $c\in[0.05,0.99]$;
@@ -190,7 +190,7 @@ W1 shows that the lemma cannot give $N_3$ for $d\ge4$. W2 shows that it cannot g
 
 **Sampling at rational points [sampled].** With `--samples` the program computes the gradient of $p^{(k)}_n$ exactly by the chain rule at random rational positive semidefinite matrices $LL^{\!\top}$ ($L$ with integer entries between $-9$ and $9$ and a random number of columns, $c$ a multiple of $1/100$) and tests all principal minors:
 
-- $d=3$, $n=2$: 3000 points, every slot, no failure (E1);
+- $d=3$, $n=2$: 3000 points, every slot, no failure, although the statement E1 is false (the failure region found in the supplement is very thin and these points miss it);
 - $d=2$, $n=3,4,5,6$: 1500, 800, 400 and 200 points, every slot, no failure (E2).
 
 As a control, the same test reports a gradient that is not positive semidefinite at the point W1. Random integer points are a weak search: at W1 and W2 the relative effects are below $10^{-7}$, and they were found by minimization, not by sampling.
@@ -209,8 +209,8 @@ If every $N_n$ is subadditive, then $G$ is subadditive. This note proves it for 
 
 ## 9. Where the work stops
 
-- **$d=3$, $n=3$.** Proving $\nabla p^{(k)}_2(X)\succeq0$ for $3\times3$ PSD $X$ would finish the proof. This is a $3\times3$ polynomial matrix inequality in six matrix entries and $c$. It holds in floating point (E1). No proof was found. No sum-of-squares or semidefinite solver was available offline.
-- **$d\ge4$, $n=3$, and $d\ge3$, $n\ge4$.** The lemma's hypothesis is false (W1, W2), so a different argument is needed. Whether $N_n$ is subadditive there is open. No counterexample was found [float].
+- **$d=3$, $n=3$.** The condition $\nabla p^{(k)}_2\succeq0$ fails on $Q(C)$ for $3\times3$ matrices ([supplement](weight-ladder-three-slot-gradient.md)), so the lemma cannot settle this case. Whether $N_3$ is subadditive on three slots is open: at every exact failure point found, the Hessian of the active piece of $N_3$ is still positive semidefinite. A proof would have to use the Hessian term that the lemma discards.
+- **$d\ge4$, $n=3$, and $d\ge3$, $n\ge4$.** The lemma's hypothesis is false (W1, W2), so a different argument is needed here too. Whether $N_n$ is subadditive there is open. No counterexample was found [float].
 - **$d=2$, $n\ge4$.** This needs $\nabla p^{(k)}_{n-1}\succeq0$ for $2\times2$ matrices (E2), which is not proved.
 
 ## 10. Replay
@@ -232,4 +232,4 @@ It runs in about a second, prints 15 checks and ends with `all checks passed` an
 
 ## 11. Review
 
-A second reader rederived the squaring lemma, Theorem 1 with the identity for $x^{\!\top}Kx$, and the use of C1 in the ladder theorem. A separately written sympy program recomputed the three entries of $\Gamma$, the factorization $\det\Gamma=u\,p\,q\,g$ with the closed form of $g$, the 120 Bernstein coefficients (minimum $0$, none negative), the polynomial of C2 with its sign change between $0.6021$ and $0.6022$, and the two examples W1 and W2. The floating-point items of Sections 6 and 7 were not rerun.
+A second reader rederived the squaring lemma, Theorem 1 with the identity for $x^{\!\top}Kx$, and the use of C1 in the ladder theorem. A separately written sympy program recomputed the three entries of $\Gamma$, the factorization $\det\Gamma=u\,p\,q\,g$ with the closed form of $g$, the 120 Bernstein coefficients (minimum $0$, none negative), the polynomial of C2 with its sign change between $0.6021$ and $0.6022$, and the two examples W1 and W2. The floating-point items of Sections 6 and 7 were not rerun. The statement E1 was first recorded as supported by floating-point and sampled evidence; the supplement disproves it, and the table and Section 9 were corrected accordingly.
