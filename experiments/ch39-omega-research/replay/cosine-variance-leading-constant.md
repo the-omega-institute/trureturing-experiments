@@ -144,4 +144,4 @@ $T\to0$ 时用已有结果 2 的有界间隙，$\bar\varepsilon$ 固定。$T\le 
 python3 -B experiments/ch39-omega-research/replay/cosine-variance-leading-constant-certificate.py
 ```
 
-需要 Python 与 python-flint 0.9.0，不读任何文件，单核约一秒。程序用 $128$ 位球算术与精确有理运算，检查定理 1 的恒等式、定理 3 的权与覆盖、定理 4 的界与常数以及书中引用的数值，每项输出一行 `[ok]`，全部通过时末行为 `RESULT: as stated`，否则输出 `[FAIL]` 并以退出码 $1$ 结束。同目录的 `run_default.out` 是一次运行的输出。
+需要 Python 与 python-flint 0.9.0，不读任何文件，单核约一秒。程序用 $128$ 位球算术与精确有理运算，检查定理 1 的恒等式、定理 3 的权与覆盖、定理 4 的界与常数以及书中引用的数值，每项输出一行 `[ok]`，全部通过时末行为 `RESULT: as stated`，否则输出 `[FAIL]` 并以退出码 $1$ 结束。
