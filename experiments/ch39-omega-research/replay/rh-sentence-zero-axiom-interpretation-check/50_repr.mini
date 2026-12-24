@@ -1,0 +1,186 @@
+-- ================================================================ §9.4
+def LeStar (x : D) (y : D) : Prop := ¬ ∀ d : D, SD d → ¬ (Lv0 d zeroD ∧ eqv (addD x d) y)
+theorem le_repr {x : D} {y : D} (hy : IsNat y) : LeStar x y ↔ leb (toNat x) (toNat y) = true :=
+  ⟨fun h => stab_of_em (boolEM _ true) (fun nb => h (fun d _ ⟨_, e⟩ => nb (Iff.mpr (S1 _ _) ⟨toNat d, Iff.mp (eqv_nat_iff refl hy) e⟩))),
+   fun hb f => let ⟨d, hd⟩ := Iff.mp (S1 _ _) hb; f (natD d) trivial ⟨⟨refl, refl⟩, Iff.mpr (eqv_nat_iff refl hy) hd⟩⟩
+def DvdStar (j : D) (l : D) : Prop := ¬ ∀ q : D, SD q → ¬ (Lv0 q zeroD ∧ eqv (mulD q j) l)
+theorem dvd_repr {j : D} {l : D} (hl : IsNat l) (hj : le 1 (toNat j)) : DvdStar j l ↔ dvdb (toNat j) (toNat l) = true :=
+  ⟨fun h => stab_of_em (boolEM _ true) (fun nb => h (fun q _ ⟨_, e⟩ => nb (Iff.mpr (S5 hj) ⟨toNat q, Iff.mp (eqv_nat_iff refl hl) e⟩))),
+   fun hb f => let ⟨q, hq⟩ := Iff.mp (S5 hj) hb; f (natD q) trivial ⟨⟨refl, refl⟩, Iff.mpr (eqv_nat_iff refl hl) hq⟩⟩
+
+def X0 (G : Nat → Nat) : D := ⟨(false, succ zero), fun c => ¬ ¬ ∃ u : Nat, c = pr u (G u)⟩
+theorem X0_SD (G : Nat → Nat) : SD (X0 G) :=
+  ⟨fun _ _ => trivial, fun _ _ n4 n => n4 (fun n2 => n2 n), fun x y _ _ e px => subst (fun c => ¬ ¬ ∃ u : Nat, c = pr u (G u)) e px⟩
+theorem mem_X0 (G : Nat → Nat) (c : Nat) : mem (natD c) (X0 G) ↔ ¬ ¬ ∃ u : Nat, c = pr u (G u) :=
+  ⟨fun ⟨h, p⟩ => subst (fun c => ¬ ¬ ∃ u : Nat, c = pr u (G u)) (trTy_self h c) p, fun p => ⟨refl, p⟩⟩
+
+-- ================================================================ §9.5
+def GrL (g0 : Nat) (StepF : D → Prop) (a : Nat) (b : Nat) : Prop :=
+  ∀ X : D, SD X → Lv0 X (succD zeroD) → mem (natD (pr 0 g0)) X → StepF X → mem (natD (pr a b)) X
+theorem template (G : Nat → Nat) (H : Nat → Nat → Nat) (hG : ∀ u : Nat, G (succ u) = H u (G u)) (StepF : D → Prop)
+  (elim : ∀ X : D, StepF X → ∀ u v : Nat, mem (natD (pr u v)) X → mem (natD (pr (succ u) (H u v))) X)
+  (intro : StepF (X0 G)) : ∀ a b : Nat, (GrL (G 0) StepF a b ↔ b = G a) :=
+  fun a b =>
+    ⟨fun hgr =>
+       let p : ¬ ¬ ∃ u : Nat, pr a b = pr u (G u) :=
+         Iff.mp (mem_X0 G (pr a b)) (hgr (X0 G) (X0_SD G) ⟨refl, refl⟩ (Iff.mpr (mem_X0 G _) (fun n => n ⟨0, refl⟩)) intro);
+       stab_of_em (natEM b (G a)) (fun nb => p (fun ⟨u, e⟩ => let ⟨h1, h2⟩ := P1 e; nb (subst (fun u => b = G u) (symm h1) h2))),
+     fun hb X _ _ h0 hs => subst (fun b => mem (natD (pr a b)) X) (symm hb)
+       (Nat.ind (fun a => mem (natD (pr a (G a))) X) h0
+         (fun u ih => subst (fun t => mem (natD (pr (succ u) t)) X) (symm (hG u)) (elim X hs u (G u) ih)) a)⟩
+theorem push (G : Nat → Nat) (H : Nat → Nat → Nat) (hG : ∀ u : Nat, G (succ u) = H u (G u)) (u : Nat) (v : Nat)
+  (p : ¬ ¬ ∃ w : Nat, pr u v = pr w (G w)) : ¬ ¬ ∃ w : Nat, pr (succ u) (H u v) = pr w (G w) :=
+  fun n => p (fun ⟨w, e⟩ => let ⟨h1, h2⟩ := P1 e;
+    n ⟨succ u, trans (congrArg (fun v => pr (succ u) (H u v)) (trans h2 (congrArg G (symm h1)))) (congrArg (pr (succ u)) (symm (hG u)))⟩)
+theorem push_cond (G : Nat → Nat) (c : Nat → Nat → Bool) (A : Nat → Nat → Nat) (B : Nat → Nat → Nat)
+  (hG : ∀ u : Nat, G (succ u) = cnd (c u (G u)) (A u (G u)) (B u (G u))) (u : Nat) (v : Nat)
+  (p : ¬ ¬ ∃ w : Nat, pr u v = pr w (G w)) :
+  (c u v = true → ¬ ¬ ∃ w : Nat, pr (succ u) (A u v) = pr w (G w)) ∧ (c u v = false → ¬ ¬ ∃ w : Nat, pr (succ u) (B u v) = pr w (G w)) :=
+  ⟨fun hc n => p (fun ⟨w, e⟩ => let ⟨h1, h2⟩ := P1 e; let hv : v = G u := trans h2 (congrArg G (symm h1));
+     n ⟨succ u, trans (congrArg (fun v => pr (succ u) (A u v)) hv)
+       (congrArg (pr (succ u)) (symm (trans (hG u) (cnd_true (subst (fun v => c u v = true) hv hc)))))⟩),
+   fun hc n => p (fun ⟨w, e⟩ => let ⟨h1, h2⟩ := P1 e; let hv : v = G u := trans h2 (congrArg G (symm h1));
+     n ⟨succ u, trans (congrArg (fun v => pr (succ u) (B u v)) hv)
+       (congrArg (pr (succ u)) (symm (trans (hG u) (cnd_false (subst (fun v => c u v = false) hv hc)))))⟩)⟩
+
+-- ================================================================ §9.6
+def StepPw (a : D) (X : D) : Prop :=
+  ∀ u : D, SD u → Lv0 u zeroD → ∀ v : D, SD v → Lv0 v zeroD →
+    mem (natD (pr (toNat u) (toNat v))) X → mem (natD (pr (succ (toNat u)) (toNat v * toNat a))) X
+theorem pw_repr (a : D) : ∀ k y : Nat, (GrL 1 (StepPw a) k y ↔ y = pw (toNat a) k) :=
+  template (pw (toNat a)) (fun _ v => v * toNat a) (fun _ => refl) (StepPw a)
+    (fun X hs u v hm => hs (natD u) trivial ⟨refl, refl⟩ (natD v) trivial ⟨refl, refl⟩ hm)
+    (fun u _ _ v _ _ hm => Iff.mpr (mem_X0 _ _) (push (pw (toNat a)) (fun _ v => v * toNat a) (fun _ => refl) _ _ (Iff.mp (mem_X0 _ _) hm)))
+
+def StepFact (X : D) : Prop :=
+  ∀ u : D, SD u → Lv0 u zeroD → ∀ v : D, SD v → Lv0 v zeroD →
+    mem (natD (pr (toNat u) (toNat v))) X → mem (natD (pr (succ (toNat u)) (toNat v * succ (toNat u)))) X
+theorem fact_repr : ∀ k y : Nat, (GrL 1 StepFact k y ↔ y = fact k) :=
+  template fact (fun u v => v * succ u) (fun _ => refl) StepFact
+    (fun X hs u v hm => hs (natD u) trivial ⟨refl, refl⟩ (natD v) trivial ⟨refl, refl⟩ hm)
+    (fun u _ _ v _ _ hm => Iff.mpr (mem_X0 _ _) (push fact (fun u v => v * succ u) (fun _ => refl) _ _ (Iff.mp (mem_X0 _ _) hm)))
+
+def StepA (e : D) (X : D) : Prop :=
+  ∀ u : D, SD u → Lv0 u zeroD → ∀ v : D, SD v → Lv0 v zeroD → ∀ z : D, SD z → Lv0 z zeroD →
+    mem (natD (pr (toNat u) (toNat v))) X → GrL 1 (StepPw e) (succ (toNat u)) (toNat z) →
+    mem (natD (pr (succ (toNat u)) (succ (toNat u) * toNat v + toNat z))) X
+theorem rhsA_repr (e : D) : ∀ k y : Nat, (GrL 1 (StepA e) k y ↔ y = rhsA (toNat e) k) :=
+  template (rhsA (toNat e)) (fun u v => succ u * v + pw (toNat e) (succ u)) (fun _ => refl) (StepA e)
+    (fun X hs u v hm => hs (natD u) trivial ⟨refl, refl⟩ (natD v) trivial ⟨refl, refl⟩ (natD (pw (toNat e) (succ u))) trivial ⟨refl, refl⟩ hm
+      (Iff.mpr (pw_repr e _ _) refl))
+    (fun u _ _ v _ _ z _ _ hm hz => Iff.mpr (mem_X0 _ _)
+      (subst (fun t => ¬ ¬ ∃ w : Nat, pr (succ (toNat u)) (succ (toNat u) * toNat v + t) = pr w (rhsA (toNat e) w)) (symm (Iff.mp (pw_repr e _ _) hz))
+        (push (rhsA (toNat e)) (fun u v => succ u * v + pw (toNat e) (succ u)) (fun _ => refl) _ _ (Iff.mp (mem_X0 _ _) hm))))
+
+def cIsq (u : Nat) (v : Nat) : Bool := leb (succ v * succ v) (succ u)
+def StepIsq (X : D) : Prop :=
+  ∀ u : D, SD u → Lv0 u zeroD → ∀ v : D, SD v → Lv0 v zeroD → mem (natD (pr (toNat u) (toNat v))) X →
+    (LeStar (mulD (succD v) (succD v)) (succD u) → mem (natD (pr (succ (toNat u)) (succ (toNat v)))) X) ∧
+    (¬ LeStar (mulD (succD v) (succD v)) (succD u) → mem (natD (pr (succ (toNat u)) (toNat v))) X)
+theorem isq_repr : ∀ k y : Nat, (GrL 0 StepIsq k y ↔ y = isq k) :=
+  template isq (fun u v => cnd (cIsq u v) (succ v) v) (fun _ => refl) StepIsq
+    (fun X hs u v hm =>
+      let hh := hs (natD u) trivial ⟨refl, refl⟩ (natD v) trivial ⟨refl, refl⟩ hm;
+      Or.elim (B1a (cIsq u v))
+        (fun hc => subst (fun t => mem (natD (pr (succ u) t)) X) (symm (cnd_true hc))
+          (And.l hh (Iff.mpr (le_repr {mulD (succD (natD v)) (succD (natD v))} {succD (natD u)} refl) hc)))
+        (fun hc => subst (fun t => mem (natD (pr (succ u) t)) X) (symm (cnd_false hc))
+          (And.r hh (fun hl => false_ne_true (trans (symm hc) (Iff.mp (le_repr {mulD (succD (natD v)) (succD (natD v))} {succD (natD u)} refl) hl))))))
+    (fun u _ _ v _ _ hm =>
+      let pc := push_cond isq cIsq (fun _ v => succ v) (fun _ v => v) (fun _ => refl) (toNat u) (toNat v) (Iff.mp (mem_X0 _ _) hm);
+      ⟨fun hl => Iff.mpr (mem_X0 _ _) (And.l pc (Iff.mp (le_repr {mulD (succD v) (succD v)} {succD u} refl) hl)),
+       fun nl => Iff.mpr (mem_X0 _ _) (And.r pc (Or.elim (B1a (cIsq (toNat u) (toNat v)))
+         (fun hc => False.elim (nl (Iff.mpr (le_repr {mulD (succD v) (succD v)} {succD u} refl) hc))) (fun hc => hc)))⟩)
+
+def cBl (u : Nat) (v : Nat) : Bool := leb (pw 2 v) (succ u)
+def StepBl (X : D) : Prop :=
+  ∀ u : D, SD u → Lv0 u zeroD → ∀ v : D, SD v → Lv0 v zeroD → ∀ z : D, SD z → Lv0 z zeroD →
+    mem (natD (pr (toNat u) (toNat v))) X → GrL 1 (StepPw (natD 2)) (toNat v) (toNat z) →
+    (LeStar z (succD u) → mem (natD (pr (succ (toNat u)) (succ (toNat v)))) X) ∧
+    (¬ LeStar z (succD u) → mem (natD (pr (succ (toNat u)) (toNat v))) X)
+theorem bl_repr : ∀ k y : Nat, (GrL 0 StepBl k y ↔ y = bl k) :=
+  template bl (fun u v => cnd (cBl u v) (succ v) v) (fun _ => refl) StepBl
+    (fun X hs u v hm =>
+      let hh := hs (natD u) trivial ⟨refl, refl⟩ (natD v) trivial ⟨refl, refl⟩ (natD (pw 2 v)) trivial ⟨refl, refl⟩ hm (Iff.mpr (pw_repr (natD 2) _ _) refl);
+      Or.elim (B1a (cBl u v))
+        (fun hc => subst (fun t => mem (natD (pr (succ u) t)) X) (symm (cnd_true hc))
+          (And.l hh (Iff.mpr (le_repr {natD (pw 2 v)} {succD (natD u)} refl) hc)))
+        (fun hc => subst (fun t => mem (natD (pr (succ u) t)) X) (symm (cnd_false hc))
+          (And.r hh (fun hl => false_ne_true (trans (symm hc) (Iff.mp (le_repr {natD (pw 2 v)} {succD (natD u)} refl) hl))))))
+    (fun u _ _ v _ _ z _ _ hm hz =>
+      let ez : toNat z = pw 2 (toNat v) := Iff.mp (pw_repr (natD 2) _ _) hz;
+      let pc := push_cond bl cBl (fun _ v => succ v) (fun _ v => v) (fun _ => refl) (toNat u) (toNat v) (Iff.mp (mem_X0 _ _) hm);
+      ⟨fun hl => Iff.mpr (mem_X0 _ _) (And.l pc (subst (fun t => leb t (succ (toNat u)) = true) ez (Iff.mp (le_repr {z} {succD u} refl) hl))),
+       fun nl => Iff.mpr (mem_X0 _ _) (And.r pc (Or.elim (B1a (cBl (toNat u) (toNat v)))
+         (fun hc => False.elim (nl (Iff.mpr (le_repr {z} {succD u} refl) (subst (fun t => leb t (succ (toNat u)) = true) (symm ez) hc)))) (fun hc => hc)))⟩)
+
+-- ================================================================ §9.7
+def CMStar (m : D) (l : D) : Prop := ∀ j : D, SD j → Lv0 j zeroD → LeStar (succD zeroD) j → LeStar j m → DvdStar j l
+def cmb (m : Nat) (l : Nat) : Bool := allUpTo (fun j => bor (isZero j) (dvdb j l)) m
+theorem cm_repr (m : Nat) {l : D} (hl : IsNat l) : CMStar (natD m) l ↔ cmb m (toNat l) = true :=
+  ⟨fun h => Iff.mpr (S4 _ m) (Nat.ind (fun j => le j m → bor (isZero j) (dvdb j (toNat l)) = true) (fun _ => refl)
+      (fun j _ hj => Iff.mp (dvd_repr {natD (succ j)} {l} hl (O1c j))
+        (h (natD (succ j)) trivial ⟨refl, refl⟩ (Iff.mpr (le_repr {succD zeroD} {natD (succ j)} refl) refl)
+          (Iff.mpr (le_repr {natD (succ j)} {natD m} refl) (Iff.mpr (S1 _ _) hj))))),
+   fun h j _ hj h1 hm =>
+     let j1 : le 1 (toNat j) := Iff.mp (S1 _ _) (Iff.mp (le_repr {succD zeroD} {j} (And.r hj)) h1);
+     let jm : le (toNat j) m := Iff.mp (S1 _ _) (Iff.mp (le_repr {j} {natD m} refl) hm);
+     Iff.mpr (dvd_repr {j} {l} hl j1)
+       (Or.elim (Iff.mp (B1c _ _) (Iff.mp (S4 (fun j => bor (isZero j) (dvdb j (toNat l))) m) h (toNat j) jm))
+         (fun e => False.elim (false_ne_true (trans (symm (B1z (toNat j) j1)) e))) (fun e => e))⟩
+
+def ehat (m : D) (i : D) (b : D) : D := addD m (mulD i (mulD b b))
+def Psi (m : D) (i : D) (b : D) (f : D) (r : D) (l : D) : Prop :=
+  GrL 0 StepIsq (toNat m) (toNat i) ∧ GrL 0 StepBl (toNat m) (toNat b) ∧
+  GrL 1 StepFact (toNat (addD (ehat m i b) (ehat m i b))) (toNat f) ∧
+  GrL 1 (StepA (ehat m i b)) (toNat (addD (ehat m i b) (ehat m i b))) (toNat r) ∧
+  LeStar (succD zeroD) l ∧ CMStar m l ∧ LeStar (mulD f l) r
+def RStar (m : D) : Prop :=
+  ¬ ∀ i : D, SD i → ¬ (Lv0 i zeroD ∧ ¬ ∀ b : D, SD b → ¬ (Lv0 b zeroD ∧
+  ¬ ∀ f : D, SD f → ¬ (Lv0 f zeroD ∧ ¬ ∀ r : D, SD r → ¬ (Lv0 r zeroD ∧
+  ¬ ∀ l : D, SD l → ¬ (Lv0 l zeroD ∧ Psi m i b f r l)))))
+def PhiStar : Prop := ∀ m : D, SD m → Lv0 m zeroD → LeStar (succD zeroD) m → RStar m
+
+-- 第 1135–1143 行的八步
+theorem Psi_core (m : Nat) (i : D) (b : D) (f : D) (r : D) (l : D) (hl : IsNat l) (hr : IsNat r) : Psi (natD m) i b f r l → core m = true :=
+  fun ⟨h1, h2, h3, h4, h5, h6, h7⟩ =>
+    let ei : toNat i = isq m := Iff.mp (isq_repr _ _) h1;
+    let eb : toNat b = bl m := Iff.mp (bl_repr _ _) h2;
+    let e : Nat := m + isq m * (bl m * bl m);
+    let ee : toNat (ehat (natD m) i b) = m + isq m * (bl m * bl m) :=
+      trans (congrArg (fun t => m + t * (toNat b * toNat b)) ei) (congrArg (fun t => m + isq m * (t * t)) eb);
+    let ef : toNat f = fact (e + e) := trans (Iff.mp (fact_repr _ _) h3) (congrArg (fun t => fact (t + t)) ee);
+    let er : toNat r = rhsA e (e + e) := trans (Iff.mp (rhsA_repr (ehat (natD m) i b) _ _) h4) (congrArg (fun t => rhsA t (t + t)) ee);
+    let b5 : leb 1 (toNat l) = true := Iff.mp (le_repr {succD zeroD} {l} hl) h5;
+    let b6 : cmb m (toNat l) = true := Iff.mp (cm_repr m hl) h6;
+    let b7 : leb (fact (e + e) * toNat l) (rhsA e (e + e)) = true :=
+      subst (fun t => leb (fact (e + e) * toNat l) t = true) er
+        (subst (fun t => leb (t * toNat l) (toNat r) = true) ef (Iff.mp (le_repr {mulD f l} {r} hr) h7));
+    Iff.mpr (S3 (fun l => band (leb 1 l) (band (cmb m l) (leb (fact (e + e) * l) (rhsA e (e + e))))) (rhsA e (e + e)))
+      ⟨toNat l, O2 (O10a {toNat l} (fact (e + e)) (S6 (e + e))) (Iff.mp (S1 _ _) b7),
+       Iff.mpr (B1b _ _) ⟨b5, Iff.mpr (B1b _ _) ⟨b6, b7⟩⟩⟩
+theorem R_fwd (m : Nat) (h : RStar (natD m)) : core m = true :=
+  stab_of_em (boolEM _ true) (fun nq =>
+    h (fun i _ ⟨_, hi⟩ => hi (fun b _ ⟨_, hb⟩ => hb (fun f _ ⟨_, hf⟩ => hf (fun r _ ⟨nr, hr⟩ => hr (fun l _ ⟨nl, hl⟩ =>
+      nq (Psi_core m i b f r l (And.r nl) (And.r nr) hl)))))))
+theorem R_bwd (m : Nat) (h : core m = true) : RStar (natD m) :=
+  let e : Nat := m + isq m * (bl m * bl m);
+  let ⟨l, _, hb⟩ := Iff.mp (S3 (fun l => band (leb 1 l) (band (cmb m l) (leb (fact (e + e) * l) (rhsA e (e + e))))) (rhsA e (e + e))) h;
+  let ⟨b5, hb'⟩ := Iff.mp (B1b _ _) hb;
+  let ⟨b6, b7⟩ := Iff.mp (B1b _ _) hb';
+  fun h1 => h1 (natD (isq m)) trivial ⟨⟨refl, refl⟩, fun h2 => h2 (natD (bl m)) trivial ⟨⟨refl, refl⟩,
+    fun h3 => h3 (natD (fact (e + e))) trivial ⟨⟨refl, refl⟩, fun h4 => h4 (natD (rhsA e (e + e))) trivial ⟨⟨refl, refl⟩,
+    fun h5 => h5 (natD l) trivial ⟨⟨refl, refl⟩,
+      ⟨Iff.mpr (isq_repr _ _) refl, Iff.mpr (bl_repr _ _) refl, Iff.mpr (fact_repr _ _) refl,
+       Iff.mpr (rhsA_repr (ehat (natD m) (natD (isq m)) (natD (bl m))) _ _) refl,
+       Iff.mpr (le_repr {succD zeroD} {natD l} refl) b5, Iff.mpr (cm_repr m {natD l} refl) b6,
+       Iff.mpr (le_repr {mulD (natD (fact (e + e))) (natD l)} {natD (rhsA e (e + e))} refl) b7⟩⟩⟩⟩⟩⟩
+
+-- ================================================================ §8 末步
+theorem final (h : PhiStar) : (m : Nat) → Rpsi m = true :=
+  Nat.ind (fun m => Rpsi m = true) refl
+    (fun m _ => R_fwd (succ m) (h (natD (succ m)) trivial ⟨refl, refl⟩ (Iff.mpr (le_repr {succD zeroD} {natD (succ m)} refl) refl)))
+theorem final_conv (h : (m : Nat) → Rpsi m = true) : PhiStar :=
+  fun m _ hm h1 => subst RStar (symm (nat_norm m (And.r hm)))
+    (R_bwd (toNat m) (Nat.ind (fun k => leb 1 k = true → Rpsi k = true → core k = true) (fun z _ => False.elim (false_ne_true z)) (fun k _ _ r => r)
+      (toNat m) (Iff.mp (le_repr {succD zeroD} {m} (And.r hm)) h1) (h (toNat m))))

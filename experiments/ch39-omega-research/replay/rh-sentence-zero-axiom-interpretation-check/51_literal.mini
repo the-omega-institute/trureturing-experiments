@@ -1,0 +1,18 @@
+-- 原文第 1.4 节 C2、C5 与第 11 节第 1 条：按字面读法，(T5) 与 (T7) 的译式在 L0 中可以反驳。
+-- C2：X 允许在 φ 中自由出现，取 k = 0、φ := ¬ x ∈ X。
+theorem T5_literal_false
+  (h : ∀ k : D, SD k → Lv0 k zeroD → ¬ ∀ X : D, SD X → ¬ (Lv0 X (succD k) ∧ ∀ x : D, SD x → (mem x X ↔ (Lv0 x k ∧ ¬ mem x X)))) : False :=
+  h zeroD trivial ⟨refl, refl⟩ (fun X _ ⟨_, hx⟩ =>
+    let i := hx zeroD trivial;
+    let n : ¬ mem zeroD X := fun m => And.r (Iff.mp i m) m;
+    n (Iff.mpr i ⟨⟨refl, refl⟩, n⟩))
+-- C5：归纳的 ∀n 跑遍全部对象，取 φ(n) := Nat(n)。反例是层 1 的对象 compN 0 (fun _ => True)。
+theorem compN_univ_SD : SD (compN 0 (fun _ => True)) := compN_SD 0 (fun _ => True) (fun _ _ _ => trivial) (fun _ _ _ _ _ _ => trivial)
+theorem T7_literal_false
+  (h : Lv0 zeroD zeroD ∧ (∀ n : D, SD n → Lv0 n zeroD → Lv0 (succD n) zeroD) → ∀ n : D, SD n → Lv0 n zeroD) : False :=
+  succ_ne_zero 0 (congrArg psnd (And.r (h ⟨⟨refl, refl⟩, fun _ _ _ => ⟨refl, refl⟩⟩ (compN 0 (fun _ => True)) compN_univ_SD)))
+-- C4：不带 Nat 的“S 单射”在本模型里不成立：S 把一切非自然数送到 1。
+theorem S_inj_unrestricted_false
+  (h : ∀ n : D, SD n → ∀ m : D, SD m → eqv (succD n) (succD m) → eqv n m) : False :=
+  succ_ne_zero 0 (symm (succ_inj (congrArg psnd (eqv_fst (h (compN 0 (fun _ => True)) compN_univ_SD
+    (compN 1 (fun _ => True)) (compN_SD 1 (fun _ => True) (fun _ _ _ => trivial) (fun _ _ _ _ _ _ => trivial)) (eqv_refl _))))))

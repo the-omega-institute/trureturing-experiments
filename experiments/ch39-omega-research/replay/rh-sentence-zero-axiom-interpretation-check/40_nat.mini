@@ -1,0 +1,167 @@
+-- ================================================================ §9.1 的布尔与自然数函数（结构递归写成递归子）
+def cnd (c : Bool) (x : Nat) (y : Nat) : Nat := Bool.rec (fun _ => Nat) y x c
+def band (a : Bool) (b : Bool) : Bool := Bool.rec (fun _ => Bool) false b a
+def bor (a : Bool) (b : Bool) : Bool := Bool.rec (fun _ => Bool) b true a
+def isZero (n : Nat) : Bool := Nat.rec (fun _ => Bool) true (fun _ _ => false) n
+def eqb (a : Nat) : Nat → Bool :=
+  Nat.rec (fun _ => Nat → Bool) (fun b => Nat.rec (fun _ => Bool) true (fun _ _ => false) b)
+    (fun _ ih b => Nat.rec (fun _ => Bool) false (fun b' _ => ih b') b) a
+def leb (a : Nat) : Nat → Bool :=
+  Nat.rec (fun _ => Nat → Bool) (fun _ => true) (fun _ ih b => Nat.rec (fun _ => Bool) false (fun b' _ => ih b') b) a
+def anyUpTo (P : Nat → Bool) (n : Nat) : Bool := Nat.rec (fun _ => Bool) (P zero) (fun n r => bor r (P (succ n))) n
+def allUpTo (P : Nat → Bool) (n : Nat) : Bool := Nat.rec (fun _ => Bool) (P zero) (fun n r => band r (P (succ n))) n
+def dvdb (j : Nat) (l : Nat) : Bool := anyUpTo (fun q => eqb (q * j) l) l
+def pr (a : Nat) (b : Nat) : Nat := (a + b) * (a + b) + a
+def pw (a : Nat) (k : Nat) : Nat := Nat.rec (fun _ => Nat) 1 (fun _ r => r * a) k
+def fact (k : Nat) : Nat := Nat.rec (fun _ => Nat) 1 (fun k r => r * succ k) k
+def rhsA (e : Nat) (n : Nat) : Nat := Nat.rec (fun _ => Nat) 1 (fun n r => succ n * r + pw e (succ n)) n
+def isq (k : Nat) : Nat := Nat.rec (fun _ => Nat) 0 (fun k r => cnd (leb (succ r * succ r) (succ k)) (succ r) r) k
+def bl (k : Nat) : Nat := Nat.rec (fun _ => Nat) 0 (fun k r => cnd (leb (pw 2 r) (succ k)) (succ r) r) k
+def core (m : Nat) : Bool :=
+  let e := m + isq m * (bl m * bl m); let f := fact (e + e); let r := rhsA e (e + e);
+  anyUpTo (fun l => band (leb 1 l) (band (allUpTo (fun j => bor (isZero j) (dvdb j l)) m) (leb (f * l) r))) r
+def Rpsi (m : Nat) : Bool := Nat.rec (fun _ => Bool) true (fun m _ => core (succ m)) m
+
+-- 原文第 9.1 节末尾：后继方程都是定义等式；连同 leb、eqb、anyUpTo、allUpTo 的方程，变量都自由
+theorem eq_leb0 (b : Nat) : leb 0 b = true := refl
+theorem eq_lebS0 (a : Nat) : leb (succ a) 0 = false := refl
+theorem eq_lebSS (a : Nat) (b : Nat) : leb (succ a) (succ b) = leb a b := refl
+theorem eq_eqbSS (a : Nat) (b : Nat) : eqb (succ a) (succ b) = eqb a b := refl
+theorem eq_anyS (P : Nat → Bool) (n : Nat) : anyUpTo P (succ n) = bor (anyUpTo P n) (P (succ n)) := refl
+theorem eq_allS (P : Nat → Bool) (n : Nat) : allUpTo P (succ n) = band (allUpTo P n) (P (succ n)) := refl
+theorem eq_pwS (a : Nat) (k : Nat) : pw a (succ k) = pw a k * a := refl
+theorem eq_factS (k : Nat) : fact (succ k) = fact k * succ k := refl
+theorem eq_rhsAS (e : Nat) (n : Nat) : rhsA e (succ n) = succ n * rhsA e n + pw e (succ n) := refl
+theorem eq_isqS (k : Nat) : isq (succ k) = cnd (leb (succ (isq k) * succ (isq k)) (succ k)) (succ (isq k)) (isq k) := refl
+theorem eq_blS (k : Nat) : bl (succ k) = cnd (leb (pw 2 (bl k)) (succ k)) (succ (bl k)) (bl k) := refl
+
+-- ================================================================ §9.3
+def le (a : Nat) (b : Nat) : Prop := ∃ d : Nat, a + d = b
+
+theorem N1a (n : Nat) : n + 0 = n := refl
+theorem N1b (n : Nat) (m : Nat) : n + succ m = succ (n + m) := refl
+theorem N2 : (n : Nat) → 0 + n = n := Nat.ind (fun n => 0 + n = n) refl (fun n ih => congrArg succ ih)
+theorem N3 (n : Nat) : (m : Nat) → succ n + m = succ (n + m) := Nat.ind (fun m => succ n + m = succ (n + m)) refl (fun m ih => congrArg succ ih)
+theorem N4 (n : Nat) : (m : Nat) → n + m = m + n :=
+  Nat.ind (fun m => n + m = m + n) (symm (N2 n)) (fun m ih => trans (congrArg succ ih) (symm (N3 m n)))
+theorem N5 (n : Nat) (m : Nat) : (k : Nat) → (n + m) + k = n + (m + k) :=
+  Nat.ind (fun k => (n + m) + k = n + (m + k)) refl (fun k ih => congrArg succ ih)
+theorem N6 : (n : Nat) → (m : Nat) → (k : Nat) → n + m = n + k → m = k :=
+  Nat.ind (fun n => (m : Nat) → (k : Nat) → n + m = n + k → m = k)
+    (fun m k h => trans (symm (N2 m)) (trans h (N2 k)))
+    (fun n ih m k h => ih m k (succ_inj (trans (symm (N3 n m)) (trans h (N3 n k)))))
+theorem N7 (n : Nat) : (m : Nat) → n + m = 0 → n = 0 ∧ m = 0 := cases (fun h => ⟨h, refl⟩) (fun m _ h => False.elim (succ_ne_zero (n + m) h))
+theorem N8a (n : Nat) : n * 0 = 0 := refl
+theorem N8b (n : Nat) (m : Nat) : n * succ m = n * m + n := refl
+theorem N9 : (n : Nat) → 0 * n = 0 := Nat.ind (fun n => 0 * n = 0) refl (fun n ih => ih)
+theorem N10 (n : Nat) : (m : Nat) → succ n * m = n * m + m :=
+  Nat.ind (fun m => succ n * m = n * m + m) refl (fun m ih =>
+    congrArg succ (trans (congrArg (fun t => t + n) ih) (trans (N5 (n * m) m n) (trans (congrArg (fun t => n * m + t) (N4 m n)) (symm (N5 (n * m) n m))))))
+theorem N11 (n : Nat) : (m : Nat) → n * m = m * n :=
+  Nat.ind (fun m => n * m = m * n) (symm (N9 n)) (fun m ih => trans (congrArg (fun t => t + n) ih) (symm (N10 m n)))
+theorem N12a (n : Nat) (m : Nat) : (k : Nat) → n * (m + k) = n * m + n * k :=
+  Nat.ind (fun k => n * (m + k) = n * m + n * k) refl (fun k ih => trans (congrArg (fun t => t + n) ih) (N5 (n * m) (n * k) n))
+theorem N12b (n : Nat) (m : Nat) (k : Nat) : (n + m) * k = n * k + m * k :=
+  trans (N11 (n + m) k) (trans (N12a k n m) (trans (congrArg (fun t => t + k * m) (N11 k n)) (congrArg (fun t => n * k + t) (N11 k m))))
+
+theorem O1a (n : Nat) : le n n := ⟨0, refl⟩
+theorem O1b (n : Nat) (k : Nat) : le n (n + k) := ⟨k, refl⟩
+theorem one_add (d : Nat) : 1 + d = succ d := trans (N3 0 d) (congrArg succ (N2 d))
+theorem O1c (j : Nat) : le 1 (succ j) := ⟨j, one_add j⟩
+theorem O2 {n : Nat} {m : Nat} {k : Nat} : le n m → le m k → le n k :=
+  fun ⟨d1, h1⟩ ⟨d2, h2⟩ => ⟨d1 + d2, trans (symm (N5 n d1 d2)) (trans (congrArg (fun t => t + d2) h1) h2)⟩
+theorem O3 {n : Nat} {m : Nat} : le n m → le n (succ m) := fun ⟨d, h⟩ => ⟨succ d, congrArg succ h⟩
+theorem O4 {n : Nat} {m : Nat} : le n (succ m) → le n m ∨ n = succ m :=
+  fun ⟨d, h⟩ => Nat.ind (fun d => n + d = succ m → le n m ∨ n = succ m) (fun h => Or.inr h) (fun d _ h => Or.inl ⟨d, succ_inj h⟩) d h
+theorem O5 {n : Nat} : le n 0 → n = 0 := fun ⟨d, h⟩ => And.l (N7 n d h)
+-- 只用 N3、N1、N6
+theorem O6 (n : Nat) : ¬ le (succ n) n := fun ⟨d, h⟩ => succ_ne_zero d (N6 n (succ d) 0 (trans (symm (N3 n d)) h))
+-- 动机对 b 全称
+theorem O7 : (a : Nat) → (b : Nat) → le (succ a) b ∨ a = b ∨ le (succ b) a :=
+  Nat.ind (fun a => (b : Nat) → le (succ a) b ∨ a = b ∨ le (succ b) a)
+    (Nat.ind (fun b => le (succ 0) b ∨ 0 = b ∨ le (succ b) 0) (Or.inr (Or.inl refl)) (fun b _ => Or.inl ⟨b, one_add b⟩))
+    (fun a ih => Nat.ind (fun b => le (succ (succ a)) b ∨ succ a = b ∨ le (succ b) (succ a))
+      (Or.inr (Or.inr ⟨a, one_add a⟩))
+      (fun b _ => Or.elim (ih b)
+        (fun ⟨d, h⟩ => Or.inl ⟨d, trans (N3 (succ a) d) (congrArg succ h)⟩)
+        (fun h => Or.elim h (fun h => Or.inr (Or.inl (congrArg succ h)))
+          (fun ⟨d, h⟩ => Or.inr (Or.inr ⟨d, trans (N3 (succ b) d) (congrArg succ h)⟩)))))
+theorem O8 {a : Nat} {b : Nat} : le a b → le (a * a) (b * b) :=
+  fun ⟨d, h⟩ => Eq.ind (fun b _ => le (a * a) (b * b))
+    ⟨d * a + (a * d + d * d), symm (trans (N12a (a + d) a d)
+      (trans (congrArg (fun t => t + (a + d) * d) (N12b a d a))
+        (trans (congrArg (fun t => (a * a + d * a) + t) (N12b a d d)) (N5 (a * a) (d * a) (a * d + d * d)))))⟩ h
+-- 复核笔记 第 3.3 节的八步，逐步照抄
+theorem O9 {a : Nat} {s : Nat} : le a s → le (succ (s * s + a)) (succ s * succ s) :=
+  fun ⟨d, h⟩ => ⟨d + s,
+    trans (N3 (s * s + a) (d + s))
+    (trans (congrArg succ (N5 (s * s) a (d + s)))
+    (trans (congrArg (fun t => succ (s * s + t)) (symm (N5 a d s)))
+    (trans (congrArg (fun t => succ (s * s + (t + s))) h)
+    (trans (congrArg succ (symm (N5 (s * s) s s)))
+    (trans {_} {_} {(s * s + s) + succ s} refl
+    (trans (congrArg (fun t => t + succ s) (symm (N10 s s)))
+      refl))))))⟩
+-- O10 甲：原文路线，对 f（j）本身分情形；0 支由 N7 与 succ_ne_zero 排除
+theorem O10a {l : Nat} : (f : Nat) → le 1 f → le l (f * l) :=
+  cases (fun ⟨d, h⟩ => False.elim (succ_ne_zero 0 (And.l (N7 1 d h)))) (fun f _ _ => ⟨f * l, trans (N4 l (f * l)) (symm (N10 f l))⟩)
+theorem O10b {q : Nat} : (j : Nat) → le 1 j → le q (q * j) :=
+  cases (fun ⟨d, h⟩ => False.elim (succ_ne_zero 0 (And.l (N7 1 d h)))) (fun j _ _ => ⟨q * j, N4 q (q * j)⟩)
+-- O10 乙：复核笔记 第 3.3 节的写法，先用 one_add 换成 succ d
+theorem O10a' {f : Nat} {l : Nat} : le 1 f → le l (f * l) :=
+  fun ⟨d, h⟩ => Eq.ind (fun f _ => le l (f * l)) ⟨d * l, trans (N4 l (d * l)) (symm (N10 d l))⟩ (trans (symm (one_add d)) h)
+theorem O10b' {q : Nat} {j : Nat} : le 1 j → le q (q * j) :=
+  fun ⟨d, h⟩ => Eq.ind (fun j _ => le q (q * j)) ⟨q * d, N4 q (q * d)⟩ (trans (symm (one_add d)) h)
+
+theorem P1lt {a : Nat} {s : Nat} {a' : Nat} {s' : Nat} (ha : le a s) (h : s * s + a = s' * s' + a') (hs : le (succ s) s') : False :=
+  O6 (s * s + a) (subst (fun t => le (succ (s * s + a)) t) (symm h) (O2 (O9 ha) (O2 (O8 hs) (O1b (s' * s') a'))))
+theorem P1 {a : Nat} {b : Nat} {a' : Nat} {b' : Nat} (h : pr a b = pr a' b') : a = a' ∧ b = b' :=
+  Or.elim (O7 (a + b) (a' + b'))
+    (fun hs => False.elim (P1lt {a} {a + b} {a'} {a' + b'} (O1b a b) h hs))
+    (fun h1 => Or.elim h1
+      (fun hs =>
+        let ha : a = a' := N6 ((a' + b') * (a' + b')) a a' (subst (fun t => t * t + a = (a' + b') * (a' + b') + a') hs h);
+        ⟨ha, N6 a' b b' (subst (fun t => t + b = a' + b') ha hs)⟩)
+      (fun hs => False.elim (P1lt {a'} {a' + b'} {a} {a + b} (O1b a' b') (symm h) hs)))
+
+theorem B1a : (b : Bool) → b = true ∨ b = false := cases (Or.inr refl) (Or.inl refl)
+theorem B1b : (x : Bool) → (y : Bool) → (band x y = true ↔ x = true ∧ y = true) :=
+  cases (fun y => ⟨fun h => False.elim (false_ne_true h), fun h => And.l h⟩) (fun y => ⟨fun h => ⟨refl, h⟩, fun h => And.r h⟩)
+theorem B1c : (x : Bool) → (y : Bool) → (bor x y = true ↔ x = true ∨ y = true) :=
+  cases (fun y => ⟨fun h => Or.inr h, fun h => Or.elim h (fun e => False.elim (false_ne_true e)) (fun e => e)⟩) (fun y => ⟨fun h => Or.inl refl, fun h => refl⟩)
+theorem cnd_true {c : Bool} {x : Nat} {y : Nat} (h : c = true) : cnd c x y = x := subst (fun c => cnd c x y = x) (symm h) refl
+theorem cnd_false {c : Bool} {x : Nat} {y : Nat} (h : c = false) : cnd c x y = y := subst (fun c => cnd c x y = y) (symm h) refl
+theorem B1z : (j : Nat) → le 1 j → isZero j = false := cases (fun ⟨d, h⟩ => False.elim (succ_ne_zero 0 (And.l (N7 1 d h)))) (fun j _ _ => refl)
+
+-- S1、S2：动机对 b 全称
+theorem S1 : (a : Nat) → (b : Nat) → (leb a b = true ↔ le a b) :=
+  Nat.ind (fun a => (b : Nat) → (leb a b = true ↔ le a b))
+    (fun b => ⟨fun _ => ⟨b, N2 b⟩, fun _ => refl⟩)
+    (fun a ih => Nat.ind (fun b => leb (succ a) b = true ↔ le (succ a) b)
+      ⟨fun h => False.elim (false_ne_true h), fun ⟨d, h⟩ => False.elim (succ_ne_zero (a + d) (trans (symm (N3 a d)) h))⟩
+      (fun b _ => ⟨fun h => let ⟨d, hd⟩ := Iff.mp (ih b) h; ⟨d, trans (N3 a d) (congrArg succ hd)⟩,
+                   fun ⟨d, hd⟩ => Iff.mpr (ih b) ⟨d, succ_inj (trans (symm (N3 a d)) hd)⟩⟩))
+theorem S2 : (a : Nat) → (b : Nat) → (eqb a b = true ↔ a = b) :=
+  Nat.ind (fun a => (b : Nat) → (eqb a b = true ↔ a = b))
+    (Nat.ind (fun b => eqb 0 b = true ↔ 0 = b) ⟨fun _ => refl, fun _ => refl⟩
+      (fun b _ => ⟨fun h => False.elim (false_ne_true h), fun h => False.elim (succ_ne_zero b (symm h))⟩))
+    (fun a ih => Nat.ind (fun b => eqb (succ a) b = true ↔ succ a = b)
+      ⟨fun h => False.elim (false_ne_true h), fun h => False.elim (succ_ne_zero a h)⟩
+      (fun b _ => ⟨fun h => congrArg succ (Iff.mp (ih b) h), fun h => Iff.mpr (ih b) (succ_inj h)⟩))
+theorem S3 (P : Nat → Bool) : (n : Nat) → (anyUpTo P n = true ↔ ∃ l : Nat, le l n ∧ P l = true) :=
+  Nat.ind (fun n => anyUpTo P n = true ↔ ∃ l : Nat, le l n ∧ P l = true)
+    ⟨fun h => ⟨0, O1a 0, h⟩, fun ⟨l, hl, hp⟩ => subst (fun l => P l = true) (O5 hl) hp⟩
+    (fun n ih => ⟨fun h => Or.elim (Iff.mp (B1c _ _) h)
+        (fun h1 => let ⟨l, hl, hp⟩ := Iff.mp ih h1; ⟨l, O3 hl, hp⟩) (fun h2 => ⟨succ n, O1a (succ n), h2⟩),
+      fun ⟨l, hl, hp⟩ => Iff.mpr (B1c _ _) (Or.elim (O4 hl) (fun h => Or.inl (Iff.mpr ih ⟨l, h, hp⟩)) (fun e => Or.inr (subst (fun l => P l = true) e hp)))⟩)
+theorem S4 (P : Nat → Bool) : (n : Nat) → (allUpTo P n = true ↔ ∀ j : Nat, le j n → P j = true) :=
+  Nat.ind (fun n => allUpTo P n = true ↔ ∀ j : Nat, le j n → P j = true)
+    ⟨fun h j hj => subst (fun j => P j = true) (symm (O5 hj)) h, fun h => h 0 (O1a 0)⟩
+    (fun n ih => ⟨fun h j hj => Or.elim (O4 hj) (fun h' => Iff.mp ih (And.l (Iff.mp (B1b _ _) h)) j h')
+        (fun e => subst (fun j => P j = true) (symm e) (And.r (Iff.mp (B1b _ _) h))),
+      fun h => Iff.mpr (B1b _ _) ⟨Iff.mpr ih (fun j hj => h j (O3 hj)), h (succ n) (O1a (succ n))⟩⟩)
+theorem S5 {j : Nat} {l : Nat} (hj : le 1 j) : dvdb j l = true ↔ ∃ q : Nat, q * j = l :=
+  ⟨fun h => let ⟨q, _, hq⟩ := Iff.mp (S3 (fun q => eqb (q * j) l) l) h; ⟨q, Iff.mp (S2 (q * j) l) hq⟩,
+   fun ⟨q, hq⟩ => Iff.mpr (S3 (fun q => eqb (q * j) l) l) ⟨q, subst (fun t => le q t) hq (O10b j hj), Iff.mpr (S2 (q * j) l) hq⟩⟩
+theorem S6 : (n : Nat) → le 1 (fact n) :=
+  Nat.ind (fun n => le 1 (fact n)) (O1a 1) (fun n ih => O2 ih ⟨fact n * n, N4 (fact n) (fact n * n)⟩)
