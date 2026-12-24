@@ -211,7 +211,7 @@ If every $N_n$ is subadditive, then $G$ is subadditive. This note proves it for 
 
 - **$d=3$, $n=3$.** The condition $\nabla p^{(k)}_2\succeq0$ fails on $Q(C)$ for $3\times3$ matrices ([supplement](weight-ladder-three-slot-gradient.md)), so the lemma cannot settle this case. Whether $N_3$ is subadditive on three slots is open: at every exact failure point found, the Hessian of the active piece of $N_3$ is still positive semidefinite. A proof would have to use the Hessian term that the lemma discards.
 - **$d\ge4$, $n=3$, and $d\ge3$, $n\ge4$.** The lemma's hypothesis is false (W1, W2), so a different argument is needed here too. Whether $N_n$ is subadditive there is open. No counterexample was found [float].
-- **$d=2$, $n\ge4$.** This needs $\nabla p^{(k)}_{n-1}\succeq0$ for $2\times2$ matrices (E2), which is not proved.
+- **$d=2$, $n\ge4$.** This needs $\nabla p^{(k)}_{n-1}\succeq0$ for $2\times2$ matrices (E2), which is not proved. A [second supplement](weight-ladder-two-slot-gradient.md) proves it in the limit where one slot empties, with the sharp constant $1/(2-c^2)$ for the squared correlation of the gradient, records the stronger conjecture $(2-c^2)\beta^2\le\alpha\gamma$ that exact samples support, and shows why three natural induction hypotheses fail.
 
 ## 10. Replay
 
