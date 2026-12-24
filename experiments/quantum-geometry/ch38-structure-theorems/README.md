@@ -1,6 +1,6 @@
 # Structure theorems behind Chapter 38
 
-Chapter 38 of *Geometric Intuition for Quantum Computing* works out many finite examples: a subdivided octant, a chair that tiles itself, a flux grid on a Klein bottle, pairs of sedenions, small rewriting programs. For thirty-two of these examples this directory answers the general question. Does the pattern hold at every size, and what decides it? Each note states a theorem with all definitions, gives a complete written proof, names earlier work and lists what a finite computation has checked. The program with the same name recomputes the finite cases. The notes for Chapter 39 are [next to this directory](../ch39-structure-theorems/README.md).
+Chapter 38 of *Geometric Intuition for Quantum Computing* works out many finite examples: a subdivided octant, a chair that tiles itself, a flux grid on a Klein bottle, pairs of sedenions, small rewriting programs. For thirty-three of these examples this directory answers the general question. Does the pattern hold at every size, and what decides it? Each note states a theorem with all definitions, gives a complete written proof, names earlier work and lists what a finite computation has checked. The program with the same name recomputes the finite cases. The notes for Chapter 39 are [next to this directory](../ch39-structure-theorems/README.md).
 
 | Note | Section | Result in one sentence | Checks |
 | --- | --- | --- | ---: |
@@ -36,6 +36,7 @@ Chapter 38 of *Geometric Intuition for Quantum Computing* works out many finite 
 | [Truth-table symmetries and the throat bit](truth-table-pairing-symmetries.md) | §38.51 | Gates split into a box state and a throat bit, compatibly with a group of row permutations, exactly when every element of the group has a cycle of odd length. Keeping XOR or NAND as well needs an orbit of odd size or a fixed row. | 97 |
 | [Squaring on matrix-unit labels](squaring-on-matrix-unit-labels.md) | §38.33 | Squaring in $\mathbb F_{2^n}$ permutes the bits of a linear labelling exactly when its basis is normal. For 16 elements 32 labellings turn $z^4$ into the exchange of row and column, and squaring never respects the product of matrix units. | 105 |
 | [Words that survive a turn and a complement](rotate-and-complement-words.md) | §38.31 | Turning a word of $m$ slots of $b$ bits by one slot and complementing it leaves exactly $2^b$ words unchanged for even $m$ and none for odd $m$. All periods are counted, also for other steps and other added words. | 56 |
+| [How many comparisons identify a gate](comparisons-that-identify-a-gate.md) | §38.12.6 | Four comparisons of two readings can single out the gate among its rotated copies, but the error is then only bounded by the square root of the mismatch. Five are needed for a linear bound, and the number is given for every self-adjoint gate. | 56 |
 
 ## Kinds of evidence
 

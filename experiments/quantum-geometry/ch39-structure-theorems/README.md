@@ -1,6 +1,6 @@
 # Structure theorems behind Chapter 39
 
-Chapter 39 of *Geometric Intuition for Quantum Computing* starts from the comparison of points on the three-sphere and ends with small finite machines. Along the way it states numbers and laws for particular cases: ranks up to five, a grid of 64 faces, gates on a Klein bottle with quaternion labels. For eighteen of these cases this directory answers the general question. What happens in every other case, and what decides it? Each note states a theorem with all definitions, gives a complete written proof, names earlier work and lists what a finite computation has checked. The program with the same name recomputes the finite cases. The notes for Chapter 38 are [next to this directory](../ch38-structure-theorems/README.md).
+Chapter 39 of *Geometric Intuition for Quantum Computing* starts from the comparison of points on the three-sphere and ends with small finite machines. Along the way it states numbers and laws for particular cases: ranks up to five, a grid of 64 faces, gates on a Klein bottle with quaternion labels. For twenty of these cases this directory answers the general question. What happens in every other case, and what decides it? Each note states a theorem with all definitions, gives a complete written proof, names earlier work and lists what a finite computation has checked. The program with the same name recomputes the finite cases. The notes for Chapter 38 are [next to this directory](../ch38-structure-theorems/README.md).
 
 | Note | Section | Result in one sentence | Checks |
 | --- | --- | --- | ---: |
@@ -22,6 +22,8 @@ Chapter 39 of *Geometric Intuition for Quantum Computing* starts from the compar
 | [Round spheres inside comparison structures](round-sphere-patches-in-comparison-structures.md) | §39.4 | Points whose mutual readings are those of a small patch of a round sphere generate one of an explicit list of Clifford-algebra models. In feature rank at most 8 a patch of dimension at least 2 gives the unit quaternions, and 8 is sharp. | 53 |
 | [Digit matrices without a rational fixed point](digit-matrices-without-rational-fixed-points.md) | §39.1, §38.1, §24.3 | Modulo 2 the two nonsingular 0/1 matrices without a rational fixed point are the elements of order 3. For digits $0,\dots,p-1$ irreducibility modulo $p$ is sufficient, and it is necessary only for $p=2$. | 100 |
 | [Finite sets closed under complement and doubling](complement-doubling-closed-sets.md) | §39.6 | Exactly five finite sets of rational readings are closed under $s\mapsto1-s$ and $s\mapsto4s(1-s)$. The only one with three elements is $\lbrace 0,\frac12,1\rbrace $. | 52 |
+| [Bell scores when every angle has bounded height](height-capped-bell-angles.md) | §39.12 | The CHSH staircase of Pell quotients is the same for a cap on the half-angle tangent and for a cap on the denominators of cosine and sine. With three settings per side the staircase no longer follows the continued fraction of the ideal tangent. | 68 |
+| [Towers that obey the same scale law at every level](scale-law-towers.md) | §39.16 | The law holds at every level and time exactly when the distances to the window cells equal the rounded block distances of the next finer level. The towers that satisfy it have about 48.26 bits of entropy per level, against 56 for all compatible towers. | 56 |
 
 ## Kinds of evidence
 
