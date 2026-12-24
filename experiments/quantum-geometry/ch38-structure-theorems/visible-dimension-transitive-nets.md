@@ -18,6 +18,7 @@ Both sections suggest the same question. When can a single node see the whole ne
 $X$ is a finite nonempty set with $N=\lvert X\rvert=2^rm$, $m$ odd. The space $\mathbb R^X$ has the standard inner product and the basis $(\delta_x)_{x\in X}$. $K$ is a real symmetric matrix indexed by $X$. $E_\lambda$ is the orthogonal projector onto its $\lambda$-eigenspace and $\operatorname{mult}(\lambda)=\operatorname{tr}E_\lambda$. An eigenvalue is *simple* if its multiplicity is 1 and *double* if it is 2.
 
 The **visible dimension** from $x$ is
+
 $$
 v_x(K)=\dim\operatorname{span}\lbrace K^j\delta_x : j\ge 0\rbrace .
 $$
@@ -40,6 +41,7 @@ Let $M$ be an abelian group of odd order $m$, written additively, and $E=(\mathb
 (a) If $G$ is transitive, then $v(K)$ takes exactly the values $1,2,\dots,\ell(G,X)$ as $K$ runs through the $G$-invariant real symmetric matrices. Here $\ell(G,X)$ is the number of summands when $\mathbb R^X$ is decomposed into irreducible real representations of $G$.
 
 (b) Let $m_\chi$ be the multiplicity of the complex irreducible character $\chi$ in $\mathbb C^X$. Then
+
 $$
 \ell(G,X)=\sum_{\chi\text{ real type}}m_\chi+\sum_{\lbrace\chi,\bar\chi\rbrace,\ \chi\ne\bar\chi}m_\chi+\sum_{\chi\text{ quaternionic type}}\frac{m_\chi}{2},
 $$
@@ -48,6 +50,7 @@ and $m_\chi=\chi(1)$ if $G$ is regular.
 (c) For any $G$, transitive or not, $v_x(K)$ is at most the number of orbits of $G_x$ on $X$.
 
 **Theorem 3 (bound).** Let $G\le\operatorname{Aut}(K)$ be transitive, and let $a$ be the number of homomorphisms $G\to\lbrace1,-1\rbrace$ that are trivial on the point stabilisers. Then $a=2^k$ divides $N$, $K$ has at most $2^k$ simple eigenvalues, and
+
 $$
 v(K)\le\frac{N+2^k}{2}\le\frac{N+2^r}{2}=2^{r-1}(m+1).
 $$
@@ -142,11 +145,13 @@ For example, $(\mathbb Z/4)^3$ acting on itself has 8 real characters and 28 com
 **The bound.** Let $\lambda$ be a simple eigenvalue with real eigenvector $f$. Since $P_g$ commutes with $K$ and is orthogonal, $P_gf=\chi(g)f$ with $\chi(g)=\pm1$, and $\chi$ is a homomorphism. The function $\lvert f\rvert$ is $G$-invariant, hence constant, and it is not zero, so $f$ vanishes nowhere. For $g\in G_x$ we get $f(x)=f(g^{-1}x)=\chi(g)f(x)$, so $\chi(g)=1$. Hence $\chi\in A$. Moreover $f(gx_0)=(P_{g^{-1}}f)(x_0)=\chi(g)f(x_0)$, so $\chi$ determines the line $\mathbb Rf$. Different simple eigenvalues have different eigenlines and so give different elements of $A$. The number $s$ of simple eigenvalues is therefore at most $2^k$.
 
 The other $v(K)-s$ distinct eigenvalues have multiplicity at least 2. So
+
 $$
 N\ge s+2(v(K)-s),\qquad v(K)\le\frac{N+s}{2}\le\frac{N+2^k}{2}\le\frac{N+2^r}{2}. \tag{1}
 $$
 
 **The bound is attained.** The matrix $K$ of the theorem is symmetric because $w(-z)=w(z)$. The characters $(t,a)\mapsto(-1)^{\xi(t)}e^{2\pi ija/m}$ diagonalise it, with eigenvalues
+
 $$
 \lambda(\xi,j)=c_j+3S(\xi),\qquad S(\xi)=\sum_{i=1}^r(-1)^{\xi(e_i)}2^{i-1},
 $$
@@ -171,6 +176,7 @@ By (1) and this example the number $\ell$ of Theorem 2 for the translation group
 Let $N_b$ be the subgroup of $M$ fixing $X_b$ pointwise. $M$ is abelian and transitive on $X_b$, so $N_b$ is the stabiliser in $M$ of each point of $X_b$, and $M/N_b$ is regular on $X_b$ and has order $m$. Since $M$ acts faithfully on $X$, the intersection of all $N_b$ is trivial, and $M$ embeds into the product of the groups $M/N_b$. So $\lvert M\rvert$ is odd, and $M$ is trivial if $m=1$. Let $m\ge3$. The image of $M$ in the rotations of $W$ is nontrivial, because $W$ has no fixed vectors, and has odd order. So it contains a rotation by an angle that is not a multiple of $\pi$. Such a rotation preserves no line, and $W$ is an irreducible $M$-module. The restriction $W\to\mathbb R^{X_b}$ commutes with $M$. It is not zero. Otherwise all functions in $W$ vanish on $X_b$, and since $W$ is $\Gamma$-invariant and $\Gamma$ permutes the blocks transitively, they vanish everywhere. Its kernel is a proper submodule of the irreducible $W$, so the restriction is injective. For $n\in N_b$ and $f\in W$ the function $P_nf-f\in W$ vanishes on $X_b$, so it is 0. Thus $N_b$ acts trivially on every $W$ and on every $f_\chi$, and $N_b=1$.
 
 *Step 5, every $g\in\Gamma$ centralises or inverts $M$.* Let $m\ge3$. Orient each $W$. Then $u\in M$ acts on $W$ as the rotation with some character value $\psi_W(u)\in U(1)$, and $W\otimes\mathbb C=\psi_W\oplus\bar\psi_W$. Conjugating a rotation by an element of $O(W)$ of determinant $\pm1$ raises it to the power $\pm1$, so
+
 $$
 \psi_W(gug^{-1})=\psi_W(u)^{\det\rho_W(g)}.
 $$
@@ -235,6 +241,7 @@ Put $W=\sum_{t\ne0}\lvert w(t)\rvert$ and $x_\xi=\hat w(\xi)-w(0)=\sum_{t\ne0}w(
 *Claim.* Let $V$ be an $\mathbb F_2$-space of dimension $r$, let $q\ge1$ be an integer, and let $u:V\setminus\lbrace0\rbrace\to\mathbb Z_{\ge0}$. Suppose that $n(\xi)=\sum_{\xi(t)=1}u(t)$ is a bijection from the dual space onto $\lbrace0,q,2q,\dots,(2^r-1)q\rbrace$. Then the support of $u$ is a basis of $V$ on which $u$ takes the values $q,2q,4q,\dots,2^{r-1}q$.
 
 *Proof of the claim by induction on $r$.* For $r=0$ both sides are empty. Let $r\ge1$, choose $\xi$ with $n(\xi)=q$, and let $T$ be the set of $t$ with $u(t)\gt0$ and $\xi(t)=1$. Then $T\ne\varnothing$ and $\sum_Tu=q$. For $\eta$ in the dual let $c(\eta)$ be the sum of $u(t)$ over $t\in T$ with $\eta(t)=1$. The functionals $\eta$ and $\eta+\xi$ differ exactly at the points with $\xi(t)=1$, so
+
 $$
 n(\eta+\xi)=n(\eta)-c(\eta)+(q-c(\eta))=n(\eta)+q-2c(\eta).
 $$
@@ -243,6 +250,7 @@ The numbers $n(\eta+\xi)$ and $n(\eta)$ are different multiples of $q$. So $\lve
 The pairs $\lbrace\eta,\eta+\xi\rbrace$ thus split $\lbrace0,q,\dots,(2^r-1)q\rbrace$ into pairs of consecutive multiples of $q$. The partner of 0 must be $q$, then the partner of $2q$ must be $3q$, and so on. The smaller members are $0,2q,4q,\dots,(2^r-2)q$. Let $V'=\ker\xi$, of dimension $r-1$, and let $u'$ be the restriction of $u$ to $V'\setminus\lbrace0\rbrace$. The support of $u$ is the support of $u'$ together with $t_1$. Each functional on $V'$ has two extensions to $V$, which differ by $\xi$, and exactly one of them, $\eta$, satisfies $\eta(t_1)=0$. For it $n'(\eta|_{V'})=n(\eta)$, and this is the smaller member of its pair. So $n'$ is a bijection onto $\lbrace0,2q,\dots,(2^{r-1}-1)2q\rbrace$. By induction the support of $u'$ is a basis of $V'$ with values $2q,4q,\dots,2^{r-1}q$. Since $t_1\notin V'$, adding $t_1$ with value $q$ proves the claim. ∎
 
 **(c)** Write $n=2^r$. By Parseval $\sum_\xi x_\xi^2=n\sum_{t\ne0}w(t)^2$. Also $\sum_\xi x_\xi=0$, so $\sum_\xi x_\xi^2$ is $1/n$ times the sum of $(x_\xi-x_\eta)^2$ over unordered pairs. The $x_\xi$ are different integers of the same parity. In increasing order the $i$-th and $j$-th of them differ by at least $2\lvert i-j\rvert$. Since $\sum_{1\le i\lt j\le n}(j-i)^2=n^2(n^2-1)/12$,
+
 $$
 \sum_\xi x_\xi^2\ge\frac{n(n^2-1)}{3}, \tag{2}
 $$
@@ -255,6 +263,7 @@ which gives the inequality. For the weights in (b) the sum of squares is $1+4+\d
 (2) implies (1), because a Cayley graph is vertex-transitive.
 
 **(1) implies (3).** Let $\Gamma$ be the automorphism group of the graph, $K$ its adjacency matrix, and use the notation of Lemma 11 for $\Gamma$. The $2^r$ simple eigenvalues give $\lvert A\rvert=2^r$, so $\hat A\cong\mathbb F_2^r$ and the fibres of $\pi:X\to\hat A$ have $m$ elements. Write $\hat A$ additively. For $b\in\hat A$ the number
+
 $$
 d(b)=\bigl\lvert\lbrace y: y\text{ adjacent to }x\text{ and }\pi(y)=\pi(x)+b\rbrace\bigr\rvert
 $$
@@ -263,14 +272,17 @@ does not depend on $x$, because $\pi(gx)=\theta(g)+\pi(x)$ and $\Gamma$ is trans
 **(3) implies (2).** If $m=1$, take the Cayley graph of $\mathbb F_2^r$ with connection set $\lbrace t:d(t)=1\rbrace$. Its $2^r$ eigenvalues $D(\xi)$ are different. In particular the degree $D(0)$ is a simple eigenvalue, so the graph is connected. Let $m\ge3$.
 
 For $t\ne0$ choose a set $S_t=-S_t\subset\mathbb Z/m$ with $d(t)$ elements. This is possible. The nonzero residues form $(m-1)/2$ pairs $\lbrace a,-a\rbrace$, and 0 is put into $S_t$ exactly when $d(t)$ is odd. Let $u(a)$ be the number of $t\ne0$ with $a\in S_t$, so $u(-a)=u(a)$. Define
+
 $$
 S_0=\lbrace a\ne0:\ u(a)+[a=1\text{ or }a=-1]\text{ is odd}\rbrace .
 $$
 Then $S_0=-S_0$ and $0\notin S_0$. The Cayley graph with connection set $\bigcup_t\lbrace t\rbrace\times S_t$ is simple and undirected. Let $\zeta$ be a primitive $m$-th root of unity and $R=\mathbb Z[\zeta]$. The eigenvalues are
+
 $$
 L(\xi,j)=\sum_t(-1)^{\xi(t)}\sum_{a\in S_t}\zeta^{ja}.
 $$
 Modulo $2R$ the signs disappear, and by the choice of $S_0$
+
 $$
 L(\xi,j)\equiv\sum_a\bigl(u(a)+[a\in S_0]\bigr)\zeta^{ja}\equiv u(0)+\zeta^j+\zeta^{-j}\pmod{2R}.
 $$
@@ -279,6 +291,7 @@ In particular $L(\xi',0)\equiv u(0)$. Suppose $L(\xi,j)=L(\xi',0)$ with $j\ne0$.
 So the $2^r$ integers $L(\xi,0)=\lvert S_0\rvert+D(\xi)$ differ from every $L(\xi',j)$ with $j\ne0$, and by (3) they differ from each other. They are simple eigenvalues, and by Theorem 3 there are no others. The degree $L(0,0)$ is one of them. In a regular graph the multiplicity of the degree is the number of components, so the graph is connected.
 
 **The inequality.** Let $n=2^r\ge2$, $h(t)=d(t)-m/2$ for $t\ne0$, $h(0)=0$, and $H(\xi)=\sum_th(t)(-1)^{\xi(t)}$. For $\xi\ne0$ we have $\sum_{t\ne0}(-1)^{\xi(t)}=-1$, so $H(\xi)=D(\xi)+m/2$. The $n-1$ numbers $H(\xi)$ with $\xi\ne0$ are therefore different, and their differences are even integers. The argument for (2), applied to $n-1$ numbers and their mean, shows that the sum of their squares is at least $(n-1)((n-1)^2-1)/3=n(n-1)(n-2)/3$. By Parseval
+
 $$
 \frac{n(n-1)(n-2)}{3}\le\sum_\xi H(\xi)^2=n\sum_{t\ne0}\Bigl(d(t)-\frac m2\Bigr)^2\le\frac{n(n-1)m^2}{4}. \tag{3}
 $$
@@ -295,6 +308,7 @@ The set $\lbrace0,\dots,m\rbrace$ grows with $m$, so condition (3) of Theorem 8 
 (c) A function supported on a basis with positive integer values $a_1,\dots,a_r$ has an injective transform if and only if the $2^r$ subset sums of $a_1,\dots,a_r$ are different. Let $A_4=\lbrace3,5,6,7\rbrace$, with subset sums $0,3,5,6,7,8,9,10,11,12,13,14,15,16,18,21$, and $A_{r+1}=\lbrace1\rbrace\cup2A_r$. The parity of a subset sum of $A_{r+1}$ tells whether 1 was used, so by induction the subset sums of every $A_r$ are different. The largest element of $A_r$ is $7\cdot2^{r-4}$. For $r=4$ take $m=7\lt8$. For $r\ge5$ take $m=7\cdot2^{r-4}+1$, which is odd and less than $2^{r-1}$.
 
 (d) Take $d=3,5,6,7$ on the basis $e_1,\dots,e_4$ and the sets
+
 $$
 S_{e_1}=\lbrace0,\pm1\rbrace,\quad S_{e_2}=\lbrace0,\pm1,\pm2\rbrace,\quad S_{e_3}=\lbrace\pm1,\pm2,\pm3\rbrace,\quad S_{e_4}=\mathbb Z/7,
 $$
@@ -307,6 +321,7 @@ with all other $S_t$ empty, including $S_0$. The graph is simple and its degree 
 (b) Let $B$ be the weight matrix and $D$ the diagonal matrix of its row sums, so $W=D^{-1}B$. The matrix $Q=D^{-1/2}BD^{-1/2}$ is symmetric, and $W^j\delta_x$ is a multiple of $D^{-1/2}Q^j\delta_x$ with the same factor for all $j$. So the visible dimensions of $W$ are those of $Q$, and they can be read from eigenvectors of $W$ by Theorem 1. The transposed matrix $W^{\mathsf T}$ gives the same dimensions, because $(W^{\mathsf T})^j\delta_x$ is a multiple of $D^{1/2}Q^j\delta_x$. Replacing $W$ by $(1-\varepsilon)I+\varepsilon W$ with $\varepsilon\ne0$ does not change the spans.
 
 The row sums are $12c$ at the centre and $5+c$ at the outer jewels. The adjacency matrix of the icosahedron has the eigenvalues $5,\sqrt5,-1,-\sqrt5$ with multiplicities $1,3,5,3$. Functions that vanish at the centre and have sum zero on the 12 vertices give the eigenvalues
+
 $$
 \frac{\sqrt5}{5+c},\qquad\frac{-1}{5+c},\qquad\frac{-\sqrt5}{5+c}
 $$
