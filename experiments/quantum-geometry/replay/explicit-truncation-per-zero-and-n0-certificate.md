@@ -8,6 +8,8 @@ Appendix M of *Geometric Intuition of Quantum Computing* uses the smooth explici
 
 On the RH track the mass bound can be replaced by one proved from the frozen explicit formula; this lowers $N_0$ to $1547$ for $c=8$ without (H) and, with a per-zero certificate on $[2,1546]$, closes the range $1000<N<N_0$ on that track. See [the companion note](guinand-weil-mass-bound-under-rh.md); the program has the modes `--gw` and `--gap` for it, and for these the assumption (Z) is used with $K'=5200$.
 
+On the unconditional track the same replacement is possible without the Riemann hypothesis; this lowers $N_0$ to $5303$ for $c=16$ and, with a per-interval certificate on $[2,5302]$ under assumption (Z) with $K'=20400$, closes the range $1000<N<N_0$ on that track as well. See [the second companion note](guinand-weil-mass-bound-unconditional.md), which comes with its own programs.
+
 The companion program is `explicit-truncation-per-zero-and-n0-certificate.py` in this directory.
 
 ## Evidence and assumptions
