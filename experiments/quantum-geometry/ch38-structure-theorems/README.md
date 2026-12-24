@@ -1,6 +1,6 @@
 # Structure theorems behind Chapter 38
 
-Chapter 38 of *Geometric Intuition for Quantum Computing* works out many finite examples: a subdivided octant, a chair that tiles itself, a flux grid on a Klein bottle, pairs of sedenions, small rewriting programs. For thirty-three of these examples this directory answers the general question. Does the pattern hold at every size, and what decides it? Each note states a theorem with all definitions, gives a complete written proof, names earlier work and lists what a finite computation has checked. The program with the same name recomputes the finite cases. The notes for Chapter 39 are [next to this directory](../ch39-structure-theorems/README.md).
+Chapter 38 of *Geometric Intuition for Quantum Computing* works out many finite examples: a subdivided octant, a chair that tiles itself, a flux grid on a Klein bottle, pairs of sedenions, small rewriting programs. For thirty-four of these examples this directory answers the general question. Does the pattern hold at every size, and what decides it? Each note states a theorem with all definitions, gives a complete written proof, names earlier work and lists what a finite computation has checked. The program with the same name recomputes the finite cases. The notes for Chapter 39 are [next to this directory](../ch39-structure-theorems/README.md).
 
 | Note | Section | Result in one sentence | Checks |
 | --- | --- | --- | ---: |
@@ -37,6 +37,7 @@ Chapter 38 of *Geometric Intuition for Quantum Computing* works out many finite 
 | [Squaring on matrix-unit labels](squaring-on-matrix-unit-labels.md) | §38.33 | Squaring in $\mathbb F_{2^n}$ permutes the bits of a linear labelling exactly when its basis is normal. For 16 elements 32 labellings turn $z^4$ into the exchange of row and column, and squaring never respects the product of matrix units. | 105 |
 | [Words that survive a turn and a complement](rotate-and-complement-words.md) | §38.31 | Turning a word of $m$ slots of $b$ bits by one slot and complementing it leaves exactly $2^b$ words unchanged for even $m$ and none for odd $m$. All periods are counted, also for other steps and other added words. | 56 |
 | [How many comparisons identify a gate](comparisons-that-identify-a-gate.md) | §38.12.6 | Four comparisons of two readings can single out the gate among its rotated copies, but the error is then only bounded by the square root of the mismatch. Five are needed for a linear bound, and the number is given for every self-adjoint gate. | 56 |
+| [The least 3-CNF with an antipodal moat](least-3cnf-with-antipodal-moat.md) | §38.29 | A 3-CNF on $n\ge4$ variables with a unique solution, whose antipode satisfies at least $d$ more clauses than each of its neighbours, exists exactly when $d\le n(n-3)/2$, and its least size is $n+4+dn$. For the 32-clause formula of §38.29.1 a 16-clause sub-formula suffices. | 191 |
 
 ## Kinds of evidence
 
