@@ -1,6 +1,6 @@
 # Structure theorems behind Chapter 39
 
-Chapter 39 of *Geometric Intuition for Quantum Computing* starts from the comparison of points on the three-sphere and ends with small finite machines. Along the way it states numbers and laws for particular cases: ranks up to five, a grid of 64 faces, gates on a Klein bottle with quaternion labels. For ten of these cases this directory answers the general question. What happens in every other case, and what decides it? Each note states a theorem with all definitions, gives a complete written proof, names earlier work and lists what a finite computation has checked. The program with the same name recomputes the finite cases. The notes for Chapter 38 are [next to this directory](../ch38-structure-theorems/README.md).
+Chapter 39 of *Geometric Intuition for Quantum Computing* starts from the comparison of points on the three-sphere and ends with small finite machines. Along the way it states numbers and laws for particular cases: ranks up to five, a grid of 64 faces, gates on a Klein bottle with quaternion labels. For eleven of these cases this directory answers the general question. What happens in every other case, and what decides it? Each note states a theorem with all definitions, gives a complete written proof, names earlier work and lists what a finite computation has checked. The program with the same name recomputes the finite cases. The notes for Chapter 38 are [next to this directory](../ch38-structure-theorems/README.md).
 
 | Note | Section | Result in one sentence | Checks |
 | --- | --- | --- | ---: |
@@ -14,6 +14,7 @@ Chapter 39 of *Geometric Intuition for Quantum Computing* starts from the compar
 | [How far a cell must see](coarse-update-voxel-radius.md) | §39.16, §38.49 | In a cube of $2^d$ blocks of odd side $n$, a cell rule can reproduce the update of whole blocks exactly when each cell sees up to distance $(d+2)(n-1)/2+1$. For even $n$ a small correction appears, given for $d\le9$ and $d=12$. | 49 |
 | [Towers of nested tiles](nested-tile-towers.md) | §39.16 | A tower without end is a free sequence of tile bodies plus one remembered corner per layer. For the 64-bit tiles of the book, 63 bits are fixed by two bodies and the last bit says whether the tile two layers down is full. | 79 |
 | [Groups of a reversible Feistel cell](feistel-cell-groups.md) | §39.20, §38.53 | With freely chosen gate words the cell reaches exactly the affine permutations if the number of axes is odd and NAND is not used, and exactly the even permutations if NAND is allowed. | 101 |
+| [Two learning gates and the groups they generate](learning-gates-and-shift-coupled-groups.md) | §39.18, §39.20, §38.53, §38.55 | Exactly two reversible gates correct a stored bit with one bath bit, one of order 3 and one of order 2. With a wave that couples neighbouring axes the order-3 gate generates a group that is given for every odd number of axes. | 105 |
 
 ## Kinds of evidence
 
