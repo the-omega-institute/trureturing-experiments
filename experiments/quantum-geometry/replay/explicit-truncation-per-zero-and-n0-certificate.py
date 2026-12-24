@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Per-zero truncation certificates and an explicit N_0 for the wide kernel of the smooth explicit formula.
 
-Companion program of explicit-truncation-per-zero-and-n0-certificate.md.  It uses python-flint 0.9.0 (Arb
-ball arithmetic) and the Python standard library, and imports no other file.
+Companion program of explicit-truncation-per-zero-and-n0-certificate.md and of guinand-weil-mass-bound-under-rh.md
+(Lemma C2).  It uses python-flint 0.9.0 (Arb ball arithmetic) and the Python standard library, and imports no
+other file.
 
 Setting (appendix M of the book, wide kernel)
 ---------------------------------------------
@@ -58,7 +59,8 @@ branch n < 46 lam with sigma = (n-1)/(2(2 sqrt(lam)+1)), theta = 0.1; L = 2 sigm
 g_N = sqrt(2 pi N (lam + log lam + c)) (RH) or sqrt(4 pi N (lam + (log lam)/2 + c)) (unconditional).
 The exponent g^2/(4 pi N) is written as (lam + log lam + c)/2 (RH) or lam + (log lam)/2 + c (unconditional):
 this identity removes the interval dependency between g^2 and N.  Phi needs an upper bound of the remaining
-mass R(T) for T >= T_N, and the program evaluates the table with two of them:
+mass R(T) for T >= T_N; it enters Phi only through the function R_upper_* that Phi calls, and the program
+evaluates the table with three of them:
   * frozen count.  The theorem D5/S3/Weil/ZeroData/ExplicitLargeHeightZeroCount.
     zetaZeroConfig_large_count_explicit of trureturing (commit ed7705139e2027b78d8804afbffca46c0d5c41bc)
     states that for every real t with |t| >= 4 the nontrivial zeros with t < Im rho <= t + 1, counted with
@@ -68,10 +70,18 @@ mass R(T) for T >= T_N, and the program evaluates the table with two of them:
   * assuming (H), which is not proved here: |Nz(t) - F(t)| <= 0.224 log t + 0.556 log log t + 5.020 for
     t >= 900, where Nz(t) counts the zeros with 0 < Im rho <= t with multiplicity and
     F(t) = (t/2pi) log(t/(2 pi e)) + 7/8.  Lemma C1 of the note turns (H) into R_upper (no RH needed) and,
-    on the RH track, into the lower bound R_lower.  Every output line that uses (H) says so.
-For each of the two bounds, lam_0 is the smallest point of the grid lam = m/500 such that every ball [m/500, (m+1)/500] up to 60 gives
-Phi < h0 with every precondition; lam >= 60 is covered by monotone majorants evaluated at lam = 60.
-N_0 = ceil(e^{lam_0}).
+    on the RH track, into the lower bound R_lower.  Every output line that uses (H) says so;
+  * Lemma C2 (RH track; proved in guinand-weil-mass-bound-under-rh.md from the frozen explicit formula
+    D5/S3/Weil/Separator/UnconditionalExplicitFormula.explicitFormula_unconditional, the frozen zero data
+    D5/S3/Weil/ZeroData/UnconditionalCanonicalZeroData.nonempty_zeroData and the frozen D5/S3/Zeros/GRH.
+    riemannHypothesis, trureturing commit 5a7ca257b9e2907b107478209e5a5c1c0c282ca5): for delta in GW_DELTAS
+    and T - delta >= 500,
+        R(T) <= (1 + eps_delta)(1 + 2e-6) (log((T - delta)/2pi) + 1)/(pi (T - delta))           (R_upper_GW),
+    eps_delta = Mbar/m_delta - 1, where m_delta <= int_{-delta}^{delta} beta^2 and Mbar >= int beta^2 are computed
+    here by acb.integral, beta(z) = prod_{j >= 1} sinc(69 z/(200 2^j)); the default delta minimizes the bound.
+For each of the three bounds, lam_0 is the smallest point of the grid lam = m/500 such that every ball
+[m/500, (m+1)/500] up to 60 gives Phi < h0 with every precondition; lam >= 60 is covered by monotone majorants
+evaluated at lam = 60.  N_0 = ceil(e^{lam_0}).
 
 Suprema, infima and non-finite enclosures
 -----------------------------------------
@@ -103,7 +113,14 @@ failed check prints "FAIL [step] ..." and "RESULT: failed" and exits with code 1
     with the true-error lower bound at K0 - 1 for the exact partial sum and, at K0, the consistency of the
     pass with that lower bound (E_low(K0) > h0 would expose a wrong pass criterion);
   * explicit N_0 with the frozen count (EXPECT_N0_FROZEN) and assuming (H) (EXPECT_N0), the lam >= 60
-    majorant of every row, and the majorants at the smallest c quoted in the note.
+    majorant of every row, and the majorants at the smallest c quoted in the note;
+  * Lemma C2 (the items of --gw below) and explicit N_0 with Lemma C2 (EXPECT_N0_GW).
+The --gw mode uses the first 620 zeros: consistency checks of the digamma majorant (sample points), the constants
+Mbar, m_delta, eps_delta, Q_delta and the bound eta = 2e-6 of the lower-order terms of Lemma C2, the frozen explicit
+formula for one test function with the computed zeros (normalizations), the Jensen step at a window edge by an
+independent quadrature, R(gamma_K) < R_upper_GW(gamma_{K+1}) at the computed zeros, and the N_0 table with Lemma C2.
+The --gap mode uses the first GAP_KP = 5200 zeros: the threshold EXPECT_GAP of [2, GAP_N] = [2, 1546] on the RH
+track ('abs'), with minimality at K0 - 1 and the book certificate at K' for every node.
 The --n1000 mode uses the first 3200 zeros: the direct minimum of gamma_K R(gamma_K) over 600 < K <= 3200,
 the nodes and the N that these zeros cover, the lower bound at the node 1000 and the thresholds on [2,1000].
 It runs none of the soundness checks.
@@ -112,9 +129,12 @@ Usage
 -----
   python3 explicit-truncation-per-zero-and-n0-certificate.py              # default run
   python3 explicit-truncation-per-zero-and-n0-certificate.py --n1000      # [2,1000], K' = 3200, about 6 minutes
-  python3 explicit-truncation-per-zero-and-n0-certificate.py --n0         # the two N_0 tables only
+  python3 explicit-truncation-per-zero-and-n0-certificate.py --n0         # the three N_0 tables only
+  python3 explicit-truncation-per-zero-and-n0-certificate.py --gw         # Lemma C2 and its N_0 table, about 1 minute
+  python3 explicit-truncation-per-zero-and-n0-certificate.py --gap        # [2,1546], K' = 5200, about 6 minutes of CPU
   python3 explicit-truncation-per-zero-and-n0-certificate.py --quick --mutate NAME [--keep-going]
                                                                           # control runs, see MUTATIONS
+  python3 explicit-truncation-per-zero-and-n0-certificate.py --gw --mutate gw_NAME     # control runs of Lemma C2
 Every mode accepts --verbose.
 """
 import math
@@ -146,15 +166,21 @@ EXPECT_PERNODE10 = [1, 1, 1, 1, 2, 3, 4, 5, 5]          # nodes 2..10, 'abs', K'
 EXPECT_A_N0 = {0.5: 467, 1.0: 88, 1.5: 32, 2.0: 15}          # n_0(eps) of Theorem A' with ||psi||_1 <= 1
 EXPECT_CLASSC_100 = 91                                       # class-C lower bound at node 100 (eps = 0.95)
 EXPECT_N1000 = {('abs', 'RH', 3200): 2693, ('abs', 'U', 3200): 2693}
+GAP_N, GAP_KP = 1546, 5200                     # --gap: [2, GAP_N] on the RH track with K' = GAP_KP zeros
+EXPECT_GAP = 4484                               # threshold of [2, GAP_N], RH track, 'abs', K' = GAP_KP
 EXPECT_N0 = {('RH', 3): 5849, ('RH', 4): 2451, ('RH', 5): 1917, ('RH', 6): 1710, ('RH', 8): 1547,
              ('U', 1.5): 16286, ('U', 2): 8674, ('U', 3): 6223, ('U', 4): 5654, ('U', 6): 5389}
 EXPECT_N0_FROZEN = {('RH', 16): 94278, ('RH', 17): 39498, ('RH', 18): 30947, ('RH', 20): 26161, ('RH', 24): 24392,
                     ('U', 8): 204483941, ('U', 9): 53650428, ('U', 10): 38339836, ('U', 12): 33065467,
                     ('U', 16): 32345971}
+EXPECT_N0_GW = {('RH', 2.38): 113551, ('RH', 3): 5873, ('RH', 4): 2456, ('RH', 6): 1710, ('RH', 8): 1547,
+                ('RH', 16): 1449, ('RH', 24): 1437}
 TABLE_FROZEN = (('RH', (16, 17, 18, 20, 24)), ('U', (8, 9, 10, 12, 16)))
 TABLE_H = (('RH', (3, 4, 5, 6, 8)), ('U', (1.5, 2, 3, 4, 6)))
+TABLE_GW = (('RH', (2.38, 3, 4, 6, 8, 16, 24)),)
 CMIN_FROZEN = (('RH', 15.76), ('U', 7.54))      # smallest c quoted in the note for the lam >= 60 majorant
 CMIN_H = (('RH', 2.38), ('U', 0.85))
+CMIN_GW = (('RH', 2.38),)
 EXPECT_CLASSC_1000 = 2247                       # class-C lower bound at node 1000 (--n1000)
 EXPECT_RANGE_600 = {0.5: 355, 1.0: 438, 1.5: 572, 2.0: 822}      # n_max(eps) covered by the first 600 zeros
 EXPECT_RANGE_3200 = {0.5: 1412, 1.0: 1742, 1.5: 2272, 2.0: 3268}
@@ -170,6 +196,9 @@ MUTATIONS = {
     'theta_scale': 'b_j uses e^{-1.1 gamma theta} instead of e^{-gamma theta}',
     'drop_eps': 'b_j omits eps_E/(1/4 + gamma^2)',
     'index_slip': 'Z_j is integrated at gamma_{j+1} instead of gamma_j',
+    'gw_wide_support': 'Lemma C2 uses a = 1.02 * 69/200, so that supp g = [-2a, 2a] meets log 2',
+    'gw_mass_norm': 'Lemma C2 normalizes by the total mass Mbar instead of the central mass m_delta',
+    'gw_two_sides': 'Lemma C2 drops the factor 2 of the two signs of r in the archimedean integral',
 }
 MUT = set()
 KEEP_GOING = False
@@ -229,14 +258,18 @@ def up_max(a, b, step, msg):
     return au if au >= bu else bu
 
 
-def fmt_up(x):
-    """Decimal string with two significant digits that is >= every point of the ball x (x > 0)."""
+def fmt_up(x, digits=2):
+    """Decimal string with the given number of significant digits (default two) that is >= every point of the
+    ball x (x > 0)."""
     u = arb(finite(x, 'print', 'fmt_up').upper())
     e = math.floor(math.log10(float(u)))
-    m = int((u * arb(10) ** (1 - e)).upper().ceil().unique_fmpz())      # m 10^(e-1) >= u
-    while m > 99:
+    m = int((u * arb(10) ** (digits - 1 - e)).upper().ceil().unique_fmpz())      # m 10^(e+1-digits) >= u
+    while m >= 10 ** digits:
         m, e = -(-m // 10), e + 1
-    return f"{m // 10}.{m % 10}e{e}" if m >= 10 else f"{m}e{e - 1}"
+    if m < 10 ** (digits - 1):                       # float(u) rounded up across a power of 10
+        return f"{m}e{e + 1 - digits}"
+    s = str(m)
+    return f"{s[0]}.{s[1:]}e{e}"
 
 
 def fmt_down(x, places=3):
@@ -1144,6 +1177,284 @@ def K_upper(T):
     return T / (2 * PI) * (T / (2 * PI * arb(1).exp())).log() + arb(7) / 8 + qcount(T) + 1
 
 
+# ---------------------------------------------------------------------------------------------- Guinand-Weil mass bound
+# Lemma C2 of the note guinand-weil-mass-bound-under-rh.md (RH track).  Test functions of the frozen explicit
+# formula D5/S3/Weil/Separator/UnconditionalExplicitFormula.explicitFormula_unconditional:
+#   g_k(x) = W_k(x) (b * b)(x) / m,  W_k(x) = int w_k(r) cos(r x) dr,  w_k(r) = 1/(1/4 + r^2) on
+#   t_k - delta <= |r| <= t_{k+1} + delta (0 elsewhere),  t_k = T GW_MW^k,
+# where b is the infinite convolution of the normalized boxes on [-a/2^j, a/2^j] (C^infinity, even,
+# supported in [-a, a]); its Fourier transform is beta(z) = prod_{j >= 1} sinc(a z / 2^j), and
+# hat g_k = (w_k * K) / m with K = beta^2.  supp g_k is in [-2a, 2a] with 2a < log 2, so the prime term vanishes.
+GW_A = arb(69) / 200                      # a
+GW_MW = 1024                              # t_{k+1} / t_k
+GW_DELTAS = (20, 25, 30, 35, 40, 50, 60, 80, 100, 150)
+GW_TAIL_DELTA = 150                       # delta used by the lam >= 60 majorant
+GW_SMIN = 500                             # the bound is stated for s0 = T - delta >= 500
+GW_QUAD_TOP = 400                         # K is integrated by acb.integral on [0, 400]; crude bound beyond
+GW_ETA = arb(2) / 10 ** 6                 # the three lower-order terms of Lemma C2, relative to its main term
+GW = {}                                   # constants filled by gw_setup()
+
+
+def gw_beta(z):
+    """Enclosure of beta(z) = prod_{j>=1} sinc(a z / 2^j) for a complex ball z: the first J factors exactly, the
+    rest through |sinc(w) - 1| <= 0.18 |w|^2 (|w| <= 1), i.e. |prod_{j>J} - 1| <= exp(0.06 |a z|^2 / 4^J) - 1."""
+    w = GW_A * acb(z)
+    r = abs(w).upper()
+    J = 40
+    while not (arb(2) ** (J + 1) > r and arb('0.06') * r * r / arb(4) ** J < arb(2) ** (-flint.ctx.prec - 10)):
+        J += 1
+    p = acb(1)
+    for j in range(1, J + 1):
+        p *= (w / 2 ** j).sinc()
+    e = arb(((arb('0.06') * r * r / arb(4) ** J).exp() - 1).upper())
+    return p * acb(arb(1, e), arb(0, e))
+
+
+def gw_K_int(lo, hi):
+    """Enclosure of int_lo^hi beta(u)^2 du (an entire integrand)."""
+    v = acb.integral(lambda x, _: gw_beta(x) ** 2, lo, hi)
+    check(v.imag.contains(0), 'GW', 'the integral of beta^2 is not real')
+    return finite(v.real, 'GW', f'int beta^2 on [{lo}, {hi}]')
+
+
+def gw_P(u):
+    """Upper bound of |beta(u)| on [u, inf) for real u > 0: prod over 2^j < a u of 2^j/(a u).  Every factor bounds
+    |sinc(a u/2^j)| (by 1/|x|), so any set of factors gives a valid bound; the bound decreases in u."""
+    u = arb(u)
+    p, j = arb(1), 1
+    while arb(2) ** j < GW_A * u:
+        p *= arb(2) ** j / (GW_A * u)
+        j += 1
+    return p
+
+
+def gw_crude(X, k=0):
+    """Upper bound of int_X^inf u^k P(u)^2 du (k = 0, 1; X > 2/a): on [2^m/a, 2^(m+1)/a) use
+    P(u) <= 2^(m(m+1)/2) (a u)^-m, and the exponent of the last piece beyond it."""
+    X = arb(X)
+    m = 1
+    while not (arb(2) ** (m + 1) / GW_A > X):
+        m += 1
+    tot, lo = arb(0), X
+    for mm in range(m, m + 40):
+        hi = arb(2) ** (mm + 1) / GW_A
+        e = 2 * mm - k
+        tot += arb(2) ** (mm * (mm + 1)) / GW_A ** (2 * mm) * (lo ** (1 - e) - hi ** (1 - e)) / (e - 1)
+        lo = hi
+    M = m + 40
+    e = 2 * M - k
+    return tot + arb(2) ** (M * (M + 1)) / GW_A ** (2 * M) * lo ** (1 - e) / (e - 1)
+
+
+def gw_Q(m, S):
+    """Q with pole + archimedean tail terms <= Q / s0 for every s0 >= S (both decrease in s0)."""
+    geo = 1 / (1 - arb(1) / GW_MW)
+    pole = 4 / m * (GW_A * GW_A / 12).exp() * gw_P(S) ** 2 * geo
+    etail = 2 * gw_crude(S, 1) + arb(4) / 3 * gw_crude(arb(S) / 2)
+    return pole + etail * geo / (PI * m)
+
+
+def gw_setup():
+    """m_delta <= int_{-delta}^{delta} K, Mbar >= int K, eps_delta >= Mbar/m_delta - 1, Q_delta."""
+    if GW:
+        return GW
+    t0 = time.time()
+    a = GW_A * (arb('1.02') if 'gw_wide_support' in MUT else 1)
+    check(2 * a < arb(2).log(), 'GW', 'supp g = [-2a, 2a] meets log 2: the prime term would not vanish')
+    check(arb(1).sinh() - 1 < arb('0.18'), 'GW', 'sinc tail constant')
+    pts = [0] + list(GW_DELTAS) + [GW_QUAD_TOP]
+    pieces = [gw_K_int(pts[i], pts[i + 1]) for i in range(len(pts) - 1)]
+    Mbar = arb((2 * sum(pieces, arb(0)) + 2 * gw_crude(GW_QUAD_TOP)).upper())
+    ms, eps, Q = {}, {}, {}
+    acc = arb(0)
+    for i, d in enumerate(GW_DELTAS):
+        acc += pieces[i]
+        ms[d] = arb((2 * acc).lower())
+        if 'gw_mass_norm' in MUT:
+            ms[d] = Mbar
+        eps[d] = arb((Mbar / ms[d] - 1).upper())
+        Q[d] = arb(gw_Q(ms[d], GW_SMIN).upper())
+    # Lemma C2 in the form used below: with s0 = T - delta and L0 = log(s0/2pi) + 1, the lemma reads
+    # R(T) <= (Mbar/m)/pi (L0/s0) [1 + A + B] + Q/s0 with A = (19/72)/(s0^2 L0) and B = s0 Ov(T)/L0; A, B and
+    # pi Q/L0 decrease in s0 (the note), so their sum at s0 = 500 bounds them and the lemma gives
+    # R(T) <= (1 + eps_delta)(1 + eta) L0/(pi s0) once that sum is <= eta
+    rel = {}
+    s = arb(GW_SMIN)
+    L0 = (s / (2 * PI)).log() + 1
+    for d in GW_DELTAS:
+        r = arb(19) / 72 / (s * s * L0) + s * gw_Ov(s + d, d) / L0 + PI * Q[d] / L0
+        check(r < GW_ETA, 'GW', f'lower-order terms of Lemma C2 at delta = {d}: {r.str(5)} not below eta')
+        rel[d] = r
+    GW.update(Mbar=Mbar, m=ms, eps=eps, Q=Q, rel=rel, secs=time.time() - t0)
+    return GW
+
+
+def gw_Ov(T, d):
+    """Overlap terms of the windows at t_k, k >= 1 (upper bound)."""
+    x = arb(1) / (GW_MW * GW_MW)
+    return 2 * d / ((T - d) ** 2) * (arb(GW_MW).log() * x / (1 - x) ** 2 + (((T + d) / (2 * PI)).log() + 1) * x / (1 - x))
+
+
+def gw_pick_delta(Tf):
+    """The delta of GW_DELTAS that minimizes a float model of the bound at Tf (only tightness depends on it)."""
+    best = None
+    for d in GW_DELTAS:
+        if Tf - d < GW_SMIN:
+            continue
+        s0 = Tf - d
+        v = (1 + float(GW['eps'][d].upper())) * (math.log(s0 / (2 * math.pi)) + 1) / s0
+        if best is None or v < best[0]:
+            best = (v, d)
+    check(best is not None, 'GW', f'T = {Tf} is below the range of the bound')
+    return best[1]
+
+
+def R_upper_GW(T, d=None):
+    """Lemma C2 (RH): R(T) <= (1 + eps_delta)(1 + eta)(log(s0/2pi) + 1)/(pi s0), s0 = T - delta >= 500, for
+    delta in GW_DELTAS (the default delta minimizes the bound at T)."""
+    gw_setup()
+    if d is None:
+        d = gw_pick_delta(float(T.mid()) if isinstance(T, arb) else float(T))
+    T = arb(T)
+    s0 = T - d
+    check(s0 > GW_SMIN, 'GW', f'T - delta = {s0.str(6)} below {GW_SMIN}')
+    sides = 2 if 'gw_two_sides' in MUT else 1
+    return (1 + GW['eps'][d]) * (1 + GW_ETA) * ((s0 / (2 * PI)).log() + 1) / (sides * PI * s0)
+
+
+def gw_digamma_checks():
+    """Consistency only (the inequality is proved in the note): Omega(r) <= U(r) at sample points, where
+    Omega(r) = Re psi(1/4 + i r/2) - log pi and U(r) = (1/2) log(r^2 + 1/4) - log 2 pi + 1/(6 (r^2 + 1/4));
+    q''(t) < 0 at sample points, q(t) = 1/(e^t - 1) - 1/t + 1/2; the coefficient inequality of Lemma D."""
+    worst = None
+    rs = [arb(k) / 8 for k in range(0, 80)] + [arb(10) ** (arb(e) / 4) for e in range(4, 25)]
+    for r in rs:
+        om = acb(arb(1) / 4, r / 2).digamma().real - PI.log()
+        U = (r * r + arb(1) / 4).log() / 2 - (2 * PI).log() + 1 / (6 * (r * r + arb(1) / 4))
+        diff = finite(U - om, 'digamma', f'r = {r.str(5)}')
+        check(diff > 0, 'digamma', f'Omega(r) <= U(r) fails at r = {r.str(8)}')
+        v = diff * (r * r + arb(1) / 4)
+        worst = v if worst is None or v.lower() < worst.lower() else worst
+    for t in [arb(k) / 10 for k in range(1, 400)]:
+        e = t.exp()
+        q2 = -2 / t ** 3 + e * (e + 1) / (e - 1) ** 3
+        check(q2 < 0, 'digamma', f"q''({t.str(4)}) is not negative")
+    for mm in range(1, 400):
+        check(3 ** (2 * mm + 1) - 3 >= 4 * (2 * mm + 1) * (2 * mm) * (2 * mm - 1), 'digamma', f'Lemma D at m = {mm}')
+    ok(f"digamma majorant, consistency only: U(r) - Omega(r) > 0 at {len(rs)} points of [0, 10^6] (smallest value of "
+       f"(U - Omega)(r^2 + 1/4): {worst.str(5)}); q'' < 0 at 399 points of (0, 40]; 3^(2m+1) - 3 >= "
+       f"4(2m+1)(2m)(2m-1) for m < 400")
+
+
+def gw_identity_check(G, t0=50):
+    """Consistency of the normalizations: the frozen explicit formula for hat g(r) = K(r - t0) + K(r + t0), i.e.
+    g(x) = 2 cos(t0 x) (b*b)(x), whose support [-2a, 2a] removes the prime term:
+        2 sum_{gamma > 0} [K(gamma - t0) + K(gamma + t0)] = 4 Re beta(t0 + i/2)^2 + (1/pi) int K(r - t0) Omega(r) dr.
+    The zero side uses the computed zeros (all positive ordinates up to gamma_len(G)); the zeros above and the
+    integral beyond |r - t0| > 400 enter through crude bounds."""
+    t0a = arb(t0)
+    lhs = 2 * sum(((gw_beta(g - t0a) ** 2).real + (gw_beta(g + t0a) ** 2).real for g in G), arb(0))
+    # zeros above gamma_len(G): at most 128 log(t + 3) per unit window (frozen count), each K <= P(t - t0)^2
+    top = G[-1]
+    rest = arb(0)
+    for k in range(0, 2000):
+        t = top + k
+        rest += 128 * (t + 4).log() * 2 * gw_P(t - t0a) ** 2
+    rest += arb(10) ** -40
+    lhs = lhs + arb(0, rest.upper())
+    pole = 4 * (gw_beta(acb(t0a, arb(1) / 2)) ** 2).real
+
+    def f(r, analytic):
+        om = (acb(arb(1) / 4) + acb(0, 1) * r / 2).digamma()        # meromorphic: poles give non-finite balls
+        om2 = (acb(arb(1) / 4) - acb(0, 1) * r / 2).digamma()
+        return gw_beta(r - t0) ** 2 * ((om + om2) / 2 - PI.log())
+    tot = arb(0)
+    lo = t0 - GW_QUAD_TOP
+    step = 50
+    while lo < t0 + GW_QUAD_TOP:
+        v = acb.integral(f, lo, lo + step)
+        tot += finite(v.real, 'GW identity', f'piece at {lo}')
+        lo += step
+    # |Omega(r)| <= |r| + 2 for |r| >= 350, so the rest is at most 2 int_400^inf (u + t0 + 2) P(u)^2 du
+    tail = 2 * (gw_crude(GW_QUAD_TOP, 1) + (t0 + 2) * gw_crude(GW_QUAD_TOP))
+    rhs = pole + (tot + arb(0, tail.upper())) / PI
+    diff = lhs - rhs
+    check(diff.contains(0), 'GW identity', f'explicit formula residual {diff.str(6)} does not contain 0')
+    ok(f"explicit formula, consistency of the normalizations: for hat g(r) = K(r - {t0}) + K(r + {t0}) the zero side "
+       f"{lhs.str(12)} and the pole plus archimedean side {rhs.str(12)} overlap (residual {diff.str(3)}; "
+       f"{len(G)} computed zeros)  ({elapsed()})")
+
+
+def gw_jensen_check():
+    """Independent check of the normalization m_delta (Jensen step of Lemma C2): at the lower edge r = T of the first
+    window, h_0(T) = (1/m) int w_0(T - u) K(u) du >= (1/m) int_{-400}^{delta} K(u)/(1/4 + (T - u)^2) du must be at
+    least w(T) = 1/(1/4 + T^2).  With m = Mbar in place of m_delta the left side drops below w(T) for large T."""
+    rows = []
+    for T, d in ((5000, 20), (5000, 30), (20000, 50)):
+        Ta = arb(T)
+        v = acb.integral(lambda u, _: gw_beta(u) ** 2 / (acb(arb(1) / 4) + (Ta - u) ** 2), -GW_QUAD_TOP, d)
+        check(v.imag.contains(0), 'GW Jensen', 'the integral is not real')
+        low = finite(v.real, 'GW Jensen', f'T = {T}') / GW['m'][d]
+        ratio = low * (arb(1) / 4 + Ta * Ta)
+        check(ratio > 1, 'GW Jensen', f'h_0(T) < w(T) at T = {T}, delta = {d} (ratio {ratio.str(8)})')
+        rows.append(f"T = {T}, delta = {d}: h_0(T)/w(T) >= {ratio.str(8)}")
+    ok("Lemma C2, Jensen step at the window edge (independent quadrature): " + "; ".join(rows) + f"  ({elapsed()})")
+
+
+def gw_mass_checks(G, R):
+    """Consistency only: R(gamma_K) <= Rbar_GW(gamma_{K+1}) wherever the bound applies (R is constant on
+    [gamma_K, gamma_{K+1}) and Rbar_GW decreases, so this is the sharpest comparison at the computed zeros)."""
+    gw_setup()
+    worst, at, n = None, None, 0
+    for K in range(1, len(G)):
+        T = G[K]                                  # gamma_{K+1}
+        if not (T - GW_DELTAS[0] > GW_SMIN + 1):
+            continue
+        ub = R_upper_GW(T)
+        check(R[K] < ub, 'GW', f'R(gamma_K) above Rbar_GW(gamma_(K+1)) at K = {K}')
+        v = (ub - R[K]) * T * T
+        if worst is None or v.lower() < worst.lower():
+            worst, at = v, K
+        n += 1
+    ok(f"Lemma C2, consistency only: R(gamma_K) < Rbar_GW(gamma_(K+1)) for the {n} indices K <= {len(G) - 1} with "
+       f"gamma_(K+1) >= {GW_SMIN + GW_DELTAS[0]}; smallest margin (Rbar_GW(gamma_(K+1)) - R(gamma_K)) gamma_(K+1)^2 = "
+       f"{worst.str(4)} at K = {at}  ({elapsed()})")
+
+
+def gw_lemma_checks(G, R):
+    """Everything about Lemma C2 that the default run and --gw assert."""
+    gw_digamma_checks()
+    gw_setup()
+    gw_report()
+    gw_identity_check(G)
+    gw_jensen_check()
+    gw_mass_checks(G, R)
+
+
+def gw_report():
+    """The constants of Lemma C2 and the bound at sample heights."""
+    gw_setup()
+    out(f"[GW] a = 69/200, windows t_(k+1) = {GW_MW} t_k; Mbar = {GW['Mbar'].str(12)} ({GW['secs']:.1f}s)")
+    rows = []
+    for d in GW_DELTAS:
+        e = GW['eps'][d]
+        rows.append(f"delta {d}: eps <= {fmt_up(e, 5) if e > 0 else e.str(3)}")
+        out(f"    delta {d}: m = {GW['m'][d].str(12)}, eps_delta <= {GW['eps'][d].str(6)}, Q <= {fmt_up(GW['Q'][d])}")
+    samples = []
+    for T in (1000, 2000, 5000, 20000, 10 ** 5, 10 ** 6):
+        b = R_upper_GW(arb(T))
+        f = ((arb(T) / (2 * PI)).log() + 1) / (PI * T)
+        samples.append(f"T = {T}: Rbar/main = {(b / f).str(6)}")
+    qmax = arb(0)
+    rmax = arb(0)
+    for d in GW_DELTAS:
+        qmax = arb(up_max(qmax, GW['Q'][d], 'GW', 'Q_delta'))
+        rmax = arb(up_max(rmax, GW['rel'][d], 'GW', 'lower-order terms'))
+    ok(f"Lemma C2 constants (RH): 2a = 69/100 < log 2; Mbar = {GW['Mbar'].str(10)}; " + "; ".join(rows)
+       + "; Q_delta <= " + fmt_up(qmax) + f"; lower-order terms at s0 = 500 <= {fmt_up(rmax)} <= eta = 2e-6; "
+       + "; ".join(samples) + f"  ({elapsed()})")
+
+
 def pmul(a, b):
     r = [arb(0)] * (len(a) + len(b) - 1)
     for i, x in enumerate(a):
@@ -1187,7 +1498,8 @@ def gauss_moment(poly, u):
 
 def Phi(lam, c, track, count):
     """Upper bound of max_n B(n;K) over [2, e^lam] for every K with gamma_K >= T_N, and the preconditions.
-    count = 'frozen' bounds R(T) by the frozen unit-window count, count = 'H' by Lemma C1 under (H)."""
+    count = 'frozen' bounds R(T) by the frozen unit-window count, count = 'H' by Lemma C1 under (H), count = 'GW'
+    by Lemma C2 (RH)."""
     N = lam.exp()
     ll = lam.log()
     if track == 'RH':
@@ -1198,7 +1510,11 @@ def Phi(lam, c, track, count):
         g = (4 * PI * N * (lam + ll / 2 + c)).sqrt()
     T = PI * N + g
     th = g / (2 * PI * N)
-    R = R_upper_frozen(T) if count == 'frozen' else R_upper(T)
+    if count == 'GW':
+        check(track == 'RH', 'N_0', 'Lemma C2 (the Guinand-Weil mass bound) needs RH')
+        R = R_upper_GW(T)
+    else:
+        R = R_upper_frozen(T) if count == 'frozen' else R_upper(T)
     CT = (1 + 1 / (T * T)).sqrt() if track == 'U' else arb(1)
     W = T * T + (arb(1) / 4 if track == 'RH' else arb(3) / 4)
     nlo, nhi = 46 * lam, 46 * lam + 1
@@ -1294,6 +1610,21 @@ def phi_tail_bound(c, track, count):
         pre = pre and (Ecap < arb('1.45') * lam) and (Br < 1)
         grow, main = 1 + rho, arb(1)
         Rfac = (lam + 1 - arb(2).log() + 2 * th) * (1 + rho) / (PI * PI)  # R_upper(T) <= Rfac pi/T <= Rfac/N
+    elif count == 'GW':
+        # Lemma C2 with delta = GW_TAIL_DELTA: log(s0/2pi) + 1 <= log(T/2pi) + 1 <= lam + 1 - log 2 + 2 th and
+        # 1/s0 <= (1 + 2 delta/T)/T (T >= 2 delta), so R_upper_GW(T) <= main (lam + 1 - log 2 + 2 th)(1 + rho)/(pi T)
+        # with main = (1 + eps_delta)(1 + eta) and rho = 2 delta/T, which decreases in lam
+        check(track == 'RH', 'N_0 tail', 'Lemma C2 needs RH')
+        gw_setup()
+        d = GW_TAIL_DELTA
+        s0 = T - d
+        num = lam + 1 - arb(2).log() + 2 * th
+        rho = 2 * arb(d) / T
+        Br = num / (lam * Lam).sqrt()
+        pre = pre and (Br < 1) and (rho < arb(10) ** -10) and (s0 > GW_SMIN)
+        main = (1 + GW['eps'][d]) * (1 + GW_ETA) / (2 if 'gw_two_sides' in MUT else 1)
+        grow = 1 + rho
+        Rfac = main * num * (1 + rho) / (PI * PI)        # R_upper_GW(T) <= Rfac pi/T <= Rfac/N
     else:
         # T R_upper_frozen(T)/256 <= log(T+4)(1 + 1/T) + 1 <= Lf, since T = pi N (1 + 2 th) >= pi N and
         # log(T+4) <= lam + log pi + 2 th + 4/(pi N); Br_F = Lf/sqrt(lam Lam) <= 1 on lam >= 60 (see the note)
@@ -1349,10 +1680,11 @@ def phi_tail_bound(c, track, count):
 
 
 def n0_table(count):
-    """The explicit N_0 table with one of the two mass bounds (count = 'frozen' or 'H')."""
-    tag = 'frozen count' if count == 'frozen' else 'assuming (H)'
-    table, expect, cmins = ((TABLE_FROZEN, EXPECT_N0_FROZEN, CMIN_FROZEN) if count == 'frozen'
-                            else (TABLE_H, EXPECT_N0, CMIN_H))
+    """The explicit N_0 table with one of the three mass bounds (count = 'frozen', 'H' or 'GW')."""
+    tag = {'frozen': 'frozen count', 'H': 'assuming (H)', 'GW': 'Lemma C2 (RH)'}[count]
+    table, expect, cmins = {'frozen': (TABLE_FROZEN, EXPECT_N0_FROZEN, CMIN_FROZEN),
+                            'H': (TABLE_H, EXPECT_N0, CMIN_H),
+                            'GW': (TABLE_GW, EXPECT_N0_GW, CMIN_GW)}[count]
     out(f"[explicit N_0, {tag}] grid lam = m/500 on [lam_0, 60]; lam >= 60 by monotone majorants")
     res = {}
     for track, cs in table:
@@ -1405,6 +1737,26 @@ def main():
         out(env)
         n0_table('frozen')
         n0_table('H')
+        n0_table('GW')
+        finish()
+
+    if '--gw' in args:
+        G = zeta_ordinates(620)
+        R = tail_masses(G)
+        ok(f"zeros: the first 620 ordinates from acb.zeta_zeros are strictly increasing ({env})  ({elapsed()})")
+        gw_lemma_checks(G, R)
+        n0_table('GW')
+        finish()
+
+    if '--gap' in args:
+        G = zeta_ordinates(GAP_KP)
+        R = tail_masses(G)
+        ok(f"zeros: the first {GAP_KP} ordinates from acb.zeta_zeros are strictly increasing ({env}); "
+           f"gamma_{GAP_KP} = {G[-1].str(15)}  ({elapsed()})")
+        gw_setup()
+        gw_mass_checks(G, R)
+        run = Run((G, R))
+        run.uniform(GAP_N, 'RH', 'abs', GAP_KP, f"[2,{GAP_N}] abs RH K'={GAP_KP}", EXPECT_GAP)
         finish()
 
     if '--n1000' in args:
@@ -1441,6 +1793,7 @@ def main():
     run = Run((G, R))
 
     counting_consistency(G, R)
+    gw_lemma_checks(G, R)
     soundness_checks(run)
 
     lemma_A3_checks()
@@ -1499,6 +1852,7 @@ def main():
     if not quick:
         n0_table('frozen')
         n0_table('H')
+        n0_table('GW')
     finish()
 
 

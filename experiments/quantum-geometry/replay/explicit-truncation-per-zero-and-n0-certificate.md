@@ -6,6 +6,8 @@ Appendix M of *Geometric Intuition of Quantum Computing* uses the smooth explici
 2. **Per-zero certificate.** Bounding the first $K'$ zeros one at a time lowers the threshold to $5$ on $[2,10]$, to $161$, $157$ or $154$ on $[2,100]$ for three ways of bounding, and to $2693$ on $[2,1000]$. For the eight kernel parameter sets used, $154$ is the true threshold.
 3. **Explicit $N_0$.** A frozen theorem of trureturing that counts zeros in unit windows makes the $N_0$ of Appendix M explicit without any unproved assumption. On the RH track $N_0=94278$ for $c=16$ and $N_0=24392$ for $c=24$; on the unconditional track $N_0=204483941$ for $c=8$ and $N_0=32345971$ for $c=16$. Assuming the much stronger counting bound (H) below, the values drop, for example to $N_0=5849$ for $c=3$ and $N_0=1547$ for $c=8$ on the RH track.
 
+On the RH track the mass bound can be replaced by one proved from the frozen explicit formula; this lowers $N_0$ to $1547$ for $c=8$ without (H) and, with a per-zero certificate on $[2,1546]$, closes the range $1000<N<N_0$ on that track. See [the companion note](guinand-weil-mass-bound-under-rh.md); the program has the modes `--gw` and `--gap` for it, and for these the assumption (Z) is used with $K'=5200$.
+
 The companion program is `explicit-truncation-per-zero-and-n0-certificate.py` in this directory.
 
 ## Evidence and assumptions

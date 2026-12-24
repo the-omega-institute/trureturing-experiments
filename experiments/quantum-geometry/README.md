@@ -859,6 +859,13 @@ Three further results on the wide kernels are proved in the [note](replay/explic
 python3 -B experiments/quantum-geometry/replay/explicit-truncation-per-zero-and-n0-certificate.py
 ~~~
 
+On the RH track the remaining spectral mass has a much better bound than the frozen count gives. A [second note](replay/guinand-weil-mass-bound-under-rh.md) proves, from the frozen explicit formula and the frozen Riemann hypothesis, that $R(T)\le(1+\varepsilon_\delta)(1+2\times10^{-6})\frac{\log\frac{T-\delta}{2\pi}+1}{\pi(T-\delta)}$ for ten values of $\delta$ and $T\ge\delta+500$, with $\varepsilon_{30}<1.77\times10^{-4}$ and $\varepsilon_{150}<3.25\times10^{-10}$; the test functions are built from the square of an infinite product of sinc factors, whose support is short enough to remove the prime term. With this bound the explicit $N_0$ of Appendix M on the RH track drops to $1547$ for $c=8$ (from $24392$ at best with the frozen count), and a per-zero certificate with $5200$ zeros gives the threshold $4484$ on $[2,1546]$, so the range $1000<N<N_0$ is closed on that track. The unconditional track is unchanged. The first command checks the constants of the bound and the new $N_0$ table in about half a minute; the second computes the threshold on $[2,1546]$ in about seven minutes.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/explicit-truncation-per-zero-and-n0-certificate.py --gw
+python3 -B experiments/quantum-geometry/replay/explicit-truncation-per-zero-and-n0-certificate.py --gap
+~~~
+
 Appendix E.8.1.15 bounds the Jung constant of $\ell_1^5$ and $\ell_1^6$ above by $3/4$. If the radius of a point cloud of diameter at most one exceeded $3/4$, every weight of a minimal contact certificate would be below $1/4$, which leaves six labels split $3|3$ in every coordinate, or seven labels split $3|4$ in dimension six. The replay lists these sign patterns up to relabelling. For one pattern of each class it finds antisymmetric vectors by an exact rational simplex run and checks the balance identity and the value of the bound in exact arithmetic. It uses only the standard library and takes about two minutes.
 
 ~~~sh
