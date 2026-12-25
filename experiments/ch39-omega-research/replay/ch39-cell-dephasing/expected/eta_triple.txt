@@ -1,0 +1,11 @@
+seeds 6560 triangle violations 0
+distinct r^2 values 13
+[Fraction(0, 1), Fraction(1, 25), Fraction(5, 49), Fraction(1, 9), Fraction(1, 5), Fraction(1, 4), Fraction(4, 9), Fraction(1, 2), Fraction(13, 25), Fraction(5, 9), Fraction(17, 25), Fraction(37, 49), Fraction(1, 1)]
+distinct unordered triples 23
+triples saturating the law 4 [(Fraction(1, 9), Fraction(4, 9), Fraction(4, 9)), (Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)), (Fraction(5, 9), Fraction(5, 9), Fraction(1, 1)), (Fraction(1, 1), Fraction(1, 1), Fraction(1, 1))]
+product ['1', '1', '1']
+GHZ ['0', '0', '0']
+W ['1/9', '1/9', '1/9']
+(2,1,0..) ['1', '1', '1']
+Bell x 0 ['0', '0', '1']
+gate invariance checks passed 64

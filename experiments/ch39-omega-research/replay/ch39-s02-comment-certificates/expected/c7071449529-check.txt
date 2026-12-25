@@ -1,0 +1,18 @@
+odd Taylor coefficients of log xi at 1/2 vanish (evenness check)
+|zeta'(rho_1)| = 0.7931604334
+|zeta'(rho_2)| = 1.136839107
+A_3 = [1.1497699341419717272 +/- 2.36e-20]   zero-sum(300)=1.14976990914341  diff=2.5e-8  tail est=2.53e-8
+A_4 = [1.0564117479814977240 +/- 3.36e-20]   zero-sum(300)=1.05641174796956  diff=1.19e-11  tail est=1.22e-11
+A_5 = [1.0229965427791579069 +/- 6.40e-21]   zero-sum(300)=1.02299654277915  diff=6.24e-15  tail est=6.39e-15
+two positions: P(x)=x, R=A_3 = [1.14976993414197173 +/- 2.78e-18]
+  A_3 * (-0.501410666) = [-0.576506908425 +/- 9.79e-14]
+R(c) = A3 - 2cU + c^2 V verified symbolically; P(0)=0, P(1)=1
+U = [0.0933581861604740033 +/- 4.29e-20]  V = [0.0599429809581341862 +/- 2.95e-21]
+c* = [1.55744984096933565 +/- 2.41e-18]
+R_min = [1.00436924195315586 +/- 1.32e-18]
+low-energy axial coefficient = [-0.503601450518 +/- 3.54e-13]
+amplification for CHARM II central value = [1.003169725 +/- 1.54e-10]
+gamma2/gamma1 = [1.48726200389 +/- 2.90e-12]   P(x2)^2 = [0.00439603193965 +/- 3.01e-15]
+second pole mass (M_Z * gamma2/gamma1) = [135.6198527 +/- 6.19e-9] GeV
+sum m gamma^-4 = [3.71725992852697e-5 +/- 1.39e-20] (finite); sum m diverges since zeros counted to height T ~ T log T/(2pi)
+ALL CHECKS PASSED

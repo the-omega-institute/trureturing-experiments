@@ -1,0 +1,7 @@
+Delta_{S^2} theta_1 = -2 theta_1 ; T_t A = e^{-a t} e^{-(E-a)t} A = e^{-tE(|Y|)} A
+group kernel e^{-at}A_t + (1-e^{-at})mu_3 satisfies Chapman-Kolmogorov (depends only on y)
+r=0.1: rho_3 = 4.9363813339909   projection of rho_9 = 4.9363813339909
+r=0.5: rho_3 = 0.469848431684097   projection of rho_9 = 0.469848431684097
+r=1.0: rho_3 = 3.68669387741388e-6   projection of rho_9 = 3.68669387741388e-6
+r=1.5: rho_3 = 3.3694197873094e-22   projection of rho_9 = 3.3694197873094e-22
+ALL CHECKS PASSED

@@ -1,0 +1,24 @@
+S = [0.023104993115418970789 +/- 6.63e-23]
+Fourier pair and |w|*2E/(E^2+w^2) <= 1 verified
+h=16  hF(h^2) = [12.4852241010950988 +/- 2.76e-17]  (digamma route [12.4852241010950988 +/- 2.76e-17])
+h=64  hF(h^2) = [25.7055690170088260 +/- 3.32e-17]  (digamma route [25.7055690170088260 +/- 3.32e-17])
+  zero-sum check h=16: 12.485224102
+  zero-sum check h=64: 25.7055690205
+  h=    64  h*(hF - log(h/2pi)/(4S)) = [37.88061806 +/- 3.07e-9]
+  h=   256  h*(hF - log(h/2pi)/(4S)) = [37.87254890 +/- 2.71e-9]
+  h=  1024  h*(hF - log(h/2pi)/(4S)) = [37.87105395 +/- 1.87e-9]
+  h=  4096  h*(hF - log(h/2pi)/(4S)) = [37.87071286 +/- 4.78e-10]
+  h= 16384  h*(hF - log(h/2pi)/(4S)) = [37.87062963 +/- 2.04e-9]
+  predicted limit 7/(8S) = [37.87060207 +/- 4.51e-9]
+int dw/2pi 1/(w^2/M^2+gamma^2) = M/(2 gamma)
+  N=  100 H=236.5  sum 1/gamma - log^2(H/2pi)/(4pi) = -0.016356
+  N= 1000 H=1419.4  sum 1/gamma - log^2(H/2pi)/(4pi) = -0.016749
+  N= 4000 H=4506.3  sum 1/gamma - log^2(H/2pi)/(4pi) = -0.017055
+  N= 8000 H=8148.2  sum 1/gamma - log^2(H/2pi)/(4pi) = -0.017069
+  beta=1.0 E=0.7: (1/beta) sum_n D(nu_n) = 2.97286772726892678, coth(beta E/2) = 2.97286772726892677
+  beta=2.5 E=3.0: (1/beta) sum_n D(nu_n) = 1.00110678088350351, coth(beta E/2) = 1.00110678088350351
+Matsubara sum rule (1/beta) sum_n D(nu_n) = C(0) verified for single lines; all D(nu_n) >= 0
+  N=  1000  sum/(D0 M) = 85.061  main log^2N/(8 pi S) = 82.173  (diff)/logN = 0.4180
+  N= 10000  sum/(D0 M) = 148.964  main log^2N/(8 pi S) = 146.085  (diff)/logN = 0.3126
+  N=100000  sum/(D0 M) = 231.136  main log^2N/(8 pi S) = 228.258  (diff)/logN = 0.2500
+ALL CHECKS PASSED

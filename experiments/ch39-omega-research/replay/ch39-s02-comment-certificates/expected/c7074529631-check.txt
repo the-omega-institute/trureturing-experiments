@@ -1,0 +1,23 @@
+OK g^2 int_x^oo t e^{-tg} = (1+xg)e^{-xg};  g^2/3 int_x^oo t(1+tg)e^{-tg} = q(xg)
+OK 720 random kernel determinants (n<=6, three kernels) have sign (-1)^{n(n-1)/2}
+d=1: det A sign ok (-376.43), relative recovery error 9.667e-89
+d=2: det A sign ok (9.7872e+17), relative recovery error 5.403e-86
+d=3: det A sign ok (-4.9601e+51), relative recovery error 1.4056e-85
+OK sufficiency: 2d distances recover P exactly (finite-spectrum model)
+d=2: null D has 3 positive roots ['321.582', '1730.57', '6950.44']; sign changes on spectrum: 3
+   P=['1.0', '-9.67017e+8', '139130.0']
+   P~=['1.0', '9.67017e+8', '-139130.0']
+   max |F_P-F_P~| at the 3 distances = 1.1591e-69 ; at x=0.6: 3.65493e+8
+d=3: null D has 5 positive roots ['205.215', '575.966', '1465.99', '3896.42', '23739.8']; sign changes on spectrum: 5
+   P=['1.0', '-4.00701e+15', '1.19717e+12', '-4.33189e+7']
+   P~=['1.0', '4.00701e+15', '-1.19717e+12', '4.33189e+7']
+   max |F_P-F_P~| at the 5 distances = 5.0979e-57 ; at x=0.6: 4.48093e+13
+OK necessity: two distinct normalized real sources agree exactly on 2d-1 signed readings
+unsigned d=2: max signed diff on 3 distances 8.0431e-87; at 4th distance F+=0.007017217187 F-=-0.007017217187
+OK a 2d-point layout fails for |readings| (opposite signs at the extra distance)
+d=1: F(c+,x)-F(c-,x)=-7.8545e-90, F(c+,y)+F(c-,y)=0.0, F(c+,y)=-0.40612243
+OK d=1 two-distance |reading| failure; U/V increasing in x
+OK coefficient/Mahler/Landau inequalities on 200 random polynomials
+d=2: stability bound holds on 10 random pairs (sigma_min=0.0012882)
+d=3: stability bound holds on 10 random pairs (sigma_min=0.024257)
+ALL CHECKS PASSED
