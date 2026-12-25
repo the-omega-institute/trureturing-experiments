@@ -1,0 +1,4 @@
+-- 对照：congrArg 可展开（delta）时，原文 trTy_mk 的 cases h; rfl 通过，不需要 K 式归约，也不需要证明无关性。
+def congrArgD {A : Type} {B : Type} (f : A → B) {a : A} {b : A} (h : a = b) : f a = f b := Eq.ind (fun b _ => f a = f b) refl h
+theorem trTy_mk_delta {j : Nat} {j' : Nat} (h : j = j') (v : N j) : trTy (congrArgD (pair false) h) v = trN h v :=
+  Eq.ind (fun j' h => trTy (congrArgD (pair false) h) v = trN h v) refl h

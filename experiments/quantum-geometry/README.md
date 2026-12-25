@@ -6,7 +6,15 @@ A spherical shell with a single equation of state has two radially stable radii,
 
 The quadratic octant-edge replay checks the cycle trace equation through 36 blocks of two steps each. [Finite block periods](octant-edge-block-periods/README.md)
 
+For the 64 matrix units of Chapter 38, a signed graph checks which linear maps can act identically within every chair and preserve Hermiticity. Four channels test which features purity and XOR readouts distinguish. [Chair transposition and coherence](chair-transpose.md)
+
+For independent noise on the twelve cube edges, three mean edge rates bound four unseen mean rates. An exact replay reconstructs all 28 pairs and tests the effect of dropping locality. [Cube-edge noise and the three-site flip](cube-edge-noise.md)
+
 An explicit pair of spherical stars has identical optical arrival times and angles. A massive test particle distinguishes the two sources. [Conformal optical control](conformal-optical-control/README.md)
+
+Sections 38.33 to 38.41 state worked ledgers in their definitions, examples and remarks: counts, ranks, hexadecimal codes and bit streams. Nine standard-library programs, one per section, recompute the statements that a finite exact computation can decide and compare each with the value printed in the book, in 1180 checks. [Worked ledgers of §38.33–§38.41](ch38-s33-s41-ledgers/README.md)
+
+Two sets of notes prove the general statements behind finite examples of Chapters 38 and 39, such as field degrees in the octant subdivision, uniqueness of the chair dissection, commuting FRACTRAN rules, the ranks that ternary comparison allows and the rational Peter–Weyl theorem on the three-sphere. Each note has a program that recomputes its finite cases. [Chapter 38](ch38-structure-theorems/README.md) · [Chapter 39](ch39-structure-theorems/README.md)
 
 The [archives](archives/README.md) directory holds fourteen earlier verification bundles. The book cites thirteen of them by checksum. They are stored unchanged, each with its own `SHA256SUMS`.
 
@@ -832,3 +840,163 @@ The two signs of the witness lie in distinct local rotation orbits. A crossed tr
 When some real orthonormal first-factor basis gives at most three nonzero blocks in each row, the exact maximum raw purity is 45. This subclass has at least four local orthogonal orbits at equality. The new pair has one product line in the centered kernel, while the two five-rectangle witnesses have five each. [Proof and exact replay](flat-product-ppt-degree-three.md)
 
 With a degree-four center, a matching on the leaves gives a raw PPT purity upper bound of $43+4/(3\sqrt3)$. A three-leaf path with one isolated leaf gives the sharp bound 43. An isolated four-leaf star has sharp bound 35. [Proof and exact replay](flat-product-ppt-degree-four.md)
+
+Appendix M of the book asks how many zeta zeros decide, for every integer $n$ in $[2,N]$, whether $n$ is a prime power. A truncation to the first $K$ zeros decides it once the error bound satisfies $B(n;K)<\tfrac12\log2$ at every node. Two replays certify this inequality in Arb ball arithmetic on two tracks. One uses the frozen classical Riemann hypothesis for the zeros beyond $\gamma_K$. The other uses only $0<\beta<1$ there. The thresholds are values that pass for the listed parameters, with no claim that they are minimal.
+
+For kernels supported in $[n-1,n+1]$ the replay runs three certificates: a B-spline difference on a uniform grid, a B-spline on a logarithmic grid, and a Kaiser–Bessel type window. Mode `10` takes about three minutes and mode `100` about 42 minutes on one core.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/explicit-truncation-narrow-kernel-certificate.py 10
+~~~
+
+A Gaussian-damped sinc kernel with wider support passes with fewer zeros. For $N=10$, $100$ and $1000$ the replay certifies $K=13$, $199$ and $2880$ on the first track and $K=15$, $213$ and $2954$ on the second. It also evaluates a lower bound for every certificate of the form supremum times tail mass with support in $[n-1,n+1]$. At node $N$ that form cannot pass for $K\le5$, $320$ and $7121$ on the first track. On the second it cannot pass for $K\le10$ and $511$ when $N=10$ and $100$, and for every $K\le9000$ when $N=1000$, where the computation stops.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/explicit-truncation-wide-kernel-certificate.py 100
+~~~
+
+Three further results on the wide kernels are proved in the [note](replay/explicit-truncation-per-zero-and-n0-certificate.md) and checked by a third replay. First, a lower bound: for kernels that vanish at every other integer and satisfy a mass condition, every certificate of the form supremum times tail mass needs $K\ge91$ at the node $100$ and $K\ge2247$ at the node $1000$, and asymptotically the number of zeros used by the wide-kernel certificate cannot be improved even in its second term. Second, bounding the zeros up to a larger index $K'$ one at a time lowers the thresholds to $5$ on $[2,10]$, to $154$ on $[2,100]$ and to $2693$ on $[2,1000]$; for the eight kernel parameter sets used, $154$ is the true threshold. Third, a frozen theorem of trureturing that counts zeros in unit windows makes the threshold $N_0$ of the asymptotic statement explicit, for example $N_0=24392$ with the frozen classical Riemann hypothesis and $N_0=32345971$ without it; the counting bound is about 800 times the true density of zeros, so these values are far from minimal. The default run takes a few minutes on one core; `--n1000` adds the interval $[2,1000]$ and takes several minutes more. The assumptions on the zeros returned by Arb are listed in the note.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/explicit-truncation-per-zero-and-n0-certificate.py
+~~~
+
+On the RH track the remaining spectral mass has a much better bound than the frozen count gives. A [second note](replay/guinand-weil-mass-bound-under-rh.md) proves, from the frozen explicit formula and the frozen Riemann hypothesis, that $R(T)\le(1+\varepsilon_\delta)(1+2\times10^{-6})\frac{\log\frac{T-\delta}{2\pi}+1}{\pi(T-\delta)}$ for ten values of $\delta$ and $T\ge\delta+500$, with $\varepsilon_{30}<1.77\times10^{-4}$ and $\varepsilon_{150}<3.25\times10^{-10}$; the test functions are built from the square of an infinite product of sinc factors, whose support is short enough to remove the prime term. With this bound the explicit $N_0$ of Appendix M on the RH track drops to $1547$ for $c=8$ (from $24392$ at best with the frozen count), and a per-zero certificate with $5200$ zeros gives the threshold $4484$ on $[2,1546]$, so the range $1000<N<N_0$ is closed on that track. For the unconditional track see the next paragraph. The first command checks the constants of the bound and the new $N_0$ table in about half a minute; the second computes the threshold on $[2,1546]$ in about seven minutes.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/explicit-truncation-per-zero-and-n0-certificate.py --gw
+python3 -B experiments/quantum-geometry/replay/explicit-truncation-per-zero-and-n0-certificate.py --gap
+~~~
+
+The same kind of bound holds on the unconditional track. A [third note](replay/guinand-weil-mass-bound-unconditional.md) proves it from the frozen explicit formula alone, without the Riemann hypothesis: $R(T)\le1.0031\,\frac{\log\frac T{2\pi}+1}{\pi(T-20)}$ for $T\ge520$ and $R(T)\le1.0006\,\frac{\log\frac T{2\pi}+1}{\pi(T-30)}$ for $T\ge530$, as corollaries of a lemma with ten values of $\delta$ and $T\ge\delta+500$. The test functions are the same, on disjoint windows; a zero off the critical line is handled by moving the line of integration and applying Jensen's inequality to a convex weight, and the negative contributions of the zeros below the windows are summed with the frozen unit-window count. With this bound the explicit $N_0$ of Appendix M on the unconditional track drops to $5303$ for $c=16$ (from $32345971$ with the frozen count). Under the assumption on the list of zeros stated in the note, a per-interval certificate with $20400$ zeros gives the threshold $18518$ on $[2,5302]$, so the range $1000<N<N_0$ is closed on the unconditional track as well. The first command checks the constants, the two corollaries and the new $N_0$ table in about five minutes; the second compares the constants with a floating-point computation in a few seconds; the third computes the threshold on $[2,5302]$, where the zeros take about twenty minutes and are cached in `DIR`, which should lie outside the repository, and the certificate takes one to two hours.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/guinand-weil-mass-bound-unconditional.py
+python3 -B experiments/quantum-geometry/replay/guinand-weil-mass-bound-unconditional-float-crosscheck.py
+python3 -B experiments/quantum-geometry/replay/explicit-truncation-per-interval-unconditional.py 5302 20400 --cache DIR
+~~~
+
+Appendix E.8.1.15 bounds the Jung constant of $\ell_1^5$ and $\ell_1^6$ above by $3/4$. If the radius of a point cloud of diameter at most one exceeded $3/4$, every weight of a minimal contact certificate would be below $1/4$, which leaves six labels split $3|3$ in every coordinate, or seven labels split $3|4$ in dimension six. The replay lists these sign patterns up to relabelling. For one pattern of each class it finds antisymmetric vectors by an exact rational simplex run and checks the balance identity and the value of the bound in exact arithmetic. It uses only the standard library and takes about two minutes.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/l1-jung-five-six-certificate.py
+~~~
+
+The same appendix page asks for a chordal graph or gain that lifts the lower bound for the reconstruction constant of $\ell_1^5$ and $\ell_1^6$ above $3/2$, which is all the path construction can give there. A [note](replay/chordal-strand-lower-bound.md) does this with strands that advance at different speeds: every new vertex is joined to the current ends of all strands, gains vanish along a strand, and the gain between two strand ends drifts by $x_b-x_a$ per period for a family of pairwise intersecting balls $B(x_a,r_a)$. A closed flow along the strands and plain weak duality give $\kappa_5\ge35T/(23T+18)$ and $\kappa_6\ge(115T+1)/(75T+35)$ for every number $T$ of periods, hence $\kappa_5\ge35/23$ and $\kappa_6\ge23/15$. The upper bound $15/8$ is unchanged, and whether $\kappa_5<15/8$ stays open. The certificate builds the graphs with exact fractions, enumerates every triangle from the adjacency alone and checks the flow; it uses the standard library only and runs in well under a minute. The second-reader check was written from the statement alone; it also needs numpy and scipy for a linear-programming control on four small graphs.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/chordal-strand-lower-bound-certificate.py
+python3 -I experiments/quantum-geometry/replay/chordal-strand-lower-bound-second-reader.py
+~~~
+
+Section 38.33 asks whether a symmetry of the eight-address model selects a decoherence generator without free parameters. For a finite group $G$ of unitary matrices on $\mathbb C^8$, the generators of completely positive trace-preserving semigroups that commute with conjugation by $G$ form a convex cone of real dimension $F-c$. Here $F=\frac1{\lvert G\rvert}\sum_g\lvert\operatorname{tr}g\rvert^4$ and $c$ is the dimension of the space of matrices commuting with $G$. The cone is a single ray exactly when $c=1$ and $F=2$, and the ray is $\rho\mapsto\operatorname{tr}(\rho)I-8\rho$, which sends diagonal matrices to diagonal matrices. The replay computes $F$ and $c$ with integers only, as numbers of sign-consistent orbits of signed permutations. The XOR translations give a cone of dimension $504$, the $56$ maps generated by $x\mapsto x+1$ and $x\mapsto tx$ on the field of eight elements give $72$, the $48$ symmetries of the cube give $116$, all permutations of the eight addresses give $13$, the three-qubit Pauli group gives $63$ and the three-qubit Clifford group gives $1$. Without the Hadamard gates the Clifford generators give dimension $2$. The proof of the dimension formula is in the program's docstring; it takes the uniqueness of the Gorini–Kossakowski–Sudarshan–Lindblad form from the literature.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/covariant-generator-cone-certificate.py
+~~~
+
+In §38.58 the 4096 coordinatewise $\mathbb F_4$-affine maps of $\{0,\dots,63\}$ are recovered from their values at the two probes $0$ and $21$. Call a pair of points good when its two values determine every element of a transformation monoid and every pair of values occurs. Three-axis independence together with goodness of every pair that differs in all three coordinates forces this 4096-element monoid, and neither condition can be dropped. Without three-axis independence there are 529 monoids whose good pairs are exactly these pairs, in 28 conjugacy classes; all have unit group $A_4^3$ and contain the constants, and only the coordinatewise affine monoid is regular. The standard-library replay checks the one-axis case on two to six points, a graph-colouring count, the reading data and one explicit monoid per class, a cross-axis counterexample and two further examples. [Proof and exact replay](two-probe-monoid.md)
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/two-probe-monoid-certificate.py
+~~~
+
+Section 38.59 asks how the eight-element Boolean algebra of coordinate subspaces of one cell $\mathbb F_4^3$ extends to the subspaces that are not parallel to the axes. The lattice of all linear subspaces of $\mathbb F_4^n$ has no orthocomplement for any $n\ge2$. For $n=3$ exactly ten inclusion-reversing involutions extend the coordinate complement, two up to rescaling the axes; the subspaces on which each is an orthocomplement form an orthomodular lattice with 81 or 12 two-valued states. That lattice is also the lattice of idempotent matrices that are self-adjoint for the form, and two of them commute exactly when they lie in one Boolean block. It is not modular; the families closed under sum, intersection and the orthocomplement are small, and in the Hermitian case none of them properly contains the coordinate Boolean algebra. With four or more axes there are no two-valued states. The [proof note](f4-cell-orthocomplement.md) gives the derivations, and the [exact replay](replay/f4-cell-orthocomplement-certificate.py) needs only the Python standard library and takes about ten seconds.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/f4-cell-orthocomplement-certificate.py
+~~~
+
+The same section asks which complements on one cell do not come from an inclusion-reversing involution. A compatible family is a set of subspaces of $\mathbb F_4^3$ that contains the eight coordinate subspaces, with an inclusion-reversing involution that equals the coordinate complement on them and sends every member to a complementary subspace. These families are the cliques of a graph on 81 pairs of a point and a line. There are 155870 of them, in 1704 classes under the group of order 108 that preserves the coordinate subspaces. Each is an orthocomplemented lattice with a two-valued state. The 3079 maximal ones have between 16 and 34 elements, and the ten lattices of the involutions above are the only maximal ones that come from an involution. Of the 532 maximal orthomodular families, 522 are not restrictions of an involution, and for 72 of them even the set of subspaces lies in the domain of none of the 1288 involutions. The [classification note](f4-cell-compatible-complements.md) gives the derivations and two tables of representatives, and the [exact replay](replay/f4-cell-compatible-complements-certificate.py) needs only the Python standard library and takes about twenty seconds.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/f4-cell-compatible-complements-certificate.py
+~~~
+
+With more than three axes the two orthogonality relations of that section leave no two-valued state. On four axes the compatible families, now containing the sixteen coordinate subspaces, are again the cliques of an explicit graph, with 21879 vertices, but they need not be lattices and frames no longer determine the states. Inside the 322 and 402 non-degenerate subspaces of the Hermitian and the bilinear form, the largest subfamily that contains the coordinate subspaces, is closed under the complement and has a two-valued state has 314 elements for the Hermitian form and between 374 and 390 for the bilinear one; when an orthomodular lattice is required the Hermitian maximum is 178, attained by one family only, and the bilinear one lies between 202 and 256. A 258-element orthomodular compatible family with $4\cdot2^{121}$ two-valued states is not the restriction of any of the 28 diagonal polarities. On five or more axes a two-valued state restricts to four axes when the family is closed under relative complements in a four-axis coordinate subspace that contains the axis carrying the value 1. The [note on four axes](f4-four-axis-compatible-complements.md) gives the definitions, proofs and tables, and the [exact replay](replay/f4-four-axis-compatible-complements-certificate.py) needs only the Python standard library; its default run takes about two minutes and `--full` about ten.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/f4-four-axis-compatible-complements-certificate.py
+python3 -B experiments/quantum-geometry/replay/f4-four-axis-compatible-complements-certificate.py --full
+~~~
+
+Appendix O.2.6 of the book treats the open Tribonacci hopping chain of free fermions at half filling, at the strong-bond filling and at the two dimer fillings. For every other chemical potential in a gap of the bulk spectrum, the entropy of every interval of every finite chain is at most $12/\delta+2\log2\,(\lvert n-n_F\rvert+2)$, where $\delta$ is the distance to the bulk spectrum, $n$ the particle number and $n_F$ the number of levels below the chemical potential; the strong-bond filling gets the explicit bound $8/(1-\rho-\rho^2)$ without an area-law theorem. The [proof note](tribonacci-gap-filling-area-law.md) gives the derivations and the numerics at rational fillings inside the spectrum, where the entropy grows with the logarithm of the interval length except for one case that the numerics do not decide. The [replay](replay/tribonacci-gap-filling-area-law-certificate.py) needs numpy and scipy; its default run tests the lemmas and inequalities on sample chains in about one minute, and `--full` recomputes the numerical tables.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/tribonacci-gap-filling-area-law-certificate.py
+~~~
+
+Two further gaps of the same chain come from pairs of $B$ dimers joined by one $A$ bond. The [note on pair-block gaps](tribonacci-pair-block-gaps.md) proves that for $0<\rho\le1/4$ no finite open chain has an eigenvalue in $[-\rho-\rho^2/2+\rho^4,\,-\rho-8\rho^3/5]$, with exactly $\#C+\#BAB$ levels below it, and that for $0<\rho\le3/10$ none has an eigenvalue in $[-\rho+3\rho^4/2,\,-\rho+\rho^2/2-11\rho^3/10]$, with exactly $\#B+\#C-\#BAB$ levels below it. Rational interval certificates along the pivot recursion extend the two statements to $\rho\le403/1000$ and $\rho\le401/1000$ for all chains, and for long chains to $\rho\le0.474082109375$ and $\rho\le1/2$. The bulk gaps with integrated density of states $\beta^{-3}+\beta^{-5}$ and $\beta^{-2}+\beta^{-3}-\beta^{-5}$ are therefore open in these ranges, and the interval entropy at the corresponding fillings is bounded uniformly in the chain. For $0.474082109375<\rho\le1/2$ the first of the two gaps is seen only in floating point. The default run takes about two minutes on one core; `--full` adds the long certificates and the floating-point scans and takes about 40 minutes, and `--only` runs one stage.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/tribonacci-pair-block-gaps-certificate.py
+~~~
+
+A third [note](tribonacci-in-spectrum-entropy.md) treats a chemical potential inside the bulk spectrum. It proves directly that the integrated density of states in every gap lies in $\mathbb Z[\beta]$, so every rational density has its Fermi energy inside the spectrum, and it bounds the interval entropy by the logarithm of the transfer-matrix norms over the interval. That note proves neither unboundedness of the entropy nor a logarithmic bound at any energy of the spectrum other than zero; the fourth note below proves a logarithmic bound at one such energy. The replay also certifies, by integer residual bounds and integer Sturm counts, that the near-degenerate Fermi level at density $1/3$ and $\rho=1/2$ on the chains of 10608 sites is a triplet with splittings of about $3.7\times10^{-14}$. A second reader has rechecked the derivations and rerun the replay with two deliberately broken variants; the note contains the corrections of that review, including proofs of the uniform factor frequencies, of the facts about the density of states and of the strong continuity of Fermi projections, which the first version used without proof. The run takes about one minute on one core.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/tribonacci-in-spectrum-entropy-certificate.py
+~~~
+
+A fourth [note](tribonacci-bounded-supertile-energy.md) finds an energy of the bulk spectrum at which the supertile transfer matrices stay bounded. The traces of the supertile matrices follow a six-dimensional polynomial map with a quartic invariant, and at $\rho=1/2$ the energy curve of this map crosses the stable set of a family of period-4 points. Interval arithmetic verifies an isolating block around that family and so proves that an energy $\mu^*\approx-0.49941$, within $2^{-259}$ of a fixed dyadic number, lies in the spectrum and that every supertile transfer matrix has norm at most $3.303\times10^9$ there; the interval entropy at this Fermi level is then at most $5204\log_2\ell+13942$. The interval conditions are checked twice, with Arb balls and with integer-endpoint intervals. Floating-point level counts put the integrated density of states at $\mu^*$ at $1/3+6.84\times10^{-6}$, so this energy is presumably not the Fermi energy of a rational density, and rational densities stay open. The note also recovers, as a check of the framework, polynomial supertile growth at zero energy. The default run takes a few seconds; `--ids` adds the level counts.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/tribonacci-bounded-supertile-energy-certificate.py
+~~~
+
+Section 38.59 of the book asks for a designated-value consequence relation on the four states of an axis that is not explosive and is compatible with the eight coordinate projections. If conjunction and disjunction are lattice operations, the two classical states form a Boolean subalgebra and disjunction is the De Morgan dual of conjunction, the algebra is unique and is Belnap's four-valued lattice, and exactly two such relations exist: one validates adjunction and has no theorems, the other validates excluded middle and fails adjunction. The [proof note](four-valued-consequence-on-one-cell.md) proves this, gives a sound and complete calculus for the first relation, counts the relations that appear when the lattice laws are dropped, and compares both with the two orthomodular lattices on the cell. The [replay](replay/four-valued-consequence-certificate.py) uses only the standard library and takes under a minute.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/four-valued-consequence-certificate.py
+~~~
+
+Appendix N of the book preconditions the Nyman–Beurling Gram matrix $G$ of size $N$ with its spatial truncation $M_N$ and asks for an upper bound $N^{o(1)}$, or a power of $\ln N$, for the largest eigenvalue $\Lambda_N$ of $M_N^{-1/2}GM_N^{-1/2}$. The note [nb-truncation-preconditioner-bounds.md](nb-truncation-preconditioner-bounds.md) proves an explicit lower bound for $\Lambda_N$ by a window sum of the Mertens function, from which $\Lambda_N=O(N^\theta)$ with $\theta<1$ gives a zero-free half-plane $\operatorname{Re}s>\frac{1+\theta}{2}$; an unconditional upper bound $1+24N(\ln N)^2+118N\ln N+350N$ that uses no information about the zeros; and a lower bound $\exp((\sqrt2+o(1))\sqrt{\ln N}/\ln\ln N)$, so no power of $\ln N$ bounds $\Lambda_N$. The three proofs are written out in the note. The replay checks the identities behind the first bound in exact arithmetic, the lemmas of the other two on instances in floating point, and the table of computed $\Lambda_N$ for $N$ up to $512$; `--rows 1024 2048 3072 4096` repeats the table checks for the larger sizes. Whether $\Lambda_N=N^{o(1)}$ holds is not decided.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/nb-truncation-preconditioner-bounds-certificate.py
+~~~
+
+Section 38.59 asks whether effective realizability assemblies built from the monoid $\mathcal M_{4096}$ and payload throat coalgebras are closed under constructive power objects without ambient power sets. No category of assemblies over at least two realizers has a subobject classifier, whatever its trackers are, so none has power objects; the counterexample uses two-element sets and needs no power set. With trackers from $\mathcal M_{4096}$ there are not even binary products or a natural numbers object, and $\mathcal M_{4096}$ is not a partial combinatory algebra. Left $\mathcal M_{4096}$-sets form a topos whose 20 truth values are the down-sets of the Boolean core $\mathcal B_8$. The finite ones form a topos without a natural numbers object, in which the power object of the 64 constants has exactly 679239251011112448750894929895195968870 elements; this value comes from a counting formula that the replay compares with direct enumeration only in the smaller cases. Its $\neg\neg$-separated objects are just sets. The [proof note](m4096-assemblies-power-objects.md) gives the derivations and what each reading of "without ambient power sets" yields. The [exact replay](replay/m4096-assemblies-power-objects-certificate.py) needs only the Python standard library and takes under a minute.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/m4096-assemblies-power-objects-certificate.py
+~~~
+
+Section 39.20 asks how the chart transitions between cells with their own centres and the gated three-phase rotations combine into a discrete gauge field. With the base-4 digits of an address read as elements of $\mathbb F_4$, the gated phase about the centre $a$ is the homothety $w\mapsto a+\omega(w+a)$, and the 64 charts together with the 64 gated phases generate the group of translations and homotheties of $\mathbb F_4^3$, of order 192; its commutator subgroup is the 64 translations, the quotient is cyclic of order 3, and it has 24 conjugacy classes. A connection made of chart transitions alone is pure gauge. Composed literally as in the problem statement, the centres drop out of every gauge-invariant quantity and the holonomy of a closed path is a power of one gated phase, the exponent being the net gate count; a translation-valued field strength needs a different transport rule. Flat connections on a periodic three-dimensional lattice fall into 87408 gauge classes, and into 1374 on a two-dimensional one. The [note](chart-transition-holonomy-group.md) gives the derivations and states what remains a modelling choice or open: the transport rule, the dynamics of the centres, the action and the continuum limit. The [exact replay](replay/chart-transition-holonomy-group-certificate.py) needs only the Python standard library and takes under half a minute.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/chart-transition-holonomy-group-certificate.py
+~~~
+
+Section 38.59.2.2 computes the first cohomology of the octahedral arc complex and of its punctured version with coefficients in $\mathbb F_2$, and the problem that closes the section asks for a compatible lift to torsion-free integral cohomology along subdivisions. With integer coefficients the two complexes have cohomology $(\mathbb Z,0,\mathbb Z)$ and $(\mathbb Z,\mathbb Z,0)$, without torsion. With every arc oriented from the pole on the first axis of its plane to the pole on the second, the cochain $e_0+e_6+e_{11}$ is an integer cocycle of the punctured complex, its class generates the first cohomology, and its reduction mod 2 is the code 2113 of the book. Along the tower of midpoint subdivisions the summation maps on cochains are onto, an explicit compatible family of cocycles lifts the generator to every level, and the inverse limit of the first cohomology groups is $\mathbb Z$. The [note](octahedral-arc-complex-integer-cohomology.md) gives the derivations for every level; the [exact replay](replay/octahedral-arc-complex-integer-cohomology-certificate.py) checks levels up to 5 with integer Smith normal forms, needs only the Python standard library and takes a few seconds. The identification of the limit with Čech cohomology is stated in the note from memory of standard results and was not checked against a source.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/octahedral-arc-complex-integer-cohomology-certificate.py
+~~~
+
+Appendix E.8.1.15 asks, for $5\le d\le22$ and $1\le p\le2$, where a chordal reconstruction cap lies strictly below the projection constant $\lambda(\ell_p^d)$. The note proves a lower bound for the projection constant near $p=1$: with $M_d(x)$ the mean of $\lvert\sum_i\varepsilon_ix_i\rvert$ over signs and $A_d=\lambda(\ell_1^d)$, the inequality $\Lambda_{d,p}\lVert x\rVert_p\le d^{1/p}M_d(x)$ holds for $1\le p\le p_1(d)$, where $\Lambda_{d,p}=A_d$ for even $d$ and $A_{d-1}(d/(d-1))^{1/p}$ for odd $d$, and $p_1(d)$ runs from $1.338$ at $d=5$ to $1.775$ at $d=22$. Hence $\lambda(\ell_p^d)\ge\Lambda_{d,p}$ there; for even $d$ this reads $\lambda(\ell_p^d)\ge\lambda(\ell_1^d)$. The proof writes $M_d$ as a Fourier integral, applies the weighted arithmetic-geometric mean inequality to the product of cosines, and reduces the claim to one-dimensional inequalities, which the replay checks at $p_1(d)$ with 160-bit interval arithmetic; log-convexity of $\lVert x\rVert_{1/t}$ carries them to the whole interval. For $d=16,18,20,21,22$ the convex-hull cap $2(2d/(d+1))^{1/p}$ is then strictly below $\lambda(\ell_p^d)$ for every $p^C_d<p\le2$, with $p^C_d$ about $1.40019$, $1.24731$, $1.13757$, $1.05544$, $1.05441$; for $d=10$ and $12\le d\le19$ except $16$ and $18$ there are new intervals that do not reach the known ones. The endpoint $p=1$ stays open in every dimension. The replay prints 46 checks and takes about one minute; it needs mpmath. [Statement and method](lp-sign-projection-gap.md)
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/lp-sign-projection-gap-certificate.py
+~~~
+
+Appendix M constructs two degree-twenty-nine sources with the same canonical moments of orders one through seven and opposite signs of $D=175p_8-3r^4$, and leaves the minimal degree open. On the balanced doubly critical slice the squares $w_j=v_j^2$ satisfy $\sum w=1$, $\sum w^2=1/5$, $\sum w^3=2/35$ and $p_8=\sum w^4$, so a lower bound for $D$ is a minimum of $\sum w^4$ over a compact set. A Lagrange argument shows that a minimiser takes exactly three distinct positive values, which leaves finitely many multiplicity types; the replay solves all 406 types of total multiplicity at most 24 by resultants and ball arithmetic. Results: among symmetric sources $z\prod_j(1-cq_jz^2)$ the minimal degree of a pair with opposite signs of $D$ is exactly $23$; every real-rooted source on the slice with at most $17$ nonzero roots has $D>0$, and an explicit pair of degree $19$ with common drift $117/100$ exists, so $19$ is the minimum when a common nonzero drift is allowed; with zero drift an explicit pair of degree $21$ exists, so the minimum is $19$, $20$ or $21$; with $p_1=p_5=p_7=0$ and no symmetry it lies between $19$ and $23$. The explicit pairs are given by rational data and checked with Newton's identities in rational arithmetic. The default run prints 32 checks in a few seconds and needs python-flint; `--full` repeats the elimination with sympy and mpmath. [Statement and proofs](opposite-clock-sources-minimal-degree.md)
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/opposite-clock-sources-minimal-degree-certificate.py
+~~~
+
+A [supplement](opposite-clock-sources-odd-moment-families.md) settles the two families that note left open. With zero drift the minimal degree is exactly $21$: every real-rooted source on the slice with $p_1=0$ and at most $19$ nonzero roots has $D>0$. With $p_1=p_5=p_7=0$ and no symmetry it is exactly $23$: every such source with at most $21$ nonzero roots has $D>0$. Second-order optimality conditions reduce a minimiser of $p_8$ to finitely many multiplicity types with at most seven values ($178$ and $675$ cases), and the replay excludes each type by a subdivision into dyadic boxes whose leaves are decided by comparisons of integers; floating point only proposes the subdivision. The run needs numpy and takes about seven minutes. A separately written [second-reader check](replay/opposite-clock-sources-second-reader-check.py) redoes the lower bounds of the first note by its own subdivision and recomputes the three explicit pairs in rational arithmetic; it needs sympy and takes a few seconds.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/opposite-clock-sources-odd-moment-families-certificate.py
+python3 -B experiments/quantum-geometry/replay/opposite-clock-sources-second-reader-check.py
+~~~
+
+Appendix J.3 proves that $\rho_{ii}>N(R)$ forces the orbit of the throat beat into slot $i$ for every continuous function $N$ on positive semidefinite matrices that is homogeneous and subadditive, satisfies $N(Q(R))\le N(R)^2$, and lies above $c^2\lambda_{\max}$ and below the squared length on rank-one matrices. It proves subadditivity for the rungs $N_0$, $N_1$ and $N_2$ of the ladder $N_n(R)=\mu(Q^n(R))^{1/2^n}$ and leaves $n\ge3$ open. The note proves a squaring lemma: if $F$ is convex, homogeneous of degree one, and has a positive semidefinite gradient on the image of $Q$, then $F(Q(\cdot))^{1/2}$ is convex. With it, $N_1$ and $N_2$ are subadditive in every dimension by a second proof, and $N_3$ is subadditive on matrices that occupy two slots, for every strength; the last step is an exact certificate that a $2\times2$ polynomial gradient is positive semidefinite, by 120 nonnegative Bernstein coefficients. For a state on three slots the criterion $\rho_{ii}>N_3(R)$ is therefore proved, and in the example of the page the proved range moves from $c<0.5885$ to $c<0.6021$. Two exact examples show that the hypothesis of the lemma fails for $N_2$ on four slots and for $N_3$ on three, so this argument stops there. A [supplement](weight-ladder-three-slot-gradient.md) gives an exact example at $c=\tfrac1{20}$ where it already fails for $N_2$ on three slots, so the lemma cannot give $N_3$ on three slots; at six hundred exact failure points the active piece of $N_3$ still has a positive semidefinite Hessian. They are not counterexamples to subadditivity, which stays open for $N_3$ on three or more slots, for every $n\ge4$ and for the limit $G$. The replay needs only the standard library; `--samples` adds an exact test at random rational points, which is evidence and not a proof. [Statement and proofs](weight-ladder-subadditivity.md) For two slots and every rung the gradient condition is still open; a [second supplement](weight-ladder-two-slot-gradient.md) proves it in the limit where one slot empties and records where an inductive proof gets stuck.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/weight-ladder-subadditivity-certificate.py
+python3 -B experiments/quantum-geometry/replay/weight-ladder-three-slot-gradient-certificate.py
+python3 -B experiments/quantum-geometry/replay/weight-ladder-two-slot-gradient-certificate.py
+~~~

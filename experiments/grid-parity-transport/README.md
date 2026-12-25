@@ -1,5 +1,14 @@
 # Rectangular-grid parity and port transport
 
+From this directory, install the released program with [mise](https://mise.jdx.dev) and run it:
+
+```sh
+mise trust mise.toml
+mise exec http:trureturing-grid-parity-transport -- trureturing-grid-parity-transport --output parity-transport-verification.json
+```
+
+`mise.toml` pins the release and its SHA-256 for macOS arm64, Linux x86-64 and Linux arm64.
+
 Run `trureturing-grid-parity-transport` to reproduce the finite regression experiment from the rectangular-grid manuscript. The four progress lines give the grid dimensions and the number of feasible pairs. The command then prints the full JSON result and writes it to `parity-transport-verification.json`. Use `--output PATH` to choose a destination.
 
 The experiment enumerates the incidence ranks of all labelled graphs on one to five vertices, the action of S4 on the three pairings, lattice-step signatures through length seven, four finite rectangular grids and sharp paths of lengths two through sixty. The reported 4×6 example records the overloaded component and its compensating capacity. Pairing selection follows the original integer-seeded MT19937 sequence. The result's `script_sha256` identifies the author's Python source used to define the experiment.

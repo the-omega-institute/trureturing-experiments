@@ -1,0 +1,129 @@
+-- 复核笔记 第 5.7 节：把 M2 直接用于算术句 Φ_ar（图像用 β 函数写），L0 一侧只要可表示性的正方向。
+-- 只用带余除法的存在与唯一，以及沿码归纳；不需要中国剩余定理，也从不构造码。
+
+-- ================================================================ 带余除法
+theorem le_succ {a : Nat} {b : Nat} : le a b → le (succ a) (succ b) := fun ⟨d, h⟩ => ⟨d, trans (N3 a d) (congrArg succ h)⟩
+theorem le_mulr (M : Nat) {a : Nat} {b : Nat} : le a b → le (a * M) (b * M) :=
+  fun ⟨d, h⟩ => ⟨d * M, trans (symm (N12b a d M)) (congrArg (fun t => t * M) h)⟩
+theorem le_addl (n : Nat) {a : Nat} {b : Nat} : le a b → le (n + a) (n + b) :=
+  fun ⟨d, h⟩ => ⟨d, trans (N5 n a d) (congrArg (fun t => n + t) h)⟩
+theorem div_lt {M : Nat} {q : Nat} {q' : Nat} {r : Nat} {r' : Nat} (h : q * M + r = q' * M + r') (hr : le (succ r) M) (hq : le (succ q) q') : False :=
+  O6 (q * M + r) (subst (fun t => le (succ (q * M + r)) t) (symm h)
+    (O2 {_} {q * M + M} (le_addl (q * M) {succ r} {M} hr)
+      (O2 {_} {q' * M} (subst (fun t => le t (q' * M)) (N10 q M) (le_mulr M hq)) (O1b (q' * M) r'))))
+theorem div_uniq {M : Nat} {q : Nat} {q' : Nat} {r : Nat} {r' : Nat} (h : q * M + r = q' * M + r') (hr : le (succ r) M) (hr' : le (succ r') M) : r = r' :=
+  Or.elim (O7 q q') (fun hq => False.elim (div_lt {M} {q} {q'} h hr hq))
+    (fun h1 => Or.elim h1 (fun e => N6 (q' * M) r r' (subst (fun t => t * M + r = q' * M + r') e h))
+      (fun hq => False.elim (div_lt {M} {q'} {q} (symm h) hr' hq)))
+theorem div_ex (m : Nat) : (c : Nat) → ∃ q : Nat, ∃ r : Nat, q * succ m + r = c ∧ le (succ r) (succ m) :=
+  Nat.ind (fun c => ∃ q : Nat, ∃ r : Nat, q * succ m + r = c ∧ le (succ r) (succ m))
+    ⟨0, 0, trans {_} {_} {0 * succ m} refl (N9 (succ m)), O1c m⟩
+    (fun c ⟨q, r, h, hr⟩ => Or.elim (O4 hr)
+      (fun h1 => ⟨q, succ r, congrArg succ h, le_succ h1⟩)
+      (fun e => ⟨succ q, 0, trans {_} {_} {succ q * succ m} refl (trans (N10 q (succ m)) (trans (congrArg (fun t => q * succ m + t) (symm e)) (congrArg succ h))), O1c m⟩))
+
+-- ================================================================ β 关系：β(c,d,i) = c mod (1 + (i+1)d)
+def mu (d : Nat) (i : Nat) : Nat := succ (succ i * d)
+def BtN (c : Nat) (d : Nat) (i : Nat) (w : Nat) : Prop := le (succ w) (mu d i) ∧ ∃ q : Nat, q * mu d i + w = c
+theorem BtN_fun {c : Nat} {d : Nat} {i : Nat} {w : Nat} {w' : Nat} : BtN c d i w → BtN c d i w' → w = w' :=
+  fun ⟨h, q, e⟩ ⟨h', q', e'⟩ => div_uniq {mu d i} {q} {q'} (trans e (symm e')) h h'
+theorem BtN_ex (c : Nat) (d : Nat) (i : Nat) : ∃ w : Nat, BtN c d i w :=
+  let ⟨q, r, h, hr⟩ := div_ex (succ i * d) c; ⟨r, hr, q, h⟩
+
+def muD (d : D) (i : D) : D := succD (mulD (succD i) d)
+def BtStar (c : D) (d : D) (i : D) (w : D) : Prop :=
+  LeStar (succD w) (muD d i) ∧ ¬ ∀ q : D, SD q → ¬ (Lv0 q zeroD ∧ eqv (addD (mulD q (muD d i)) w) c)
+theorem Bt_fwd {c : D} {d : D} {i : D} {w : D} (hc : IsNat c) : BtStar c d i w → ¬ ¬ BtN (toNat c) (toNat d) (toNat i) (toNat w) :=
+  fun ⟨h1, h2⟩ n => h2 (fun q _ ⟨_, e⟩ =>
+    n ⟨Iff.mp (S1 _ _) (Iff.mp (le_repr {succD w} {muD d i} refl) h1), toNat q, Iff.mp (eqv_nat_iff refl hc) e⟩)
+theorem Bt_bwd {c : D} {d : D} {i : D} {w : D} (hc : IsNat c) : BtN (toNat c) (toNat d) (toNat i) (toNat w) → BtStar c d i w :=
+  fun ⟨h1, q, e⟩ => ⟨Iff.mpr (le_repr {succD w} {muD d i} refl) (Iff.mpr (S1 _ _) h1),
+    fun f => f (natD q) trivial ⟨⟨refl, refl⟩, Iff.mpr (eqv_nat_iff refl hc) e⟩⟩
+
+-- ================================================================ 算术图像的译式与通用引理（只有正方向）
+def GrAr (g0 : D) (St : D → D → D → Prop) (k : D) (y : D) : Prop :=
+  ¬ ∀ c : D, SD c → ¬ (Lv0 c zeroD ∧ ¬ ∀ d : D, SD d → ¬ (Lv0 d zeroD ∧
+    BtStar c d zeroD g0 ∧ BtStar c d k y ∧
+    ∀ u : D, SD u → Lv0 u zeroD → LeStar (succD u) k → ∀ w : D, SD w → Lv0 w zeroD → ∀ w' : D, SD w' → Lv0 w' zeroD →
+      BtStar c d u w → BtStar c d (succD u) w' → St u w w'))
+theorem template_ar (G : Nat → Nat) (H : Nat → Nat → Nat) (hG : ∀ u : Nat, G (succ u) = H u (G u)) (St : D → D → D → Prop)
+  (hSt : ∀ u w w' : Nat, St (natD u) (natD w) (natD w') → w' = H u w) {k : D} {y : D} (hk : IsNat k) :
+  GrAr (natD (G 0)) St k y → toNat y = G (toNat k) :=
+  fun h => stab_of_em (natEM (toNat y) (G (toNat k))) (fun ne => h (fun c _ ⟨hc, hd⟩ => hd (fun d _ ⟨_, h0, hy, hs⟩ =>
+    let key : ∀ u : Nat, le u (toNat k) → ∀ w : Nat, BtN (toNat c) (toNat d) u w → w = G u :=
+      Nat.ind (fun u => le u (toNat k) → ∀ w : Nat, BtN (toNat c) (toNat d) u w → w = G u)
+        (fun _ w b => stab_of_em (natEM w (G 0)) (fun n => Bt_fwd {c} {d} {zeroD} {natD (G 0)} (And.r hc) h0 (fun b0 => n (BtN_fun b b0))))
+        (fun u ih hu w' b' =>
+          let ⟨w, b⟩ := BtN_ex (toNat c) (toNat d) u;
+          let e : w = G u := ih (O2 (O3 (O1a u)) hu) w b;
+          let e' : w' = H u w := hSt u w w' (hs (natD u) trivial ⟨refl, refl⟩ (Iff.mpr (le_repr {succD (natD u)} {k} hk) (Iff.mpr (S1 _ _) hu))
+            (natD w) trivial ⟨refl, refl⟩ (natD w') trivial ⟨refl, refl⟩
+            (Bt_bwd {c} {d} {natD u} {natD w} (And.r hc) b) (Bt_bwd {c} {d} {succD (natD u)} {natD w'} (And.r hc) b'));
+          trans e' (trans (congrArg (H u) e) (symm (hG u))));
+    Bt_fwd {c} {d} {k} {y} (And.r hc) hy (fun b => ne (key (toNat k) (O1a (toNat k)) (toNat y) b)))))
+
+-- ================================================================ 五个实例
+def oneD : D := succD zeroD
+def StPwA (a : D) (u : D) (w : D) (w' : D) : Prop := eqv w' (mulD w a)
+theorem pw_ar (a : D) {k : D} {y : D} (hk : IsNat k) : GrAr oneD (StPwA a) k y → toNat y = pw (toNat a) (toNat k) :=
+  template_ar (pw (toNat a)) (fun _ v => v * toNat a) (fun _ => refl) (StPwA a) (fun u w w' e => toNat_cong e) hk
+def StFactA (u : D) (w : D) (w' : D) : Prop := eqv w' (mulD w (succD u))
+theorem fact_ar {k : D} {y : D} (hk : IsNat k) : GrAr oneD StFactA k y → toNat y = fact (toNat k) :=
+  template_ar fact (fun u v => v * succ u) (fun _ => refl) StFactA (fun u w w' e => toNat_cong e) hk
+def StAA (e : D) (u : D) (w : D) (w' : D) : Prop :=
+  ¬ ∀ z : D, SD z → ¬ (Lv0 z zeroD ∧ GrAr oneD (StPwA e) (succD u) z ∧ eqv w' (addD (mulD (succD u) w) z))
+theorem rhsA_ar (e : D) {k : D} {y : D} (hk : IsNat k) : GrAr oneD (StAA e) k y → toNat y = rhsA (toNat e) (toNat k) :=
+  template_ar (rhsA (toNat e)) (fun u v => succ u * v + pw (toNat e) (succ u)) (fun _ => refl) (StAA e)
+    (fun u w w' h => stab_of_em (natEM w' (succ u * w + pw (toNat e) (succ u))) (fun n => h (fun z _ ⟨_, hz, hw⟩ =>
+      n (trans (toNat_cong hw) (congrArg (fun t => succ u * w + t) (pw_ar e {succD (natD u)} {z} refl hz)))))) hk
+def StIsqA (u : D) (w : D) (w' : D) : Prop :=
+  (LeStar (mulD (succD w) (succD w)) (succD u) → eqv w' (succD w)) ∧ (¬ LeStar (mulD (succD w) (succD w)) (succD u) → eqv w' w)
+theorem isq_ar {k : D} {y : D} (hk : IsNat k) : GrAr zeroD StIsqA k y → toNat y = isq (toNat k) :=
+  template_ar isq (fun u v => cnd (cIsq u v) (succ v) v) (fun _ => refl) StIsqA
+    (fun u w w' ⟨h1, h2⟩ => Or.elim (B1a (cIsq u w))
+      (fun hc => trans (toNat_cong (h1 (Iff.mpr (le_repr {mulD (succD (natD w)) (succD (natD w))} {succD (natD u)} refl) hc))) (symm (cnd_true hc)))
+      (fun hc => trans (toNat_cong (h2 (fun hl => false_ne_true (trans (symm hc) (Iff.mp (le_repr {mulD (succD (natD w)) (succD (natD w))} {succD (natD u)} refl) hl))))) (symm (cnd_false hc)))) hk
+def StBlA (u : D) (w : D) (w' : D) : Prop :=
+  ¬ ∀ z : D, SD z → ¬ (Lv0 z zeroD ∧ GrAr oneD (StPwA (succD oneD)) w z ∧ (LeStar z (succD u) → eqv w' (succD w)) ∧ (¬ LeStar z (succD u) → eqv w' w))
+theorem bl_ar {k : D} {y : D} (hk : IsNat k) : GrAr zeroD StBlA k y → toNat y = bl (toNat k) :=
+  template_ar bl (fun u v => cnd (cBl u v) (succ v) v) (fun _ => refl) StBlA
+    (fun u w w' h => stab_of_em (natEM w' (cnd (cBl u w) (succ w) w)) (fun n => h (fun z _ ⟨_, hz, h1, h2⟩ =>
+      let ez : toNat z = pw 2 w := pw_ar (succD oneD) {natD w} {z} refl hz;
+      n (Or.elim (B1a (cBl u w))
+        (fun hc => trans (toNat_cong (h1 (Iff.mpr (le_repr {z} {succD (natD u)} refl) (subst (fun t => leb t (succ u) = true) (symm ez) hc)))) (symm (cnd_true hc)))
+        (fun hc => trans (toNat_cong (h2 (fun hl => false_ne_true (trans (symm hc) (subst (fun t => leb t (succ u) = true) ez (Iff.mp (le_repr {z} {succD (natD u)} refl) hl)))))) (symm (cnd_false hc))))))) hk
+
+-- ================================================================ R_ar、Φ_ar 与末步
+def PsiAr (m : D) (i : D) (b : D) (f : D) (r : D) (l : D) : Prop :=
+  GrAr zeroD StIsqA m i ∧ GrAr zeroD StBlA m b ∧ GrAr oneD StFactA (addD (ehat m i b) (ehat m i b)) f ∧
+  GrAr oneD (StAA (ehat m i b)) (addD (ehat m i b) (ehat m i b)) r ∧ LeStar oneD l ∧ CMStar m l ∧ LeStar (mulD f l) r
+def RArStar (m : D) : Prop :=
+  ¬ ∀ i : D, SD i → ¬ (Lv0 i zeroD ∧ ¬ ∀ b : D, SD b → ¬ (Lv0 b zeroD ∧
+  ¬ ∀ f : D, SD f → ¬ (Lv0 f zeroD ∧ ¬ ∀ r : D, SD r → ¬ (Lv0 r zeroD ∧
+  ¬ ∀ l : D, SD l → ¬ (Lv0 l zeroD ∧ PsiAr m i b f r l)))))
+def PhiArStar : Prop := ∀ m : D, SD m → Lv0 m zeroD → LeStar oneD m → RArStar m
+theorem PsiAr_core (m : Nat) (i : D) (b : D) (f : D) (r : D) (l : D) (hl : IsNat l) (hr : IsNat r) : PsiAr (natD m) i b f r l → core m = true :=
+  fun ⟨h1, h2, h3, h4, h5, h6, h7⟩ =>
+    let ei : toNat i = isq m := isq_ar {natD m} {i} refl h1;
+    let eb : toNat b = bl m := bl_ar {natD m} {b} refl h2;
+    let e : Nat := m + isq m * (bl m * bl m);
+    let ee : toNat (ehat (natD m) i b) = m + isq m * (bl m * bl m) :=
+      trans (congrArg (fun t => m + t * (toNat b * toNat b)) ei) (congrArg (fun t => m + isq m * (t * t)) eb);
+    let ef : toNat f = fact (e + e) := trans (fact_ar {addD (ehat (natD m) i b) (ehat (natD m) i b)} {f} refl h3) (congrArg (fun t => fact (t + t)) ee);
+    let er : toNat r = rhsA e (e + e) :=
+      trans (rhsA_ar (ehat (natD m) i b) {addD (ehat (natD m) i b) (ehat (natD m) i b)} {r} refl h4) (congrArg (fun t => rhsA t (t + t)) ee);
+    let b5 : leb 1 (toNat l) = true := Iff.mp (le_repr {succD zeroD} {l} hl) h5;
+    let b6 : cmb m (toNat l) = true := Iff.mp (cm_repr m hl) h6;
+    let b7 : leb (fact (e + e) * toNat l) (rhsA e (e + e)) = true :=
+      subst (fun t => leb (fact (e + e) * toNat l) t = true) er
+        (subst (fun t => leb (t * toNat l) (toNat r) = true) ef (Iff.mp (le_repr {mulD f l} {r} hr) h7));
+    Iff.mpr (S3 (fun l => band (leb 1 l) (band (cmb m l) (leb (fact (e + e) * l) (rhsA e (e + e))))) (rhsA e (e + e)))
+      ⟨toNat l, O2 (O10a {toNat l} (fact (e + e)) (S6 (e + e))) (Iff.mp (S1 _ _) b7),
+       Iff.mpr (B1b _ _) ⟨b5, Iff.mpr (B1b _ _) ⟨b6, b7⟩⟩⟩
+theorem R_ar_fwd (m : Nat) (h : RArStar (natD m)) : core m = true :=
+  stab_of_em (boolEM (core m) true) (fun nq =>
+    h (fun i _ ⟨_, hi⟩ => hi (fun b _ ⟨_, hb⟩ => hb (fun f _ ⟨_, hf⟩ => hf (fun r _ ⟨nr, hr⟩ => hr (fun l _ ⟨nl, hl⟩ =>
+      nq (PsiAr_core m i b f r l (And.r nl) (And.r nr) hl)))))))
+theorem final_ar (h : PhiArStar) : (m : Nat) → Rpsi m = true :=
+  Nat.ind (fun m => Rpsi m = true) refl
+    (fun m _ => R_ar_fwd (succ m) (h (natD (succ m)) trivial ⟨refl, refl⟩ (Iff.mpr (le_repr {succD zeroD} {natD (succ m)} refl) refl)))

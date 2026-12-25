@@ -1,0 +1,105 @@
+-- 原文第 2 节的定义。match 写成递归子；Bool × Nat 用 Prod；结构体 SE 用 Prod。
+def Idx : Type := Prod Bool Nat
+def N (k : Nat) : Type := Nat.recT (fun _ => Type) Nat (fun _ X => X → Prop) k
+def M (k : Nat) : Type := Nat.recT (fun _ => Type) (Sigma N) (fun _ X => X → Prop) k
+def Ty (p : Idx) : Type := Prod.recT (fun _ => Type) (fun b k => Bool.recT (fun _ => Type) (N k) (M k) b) p
+def D : Type := Sigma Ty
+
+def fst {A : Type} {B : A → Type} (s : Sigma B) : A := Sigma.rec (fun _ => A) (fun a _ => a) s
+def snd {A : Type} {B : A → Type} (s : Sigma B) : B (fst s) := Sigma.rec (fun s => B (fst s)) (fun _ b => b) s
+def pfst {A : Type} {B : Type} (s : Prod A B) : A := Prod.rec (fun _ => A) (fun a _ => a) s
+def psnd {A : Type} {B : Type} (s : Prod A B) : B := Prod.rec (fun _ => B) (fun _ b => b) s
+
+def SE (A : Type) : Type := Prod (A → Prop) (A → A → Prop)
+def S {A : Type} (p : SE A) : A → Prop := pfst p
+def E {A : Type} (p : SE A) : A → A → Prop := psnd p
+def succSE {A : Type} (p : SE A) : SE (A → Prop) :=
+  pair (fun X => ((x : A) → X x → S p x) ∧ ((x : A) → S p x → ¬ ¬ X x → X x) ∧ ((x : A) → (y : A) → S p x → S p y → E p x y → X x → X y))
+       (fun X Y => (x : A) → S p x → (X x ↔ Y x))
+
+def trN {j : Nat} {j' : Nat} (h : j = j') (x : N j) : N j' := Eq.rec (fun i _ => N i) x h
+def trTy {p : Idx} {q : Idx} (h : p = q) (x : Ty p) : Ty q := Eq.rec (fun r _ => Ty r) x h
+
+def seN (k : Nat) : SE (N k) := Nat.rec (fun k => SE (N k)) (pair (fun _ => True) (fun x y => x = y)) (fun _ p => succSE p) k
+def seM (k : Nat) : SE (M k) := Nat.rec (fun k => SE (M k))
+  (pair (fun a => S (seN (fst a)) (snd a))
+        (fun a b => ∃ h : fst a = fst b, E (seN (fst b)) (trN h (snd a)) (snd b)))
+  (fun _ p => succSE p) k
+def seTy (p : Idx) : SE (Ty p) := Prod.rec (fun p => SE (Ty p)) (fun b k => Bool.rec (fun b => SE (Ty (b, k))) (seN k) (seM k) b) p
+
+def SD (a : D) : Prop := S (seTy (fst a)) (snd a)
+def eqv (a : D) (b : D) : Prop := ∃ h : fst a = fst b, E (seTy (fst b)) (trTy h (snd a)) (snd b)
+
+def memTy : (q : Idx) → Ty q → D → Prop :=
+  Prod.rec (fun q => Ty q → D → Prop) (fun b k =>
+    Bool.rec (fun b => Ty (b, k) → D → Prop)
+      (Nat.rec (fun k => Ty (false, k) → D → Prop) (fun _ _ => False)
+        (fun l _ X a => ∃ h : fst a = (false, l), X (trTy h (snd a))) k)
+      (Nat.rec (fun k => Ty (true, k) → D → Prop) (fun _ _ => False)
+        (fun l _ X a => ∃ h : fst a = (true, l), X (trTy h (snd a))) k)
+      b)
+def mem (a : D) (b : D) : Prop := memTy (fst b) (snd b) a
+
+def toNatTy : (p : Idx) → Ty p → Nat :=
+  Prod.rec (fun p => Ty p → Nat) (fun b k =>
+    Bool.rec (fun b => Ty (b, k) → Nat)
+      (Nat.rec (fun k => Ty (false, k) → Nat) (fun n => n) (fun _ _ _ => zero) k)
+      (fun _ => zero) b)
+def toNat (a : D) : Nat := toNatTy (fst a) (snd a)
+
+-- DF10 用自定义的加法、乘法（对第二参数递归），不依赖核心库
+def add (n : Nat) (m : Nat) : Nat := Nat.rec (fun _ => Nat) n (fun _ r => succ r) m
+def mul (n : Nat) (m : Nat) : Nat := Nat.rec (fun _ => Nat) zero (fun _ r => r + n) m
+
+def natD (n : Nat) : D := ⟨(false, zero), n⟩
+def zeroD : D := natD zero
+def succD (a : D) : D := natD (succ (toNat a))
+def addD (a : D) (b : D) : D := natD (toNat a + toNat b)
+def mulD (a : D) (b : D) : D := natD (toNat a * toNat b)
+
+def iotaTy : (p : Idx) → Ty p → D :=
+  Prod.rec (fun p => Ty p → D) (fun b j =>
+    Bool.rec (fun b => Ty (b, j) → D) (fun v => ⟨(true, zero), ⟨j, v⟩⟩) (fun _ => zeroD) b)
+def iotaD (k : D) (a : D) : D := iotaTy (fst a) (snd a)
+
+def IsNat (k : D) : Prop := fst k = (false, zero)
+def Lv0 (a : D) (k : D) : Prop := IsNat k ∧ fst a = (false, toNat k)
+def Lv1 (a : D) (k : D) : Prop := IsNat k ∧ fst a = (true, toNat k)
+
+-- ---------------------------------------------------------------- DF1–DF10，逐条用 refl 检查，变量 k l j n m 都是自由变量
+prim Eq1 : {A : Type1} → A → A → Prop
+prim refl1 : {A : Type1} → {a : A} → Eq1 a a
+theorem DF1a : Eq1 (N zero) Nat := refl1
+theorem DF1b (k : Nat) : Eq1 (N (succ k)) (N k → Prop) := refl1
+theorem DF1c : Eq1 (M zero) (Sigma N) := refl1
+theorem DF1d (k : Nat) : Eq1 (M (succ k)) (M k → Prop) := refl1
+theorem DF2a (k : Nat) : Eq1 (Ty (false, k)) (N k) := refl1
+theorem DF2b (k : Nat) : Eq1 (Ty (true, k)) (M k) := refl1
+theorem DF2c (k : Nat) : seTy (false, k) = seN k := refl
+theorem DF2d (k : Nat) : seTy (true, k) = seM k := refl
+theorem DF3a : seN zero = pair (fun _ => True) (fun x y => x = y) := refl
+theorem DF3b (k : Nat) : seN (succ k) = succSE (seN k) := refl
+theorem DF3c (k : Nat) : seM (succ k) = succSE (seM k) := refl
+theorem DF4a {p : Idx} (x : Ty p) : trTy refl x = x := refl
+theorem DF4b {j : Nat} (x : N j) : trN refl x = x := refl
+theorem DF5a (n : Nat) : toNat (natD n) = n := refl
+theorem DF5b (n : Nat) : fst (natD n) = (false, zero) := refl
+theorem DF5c (n : Nat) : SD (natD n) = True := refl
+theorem DF6a (a : D) : succD a = natD (succ (toNat a)) := refl
+theorem DF6b (a : D) (b : D) : addD a b = natD (toNat a + toNat b) := refl
+theorem DF6c (a : D) (b : D) : mulD a b = natD (toNat a * toNat b) := refl
+theorem DF7a (l : Nat) (X : Ty (false, succ l)) (a : D) : mem a ⟨(false, succ l), X⟩ = (∃ h : fst a = (false, l), X (trTy h (snd a))) := refl
+theorem DF7b (l : Nat) (X : Ty (true, succ l)) (a : D) : mem a ⟨(true, succ l), X⟩ = (∃ h : fst a = (true, l), X (trTy h (snd a))) := refl
+theorem DF7c (X : Ty (false, zero)) (a : D) : mem a ⟨(false, zero), X⟩ = False := refl
+theorem DF7d (X : Ty (true, zero)) (a : D) : mem a ⟨(true, zero), X⟩ = False := refl
+theorem DF8a (k : Nat) (v : N k) : SD ⟨(false, k), v⟩ = S (seN k) v := refl
+theorem DF8b (k : Nat) (X : N k → Prop) : SD ⟨(false, succ k), X⟩ =
+  (((x : N k) → X x → S (seN k) x) ∧ ((x : N k) → S (seN k) x → ¬ ¬ X x → X x) ∧ ((x : N k) → (y : N k) → S (seN k) x → S (seN k) y → E (seN k) x y → X x → X y)) := refl
+theorem DF9 (k : D) (j : Nat) (v : N j) : iotaD k ⟨(false, j), v⟩ = ⟨(true, zero), ⟨j, v⟩⟩ := refl
+theorem DF10a (n : Nat) : n + zero = n := refl
+theorem DF10b (n : Nat) (m : Nat) : n + succ m = succ (n + m) := refl
+theorem DF10c (n : Nat) : n * zero = zero := refl
+theorem DF10d (n : Nat) (m : Nat) : n * succ m = n * m + n := refl
+-- toNatTy、iotaTy 在变量层号上不卡住（true 支不对层号分情形；iota 的 false 支也不分）
+theorem DF11 (k : Nat) (v : Ty (true, k)) : toNat ⟨(true, k), v⟩ = zero := refl
+theorem DF12 (k : D) (j : Nat) (v : Ty (true, j)) : iotaD k ⟨(true, j), v⟩ = zeroD := refl

@@ -1,0 +1,824 @@
+"""Finite replay for holonomy-with-moving-centres.md.
+
+A state is w = (p, n) with p, n in F_2^3, coded as the integer sum_k 4^k (p_k + 2 n_k).  The digits
+0, 1, 2, 3 are the elements 0, 1, omega, omega^2 of F_4, so addition is XOR and multiplication by
+omega is (p, n) -> (n, p + n).
+
+    tau_v(w) = w + v          chart   T_a = tau_{a+42}
+    rotation R_a(w) = a + omega (w + a)
+    gate step Phi_u(p, n) = (n, p + F(n, u)),  F_k = 0, 1, n_{k+1}, 1 + n_{k+1} n_{k+2} for u_k = 0, 1, 2, 3
+    carried step Phi_u^[c] = tau_c Phi_u tau_c;  a cell with centre a uses c = a + 42.
+
+Permutations are byte strings of length 256 that fix all points beyond the degree in use.  Then
+"g after f" is f.translate(g).
+
+  Part 0  conventions and the printed formulas of the book
+  Part 1  Theorem A: generators, coset principle, largest group (steps in S_4)
+  Part 2  Theorem B: rotations about moving centres
+  Part 3  Theorem C: affine steps
+  Part 4  Theorem D: gate words
+  Part 5  Theorem E and the largest groups, by Schreier-Sims
+
+Group orders are computed with a deterministic Schreier-Sims algorithm: every Schreier generator is
+sifted, so the product of the orbit lengths is the exact order.
+
+Standard library only, no input, fixed random seed.
+
+Run:
+    python3 experiments/quantum-geometry/ch39-structure-theorems/holonomy-with-moving-centres.py
+"""
+
+import itertools
+import math
+import random
+import sys
+from collections import Counter
+
+CHECKS = 0
+FAILURES = 0
+
+
+def check(label, got, expected):
+    global CHECKS, FAILURES
+    CHECKS += 1
+    if got == expected:
+        print("ok   " + label, flush=True)
+    else:
+        FAILURES += 1
+        print("FAIL %s: got %r, expected %r" % (label, got, expected), flush=True)
+
+
+rng = random.Random(3920)
+ONE = bytes(range(256))
+TAIL = ONE[64:]
+
+
+# ---------------------------------------------------------------------------
+# Permutations
+# ---------------------------------------------------------------------------
+
+def perm(images):
+    images = bytes(images)
+    return images + ONE[len(images):]
+
+
+def mul(*fs):
+    """mul(f, g, h) is f after g after h."""
+    r = fs[-1]
+    for f in reversed(fs[:-1]):
+        r = r.translate(f)
+    return r
+
+
+def inv(f):
+    r = bytearray(256)
+    for i, x in enumerate(f):
+        r[x] = i
+    return bytes(r)
+
+
+def power(f, e):
+    r = ONE
+    while e:
+        if e & 1:
+            r = r.translate(f)
+        f = f.translate(f)
+        e >>= 1
+    return r
+
+
+def commute(f, g):
+    return f.translate(g) == g.translate(f)
+
+
+def cycle_type(f, degree=64):
+    seen, out = set(), Counter()
+    for i in range(degree):
+        if i not in seen:
+            length = 0
+            while i not in seen:
+                seen.add(i)
+                i = f[i]
+                length += 1
+            out[length] += 1
+    return dict(out)
+
+
+def is_even(f):
+    return sum((length - 1) * m for length, m in cycle_type(f).items()) % 2 == 0
+
+
+def listed(gens, limit=400):
+    """All elements of a small group."""
+    seen, todo = {ONE}, [ONE]
+    for x in todo:
+        for g in gens:
+            y = x.translate(g)
+            if y not in seen:
+                seen.add(y)
+                todo.append(y)
+                assert len(seen) <= limit
+    return seen
+
+
+class Chain:
+    """Stabiliser chain of a permutation group (deterministic Schreier-Sims)."""
+
+    def __init__(self, base=0, degree=64):
+        self.b, self.degree = base, degree
+        self.gens, self.tr, self.ti, self.sub = [], {base: ONE}, {base: ONE}, None
+
+    def contains(self, g):
+        c = self
+        while c is not None:
+            t = c.ti.get(g[c.b])
+            if t is None:
+                return False
+            g = g.translate(t)
+            if g == ONE:
+                return True
+            c = c.sub
+        return g == ONE
+
+    def insert(self, g):
+        if self.contains(g):
+            return False
+        if self.sub is None and self.b + 1 < self.degree:
+            self.sub = Chain(self.b + 1, self.degree)
+        self.gens.append(g)
+        todo = [(p, g) for p in list(self.tr)]
+        while todo:
+            p, s = todo.pop()
+            u = self.tr[p].translate(s)
+            q = s[p]
+            if q not in self.tr:
+                self.tr[q], self.ti[q] = u, inv(u)
+                todo += [(q, x) for x in self.gens]
+            else:
+                r = u.translate(self.ti[q])
+                if r != ONE:
+                    self.sub.insert(r)
+        return True
+
+    def order(self):
+        n, c = 1, self
+        while c is not None:
+            n *= len(c.tr)
+            c = c.sub
+        return n
+
+
+def group_order(gens):
+    c = Chain()
+    for g in gens:
+        c.insert(g)
+    return c.order()
+
+
+def largest(steps):
+    """Order of N_S, the normal closure of {s^-1 s'} in <S>, and generators of it.  It is the closure
+    of {s0^-1 s} under conjugation by s0, because <S> is generated by s0 and these elements."""
+    steps = sorted(set(steps))
+    s0, s0i = steps[0], inv(steps[0])
+    chain, gens, todo = Chain(), [], [mul(s0i, s) for s in steps[1:]]
+    while todo:
+        d = todo.pop()
+        if chain.insert(d):
+            gens.append(d)
+            todo.append(mul(s0i, d, s0))
+    return chain.order(), gens
+
+
+# ---------------------------------------------------------------------------
+# States, rotations, gate words
+# ---------------------------------------------------------------------------
+
+def enc(p, n):
+    return sum((((p >> k) & 1) + 2 * ((n >> k) & 1)) << (2 * k) for k in range(3))
+
+
+def dec(w):
+    return (sum(((w >> (2 * k)) & 1) << k for k in range(3)),
+            sum(((w >> (2 * k + 1)) & 1) << k for k in range(3)))
+
+
+DEC = [dec(w) for w in range(64)]
+TAU = [perm(w ^ v for w in range(64)) for v in range(64)]
+OM = perm(enc(n, p ^ n) for p, n in DEC)
+OM2 = mul(OM, OM)
+OMP = [ONE, OM, OM2]
+
+
+def carry(f, c):
+    """tau_c f tau_c"""
+    return mul(TAU[c], f, TAU[c])
+
+
+R = [carry(OM, a) for a in range(64)]
+RI = [inv(r) for r in R]
+CH = [TAU[a ^ 42] for a in range(64)]
+
+
+def is_translation(f):
+    return f == TAU[f[0]]
+
+
+def is_affine(f):
+    return all(f[a ^ b] == f[a] ^ f[b] ^ f[0] for a in range(64) for b in (1, 2, 4, 8, 16, 32))
+
+
+def bit(x, k):
+    return (x >> (k % 3)) & 1
+
+
+def gate(n, u):
+    r = 0
+    for k in range(3):
+        x, y = bit(n, k + 1), bit(n, k + 2)
+        r |= (0, 1, x, 1 ^ (x & y))[u[k]] << k
+    return r
+
+
+WORDS = [(u0, u1, u2) for u2 in range(4) for u1 in range(4) for u0 in range(4)]     # number u0 + 4 u1 + 16 u2
+PHI = {u: perm(enc(n, p ^ gate(n, u)) for p, n in DEC) for u in WORDS}
+PHII = {u: inv(f) for u, f in PHI.items()}
+WAVE = PHI[(2, 2, 2)]
+E = [1, 2, 4]                                     # unit vectors of F_2^3
+
+
+def e(k):
+    return E[k % 3]
+
+
+def span(vectors):
+    s = {0}
+    for v in vectors:
+        if v not in s:
+            s |= {x ^ v for x in s}
+    return frozenset(s)
+
+
+# ---------------------------------------------------------------------------
+# Graphs, walks, holonomy
+# ---------------------------------------------------------------------------
+
+def random_graph(n):
+    edges = {(rng.randrange(k), k) for k in range(1, n)}
+    for i, j in itertools.combinations(range(n), 2):
+        if rng.random() < 0.3:
+            edges.add((i, j))
+    return sorted(edges)
+
+
+def spacetime_links(edges, n, T):
+    return ([((i, t), (j, t)) for i, j in edges for t in range(T + 1)]
+            + [((i, t), (i, t + 1)) for i in range(n) for t in range(T)])
+
+
+def link(x, y, step, shift=None):
+    """Global link from node x to a neighbouring node y; with shift, the link in the local charts."""
+    (i, t), (j, s) = x, y
+    if s == t:
+        g = ONE
+    elif s == t + 1:
+        g = step(i, t)
+    else:
+        g = inv(step(i, s))
+    if shift is not None:
+        g = mul(TAU[shift(*y)], g, TAU[shift(*x)])
+    return g
+
+
+def transport(walk, step, shift=None):
+    f = ONE
+    for x, y in zip(walk, walk[1:]):
+        f = mul(link(x, y, step, shift), f)
+    return f
+
+
+def loop_generators(edges, n, T, step, base):
+    """Generators of the holonomy group from a random spanning tree of the space-time graph."""
+    links = spacetime_links(edges, n, T)
+    nb = {(i, t): [] for i in range(n) for t in range(T + 1)}
+    for x, y in links:
+        nb[x].append(y)
+        nb[y].append(x)
+    frame, front, tree = {base: ONE}, [base], set()
+    while front:
+        x = front.pop(rng.randrange(len(front)))
+        for y in rng.sample(nb[x], len(nb[x])):
+            if y not in frame:
+                frame[y] = mul(link(x, y, step), frame[x])
+                front.append(y)
+                tree |= {(x, y), (y, x)}
+    assert len(frame) == n * (T + 1)
+    return [mul(inv(frame[y]), link(x, y, step), frame[x]) for x, y in links if (x, y) not in tree]
+
+
+def random_loop(edges, n, T, base, length):
+    nb = {(i, t): [] for i in range(n) for t in range(T + 1)}
+    for x, y in spacetime_links(edges, n, T):
+        nb[x].append(y)
+        nb[y].append(x)
+    walk = [base]
+    for _ in range(length):
+        if nb[walk[-1]]:
+            walk.append(rng.choice(nb[walk[-1]]))
+    prev, queue = {base: None}, [base]
+    for x in queue:
+        for y in nb[x]:
+            if y not in prev:
+                prev[y] = x
+                queue.append(y)
+    while walk[-1] != base:
+        walk.append(prev[walk[-1]])
+    return walk
+
+
+def lassos(P, o, T, t0=0):
+    """h_i(t) of Theorem A, for P[i][t], as a dictionary."""
+    B = {t0: ONE}
+    for t in range(t0, T):
+        B[t + 1] = mul(P[o][t], B[t])
+    for t in range(t0, 0, -1):
+        B[t - 1] = mul(inv(P[o][t - 1]), B[t])
+    return {(i, t): mul(inv(B[t + 1]), P[i][t], B[t]) for i in range(len(P)) if i != o for t in range(T)}
+
+
+# ---------------------------------------------------------------------------
+# Part 0: conventions
+# ---------------------------------------------------------------------------
+
+def part0():
+    mu = (0, 2, 3, 1)
+    check("omega maps the digits 0, 1, 2, 3 to 0, 2, 3, 1; 1 + omega + omega^2 = 0 and omega^3 = 1",
+          ([OM[d] for d in range(4)], all(w ^ OM[w] ^ OM2[w] == 0 for w in range(64)), mul(OM, OM2) == ONE),
+          ([0, 2, 3, 1], True, True))
+    book = perm(sum((mu[(w >> 2 * k & 3) ^ 2] ^ 2) << 2 * k for k in range(3)) for w in range(64))
+    check("R_42 is the map printed in (38.53.3)", R[42] == book, True)
+    check("R_a = T_a R_42 T_a, R_a(w) = omega w + omega^2 a, and a is the only fixed point (64 x 64)",
+          all(R[a] == mul(CH[a], book, CH[a]) and all(R[a][w] == OM[w] ^ OM2[a] for w in range(64))
+              and [w for w in range(64) if R[a][w] == w] == [a] for a in range(64)), True)
+    check("local temporal link T_a' R_a T_a^-1 = T_a' T_a^-1 R_42 (64 x 64)",
+          all(mul(CH[b], R[a], CH[a]) == mul(CH[b], CH[a], R[42]) for a in range(64) for b in range(64)), True)
+    check("the wave Phi_42 = (n, p + Sn) has order 15 and cycles 1 + 3 + 3 x 5 + 3 x 15",
+          cycle_type(WAVE), {1: 1, 3: 1, 5: 3, 15: 3})
+    check("Phi_u is affine iff u has no code 3 (64 words)",
+          all(is_affine(PHI[u]) == (3 not in u) for u in WORDS), True)
+    check("(tau_c Phi_u tau_c)(p, n) = (n+r+s, p+r+s+F(n+s)) for c = (r, s) (64 words, 64 offsets)",
+          all(carry(PHI[u], c) == perm(enc(n ^ b ^ s, p ^ b ^ s ^ gate(n ^ s, u)) for p, n in DEC)
+              for u in WORDS for c, (b, s) in enumerate(DEC)), True)
+
+
+# ---------------------------------------------------------------------------
+# Part 1: Theorem A
+# ---------------------------------------------------------------------------
+
+def part1():
+    s4 = [perm(x) for x in itertools.permutations(range(4))]
+    even = {f for f in s4 if sum(f[i] > f[j] for i in range(4) for j in range(i + 1, 4)) % 2 == 0}
+    bad = coset = 0
+    for trial in range(300):
+        n, T = rng.randrange(1, 5), rng.randrange(0, 5)
+        edges = random_graph(n)
+        P = [[rng.choice(s4) for _ in range(T)] for _ in range(n)]
+        if trial % 2:                                                 # one coset of A_4 at every tick
+            for t in range(T):
+                for i in range(1, n):
+                    P[i][t] = mul(P[0][t], rng.choice(sorted(even)))
+        o, t0 = rng.randrange(n), rng.randrange(T + 1)
+        hol = listed(loop_generators(edges, n, T, lambda i, t: P[i][t], (o, t0)))
+        bad += hol != listed(list(lassos(P, o, T, t0).values()))
+        same = all((P[i][t] in even) == (P[0][t] in even) for i in range(n) for t in range(T))
+        coset += (hol <= even) != same
+    check("Theorem A.1: the h_i(t) generate the holonomy group (300 random graphs, steps in S_4)", bad, 0)
+    check("Theorem A.2: all holonomies lie in A_4 iff each tick uses one coset of A_4 (same 300)", coset, 0)
+    bad = 0
+    for _ in range(60):
+        S = rng.sample(s4, rng.randrange(1, 4))
+        G = listed(S)
+        N = listed([mul(inv(g), inv(a), b, g) for g in G for a in S for b in S])
+        T = 400                                                       # two cells, long random schedule
+        P = [[rng.choice(S) for _ in range(T)] for _ in range(2)]
+        bad += listed(list(lassos(P, 0, T).values())) != N
+        q = {frozenset(mul(g, x) for x in N) for g in G}
+        first, x = frozenset(N), S[0]
+        powers = {first}
+        while frozenset(mul(x, y) for y in N) not in powers:
+            powers.add(frozenset(mul(x, y) for y in N))
+            x = mul(S[0], x)
+        bad += powers != q
+    check("Theorem A.3: N_S is attained by two cells, and <S>/N_S is generated by the image of one step "
+          "(60 random S in S_4)", bad, 0)
+
+
+# ---------------------------------------------------------------------------
+# Part 2: Theorem B
+# ---------------------------------------------------------------------------
+
+def subspaces6():
+    """All subspaces of F_2^6, by reduced bases."""
+    found, layer = {span([])}, {span([])}
+    while layer:
+        layer = {span(list(s) + [v]) for s in layer for v in range(64) if v not in s}
+        found |= layer
+    return found
+
+
+def basis(space):
+    out, s = [], {0}
+    for v in sorted(space):
+        if v not in s:
+            out.append(v)
+            s |= {x ^ v for x in s}
+    return out
+
+
+def part2():
+    check("plaquettes: R_a^-1 R_b = tau_{omega(a+b)} and R_b R_a^-1 = tau_{omega^2(a+b)} (64 x 64)",
+          all(mul(RI[a], R[b]) == TAU[OM[a ^ b]] and mul(R[b], RI[a]) == TAU[OM2[a ^ b]]
+              for a in range(64) for b in range(64)), True)
+    formula = charts = groups = 0
+    for _ in range(400):
+        n, T = rng.randrange(1, 6), rng.randrange(0, 6)
+        edges = random_graph(n)
+        a = [[rng.randrange(64) for _ in range(T + 1)] for _ in range(n)]
+        o, t0 = rng.randrange(n), rng.randrange(T + 1)
+
+        def step(i, t):
+            return R[a[i][t]]
+        want = span(OMP[(1 + t0 - t) % 3][a[i][t] ^ a[j][t]] for i, j in edges for t in range(T))
+        gens = loop_generators(edges, n, T, step, (o, t0))
+        groups += not all(map(is_translation, gens)) or span(g[0] for g in gens) != want
+        for _ in range(8):
+            walk = random_loop(edges, n, T, (o, t0), rng.randrange(1, 30))
+            f = transport(walk, step)
+            v = 0
+            for (i, t), (j, s) in zip(walk, walk[1:]):
+                if s != t:
+                    m = min(s, t)
+                    v ^= OMP[(1 + t0 - m) % 3][a[o][m] ^ a[i][m]]
+            formula += f != TAU[v]
+            charts += f != transport(walk, step, lambda i, t: a[i][t] ^ 42)
+    check("Theorem B.1: the loop formula (3200 random closed walks on 400 random graphs, 1 to 5 cells, 0 to 5 ticks)",
+          formula, 0)
+    check("the holonomy is the same translation in the global and in the local charts (same walks)", charts, 0)
+    check("Theorem B.3: the holonomy group is the span over the ticks t < T (same 400 schedules)", groups, 0)
+    gens = loop_generators([(0, 1)], 2, 0, lambda i, t: R[i], (0, 0))
+    check("the slice t = T must be left out: T = 0 with centres 0 and 1 has trivial holonomy, though omega(0+1) = 2",
+          (set(gens) <= {ONE}, OM[1]), (True, 2))
+    spaces = subspaces6()
+    check("F_2^6 has 2825 subspaces", len(spaces), 2825)
+    bad = 0
+    for s in spaces:
+        x = basis(s)
+        T = len(x)
+        P = [[R[0]] * T, [R[OMP[(t - 1) % 3][x[t]]] for t in range(T)]]
+        h = lassos(P, 0, T)
+        bad += [h[1, t] for t in range(T)] != [TAU[v] for v in x]
+    check("Theorem B.4: every subspace occurs for two cells and T = its dimension", bad, 0)
+    orders, bad = Counter(), 0
+    for d1 in range(64):
+        for d2 in range(64):
+            full = span(OMP[k][d] for k in range(3) for d in (d1, d2))
+            for T in (2, 3):
+                bad += span(OMP[(1 - t) % 3][d] for t in range(T) for d in (d1, d2)) != full
+            orders[len(full)] += 1
+    check("Theorem B.5: static centres 0, d1, d2 and T = 2, 3 give the F_4-span of d1, d2 (64 x 64)", bad, 0)
+    check("its orders are 1, 4 and 16 for 1, 315 and 3780 pairs", dict(orders), {1: 1, 4: 315, 16: 3780})
+    bad = 0
+    for _ in range(500):
+        T, n = rng.randrange(1, 6), 3
+        a = [[rng.randrange(64) for _ in range(T)] for _ in range(n)]
+        d = [rng.randrange(64) for _ in range(T)]
+        g = [0]
+        for t in range(T):
+            g.append(OM[g[t]] ^ OM2[d[t]])
+        bad += any(mul(TAU[g[t + 1]], R[a[i][t]], TAU[g[t]]) != R[a[i][t] ^ d[t]] for i in range(n) for t in range(T))
+    check("Theorem B.6: gamma(t+1) = omega gamma(t) + omega^2 delta(t) carries a to a + delta(t) (500 random)", bad, 0)
+    check("two cells, one tick: the 4096 centre pairs fall into 64 plaquette classes of 64 equivalent pairs",
+          Counter(Counter(mul(RI[a], R[b])[0] for a in range(64) for b in range(64)).values()), Counter({64: 64}))
+    trans = abelian = order = 0
+    for T in range(1, 10):
+        for trial in range(60):
+            a = [[rng.randrange(64) for _ in range(T)] for _ in range(2)]
+            if trial < 10:
+                a[1] = list(a[0])
+            P = [[R[x] for x in row] for row in a]
+            h = list(lassos(P, 0, T).values())
+            Q = ONE
+            for t in range(T):
+                Q = mul(P[0][t], Q)
+            closing = mul(P[1][T - 1], *[P[0][t] for t in range(T - 2, -1, -1)])
+            assert closing == mul(Q, h[-1])
+            G = listed([Q] + h)
+            v = [x[0] for x in h]
+            trans += all(map(is_translation, G)) != (T % 3 == 0)
+            abelian += all(commute(x, y) for x in [Q] + h for y in h) != (T % 3 == 0 or not any(v))
+            if T % 3:
+                order += len(G) != 3 * len(span(OMP[k][x] for k in range(3) for x in v))
+    check("Theorem B.7: time wrapped to Z/T: all holonomies are translations iff 3 | T (T = 1..9, 540 schedules)",
+          trans, 0)
+    check("for 3 not dividing T the group is abelian iff all plaquettes are trivial", abelian, 0)
+    check("for 3 not dividing T the group has order 3 |W|, W the F_4-span of the vectors v_i(t)", order, 0)
+
+
+# ---------------------------------------------------------------------------
+# Part 3: Theorem C
+# ---------------------------------------------------------------------------
+
+def random_linear():
+    while True:
+        cols = [rng.randrange(64) for _ in range(6)]
+        if len(span(cols)) == 64:
+            table = [0] * 64
+            for w in range(1, 64):
+                low = (w & -w).bit_length() - 1
+                table[w] = table[w & (w - 1)] ^ cols[low]
+            return perm(table)
+
+
+def part3():
+    bad = 0
+    for trial in range(300):
+        n, T = rng.randrange(2, 5), rng.randrange(1, 5)
+        edges = random_graph(n)
+        M = [random_linear() for _ in range(T)]
+        lin = [[M[t] for t in range(T)] for _ in range(n)]
+        if trial % 3 == 0:
+            lin[rng.randrange(n)][rng.randrange(T)] = random_linear()
+        c = [[rng.randrange(64) for _ in range(T)] for _ in range(n)]
+        o, t0 = rng.randrange(n), rng.randrange(T + 1)
+        gens = loop_generators(edges, n, T, lambda i, t: mul(TAU[c[i][t]], lin[i][t]), (o, t0))
+        common = all(lin[i][t] == lin[0][t] for i in range(n) for t in range(T))
+        bad += all(map(is_translation, gens)) != common
+        if common:
+            ell = {t0: ONE}
+            for t in range(t0, T):
+                ell[t + 1] = mul(M[t], ell[t])
+            for t in range(t0, 0, -1):
+                ell[t - 1] = mul(inv(M[t - 1]), ell[t])
+            want = span(inv(ell[t + 1])[c[i][t] ^ c[j][t]] for i, j in edges for t in range(T))
+            bad += span(g[0] for g in gens) != want
+    check("Theorem C.1 to C.3: only translations iff each tick has one linear part, and then the stated span "
+          "(300 random affine schedules)", bad, 0)
+    nonaffine = affine = bad = 0
+    for x in itertools.permutations(range(8)):
+        y = [0] * 8
+        for i, z in enumerate(x):
+            y[z] = i
+        free = all(len({y[x[i] ^ c] ^ i for i in range(8)}) == 1 for c in (1, 2, 4))      # P^-1 tau_c P
+        aff = all(x[a ^ b] == x[a] ^ x[b] ^ x[0] for a in range(8) for b in (1, 2, 4))
+        bad += free != aff
+        affine += aff
+        nonaffine += not aff
+    check("Theorem C.4: of the 40320 permutations of F_2^3 exactly the 1344 affine ones can be carried around "
+          "with translation holonomy only", (bad, affine, nonaffine), (0, 1344, 38976))
+    P, Q = PHI[(0, 0, 0)], PHI[(2, 0, 0)]
+    ok = []
+    for T in range(1, 7):
+        G = listed(list(lassos([[P] * T, [Q] * T], 0, T).values()))
+        ok.append((len(G), sum(map(is_translation, G)), all(commute(x, y) for x in G for y in G)))
+    check("Theorem C.5: words 0 and 2 for ever, both with centre 42: order 2 for T = 1, Klein four-group for T = 2..6, "
+          "only the identity is a translation", ok, [(2, 1, True)] + [(4, 1, True)] * 5)
+
+
+# ---------------------------------------------------------------------------
+# Part 4: Theorem D
+# ---------------------------------------------------------------------------
+
+def cross(x, y, k):
+    return (bit(x, k + 1) & bit(y, k + 2)) ^ (bit(x, k + 2) & bit(y, k + 1))
+
+
+def part4():
+    bad = count = 0
+    carried = {u: [carry(PHI[u], c) for c in range(64)] for u in WORDS}
+    for u in WORDS:
+        for v in WORDS:
+            shape = all(max(x, 1) == max(y, 1) for x, y in zip(u, v))
+            nand = [k for k in range(3) if u[k] == 3]
+            for c in range(64):
+                f = carried[v][c].translate(PHII[u])
+                b = DEC[c][0]
+                want = shape and not any(bit(b, k + 1) | bit(b, k + 2) for k in nand)
+                got = f == TAU[f[0]]
+                count += got
+                bad += got != want
+    check("Theorem D.1: plaquette criterion for all 262144 (word, word', centre difference)", bad, 0)
+    check("9328 of these plaquettes are translations", count, 9328)
+    bad = 0
+    for _ in range(4000):
+        u, v = rng.choice(WORDS), rng.choice(WORDS)
+        c, d = rng.randrange(64), rng.randrange(64)
+        (b, s), (b1, s1) = DEC[c], DEC[d]
+        delta = b ^ s ^ b1 ^ s1
+        bad += mul(inv(carried[u][c]), carried[v][d]) != perm(
+            enc(p ^ delta ^ gate(n ^ s1, v) ^ gate(n ^ s1 ^ b ^ b1, u), n ^ delta) for p, n in DEC)
+    check("Lemma 1: the plaquette formula with two arbitrary centres (4000 random cases)", bad, 0)
+    check("(7.1): Phi^[(b,0)] Phi^-1 = tau_(b,b) and Phi^-1 Phi^[(0,b)] = tau_(b,b) (64 words, 8 vectors)",
+          all(mul(carried[u][enc(b, 0)], PHII[u]) == TAU[enc(b, b)]
+              and mul(PHII[u], carried[u][enc(0, b)]) == TAU[enc(b, b)] for u in WORDS for b in range(8)), True)
+
+    pairs = [(u, k) for u in WORDS for k in range(3) if u[k] == 3]
+    bad = 0
+    for u, k in pairs:
+        c = enc(e(k + 1), e(k + 2))
+        h = lassos([[PHI[u]] * 2, [carried[u][c]] * 2], 0, 2)
+        x, y = mul(h[1, 1], h[1, 0]), mul(h[1, 0], h[1, 1])
+        bad += not all((x[w] ^ y[w]) >> (2 * k + 1) & 1 for w in range(64))
+    check("Theorem D.3(a): two cells, constant centres, two ticks: h_1 h_0 and h_0 h_1 differ in bit n_k at all 64 "
+          "states (48 word-axis pairs)", (len(pairs), bad), (48, 0))
+    check("the constant centres are 42 and 14, 56, 35 for code 3 on axis 0, 1, 2",
+          [42 ^ enc(e(k + 1), e(k + 2)) for k in range(3)], [14, 56, 35])
+    bad = 0
+    for u, k in pairs:
+        f = mul(PHII[u], carried[u][enc(e(k + 1), e(k + 1))])
+        g = mul(PHII[u], carried[u][enc(0, e(k + 2))])
+        x, y = mul(f, g), mul(g, f)
+        bad += not all((x[w] ^ y[w]) >> (2 * k) & 1 for w in range(64))
+    check("Theorem D.3(b): three cells, one tick: the two lassos differ in bit p_k at all 64 states (48 pairs)", bad, 0)
+    bad = 0
+    for w, k in pairs:
+        for v in WORDS:
+            before = lassos([[PHI[v], PHI[w]],
+                             [carried[v][enc(e(k + 2), 0)], carried[w][enc(e(k + 1), e(k + 1))]]], 0, 2, 1)
+            after = lassos([[PHI[w], PHI[v]],
+                            [carried[w][enc(0, e(k + 1))], carried[v][enc(0, e(k + 2))]]], 0, 2)
+            for h in (before, after):
+                x, y = mul(h[1, 0], h[1, 1]), mul(h[1, 1], h[1, 0])
+                bad += not all((x[z] ^ y[z]) >> (2 * k) & 1 for z in range(64))
+    check("Theorem D.2: a word with code 3 next to any other word, in both time orders: the two lassos differ in bit "
+          "p_k at all 64 states (3072 pairs)", bad, 0)
+
+    bad = 0
+    for u in WORDS:
+        words = [u]
+        for _ in range(3):
+            words.append(tuple(R[42][sum(d << 2 * k for k, d in enumerate(words[-1]))] >> 2 * k & 3 for k in range(3)))
+        for T in (1, 2, 3):
+            nand = [(s, k) for s in range(T) for k in range(3) if words[s][k] == 3]
+            translations = commuting = True
+            tests = []
+            for s, k in nand:
+                tests.append([enc(e(k + 1), e(k + 1)) if t == s else 0 for t in range(T)])
+                if s:
+                    tests[-1][s - 1] = enc(e(k + 2), 0)
+                elif T > 1:
+                    tests[-1][0], tests[-1][1] = enc(0, e(k + 1)), enc(0, e(k + 2))
+                    tests.append([enc(e(k + 1), 0)] + [0] * (T - 1))
+            tests += [[rng.randrange(64) for _ in range(T)] for _ in range(10)]
+            for off in tests:
+                h = list(lassos([[PHI[words[t]] for t in range(T)],
+                                 [carried[words[t]][off[t]] for t in range(T)]], 0, T).values())
+                translations &= all(map(is_translation, h))
+                commuting &= all(commute(x, y) for x in h for y in h)
+            bad += translations != (not nand) or commuting != (not nand or T == 1)
+    check("Theorem D.8: two cells with the rotating word u -> R_42(u), T = 1, 2, 3 (64 words, constructed and random "
+          "centres): only translations iff no code 3 occurs, abelian iff T = 1 or no code 3 occurs", bad, 0)
+    orbit = [[w, R[42][w], R[42][R[42][w]]] for w in range(64)]
+    check("under u -> R_42(u) the code 3 appears within three ticks for every word except 42",
+          [w for w in range(64) if not any(x >> 2 * k & 3 == 3 for x in orbit[w] for k in range(3))], [42])
+
+    bad = total = commuting = 0
+    for u in WORDS:
+        nand = [k for k in range(3) if u[k] == 3]
+        if not nand:
+            continue
+        good = [not any(cross(*DEC[OM[d]], k) for k in nand) for d in range(64)]
+        for a in range(64):
+            P = mul(R[a], PHI[u])
+            Pi = inv(P)
+            for b in range(64):
+                h0 = mul(Pi, R[b], PHI[u])
+                h1 = mul(Pi, h0, P)
+                com = commute(h0, h1)
+                total += 1
+                commuting += com
+                bad += com != good[a ^ b]
+    check("Theorem D.6: rotation about a or b after a common word with a code 3: h_0, h_1 commute iff the cross "
+          "products vanish (151552 cases, 86656 commute)", (bad, total, commuting), (0, 151552, 86656))
+    h0 = mul(inv(PHI[(3, 3, 3)]), RI[42], R[54], PHI[(3, 3, 3)])
+    P = mul(R[42], PHI[(3, 3, 3)])
+    check("example: after the word 63, the centres 42 and 54 do not commute", commute(h0, mul(inv(P), h0, P)), False)
+    check("Theorem D.7: all 64 gate steps, all rotations and all translations are even permutations",
+          all(map(is_even, list(PHI.values()) + R + TAU)), True)
+    return carried
+
+
+# ---------------------------------------------------------------------------
+# Part 5: group orders
+# ---------------------------------------------------------------------------
+
+def smallest_block(gens, b):
+    """Size of the smallest block of the generated group that contains 0 and b."""
+    parent = list(range(64))
+
+    def find(x):
+        while parent[x] != x:
+            x = parent[x]
+        return x
+    todo = [(0, b)]
+    while todo:
+        x, y = map(find, todo.pop())
+        if x != y:
+            parent[x] = y
+            todo += [(g[x], g[y]) for g in gens]
+    return sum(find(x) == find(0) for x in range(64))
+
+
+# word, second centre, number of ticks, product of lassos (leftmost factor acts last), power that is a 3-cycle
+ALT64 = [((3, 3, 3), 14, 4, (2, 3, 1, 0), 68),
+         ((2, 3, 3), 45, 4, (3, 1, 1, 0), 940),
+         ((3, 3, 2), 27, 4, (3, 1, 1, 0), 940),
+         ((3, 2, 3), 54, 4, (3, 1, 1, 0), 940),
+         ((2, 2, 3), 45, 6, (5, 1, 0), 59),
+         ((2, 3, 2), 27, 6, (5, 1, 0), 59),
+         ((3, 2, 2), 54, 6, (5, 1, 0), 59)]
+
+
+def offset_class(d):
+    p, n = DEC[d]
+    odd = (bin(p).count("1") | bin(n).count("1")) & 1
+    return (4 if odd else 1) * (60 if p ^ n in (0, 7) else 960)
+
+
+def part5(carried):
+    agl = 64 * math.prod(64 - 2 ** i for i in range(6))
+    check("|AGL_6(2)| = 1290157424640", agl, 1290157424640)
+    order, gens = largest(R)
+    check("rotations about all centres: largest group = the 64 translations",
+          (order, all(map(is_translation, gens))), (64, True))
+    check("Theorem E.1: rotations about all centres and the wave: 3840", largest(R + [WAVE])[0], 3840)
+    check("rotations about all centres and the wave carried to all centres: 3840",
+          largest(R + carried[(2, 2, 2)])[0], 3840)
+    for a in (0, 27, 42):
+        got = [largest([R[a], carried[(2, 2, 2)][a ^ d]])[0] for d in range(64)]
+        check("Theorem E.2: one rotation centre a = %d and a wave fixing a + d: order formula for all 64 offsets d" % a,
+              got, [offset_class(d) for d in range(64)])
+    check("the orders 60, 240, 960, 3840 occur for 4, 12, 12, 36 offsets",
+          Counter(offset_class(d) for d in range(64)), Counter({60: 4, 240: 12, 960: 12, 3840: 36}))
+    check("the group generated by the two steps is three times as large (all 64 offsets, a = 0)",
+          [group_order([R[0], carried[(2, 2, 2)][d]]) for d in range(64)], [3 * offset_class(d) for d in range(64)])
+    check("rotation and wave with the same centre label a: 240 for all 64 a",
+          {largest([R[a], carried[(2, 2, 2)][a ^ 42]])[0] for a in range(64)}, {240})
+    X = PHI[(0, 0, 0)]
+    h = lassos([[X, X], [WAVE, WAVE]], 0, 2)
+    check("Theorem E.3: words 0 and 42 with centre 42: Phi_0 inverts the wave, the largest group is dihedral of order "
+          "30 and is reached by two cells in two ticks",
+          (mul(X, WAVE, X) == inv(WAVE), largest([X, WAVE])[0], group_order(list(h.values()))), (True, 30, 30))
+    check("Theorem E.4: all 27 words without code 3, centre 42: AGL_6(2)",
+          largest([PHI[u] for u in WORDS if 3 not in u])[0], agl)
+    bad, table = 0, Counter()
+    for u in WORDS:
+        if 3 not in u:
+            order, gens = largest(carried[u])
+            linear = [PHI[u][w] ^ PHI[u][0] ^ w for w in range(64)]                       # (1 + M) w
+            bad += not all(map(is_translation, gens)) or span(g[0] for g in gens) != frozenset(linear)
+            bad += order != 2 ** (3 + u.count(2))
+            table[order] += 1
+    check("Theorem D.4: a common word without code 3: translations by im(1+M), order 2^(3+number of codes 2)",
+          (bad, dict(table)), (0, {8: 8, 16: 12, 32: 6, 64: 1}))
+    got, want = {}, {}
+    for u in WORDS:
+        if 3 in u and (0 in u or 1 in u):
+            k = u.index(3)
+            want[u] = (21233664 if u.count(3) == 2 else 1024 if u[(k + 1) % 3] == 2
+                       else 165888 if u[(k + 2) % 3] == 2 else 256)
+            got[u] = largest(carried[u])[0]
+    check("the 30 words with a code 3 and a code 0 or 1: exact orders of the largest groups", got, want)
+    check("they are 256, 1024, 165888, 21233664 for 12, 6, 6, 6 words",
+          Counter(got.values()), Counter({256: 12, 1024: 6, 165888: 6, 21233664: 6}))
+    for u, centre, T, word, exponent in ALT64:
+        h = lassos([[PHI[u]] * T, [carried[u][42 ^ centre]] * T], 0, T)
+        h = [h[1, t] for t in range(T)]
+        orbit = [0]
+        for x in orbit:
+            orbit += [g[x] for g in h if g[x] not in orbit]
+        name = "word (%d,%d,%d), centres 42 and %d, T = %d" % (u + (centre, T))
+        check(name + ": transitive, and every block with two points is everything",
+              (len(set(orbit)), {smallest_block(h, b) for b in range(1, 64)}), (64, {64}))
+        check(name + ": power %d of the lasso product %s is a 3-cycle" % (exponent, "".join(map(str, word))),
+              cycle_type(power(mul(*[h[t] for t in word]), exponent)), {1: 61, 3: 1})
+        check(name + ": the order is 64!/2 by Schreier-Sims", group_order(h), math.factorial(64) // 2)
+    for u, T in (((3, 3, 3), 3), ((2, 3, 3), 3), ((2, 2, 3), 5)):
+        orders = [group_order(list(lassos([[PHI[u]] * T, [carried[u][c]] * T], 0, T).values())) for c in range(1, 64)]
+        check("word (%d,%d,%d): two cells with constant centres never reach order 64!/2 within %d ticks "
+              "(all 63 centre differences)" % (u + (T,)), math.factorial(64) // 2 in orders, False)
+    got = [group_order(list(lassos([[PHI[(3, 3, 3)]] * T, [carried[(3, 3, 3)][36]] * T], 0, T).values()))
+           for T in (1, 2, 3)]
+    check("word (3,3,3), centres 42 and 14: orders for T = 1, 2, 3", got, [4, 128, 214627159308600708325504450560])
+
+
+def main():
+    part0()
+    part1()
+    part2()
+    part3()
+    part5(part4())
+    print("%d checks, %d failures" % (CHECKS, FAILURES))
+    sys.exit(1 if FAILURES else 0)
+
+
+if __name__ == "__main__":
+    main()

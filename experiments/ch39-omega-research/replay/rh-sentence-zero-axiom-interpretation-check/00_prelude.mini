@@ -1,0 +1,114 @@
+-- 前言：归纳类型、构造子、递归子的类型。iota 规则在 kernel.py 末尾。
+-- 每个递归子的类型都是 Lean 4 对应归纳类型的递归子（Prop 目标的 And、Exists 只用非依赖动机，更弱）。
+prim False : Prop
+prim False.elim : {P : Prop} → False → P
+prim True : Prop
+prim trivial : True
+
+prim And : Prop → Prop → Prop
+prim And.intro : {A : Prop} → {B : Prop} → A → B → And A B
+prim And.ind : {A : Prop} → {B : Prop} → {C : Prop} → (A → B → C) → And A B → C
+
+prim Or : Prop → Prop → Prop
+prim Or.inl : {A : Prop} → {B : Prop} → A → Or A B
+prim Or.inr : {A : Prop} → {B : Prop} → B → Or A B
+prim Or.ind : {A : Prop} → {B : Prop} → (P : Or A B → Prop) →
+  ((a : A) → P (Or.inl a)) → ((b : B) → P (Or.inr b)) → (t : Or A B) → P t
+
+prim Exists : {A : Type} → (A → Prop) → Prop
+prim Exists.intro : {A : Type} → {P : A → Prop} → (a : A) → P a → Exists P
+prim Exists.ind : {A : Type} → {P : A → Prop} → {C : Prop} → ((a : A) → P a → C) → Exists P → C
+
+-- 被量化的是命题的证明（用于 ∃ h : a.1 = b.1, …）
+prim ExP : {A : Prop} → (A → Prop) → Prop
+prim ExP.intro : {A : Prop} → {P : A → Prop} → (a : A) → P a → ExP P
+prim ExP.ind : {A : Prop} → {P : A → Prop} → {C : Prop} → ((a : A) → P a → C) → ExP P → C
+
+prim Eq : {A : Type} → A → A → Prop
+prim refl : {A : Type} → {a : A} → Eq a a
+prim Eq.ind : {A : Type} → {a : A} → (P : (b : A) → Eq a b → Prop) → P a refl → {b : A} → (h : Eq a b) → P b h
+prim Eq.rec : {A : Type} → {a : A} → (P : (b : A) → Eq a b → Type) → P a refl → {b : A} → (h : Eq a b) → P b h
+
+-- 证明之间的相等，只用于 L3 的 Hedberg 路线
+prim EqP : {A : Prop} → A → A → Prop
+prim reflP : {A : Prop} → {a : A} → EqP a a
+prim EqP.ind : {A : Prop} → {a : A} → (P : (b : A) → EqP a b → Prop) → P a reflP → {b : A} → (h : EqP a b) → P b h
+
+prim Nat : Type
+prim zero : Nat
+prim succ : Nat → Nat
+prim Nat.ind : (P : Nat → Prop) → P zero → ((n : Nat) → P n → P (succ n)) → (n : Nat) → P n
+prim Nat.rec : (P : Nat → Type) → P zero → ((n : Nat) → P n → P (succ n)) → (n : Nat) → P n
+prim Nat.recT : (P : Nat → Type1) → P zero → ((n : Nat) → P n → P (succ n)) → (n : Nat) → P n
+
+prim Bool : Type
+prim false : Bool
+prim true : Bool
+prim Bool.ind : (P : Bool → Prop) → P false → P true → (b : Bool) → P b
+prim Bool.rec : (P : Bool → Type) → P false → P true → (b : Bool) → P b
+prim Bool.recT : (P : Bool → Type1) → P false → P true → (b : Bool) → P b
+
+prim Prod : Type → Type → Type
+prim pair : {A : Type} → {B : Type} → A → B → Prod A B
+prim Prod.ind : {A : Type} → {B : Type} → (P : Prod A B → Prop) → ((a : A) → (b : B) → P (pair a b)) → (t : Prod A B) → P t
+prim Prod.rec : {A : Type} → {B : Type} → (P : Prod A B → Type) → ((a : A) → (b : B) → P (pair a b)) → (t : Prod A B) → P t
+prim Prod.recT : {A : Type} → {B : Type} → (P : Prod A B → Type1) → ((a : A) → (b : B) → P (pair a b)) → (t : Prod A B) → P t
+
+prim Sigma : {A : Type} → (A → Type) → Type
+prim mk : {A : Type} → {B : A → Type} → (a : A) → B a → Sigma B
+prim Sigma.ind : {A : Type} → {B : A → Type} → (P : Sigma B → Prop) → ((a : A) → (b : B a) → P (mk a b)) → (t : Sigma B) → P t
+prim Sigma.rec : {A : Type} → {B : A → Type} → (P : Sigma B → Type) → ((a : A) → (b : B a) → P (mk a b)) → (t : Sigma B) → P t
+
+-- 联结词与逻辑小引理
+def Not (A : Prop) : Prop := A → False
+def Iff (A : Prop) (B : Prop) : Prop := (A → B) ∧ (B → A)
+theorem And.l {A : Prop} {B : Prop} (h : A ∧ B) : A := And.ind (fun a b => a) h
+theorem And.r {A : Prop} {B : Prop} (h : A ∧ B) : B := And.ind (fun a b => b) h
+theorem Or.elim {A : Prop} {B : Prop} {C : Prop} (h : A ∨ B) (f : A → C) (g : B → C) : C := Or.ind (fun _ => C) f g h
+theorem Iff.mp {A : Prop} {B : Prop} (h : A ↔ B) : A → B := And.ind (fun f g => f) h
+theorem Iff.mpr {A : Prop} {B : Prop} (h : A ↔ B) : B → A := And.ind (fun f g => g) h
+theorem Iff.rfl {A : Prop} : A ↔ A := ⟨fun a => a, fun a => a⟩
+theorem Iff.symm {A : Prop} {B : Prop} (h : A ↔ B) : B ↔ A := ⟨Iff.mpr h, Iff.mp h⟩
+theorem Iff.trans {A : Prop} {B : Prop} {C : Prop} (h : A ↔ B) (k : B ↔ C) : A ↔ C :=
+  ⟨fun a => Iff.mp k (Iff.mp h a), fun c => Iff.mpr h (Iff.mpr k c)⟩
+
+-- J 的三种用法
+theorem subst {A : Type} (P : A → Prop) {a : A} {b : A} (h : a = b) (p : P a) : P b := Eq.ind (fun b _ => P b) p h
+-- 端点在左边是变量：h : a = b，b 固定，对 a 代换（cases h 的另一个方向）。只用 J，不用证明无关性。
+theorem JL {A : Type} {b : A} (P : (a : A) → a = b → Prop) (p : P b refl) {a : A} (h : a = b) : P a h :=
+  Eq.ind (fun b h => ∀ (P : (a : A) → a = b → Prop), P b refl → P a h) (fun P p => p) h P p
+def symm {A : Type} {a : A} {b : A} (h : a = b) : b = a := Eq.ind (fun b _ => b = a) refl h
+def trans {A : Type} {a : A} {b : A} {c : A} (h : a = b) (k : b = c) : a = c := Eq.ind (fun c _ => a = c) h k
+theorem congrArg {A : Type} {B : Type} (f : A → B) {a : A} {b : A} (h : a = b) : f a = f b := Eq.ind (fun b _ => f a = f b) refl h
+
+-- iota 规则的自检：递归子作用在每个构造子上，两边类型相同且定义相等（只靠 beta、delta、iota）
+theorem iota_And {A : Prop} {B : Prop} {C : Prop} (f : A → B → C) (a : A) (b : B) : EqP (And.ind f (And.intro a b)) (f a b) := reflP
+theorem iota_Or_l {A : Prop} {B : Prop} (P : A ∨ B → Prop) (f : (a : A) → P (Or.inl a)) (g : (b : B) → P (Or.inr b)) (a : A) :
+  EqP (Or.ind P f g (Or.inl a)) (f a) := reflP
+theorem iota_Or_r {A : Prop} {B : Prop} (P : A ∨ B → Prop) (f : (a : A) → P (Or.inl a)) (g : (b : B) → P (Or.inr b)) (b : B) :
+  EqP (Or.ind P f g (Or.inr b)) (g b) := reflP
+theorem iota_Exists {A : Type} {P : A → Prop} {C : Prop} (f : (a : A) → P a → C) (a : A) (p : P a) :
+  EqP (Exists.ind f (Exists.intro {A} {P} a p)) (f a p) := reflP
+theorem iota_ExP {A : Prop} {P : A → Prop} {C : Prop} (f : (a : A) → P a → C) (a : A) (p : P a) :
+  EqP (ExP.ind f (ExP.intro {A} {P} a p)) (f a p) := reflP
+theorem iota_Eq_ind {A : Type} {a : A} (P : (b : A) → a = b → Prop) (p : P a refl) : EqP (Eq.ind P p refl) p := reflP
+theorem iota_Eq_rec {A : Type} {a : A} (P : (b : A) → a = b → Type) (p : P a refl) : Eq.rec P p refl = p := refl
+theorem iota_EqP {A : Prop} {a : A} (P : (b : A) → EqP a b → Prop) (p : P a reflP) : EqP (EqP.ind P p reflP) p := reflP
+theorem iota_Nat_rec_z (P : Nat → Type) (z : P zero) (s : (n : Nat) → P n → P (succ n)) : Nat.rec P z s zero = z := refl
+theorem iota_Nat_rec_s (P : Nat → Type) (z : P zero) (s : (n : Nat) → P n → P (succ n)) (n : Nat) :
+  Nat.rec P z s (succ n) = s n (Nat.rec P z s n) := refl
+theorem iota_Nat_ind_z (P : Nat → Prop) (z : P zero) (s : (n : Nat) → P n → P (succ n)) : EqP (Nat.ind P z s zero) z := reflP
+theorem iota_Nat_ind_s (P : Nat → Prop) (z : P zero) (s : (n : Nat) → P n → P (succ n)) (n : Nat) :
+  EqP (Nat.ind P z s (succ n)) (s n (Nat.ind P z s n)) := reflP
+theorem iota_Bool_f (P : Bool → Type) (f : P false) (t : P true) : Bool.rec P f t false = f := refl
+theorem iota_Bool_t (P : Bool → Type) (f : P false) (t : P true) : Bool.rec P f t true = t := refl
+theorem iota_Bool_ind_f (P : Bool → Prop) (f : P false) (t : P true) : EqP (Bool.ind P f t false) f := reflP
+theorem iota_Bool_ind_t (P : Bool → Prop) (f : P false) (t : P true) : EqP (Bool.ind P f t true) t := reflP
+theorem iota_Prod {A : Type} {B : Type} (P : Prod A B → Type) (f : (a : A) → (b : B) → P (pair a b)) (a : A) (b : B) :
+  Prod.rec P f (pair a b) = f a b := refl
+theorem iota_Prod_ind {A : Type} {B : Type} (P : Prod A B → Prop) (f : (a : A) → (b : B) → P (pair a b)) (a : A) (b : B) :
+  EqP (Prod.ind P f (pair a b)) (f a b) := reflP
+theorem iota_Sigma {A : Type} {B : A → Type} (P : Sigma B → Type) (f : (a : A) → (b : B a) → P (mk a b)) (a : A) (b : B a) :
+  Sigma.rec P f (mk a b) = f a b := refl
+theorem iota_Sigma_ind {A : Type} {B : A → Type} (P : Sigma B → Prop) (f : (a : A) → (b : B a) → P (mk a b)) (a : A) (b : B a) :
+  EqP (Sigma.ind P f (mk a b)) (f a b) := reflP

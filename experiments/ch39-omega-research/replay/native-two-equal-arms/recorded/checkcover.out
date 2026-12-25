@@ -1,0 +1,20 @@
+(1) two equal short arms, x <= 5/4 (no feasibility used)
+  S2q  ok    new_runs.out
+  S1q  ok    new_runs.out
+(2) middle region x in [5/4,15/4]
+  x-slice      S2 (arm 1 smallest)          S1 (arm 1 largest, v=1/x1 in [0,4/5])
+  [5/4,3/2]  ok    new_runs.out             ok    sym98_v3.out
+  [3/2,7/4]  ok    sym98_v3.out             ok    sym98_v3.out
+  [7/4,2]    ok    sym98_v3.out             ok    sym98_v3.out
+  [2,9/4]    ok    sym98_v3.out             ok    sym98_v3.out
+  [9/4,5/2]  ok    sym98_v3.out             ok    sym98_v3.out
+  [5/2,11/4] ok    sym98_v3.out             ok    sym98_v3.out
+  [11/4,3]   ok    sym98_v3.out             ok    sym98_v3.out
+  [3,13/4]   ok    sym98_v3.out             ok    sym98_v3.out
+  [13/4,7/2] ok    sym98_v3.out             ok    sym98_v3.out
+  [7/2,15/4] ok    sym98_v3.out             ok    sym98_v3.out
+(3) Theorem C': x_(2) >= 15/4 infeasible
+  outer x2 in [15/4,9/2]          ok    new_runs.out outer_earlier.out
+  far x2 >= 9/2, x3 in [1,11]     ok    new_runs.out
+  far x2 >= 9/2, x3 >= 11         by Lemma 5 (README section 4.1)
+ALL COVERED
