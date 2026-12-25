@@ -1,0 +1,12 @@
+1-1723 representatives=1723 targeted=11 targeted_max=539
+1724-4329 representatives=2606 targeted=15 targeted_max=539
+4330-5000 representatives=671 targeted=6 targeted_max=539
+5001-7430 representatives=2430 targeted=23 targeted_max=539
+7431-8500 representatives=1070 targeted=14 targeted_max=539
+8501-8629 representatives=129 targeted=5 targeted_max=539
+8630-10000 representatives=1371 targeted=28 targeted_max=539
+10001-11603 representatives=1603 targeted=18 targeted_max=539
+11604-12000 representatives=397 targeted=3 targeted_max=539
+12001-12434 representatives=434 targeted=1 targeted_max=539
+12435-13876 representatives=1442 targeted=52 targeted_max=539
+coverage=13876 missing=0 duplicated=0
