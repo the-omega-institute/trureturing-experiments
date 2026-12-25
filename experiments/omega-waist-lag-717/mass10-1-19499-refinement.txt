@@ -1,0 +1,1 @@
+checked=44 open=0 maximum_closed=536 statuses={(10, 7, 6, None): 10, (10, 7, 7, Some(7)): 9, (10, 7, 7, Some(8)): 25}

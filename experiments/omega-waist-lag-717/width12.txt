@@ -1,0 +1,18 @@
+census=[1, 12, 78, 352, 1221, 3432, 8074, 16156, 27668, 40280, 49260, 49592, 40202, 25326, 11813, 3674, 608, 0, 0, 0, 0, 0, 0, 0, 0]
+mass=8 words=27668 edges=3444 triangles=0 four_cliques=0
+mass=9 words=40280 edges=0 triangles=0 four_cliques=0
+mass=10 words=49260 edges=0 triangles=0 four_cliques=0
+mass=11 words=49592 edges=0 triangles=0 four_cliques=0
+mass=12 words=40202 edges=0 triangles=0 four_cliques=0
+mass=13 words=25326 edges=0 triangles=0 four_cliques=0
+mass=14 words=11813 edges=0 triangles=0 four_cliques=0
+mass=15 words=3674 edges=0 triangles=0 four_cliques=0
+mass=16 words=608 edges=0 triangles=0 four_cliques=0
+mass=17 words=0 edges=0 triangles=0 four_cliques=0
+mass=18 words=0 edges=0 triangles=0 four_cliques=0
+mass=19 words=0 edges=0 triangles=0 four_cliques=0
+mass=20 words=0 edges=0 triangles=0 four_cliques=0
+mass=21 words=0 edges=0 triangles=0 four_cliques=0
+mass=22 words=0 edges=0 triangles=0 four_cliques=0
+mass=23 words=0 edges=0 triangles=0 four_cliques=0
+mass=24 words=0 edges=0 triangles=0 four_cliques=0
