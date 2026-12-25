@@ -1,0 +1,4 @@
+R1 design=d1 mut=k125 c in [420/1000,425/1000] piece 0/1 (c=[0.41999999999999999,0.42500000000000005]) k=[28.482,28.48200001] g=1.001953125 nsub=16 d3=1 trial=0 depthlim=60
+  initial box: [0.41999999999999999,0.42500000000000005] [0,1.2263854302480484] [0,0.48580239509973461] [-1,1] [0,4] [0,1]
+  mv calls 519614, volume done 47.4037%
+  boxes evaluated 772096, leaves verified 332456, leaves empty 53585, failed 0, open 13, max depth 32, min leaf score 6.608e-06, 91s -> TIMEOUT

@@ -1,0 +1,90 @@
+=== segment G c=[139/400,7/20] b=23/32
+c in [139/400,7/20] b=23/32 g=33/32: PASS, boxes 41, min Q-ray ratio lower bound 1.310872 (> g=1.031250), min L-face lower bound 0.00305953
+cbar=7/20 b=23/32 bs=5/16 k=19 g=33/32 : L_Q in [0.72641353, 0.72641353]
+  S1 b>=1/2              0.71875        ok
+  S1 bs<=b               0.3125         ok
+  S1 g>1                 1.03125        ok
+  S1 lam^2>=12           16             ok
+  S1 12-21c^2            9.4275         ok
+  S1 48-138c^2           31.095         ok
+  S2 2-g(1+4c^2)         0.4634375      ok
+  S2 1-4gc^2             0.4946875      ok
+  S3 lhs-rhs             0.25657504     ok
+  S4' 1-c^2(4+L_Q)       0.42101434     ok
+  S5 h>0                 0.125          ok
+  S5 h12=1+h2 dyadic     1.125          ok
+  s_max                  0.26726356     ok
+  z_max-bs/b             4.2916309      ok
+  all side conditions: ok
+=== segment H c=[7/20,9/25] b=47/64
+c in [7/20,9/25] b=47/64 g=33/32: PASS, boxes 43, min Q-ray ratio lower bound 1.270114 (> g=1.031250), min L-face lower bound 0.00259611
+cbar=9/25 b=47/64 bs=5/16 k=19 g=33/32 : L_Q in [0.78056431, 0.78056431]
+  S1 b>=1/2              0.734375       ok
+  S1 bs<=b               0.3125         ok
+  S1 g>1                 1.03125        ok
+  S1 lam^2>=12           16             ok
+  S1 12-21c^2            9.2784         ok
+  S1 48-138c^2           30.1152        ok
+  S2 2-g(1+4c^2)         0.43415        ok
+  S2 1-4gc^2             0.4654         ok
+  S3 lhs-rhs             0.24225472     ok
+  S4' 1-c^2(4+L_Q)       0.38043886     ok
+  S5 h>0                 0.125          ok
+  S5 h12=1+h2 dyadic     1.125          ok
+  s_max                  0.29027835     ok
+  z_max-bs/b             4.3550324      ok
+  all side conditions: ok
+=== segment I c=[9/25,37/100] b=3/4
+c in [9/25,37/100] b=3/4 g=33/32: PASS, boxes 45, min Q-ray ratio lower bound 1.246788 (> g=1.031250), min L-face lower bound 0.00256241
+cbar=37/100 b=3/4 bs=5/16 k=19 g=33/32 : L_Q in [0.83804768, 0.83804768]
+  S1 b>=1/2              0.75           ok
+  S1 bs<=b               0.3125         ok
+  S1 g>1                 1.03125        ok
+  S1 lam^2>=12           16             ok
+  S1 12-21c^2            9.1251         ok
+  S1 48-138c^2           29.1078        ok
+  S2 2-g(1+4c^2)         0.4040375      ok
+  S2 1-4gc^2             0.4352875      ok
+  S3 lhs-rhs             0.22723248     ok
+  S4' 1-c^2(4+L_Q)       0.33767127     ok
+  S5 h>0                 0.125          ok
+  S5 h12=1+h2 dyadic     1.125          ok
+  s_max                  0.31508498     ok
+  z_max-bs/b             4.421381       ok
+  all side conditions: ok
+=== segment J1 c=[37/100,299/800] b=3/4
+c in [37/100,299/800] b=3/4 g=33/32: PASS, boxes 63, min Q-ray ratio lower bound 1.258497 (> g=1.031250), min L-face lower bound 0.000862311
+cbar=299/800 b=3/4 bs=5/16 k=19 g=33/32 : L_Q in [0.86051288, 0.86051288]
+  S1 b>=1/2              0.75           ok
+  S1 bs<=b               0.3125         ok
+  S1 g>1                 1.03125        ok
+  S1 lam^2>=12           16             ok
+  S1 12-21c^2            9.0665297      ok
+  S1 48-138c^2           28.722909      ok
+  S2 2-g(1+4c^2)         0.39253262     ok
+  S2 1-4gc^2             0.42378262     ok
+  S3 lhs-rhs             0.21638486     ok
+  S4' 1-c^2(4+L_Q)       0.32103951     ok
+  S5 h>0                 0.125          ok
+  S5 h12=1+h2 dyadic     1.125          ok
+  s_max                  0.32511636     ok
+  z_max-bs/b             4.4438462      ok
+  all side conditions: ok
+=== segment J2 c=[299/800,3/8] b=49/64
+c in [299/800,3/8] b=49/64 g=33/32: PASS, boxes 41, min Q-ray ratio lower bound 1.245948 (> g=1.031250), min L-face lower bound 0.003433
+cbar=3/8 b=49/64 bs=5/16 k=19 g=33/32 : L_Q in [0.86811551, 0.86811551]
+  S1 b>=1/2              0.765625       ok
+  S1 bs<=b               0.3125         ok
+  S1 g>1                 1.03125        ok
+  S1 lam^2>=12           16             ok
+  S1 12-21c^2            9.046875       ok
+  S1 48-138c^2           28.59375       ok
+  S2 2-g(1+4c^2)         0.38867188     ok
+  S2 1-4gc^2             0.41992188     ok
+  S3 lhs-rhs             0.2261836      ok
+  S4' 1-c^2(4+L_Q)       0.31542126     ok
+  S5 h>0                 0.125          ok
+  S5 h12=1+h2 dyadic     1.125          ok
+  s_max                  0.32789789     ok
+  z_max-bs/b             4.4599522      ok
+  all side conditions: ok

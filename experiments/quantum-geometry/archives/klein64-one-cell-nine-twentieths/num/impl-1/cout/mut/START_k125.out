@@ -1,0 +1,9 @@
+START design=cout/mut/d1_k125.txt c in [21/50,11/25] k=[28.482] g=[1.001953125] ell=[4] knots 7 NU 12
+  initial box: [0.41999999999999999,0.44000000000000001] [0,1.3585854556304904]
+  FAIL box (score -0.104): [0.44,0.4400000001] [1.358585455,1.358585456]
+  FAIL box (score -0.104): [0.44,0.44] [1.358585455,1.358585456]
+  FAIL box (score -0.104): [0.44,0.4400000001] [1.358585454,1.358585455]
+  FAIL box (score -0.104): [0.44,0.44] [1.358585454,1.358585455]
+  FAIL box (score -0.104): [0.44,0.44] [1.358585455,1.358585456]
+  min certified leaf score inf at box: [0.42,0.44000001] [0,1.3585855]
+  boxes evaluated 96, leaves verified 0, leaves empty 0, max depth 60, failed 20, open 57, volume done 0.000000, 0s -> FAIL

@@ -1,0 +1,7 @@
+cert16 R1 c in [9/25,73/200] b=3/4 k=19 g=33/32 ell=4 bs=5/16 h2=1/8 h3=4 h4=1/4,1/2 h5=25/16 flags: nit=4 choice=-1 part=1:0
+  L_Q(chi)<=0.8088745324 s_max(chi)<=0.3021464373 initial box: [0.36,0.3650000001] [0,0.2022186331] [0,1.096457311] [-1,1] [0,4] [0,1] [-0.3021464372,0]
+  tree nodes 4998303, boxes evaluated 22319655, leaves passed 1905923, leaves discarded 593229 (codes 1:0 2:68882 3:6325 4:52067 5:22018 7:0 8:80331 9:3811 10:359795 11:0), max depth 35, failed 0, 60s -> PASS
+  passed leaves by h4: 1/4-slot 318298, 2nd-slot 1587625 (list: 0.25 0.5)
+  passed leaves by (writing,choice): w1:max 11654 route 0 routeL 258 | w2:max 633070 route 193618 routeL 1067323
+  over passed leaves: min bracket 3.3e-06, min CS(used) -2.52, min CN(used) -0.234, min m_L(used) -0.418, max s+ 0.3031, max s'+ 0.4121
+  deepest passed leaf (depth 35): [0.364688,0.365001] [0.0126387,0.018958] [0.942269,0.959401] [0.9375,1] [0.125,0.25] [0.96875,1] [-0.217167,-0.207725]

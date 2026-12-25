@@ -1,0 +1,30 @@
+== constants
+d1 k = 14241/625 = 22.7856  knot min/max 0.89923 1.0977  all knots > 1/2: True
+d2 k = 200259/10000 = 20.0259  knot min/max 0.85787 1.03278  all knots > 1/2: True
+g = 513/512 > 1: True   ell^2 = 16 >= 12: True
+12-21cbar^2 at 9/20 = 3099/400 = 7.7475
+48-138cbar^2 at 9/20 = 4011/200 = 20.055
+cbar^2 < 4/7: True 81/400
+== L_Q values (rational enclosures)
+21/50 1.18518013144541 1.18518013144541
+11/25 1.35858545563049 1.35858545563049
+9/20 1.4545498202739 1.4545498202739
+== reach bound: (c sqrt(1+L_Q/4))^2 at 9/20 <=  0.276136584651366 ; 0.525487^2 = 0.276136587169  bound holds: True  0.525487 < 3/5: True
+   value c sqrt(1+L_Q/4) ~ 0.525486997604
+U_n bound at c = 11/25 : 4.3970323
+U_n bound at c = 9/20 : 4.8147934
+== b range on window (x <= 0.525487): exact piecewise min/max over [0, 0.525487]
+d1 0.89923 1.0977
+d2 0.85787 1.03278
+== start condition (S): b(c sqrt w0)(1-c^2) - k c^3 (1-c)^2 sqrt w0 > 0
+d1 40x20 cells: min cell lower bound = 0.066011191  (>0: True) at c in [0.4395,0.44]
+d2 20x20 cells: min cell lower bound = 0.097305794  (>0: True) at c in [0.4495,0.45]
+d1 80x40 cells: min cell lower bound = 0.068598826  (>0: True) at c in [0.43975,0.44]
+d2 40x40 cells: min cell lower bound = 0.099860084  (>0: True) at c in [0.44975,0.45]
+d1 dense-grid minimum of the (S) expression (NUM): 0.071182771 at c index 200 L0 frac 1.0
+d2 dense-grid minimum of the (S) expression (NUM): 0.10241032 at c index 200 L0 frac 1.0
+== mutation k*5/4 in (S)
+d1 c = 11/25 : at L0=L_Q(c) value in [ -0.10494573 , -0.10494573 ]; at L0=0 value in [ -0.02687708 , -0.02687708 ]
+d1 c = 21/50 : at L0=L_Q(c) value in [ -0.04854346 , -0.04854346 ]; at L0=0 value in [ 0.048807448 , 0.048807448 ]
+d2 c = 9/20 : at L0=L_Q(c) value in [ -0.058744918 , -0.058744918 ]; at L0=0 value in [ -0.0044038562 , -0.0044038562 ]
+d2 c = 11/25 : at L0=L_Q(c) value in [ -0.03436014 , -0.03436014 ]; at L0=0 value in [ 0.02605188 , 0.02605188 ]

@@ -1,0 +1,4 @@
+c in [24837/25600, 24869/25600]  l in [0/1, 151/128]  k=63/1 TH=1043/2048 g=65537/65536 xlo=123/128 W=151/32 LW=20731/4096
+options: maxdepth=60 nopp=0 nogap=0 now2=0 contract=1 mono=1 gapc=1 alg=1 margin=0
+initial box: c[0.9701953125,0.9714453126] l[0,1.1796875] x[0.9609375,1.434219008] v[0,0.6267553476] h[0,0.1270001271] sp[0,1] rp[0,1] x2 branches
+RESULT PASS  boxes 26520 verified 10732 empty 2529 gapskip 385 maxdepth 51  1.3s  minlb BI 0.02575 Bm 23.41 hx 0.005037 B2 1.321e-07

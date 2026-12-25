@@ -1,0 +1,4 @@
+mut/J2_R1_p3_h4h exit=0 tree nodes 8119137 max depth 39 71s -> PASS 
+mut/J2_R1_p4_h4h exit=0 tree nodes 4961919 max depth 37 43s -> PASS 
+mut/J2_R1_p5_h4h exit=0 tree nodes 3300035 max depth 33 29s -> PASS 
+mut/J2_R1_p6_h4h exit=0 tree nodes 2504347 max depth 33 22s -> PASS 

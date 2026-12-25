@@ -1,0 +1,5 @@
+R3 design=d1 mut=none c in [430/1000,435/1000] piece 0/1 (c=[0.43,0.43500000000000006]) k=[22.7856,22.78560001] g=1.001953125 nsub=16 d3=1 trial=0 depthlim=60
+  initial box: [0.43,0.43500000000000006] [0,1.3130235164627529] [0,0.50133743000664366] [-0.4427519597052294,0.68612142756435935] [0,4] [0,1]
+  mv calls 1116726, volume done 100.0000%
+  boxes evaluated 1677051, leaves verified 666741, leaves empty 171785, failed 0, open 0, max depth 34, min leaf score 4.137e-08, 212s -> PASS
+exit 0

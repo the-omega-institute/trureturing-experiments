@@ -1,0 +1,5 @@
+  piece dim 0  0/2: [0.435,0.4375]
+R1 design=pool/d1.txt c in [435/1000,44/100] k=[22.7856] g=[1.001953125] ell=[4] knots 7 NU 12
+  initial box: [0.435,0.4375] [0,1.3585854556304904] [0,0.50926961037599317] [-1,1] [0,4] [0,1]
+  min certified leaf score 5.36388e-08 at box: [0.435,0.43515626] [0.59438114,0.67929273] [0.38195221,0.41378156] [0.75,0.8125] [0,0.125] [0.8125,0.875]
+  boxes evaluated 929777, leaves verified 422827, leaves empty 42062, max depth 33, failed 0, open 0, volume done 1.000000, 377s -> PASS

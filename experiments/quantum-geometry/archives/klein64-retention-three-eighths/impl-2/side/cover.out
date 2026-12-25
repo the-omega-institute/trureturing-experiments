@@ -1,0 +1,6 @@
+J2   cbar=3/8 b=49/64: L_Q in [0.86811551,0.86811551] (Fact2 bound 1.10656), s_max<=0.327898, s'_max<=0.722281, zmax-bs/b>=4.45995, S1 polys 9.046875,28.593750, S2 0.38867188,0.41992188, S3 l-r>=0.22618 (Fact2 0.21574), S4' 1-c^2(4+L_Q)>=0.31542, 1/(1+c)=0.72727, S5 True -> ok
+J*   cbar=3/8 b=3/4: L_Q in [0.86811551,0.86811551] (Fact2 bound 1.10656), s_max<=0.328524, s'_max<=0.722281, zmax-bs/b>=4.45145, S1 polys 9.046875,28.593750, S2 0.38867188,0.41992188, S3 l-r>=0.21276 (Fact2 0.20231), S4' 1-c^2(4+L_Q)>=0.31542, 1/(1+c)=0.72727, S5 True -> ok
+all side conditions: ok
+segments contiguous: True cover 139/400 to 3/8
+J1_R1: 2 pieces contiguous from -0.3251163627 to 0.0: True; full lower end <= -s_max(cbar) (exact -0.3251163627): True
+J2_R1: 8 pieces contiguous from -0.3278978921 to 0.0: True; full lower end <= -s_max(cbar) (exact -0.3278978921): True

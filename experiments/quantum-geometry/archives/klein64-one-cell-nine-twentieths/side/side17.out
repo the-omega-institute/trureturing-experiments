@@ -1,0 +1,41 @@
+== section 2: design tables ==
+OK   d1: knots start at 0 and increase
+OK   d1: min knot value 0.89923 > 1/2 (b is piecewise linear, so b >= min knot value)
+     d1: min b = 89923/100000 = 0.89923, max b = 10977/10000 = 1.0977
+OK   d2: knots start at 0 and increase
+OK   d2: min knot value 0.85787 > 1/2 (b is piecewise linear, so b >= min knot value)
+     d2: min b = 85787/100000 = 0.85787, max b = 51639/50000 = 1.03278
+OK   both designs: b >= 0.85787 (the value quoted in PROOF section 2)
+OK   both designs: b <= b_max = 1.0977 (the value quoted in PROOF section 2)
+== section 3: premises on the whole range [21/50, 9/20] ==
+OK   12 - 21 c^2 = 3099/400 = 7.7475 > 0 at c = 9/20 (decreasing in c)
+OK   48 - 138 c^2 = 4011/200 = 20.055 > 0 at c = 9/20
+OK   c^2 < 4/7 at c = 9/20
+OK   l^2 = 16 >= 12
+OK   g = 513/512 > 1
+OK   r(21/50) > 4, i.e. L_Q > 0
+OK   r(11/25) > 4, i.e. L_Q > 0
+OK   r(9/20) > 4, i.e. L_Q > 0
+     L_Q is increasing on (0, sqrt(4/7)): r' = 6c(7r-3)(r-1)/(2Ar-B) with 2Ar-B = sqrt(B^2+36c^2 A) > 0 and r > 4.
+     L_Q(21/50) in [1.185180131445, 1.185180131446]
+     L_Q(11/25) in [1.358585455630, 1.358585455631]
+     L_Q(9/20) in [1.454549820274, 1.454549820274]
+OK   L_Q(21/50) ~ 1.18518
+OK   L_Q(11/25) ~ 1.3585
+OK   L_Q(9/20) ~ 1.45455
+     check: A t^2 - B t - 9c^2 at t = 4 + 16/11 equals -9/48400
+== section 2: reach bound x <= c sqrt(1 + L_Q/4) < 3/5 on the whole range ==
+OK   r(9/20) < 36/(25 c^2) = 7.111111, so x <= c sqrt(w) < 3/5
+     c sqrt(r/4) at 9/20 <= 0.525487
+== section 8: the contradiction bound is finite ==
+     d1: U_n <= 4.397032 at the segment end (any finite value suffices)
+     d2: U_n <= 4.814793 at the segment end (any finite value suffices)
+== section 7: start condition (S) by exact subdivision ==
+OK   d1: (S) bracket > 0 on 800 exact cells (40 x 20); min cell lower bound 0.065780
+OK   d2: (S) bracket > 0 on 400 exact cells (20 x 20); min cell lower bound 0.097057
+== section 6: L' >= 0 uses b >= 1/2; P4 uses b > 0 ==
+OK   b >= 1/2 on [0, inf) for both designs
+== segments ==
+OK   d1 and d2 meet at c = 11/25 (both include it)
+OK   union is [21/50, 9/20]
+FAILURES: 0
