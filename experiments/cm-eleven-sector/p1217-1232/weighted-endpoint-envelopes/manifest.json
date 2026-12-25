@@ -1,0 +1,20 @@
+{
+  "owner": "rh11-books-unification-rh",
+  "consumer": "omega-unification bilingual appendix-b-cm-phase-cycles: complete eleven-sector endpoint reserves",
+  "capacity": "One verifier, one positive integer weight certificate and this manifest; reuse the existing source receipt, no new matrices or native binaries",
+  "retention": "Retain cited immutable version while the book or formalization/recovery consumes it; retire uncited superseded evidence after acceptance and all consumers finish",
+  "source": "../r307-square-certificates.json",
+  "source_sha256": "515cc72cc73a2282a6c1ecd63d2c04d840eae5b5e124b4377fb0c7161993c673",
+  "command": "PYTHONDONTWRITEBYTECODE=1 python3 experiments/cm-eleven-sector/p1217-1232/weighted-endpoint-envelopes/verify.py",
+  "exit_code": 0,
+  "integer_row_inequalities": 704,
+  "blocks": 32,
+  "sectors_per_block": 11,
+  "normalization": "H=2Z/2^40, Z=complete retained endpoint principal block of Q_int^2",
+  "original_chord_target": "27/2",
+  "tight_target": "683/50",
+  "evidence": "Finite integer arithmetic supports a complete manual quadratic-form proof in the book; not Lean verification or a native operator-norm upper bound",
+  "native_kernel_reruns": 0,
+  "verifier_sha256": "66f36c4e5b2efccc6cedb0baf9316ede8431d09f011e8dfcdffeeb449b5f9134",
+  "certificate_sha256": "f844abb2baa9d9769f614d3c817c93df3695174255280eea82c2ae017b05418d"
+}
