@@ -4,7 +4,7 @@
 
 保留八枚标签 $(1\pm\mathbf i\pm\mathbf j\pm\mathbf k)/2$，两侧再加入同样的两枚标签 $g,h$，并要求地址律对称。六次矩方程里有一部分只涉及十三个未知数：$g$、$h$ 各自对八枚标签的加权旋转和（各六个数），以及权 $p(g,h)$。这部分共有 $27$ 个齐次线性方程，系数矩阵记作 $D(g,h)$，定义与来历见第 1 节。$\operatorname{rank}D(g,h)=13$ 时，这十三个数都必须为零。
 
-**定理。** 设 $g=a+b\mathbf i+c\mathbf j+d\mathbf k\ne0$ 是实四元数，$v\ne w$ 取自 $\{\mathbf i,\mathbf j,\mathbf k\}$。令 $h=vg\bar v$（第 I 型，三个映射）或 $h=vg\bar vw$（第 II 型，六个映射）。则 $\operatorname{rank}D(g,h)<13$ 当且仅当下列条件之一成立：
+**定理。** 设 $g=a+b\mathbf i+c\mathbf j+d\mathbf k\ne0$ 是实四元数，$v\ne w$ 取自 $\lbrace \mathbf i,\mathbf j,\mathbf k\rbrace $。令 $h=vg\bar v$（第 I 型，三个映射）或 $h=vg\bar vw$（第 II 型，六个映射）。则 $\operatorname{rank}D(g,h)<13$ 当且仅当下列条件之一成立：
 
 1. 某个 $a\pm b\pm c\pm d$ 等于零；
 2. $a,b,c,d$ 中至少两个为零；
@@ -21,14 +21,14 @@
 | 至少两个坐标为零 | 不超过 $6$ | 不超过 $5$ | 不超过 $11$ |
 | 条件 3 的 $16$ 个点 | $5$ | $4$ | $9$ |
 
-**证据。** 证明写在第 1 至 9 节。每一步标注证据等级：
+**证据。** 定理的证明写在第 1 至 9 节，命题 3 的证明写在第 10 节。每一步标注证据等级：
 
 - 〔推导〕：步骤在本文写全，可以手工核对；
 - 〔精确〕：由程序 `haar-six-moment-strata-identities.py` 用整系数多项式、整数行列式或整数秩核对。程序输出里的节号与式号和本文相同。
 
 证明没有用到浮点数或数值搜索，也没有用结式或 Gröbner 基。另一个程序从定义出发，枚举小素域上 $|g|^2\ne0$ 的全部射线，结果与定理一致，见“复算”一节。枚举只是一致性检验，不是证明的一部分。
 
-**没有回答的问题。** 定理只处理由上述九个映射联系的标签对，其余标签对没有处理。秩等于 $13$ 只说明这十三个数都为零，本文没有由此断定这样的标签对不能实现六次矩。秩小于 $13$ 的点上是否存在满足全部六次矩方程的概率律，也没有处理。清单见文末。
+**没有回答的问题。** 定理与第 10 节的命题 3 只处理 $h=v_1gv_2$（$v_1,v_2\in\lbrace 1,\mathbf i,\mathbf j,\mathbf k\rbrace$）的标签对，其余标签对没有处理。单看定理，秩等于 $13$ 只说明这十三个数都为零；这些标签对不能实现六次矩，由命题 3 得到，秩小于 $13$ 的点也包括在内。清单见文末。
 
 证明的走向如下。$\Delta$、$\lambda$、$J_1$、$J_2$ 在第 4 节定义。
 
@@ -101,7 +101,7 @@ $$
 L_g(Z_g)+L_h(Z_h)+p(g,h)\,\psi=0. \tag{1.2}
 $$
 
-〔推导〕所以 $\operatorname{rank}D(g,h)=13$ 时，每个实现六次矩的对称律都满足 $Z_g=Z_h=0$ 与 $p(g,h)=0$。其余矩方程本文没有讨论。
+〔推导〕所以 $\operatorname{rank}D(g,h)=13$ 时，每个实现六次矩的对称律都满足 $Z_g=Z_h=0$ 与 $p(g,h)=0$。其余矩方程在第 10 节用到。
 
 ## 2. 拆成两块
 
@@ -158,7 +158,7 @@ $$
 
 **引理 1。** 设 $s_{ip}=1$。若 $i=p$，则 $g$ 至少有两个坐标为零。若 $i\ne p$，则 $g$ 在平面上。
 
-证明。$s_{ip}=1$ 时，第 $i$ 行与第 $p$ 列的其他元都为零。若 $i=p$，$R$ 把一条坐标轴映到自身，$g$ 至少有两个坐标为零；例如 $R_{00}=1$ 给出 $c=d=0$，$R_{00}=-1$ 给出 $a=b=0$。若 $i\ne p$，令 $k=p-i\in\{1,2\}$，$k^*$ 是 $\{1,2\}$ 中的另一个。$e_0$ 与 $e_{k^*}$ 各含第 $i$ 行的一个零元，所以 $e_0=e_{k^*}=0$。〔推导〕
+证明。$s_{ip}=1$ 时，第 $i$ 行与第 $p$ 列的其他元都为零。若 $i=p$，$R$ 把一条坐标轴映到自身，$g$ 至少有两个坐标为零；例如 $R_{00}=1$ 给出 $c=d=0$，$R_{00}=-1$ 给出 $a=b=0$。若 $i\ne p$，令 $k=p-i\in\lbrace 1,2\rbrace $，$k^*$ 是 $\lbrace 1,2\rbrace $ 中的另一个。$e_0$ 与 $e_{k^*}$ 各含第 $i$ 行的一个零元，所以 $e_0=e_{k^*}=0$。〔推导〕
 
 **引理 2。** 设 $i\ne j$ 且 $R_{ij}=R_{ji}=0$。则 $g$ 至少有两个坐标为零。
 
@@ -412,9 +412,135 @@ $$
 
 **反方向。** 条件 1 由第 7 节给出。条件 2 是六条坐标线。取 $g$ 的两个非零坐标为 $1$ 与 $z$，$D$ 的任一子式乘以 $|g|$ 的适当幂后是 $z$ 的多项式，次数不超过 $84$。程序在 $z=0,1,\dots,84$ 上算出 $\operatorname{rank}D\le11$，所以整条线上如此；端点由秩的闭性得到（那里 $g$ 在 $T$ 中，$D=0$）。$N_+$、它的前六列、$N_-$ 的秩用同样的办法得到，依次不超过 $6$、$5$、$5$。条件 3 的 $16$ 个点逐个计算：$N_+$ 的秩是 $5$，它的前六列是 $4$，$N_-$ 是 $4$，$D$ 是 $9$。〔精确，第 9 节〕
 
-**九个映射。** 取 $t=1+\mathbf i$ 或 $t=1+\mathbf i+\mathbf j+\mathbf k$，把 $g,h$ 同时换成 $tg\bar t,th\bar t$。$D$ 只改变行、列的次序与符号。〔精确，第 9 节〕这两个元生成的群以带符号置换作用在 $\{\mathbf i,\mathbf j,\mathbf k\}$ 上。对任意 $v\ne w$，群中有元素把 $\mathbf i$ 送到 $\pm v$，同时把 $\mathbf j$ 送到 $\pm w$；这些符号至多改变 $h$ 的符号，不改变射线。群对 $(b,c,d)$ 的作用也是带符号置换，三个条件不变。所以由 $v=\mathbf i$、$w=\mathbf j$ 的情形得到全部九个映射。〔推导〕定理证完。
+**九个映射。** 取 $t=1+\mathbf i$ 或 $t=1+\mathbf i+\mathbf j+\mathbf k$，把 $g,h$ 同时换成 $tg\bar t,th\bar t$。$D$ 只改变行、列的次序与符号。〔精确，第 9 节〕这两个元生成的群以带符号置换作用在 $\lbrace \mathbf i,\mathbf j,\mathbf k\rbrace $ 上。对任意 $v\ne w$，群中有元素把 $\mathbf i$ 送到 $\pm v$，同时把 $\mathbf j$ 送到 $\pm w$；这些符号至多改变 $h$ 的符号，不改变射线。群对 $(b,c,d)$ 的作用也是带符号置换，三个条件不变。所以由 $v=\mathbf i$、$w=\mathbf j$ 的情形得到全部九个映射。〔推导〕定理证完。
 
-**另外六个映射。** $h=gv$ 与 $h=vg$（$v\in\{\mathbf i,\mathbf j,\mathbf k\}$）时 $D(g,h)$ 处处降秩。前者 $R_h$ 与 $R_g$ 只差列的符号，$L_h(\mathbf 1_{pl})=\pm L_g(\mathbf 1_{pl})$，秩不超过 $7$。后者 $g\bar h$ 与 $v$ 同射线，而第 1 节的五个矩阵在 $T$ 上都为零，所以 $\psi=0$，秩不超过 $12$。〔推导〕
+**另外六个映射。** $h=gv$ 与 $h=vg$（$v\in\lbrace \mathbf i,\mathbf j,\mathbf k\rbrace $）时 $D(g,h)$ 处处降秩。前者 $R_h$ 与 $R_g$ 只差列的符号，$L_h(\mathbf 1_{pl})=\pm L_g(\mathbf 1_{pl})$，秩不超过 $7$。后者 $g\bar h$ 与 $v$ 同射线，而第 1 节的五个矩阵在 $T$ 上都为零，所以 $\psi=0$，秩不超过 $12$。〔推导〕命题 3 也包括这六个映射。
+
+## 10. 这些标签对都不能实现六次矩
+
+**命题 3。** 设 $g$ 是非零实四元数，$v_1,v_2\in V=\lbrace 1,\mathbf i,\mathbf j,\mathbf k\rbrace$ 不都是 $1$，$h=v_1gv_2$。在八枚标签加上 $g,h$ 的十枚标签上，没有实权律实现 Haar 六次矩。权可以带符号，律可以不对称。
+
+这十五个映射是定理中的九个，加上第 9 节末的 $h=vg$ 与 $h=gv$。命题不要求 $\operatorname{rank}D=13$，也包括条件 1、2、3 成立的点。证明不用第 2 至 7 节，只引用代数余子式恒等式与 (8.1)。标记 L1 至 L6 是程序 `lemma_check.py` 的段号。
+
+想法：六次矩方程对每个六次型成立，所以对“一个坐标的平方乘四次型”也成立。取沿 $v_1$ 的坐标。它在 $g\bar h$ 上为零，或者 $g\bar h$ 就是射线 $v_1$，不是新的点。所以 $p(g,h)$ 不再单独出现，剩下一个四次矩问题。
+
+**化为四次矩。** 以下只看射线，型在射线上取单位代表的值，$dq$ 是 Haar 概率测度。记 $U$ 为八枚标签的射线集合，$V$ 从左或从右乘都保持 $U$。用 $1+\mathbf j$ 或 $1+\mathbf k$ 作共轭，保持 $U$、$V$ 与 $dq$，并把 $\mathbf k$ 或 $\mathbf j$ 换成 $\pm\mathbf i$，所以只需看 $v_1=1$ 与 $v_1=\mathbf i$。设律 $p$ 实现六次矩，$\mu$ 是在射线 $x\bar y$ 上放权 $p(x,y)$ 所得的测度。
+
+- $v_1=1$：$g\bar h=g\bar v_2\bar g$ 的实部为零。令 $\nu=q_0^2\mu$。
+- $v_1=\mathbf i$：令 $\nu$ 为 $q_1^2\mu$ 在 $q\mapsto\bar{\mathbf i}q$ 下的像。因为 $q_1(q)=q_0(\bar{\mathbf i}q)$，所以 $q_1(g\bar h)=-q_0(g\bar v_2\bar g)$。$v_2\ne1$ 时它为零；$v_2=1$ 时 $g\bar h$ 是射线 $\mathbf i$，移到 $1$。
+
+其余权不为零的地址（$v_1=\mathbf i$ 时指移动之后）都在 $1$、$U$、$gU$、$\mathbf igU$ 以及后两者的共轭之中。所以 $\nu$ 支在
+
+$$
+A_g=\lbrace 1\rbrace\cup U\cup gU\cup U\bar g\cup\mathbf igU\cup U\bar g\bar{\mathbf i}
+$$
+
+上，并且对每个四次型 $f$ 有
+
+$$
+\int f\,d\nu=\int q_0^2f\,dq. \tag{10.1}
+$$
+
+〔推导〕〔精确，L1〕命题 3 由下面的引理得到。
+
+**引理 3。** 对每个非零实四元数 $g$，$A_g$ 上没有实测度 $\nu$ 满足 (10.1)。
+
+**方程。** $A_g$ 与 (10.1) 的右边在 $q\mapsto\bar q$ 和 $q\mapsto\mathbf iq\bar{\mathbf i}$ 下都不变，所以可设 $\nu$ 也不变。于是 $\nu$ 由三种权给出：$1$ 上的权 $\nu_1$；各个 $c\in U$ 上的权 $\nu_c$；对每个 $c\in U$，在 $gc$、$\overline{gc}$、$\mathbf igc\bar{\mathbf i}$、$\mathbf i\overline{gc}\,\bar{\mathbf i}$ 上各放一份的权 $z_c$。记 $R=R_g$，$\lvert R_c\rvert$ 为逐元取绝对值，
+
+$$
+Z=\sum_cz_cR_c,\qquad \Pi=\tfrac14\Lambda_2,\ \text{即}\ \Pi_{ip}=R_{i'p''}R_{i''p'}.
+$$
+
+$R_c$ 是带符号的三阶轮换矩阵，符号之积为 $1$，所以 $Z$ 的对角线为零。$\sum_cz_c\lvert R_c\rvert$ 在 $(i',i)$ 处的元与 $i$ 无关，记作 $\alpha$；在 $(i'',i)$ 处的记作 $\beta$。
+
+下面四族函数乘 $|q|^4$ 后都是四次型。因为 $4q_0^2=|q|^2(1+\operatorname{tr}R_q)$，(10.1) 的右边由正交关系得到。
+
+| $R_q$ 的函数 | 在 $1$ 上 | 在 $c$ 上 | 在 $z_c$ 的四个点上求和 | 右边乘 $96$ |
+|---|---|---|---|---|
+| $R_{ip}$ | $\delta_{ip}$ | $(R_c)_{ip}$ | $(1+\varepsilon_i\varepsilon_p)[(RR_c)_{ip}+(RR_c)_{pi}]$ | $8\delta_{ip}$ |
+| $Y_{ip}=R_{i'p'}R_{i''p''}+R_{i''p'}R_{i'p''}$ | $\delta_{ip}$ | $(R_c)_{ip}$ | $(1+\varepsilon_i\varepsilon_p)[(YR_c)_{ip}+(YR_c)_{pi}]$ | $0$ |
+| $s_{ip}=R_{ip}^2$ | $\delta_{ip}$ | $\lvert R_c\rvert_{ip}$ | $2\sum_k(s_{ik}\lvert R_c\rvert_{kp}+s_{pk}\lvert R_c\rvert_{ki})$ | $8$ |
+| $W_{ip}=R_{ip'}R_{ip''}$ | $0$ | $0$ | $(1+\varepsilon_p)[(WR_c)_{ip}+\sum_k\lvert R_c\rvert_{ki}R_{p'k}R_{p''k}]$ | $0$ |
+
+〔推导〕〔精确，L2〕把 $\nu$ 乘上 $96$。由代数余子式恒等式，$Y=R+2\Pi$。取第二行减第一行的 $(i,i)$ 元与 $(1,2)$ 元，再取第一、三行的 $(i,i)$ 元与第四行的 $(i,0)$ 元，得到下列方程，其中 $i=0,1,2$：
+
+$$
+\begin{aligned}
+&(\Pi Z)_{ii}=-1,\qquad(\Pi Z)_{12}+(\Pi Z)_{21}=0, &&(10.2)\\
+&\nu_1+4(RZ)_{ii}=8, &&(10.3)\\
+&\nu_1+4(\alpha s_{ii'}+\beta s_{ii''})=8, &&(10.4)\\
+&R_{i0}(R_{i2}Z_{10}+R_{i1}Z_{20})+\alpha R_{1i'}R_{2i'}+\beta R_{1i''}R_{2i''}=0. &&(10.5)
+\end{aligned}
+$$
+
+〔精确，L5〕以下证明它们没有解。
+
+**分两种情形。** *$\alpha=\beta=0$，或者 $s_{00}=s_{11}=s_{22}$。* 记 $t_i=1-s_{ii}=s_{ii'}+s_{ii''}$。(10.4) 说 $\alpha s_{ii'}+\beta s_{ii''}$ 等于常数 $k$。若 $\alpha=\beta\ne0$，则 $t_i=k/\alpha$。若 $\alpha\ne\beta$，解出 $(\alpha-\beta)s_{ii'}=k-\beta t_i$、$(\alpha-\beta)s_{ii''}=\alpha t_i-k$，代入第 $p$ 列的和 $t_p=s_{p''p}+s_{p'p}$，得 $\alpha\omega_p=-\beta\omega_{p''}$，其中 $\omega_p=t_{p'}-t_p$。绕一圈得 $(\alpha^3+\beta^3)\omega_p=0$。所以三个 $\omega_p$ 都为零，或者 $\alpha=-\beta\ne0$；后者使三个 $\omega_p$ 相等，而它们的和为零，仍然都为零。〔推导〕
+
+**情形一：$\alpha=\beta=0$。** 由 (10.4)、(10.3)，$\nu_1=8$，$(RZ)_{ii}=0$。取 (10.2)、(10.3) 的 $i=0$ 一式，以及 (10.5) 的三个式子：
+
+$$
+\begin{aligned}
+&R_{10}R_{22}Z_{10}+R_{20}R_{11}Z_{20}=-1,\qquad R_{01}Z_{10}+R_{02}Z_{20}=0,\\
+&R_{i0}(R_{i2}Z_{10}+R_{i1}Z_{20})=0\quad(i=0,1,2).
+\end{aligned}\tag{10.6}
+$$
+
+第一式说明 $(Z_{10},Z_{20})\ne0$。
+
+- *$R_{00}=0$。* 由第二式，$(Z_{10},Z_{20})=\lambda(R_{02},-R_{01})$，$\lambda\ne0$。第 $i=1,2$ 行与第 $0$ 行正交，所以 $(R_{i1},R_{i2})=\rho_i(R_{02},-R_{01})$。第一式成为 $\lambda R_{01}R_{02}(R_{10}\rho_2+R_{20}\rho_1)=1$，所以 $R_{01}R_{02}\ne0$；第三式给出 $R_{10}\rho_1=R_{20}\rho_2=0$。又 $R_{i0}^2+\rho_i^2=1$，$R_{10}^2+R_{20}^2=1$，所以 $R_{10}=\rho_2=0$ 或 $R_{20}=\rho_1=0$。前者 $R_{22}=0$，于是 $(\Pi Z)_{11}=R_{22}R_{01}Z_{01}+R_{21}R_{00}Z_{21}=0$；后者 $R_{11}=0$，于是 $(\Pi Z)_{22}=R_{02}R_{11}Z_{02}+R_{00}R_{12}Z_{12}=0$。都与 (10.2) 矛盾。
+- *$R_{00}\ne0$。* 第二式与第三式的 $i=0$ 一式给出 $R_{01}^2=R_{02}^2$。若两者为零，则 $R_{10}=R_{20}=0$，与第一式矛盾。所以 $R_{02}=-\sigma R_{01}\ne0$，$\sigma=\pm1$，$Z_{10}=\sigma Z_{20}$。对 $R_{i0}\ne0$ 的每一行，第三式给出 $R_{i2}=-\sigma R_{i1}$。三行都如此时后两列成比例，不可能；$R_{10}=R_{20}=0$ 时 $R_{00}=\pm1$，$R_{01}=0$，也不可能。所以 $R_{10},R_{20}$ 恰有一个为零。用 $1+\mathbf i$ 作共轭，$A_g$ 与 (10.1) 的形状不变，下标 $1,2$ 互换，所以可设 $R_{10}=0$。由正交性，存在 $\theta$ 使
+
+$$
+R=\begin{pmatrix}\cos\theta&x&-\sigma x\\0&m&\sigma m\\\sin\theta&y&-\sigma y\end{pmatrix},\qquad 2m^2=1,\quad 2x^2=\sin^2\theta,\quad 2y^2=\cos^2\theta,\quad 2xy=-\sin\theta\cos\theta,
+$$
+
+  并且 $\sin\theta,\cos\theta,x,y$ 都不为零。$(RZ)_{11}=0$ 给出 $Z_{21}=0$，$(\Pi Z)_{11}=-1$ 给出 $Z_{01}=\sigma/(xy)$。$(RZ)_{22}=0$ 与 $(\Pi Z)_{22}=-1$，即 $Z_{02}\sin\theta+yZ_{12}=0$ 与 $\sigma m(Z_{12}\cos\theta-xZ_{02})=-1$，给出 $Z_{12}=-2\sigma/(m\cos\theta)$、$Z_{02}=-\sigma/(mx)$。于是
+
+$$
+(\Pi Z)_{12}+(\Pi Z)_{21}=-\sigma xyZ_{02}-\sigma xZ_{12}\sin\theta-\sigma xmZ_{01}=\frac ym+\frac{2x\sin\theta}{m\cos\theta}-\frac my=-\frac{3\sin^2\theta}{2my}\ne0,
+$$
+
+  与 (10.2) 矛盾。〔推导〕〔精确，L3〕
+
+**情形二：$s_{00}=s_{11}=s_{22}$。** 由 (8.1)，$g$ 有三个坐标绝对值相等。把 $g$ 换成 $v_1gv_2$（$v_1,v_2\in V$），$A_g$ 只作共轭 $x\mapsto v_1x\bar v_1$，(10.1) 的右边不变。这样可以移动坐标、改变符号，所以可设 $g=x+y(\mathbf i+\mathbf j+\mathbf k)$。这时
+
+$$
+R_{ip}=r_{p-i},\qquad r_0+r_1+r_2=1,\qquad r_0r_1+r_1r_2+r_2r_0=0,\qquad \Pi_{ip}=r_{p-i+1}r_{p-i-1}.
+$$
+
+记 $\xi_i=Z_{i'i}$，$\eta_i=Z_{i''i}$。(10.2)、(10.3) 的 $(i,i)$ 式是
+
+$$
+r_0(r_2\xi_i+r_1\eta_i)=-1,\qquad r_1\xi_i+r_2\eta_i=\tfrac14(8-\nu_1). \tag{10.7}
+$$
+
+所以 $r_0\ne0$，$r_1,r_2$ 不都为零。$r_1+r_2$ 也不为零，否则 $r_1r_2=-r_0(r_1+r_2)=0$，两者都为零。
+
+- *$r_1\ne r_2$。* 这时 $r_1^2\ne r_2^2$，(10.7) 唯一确定 $\xi_i,\eta_i$，它们与 $i$ 无关，记作 $\xi,\eta$。(10.2) 的第二式是 $r_0(r_1\xi+r_2\eta)+r_1r_2(\xi+\eta)=0$。减去 $(\xi+\eta)(r_0r_1+r_1r_2+r_2r_0)=0$，得 $-r_0(r_2\xi+r_1\eta)=0$，与 (10.7) 矛盾。
+- *$r_1=r_2$。* 这时 $r_0=-\frac13$，$r_1=r_2=\frac23$。(10.7) 给出 $\xi_i+\eta_i=\frac92$，$\nu_1=-4$；(10.4) 给出 $\alpha+\beta=\frac{27}4$；(10.5) 的 $i=0$ 一式是 $-\frac29(\xi_0+\eta_0+\alpha+\beta)=0$。矛盾。
+
+〔推导〕〔精确，L3〕引理 3 与命题 3 证完。
+
+**怎样检验引理 3。** 证明只在一处用到实系数：由 $\alpha^3+\beta^3=0$ 推出 $\alpha=-\beta$。其余步骤在特征大于 $5$ 的域上都成立。所以它预言：$p\equiv2\pmod3$、$p>5$ 时，$\mathbb F_p$ 上每条 $|g|^2\ne0$ 的射线都使 (10.1) 无解。`lemma_census.py` 用完整的 $35$ 个四次矩方程穷举了 $p=11,17,23,29,41,47$ 的全部射线，结果如此；$p\equiv1\pmod3$ 的 $7,13,19,31,37$ 上也没有可解的射线。特征 $5$ 必须排除：情形二末尾的 $\frac92+\frac{27}4=\frac{45}4$ 这时为零。$\mathbb F_5$ 上恰有 $16$ 条可解的射线，正是一个坐标为零、另外三个相等或相反的那 $16$ 条。〔精确〕浮点搜索不适合检验它：四次矩的残差在 $g=1+(\sqrt2-1)\mathbf i$ 等处附近趋于零，所需的权趋于无穷〔浮点〕，而在这些点上精确无解〔精确，L6〕。
+
+**第二条证明。** 同一结论也由多项式恒等式得到，与上面的论证无关。对每个映射有六次型 $F_g(q)=\sum_m\Phi_m(a,b,c,d)\,q^m$，$\Phi_m$ 是 $2K$ 次整系数多项式，使得 $F_g$ 在全部 $100$ 个地址上恒为零，并且
+
+$$
+\int F_g(q)\,dq=C\,|g|^{2K-6}\bigl(|g|^6-\operatorname{perm}(|g|^2R_g)\bigr),\qquad C>0. \tag{10.8}
+$$
+
+〔精确〕系数在子目录 `haar-six-moment-fifteen-maps/` 的三个文件里：`cert_I.json`（$h=vg\bar v$ 与 $h=vg$，$K=6$）、`cert_II.json`（$h=vg\bar vw$，$K=5$）、`cert_gV.json`（$h=gv$，$K=3$）；同型的其余映射由共轭得到。又有恒等式
+
+$$
+1-(\operatorname{perm}R)^2=15\sum_i(R_{i0}R_{i1}R_{i2})^2+\sum_iA_i^2, \tag{10.9}
+$$
+
+$A_i$ 是乘积 $\Theta=\prod_k\bigl(\sum_lR_{lk}x_l\bigr)$ 中 $x_ix_{i'}^2$ 与 $x_ix_{i''}^2$ 的系数之差。〔精确〕所以 $\operatorname{perm}R\le1$。等号成立时，$\Theta$ 的 $x_i^3$ 系数 $R_{i0}R_{i1}R_{i2}$ 与 $A_i$ 都为零。三个线性式两两正交，$\Theta$ 是调和的，于是 $x_ix_{i'}^2$ 与 $x_ix_{i''}^2$ 的系数也都为零，$\Theta=x_0x_1x_2$。由唯一分解，$R$ 是带符号的置换矩阵，符号之积为 $1$；$\det R=1$ 说明置换是偶的，所以 $g$ 是十二条 Hurwitz 射线之一。其余的 $g$ 使 (10.8) 大于零，而律给出 $\int F_g=\sum p(x,y)F_g(x\bar y)/|x\bar y|^6=0$，矛盾。$g$ 是 Hurwitz 射线时，全部地址也是 Hurwitz 射线，六次型 $|q|^6-\operatorname{perm}(|q|^2R_q)$ 在它们上面为零，平均却是 $1$，同样矛盾。〔推导〕三张证书另由一份独立编写的程序 `independent-check.py` 在随机整数点上用整数运算核对：四个代表映射 $h=\mathbf ig\bar{\mathbf i}$、$h=\mathbf ig$、$h=\mathbf ig\mathbf k$、$h=g\mathbf i$ 上，$F_g$ 在全部地址上为零，(10.8) 的常数 $C$ 依次是 $\tfrac{6720163928079697}{32}$、同一个数、$\tfrac{561}2$ 与 $\tfrac1{384}$；(10.9)、十二条 Hurwitz 射线上 $\operatorname{perm}(|q|^2R_q)=|q|^6$ 以及 $\operatorname{perm}(|q|^2R_q)$ 的 Haar 平均为零也在其中。〔精确〕其余映射由保持八枚标签的八面体共轭得到：这些共轭把 $(v_1,v_2)$ 的十五种取法分成四个轨道，代表正是上面四个。〔推导〕
+
+**附注。** 取 $\nu=q_0^2\mu$ 的论证对十二枚标签 $U\cup\lbrace g,g\mathbf i,g\mathbf j,g\mathbf k\rbrace$ 同样成立，所以它们也没有实权律。左边的陪集不同：$g=2+\mathbf i+\mathbf j+\mathbf k$ 时，八枚标签加上 $g,\mathbf ig,\mathbf jg,\mathbf kg$ 有实权律。〔精确，L4〕复数域上的情形没有讨论。
+
+**九个映射的另一条论证。** 定理中的九个映射还有一条较长的论证：$\operatorname{rank}N_+=7$ 时 $R_g$ 有一个元是 $\pm1$；秩小于 $7$ 时 $g$ 落在 $18$ 条线、条件 3 的 $16$ 个点或八张平面上的圆锥曲线上，逐一精确判定都无解。两位读者核对过，这里没有收录；命题 3 不依赖它。
 
 ## 复算
 
@@ -434,6 +560,18 @@ python3 experiments/ch39-omega-research/replay/haar-six-moment-strata-recheck.py
 
 本机记录：Python 3.13.18、python-flint 0.9.0、numpy 2.5.3，4 核，负载约 11。总核对墙钟 104.9 秒，加 `--quick` 时 32.9 秒，退出码都是 $0$。
 
+第 10 节的程序在子目录 `haar-six-moment-fifteen-maps/` 里：
+
+- `recheck.py`：总核对。先核手算证明的全部等式（`lemma_check.py`）和引理在有限域上的穷举（`lemma_census.py`），再重新求出三张证书并与归档的文件逐字节比较（`make_cert.py`、`make_cert_gV.py`），然后用两种办法核对证书（`check_cert.py`、`check_cert_grid.py`、`check_cert_gV.py`），最后是九个改错一处的对照。共十七项，约两分钟。
+- `independent-check.py`：独立编写，只用 Python 整数，在随机整数点上核对三张证书、(10.9) 与 Hurwitz 射线上的结论，并带两个必须失败的对照。约一秒。
+
+```sh
+python3 experiments/ch39-omega-research/replay/haar-six-moment-fifteen-maps/recheck.py
+python3 experiments/ch39-omega-research/replay/haar-six-moment-fifteen-maps/independent-check.py
+```
+
+两个程序都以退出码 $0$ 和末行 `RESULT: as stated` 表示通过。下面几段说的是第 1 至 9 节的三个程序。
+
 十五个对照各改错一处，例如矩阵一块的符号、一个系数、一条平面方程，或在预言里漏掉一类点。改错后的程序必须正常结束并报告失败，对照才算通过。
 
 在 $\mathbb F_{37}$ 上，枚举在三个条件之外还找到 $32$ 条降秩射线，都满足 $\Delta=0$ 而 $s_{00},s_{11},s_{22}$ 不全相等。实数域上 $\Delta$ 是平方和，不会出现这种点。
@@ -442,9 +580,8 @@ python3 experiments/ch39-omega-research/replay/haar-six-moment-strata-recheck.py
 
 ## 没有核到的部分
 
-- 〔推导〕步骤是书面推导，没有形式化。两位读者各自重推过全部步骤。程序只核对恒等式、行列式与秩。
-- 秩等于 $13$ 时，(1.2) 之外的矩方程没有讨论。所以本文没有说这样的标签对一定不能实现六次矩。
-- 秩小于 $13$ 的点上，没有判断是否存在非负的对称律满足全部 $84$ 个矩方程。
+- 〔推导〕步骤是书面推导，没有形式化。第 1 至 9 节由两位读者各自重推过全部步骤。第 10 节的手算证明只有作者一位读者，它的全部等式由程序精确核对；证书那条证明的三张证书由两份独立编写的程序核对，收尾的等号情形是书面推导，有两位读者。程序只核对恒等式、行列式、秩与证书。
+- $h=v_1gv_2$（$v_1,v_2\in\lbrace 1,\mathbf i,\mathbf j,\mathbf k\rbrace$）以外的标签对，(1.2) 之外的矩方程没有讨论，本文没有说它们能不能实现六次矩。
 
 ## 仍然开放
 
