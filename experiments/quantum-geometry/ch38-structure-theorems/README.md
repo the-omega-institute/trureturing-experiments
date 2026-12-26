@@ -1,6 +1,6 @@
 # Structure theorems behind Chapter 38
 
-Chapter 38 of *Geometric Intuition for Quantum Computing* works out many finite examples: a subdivided octant, a chair that tiles itself, a flux grid on a Klein bottle, pairs of sedenions, small rewriting programs. For fifty-one of these examples this directory answers the general question. Does the pattern hold at every size, and what decides it? Each note states a theorem with all definitions, gives a complete written proof, names earlier work and lists what a finite computation has checked. The program with the same name recomputes the finite cases. The notes for Chapter 39 are [next to this directory](../ch39-structure-theorems/README.md).
+Chapter 38 of *Geometric Intuition for Quantum Computing* works out many finite examples: a subdivided octant, a chair that tiles itself, a flux grid on a Klein bottle, pairs of sedenions, small rewriting programs. For fifty-two of these examples this directory answers the general question. Does the pattern hold at every size, and what decides it? Each note states a theorem with all definitions, gives a complete written proof, names earlier work and lists what a finite computation has checked. The program with the same name recomputes the finite cases. The notes for Chapter 39 are [next to this directory](../ch39-structure-theorems/README.md).
 
 | Note | Section | Result in one sentence | Checks |
 | --- | --- | --- | ---: |
@@ -55,6 +55,7 @@ Chapter 38 of *Geometric Intuition for Quantum Computing* works out many finite 
 | [Local clocks for second-order rules](local-clocks-for-second-order-rules.md) | §38.54 | One bit per cell, or one counter modulo 3 per cell, replaces the global tick on every finite graph. A slice in which neighbours are two ticks apart at one level belongs to exactly $2^\delta$ histories. | 52 |
 | [Ladders of idempotent channels](ladders-of-idempotent-channels.md) | §38.36 | The longest chains of unital idempotent channels on $d\times d$ matrices have $2d-2$ steps. Each one determines one orthonormal frame, and full decoherence in that frame is a stage exactly when all splits come before all merges. | 40 |
 | [Twisted clocks with equally long cycles](equal-cycle-twisted-clocks.md) | §38.56 | If the seam permutation of a ring over $q$ letters has only cycles of length $n\ge2$, the longest clock read through $j\ge2$ letters has $q^j-n$ ticks, with one exception for $n=j=2$. | 158 |
+| [Probe pairs that force the affine family](probes-forcing-the-f4-affine-monoid.md) | §38.58 | A closed set of axis-wise maps for which two images can be prescribed freely at every pair of cells that differ on all axes is the family of 4096 affine maps. Five suitable pairs are enough, and four never are. For any number of axes a condition on two axes at a time decides which pairs suffice, and the least number of pairs divided by $\log_2n$ tends to 1. | 94 |
 
 ## Kinds of evidence
 
