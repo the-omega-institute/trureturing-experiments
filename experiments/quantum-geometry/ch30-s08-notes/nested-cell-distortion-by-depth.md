@@ -56,6 +56,6 @@ because the mixed terms $2(-1)^nx\cdot y$ and $2(-1)^{n-1}x\cdot y$ cancel. Henc
 python3 -B experiments/quantum-geometry/ch30-s08-notes/nested-cell-distortion-by-depth.py
 ~~~
 
-Python standard library, a few seconds, 32 checks. The program covers depths 0 to 20 completely, checks both explicit addresses and tests the recurrence through depth 41.
+Python standard library, about 5 seconds when run on its own (3 seconds of CPU time), 32 checks. The program covers depths 0 to 20 completely, checks both explicit addresses and tests the recurrence through depth 41.
 
 First posted as a discussion comment on the book repository.

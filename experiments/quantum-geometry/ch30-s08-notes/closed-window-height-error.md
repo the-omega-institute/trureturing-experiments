@@ -80,6 +80,6 @@ At $r=1025h_5-1000$ the fold of prime 5 is an endpoint, and the smaller value ho
 python -B experiments/quantum-geometry/ch30-s08-notes/closed-window-height-error.py
 ~~~
 
-Needs python-flint 0.9.0. About one second, 12 checks. It also compares Proposition 3 with an exhaustive maximum on rational grids in 276 cases.
+Needs python-flint 0.9.0. About 4 seconds when run on its own (2 seconds of CPU time), 12 checks. It also compares Proposition 3 with an exhaustive maximum on rational grids in 276 cases.
 
 First posted as a discussion comment on the book repository.

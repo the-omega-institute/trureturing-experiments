@@ -4,7 +4,21 @@ This note supports the two paragraphs around the table of labels in section 30.8
 
 ## Model
 
-An address is $w=(a,b,c,d,e,f)\in\lbrace-1,1\rbrace^6$. Put $u_L=(1+ai+bj+ck)/2$, $u_R=(1+di+ej+fk)/2$ and $H_w(q)=u_Lq\bar u_R$. The markers are $v=(-3j+4k)/5$ and $Jv=(-4j-3k)/5$. The one-turn route has the center $\Re H_w(-v)$, the two-turn route the center $\Re H_w(Jv)$. The true label of $w$ is a pair of bits given by the table of the book. It is the same for both routes.
+An address is $w=(a,b,c,d,e,f)\in\lbrace-1,1\rbrace^6$. Put $u_L=(1+ai+bj+ck)/2$, $u_R=(1+di+ej+fk)/2$ and $H_w(q)=u_Lq\bar u_R$. The markers are $v=(-3j+4k)/5$ and $Jv=(-4j-3k)/5$. The one-turn route has the center $\Re H_w(-v)$, the two-turn route the center $\Re H_w(Jv)$. The true label of $w$ is a pair of bits, the same for both routes. To define it, group the addresses by the pair $(20\Re H_w(v),20\Re H_w(Jv))$. Within each group sort them lexicographically with the negative sign first, and assign the labels $00,01,10,11$ in this order with the counts below.
+
+| Pair | Counts for $00,01,10,11$ |
+| --- | --- |
+| $(-16,12)$ | $3,1,0,0$ |
+| $(-14,-2)$ | $0,8,0,0$ |
+| $(-12,-16)$ | $0,4,0,0$ |
+| $(-2,14)$ | $8,0,0,0$ |
+| $(0,0)$ | $1,3,8,4$ |
+| $(2,-14)$ | $0,0,8,0$ |
+| $(12,16)$ | $4,0,0,0$ |
+| $(14,2)$ | $0,0,0,8$ |
+| $(16,-12)$ | $0,0,0,4$ |
+
+The left bit is the first digit of the label and the right bit the second.
 
 Address $w$ has mass $\mu_t(w)=(1-te)/64$ with $0\le t\le1$. The value $t=0$ gives equal weights, and $t=1/16$ gives $17/1024$ for $e=-1$ and $15/1024$ for $e=+1$. A report is a label and a real number. For each route a possibly random mechanism, depending on the address, produces the report. The number differs from the center by at most $\epsilon$, where $7/20\le\epsilon<2/5$. Each label bit is flipped with some unconditional probability. Added over the two routes these probabilities are at most $10/64$ for the right bit and $4/64$ for the left bit.
 
@@ -37,7 +51,7 @@ Take $1-t$ times the first and $t$ times the second and divide by 64. The addres
 
 ## The zero-clock model
 
-Take the nontrivial zeros $\rho$ of the zeta function with $0<\Im\rho\le T$, counted with multiplicity. By the classical Riemann hypothesis, a Lean theorem frozen in the library trureturing, $\rho=\frac12+i\gamma$. Draw one of these ordinates $\gamma$ uniformly. Independently draw offsets $\delta$ on the six-torus with density $1+\cos(2\pi\delta_{11})$. The address consists of the signs of $\cos(\gamma\log p+2\pi\delta_p)$ for $p=2,3,5,7,11,13$, with $+1$ for the value zero.
+Take the nontrivial zeros $\rho$ of the zeta function with $0<\Im\rho\le T$, counted with multiplicity. The frozen Lean theorem `D5/S3/Zeros/GRH.riemannHypothesis` proves the classical Riemann hypothesis, so $\rho=\frac12+i\gamma$ for each of them. Draw one of these ordinates $\gamma$ uniformly. Independently draw offsets $\delta$ on the six-torus with density $1+\cos(2\pi\delta_{11})$. The address consists of the signs of $\cos(\gamma\log p+2\pi\delta_p)$ for $p=2,3,5,7,11,13$, with $+1$ for the value zero.
 
 Given $\gamma$, the five signs at $p\ne11$ are fair and independent of each other and of the sign $e$ at 11. With $\alpha=\gamma\log11$ and $\phi=\alpha+2\pi\delta_{11}$,
 
@@ -51,7 +65,7 @@ $$
 t=t(T)=-\frac2{\pi N(T)}\sum_{0<\gamma\le T}\cos(\gamma\log11),
 $$
 
-where $N(T)$ is the number of ordinates. Landau's formula at the fixed base 11 gives
+where $N(T)$ is the number of ordinates. The frozen Lean theorem `D5/S3/Weil/ZetaExplicit/LandauFixed/Cutoff.actual_fixed_phase_tendsto`, Landau's formula at a fixed base, gives for the base 11
 
 $$
 \frac1T\sum_{0<\gamma\le T}e^{i\gamma\log11}\longrightarrow-\frac{\log11}{2\pi\sqrt{11}} .
@@ -65,7 +79,7 @@ $$
 
 These are statements about the exact laws. They say nothing about finite samples.
 
-*Sources for this section.* E. Landau, "Über die Nullstellen der Zetafunktion", Mathematische Annalen 71 (1912), 548–564, for the sum of $x^\rho$ (original not checked here). The fixed-base limit in the form used above is the Lean declaration `D5/S3/Weil/ZetaExplicit/LandauFixed/Cutoff.actual_fixed_phase_tendsto`, and the hypothesis on the zeros is `riemannHypothesis` in `D5/S3/Zeros/GRH`, both in [trureturing](https://github.com/the-omega-institute/trureturing/tree/8ad6bb3e94bb5eb7db407d39bcaff411e14bf398/D5/S3). The asymptotic count $N(T)$ is the Riemann–von Mangoldt formula.
+*Sources for this section.* Two frozen theorems of [trureturing](https://github.com/the-omega-institute/trureturing/tree/8ad6bb3e94bb5eb7db407d39bcaff411e14bf398/D5/S3) are used. `D5/S3/Zeros/GRH.riemannHypothesis` places every nontrivial zero on the critical line. `D5/S3/Weil/ZetaExplicit/LandauFixed/Cutoff.actual_fixed_phase_tendsto` gives the limit of the phase sum. It has no remaining premise about the zeros. The formula for the sum of $x^\rho$ goes back to E. Landau, "Über die Nullstellen der Zetafunktion", Mathematische Annalen 71 (1912), 548–564 (original not checked here). The asymptotic count $N(T)$ is the Riemann–von Mangoldt formula.
 
 ## Replay
 
