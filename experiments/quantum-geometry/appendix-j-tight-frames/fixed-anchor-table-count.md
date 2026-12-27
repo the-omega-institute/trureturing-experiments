@@ -4,11 +4,11 @@ Supports Appendix J.3.2, proof of `prop-seven-slot-direction-table-count`: the d
 
 ## Setting
 
-Fix a rational positive definite ternary metric $q$, four labelled anchor lines with rational representatives, and the three remaining lines of a table. Let $u_5,u_6,u_7$ be $q$-unit vectors on the remaining lines, $D=\sum_k u_ku_k^{\mathsf T}$, $T=Dq$, and assume $T$ positive definite with simple spectrum and $C=\frac12\det(T-I)\neq0$. Put $S=\frac12\operatorname{tr}(T-I)^2$, $H=D^{-1}$ and $K=q-H$. Write $x,y,z$ for the $q$-inner products of the pairs $(u_6,u_7),(u_5,u_7),(u_5,u_6)$.
-
-Since $D=ZZ^{\mathsf T}$ for $Z=(u_5,u_6,u_7)$, the vectors $u_k$ are $H$-orthonormal, they are $K$-null ($u_k^{\mathsf T}Ku_k=1-1=0$), and in this basis $K$ has zero diagonal and off-diagonal entries $x,y,z$. Hence $\det(tH-K)=\det H\,(t^3-St-2C)$ with $S=x^2+y^2+z^2$ and $C=xyz$. The direction curve of the book is
+Fix a rational positive definite ternary metric $q$ and four labelled anchor lines with $q$-unit representatives $a_1,\dots,a_4$. Put $D=\frac73q^{-1}-\sum_ia_ia_i^{\mathsf T}$ and $T=Dq$, so $\operatorname{tr}T=3$, and assume $T$ positive definite with simple spectrum and $C=\frac12\det(T-I)\neq0$. Put $S=\frac12\operatorname{tr}(T-I)^2$, $H=D^{-1}$ and $K=q-H$. Then $H^{-1}K=T-I$ has trace $0$, so $\det(tH-K)=\det H\,(t^3-St-2C)$. The direction curve of the book is
 $$W:\quad \ell^{\mathsf T}K\ell=0,\qquad h^2=-\ell^{\mathsf T}H\operatorname{adj}(K)H\ell\qquad([\ell:h]\in\mathbb P^3),$$
 and the elliptic curve is $J:Y^2=X^3+(SX+4C^2)^2$.
+
+If $u_5,u_6,u_7$ are $q$-unit vectors on three completing lines of a table, then $D=ZZ^{\mathsf T}$ for $Z=(u_5,u_6,u_7)$. So the $u_k$ are $H$-orthonormal and $K$-null ($u_k^{\mathsf T}Ku_k=1-1=0$), and in this basis $K$ has zero diagonal and off-diagonal entries $x,y,z$, the $q$-inner products of the pairs $(u_6,u_7),(u_5,u_7),(u_5,u_6)$. Hence $S=x^2+y^2+z^2$ and $C=xyz$. Conversely Lemma 2 below attaches such a frame, and with it $x,y,z$ up to signs, to each point of $W$ off eight points.
 
 ## 1. $W$ is smooth and a $2$-covering of $J$
 
