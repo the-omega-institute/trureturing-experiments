@@ -47,6 +47,7 @@ Section 30.12 of *Geometric Intuition for Quantum Computing* reads the address o
 | [Eight-symbol labels for the 64 three-frame parents](eight-symbol-labels.md) | §30.12.1 | Classical labels with eight symbols reach exactly $1/4$; real eight-dimensional states reach at least $1/2$ and stay strictly below $1-1/\sqrt5$. | 13 |
 | [Accumulation points of the first lowest frame for gate 1](gate-one-frame-offsets.md) | §30.12.1 | For $t\equiv2\pmod3$ the finite accumulation points of $J_t-\log_{64}t$ are exactly $[L,\infty)$, $L=-0.05779989438\ldots$, with growth scale $\log_{64}\ln\ln t$. | 12 |
 | [Clicks and false alarms when blueprint blocks are inserted](inserted-block-clicks.md) | §30.12.1 | Non-positive rays have density zero; with a faithful fixed state of least eigenvalue $\mu$, positive records keep an average click rate at least $\mu p$ on almost every path. | 9 |
+| [Lowest frames of two rays that end at the identity](identity-terminal-frames.md) | §30.12.1 | For gates 1 and 63 at depths $3\mid t$, $G_t/H_t$ has upper limit $7/8$ and lower limit $-35/192$; equal-weight depth means oscillate by more than $0.0211$ above $0.00331$, and the $1/s$-weighted mean exceeds $0.05014712$. | 22 |
 
 ## Kinds of evidence
 
@@ -100,6 +101,7 @@ python3 experiments/quantum-geometry/ch30-s12-notes/sieve-gate-distance.py
 python3 experiments/quantum-geometry/ch30-s12-notes/eight-symbol-labels.py
 python3 experiments/quantum-geometry/ch30-s12-notes/gate-one-frame-offsets.py
 python3 experiments/quantum-geometry/ch30-s12-notes/inserted-block-clicks.py
+python3 experiments/quantum-geometry/ch30-s12-notes/identity-terminal-frames.py
 ```
 
 The gate-62 program reruns the enumeration of `../replay/robin-gate62-margin-switch.py` and takes about a minute. That replay in turn loads `../replay/blueprint-eight-state-recovery.py`, which loads `../replay/first-frame-qubit-minimum.py`; all three are the files of commit `9ee359646496166b2278847b5f5187c757346ee8` of this repository. `blind-readings.py` and `row-marker-certificates.py` take about ten seconds each. `endpoint-index-memory.py` takes about a minute. The others finish in a few seconds.
