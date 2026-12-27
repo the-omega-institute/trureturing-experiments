@@ -6,13 +6,13 @@ python3 experiments/quantum-geometry/klein64-path-sampling-notes/divisibility-me
 States are the three residues ordered by current vertex offset. The program
 checks reachability and pairwise distinguishability for small odd moduli,
 the block identities used in the proof, the size of the large modulus, the
-packing lower bounds and the table size of the click reader.
+packing lower bounds and the table of 2^27 multipliers of the click reader.
 """
 
 import sys
 from fractions import Fraction
 from itertools import product
-from math import ceil, cos, gcd, isqrt, log, pi, sin
+from math import ceil, comb, exp, factorial, gcd, isqrt, log, pi, sin
 
 CHECKS = 0
 
@@ -129,11 +129,85 @@ pure = ceil(log_k / growth / 2)
 check(f"mixed memory needs d >= {mixed} > 2^10, pure memory d >= {pure} > 2^20",
       mixed > 2 ** 10 and pure > 2 ** 20)
 
-# 5. Table of multipliers: Hoeffding with KL(3/64 || 3/32).
-lo, mu = 3 / 64, 3 / 32
-kl = lo * log(lo / mu) + (1 - lo) * log((1 - lo) / (1 - mu))
-check(f"KL(3/64 || 3/32) = {kl:.6f} > 0.01557 and 2^30 * 0.01557 > 3 * 4555847 * ln 2",
-      kl > 0.01557 and 2 ** 30 * 0.01557 > 3 * 4555847 * log(2))
+# 5. A table of N = 2^27 multipliers: failure bounds by the rank of the short relations.
+def coefficient(k, h):
+    """Fourier coefficient of sin(pi x)^(2k) at frequency h."""
+    return Fraction((-1) ** (h % 2) * comb(2 * k, k + h), 4 ** k) if abs(h) <= k else Fraction(0)
+
+
+def moment(k, v):
+    """k-th moment of the click rate when the short relations are the multiples of v."""
+    multiples = range(-k, k + 1) if any(v) else (0,)
+    return sum((coefficient(k, m * v[0]) * coefficient(k, m * v[1]) * coefficient(k, m * v[2]) for m in multiples),
+               Fraction(0))
+
+
+def log_ratio_bounds(v, terms=24):
+    """Rational bounds for ln v, v > 0, from the series of 2 artanh((v - 1)/(v + 1))."""
+    t = (v - 1) / (v + 1)
+    s = 2 * sum((t ** (2 * j + 1) / (2 * j + 1) for j in range(terms)), Fraction(0))
+    tail = 2 * abs(t) ** (2 * terms + 1) / ((2 * terms + 1) * (1 - t * t))
+    return s - tail, s + tail
+
+
+def divergence_lower(x, p):
+    """Rational lower bound for the binary relative entropy KL(x || p)."""
+    return x * log_ratio_bounds(x / p)[0] + (1 - x) * log_ratio_bounds((1 - x) / (1 - p))[0]
+
+
+N, delta = 2 ** 27, Fraction(3, 64)
+taylor = sum(((-2) ** k * moment(k, (0, 0, 0)) / factorial(k) for k in range(5)), Fraction(0))
+rate0 = 1 - taylor - 2 * delta
+check(f"rank 0: E exp(-2X) <= {taylor} and the rate {rate0} exceeds 0.077",
+      taylor == Fraction(868649, 1048576) and rate0 == Fraction(81623, 1048576) and rate0 > Fraction(77, 1000))
+
+table = {(0, 0, 0): ("1/8", "27/512"), (0, 1, 1): ("3/16", "105/1024"), (0, 1, 2): ("1/8", "21/512"),
+         (1, 1, 1): ("3/32", "45/2048"), (1, 1, 2): ("1/8", "31/512"), (1, 2, 2): ("1/8", "13/256")}
+primitive = {tuple(sorted(map(abs, v))) for v in product(range(-2, 3), repeat=3)
+             if gcd(*v) == 1 and sum(c != 0 for c in v) > 1}
+rates = {v: (moment(1, v) - delta) ** 2 / (2 * moment(2, v)) for v in table}
+check("rank 1: the five primitive relations and the six pairs (mu, nu) are as listed; the least rate is 1/20",
+      primitive == set(table) - {(0, 0, 0)}
+      and all((moment(1, v), moment(2, v)) == tuple(map(Fraction, pair)) for v, pair in table.items())
+      and min(rates.values()) == Fraction(1, 20) == rates[(1, 1, 1)])
+
+box = [w for w in product(range(-4, 5), repeat=3) if any(w)]
+
+
+def sample_triple(v, m):
+    """A nonzero triple whose short relations are exactly the multiples of v in [-4, 4]^3."""
+    wanted = {w for w in box if any(w == tuple(q * c for c in v) for q in range(-4, 5))}
+    for z in product((1, 5, 23, 101), range(1, m), range(1, m, 97)):
+        if (v[0] * z[0] + v[1] * z[1] + v[2] * z[2]) % m == 0 \
+                and {w for w in box if (w[0] * z[0] + w[1] * z[1] + w[2] * z[2]) % m == 0} == wanted:
+            return z
+    return None
+
+
+m, ok = 1009, True
+for v in table:
+    z = sample_triple(v, m)
+    ok &= z is not None
+    clicks = [(sin(pi * a * z[0] / m) * sin(pi * a * z[1] / m) * sin(pi * a * z[2] / m)) ** 2 for a in range(m)]
+    ok &= abs(sum(clicks) / m - moment(1, v)) < 1e-12 and abs(sum(c * c for c in clicks) / m - moment(2, v)) < 1e-12
+check(f"rank 0 and 1: direct averages modulo {m} agree with (mu, nu) for one triple of each kind", ok)
+
+grid = 180
+check("three-term relation: (sin A sin B sin(A + B))^2 <= 27/64 on a grid of angles",
+      max((sin(pi * a / grid) * sin(pi * b / grid) * sin(pi * (a + b) / grid)) ** 2
+          for a in range(grid) for b in range(grid)) <= 27 / 64 + 1e-12)
+
+kl0, kl1 = divergence_lower(delta, Fraction(1, 8)), divergence_lower(Fraction(1, 9), Fraction(2, 9))
+check(f"rank 2 and 3: KL(3/64 || 1/8) > {float(kl0):.6f} > 0.0355 and KL(1/9 || 2/9) > {float(kl1):.6f} > 0.0416",
+      kl0 > Fraction(355, 10000) and kl1 > Fraction(416, 10000))
+
+log_m = Fraction(4555847 * 7, 10)
+tail = [3 * log_m - Fraction(77, 1000) * N,
+        2 * log_m - Fraction(1, 20) * N + log(4 * 728),
+        log_m - Fraction(35, 1000) * N + 2 * log(728 * 32)]
+check("the failure probabilities of all triples sum to less than 1 for N = 2^27",
+      log_ratio_bounds(Fraction(2))[1] < Fraction(7, 10) and log_m < Fraction(24, 1000) * N
+      and sum(exp(float(x)) for x in tail) < 1)
 
 # 6. The average click rate (1 + N2/2 - N3/4)/8 of the shared multiplier.
 for m in (7, 9):
