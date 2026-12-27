@@ -15,6 +15,9 @@ Appendix J.2 and Section 39.11 of *Geometric Intuition for Quantum Computing* st
 | [Recovering an erased first frame](erased-first-frame.md) | §39.11.1 | With planar area the best guess of an erased first frame from the full tail succeeds with probability $1/16+(\sqrt[3]2-1)^3/24$; with spherical area the optimum lies in $(0.0396820572,0.0396820588)$, and an eight-level register loses more than $3\times10^{-18}$ against an eight-gate list. | 17 |
 | [A finite octant instrument](octant-instrument.md) | §39.11.1 | Four freely chosen directions reproduce the octant measure-and-prepare channel and four are necessary; a fine table needs at most nine entries, and keeping the measurement but preparing table entries loses Bell pass probability. | 10 |
 | [Companion returns under the sieve](companion-return-window.md) | §39.11 | Hits of the two companion labelings recur exactly with period $\operatorname{ord}_{3M}(64)$, which has 190,192 decimal digits for the fixed modulus; with the growing modulus each companion hits at most once in $\lfloor t^A\rfloor$ frames. | 7 |
+| [Periodic blueprints and the divisibility sieve](blueprint-period-rays.md) | §39.11 | For blueprint periods of at most five frames no zero-gate ray reaches a non-positive Robin margin; the half-word count covers 11,184,810 and 715,827,882 words for four and five frames. | 18 |
+| [Memory for the divisibility report](divisibility-memory.md) | §39.11 | Reporting whether one of the three labelled addresses is divisible by odd $M$ needs exactly $M^3/\gcd(M,9)$ states; a reader with confirmation probability $3/64$ needs between 11 and 33 qubits for the large modulus. | 21 |
+| [Precision after a known prefix](prefix-precision.md) | §39.11 | Under the Riemann hypothesis, Nicolas's explicit bounds give the precision table, the exact bit counts $214$ and $216$, and the window fractions $80\%$ and $10^{-8}$; the program is `../replay/robin-prefix-precision.py`. | — |
 
 ## Running the programs
 
@@ -24,7 +27,8 @@ Use Python 3.10 or later. All programs except three need only the standard libra
 cd experiments/quantum-geometry/klein64-path-sampling-notes
 for f in feedback-tree-copies compatible-table-purity independent-table-collision \
          correlated-table-collision fixed-circle-rational-points mirror-law-dimension \
-         ambient-frame-orbits companion-return-window; do python3 $f.py || break; done
+         ambient-frame-orbits companion-return-window blueprint-period-rays \
+         divisibility-memory; do python3 $f.py || break; done
 ~~~
 
 `irrational-collision-minimum.py` needs python-flint 0.9.0 and SymPy and runs in about half a minute. `erased-first-frame.py` and `octant-instrument.py` need python-flint 0.9.0 and run in a few seconds; `erased-first-frame.py` also reads `../replay/blueprint-eight-state-recovery.py` and `../replay/first-frame-qubit-minimum.py`.
@@ -35,5 +39,7 @@ python3 irrational-collision-minimum.py
 python3 erased-first-frame.py
 python3 octant-instrument.py
 ~~~
+
+`prefix-precision.md` is checked by `../replay/robin-prefix-precision.py`, which needs python-flint 0.9.0 and runs in a few seconds.
 
 A program prints one line for every check, ends with `PASS <n> checks` and exits with a non-zero status at the first failure.
