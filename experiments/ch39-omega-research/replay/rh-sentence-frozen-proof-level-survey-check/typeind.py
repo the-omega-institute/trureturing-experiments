@@ -17,12 +17,15 @@ ty=re.compile(r'∀[^,↦]*?:\s*(?:Type|Sort)\b')
 ex=re.compile(r'∃[ᵉ!]?[^,]*?:\s*(?:Type|Sort)\b')
 ec=re.compile(r'∃[ᵉ!]?[^,]*?\(\s*\w*\s*:\s*'+cls+r'(?:\.\{[^}]*\})?\s+[^)]*\)')
 eb=re.compile(r'∃[ᵉ!]?[^,]*?:\s*(?:CommRingCat|CommAlgCat|CommAlg|ModuleCat|AlgCat|GrpCat|AddCommGrpCat|Ab|PadicTest|PerfectAlg|TestRing|TestOver|HodgeTest|CrysTest|Scheme|DiscreteModule|PadicRep)\b')
+LET=((65,90),(97,122),(0x3b1,0x3c9),(0x391,0x3a9),(0x1d538,0x1d56b),(0x1d49c,0x1d4cf))   # A-Z a-z α-ω Α-Ω 𝔸-𝕫 𝒜-𝓏
+def isname(w):   # 一个字母，后面只有下标数字 ₀-₉ 与撇号
+    return any(x<=ord(w[0])<=y for x,y in LET) and all(0x2080<=ord(c)<=0x2089 or c=="'" for c in w[1:])
 def typevars(t):
     v=set()
     for m in re.finditer(r'[{(⦃]\s*([^:{}()\[\]⦃⦄]+?)\s*:\s*(?:Type|Sort)\b',t): v|=set(m.group(1).split())
     for m in re.finditer(r'\[\s*(?:\w+\s*:\s*)?(?:@)?'+cls+r'(?:\.\{[^}]*\})?\s+([^\]]*)\]',t):
         for w in re.findall(r"[^\s()]+",m.group(1)):
-            if re.fullmatch(r"[A-Za-zα-ωΑ-Ω𝔸-𝕫𝒜-𝓏][₀-₉']*",w): v.add(w)
+            if isname(w): v.add(w)
     return v
 n={'甲':0,'乙':0,'丙':0}; m_={'甲':0,'乙':0,'丙':0}; nd=0
 for f in open(H+'/files.txt').read().split():
