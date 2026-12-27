@@ -1,0 +1,13 @@
+// 独立核对 24（甲）：用作者的编译选项（开快速数学）走随机子树，把收缩一步 tight 与叶子包络 leaf 的输入、输出原样写出。
+//   ./r24_dump top35s.bin 顶层盒数 种子 tight 保留概率 leaf 保留概率 out
+#include "auth/cert3/dfs.h"
+static FILE*ft,*fl; static double pt; static Rng*RR; static long nt=0;
+static int tight_log(Box&B,const double*m){ Box B0=B; int x=tight(B,m); if(RR->u()<pt){ double r[52]; std::memcpy(r,B0.lo,80); std::memcpy(r+10,B0.hi,80); std::memcpy(r+20,m,80); r[30]=x; std::memcpy(r+31,B.lo,80); std::memcpy(r+41,B.hi,80); r[51]=0; fwrite(r,8,52,ft); nt++; } return x; }
+// 与 leaf.h 的 shrink 同样的步骤，只把 tight 换成带记录的版本；内联不同会差末位，下面核对去留相同、盒边只差末位
+static int shrink_log(Box&B,int rounds){ double c[10],s=0; for(int r=0;r<rounds;r++){ s=0; for(int k=0;k<10;k++){ c[k]=.5*(B.lo[k]+B.hi[k]); s+=c[k]; } s/=10; for(double t:{0.,.15,.3,.5,.75,1.}){ double m[10]; for(int k=0;k<10;k++) m[k]=(1-t)*c[k]+t*s; int x=tight_log(B,m); if(x==0) return 0; if(x==1){ if(t==0) break; if(r==0) continue; break; } } }
+  for(int e=0;e<2;e++){ for(int k=0;k<10;k++) c[k]=.5*(B.lo[k]+B.hi[k]); c[1]=e?B.lo[1]+.9*(B.hi[1]-B.lo[1]):B.lo[1]+.1*(B.hi[1]-B.lo[1]); int x=tight_log(B,c); if(x==0) return 0; } return 1; }
+int main(int argc,char**argv){ FILE*f=fopen(argv[1],"rb"); fseek(f,0,SEEK_END); long nb=ftell(f)/sizeof(Box),N=atol(argv[2]); Rng R(strtoull(argv[3],0,10)),R2(7); RR=&R2; pt=atof(argv[4]); double pl=atof(argv[5]); std::string o=argv[6]; ft=fopen((o+"_tight.f64").c_str(),"wb"); fl=fopen((o+"_leaf.f64").c_str(),"wb"); double lam=1.5,nu=24,tau=450,hl=.25; long nodes=0,ev=0,nl=0,differ=0; double dmax=0; std::vector<Box> st;
+  for(long i=0;i<N;i++){ long id=long(R.u()*nb); Box T; fseek(f,id*sizeof(Box),SEEK_SET); if(fread(&T,sizeof T,1,f)!=1) return 2; st.assign(1,T); while(!st.empty()){ Box B=st.back(),B1=B; st.pop_back(); nodes++; int x=shrink(B,1),y=shrink_log(B1,1); if(x!=y) differ++; else if(x) for(int k=0;k<10;k++) dmax=std::max(dmax,std::max(std::fabs(B.lo[k]-B1.lo[k]),std::fabs(B.hi[k]-B1.hi[k]))); if(!x) continue; if(width(B)<=hl){ Leaf e; std::memset(&e,0,sizeof e); bool ok=leaf(B,lam,e); ev++;
+        if(R2.u()<pl){ double r[52]={0}; std::memcpy(r,B.lo,80); std::memcpy(r+10,B.hi,80); r[20]=ok; r[21]=e.fail; r[22]=e.mode; r[23]=e.a; r[24]=e.sp; r[25]=e.lN; r[26]=e.phi; r[27]=e.mass; r[28]=e.m; for(int k=0;k<10;k++) r[29+k]=e.g[k]; r[39]=ok&&!e.fail&&nu*e.mass<=tau; fwrite(r,8,52,fl); nl++; }
+        if(!ok) continue; if(!e.fail&&nu*e.mass<=tau) continue; } Box a,b; halves(B,splitdim(B),a,b); st.push_back(a); st.push_back(b); } }
+  fclose(ft); fclose(fl); printf("顶层盒 %ld，节点 %ld，leaf 调用 %ld；记录 tight %ld 次、leaf %ld 次；抄写的 shrink 与原函数：去留不同 %ld 次，盒边最大差 %.1e\n",N,nodes,ev,nt,nl,differ,dmax); puts(differ>0||dmax>1e-11?"RESULT: FAILED":"RESULT: as stated"); return differ>0||dmax>1e-11; }

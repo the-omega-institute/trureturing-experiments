@@ -1,5 +1,7 @@
 # Subadditivity of the weight ladder $N_n$
 
+**Later results.** [weight-ladder-slots.md](weight-ladder-slots.md) proves a criterion that does not need subadditivity and decides several of the cases that this note calls open.
+
 Appendix J.3 of *Geometric Intuition of Quantum Computing*, in the passage "A ladder of criteria", proves that $\rho_{ii}>N(R)$ forces the orbit into slot $i$ whenever $N$ is homogeneous, subadditive and satisfies two further conditions, and it leaves open whether the rungs $N_n$ with $n\ge3$ are subadditive. This note proves the first open case, $N_3$ on matrices that occupy two slots, records exact examples that stop the same argument in higher dimension, and states what remains open.
 
 Evidence tags used below:
