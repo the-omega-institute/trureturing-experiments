@@ -1,5 +1,7 @@
 # Three slots: the gradient condition of the second rung fails
 
+**Later results.** [weight-ladder-slots.md](weight-ladder-slots.md) proves a criterion that does not need subadditivity and decides several of the cases that this note calls open.
+
 This note is a supplement to [the note on the weight ladder](weight-ladder-subadditivity.md). It continues its Section 6 ("Where the lemma stops") and uses its notation: $0<c<1$, $D$ multiplies off-diagonal entries by $c$, $Q(M)=D(M)^2$, $\ell_k(M)=c^2\operatorname{Tr}M+(1-c^2)M_{kk}$, $p^{(k)}_n=\ell_k\circ Q^n$, $N^{(k)}_n=(p^{(k)}_n)^{1/2^n}$, and $C$ is the cone of real symmetric positive semidefinite (PSD) matrices.
 
 Evidence tags are the same as in the main note. Here **[exact]** means exact rational arithmetic in `weight-ladder-three-slot-gradient-certificate.py` (standard library only; the default run takes under a minute and ends with `all checks passed`). No literature was consulted.

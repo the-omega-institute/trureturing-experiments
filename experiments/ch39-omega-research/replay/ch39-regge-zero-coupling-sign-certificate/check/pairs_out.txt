@@ -1,0 +1,6 @@
+accepted points 153006 , outside of the half domain 0 , weight undefined 0 , reflection symmetry of log w0 violated by at most 2.6e-13
+pairs 76503 , fill-ins 16 , mean X 1.57707e-03 +- 6.5e-05 , second moment ratio single 0.330 averaged 0.205 , max X 0.9941 , mean of the four log densities minus log prod f at most 1.4e-14
+log B0 : estimate 9.4533 , upper bound 9.4709 (error 5e-11)
+log E X : estimate -6.4522 , upper bound -6.1662 (error 5e-11)
+log I : estimate 12.4545 , upper bound 12.7755 ; 128 log I <= 1635.270
+g = log Z_0 bound - U >= 83.017 ; E T <= -1.2631 ; Pr(T>=0) <= exp(-83.02)

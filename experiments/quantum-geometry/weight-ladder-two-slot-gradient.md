@@ -1,5 +1,7 @@
 # Two slots, every rung: the gradient condition (supplement to `weight-ladder-subadditivity.md`)
 
+**Later results.** [weight-ladder-slots.md](weight-ladder-slots.md) proves a criterion that does not need subadditivity and decides several of the cases that this note calls open.
+
 This note treats item 1 of the question in the main note's section 6. Notation is as in the main note: $0<c<1$, $D$ multiplies the off-diagonal entry by $c$, $Q(M)=D(M)^2$, $\ell_k(M)=c^2\operatorname{Tr}M+(1-c^2)M_{kk}$, $p_n=\ell_k\circ Q^n$.
 
 Evidence tags:
