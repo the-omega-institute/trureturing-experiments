@@ -4,7 +4,7 @@ Section 38.18.4 reads a single number $m^{\mathsf T}R\,n$ behind a two-sided gat
 
 ## 1. Routes, classes and readings
 
-For $\epsilon>0$ route 0 is the waist route with two right-angle turns and the legs $(\epsilon,b,\epsilon)$, $b=2\arctan(k\tan\epsilon)$, $k=1+\sqrt2$. Route 1 has one right-angle turn and the same total length and speed. By [waist-route-timing.md](waist-route-timing.md) the end rotors are $q_r=\frac{1+\tau_ri}{\sqrt{1+\tau_r^2}}$ with
+For $\epsilon>0$ route 0 is the waist route with two right-angle turns and the legs $(\epsilon,\beta,\epsilon)$, $\beta=2\arctan(k\tan\epsilon)$, $k=1+\sqrt2$. Route 1 has one right-angle turn and the same total length and speed. By [waist-route-timing.md](waist-route-timing.md) the end rotors are $q_r=\frac{1+\tau_ri}{\sqrt{1+\tau_r^2}}$ with
 $$\tau_0=k\tan\epsilon\sin\epsilon,\qquad\tau_1=\tan^2\frac{\epsilon+\arctan(k\tan\epsilon)}2 .$$
 They turn space about $i$ by $\theta_r=2\arctan\tau_r=h_r\epsilon^2+O(\epsilon^4)$ with $h_r=B+r$, $B=2+2\sqrt2$.
 
@@ -29,7 +29,7 @@ with $U=m_0n_1-m_1n_0$ and $V=m_0n_2-m_2n_0$.
 If $a\ne c$ and $b\ne d$, then $|m_an_b|+|m_cn_d|\le P<2$ by the Cauchy–Schwarz inequality, so not both products are at least $1$ in absolute value. In each of the first four pairs of forms the two products differ by at least $1$ in absolute value, so the larger one is at least $1$. In the third and the fourth pair the larger ones cannot be $m_0n_1$ and $m_2n_0$, nor $m_1n_0$ and $m_0n_2$. The set of forms does not change when $m$ and $n$ are exchanged, so let the larger ones be $m_1n_0$ and $m_2n_0$. Then the larger one of the first pair is $m_0n_0$, because $m_1n_2$ and $m_2n_0$ cannot both be at least $1$. In the same way it is $m_0n_0$ in the second pair. Scale further to $|n|=(1,x,z)$ and $|m|=(X,Y,W)$ in absolute values. So
 $$Y\ge1+xX,\qquad W\ge1+zX,\qquad X\ge1+\max(xW,zY).$$
 
-Let $S\le S'$ be the numbers $|U|,|V|$ in order. Then $S\ge1$. The last eight forms give $\delta=B(S'-S)\ge1$ and $|\delta-S|\ge1$. If $\delta\ge S+1$, then $S'\ge1+\frac2B=\sqrt2$. If $S\ge\delta+1$, then $S'\ge2$. The coordinates $1$ and $2$ can be exchanged, so let $S'=|U|\le Y+xX$. Hence $Y\ge\sqrt2-xX$. Moreover $X\ge1+x$ and $W\ge1$.
+Let $S\le S'$ be the numbers $|U|,|V|$ in order. Then $S\ge1$, because $|U|\ge|m_1n_0|-|m_0n_1|\ge1$ and $|V|\ge|m_2n_0|-|m_0n_2|\ge1$. The last eight forms give $\delta=B(S'-S)\ge1$ and $|\delta-S|\ge1$. If $\delta\ge S+1$, then $S'\ge1+\frac2B=\sqrt2$. If $S\ge\delta+1$, then $S'\ge2$. The coordinates $1$ and $2$ can be exchanged, so let $S'=|U|\le Y+xX$. Hence $Y\ge\sqrt2-xX$. Moreover $X\ge1+x$ and $W\ge1$.
 
 If $x\ge\frac15$, then $P^2\ge\frac{26}{25}\bigl[(\frac65)^2+(\frac{31}{25})^2+1\bigr]>4$, a contradiction. If $x\le\frac15$, then $X^2+(\sqrt2-xX)^2$ increases for $X\ge1$, because its derivative is $2[(1+x^2)X-\sqrt2x]>0$, and $\sqrt2-xX>0$ at $X=1+x$. For larger $X$ with $\sqrt2-xX<0$ the term $X^2$ alone is larger. So $P^2\ge(1+x^2)\bigl[(1+x)^2+(\sqrt2-x-x^2)^2+1\bigr]=F(x)$.
 
@@ -62,15 +62,15 @@ Now let $m$ and $n$ have the angle $\rho\epsilon^2$, and let $G$ be maximal over
 
 **Theorem 3.** For the angle exactly $\epsilon^2$, $\max G/\epsilon^4$ tends to a limit in $(2.647088344082,2.647088344083)$. If all angles in $[0,\epsilon^2]$ are allowed, the limit is in $(2.783611624891,2.783611624892)$.
 
-*Proof.* Write $m=n\cos(\rho\epsilon^2)+q\sin(\rho\epsilon^2)$ with a unit vector $q\perp n$, and put $W=\rho\,n\times q$. So $W\perp n$ and $\|W\|=\rho$. Take one of the last 32 pairs of section 3. Its second order matrix $h_rD-h_{r'}D'$ is antisymmetric. If it is $[w]_\times$, then $q^{\mathsf T}[w]_\times n=w\cdot(n\times q)$. So the difference of the readings is $\epsilon^4$ times the form of section 3 plus $w\cdot W$, up to $O(\epsilon^6)$. Put $Y=n_1^2$, $Z=n_2^2$, $P=|W_1|$ and $Q=|W_2|$. The enumeration gives the absolute values of the 20 numbers
-$$d(1-Y)\pm P,\quad d(1-Z)\pm Q,\quad a_r(1-Y)-a_{r'}(1-Z)\pm h_rP\pm h_{r'}Q\qquad(r,r'\in\{0,1\})$$
+*Proof.* Write $m=n\cos(\rho\epsilon^2)+q\sin(\rho\epsilon^2)$ with a unit vector $q\perp n$, and put $W=\rho\,n\times q$. So $W\perp n$ and $\|W\|=\rho$. Take one of the last 32 pairs of section 3. Its second order matrix $h_rD-h_{r'}D'$ is antisymmetric. If it is $[w]_\times$, then $q^{\mathsf T}[w]_\times n=w\cdot(n\times q)$. So the difference of the readings is $\epsilon^4$ times the form of section 3 plus $w\cdot W$, up to $O(\epsilon^6)$. Put $\nu_1=n_1^2$, $\nu_2=n_2^2$, $P=|W_1|$ and $Q=|W_2|$. The enumeration gives the absolute values of the 20 numbers
+$$d(1-\nu_1)\pm P,\quad d(1-\nu_2)\pm Q,\quad a_r(1-\nu_1)-a_{r'}(1-\nu_2)\pm h_rP\pm h_{r'}Q\qquad(r,r'\in\{0,1\})$$
 with $a_1=a$ and $a_0=b$. The signs of $W_1$ and $W_2$ only permute them. Let $\Phi$ be the least of the 20 absolute values.
 
 *The limit is $\max\Phi$* over all $(n,W)$ with $W\perp n$ and $\|W\|=1$, respectively $\|W\|\le1$. The upper bound is uniform. For the lower bound choose $(n,q)$ such that the other 160 pairs differ in a lower order. The first 96 have a constant term that is a non-zero polynomial in $n$. The next 64 have the second order term $n^{\mathsf T}(h_rD-h_{r'}D')n+\rho q^{\mathsf T}(Z-Z')n$. Its mean over $q$ and $-q$ is a non-zero polynomial, so it is not identically zero. The orthonormal pairs $(n,q)$ form a connected real analytic manifold, so the pairs on which all these functions are different from zero are dense. $\Phi$ is continuous.
 
-*The admissible values.* $W\perp n$ means $n_0W_0=-(n_1W_1+n_2W_2)$. With $\|W\|=1$ this gives, for suitable signs, $L^2=R$ with
-$$L=(1-Y-Z)(1-P^2-Q^2)-YP^2-ZQ^2,\qquad R=4YZP^2Q^2 .$$
-With $\|W\|\le1$ it gives $L\ge-\sqrt R$. Conversely such numbers come from suitable vectors. Also $Y+Z\le1$ and $P^2+Q^2\le1$, and by the symmetry of the coordinates $Y\ge Z$.
+*The admissible values.* $W\perp n$ means $n_0W_0=-(n_1W_1+n_2W_2)$. With $\|W\|=1$ this gives, for suitable signs, $\Lambda_1^2=\Lambda_2$ with
+$$\Lambda_1=(1-\nu_1-\nu_2)(1-P^2-Q^2)-\nu_1P^2-\nu_2Q^2,\qquad \Lambda_2=4\nu_1\nu_2P^2Q^2 .$$
+With $\|W\|\le1$ it gives $\Lambda_1\ge-\sqrt{\Lambda_2}$. Conversely such numbers come from suitable vectors. Also $\nu_1+\nu_2\le1$ and $P^2+Q^2\le1$, and by the symmetry of the coordinates $\nu_1\ge\nu_2$.
 
 *Upper bounds.* The program bisects the cube $[0,1]^4$ and removes a box if it contains no admissible point or if one of the 20 numbers stays below the target in absolute value. It uses only integers, with $\sqrt2$ replaced by a multiple of $2^{-64}$ and an allowance for the error. $21741$ and $3201$ boxes suffice for the two targets.
 
