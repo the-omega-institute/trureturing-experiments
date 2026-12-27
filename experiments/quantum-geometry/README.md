@@ -1030,3 +1030,17 @@ The proofs are manual derivations with two readers; nothing is formalized. The p
 ~~~sh
 python3 -B experiments/quantum-geometry/replay/weight-ladder-slots-certificate.py
 ~~~
+
+Sections 38.60 to 38.68 state about three hundred and fifty finite facts about the closed $4096$ transformation monoid and the objects built on it (cardinalities, exact ratios, polynomial identities, small enumerations), label them `NUM`, and cite no program. The [note](ch38-closed-4096-finite-counts-audit.md) records an independent recomputation from the definitions on the pages, one program per section, in integer and rational arithmetic. All compared rows agree once three sentences are corrected: with the map unknown, the single-cell orbit of Section 38.61 is determined by $7$ consecutive centred states and by $8$ raw states, not $6$ and $7$; in the spin-glass benchmark of Section 38.65 at least $28$ of the $64$ initial states freeze under every strictly descending single-bit rule, and exactly $35$ under the rule of the page, where the page had the true but weaker bound $19$; and the three shares of Section 38.68 differ from the quoted Planck values by $-1.48$, $+1.40$ and $+0.22$ percentage points, not by "$1.4$ to $1.5$" each. The note also proves that the renormalisation map of Section 38.62 has exactly one interior fixed point for every $b\ge2$, lists the conventions on which some numbers depend, and says what was not checked: the quoted literature, the `MODEL` readings, and the value of the Hubble parameter that two of the Planck percentages need.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/ch38-s60-num-audit.py
+python3 -B experiments/quantum-geometry/replay/ch38-s61-num-audit.py
+python3 -B experiments/quantum-geometry/replay/ch38-s62-num-audit.py
+python3 -B experiments/quantum-geometry/replay/ch38-s63-num-audit.py
+python3 -B experiments/quantum-geometry/replay/ch38-s64-num-audit.py
+python3 -B experiments/quantum-geometry/replay/ch38-s65-num-audit.py
+python3 -B experiments/quantum-geometry/replay/ch38-s66-num-audit.py
+python3 -B experiments/quantum-geometry/replay/ch38-s67-num-audit.py
+python3 -B experiments/quantum-geometry/replay/ch38-s68-num-audit.py
+~~~
