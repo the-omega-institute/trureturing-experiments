@@ -23,6 +23,7 @@ Section 38.18 of *Geometric Intuition for Quantum Computing* compares an S arc w
 | [Intensities at four addresses](four-address-intensities.md) | 38.18.4 | One calibrated reading separates 4608640 candidates, exactly the 696 balanced sets of four addresses work with an unknown mounting, $2e+4$ addresses tolerate $e$ erasures, 654 different functions, and the best pair of zeros for one scalar. | 21 + 7 |
 | [Covering radii of 380 zeros](six-clock-covering.md) | 38.18.4 | The radii 0.30008, 0.15188 and 0.17343 turns for one fixed zero, two free zeros and a start before the end, with exact formulas. | 10 + 3 |
 | [Zero windows for the waist routes](waist-clock-windows.md) | 38.18.4 | The half-widths for the zeros 270 to 649, the sixth power law with the volume 463/3150, and the laws for neighbouring zeros and blocks of zeros. | 9 |
+| [Gate labels and weak measurements](labelled-gate-channels.md) | 38.18.3 | Which gate pairs keep one Hopf fibre, how a same-fibre reference recovers a hidden axis, and the exact channel distances for one or two orthogonal weak measurements under every kind of gate label. | 38 |
 
 ## Running the programs
 
