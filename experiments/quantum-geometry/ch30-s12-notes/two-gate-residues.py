@@ -119,4 +119,12 @@ for u in range(0, 4):
                     const_ok &= len(vals) == 1
 check(const_ok, "an odd prime survives and its valuation is the same at every depth of one phase")
 
+# Lemma 2: constants (Axler's error term is 0.1209 C / (ln ln N)^2).
+from math import exp, log
+c_ll = log(log(64))
+check(c_ll > 1.425 and log(512) > 6.2, "ln ln 64 > 1.425 and ln 512 > 6.2")
+check(log(3) * 6.2 ** 3 * exp(-6.2 - 1.425) < 2 * 1.425 / 9, "(ln 3) l^3 e^(-l-c) < 2c/9 at l = 6.2")
+check(Fraction(3, 4) * (Fraction(2, 9) - Fraction(1209, 10000)) > Fraction(1, 16)
+      and Fraction(2, 9) - Fraction(1209, 10000) > Fraction(1013, 10000), "2/9 - 0.1209 > 0.1013 and (3/4) 0.1013 > 1/16")
+
 print(f"PASS {checks} checks")
