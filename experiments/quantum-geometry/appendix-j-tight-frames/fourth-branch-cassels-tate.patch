@@ -1,0 +1,40 @@
+--- ellrank.c
++++ ellrank.c
+@@ -1779,6 +1779,9 @@
+   return sK > 0? vecindexmin(R): vecindexmax(R);
+ }
+ 
++/* [pol, basis of the kernel of the Cassels-Tate pairing, basis of Sel_2], in Q[X]/pol */
++static GEN cassker = NULL;
++
+ static GEN
+ ell2selmer(GEN ell, GEN ell_K, GEN help, GEN K, GEN vbnf,
+            long effort, long flag, long prec)
+@@ -1928,6 +1931,13 @@
+         gmael(M,j,i) = gmael(M,i,j) = Q;
+       }
+     selker = F2m_to_Flm(F2m_ker(matcassels(FD, M)));
++    {
++      GEN kk = Flm_mul(selmer, selker, 2), z = cgetg(lg(kk), t_VEC);
++      GEN zs = cgetg(lg(selmer), t_VEC);
++      for (i = 1; i < lg(kk); i++) gel(z,i) = RgXQV_factorback(LS2, gel(kk,i), pol);
++      for (i = 1; i < lg(selmer); i++) gel(zs,i) = RgXQV_factorback(LS2, gel(selmer,i), pol);
++      cassker = gclone(mkvec3(pol, z, zs));
++    }
+     sha2 = dim - (lg(selker)-1);
+     dim = lg(selker)-1;
+     for (t=1, u=1; nbpoints < dim && effort > 0; t++)
+@@ -2069,3 +2079,13 @@
+ {
+   return ellrank_flag(ell, 0, NULL, 2, prec);
+ }
++
++/* [ellrank(e), [pol, basis of the kernel of the Cassels-Tate pairing, basis of Sel_2]] */
++GEN
++ellcassker(GEN e, long prec)
++{
++  GEN r;
++  cassker = NULL;
++  r = ellrank_flag(e, 0, NULL, 0, prec);
++  return mkvec2(r, cassker ? gcopy(cassker) : gen_0);
++}

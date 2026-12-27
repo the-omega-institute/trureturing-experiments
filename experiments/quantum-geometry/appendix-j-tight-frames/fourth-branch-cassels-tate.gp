@@ -1,0 +1,35 @@
+\\ The thirteen-adic parity of the Kummer value on the branch (j,r)=(3,773/507).
+\\ Needs cassker.so built by fourth-branch-cassels-tate.sh (PARI/GP 2.15.4).
+default(parisizemax,1000000000);
+default(recover,0);
+checks=0;ok(c,msg)=if(!c,error(msg));checks++;
+V=[4,24,25,88;32,-12,14,2;10,30,29,-4];G=V~*matdiagonal([1,7,7])*V/7884;
+r=773/507;ca=G[1,2];cb=G[1,4];cc=G[3,2];cd=G[3,4];
+A=r*(ca*cc+cb*cd);B=r*(ca*cb+cc*cd);C=r*(ca*cd+cb*cc);N=r*(ca^2+cb^2+cc^2+cd^2);
+F=(1-x^2)*(1-y^2)-N+2*(A*x+B*y-C*x*y)+r^2*(ca*cd-cb*cc)^2;
+D1=1-x^2-r*(ca^2+cc^2)+2*r*ca*cc*x;D2=1-x^2-r*(cb^2+cd^2)+2*r*cb*cd*x;h=D1*D2;
+aa=polcoef(h,3)/2;bb=(polcoef(h,2)-aa^2)/2;q=x^2+aa*x+bb;L=polcoef(h-q^2,1);M=polcoef(h-q^2,0);
+E=ellinit([0,aa^2-4*bb,0,2*aa*L-4*M,L^2]);f=T^3+E.a2*T^2+E.a4*T+E.a6;t0=2*bb+polcoef(D1,0)+polcoef(D2,0);
+w=(1-x^2)*y-B+C*x;
+ok(w^2-h+(1-x^2)*F==0,"w^2=D1 D2 on F=0");
+tt=2*(W+q);uu=2*tt*x+aa*tt+L;
+ok(lift(Mod(uu^2-subst(f,T,tt),W^2-h))==0,"(t,u) lies on E");
+ok(subst(f,T,t0)==0 && lift(Mod((tt-t0)*(-D1)-(W-D1)^2,W^2-h))==0,"Kummer identity t-t0=(w-D1)^2/(-D1)");
+ok(polisirreducible(f/(T-t0)),"exactly one rational point of order two");
+E0=ellminimalmodel(E,&cg);e=ellchangepoint([t0,0],cg)[1];
+ok(e==3068876896628131 && E0[1..5]==[0,1,0,-21467612788334794284638132090696,36978761707067971825075303297836343808562843924],"minimal model");
+install("ellcassker","Gp",,"./cassker.so");
+o=ellcassker(E0);R=o[1];print("ellrank ",R[1..3]);
+ok(type(o[2])=="t_VEC","kernel computed");
+pol=o[2][1];ker=o[2][2];sel=o[2][3];
+ok(pol==subst(x^3+E0.a2*x^2+E0.a4*x+E0.a6,x,variable(pol)) && subst(pol,variable(pol),e)==0,"descent on the cubic of the minimal model, with root e");
+ok(#sel==7 && #ker==5 && R[2]==4 && R[3]==2,"Sel_2 of dimension 7, pairing of rank 2");
+comp(z)=subst(lift(z),variable(pol),e);
+sq(z)=core(numerator(z)*denominator(z));
+ok(vecmin(apply(z->comp(z)!=0,concat(ker,sel))),"nonzero rational components");
+print("Selmer basis, rational components: ",apply(z->sq(comp(z)),sel));
+print("kernel basis, rational components: ",apply(z->sq(comp(z)),ker));
+ok(vecmax(apply(z->valuation(comp(z),13)%2,sel))==1,"Sel_2 contains classes of odd valuation at 13");
+ok(vecmax(apply(z->valuation(comp(z),13)%2,ker))==0,"the kernel has even valuation at 13");
+ok(valuation(39,13)==1 && valuation(10049,13)==1 && 10049==13*773,"both classes b are odd at 13");
+print("PASS ",checks," checks");
