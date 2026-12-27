@@ -32,6 +32,8 @@ Section 30.12 of *Geometric Intuition for Quantum Computing* reads the address o
 | [Truncating the divisor ratio of a fair gate stream](fair-stream-truncation.md) | §30.12.1 | Reading $D(q_t)$ or $2D(\operatorname{odd}q_t)$ from $q_t$ modulo $\operatorname{lcm}(1,\ldots,c\ln t)$ has error with lower limit $0$ and window maxima tending to $e^\gamma\ln(1+1/c)$. | 6 |
 | [Robin score peaks of three labels under independent frames](independent-frame-peaks.md) | §30.12.1 | The peak counts of the three labels on $[T,T^\alpha)$ tend to independent Poisson variables of mean $\ln\alpha/\ln2$, and each count to $T$ is almost surely $\sim\ln\ln T/\ln2$. | 8 |
 | [Copies of a direction from two touching cells](touching-cell-copies.md) | §30.12.1 | For the cells of $323778$, $323790$ (shared edge) and $311049$, $311055$ (shared vertex), one drawn direction with $L$ copies has least error of order $L^{-1/2}$, respectively $\alpha/L+L^{-2}$; fresh directions give exponential decay. | 19 |
+| [The deterministic two-frame distance on four frames](two-frame-distance.md) | §30.12.1 | For the parent $64^3$ the slot $\{0,7\}$ (or $\{0,1\}$) gives the distances $k=64$ and $2$; antipodal row markers decide between them with certainty, the slot $\{0,1\}$ with $(1+1/\sqrt3)/2$ or, error-free, $1-\sqrt{2/3}$. | 17 |
+| [Certificates from row markers](row-marker-certificates.md) | §30.12.1 | Cube markers settle $60$ of the $393$ records straddling $5040$, one qubit rule at most $385$, a qutrit all; error-free recovery of $r$ orientations reaches $(1-\sqrt{2/3})^r$ or, measured first, $12^{-r}$; complementary slots with $q$ stored qubits give $4^{q-r}$, one qutrit $5/4^r$. | 18 |
 
 ## Kinds of evidence
 
@@ -70,6 +72,8 @@ python3 experiments/quantum-geometry/ch30-s12-notes/gate41-endpoint-steps.py
 python3 experiments/quantum-geometry/ch30-s12-notes/fair-stream-truncation.py
 python3 experiments/quantum-geometry/ch30-s12-notes/independent-frame-peaks.py
 python3 experiments/quantum-geometry/ch30-s12-notes/touching-cell-copies.py
+python3 experiments/quantum-geometry/ch30-s12-notes/two-frame-distance.py
+python3 experiments/quantum-geometry/ch30-s12-notes/row-marker-certificates.py
 ```
 
-The gate-62 program reruns the enumeration of `../replay/robin-gate62-margin-switch.py` and takes about a minute. That replay in turn loads `../replay/blueprint-eight-state-recovery.py`, which loads `../replay/first-frame-qubit-minimum.py`; all three are the files of commit `9ee359646496166b2278847b5f5187c757346ee8` of this repository. `blind-readings.py` takes about ten seconds. The others finish in a few seconds.
+The gate-62 program reruns the enumeration of `../replay/robin-gate62-margin-switch.py` and takes about a minute. That replay in turn loads `../replay/blueprint-eight-state-recovery.py`, which loads `../replay/first-frame-qubit-minimum.py`; all three are the files of commit `9ee359646496166b2278847b5f5187c757346ee8` of this repository. `blind-readings.py` and `row-marker-certificates.py` take about ten seconds each. The others finish in a few seconds.
