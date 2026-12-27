@@ -50,7 +50,7 @@ If $P_k>N_k$ then $P_{k+1}>P_k/2>N_k/2>N_{k+1}$. Induction gives part 2.
 
 ## 5. Example
 
-Take $q=3^{292}$. It has 463 binary digits and $64^{77}\le q<2\cdot64^{77}$, so it is a depth-77 address read from the sentinel 1. Here $a=0$, $A=(3q-1)/(2q)$ and $x=292\ln3/\ln64$. The program encloses $63.94709925876025<W<63.94709925876027$, so $V=1279/20=63.95$ is admissible and gives $j=1$. The minimum is at frame 2. The excess $R(64q)-R(64^2q)$ lies in $(0.00042106960136,0.00042106960138)$, and $\delta$ lies in $(0.00044046076398,0.00044046076400)$, so the excess is $95.59\%$ of the bound. Both margins are positive. The same example is also checked by `replay/robin-earliest-frame-readout.py`.
+Take $q=3^{292}$. It has 463 binary digits and $64^{77}\le q<2\cdot64^{77}$, so it is a depth-77 address read from the sentinel 1. Here $a=0$, $A=(3q-1)/(2q)$ and $x=292\ln3/\ln64$. The program encloses $63.94709925876025<W<63.94709925876027$, so $V=1279/20=63.95$ is admissible and gives $j=1$. The minimum is at frame 2. The excess $R(64q)-R(64^2q)$ lies in $(0.00042106960136,0.00042106960138)$, and $\delta$ lies in $(0.00044046076398,0.00044046076400)$, so the excess is $95.60\%$ of the bound (the ratio lies in $(0.95597,0.95598)$). Both margins are positive. The same example is also checked by `replay/robin-earliest-frame-readout.py`.
 
 ## 6. What the program checks
 

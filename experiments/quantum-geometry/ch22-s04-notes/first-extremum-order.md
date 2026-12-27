@@ -30,7 +30,7 @@ using $u/(1+u)<\ln(1+u)<u$ and $Y_k\ge\ln5041>2h$.
 
 **Part 3.** Let $i<j$. By part 1, $Q_i\le T_i$ and $Q_i>1$. Robin's unconditional bound $\sigma(n)/n\le e^\gamma\ln\ln n+0.6483/\ln\ln n$ for $n\ge3$ (G. Robin, "Grandes valeurs de la fonction somme des diviseurs et hypothèse de Riemann", J. Math. Pures Appl. 63 (1984), Théorème 2; original not checked) gives $T_k\le1+0.6483/(e^\gamma(\ln\ln n_k)^2)<2$, since $\ln\ln5041>2$. So $Q_{i+1}<Q_i/32\le T_i/32<1$, hence $j\le i+1$, and $j=i+1$. Any bound $T_k<32$ would do. $\square$
 
-By the frozen Riemann hypothesis and Robin's criterion, which the book uses, every $R_k$ is positive, so the case $i<j$ never occurs. The argument above does not use this.
+Robin's theorem (G. Robin, "Grandes valeurs de la fonction somme des diviseurs et hypothèse de Riemann", J. Math. Pures Appl. 63 (1984), Théorème 1; original not checked) states that RH implies $\sigma(n)/n<e^\gamma\ln\ln n$ for every $n>5040$. RH is supplied by the frozen Lean theorem `D5.S3.Zeros.GRH.riemannHypothesis`. Hence every $R_k$ is positive, and the case $i<j$ never occurs. The argument above does not use this.
 
 ## 4. Example
 

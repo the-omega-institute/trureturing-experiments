@@ -23,7 +23,7 @@ Let $x=(Y/h)(Y^\alpha-1)$ and let $k$ be an integer with $x+1\le k\le x+3$.
 
 (3) Put $g(z)=\ln(1+zh/Y)-\alpha\ln Y$, increasing with $g(x)=0$. Since $\alpha\le1$, $x<Y^2/h$, and $Y<b\ln2$ gives $x<b^2\ln2/6<b^2$. On $[0,b^2]$, $g'(z)=h/(Y+zh)>1/(2b^2)$ because $b^2h>Y$. So $\lvert g(z)\rvert\ge\lvert z-x\rvert/(2b^2)$. Bisect over the integers of $[0,b^2]$, deciding the sign of $g$ at each midpoint with an interval of width at most $1/(16b^2)$; $g(0)<0$ and $g(b^2)>0$. If an interval contains 0, the midpoint $c$ satisfies $\lvert c-x\rvert\le1/8$, and $k=c+2$ works. Otherwise the bisection ends with integers $c<x<c+1$, and $k=c+2$ works. Every step uses $O(\log b)$ comparisons of logarithms of $b$-bit numbers. $\square$
 
-By the frozen Riemann hypothesis and Robin's theorem, as used in the book, every $R(n)$ with $n>5040$ is positive. So the test of part 2 never issues a negative certificate.
+Robin's theorem (G. Robin, "Grandes valeurs de la fonction somme des diviseurs et hypothèse de Riemann", J. Math. Pures Appl. 63 (1984), Théorème 1; original not checked) states that RH implies $\sigma(n)/n<e^\gamma\ln\ln n$ for every $n>5040$. RH is supplied by the frozen Lean theorem `D5.S3.Zeros.GRH.riemannHypothesis`. Hence every $R(n)$ with $n>5040$ is positive, and the test of part 2 never issues a negative certificate.
 
 ## 3. Trial division
 

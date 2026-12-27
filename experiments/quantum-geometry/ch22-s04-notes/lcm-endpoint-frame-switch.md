@@ -50,7 +50,7 @@ Take $q_-=78\cdot64^{84}=39\cdot2^{505}$ and $q_+=113\cdot64^{84}=113\cdot2^{504
 
 Here $L_q$ cannot be written out, so we need explicit prime estimates. They depend on the Riemann hypothesis, which the book takes from the frozen theorem `D5.S3.Zeros.GRH.riemannHypothesis`.
 
-**Prime powers.** Under RH, for $x\ge101$, $\lvert\psi(x)-x\rvert\le\sqrt x\ln x\,(\ln x-\ln\ln x)/(8\pi)\le\sqrt x\ln^2x/(8\pi)$ (E. S. Lee and P. Nosal, arXiv:2312.05628, 2023, Theorem 1.2).
+**Prime powers.** Under RH, for $x\ge101$, $\lvert\psi(x)-x\rvert\le\sqrt x\ln x\,(\ln x-\ln\ln x)/(8\pi)\le\sqrt x\ln^2x/(8\pi)$ (E. S. Lee and P. Nosal, arXiv:2312.05628, 2023, Theorem 1.2; original not checked).
 
 **The Mertens product.** Let $S(x)=-\sum_{p\le x}\ln(1-1/p)$ and $E(t)=\psi(t)-t$. Then $S(x)=\sum_{n\le x}\Lambda(n)/(n\ln n)+T(x)$, where $T(x)=\sum_{p\le x}\sum_{k:\,p^k>x}1/(kp^k)$. For $p\le\sqrt x$ the inner sum is at most $2/x$; for $p>\sqrt x$ it is at most $1/p^2$. So $0\le T(x)\le2/\sqrt x+1/(\sqrt x-1)<4/\sqrt x$. Partial summation gives
 $$
@@ -60,7 +60,7 @@ for a constant $K$. Mertens' third theorem, $S(x)-\ln\ln x\to\gamma$, forces $K=
 $$
 \Bigl\lvert S(x)-\ln\ln x-\gamma\Bigr\rvert\le\varepsilon_M(x)=\frac{3\ln x+6}{8\pi\sqrt x}+\frac4{\sqrt x}.
 $$
-So $\prod_{p\le x}(1-1/p)^{-1}=C\ln x\cdot e^{\eta}$ with $\lvert\eta\rvert\le\varepsilon_M(x)$. This is our own derivation from Theorem 1.2; it is weaker than the Mertens bound stated in the same paper, but suffices here.
+So $\prod_{p\le x}(1-1/p)^{-1}=C\ln x\cdot e^{\eta}$ with $\lvert\eta\rvert\le\varepsilon_M(x)$. This is our own derivation from Theorem 1.2; it is weaker than the Mertens bound of Corollary 1.3 in the same paper, which is not used here, but it suffices.
 
 **Finite exponents.** $d_q=\tfrac12\prod_{p\le q}(1-1/p)^{-1}\cdot P$ with $P=\prod_{3\le p\le q}(1-p^{-a_p-1})$ and $a_p=\lfloor\log_pq\rfloor$. Each $p^{a_p+1}>q$; for $p\le\sqrt q$ the term is below $1/q$, for $p>\sqrt q$ it is $1/p^2$. So $1-3/\sqrt q\le P\le1$.
 

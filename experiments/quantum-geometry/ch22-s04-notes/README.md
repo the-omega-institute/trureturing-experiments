@@ -1,6 +1,6 @@
 # Notes for section 22.4: Robin readouts on zero-gate rays
 
-These notes give the written arguments behind several finite Robin address tests in section 22.4 of *Geometric Intuition for Quantum Computing*. Each note comes with a program that checks its numbers. Run the programs from this repository root with python-flint 0.9.0, for example `python3 experiments/quantum-geometry/ch22-s04-notes/single-endpoint-ray-error.py`. Each program prints one line per check and ends with `PASS <n> checks`. It exits with a nonzero status if any check fails. The proofs are written arguments, not Lean proofs.
+These notes give the written arguments behind several finite Robin address tests in section 22.4 of *Geometric Intuition for Quantum Computing*. Each note comes with a program that checks its numbers. Run the programs from this repository root with python-flint 0.9.0, for example `python3 experiments/quantum-geometry/ch22-s04-notes/single-endpoint-ray-error.py`. `two-query-depth-three-dual.py` also reads the certificate `experiments/quantum-geometry/replay/robin-two-query-dual.txt`, which is already on the main branch, so it needs the whole `experiments/quantum-geometry/` directory, not only this one. Each program prints one line per check and ends with `PASS <n> checks`. It exits with a nonzero status if any check fails. The proofs are written arguments, not Lean proofs.
 
 | Note / program | Book section | Result | Checks |
 | --- | --- | --- | --- |

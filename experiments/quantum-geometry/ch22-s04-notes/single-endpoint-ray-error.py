@@ -92,8 +92,8 @@ def main():
           excess > arb("0.00042106960136") and excess < arb("0.00042106960138"))
     check("delta in (0.00044046076398, 0.00044046076400)",
           delta > arb("0.00044046076398") and delta < arb("0.00044046076400"))
-    check("excess / delta in (0.9559, 0.9560)",
-          excess / delta > arb("0.9559") and excess / delta < arb("0.9560"))
+    check("excess / delta in (0.95597, 0.95598)",
+          excess / delta > arb("0.95597") and excess / delta < arb("0.95598"))
     check("both margins are positive", r1 > 0 and r2 > 0)
     print(f"PASS {CHECKS} checks")
 
