@@ -30,6 +30,6 @@ The program `gate62-orientation-tolerance.py` reruns the enumeration and margin 
 - for $s=(1,-2,0)/\sqrt5$, the direction of the cell Bloch vectors $\pm(1,-2,0)/3$, the signs are opposite;
 - $\tau(s)=0.2521548690\ldots$ radians, which is $14.4474\ldots^\circ$, so every rotation by less than $14.44^\circ$ keeps both signs.
 
-The program takes the cell Bloch vectors $\pm(1,-2,0)/3$ of the two integer preparations as given; the book derives them from the prototile preparations of §39.11. The tolerance concerns signs only. The absolute differences of click probabilities are extremely small.
+The book states the cell Bloch vectors $\pm(1,-2,0)/3$ of the two integer preparations without deriving them here; this note and its program take them as given. The tolerance concerns signs only. The absolute differences of click probabilities are extremely small.
 
 First posted as a discussion comment on the book repository.

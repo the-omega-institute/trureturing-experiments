@@ -11,6 +11,7 @@ Section 30.12 of *Geometric Intuition for Quantum Computing* reads the address o
 | [An eight-level reader for all-zero blocks](zero-block-phase-reader.md) | §30.12.1 | A phase reader built on a perfect difference set modulo 57 recognizes all-zero blocks of up to 56 frames with false-alarm probability exactly $7/64$; no closed eight-state reader does better, and a real reader reads at most 35 frames. | 11 |
 | [One integer quaternion probe for gates 1 and 63](quaternion-probe-overlap.md) | §30.12.1 | With squared-norm budget $T$ the least output overlap is $\sim1/(2T)$, so the least forced error is $\sim1/(16T^2)$ and the least inconclusive rate $\sim1/(2T)$; $(3,0,4,-4)$ gives $1/82$ at $T=41$. | 16 |
 | [Zero-frame endpoints that keep a layer distinguishable](uniform-zero-frame-cutoff.md) | §30.12.1 | To keep every pair of a layer distinguishable to precision $e^\gamma/(6t)$ one needs the endpoints up to $K=2$ for $3\le t\le23$ and $K=3$ for $24\le t\le64$. | 62 |
+| [Where a zero-frame ray separates and where a gate ray is lowest](ray-minimum-positions.md) | §30.12.1 | For $u=267855$, $v=267856$ only frame $5$ exceeds the gap $1.65845719$, over all frames; the rays of gates $1$ and $63$ repeated $69$ or $7236$ frames are lowest exactly after $2,1$ or $2,3$ extra frames. | 7 |
 
 ## Kinds of evidence
 
@@ -28,6 +29,7 @@ python3 experiments/quantum-geometry/ch30-s12-notes/zero-tail-hit-probability.py
 python3 experiments/quantum-geometry/ch30-s12-notes/uniform-zero-frame-cutoff.py
 python3 experiments/quantum-geometry/ch30-s12-notes/zero-block-phase-reader.py
 python3 experiments/quantum-geometry/ch30-s12-notes/quaternion-probe-overlap.py
+python3 experiments/quantum-geometry/ch30-s12-notes/ray-minimum-positions.py
 ```
 
-The gate-62 program reruns the enumeration of `../replay/robin-gate62-margin-switch.py` and takes about a minute. The others finish in a few seconds.
+The gate-62 program reruns the enumeration of `../replay/robin-gate62-margin-switch.py` and takes about a minute. That replay in turn loads `../replay/blueprint-eight-state-recovery.py`, which loads `../replay/first-frame-qubit-minimum.py`; all three are the files of commit `9ee359646496166b2278847b5f5187c757346ee8` of this repository. The others finish in a few seconds.
