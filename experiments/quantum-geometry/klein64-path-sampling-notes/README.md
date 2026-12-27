@@ -12,23 +12,28 @@ Appendix J.2 and Section 39.11 of *Geometric Intuition for Quantum Computing* st
 | [Rational points on two circles of closed frames](fixed-circle-rational-points.md) | §39.11.2 | For $1/2<c<1$ there are 23 isolated symmetric closed frames and two circles. The rational frames on the circles are absent, exactly two on each circle, or dense on each circle. | 19 |
 | [Dimension of the fair mirror law](mirror-law-dimension.md) | §39.11.2 | The limit law on the mirror has pointwise dimension $s$ with $0.90869876479517\le s\le0.90871136466234$. | 10 |
 | [Orbits of gate pairs under ambient frames](ambient-frame-orbits.md) | §39.11.3 | The symmetry group of the 24 Hurwitz units sorts the 2016 exact gate pairs into 28 or 24 classes, and the 576 pairs up to sign into 9 or 8. | 15 |
+| [Recovering an erased first frame](erased-first-frame.md) | §39.11.1 | With planar area the best guess of an erased first frame from the full tail succeeds with probability $1/16+(\sqrt[3]2-1)^3/24$; with spherical area the optimum lies in $(0.0396820572,0.0396820588)$, and an eight-level register loses more than $3\times10^{-18}$ against an eight-gate list. | 17 |
+| [A finite octant instrument](octant-instrument.md) | §39.11.1 | Four freely chosen directions reproduce the octant measure-and-prepare channel and four are necessary; a fine table needs at most nine entries, and keeping the measurement but preparing table entries loses Bell pass probability. | 10 |
+| [Companion returns under the sieve](companion-return-window.md) | §39.11 | Hits of the two companion labelings recur exactly with period $\operatorname{ord}_{3M}(64)$, which has 190,192 decimal digits for the fixed modulus; with the growing modulus each companion hits at most once in $\lfloor t^A\rfloor$ frames. | 7 |
 
 ## Running the programs
 
-Use Python 3.10 or later. All programs except one need only the standard library.
+Use Python 3.10 or later. All programs except three need only the standard library.
 
 ~~~sh
 cd experiments/quantum-geometry/klein64-path-sampling-notes
 for f in feedback-tree-copies compatible-table-purity independent-table-collision \
          correlated-table-collision fixed-circle-rational-points mirror-law-dimension \
-         ambient-frame-orbits; do python3 $f.py || break; done
+         ambient-frame-orbits companion-return-window; do python3 $f.py || break; done
 ~~~
 
-`irrational-collision-minimum.py` needs python-flint 0.9.0 and SymPy and runs in about half a minute.
+`irrational-collision-minimum.py` needs python-flint 0.9.0 and SymPy and runs in about half a minute. `erased-first-frame.py` and `octant-instrument.py` need python-flint 0.9.0 and run in a few seconds; `erased-first-frame.py` also reads `../replay/blueprint-eight-state-recovery.py` and `../replay/first-frame-qubit-minimum.py`.
 
 ~~~sh
 python3 -m pip install python-flint==0.9.0 sympy
 python3 irrational-collision-minimum.py
+python3 erased-first-frame.py
+python3 octant-instrument.py
 ~~~
 
 A program prints one line for every check, ends with `PASS <n> checks` and exits with a non-zero status at the first failure.
