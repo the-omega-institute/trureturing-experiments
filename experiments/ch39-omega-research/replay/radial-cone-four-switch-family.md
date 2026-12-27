@@ -2,6 +2,8 @@
 
 本说明接续 `radial-cone-switch-family.md`（下称“开关说明”），回答其中第 7 节的问题：满足三张端点表的单个有限图，读数能否高于 $129/3200$。复算程序是同目录的 `radial-cone-four-switch-certificate.py`，另有一份独立写的浮点核对 `radial-cone-four-switch-second-check.py`。第 9 节的上界由 `radial-cone-same-ray-core-bound-check.py` 核对，第 10 节的上界由 `radial-cone-six-mark-certificate.py` 核对。
 
+**后续。** 结论 5 的上界已降为 $q<813/20000$，结论 6 的上确界已定为恰是 $q_*$，第 13 节的第 2 至 5 条随之更新；见同目录的 `radial-cone-four-switch-supremum.md`，对照表在该文第 8 节。本文其余部分没有改动。
+
 **结论。**
 
 1. 〔推导；数值常数用球算术与精确多项式核对〕存在一列有限无外场径向锥图，三张端点表都精确成立，读数趋于
