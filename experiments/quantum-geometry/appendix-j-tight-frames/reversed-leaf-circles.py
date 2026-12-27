@@ -6,6 +6,7 @@ Part 2: at the two odd ramified primes 181 and 19 the congruence 3e = 7k has no
 solution with 0 <= e <= 3, k in {1, 2}.
 Part 3: the mod-16 projective certificate on the third metric, which is similar
 to the sum of three squares: the norm classes of the three completing lines.
+Part 4: finite checks for the rationality of the leaf and completing lines.
 
 Standard library only, exact arithmetic. Run from the repository root:
     python3 experiments/quantum-geometry/appendix-j-tight-frames/reversed-leaf-circles.py
@@ -170,4 +171,86 @@ for i in range(8):
 check.eq("multisets of 2-adic classes [n*|v|^2] that can complete a table", hits, [(0, 2, 4), (0, 2, 6)])
 name = {0: 1, 1: 3, 2: 5, 3: 7, 4: 2, 5: 6, 6: 10, 7: 14}
 check.eq("as square classes in Q_2", [sorted(name[c] for c in h) for h in hits], [[1, 2, 5], [1, 5, 10]])
+
+# ------------------------------------------------------------------ part 4
+print("# 4. a rational table has seven rational lines")
+
+
+def cross(u, v):
+    return [u[(i + 1) % 3] * v[(i + 2) % 3] - u[(i + 2) % 3] * v[(i + 1) % 3] for i in range(3)]
+
+
+def mv(m, v):
+    return [dot(row, v) for row in m]
+
+
+def rank(rows):
+    a, rk = [[F(x) for x in r] for r in rows], 0
+    for c in range(len(a[0])):
+        piv = next((i for i in range(rk, len(a)) if a[i][c]), None)
+        if piv is None:
+            continue
+        a[rk], a[piv] = a[piv], a[rk]
+        for i in range(rk + 1, len(a)):
+            f = a[i][c] / a[rk][c]
+            a[i] = [x - f * y for x, y in zip(a[i], a[rk])]
+        rk += 1
+    return rk
+
+
+SYM = [(0, 0), (1, 1), (2, 2), (0, 1), (0, 2), (1, 2)]
+E3 = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+for left, sign in product(range(1, 5), (1, -1)):
+    o = [i for i in range(1, 5) if i != left]
+    Q = [[G[i - 1][k - 1] for k in o] for i in o]
+    Q[1][2] *= sign
+    Q[2][1] *= sign
+    ip = lambda u, v: dot(u, mv(Q, v))
+    name = "anchors %s sign %+d" % ("".join(map(str, o)), sign)
+    dq = det(Q)
+    Qi = [[c / dq for c in cross(Q[(i + 1) % 3], Q[(i + 2) % 3])] for i in range(3)]
+    assert all(dot(Qi[i], Q[k]) == (i == k) for i in range(3) for k in range(3))
+    D0 = [F(7, 3) * Qi[i][k] - (i == k) for i, k in SYM]
+    N, Mx, Tx = [], [], []
+    for i in range(3):
+        j, l = (i + 1) % 3, (i + 2) % 3
+        N.append(cross(Q[j], Q[l]))
+        Mx.append(cross(mv(Q, N[i]), Q[i]))
+        Tx.append(cross(mv(Q, N[i]), mv(Q, Mx[i])))
+    P = lambda v: [F(v[i] * v[k]) / ip(v, v) for i, k in SYM]
+    S = [[N[i][s] * Mx[i][t] + N[i][t] * Mx[i][s] for s, t in SYM] for i in range(3)]
+    check(name + ": positive definite, and S_1, S_2, S_3 pairwise independent",
+          dq > 0 and all(abs(Q[i][k]) < 1 for i, k in SYM[3:])
+          and all(rank([S[i], S[k]]) == 2 for i, k in ((0, 1), (0, 2), (1, 2))))
+
+    def fits(target, ms):
+        rows = [[x - y for x, y in zip(P(N[i]), P(Mx[i]))] for i in range(3) if ms[i]]
+        rest = list(target)
+        for i in range(3):
+            rest = [x - ms[i] * y for x, y in zip(rest, P(Mx[i]))]
+        return rank(rows + [rest]) == rank(rows)
+    allocations = [m for m in product(range(5), repeat=3) if sum(m) == 4]
+    check(name + ": none of the 15 allocations of four non-rational lines fits",
+          len(allocations) == 15 and not any(fits(D0, m) for m in allocations))
+    ok = True
+    for pick in product((0, 1), repeat=3):
+        c = [mv(Q, (N if t else Mx)[i]) for i, t in enumerate(pick)]
+        if rank(c) == 3:
+            continue
+        ok &= rank(c) == 2
+        z = next(w for w in (cross(c[0], c[1]), cross(c[0], c[2]), cross(c[1], c[2])) if any(w))
+        ok &= not fits([x - y for x, y in zip(D0, P(z))], (1, 1, 1))
+    check(name + ": three non-rational lines of distinct types do not fit", ok)
+    ok = True
+    for i in range(3):
+        n_, m_, t_, u = N[i], Mx[i], Tx[i], E3[i]
+        others = [E3[k] for k in range(3) if k != i]
+        cm = sum(ip(v, m_) * ip(v, t_) for v in others)
+        ok &= cm != 0 and ip(u, n_) * ip(u, t_) != 0
+        refl = [F(x) - 2 * F(y) * ip(n_, u) / ip(n_, n_) for x, y in zip(u, n_)]
+        for z1 in (refl, cross(mv(Q, m_), mv(Q, u))):
+            tau = F(7, 3) - (ip(t_, u) ** 2 + ip(t_, z1) ** 2 / ip(z1, z1)
+                             + sum(ip(t_, v) ** 2 for v in others)) / ip(t_, t_)
+            ok &= cm ** 2 / (ip(m_, m_) * ip(t_, t_)) != tau * (1 - tau)
+    check(name + ": non-rational lines of a single type do not fit", ok)
 check.finish()

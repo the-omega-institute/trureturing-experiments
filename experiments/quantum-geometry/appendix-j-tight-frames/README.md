@@ -5,7 +5,7 @@ Notes and programs for Appendix J.3.2 of the quantum-geometry book (seven-slot t
 | Note and program | Book section | Result | Checks |
 | --- | --- | --- | ---: |
 | [odd-prime-metric-obstructions.md](odd-prime-metric-obstructions.md), [.py](odd-prime-metric-obstructions.py) | proof of `prop-seven-slot-four-cycle-metric`, first and third paragraphs | An anisotropic odd prime forces $3e\equiv7k\pmod p$, which leaves only $2$ or $7$ as the finite ramified prime; at $4553453$ and $179$ an odd-valuation norm line excludes four determinant classes. | 63 |
-| [reversed-leaf-circles.md](reversed-leaf-circles.md), [.py](reversed-leaf-circles.py) | proof of `prop-seven-slot-leaf-family`, paragraph on the three reversed circles | The three reversed metrics ramify at $181,19,2$; the first two admit no rational table, and on the third the completing lines have norm classes $\{1,5,2\}$ or $\{1,5,10\}$ modulo $16$. | 29 |
+| [reversed-leaf-circles.md](reversed-leaf-circles.md), [.py](reversed-leaf-circles.py) | proof of `prop-seven-slot-leaf-family`, paragraph on the three reversed circles | The three reversed metrics ramify at $181,19,2$; the first two admit no rational table, and on the third the completing lines have norm classes $\{1,5,2\}$ or $\{1,5,10\}$ in $\mathbb Q_2^\times/\mathbb Q_2^{\times2}$. | 61 |
 
 Run from the repository root, for example:
 
