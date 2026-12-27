@@ -18,6 +18,12 @@ Section 30.12 of *Geometric Intuition for Quantum Computing* reads the address o
 | [Deciding entry into Robin's domain from unordered records](robin-domain-reader.md) | §30.12.1 | The $1296$ two-frame records split $108$, $393$, $795$; the three-valued answer needs exactly seven orthogonal states and "all inside" exactly five dimensions, even with one-sided error. | 16 |
 | [Unordered records that still depend on an undecided plateau](lcm-plateau-records.md) | §30.12.1 | A record depends on the plateau's index exactly when an extreme lies on it; for $[4139,4152]$ this affects $13$ of $36^2$ unordered records, $24$ of $4096$ erased ordered histories and $14$ ordered addresses. | 8 |
 | [Robin margins at the four LCM endpoints of one unordered record](lcm-endpoint-margins.md) | §30.12.1 | For $\{0,1\},\{0,2\}$ all four endpoints $L_q$ have first minimum after one zero frame, and only $q=4610$ has $R(L_q)<0.03109$; it also maximizes $S$. | 15 |
+| [A register that keeps the trailing zero count modulo eight](tail-count-register.md) | §30.12.1 | An exact reader of dimension $d$ for words of length $t$ exists if and only if $d\ge S_t$; for eight states this gives $3$ frames with unitary steps, $3,4,5,5,6,6,7$ frames for environments of dimension $s=1,\ldots,7$, and no bound for $s=8$. | 34 |
+| [The least margin on the zero-gate rays of layers 3 to 64](ray-threshold-minimum.md) | §30.12.1 | The least margin $0.09015171710473\ldots$ is attained only at $m_*$ on layer $63$, the next value is $0.09105391946\ldots$ on layer $64$, and the threshold $181/2000$ isolates $m_*$; the program also gives its cell probabilities. | 19 |
+| [Expected scores of ordered readings](ordered-reading-expectation.md) | §30.12.1 | Ordered readings share their tail, the score is negative definite under RH, every depth-$s$ cell has probability $2^{-18s}/(256\pi^2)$, and $\ln K_s(d)\sim\pi\sqrt{2d/(3C)}\,Y^{3/4}/\ln Y$. | 16 |
+| [Second-order readings of a layer under the Riemann hypothesis](layer-second-order-readings.md) | §30.12.1 | Nicolas's primorial formula gives the colossally abundant second-order term, the layer least margin $A_s=\mu-CF(\ln Y)+o(1)$ with $\mu=2C(\sqrt2-1)$, and the sieve relation $(J_sh/(2Y^{3/4}))^2+A_s/C\to2\sqrt2$. | 12 |
+| [Residues reached with the two gates 4 and 8](two-gate-residues.md) | §30.12.1 | Modulo $370861$ the two gates reach $369489$, $370857$ and all $370861$ residues after $21$, $22$, $23$ frames; generic infinite records have least margin $0$, and periodic records keep an odd prime. | 20 |
+| [How many repeated blocks one direction measurement reads](periodic-block-tails.md) | §30.12.1 | The block count has tail $(d/\lambda^3)^n$, or $n^{2s}(d\theta^2/\lambda^5)^n$ for the reverse pure state; integer preparations of height $\lambda^{am}$ give the exponents $3$ on $46\mid59$ and $3+\min(4a,2)$ on $59\mid46$. | 18 |
 
 ## Kinds of evidence
 
@@ -25,7 +31,7 @@ The notes give written proofs. The programs check the finite cases and the numbe
 
 ## Running
 
-Run from the repository root. `tetrahedral-gate-weights.py`, `zero-block-phase-reader.py`, `erased-middle-example.py`, `three-outcome-integer-amplitudes.py`, `mod49-sieve-memory.py`, `robin-domain-reader.py` and `lcm-plateau-records.py` use only the Python standard library. The other programs need python-flint 0.9.0, and all but `quaternion-probe-overlap.py` and `lcm-endpoint-margins.py` load files from `../replay/`. Each prints `PASS <n> checks` and exits with status 0 when all checks pass.
+Run from the repository root. `tetrahedral-gate-weights.py`, `zero-block-phase-reader.py`, `erased-middle-example.py`, `three-outcome-integer-amplitudes.py`, `mod49-sieve-memory.py`, `robin-domain-reader.py`, `lcm-plateau-records.py`, `tail-count-register.py` and `two-gate-residues.py` use only the Python standard library. The other programs need python-flint 0.9.0, and `erased-frame-candidates.py`, `gate62-orientation-tolerance.py`, `zero-tail-hit-probability.py`, `uniform-zero-frame-cutoff.py`, `ray-minimum-positions.py`, `ray-threshold-minimum.py` and `periodic-block-tails.py` load files from `../replay/`. Each prints `PASS <n> checks` and exits with status 0 when all checks pass.
 
 ```sh
 python3 experiments/quantum-geometry/ch30-s12-notes/tetrahedral-gate-weights.py
@@ -42,6 +48,12 @@ python3 experiments/quantum-geometry/ch30-s12-notes/mod49-sieve-memory.py
 python3 experiments/quantum-geometry/ch30-s12-notes/robin-domain-reader.py
 python3 experiments/quantum-geometry/ch30-s12-notes/lcm-plateau-records.py
 python3 experiments/quantum-geometry/ch30-s12-notes/lcm-endpoint-margins.py
+python3 experiments/quantum-geometry/ch30-s12-notes/tail-count-register.py
+python3 experiments/quantum-geometry/ch30-s12-notes/ray-threshold-minimum.py
+python3 experiments/quantum-geometry/ch30-s12-notes/ordered-reading-expectation.py
+python3 experiments/quantum-geometry/ch30-s12-notes/layer-second-order-readings.py
+python3 experiments/quantum-geometry/ch30-s12-notes/two-gate-residues.py
+python3 experiments/quantum-geometry/ch30-s12-notes/periodic-block-tails.py
 ```
 
 The gate-62 program reruns the enumeration of `../replay/robin-gate62-margin-switch.py` and takes about a minute. That replay in turn loads `../replay/blueprint-eight-state-recovery.py`, which loads `../replay/first-frame-qubit-minimum.py`; all three are the files of commit `9ee359646496166b2278847b5f5187c757346ee8` of this repository. The others finish in a few seconds.
