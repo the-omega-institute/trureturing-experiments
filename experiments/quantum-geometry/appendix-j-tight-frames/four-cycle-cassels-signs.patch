@@ -1,0 +1,44 @@
+--- ellrank.c
++++ ellrank.c
+@@ -1779,6 +1779,9 @@
+   return sK > 0? vecindexmin(R): vecindexmax(R);
+ }
+ 
++/* real signs of a basis of the kernel of the Cassels-Tate pairing */
++static GEN casselssigns = NULL;
++
+ static GEN
+ ell2selmer(GEN ell, GEN ell_K, GEN help, GEN K, GEN vbnf,
+            long effort, long flag, long prec)
+@@ -1903,6 +1906,8 @@
+       setlg(newselmer, nbpoints+1);
+     }
+   }
++  if (nbpoints == dim)
++    casselssigns = gclone(Flm_mul(matselmersign(vnf, vpol, LS2), selmer, 2));
+   if (nbpoints < dim)
+   {
+     long i, j;
+@@ -1928,6 +1933,8 @@
+         gmael(M,j,i) = gmael(M,i,j) = Q;
+       }
+     selker = F2m_to_Flm(F2m_ker(matcassels(FD, M)));
++    casselssigns = gclone(Flm_mul(matselmersign(vnf, vpol, LS2),
++                                  Flm_mul(selmer, selker, 2), 2));
+     sha2 = dim - (lg(selker)-1);
+     dim = lg(selker)-1;
+     for (t=1, u=1; nbpoints < dim && effort > 0; t++)
+@@ -2069,3 +2076,13 @@
+ {
+   return ellrank_flag(ell, 0, NULL, 2, prec);
+ }
++
++/* [ellrank(e), real signs of a basis of the image of Sel_4 in Sel_2] */
++GEN
++ellcasselssigns(GEN e, long prec)
++{
++  GEN r;
++  casselssigns = NULL;
++  r = ellrank_flag(e, 0, NULL, 0, prec);
++  return mkvec2(r, casselssigns ? Flm_to_ZM(casselssigns) : gen_0);
++}
