@@ -5,9 +5,12 @@ exact records agree, and checks every printed entry of Tables 1 and 2 of the
 remark: exact entries must be equal, printed upper bounds must lie above the
 upper end of the replayed ball, printed lower bounds below its lower end, and
 rounded entries must agree to the printed digits.  It also recomputes the
-exact single-channel L^2 infima quoted in item 1.
+exact single-channel L^2 infima quoted in item 1, checks the window statements
+next to the tables, and calls the replay's critical_bandwidth on the prefixes
+of the first 116 and 117 zeros to locate the crossing of unit support.
 """
 
+import ast
 import os
 import subprocess
 import sys
@@ -121,6 +124,45 @@ for bits, rows in runs.items():
         check(f"Jensen {tag}", rounds_to(jen, (lo + hi) / 2))
         lo, hi = ball(j[5])
         check(f"critical bandwidth {tag}", rounds_to(crit, (lo + hi) / 2))
+
+    # Statements of the remark next to the tables.
+    Z = [r for r in rows["python-flint"] if r[1].strip() == "Z"][0][2]
+    lo, hi = ball(Z)
+    check(f"Z_1 {bits} bits", rounds_to("0.4439938162", (lo + hi) / 2) and (hi - lo) / 2 < Dec("4.61e-57"))
+    for w, dev in zip(windows[:3], ("3.22e-12", "1.59e-13", "3.64e-14")):
+        lo, hi = ball(w[5])
+        printed = Dec(TABLE2[int(w[0])][2])
+        check(f"tail rounding {bits} bits, window {w[0]}",
+              (hi - lo) / 2 < Dec("1e-14") and abs((lo + hi) / 2 - printed) <= Dec(dev))
+    near = [j for j in rows["window Jensen"] if j[0].strip() == "50" and j[1].startswith("[14.134725")
+            and "0.0100" in j[1]][0]
+    lo, hi = ball(near[2])
+    check(f"near-zero Jensen {bits} bits", rounds_to("1.7618", (lo + hi) / 2) and lo >= Dec("1.7618"))
+    lo, hi = ball(near[5])
+    check(f"near-zero critical bandwidth {bits} bits", rounds_to("54.4763", (lo + hi) / 2))
+    cross = rows["crossover"][0]
+    check(f"crossover centre {bits} bits", cross[0].startswith("1.000") and "0.25000" in cross[0])
+    enters, exits = ast.literal_eval(cross[1]), ast.literal_eval(cross[2])
+    first_in, last_in = ball(enters[0]), ball(enters[-1])
+    check(f"coarse threshold {bits} bits",
+          rounds_to("121.3701", (first_in[0] + first_in[1]) / 2)
+          and rounds_to("122.9468", (last_in[0] + last_in[1]) / 2) and len(exits) == len(enters) - 1)
+
+# The crossing of A = 1 at the 117th zero, with the replay's own routine.
+ctx.prec = 256
+namespace = {"acb": acb, "arb": arb, "pi": arb.pi()}
+tree = ast.parse((HERE / "burnol-packet-replay.py").read_text())
+for node in tree.body:
+    if isinstance(node, ast.FunctionDef) and node.name in ("mean", "critical_bandwidth"):
+        exec(compile(ast.Module([node], []), "burnol-packet-replay.py", "exec"), namespace)
+heights = [z.imag for z in acb.zeta_zeros(1, 117)]
+centre = acb(1, arb(".25"))
+a116 = namespace["critical_bandwidth"](centre, heights[:116])
+a117 = namespace["critical_bandwidth"](centre, heights[:117])
+check("116 zeros stay below unit support", a116 < 1 and rounds_to("0.9976", Dec(a116.mid().str(30, radius=False))))
+check("117 zeros exceed unit support", a117 > 1 and rounds_to("1.0003", Dec(a117.mid().str(30, radius=False))))
+check("117th zero lies in (200, 403)", heights[115] > 200 and heights[116] < 403
+      and rounds_to("265.56", Dec(heights[116].mid().str(30, radius=False))))
 
 # Item 1: exact single-channel infima for b and b''.
 ctx.prec = 256

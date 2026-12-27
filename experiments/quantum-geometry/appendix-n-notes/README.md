@@ -8,7 +8,7 @@ Appendix N of *Geometric Intuition for Quantum Computing* contains two remarks w
 | [A fixed-point schedule for the Chebyshev solve](fixed-point-schedule.md) | [fixed-point-schedule.py](fixed-point-schedule.py) | $D_{\mathrm{op}}$, $\Gamma_{\mathrm{op}}$, $B$ and the error statements (i)–(iii) | 100 |
 | [Euler–Maclaurin at low height](euler-maclaurin-remainder.md) | [euler-maclaurin-remainder.py](euler-maclaurin-remainder.py) | $N_{\mathrm{EM}}=\lceil2(\lvert t\rvert+B_\zeta)\rceil$, $K_{\mathrm{EM}}=\lceil B_\zeta\rceil$ for all real $t$ | 143 |
 | [Replay of the quadrature benchmark](gram-quadrature-benchmark.md) | [gram-quadrature-benchmark.py](gram-quadrature-benchmark.py) | the well-conditioned rows of the benchmark and the comparison at $N=128$ | 43 |
-| [Replay of the unit-support Burnol packet budgets](burnol-packet-replay.md) | [burnol-packet-replay.py](burnol-packet-replay.py), [burnol-packet-tables.py](burnol-packet-tables.py) | the infima of item 1 and Tables 1 and 2 | 293 |
+| [Replay of the unit-support Burnol packet budgets](burnol-packet-replay.md) | [burnol-packet-replay.py](burnol-packet-replay.py), [burnol-packet-tables.py](burnol-packet-tables.py) | the infima of item 1, Tables 1 and 2 and the window statements beside them | 312 |
 
 All programs need python-flint 0.9.0; `gram-quadrature-benchmark.py` also needs NumPy. Each checking program stops with a nonzero exit status at the first failed check and otherwise ends with `PASS <number> checks`. The longest run, `gram-quadrature-benchmark.py`, takes about a minute.
 
