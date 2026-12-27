@@ -172,6 +172,31 @@ for k, h4 in product(range(257), (0, 3, 6, 9, 12)):
 expect(flips > 0, 'flips > 0')
 print(f"clean inversions=1285 noisy trials={trials} branch flips={flips} max error/t={worst:.6f}")
 
+# Address rule: the sign of F bounds the coordinate that is not read (exact, rational spins).
+half = Q(1, 2)
+branches = set()
+for x, y in product(range(-6, 7), repeat=2):
+    if x or y:
+        q1 = complex(x, y)
+        for h4 in (0, 3, 6, 9, 12):
+            q2 = q1*complex(180, -19)*complex(4*57, -h4)**2
+            arms = (q1, q2)
+            pool = [exact(plane, q) for q in arms]
+            f = moment(pool[0]+pool[1])[0]
+            cs = [(Q(int(q.real)**2-int(q.imag)**2, int(q.real)**2+int(q.imag)**2),
+                   Q(2*int(q.real)*int(q.imag), int(q.real)**2+int(q.imag)**2)) for q in arms]
+            expect(f == 1-cs[0][1]**2-cs[1][1]**2 == (sum(c*c-t*t for c, t in cs))/2,
+                   "F = 1 - sin^2(2 w1) - sin^2(2 w2), the mean of cos(4 w) over the arms")
+            idx, read, other = (diagonal, 1, 0) if f >= 0 else (axial, 0, 1)
+            branches.add(idx)
+            marks = [4*row[idx]-1 if f >= 0 else 2*row[idx]-1 for row in pool]
+            expect(marks == [c[read] for c in cs],
+                   "the selected address reads sin(2w) if F >= 0 and cos(2w) if F < 0")
+            expect(max(c[other]**2 for c in cs) >= half,
+                   "the unread coordinate is at least 1/sqrt(2) in absolute value on some arm")
+            expect(cs[0][other]*cs[1][other] > 0, "the unread coordinate has the same sign on both arms")
+expect(branches == {axial, diagonal}, "both branches of the address rule occur")
+
 # Values printed in the book.
 a, b, c = (exact(plane, q) for q in (first, closed, opened))
 expect((b[axial], c[axial]) == (Q(5625, 11554), Q(5929, 11554)), 'marked reading moves from 5625/11554 to 5929/11554')

@@ -167,6 +167,16 @@ def witness(j):
 witnesses = [witness(j) for j in range(32)]
 H,other = witnesses[0]
 expect(equal(block(row,betas[0],0,origin),block(row,betas[0],0,origin,(-2,3,-5))), 'equal(block(row,betas[0],0,origin),block(row,betas[0],0,origin,(-2,3,-5)))')
+def closed_form(beta):
+    # C = diag(M, L) in principal coordinates; the closed fit sits at the M axis.
+    trace, gap = dot(u,u)+dot(v,v), mp.sqrt((dot(u,u)-dot(v,v))**2+4*dot(u,v)**2)
+    big, small = (trace+gap)/6, (trace-gap)/6
+    angle = 2*mp.atan2(19,180)
+    T = -mp.tan(angle)
+    T1 = T*(big*mp.cos(beta)**2+small*mp.sin(beta)**2)/(big-T*(big-small)*mp.sin(beta)*mp.cos(beta))
+    return 57*mp.tan((mp.atan(T1)+angle)/8)
+expect(all(abs(closed_form(betas[j])-witnesses[j][0]) < mp.mpf("1e-40") for j in range(32)),
+       "the closed form for H' gives the collision defect at all 32 settings")
 print("Closure collision H at first and last settings:", mp.nstr(H,13),mp.nstr(witnesses[-1][0],13))
 
 results = []

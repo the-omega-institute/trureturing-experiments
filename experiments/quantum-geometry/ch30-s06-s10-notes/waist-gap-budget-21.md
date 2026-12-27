@@ -18,11 +18,11 @@ $p=181$. Words start at a signed coordinate pole and use exactly two letters $13
 
 ## Zero-clock test
 
-Assume the classical Riemann hypothesis (frozen theorem `D5/S3/Zeros/GRH.riemannHypothesis` in trureturing), so every nontrivial zero is $\rho=1/2+i\gamma$. Both preparations share a mounting, a phase origin $\alpha$ and a scale $b$ with $|T\log(b/181)|\le1$, $T=10^{18}$. At each ordinate $0<\gamma\le T$ (with multiplicity) the pointer is rotated about $i$ by $\alpha+(\gamma/2)\log b$, and the squared projections on $j$, $k$ and $n=(3j+4k)/5$ are summed with weight $1/T$, giving $m_j,m_k,m_n$. Writing the $(j,k)$ part of the pointer as $u=y+iz$,
+By the classical Riemann hypothesis, proved and frozen in trureturing as `D5/S3/Zeros/GRH.riemannHypothesis`, every nontrivial zero is $\rho=1/2+i\gamma$. Both preparations share a mounting, a phase origin $\alpha$ and a scale $b$ with $|T\log(b/181)|\le1$, $T=10^{18}$. At each ordinate $0<\gamma\le T$ (with multiplicity) the pointer is rotated about $i$ by $\alpha+(\gamma/2)\log b$, and the squared projections on $j$, $k$ and $n=(3j+4k)/5$ are summed with weight $1/T$, giving $m_j,m_k,m_n$. Writing the $(j,k)$ part of the pointer as $u=y+iz$,
 $$C=m_j-m_k+\tfrac{i}{12}(25m_n-9m_j-16m_k)=\kappa u^2,\qquad \kappa=e^{2i\alpha}T^{-1}\sum_{0<\gamma\le T}b^{i\gamma}.$$
 
-*Gain.* The explicit Landau estimate with a sharp height cutoff, as stated in *OMEGA Unification*, Appendix C, Section C.1 (another book of this repository; not re-derived here), says that for $x>1$, $T\ge2$ and $q$ the prime power nearest to $x$,
-$|\sum_{0<\gamma\le T}x^\rho+\frac{\Lambda(q)}{2\pi}J_T(\log(x/q))|\le10^6[x\log^2(3xT)+\log(2T)/\log x]$, $J_T(v)=\int_0^Te^{ivt}dt$. With $x=b$, $180.5<b<181.5$, $q=181$ and $\delta=T\log(b/181)\in[-1,1]$, dividing by $T\sqrt b$ gives
+*Gain.* The explicit Landau estimate with a sharp height cutoff is taken from *OMEGA Unification* (a separate book, `books/omega-unification/` in trureturing-books), Appendix C, Section C.1. With its constant $10^6$ it is a written derivation there, not a frozen statement (the frozen Landau theorem covers only the limit at a fixed base), and it is not re-derived here. It holds without the Riemann hypothesis and says that for $x>1$, $T\ge2$ and $q$ the prime power nearest to $x$,
+$|\sum_{0<\gamma\le T}x^\rho+\frac{\Lambda(q)}{2\pi}J_T(\log(x/q))|\le10^6[x\log^2(3xT)+\log(2T)/\log x]$, $J_T(v)=\int_0^Te^{ivt}dt$. The Riemann hypothesis enters only through $b^\rho=\sqrt b\,b^{i\gamma}$. With $x=b$, $180.5<b<181.5$, $q=181$ and $\delta=T\log(b/181)\in[-1,1]$, dividing by $T\sqrt b$ gives
 $$e^{-2i\alpha}\kappa=-\frac{\log181}{2\pi\sqrt b}\int_0^1e^{i\delta t}dt+E,\qquad |E|\le\frac{10^6(182\cdot50^2+10)}{13T},$$
 using $\log(3bT)<50$, $\log b>5$, $13<\sqrt b<14$. Since $\operatorname{Re}\int_0^1e^{i\delta t}dt\ge\int_0^1(1-t^2/2)dt=5/6$ and $\pi<22/7$, $|\kappa|>25/528-|E|>1/22$.
 

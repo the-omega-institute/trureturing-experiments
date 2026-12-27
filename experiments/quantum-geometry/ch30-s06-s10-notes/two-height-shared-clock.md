@@ -1,6 +1,6 @@
 # Two zero heights on one clock: moment reconstruction and interval certificate
 
-Supports Section 30.6.3 of *Geometric Intuition for Quantum Computing*, the paragraph after the endpoint cosines $c_0=32039/32761$, $c_3=979711921/1073283121$: the squared radii $0.054130,0.956889,0.989461,0.999520$ at $A=1/4$, the reconstruction of $\cos(8\arg v)$ from the moments of degree $8$ to $14$, the exclusion of simultaneous matches for $0<A\le32761/129600$, and the collision when the two sweeps use separate origins.
+Supports Section 30.6.3 of *Geometric Intuition for Quantum Computing*, the paragraph after the endpoint cosines $c_0=32039/32761$, $c_3=979711921/1073283121$: the squared radii $0.054130,0.956889,0.989461,0.999520$ at $A=1/4$, the reconstruction of $\cos(8\arg v)$ from the moments of degree $8$ to $14$, the exclusion of simultaneous matches for $0<A\le32761/129600$, the collision when the two sweeps use separate origins, and the strictly positive tolerance to bounded additive error.
 
 Programs: [`two-height-clock-replay.py`](two-height-clock-replay.py) (direct replay, $122$ checks) and [`two-height-clock-certificate.py`](two-height-clock-certificate.py) (interval certificate, $7583$ checks).
 
@@ -19,6 +19,16 @@ The classical Riemann hypothesis (frozen theorem `D5/S3/Zeros/GRH.riemannHypothe
 ## Interval certificate
 
 Eliminating the fit origins, a simultaneous match requires, for some pair of cells with equal orientation signs, $\alpha_i-\alpha_j-\varepsilon_i(\beta_i-\beta_j)+[e(t_i-t_j)-\varepsilon_if(s_i-s_j)]\delta\in(\pi/4)\mathbb Z$ with $\delta=(\gamma_2-\gamma_1)\log2$, where $\alpha,\beta$ are the arguments of the closure and attenuation vectors, $e,f$ the scan-order signs and $\varepsilon$ the orientation signs; every sign assignment has such a pair. The angles are evaluated through $\arg(w+(1-w)e^{i\theta})=\theta/2+\arctan((1-2w)\tan(\theta/2))$, with half-angle tangents $19/180$ and $2r/(1-r^2)$, $r=19/180$, in outward-rounded fixed-point interval arithmetic ($\pi$ by Machin's formula; $\arctan$ and $\log2$ by series with explicit remainders). All $1024$ sign systems are excluded on $(0,1/1024]$ by a signed-derivative argument and on the rest of $(0,32761/129600]$ by subdivision into $61$ boxes (depth at most $10$). This covers the whole ordinate-gap interval.
+
+## Positive error tolerance
+
+Fix $g$ and let every arm gain be at least $G>0$, so $g\ge2G$ and each normalized gain $w$ lies in $[G/g,1-G/g]$. A raw row is $b$ plus the sum of two gain-weighted arm readings; let each arm reading carry an additive error of absolute value at most $\sigma$, chosen freely row by row. Let $X\in\mathbb R^{128}$ be the sorted clean report of a fit with the offset removed and divided by $g$.
+
+1. For each endpoint ($H=0$ or $H=3$), $X$ is a continuous function of the clock origin (a circle), the gain fractions of the two sweeps (closed intervals) and $\gamma_2-\gamma_1\in[6.887,6.888]$. Sorting is continuous. With the height difference common to the two fits, the pairs $(X,X')$ of an $H=0$ report and an $H=3$ report form a compact set.
+2. Let $\operatorname{osc}(Z)=\max Z-\min Z$ and $m=\min\operatorname{osc}(X-X')$ over that set; the minimum is attained. If $m=0$, then $X-X'$ is a constant vector. Each report has minimum $0$ (there are zero rows), so the constant is $0$ and $X=X'$. The moments then force $A=A'$ with $0<A\le32761/129600$ ($A>0$ because the gain fractions stay away from $0$ and $1$), and the interval certificate excludes this. Hence $m>0$.
+3. An arm error of at most $\sigma$ moves a row by at most $2\sigma$, and sorting does not increase the largest coordinate difference, so two fits with a common noisy report have clean sorted reports within $4\sigma$ in every coordinate. Their difference is $g(X-X')+(b-b')$, whose largest absolute coordinate is at least $g\operatorname{osc}(X-X')/2$, with equality for the offset difference that centres it. So a common report requires $\sigma\ge gm/8$. Conversely, at $\sigma=gm/8$ take a minimizing pair and the centring offsets, match the rows in sorted order and move each matched pair to its midpoint, splitting the move equally between the two arm readings; the reports coincide.
+
+The two endpoints are therefore distinguished for every $\sigma<gm/8$, a strictly positive radius. The argument is a compactness argument and gives no numerical value of $m$; no program evaluates it.
 
 ## Separate origins
 
