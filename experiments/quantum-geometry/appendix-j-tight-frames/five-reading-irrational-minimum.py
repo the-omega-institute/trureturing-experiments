@@ -531,6 +531,13 @@ def elimination(E, M, pick):
     Rr = Gm[:3]
     qm = emat_inv3(E, [row[:3] for row in Rr])
     G3 = [row[:3] for row in Rr]
+    # the fourth anchor is a unit vector in the span of the first three: the Gram rank is three
+    last = [Rr[a][3] for a in R3]
+    norm = EZ
+    for a in R3:
+        for b in R3:
+            norm = eadd(norm, E.mul(E.mul(last[a], qm[a][b]), last[b]))
+    assert norm == E1, "Gram matrix of rank four"
     Dm = [[esub(tuple(Fr(7, 3) * c for c in G3[a][b]),
                  eadd(eadd(eadd(E.mul(Rr[a][0], Rr[b][0]), E.mul(Rr[a][1], Rr[b][1])),
                            E.mul(Rr[a][2], Rr[b][2])), E.mul(Rr[a][3], Rr[b][3])))
