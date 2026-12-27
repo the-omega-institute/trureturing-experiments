@@ -56,7 +56,7 @@ static void test(void){
       memset(nx,0,sizeof nx); cw[nc]=0; for(int p=0;p<3;p++)cn[nc][p]=0;
       for(int v0=0;v0<3;v0++)for(int v1=0;v1<3;v1++)for(int v2=0;v2<3;v2++){ u128 w=A[0][v0]*A[1][v1]*A[2][v2]; if(!w) continue; int v[3]={v0,v1,v2},l=0,g=0; for(int t=0;t<3;t++){l+=v[t]==1;g+=v[t]==2;}
         w*= g? (u128)(1<<l) : (l? (u128)((1<<l)+8):(u128)12);
-        if(BRK==1&&g) w*=(l+g)*(l+g)*(l+g);
+        if(BRK==1&&g){ u128 f=(u128)(l+g); w*=f*f*f; }
         if(BRK==2) w=A[0][v0]*A[1][v1]*A[2][v2]*kvr[rho][v0][v1][v2];
         cw[nc]+=w; int star=0,link=0,n=0; if(l+g>=2){ n=g>0; if(l+g==3) for(int t=0;t<3;t++) if(v[t]==2) star|=1<<t; if(l==1&&g==1){ int p= v[2]==0?0:(v[1]==0?1:2); link=1<<p; cn[nc][p]+=w; } }
         for(int s=0;s<192;s++) if(st[s]){ int m=s/64+n; if(m>2)m=2; nx[((s&63)|star|(link<<3))+64*m]+=st[s]*w; } }
