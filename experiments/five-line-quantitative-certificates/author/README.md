@@ -1,0 +1,17 @@
+# Exact certificates for 27 December 2026 five-line research
+
+This folder collects the author replays accompanying the mathematical manuscripts in [trureturing-source-theories](https://github.com/the-omega-institute/trureturing-source-theories). The results are finite exact arithmetic controls, not substitutes for the continuum proofs or Lean kernel verification. Run from this directory using Node.js (BigInt support) and Python 3 with assertions enabled: `sh run-all.sh`.
+
+| Program | Source and expected exact controls |
+| --- | --- |
+| `node cfmp-three-critical-high-complete-replay.js` | [CFMP critical triple box](https://github.com/the-omega-institute/trureturing-source-theories/pull/1378): 336,960 marked choices, 210 support patterns, 115 anisotropic punctures, 4,050 Bernstein coefficients. |
+| `node cfmp-single-critical-any-support-replay.js` | [CFMP one-critical box](https://github.com/the-omega-institute/trureturing-source-theories/pull/1379): 1,134 exact Bernstein coefficients, 125 owner margins. |
+| `node cfmp-actual-fullturn-smallbox-replay.js` | [CFMP sharpened all-owner bound](https://github.com/the-omega-institute/trureturing-source-theories/pull/1380): 960 literal slots, 231 endpoint patterns, 12,108 integer comparisons, minimum angle floor 6512 milliradians. The previous protected physical full-turn vector and face transport are credited; this is a sharper cap/target certificate, not first existence of the carrier or resolution of general CFMP. |
+| `python3 wss-fixed-golden-replay.py` | [Fixed-golden nonramified trace histogram](https://github.com/the-omega-institute/trureturing-source-theories/pull/1374): 65 exact parameter panels, 1,328,105 literal powers, 2,656,907 assertions. Restricted arithmetic orbit theorem only. |
+| `python3 wss-golden-subsampled-replay.py` | Same manuscript: 66 higher-depth subsampled panels, 237,352 literal powers, 475,204 assertions. Not evidence of WSS prime existence. |
+| `node rt-quantitative-perron-escape-replay.js` | [Quantitative mixed-rank escape](https://github.com/the-omega-institute/trureturing-source-theories/pull/1375): 80 connected examples, 8,514 rows, 8,434 tree edges, 35,738 assertions. Existing qualitative Perron criterion credited. |
+| `node mub-near-maximal-offset-replay.js` | [Near-maximal disk theorem](https://github.com/the-omega-institute/trureturing-source-theories/pull/1372): 12 symbolic, 11 rational and 16 sign checks. |
+| `node mub-near-maximal-asymmetric-replay.js` | [Asymmetric extension](https://github.com/the-omega-institute/trureturing-source-theories/pull/1377): 20 exact rational inequalities. Both MUB results concern the normalized Incident chart, not unrestricted dimension-six MUB. |
+| `node dag-minimal-trades-replay.js` | [Arbitrary face minimal ambiguity](https://github.com/the-omega-institute/trureturing-source-theories/pull/1376): 31 panels, 861,273 balanced-sign candidates, 4,271 minimal pairs, 87,896 literal face comparisons. Kahle's earlier sparse-neighborliness bound is credited; the new equality classification and count are in the manuscript. |
+ 
+All checks are deterministic, with no network access, third-party package or datasets required. The CFMP arrays are copied from the specific public protected project carrier referenced in the source. Numerical searches used to select rational caps are not used in these checks; exact certified bounds and the analytic proof are what establish the results.
