@@ -142,7 +142,7 @@ Bounds examine(const Type& t, const int* shore, const Basis& b, bool with_lighte
     auto project = [&](const int* x, int penalty, Int* h) {
         for (int i = 0; i < N; i++) {
             Int dot = 0;
-            for (int k = 0; k < 10; k++) dot += x[k] * b.z[i][k];
+            for (int k = 0; k < 10; k++) dot += Int(x[k]) * b.z[i][k];
             h[i] = (2 * dot - (i == penalty ? det : 0)) * (total * scale / (2 * t.weights[i]));
         }
     };
@@ -193,7 +193,7 @@ Bounds examine(const Type& t, const int* shore, const Basis& b, bool with_lighte
         for (int j = 0; j < t.heavy; j++)
             if (used[j]) {
                 Int h[N];
-                for (int k = 0; k < 10; k++) start += x[j][k] * b.z[j][k];
+                for (int k = 0; k < 10; k++) start += Int(x[j][k]) * b.z[j][k];
                 project(x[j], a, h);
                 slope += extreme(h, j, -1);
             }
@@ -339,7 +339,7 @@ int main() {
         for (int j = 0; j < 3; j++) {
             Fraction lowest = NEVER;
             for (int k = 0; k < 10; k++) {
-                start.num += x[j][k] * b.z[j][k];
+                start.num += Int(x[j][k]) * b.z[j][k];
                 if (x[j][k]) {  // label a lies on the same side as label j, with sign x
                     const bool up = rep[k] >> a & 1;
                     require(up == (rep[k] >> j & 1) && (x[j][k] == 1) == up, "9/82 same side");
@@ -348,7 +348,7 @@ int main() {
             for (int i = 0; i < N; i++) {
                 if (i == j) continue;
                 Int dot = 0;
-                for (int k = 0; k < 10; k++) dot += x[j][k] * b.z[i][k];
+                for (int k = 0; k < 10; k++) dot += Int(x[j][k]) * b.z[i][k];
                 const Fraction h{(2 * dot - (i == a ? b.det : 0)) * t.total, Int(2) * b.det * t.weights[i]};
                 if (larger(lowest, h)) lowest = h;
             }
