@@ -28,6 +28,10 @@ Section 30.12 of *Geometric Intuition for Quantum Computing* reads the address o
 | [Sending the valuation of every frame with an Elias gamma code](valuation-gamma-code.md) | §30.12.1 | Along almost every measured direction the code "gamma of $m+1$, then the parity" sends $v_2(q_t)$ at a mean of $2.99108094486\ldots$ bits per frame. | 8 |
 | [One raw Robin reading of a record that lost frames at both ends](edge-erasure-readers.md) | §30.12.1 | For a fixed number of lost end frames one raw reading identifies the near-threshold parent; a budget $s_*(t)\to\infty$ is computable in polynomial time and covers $\exp(M/(\ln M)^2)$ frames; the record $332640$ is an example. | 15 |
 | [Robin readings when every gate of the record is lost](blind-readings.md) | §30.12.1 | The two promise classes have least reading distance $[b-a-(B-a)/(2\cdot64^{k_t})]_++O(B^{-J})$, and recovering the parent needs $6t+\log_2t+O(1)$ bits per reading, reached at the depths $2t$ and $3t$. | 20 |
+| [Gate-41 endpoints whose lowest steps differ by any prescribed number](gate41-endpoint-steps.md) | §30.12.1 | If the last $s$ corner or centre frames are free and $2^s/\ln\ln t\to\infty$, every prefix and parity has two gate-41 extensions with the exponents $13,8,7,6$, positive margins and unique lowest points exactly $A$ zero gates apart. | 10 |
+| [Truncating the divisor ratio of a fair gate stream](fair-stream-truncation.md) | §30.12.1 | Reading $D(q_t)$ or $2D(\operatorname{odd}q_t)$ from $q_t$ modulo $\operatorname{lcm}(1,\ldots,c\ln t)$ has error with lower limit $0$ and window maxima tending to $e^\gamma\ln(1+1/c)$. | 6 |
+| [Robin score peaks of three labels under independent frames](independent-frame-peaks.md) | §30.12.1 | The peak counts of the three labels on $[T,T^\alpha)$ tend to independent Poisson variables of mean $\ln\alpha/\ln2$, and each count to $T$ is almost surely $\sim\ln\ln T/\ln2$. | 8 |
+| [Copies of a direction from two touching cells](touching-cell-copies.md) | §30.12.1 | For the cells of $323778$, $323790$ (shared edge) and $311049$, $311055$ (shared vertex), one drawn direction with $L$ copies has least error of order $L^{-1/2}$, respectively $\alpha/L+L^{-2}$; fresh directions give exponential decay. | 19 |
 
 ## Kinds of evidence
 
@@ -35,7 +39,7 @@ The notes give written proofs. The programs check the finite cases and the numbe
 
 ## Running
 
-Run from the repository root. `tetrahedral-gate-weights.py`, `zero-block-phase-reader.py`, `erased-middle-example.py`, `three-outcome-integer-amplitudes.py`, `mod49-sieve-memory.py`, `robin-domain-reader.py`, `lcm-plateau-records.py`, `tail-count-register.py` and `two-gate-residues.py` use only the Python standard library. The other programs need python-flint 0.9.0, and `erased-frame-candidates.py`, `gate62-orientation-tolerance.py`, `zero-tail-hit-probability.py`, `uniform-zero-frame-cutoff.py`, `ray-minimum-positions.py`, `ray-threshold-minimum.py`, `periodic-block-tails.py` and `blind-readings.py` load files from `../replay/`. Each prints `PASS <n> checks` and exits with status 0 when all checks pass.
+Run from the repository root. `tetrahedral-gate-weights.py`, `zero-block-phase-reader.py`, `erased-middle-example.py`, `three-outcome-integer-amplitudes.py`, `mod49-sieve-memory.py`, `robin-domain-reader.py`, `lcm-plateau-records.py`, `tail-count-register.py` and `two-gate-residues.py` use only the Python standard library. The other programs need python-flint 0.9.0, and `erased-frame-candidates.py`, `gate62-orientation-tolerance.py`, `zero-tail-hit-probability.py`, `uniform-zero-frame-cutoff.py`, `ray-minimum-positions.py`, `ray-threshold-minimum.py`, `periodic-block-tails.py`, `blind-readings.py` and `touching-cell-copies.py` load files from `../replay/`. Each prints `PASS <n> checks` and exits with status 0 when all checks pass.
 
 ```sh
 python3 experiments/quantum-geometry/ch30-s12-notes/tetrahedral-gate-weights.py
@@ -62,6 +66,10 @@ python3 experiments/quantum-geometry/ch30-s12-notes/erased-window-readers.py
 python3 experiments/quantum-geometry/ch30-s12-notes/valuation-gamma-code.py
 python3 experiments/quantum-geometry/ch30-s12-notes/edge-erasure-readers.py
 python3 experiments/quantum-geometry/ch30-s12-notes/blind-readings.py
+python3 experiments/quantum-geometry/ch30-s12-notes/gate41-endpoint-steps.py
+python3 experiments/quantum-geometry/ch30-s12-notes/fair-stream-truncation.py
+python3 experiments/quantum-geometry/ch30-s12-notes/independent-frame-peaks.py
+python3 experiments/quantum-geometry/ch30-s12-notes/touching-cell-copies.py
 ```
 
 The gate-62 program reruns the enumeration of `../replay/robin-gate62-margin-switch.py` and takes about a minute. That replay in turn loads `../replay/blueprint-eight-state-recovery.py`, which loads `../replay/first-frame-qubit-minimum.py`; all three are the files of commit `9ee359646496166b2278847b5f5187c757346ee8` of this repository. `blind-readings.py` takes about ten seconds. The others finish in a few seconds.
