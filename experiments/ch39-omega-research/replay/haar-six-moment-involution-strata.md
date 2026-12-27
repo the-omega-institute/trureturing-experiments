@@ -28,7 +28,7 @@
 
 证明没有用到浮点数或数值搜索，也没有用结式或 Gröbner 基。另一个程序从定义出发，枚举小素域上 $|g|^2\ne0$ 的全部射线，结果与定理一致，见“复算”一节。枚举只是一致性检验，不是证明的一部分。
 
-**没有回答的问题。** 定理与第 10 节的命题 3 只处理 $h=v_1gv_2$（$v_1,v_2\in\lbrace 1,\mathbf i,\mathbf j,\mathbf k\rbrace$）的标签对，其余标签对没有处理。单看定理，秩等于 $13$ 只说明这十三个数都为零；这些标签对不能实现六次矩，由命题 3 得到，秩小于 $13$ 的点也包括在内。清单见文末。
+**没有回答的问题。** 定理与第 10 节的命题 3 只处理 $h=v_1gv_2$（$v_1,v_2\in\lbrace 1,\mathbf i,\mathbf j,\mathbf k\rbrace$）的标签对，其余标签对本文没有处理；其中另外十二个对合映射已在 `haar-six-moment-twelve-maps.md` 里判定。单看定理，秩等于 $13$ 只说明这十三个数都为零；这些标签对不能实现六次矩，由命题 3 得到，秩小于 $13$ 的点也包括在内。清单见文末。
 
 证明的走向如下。$\Delta$、$\lambda$、$J_1$、$J_2$ 在第 4 节定义。
 
@@ -585,6 +585,6 @@ python3 experiments/ch39-omega-research/replay/haar-six-moment-fifteen-maps/inde
 
 ## 仍然开放
 
-- 本文没有处理另外十二个映射：$h=eg\bar e$ 与 $h=eg\bar e\,u$，其中 $e$ 取 $\mathbf i\pm\mathbf j$、$\mathbf i\pm\mathbf k$、$\mathbf j\pm\mathbf k$，$u$ 是与 $e$ 正交的那个虚单位。
+- 本文没有处理另外十二个映射：$h=eg\bar e$ 与 $h=eg\bar e\,u$，其中 $e$ 取 $\mathbf i\pm\mathbf j$、$\mathbf i\pm\mathbf k$、$\mathbf j\pm\mathbf k$，$u$ 是与 $e$ 正交的那个虚单位。它们已在 `haar-six-moment-twelve-maps.md` 里判定：有实权律，当且仅当 $g$ 在八条射线 $ec$ 上，$c$ 取八枚标签。
 - 一般位置的标签对 $(g,h)$ 没有处理。这时有六个参数，第 2 节的拆分不适用。
 - 恰加两枚有理单位标签能否实现完整的 Haar 六次矩，仍然没有答案。
