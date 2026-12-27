@@ -19,7 +19,7 @@ $$
 
 For the specified critical-line calibration $r(\gamma)=(1+4\gamma^2)^{-1/2}$, the bounds become $(2\sqrt3\gamma\pm1)/(3(1+4\gamma^2))$. For $\eta=\gamma+d>\gamma$ their positive separation is equivalent to
 $(4\gamma\eta-1)(\sqrt3 d-1)>2(1+d^2)$.
-In the two open windows $(500,1000)$ and $(1000,2000)$, 19 of 380 and 76 of 868 give colliding pairs among the respective sets of ordinates. All 95 collisions in the combined set are adjacent. The smallest positive half-error in the combined set occurs at indices 1514 and 1515 and is approximately $6.29216799765219\cdot10^{-10}$.
+The open window $(500,1000)$ contains 380 ordinates and 19 colliding pairs. The open window $(1000,2000)$ contains 868 ordinates and 76 colliding pairs. All 95 collisions in the combined set are adjacent. The smallest positive half-error in the combined set occurs at indices 1514 and 1515 and is approximately $6.29216799765219\cdot10^{-10}$.
 
 ## Taking the half-differences first
 
