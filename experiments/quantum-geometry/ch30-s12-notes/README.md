@@ -52,6 +52,8 @@ Section 30.12 of *Geometric Intuition for Quantum Computing* reads the address o
 | [The shortest record that certifies the gate table](shortest-calibration-record.md) | §30.12.1 | With Robin readings of error at most $1/1024$ an explicit $63$-frame record certifies all $64$ gate names, no shorter record can, and the certification time of every reliable reader has an infinite second moment for every input state. | 11 |
 | [Ergodic lemmas for one measured direction](direction-ergodic-lemmas.md) | §30.12.1 | The plane cells have invariant density $2/(\pi^2\prod(1-u_j))$; segments end balanced with tails $27/(k+3)^2$; finite permutation registers such as the address modulo an odd $M$ are equidistributed; gates $0,1$ occur linearly often, and a hidden block of them allows at most one choice divisible by $d$, with mass $O(d^{-\alpha})$. | 17 |
 | [Running maxima of the divisor ratio along one direction](running-divisor-maximum.md) | §30.12.1 | Prime factors above $(\ln t)^{1+\delta}$ contribute $o(1)$; every scale $[T/100,T]$ hits $\operatorname{lcm}(1,\dots,\lfloor\ln T/10\rfloor)$; the running maxima of $D(q_t)$, $2D(\operatorname{odd}q_t)$ and $A_t-m_t$ are $(1+o(1))C\ln\ln T$; reading $q_t$ modulo $\operatorname{lcm}(1,\dots,(\ln t)^a)$ gives limits $1$ and $\max(1,1/a)$. | 7 |
+| [Moment limits along one direction and calibrating the gate table](channel-moment-calibration.md) | §30.12.1 | Along one measured direction, means of products of saturated divisor ratios at affinely related addresses tend to the Haar values, e.g. $6\sum_{d\mid\operatorname{odd}(|s-v|)}d^{-3}$ for sibling gates; shuffled gate numbers are recovered from noisy readings ($2^{-22}$), and a single path with margin readings of error $1/1024$ excludes every wrong gate table in finite time. | 11 |
+| [The second scale of ray margins with few free frames](completion-second-scale.md) | §30.12.1 | With $s=(\ln t)^{a+o(1)}$ free frames filled by gates $4,8$, the saving $A_t-m_t$ divided by $C\ln\ln t$ has lower limit $a$ and upper limit $\max(1,a)$; with no free frames the limits are $0,1$. | 6 |
 
 ## Kinds of evidence
 
@@ -59,7 +61,7 @@ The notes give written proofs. The programs check the finite cases and the numbe
 
 ## Running
 
-Run from the repository root. `tetrahedral-gate-weights.py`, `zero-block-phase-reader.py`, `erased-middle-example.py`, `three-outcome-integer-amplitudes.py`, `mod49-sieve-memory.py`, `robin-domain-reader.py`, `lcm-plateau-records.py`, `tail-count-register.py`, `two-gate-residues.py`, `sieve-rays-512.py`, `rational-address-margin.py`, `two-gate-extremal-rays.py`, `sieve-gate-distance.py`, `eight-symbol-labels.py`, `inserted-block-clicks.py`, `sibling-gate-margins.py` and `direction-ergodic-lemmas.py` use only the Python standard library. The other programs need python-flint 0.9.0, and `erased-frame-candidates.py`, `gate62-orientation-tolerance.py`, `zero-tail-hit-probability.py`, `uniform-zero-frame-cutoff.py`, `ray-minimum-positions.py`, `ray-threshold-minimum.py`, `periodic-block-tails.py`, `blind-readings.py` and `touching-cell-copies.py` load files from `../replay/`. Each prints `PASS <n> checks` and exits with status 0 when all checks pass.
+Run from the repository root. `tetrahedral-gate-weights.py`, `zero-block-phase-reader.py`, `erased-middle-example.py`, `three-outcome-integer-amplitudes.py`, `mod49-sieve-memory.py`, `robin-domain-reader.py`, `lcm-plateau-records.py`, `tail-count-register.py`, `two-gate-residues.py`, `sieve-rays-512.py`, `rational-address-margin.py`, `two-gate-extremal-rays.py`, `sieve-gate-distance.py`, `eight-symbol-labels.py`, `inserted-block-clicks.py`, `sibling-gate-margins.py`, `direction-ergodic-lemmas.py`, `channel-moment-calibration.py` and `completion-second-scale.py` use only the Python standard library. The other programs need python-flint 0.9.0, and `erased-frame-candidates.py`, `gate62-orientation-tolerance.py`, `zero-tail-hit-probability.py`, `uniform-zero-frame-cutoff.py`, `ray-minimum-positions.py`, `ray-threshold-minimum.py`, `periodic-block-tails.py`, `blind-readings.py` and `touching-cell-copies.py` load files from `../replay/`. Each prints `PASS <n> checks` and exits with status 0 when all checks pass.
 
 ```sh
 python3 experiments/quantum-geometry/ch30-s12-notes/tetrahedral-gate-weights.py
@@ -110,6 +112,8 @@ python3 experiments/quantum-geometry/ch30-s12-notes/sibling-gate-margins.py
 python3 experiments/quantum-geometry/ch30-s12-notes/shortest-calibration-record.py
 python3 experiments/quantum-geometry/ch30-s12-notes/direction-ergodic-lemmas.py
 python3 experiments/quantum-geometry/ch30-s12-notes/running-divisor-maximum.py
+python3 experiments/quantum-geometry/ch30-s12-notes/channel-moment-calibration.py
+python3 experiments/quantum-geometry/ch30-s12-notes/completion-second-scale.py
 ```
 
 The gate-62 program reruns the enumeration of `../replay/robin-gate62-margin-switch.py` and takes about a minute. That replay in turn loads `../replay/blueprint-eight-state-recovery.py`, which loads `../replay/first-frame-qubit-minimum.py`; all three are the files of commit `9ee359646496166b2278847b5f5187c757346ee8` of this repository. `blind-readings.py` and `row-marker-certificates.py` take about ten seconds each. `endpoint-index-memory.py` takes about a minute. `direction-ergodic-lemmas.py` takes about ten seconds. The others finish in a few seconds.
