@@ -17,9 +17,9 @@ If the commutant of a family of such projections, compressed to a subspace $W$ t
 
 Two non-commuting rank-one projections on $\mathbb C^2$ (for instance $P_x,P_y$ with $x\ne y$ and $y\ne7-x$) generate all $2\times2$ matrices, so their commutant is scalar.
 
-## 1. The domain question $h>5040$ for two frames
+## 1. The domain question for two frames
 
-The two-frame address is $h=4096+64\cdot7(i_1+1)+7(i_2+1)$. Four axis orders suffice:
+The reader must decide whether the true two-frame address exceeds $5040$. The two-frame address is $h=4096+64\cdot7(i_1+1)+7(i_2+1)$. Four axis orders suffice:
 
 | axis order | true addresses $h\le5040$ | $F$ (out of domain) |
 | --- | --- | --- |
@@ -54,9 +54,9 @@ Now argue from the last stored position backwards. If the last stored position i
 
 For example $w=(1,1)$ has $k=1$: the last position is measured along $A$ in advance, since only row $0$ is below $1$. For $w=(2,\dots,2)$, $k=r$.
 
-## 4. Classical records with abstention, $w=(2,\dots,2)$
+## 4. Classical records with abstention
 
-Now all markers are measured before the axes are revealed; the reader may abstain but every answer must be correct. Let $p_r$ be the best worst-case success. If every axis is $C$, or the first non-$C$ axis is $D$, then $x\ge w$. Otherwise the first non-$C$ axis is at position $k$ and is $A$ or $B$ with low row $a\in\{0,1\}$, and $x<w$ iff the first $k$ rows are $2,\dots,2,a$. Put $F_{k,a}=P_2^{\otimes(k-1)}\otimes P_a\otimes I$.
+Take the threshold $w=(2,\dots,2)$. Now all markers are measured before the axes are revealed; the reader may abstain but every answer must be correct. Let $p_r$ be the best worst-case success. If every axis is $C$, or the first non-$C$ axis is $D$, then $x\ge w$. Otherwise the first non-$C$ axis is at position $k$ and is $A$ or $B$ with low row $a\in\{0,1\}$, and $x<w$ iff the first $k$ rows are $2,\dots,2,a$. Put $F_{k,a}=P_2^{\otimes(k-1)}\otimes P_a\otimes I$.
 
 *Upper bound $p_r\le1/r$.* Refine the measurement into effects with deterministic answer tables. An effect that issues "index $r$" in the context $(k,a)$ (axes $C$ except an $A$ or $B$ at position $k$) must vanish on the strings with index $r+1$ there, so it lives in $\operatorname{ran}F_{k,a}$. These ranges intersect trivially for different $(k,a)$, so each effect serves at most one such context, and the corresponding sums satisfy $\sum_{k,a}E_{k,a}\le I$. For the input $2^{k-1}a2^{r-k}$, $\operatorname{tr}(E_{k,a}\rho)\ge p_r$. Compressing the reference state $P_2^{\otimes r}$ by $F_{k,a}$ gives $\operatorname{tr}(E_{k,a}P_2^{\otimes r})=\operatorname{tr}(P_aP_2)\operatorname{tr}(E_{k,a}\rho)$. With $\operatorname{tr}P_0P_2=2/3$ and $\operatorname{tr}P_1P_2=1/3$, summing over $(k,a)$ gives $rp_r\le1$.
 
@@ -64,9 +64,9 @@ Now all markers are measured before the axes are revealed; the reader may abstai
 
 Since $s_n\ge n$ and $s_{n+1}-s_n-1=\frac{2/3}{\sqrt{s_n^2/4+2/3}+s_n/2}\le\frac2{3s_n}$, we get $s_r=r+O(\log r)$, and $r/(s_r+3)\le rp_r\le1$ gives $rp_r\to1$.
 
-## 5. Independent copies, $w=(2,\dots,2)$
+## 5. Independent copies
 
-Now position $i$ supplies $k_i$ independent copies of its true marker, all copies are measured before the axes are revealed, only classical outcomes are kept, and every answer must be correct.
+Take the threshold $w=(2,\dots,2)$. Now position $i$ supplies $k_i$ independent copies of its true marker, all copies are measured before the axes are revealed, only classical outcomes are kept, and every answer must be correct.
 
 *Sufficiency of $(3,\dots,3,2)$.* With the earlier rows equal to $2$, position $i<r$ separates the answers on axes $A$ and $B$ (a row below $2$ against a row above) and on $C$ (row $2$ passes to the tail, row $5$ is above); $D$ never separates. At the last position only $A$ and $B$ separate. Measuring one copy along each separating axis and reading the true row on the revealed axis decides.
 
