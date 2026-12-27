@@ -4,3 +4,10 @@ __pycache__/
 .venv/
 .lake/
 build/
+
+# Files written by the replay of the seven-station certificate; they are regenerated on every run.
+experiments/ch39-omega-research/replay/rh-seven-station-sharp-coefficient/box_bad_t1.json
+experiments/ch39-omega-research/replay/rh-seven-station-sharp-coefficient/review/bad_cube.json
+experiments/ch39-omega-research/replay/rh-seven-station-sharp-coefficient/review/local_bounds.json
+experiments/ch39-omega-research/replay/rh-seven-station-sharp-coefficient/review/local_values.py
+experiments/ch39-omega-research/replay/rh-seven-station-sharp-coefficient/review/bnb/verify.so
