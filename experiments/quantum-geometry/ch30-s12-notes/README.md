@@ -34,6 +34,11 @@ Section 30.12 of *Geometric Intuition for Quantum Computing* reads the address o
 | [Copies of a direction from two touching cells](touching-cell-copies.md) | §30.12.1 | For the cells of $323778$, $323790$ (shared edge) and $311049$, $311055$ (shared vertex), one drawn direction with $L$ copies has least error of order $L^{-1/2}$, respectively $\alpha/L+L^{-2}$; fresh directions give exponential decay. | 19 |
 | [The deterministic two-frame distance on four frames](two-frame-distance.md) | §30.12.1 | For the parent $64^3$ the slot $\{0,7\}$ (or $\{0,1\}$) gives the distances $k=64$ and $2$; antipodal row markers decide between them with certainty, the slot $\{0,1\}$ with $(1+1/\sqrt3)/2$ or, error-free, $1-\sqrt{2/3}$. | 17 |
 | [Certificates from row markers](row-marker-certificates.md) | §30.12.1 | Cube markers settle $60$ of the $393$ records straddling $5040$, one qubit rule at most $385$, a qutrit all; error-free recovery of $r$ orientations reaches $(1-\sqrt{2/3})^r$ or, measured first, $12^{-r}$; complementary slots with $q$ stored qubits give $4^{q-r}$, one qutrit $5/4^r$. | 18 |
+| [Two crossing frames recover an unordered record](crossing-clock-decoder.md) | §30.12.1 | Each crossing frame lies in $(T_j(u)-1/200,\,T_j(u)+1+1/200)$; the frames of the larger and smaller digit streams recover the first $j$ slots with one-frame errors, and errors of two frames admit two records with different $j$-th slots. | 62 |
+| [Recovering a prefix from a deeper layer](deeper-layer-tolerance.md) | §30.12.1 | Records with different first $r$ slots differ by at least $(20/3)64^{-r}$ in an extreme tail (sharp); at layer $r+d$ the frames differ by at least $\lfloor(640/189)64^d\rfloor$, attained for every $d$, so layer $r+1$ tolerates exactly $107$ frames. | 114 |
+| [When two streams eventually share the endpoint index](eventual-index-agreement.md) | §30.12.1 | Densities $(v/u-1)/63$, $64(1-u/v)/63$ and $\log_{64}(v/u)$ of disagreeing depths; agreement iff $u=v$; one flip at frame $n$ gives $1/(4\cdot64^n)$; eventual agreement is $\Pi^0_1$-complete; marker readers that stop on the unflipped stream err with probability at least $1/2$ somewhere. | 54 |
+| [Rational and algebraic limits leave the abstention zone](algebraic-limit-cutoff.md) | §30.12.1 | The rational endpoint reader stops abstaining from a computable depth when the limit $u$ is rational (orbit gaps) or algebraic (Gelfond–Schneider and the Mignotte–Waldschmidt bound); examples $u=4/3$ and $u=\sqrt2$. | 11 |
+| [Quantum memory for one arithmetic answer](endpoint-index-memory.md) | §30.12.1 | The domain question needs dimension $4$; $85$ frames need one qubit; threshold words need $2^{k(w)}$ dimensions; classical readers with abstention have $rp_r\to1$; copies $(3,\dots,3,2)$ suffice and are necessary; two copies of the first marker at $6246$ frames still need dimension $4$, three need $2$. | 26 |
 
 ## Kinds of evidence
 
@@ -74,6 +79,11 @@ python3 experiments/quantum-geometry/ch30-s12-notes/independent-frame-peaks.py
 python3 experiments/quantum-geometry/ch30-s12-notes/touching-cell-copies.py
 python3 experiments/quantum-geometry/ch30-s12-notes/two-frame-distance.py
 python3 experiments/quantum-geometry/ch30-s12-notes/row-marker-certificates.py
+python3 experiments/quantum-geometry/ch30-s12-notes/crossing-clock-decoder.py
+python3 experiments/quantum-geometry/ch30-s12-notes/deeper-layer-tolerance.py
+python3 experiments/quantum-geometry/ch30-s12-notes/eventual-index-agreement.py
+python3 experiments/quantum-geometry/ch30-s12-notes/algebraic-limit-cutoff.py
+python3 experiments/quantum-geometry/ch30-s12-notes/endpoint-index-memory.py
 ```
 
-The gate-62 program reruns the enumeration of `../replay/robin-gate62-margin-switch.py` and takes about a minute. That replay in turn loads `../replay/blueprint-eight-state-recovery.py`, which loads `../replay/first-frame-qubit-minimum.py`; all three are the files of commit `9ee359646496166b2278847b5f5187c757346ee8` of this repository. `blind-readings.py` and `row-marker-certificates.py` take about ten seconds each. The others finish in a few seconds.
+The gate-62 program reruns the enumeration of `../replay/robin-gate62-margin-switch.py` and takes about a minute. That replay in turn loads `../replay/blueprint-eight-state-recovery.py`, which loads `../replay/first-frame-qubit-minimum.py`; all three are the files of commit `9ee359646496166b2278847b5f5187c757346ee8` of this repository. `blind-readings.py` and `row-marker-certificates.py` take about ten seconds each. `endpoint-index-memory.py` takes about a minute. The others finish in a few seconds.
