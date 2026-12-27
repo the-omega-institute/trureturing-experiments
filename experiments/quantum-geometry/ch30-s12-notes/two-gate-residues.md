@@ -24,9 +24,11 @@ For $t\ge512$ let $z_t=\lfloor8\lfloor\log_2t\rfloor^3/27\rfloor$ and $M_t$ the 
 
 **Lemma 2.** If $h$ has depth $t\ge512$ and $v_3(h)=a$, then $R(64^kh)>e^\gamma/(16(\ln t)^2)$ for every $k\ge0$.
 
-*Proof.* Let $n=64^kh$, $C=e^\gamma$, $\ell=\ln t$, $y=\ln\ln n$, $y'=\ln\ln3n$. Then $D(3n)=(1+u)D(n)$ with $u=2/(3(3^{a+1}-1))\le1/3$. As $\ln2>2/3$, $3^a\le z_t\le\ell^3$, so $u\ge2/(9\ell^3)$. Also $y\ge\ln(t\ln64)>\ell$ and $y>7$. Axler's bound $D(N)<C\ln\ln N+0.1209/(\ln\ln N)^2$ ([Axler 2017, Theorem 1.1](https://doi.org/10.1017/S0004972717000624)) applied to $3n$ gives
-$$\frac{\ell^2R(n)}C>\frac{u y\ell^2-(y'-y)\ell^2-0.1209\ell^2/(Cy'^2)}{1+u}.$$
-Here $uy\ell^2>2/9$, $(y'-y)\ell^2\le(\ln3)e^{-y}y^2<(9/8)(1/20)=9/160$ because $y^2e^{-y}\le49e^{-7}$, and $0.1209\ell^2/(Cy'^2)<0.1209/C<7/100$. So $\ell^2R(n)/C>(3/4)(2/9-9/160-7/100)>1/16$. $\square$
+*Proof.* Let $n=64^kh$, $C=e^\gamma$, $\ell=\ln t$, $y=\ln\ln n$, $y'=\ln\ln3n$. Then $D(3n)=(1+u)D(n)$ with $u=2/(3(3^{a+1}-1))\le1/3$. As $\ln2>2/3$, $3^a\le z_t\le\ell^3$, so $u\ge2/(9\ell^3)$. Also $y\ge\ln(t\ln64)=\ell+c$ with $c=\ln\ln64>1.425$, and $\ell\ge\ln512>6.2$. Axler's bound $D(N)<C\ln\ln N\,\bigl(1+0.1209/(\ln\ln N)^3\bigr)$ for $N>5040$ ([Axler 2017, Theorem 1.1](https://doi.org/10.1017/S0004972717000624); the exceptional set, as corrected in the remark after (3.6) of [arXiv:2110.13478](https://arxiv.org/abs/2110.13478), lies in $[1,5040]$) applied to $3n$ gives
+$$\frac{\ell^2R(n)}C>\frac{u y\ell^2-(y'-y)\ell^2-0.1209\,\ell^2/y'^2}{1+u}.$$
+The numerator increases with $u$, and $y'-y\le(\ln3)/\ln n=(\ln3)e^{-y}$ and $y'>y$. So at $u=2/(9\ell^3)$ the numerator is at least
+$$g=\frac{2y}{9\ell}-(\ln3)\ell^2e^{-y}-0.1209\,\frac{\ell^2}{y^2},$$
+and $g$ increases with $y$. At $y=\ell+c$, $2y/(9\ell)=2/9+2c/(9\ell)$ and $\ell^2/y^2=(1-c/y)^2\le1-c/y$, so $g\ge2/9-0.1209+2c/(9\ell)-(\ln3)\ell^2e^{-\ell-c}$. Since $\ell^3e^{-\ell}$ decreases for $\ell>3$, $(\ln3)\ell^3e^{-\ell-c}\le(\ln3)6.2^3e^{-7.625}<2c/9$, hence $g>2/9-0.1209>0.1013$. As $1+u\le4/3$, $\ell^2R(n)/C>(3/4)\cdot0.1013>1/16$. $\square$
 
 Since $\ln(3M_t)\asymp(\ln t)^3$, Proposition 1 reaches the residue $M_t$ modulo $3M_t$ from any prefix within $O((\ln t)^6)$ frames, so at every sufficiently large depth such strictly positive rays exist.
 
