@@ -31,7 +31,7 @@ $$
 
 The probability of success and the probability of any event together with success are restrictions to the unit sphere of real homogeneous polynomials of degree $2n$ in $B$. (Pad to $n$ copies.) Let $F$ be the one for success. Then $F$ times the fraction is a polynomial. We show below:
 
-- (a) norms $s$ of different effective lists, at the same or at different depths, are coprime,
+- (a) the norms $s$ for two different pairs (depth, effective list) are coprime. This includes the same effective list at two different depths, such as $(0)$ at depths 1 and 2,
 - (b) an entry $(P_j)_t$ that is not identically zero is coprime to every norm $s$.
 
 So $F$ is divisible by $s_k^2\prod_{j<k}s_j$ for every history. By (a) it is divisible by the product of all $s$ for lists of length $j<k$ and of all $s^2$ for lists of length $k$. The degree of $s$ at depth $j$ is $2\cdot2^j$. Hence $2n\ge\sum_{j<k}2^{j+1}m_j+2\cdot2^{k+1}m_k$. $\square$
@@ -46,7 +46,7 @@ $$
 
 Multiply by $(1-t)^2$. Below degree $b_j$ the powers $t^{2^j-2^i}$ do not contribute, and $(1-t^{b_i})^2=1-2t^{b_i}+t^{b_{i+1}}$. The coefficient at $t^{b_i}$ for $i<j$ is $-2^{j-i+1}w_i$ plus a multiple of $w_{i-1}$. So $w_1,\dots,w_{j-1}$ can be read off in turn, and then $w_j$ from the constant term. The $w_i$ determine the rates up to the first zero. So $H_j$ determines the effective list.
 
-*Different depths $j<l$.* A common root $u$ would give $\alpha'=-u^{2^{l+1}}=-(\alpha)^{2^{l-j}}$ as an identity of polynomials in the active entries, since the exponent $2^{l-j}$ is even. But $\alpha$ and $\alpha'$ are positive for nonzero real rows.
+*Different depths $j<l$, with equal or different lists.* A common root $u$ would give $\alpha'=-u^{2^{l+1}}=-(\alpha)^{2^{l-j}}$ as an identity of polynomials in the active entries, since the exponent $2^{l-j}$ is even. But $\alpha$ and $\alpha'$ are positive for nonzero real rows.
 
 *Return to all $B$.* Both restricted norms are monic in $u$. So a common factor in the full polynomial ring of the restricted variables is also trivial. Factors of homogeneous polynomials are homogeneous. A common factor of positive degree on the whole space would restrict to a common factor that is zero or has the same degree. It is not zero because the restricted norms are not. This is a contradiction.
 
