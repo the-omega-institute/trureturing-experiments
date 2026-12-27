@@ -43,6 +43,10 @@ Section 30.12 of *Geometric Intuition for Quantum Computing* reads the address o
 | [Sieve addresses of 512 frames near the minimal paths](sieve-rays-512.md) | §30.12.1 | Sieve addresses share at most $462$ initial frames with the six minimal paths; exactly $22$ reach it, and all their zero-gate rays have $R>47/15$. | 10 |
 | [A uniform margin near rational addresses](rational-address-margin.md) | §30.12.1 | $\max(a,\lvert bh-a64^t\rvert)\le(\ln t)^3$ implies $\inf_kR(64^kh)>C/(4(\ln t)^2)$ for large $t$, uniformly; parent cells whose closure contains $a/b$ have no non-positive descendant. | 8 |
 | [Extremal rays completed with the gates 4 and 8](two-gate-extremal-rays.md) | §30.12.1 | Two gates reach every residue modulo $q$ in $O(\ln q\ln\ln3q)$ frames; completions keep the ray positive while the normalized divisor ratio tends to $1-2^{-(6k+a+1)}$; with $t^{\alpha+o(1)}$ free frames the worst prefix and almost every uniform prefix give $1-\alpha$. | 12 |
+| [Three-gate distance between sieve multiples at large depth](sieve-gate-distance.md) | §30.12.1 | With the necessary modulus $L_z$ from a Vinogradov–Korobov error term, distinct multiples at large depth differ in at least three gates. | 8 |
+| [Eight-symbol labels for the 64 three-frame parents](eight-symbol-labels.md) | §30.12.1 | Classical labels with eight symbols reach exactly $1/4$; real eight-dimensional states reach at least $1/2$ and stay strictly below $1-1/\sqrt5$. | 13 |
+| [Accumulation points of the first lowest frame for gate 1](gate-one-frame-offsets.md) | §30.12.1 | For $t\equiv2\pmod3$ the finite accumulation points of $J_t-\log_{64}t$ are exactly $[L,\infty)$, $L=-0.05779989438\ldots$, with growth scale $\log_{64}\ln\ln t$. | 12 |
+| [Clicks and false alarms when blueprint blocks are inserted](inserted-block-clicks.md) | §30.12.1 | Non-positive rays have density zero; with a faithful fixed state of least eigenvalue $\mu$, positive records keep an average click rate at least $\mu p$ on almost every path. | 9 |
 
 ## Kinds of evidence
 
@@ -50,7 +54,7 @@ The notes give written proofs. The programs check the finite cases and the numbe
 
 ## Running
 
-Run from the repository root. `tetrahedral-gate-weights.py`, `zero-block-phase-reader.py`, `erased-middle-example.py`, `three-outcome-integer-amplitudes.py`, `mod49-sieve-memory.py`, `robin-domain-reader.py`, `lcm-plateau-records.py`, `tail-count-register.py`, `two-gate-residues.py`, `sieve-rays-512.py`, `rational-address-margin.py` and `two-gate-extremal-rays.py` use only the Python standard library. The other programs need python-flint 0.9.0, and `erased-frame-candidates.py`, `gate62-orientation-tolerance.py`, `zero-tail-hit-probability.py`, `uniform-zero-frame-cutoff.py`, `ray-minimum-positions.py`, `ray-threshold-minimum.py`, `periodic-block-tails.py`, `blind-readings.py` and `touching-cell-copies.py` load files from `../replay/`. Each prints `PASS <n> checks` and exits with status 0 when all checks pass.
+Run from the repository root. `tetrahedral-gate-weights.py`, `zero-block-phase-reader.py`, `erased-middle-example.py`, `three-outcome-integer-amplitudes.py`, `mod49-sieve-memory.py`, `robin-domain-reader.py`, `lcm-plateau-records.py`, `tail-count-register.py`, `two-gate-residues.py`, `sieve-rays-512.py`, `rational-address-margin.py`, `two-gate-extremal-rays.py`, `sieve-gate-distance.py`, `eight-symbol-labels.py` and `inserted-block-clicks.py` use only the Python standard library. The other programs need python-flint 0.9.0, and `erased-frame-candidates.py`, `gate62-orientation-tolerance.py`, `zero-tail-hit-probability.py`, `uniform-zero-frame-cutoff.py`, `ray-minimum-positions.py`, `ray-threshold-minimum.py`, `periodic-block-tails.py`, `blind-readings.py` and `touching-cell-copies.py` load files from `../replay/`. Each prints `PASS <n> checks` and exits with status 0 when all checks pass.
 
 ```sh
 python3 experiments/quantum-geometry/ch30-s12-notes/tetrahedral-gate-weights.py
@@ -92,6 +96,10 @@ python3 experiments/quantum-geometry/ch30-s12-notes/separation-bits.py
 python3 experiments/quantum-geometry/ch30-s12-notes/sieve-rays-512.py
 python3 experiments/quantum-geometry/ch30-s12-notes/rational-address-margin.py
 python3 experiments/quantum-geometry/ch30-s12-notes/two-gate-extremal-rays.py
+python3 experiments/quantum-geometry/ch30-s12-notes/sieve-gate-distance.py
+python3 experiments/quantum-geometry/ch30-s12-notes/eight-symbol-labels.py
+python3 experiments/quantum-geometry/ch30-s12-notes/gate-one-frame-offsets.py
+python3 experiments/quantum-geometry/ch30-s12-notes/inserted-block-clicks.py
 ```
 
 The gate-62 program reruns the enumeration of `../replay/robin-gate62-margin-switch.py` and takes about a minute. That replay in turn loads `../replay/blueprint-eight-state-recovery.py`, which loads `../replay/first-frame-qubit-minimum.py`; all three are the files of commit `9ee359646496166b2278847b5f5187c757346ee8` of this repository. `blind-readings.py` and `row-marker-certificates.py` take about ten seconds each. `endpoint-index-memory.py` takes about a minute. The others finish in a few seconds.
