@@ -1,0 +1,11 @@
+# Full finite-group normality and exact weighted two-row observation replay
+
+Companion to the written complete classification of normality for the actual four-slot group observer and the arbitrary-mass weighted two-row bounded coin theorem. Run `python normality-two-row-replay.py` with Python 3, NumPy and SymPy. Every operation is exact integer or rational; no numerical LP approximation.
+
+- All 22 listed finite groups: construct every distinct identity-row nonnormal-cyclic double-coset witness, independently verify the literal product graph's coin obstruction, and check signed membership in the actual paired rectangle lattice by integer HNF.
+- Weighted panels in the smaller groups: exhaust every integer allocation for each sampled finite capacity input, group literal output pairs, reconstruct their normalized integer potential via actual word-label equations, compare all attainable row masses with the bounded coin set, and test every integer residual in the corresponding real interval with an exact Fraction law. Signed membership is tested with actual HNF and compared to the order of the twisted moment independently recovered from identity-anchored cyclic targets.
+- Q8 explicit four-rectangle signed lift and three Hamiltonian embeddings, plus S3×A4 mixed orbits of sizes 12 and 18 with actual signed row mass six not in the bounded coin set despite divisibility by their gcd.
+
+Expected final line: `ALL EXACT PASS [948, 42610, 36253, 33904, 39762, 744]` (respectively nonnormal-cyclic witnesses, HNF checks, exhaustive integer allocations, output fibres, exact real targets, true weighted holes). The mixed witness and explicit Q8 checks are additional. Independent mathematical and exact replay audit passed.
+
+Scope: the unrestricted finite-group normality classification is a mathematical theorem using the new nonabelian obstruction and the already known abelian tripod classification (Dinu–Vodička, arXiv:2309.05301) via an integral configuration isomorphism. The arbitrary-weight two-row theorem is exact, but the replay is only an exhaustive allocation sweep within sampled capacity panels; it does not exhaust all possible capacities. No native claim or externally verified historical-priority claim.
