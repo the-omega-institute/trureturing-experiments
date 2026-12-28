@@ -1,0 +1,5 @@
+# CFMP volume-pinning and unique ordinary finite boundary on the nonlink facet
+
+Run `python3 author_replay.py` (standard library only). Exact original Gram determinant expansion and uniform coefficient bound for pinned-neighborhood positive transverse/opposite coshes [3/2,5/2], with divergent marked cosh R≥72 forcing strict nonordinary sign. Verify 1,000 exact rational panels, all 32 interval corners, actual unmarked all-nine owner coverage, seven finite threshold panels and regular/flat raw cosine data.
+
+The companion written theory uses the published continuous dual maximum-volume function to pin all owners of ordinary cells at any finite generalized reference root. At the actual nonlink target, this pins all remaining nine owner lengths, rules out ordinary unbounded approach, and proves unique finite ordinary limit x0=17, others2 despite exact unbounded generalized fiber. A distinct ordinary unbounded target in the same facet remains. Independent primary-source, mathematical and exact replay review passed. This is a strengthening of #1513, not unrestricted ordinary boundary classification or another independent normal cone KPI.
