@@ -55,7 +55,7 @@ The allowed bigrams are $AA,AB,BA,AC,CA$. Each $B$ and $C$ is flanked by $A$: th
 
 For lag two the exact allowed triple frequencies, obtained by counting starts within each substituted letter block (and dividing by the mean substituted length $\beta$), are
 $$
-f_{ABA}=t^2,\ f_{ACA}=t^3,\ f_{BAB}=t^5,\ 
+f_{ABA}=t^2,\ f_{ACA}=t^3,\ f_{BAB}=t^5,\
 f_{BAC}=f_{CAB}=t^3,\ f_{BAA}=f_{AAB}=t^4.
 $$
 Indeed starts at the first position of $\sigma(A),\sigma(B),\sigma(C)$ give $ABA,ACA,AAB$, respectively; the $C$ case uses that the next source letter is $A$. Starts at the second position of $\sigma(A),\sigma(B)$ use the source pairs $AA,AB,AC,BA$ and yield $BAB,BAC,BAA,CAB$, respectively. These exhaust starts. Thus $\mathbb E[K(K\circ S^2)]=4t^2+4t^3+t^5+4t^4=3t+2t^2$, giving the claimed lag-two moment.
