@@ -1,0 +1,3 @@
+# Cartesian missing-box block completion
+
+Exact independent restricted-growth encoder enumeration and full functions deduplication, plus descending partition inversion and a separately weighted Stirling rank polynomial. Run `node replay.js` (Node.js, no dependencies). The output should show 57 panels, 1,383 boxes, 98,845 exact count checks, 65,048 point answers, 943,049 partition checks, and 364,521 rank checks. The scope is arbitrary missing Cartesian boxes in finite block-composition tables, not arbitrary sparse sampling. Prior Boolean exact cofactor supplier: trureturing #46744, and related small-sample issue #47812 (distinct). The source proof is recorded independently. Finite tests are not a Lean certification.
