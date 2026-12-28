@@ -1,0 +1,13 @@
+// Exact rational controls of the sharp multitheta max-cycle negativity formula.
+const F=(a,b=1n)=>{a=BigInt(a);b=BigInt(b);if(!b)throw Error("div0");let x=a<0n?-a:a,y=b<0n?-b:b;while(y)[x,y]=[y,x%y];let c=(x||1n)*(b<0n?-1n:1n);return[a/c,b/c]},add=(a,b)=>F(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),sub=(a,b)=>add(a,[-b[0],b[1]]),mul=(a,b)=>F(a[0]*b[0],a[1]*b[1]),div=(a,b)=>F(a[0]*b[1],a[1]*b[0]),lt=(a,b)=>a[0]*b[1]<b[0]*a[1],le=(a,b)=>!lt(b,a),max=(a,b)=>lt(a,b)?b:a,min=(a,b)=>lt(a,b)?a:b,Z=F(0),O=F(1),T=F(2),assert=(b,m)=>{if(!b)throw Error(m)},pop=x=>{let n=0;while(x){x&=x-1;n++}return n},rand=(()=>{let x=73131;return()=>x=(Math.imul(x,1664525)+1013904223)>>>0})();
+let profiles=0,cycleBounds=0,intervalChecks=0,scaledFacetChecks=0,positive=0,negative=0,mixedParity=0,monoParity=0;
+for(let j=0;j<2500;j++){let r=3+rand()%4,ls=Array.from({length:r},()=>2+rand()%5);if(j%3===0)ls[0]=1;let ds=ls.map(l=>Array.from({length:l},()=>F(rand()%17,16))),eo=ds.map((d,i)=>{let l=ls[i],e=F(l+1),o=F(l+1);for(let s=0;s<1<<l;s++){let D=d.reduce((a,b,k)=>add(a,(s>>k)&1?sub(O,b):b),Z);if(pop(s)%2)o=min(o,D);else e=min(e,D)}return[e,o]});
+let t=Z;for(let i=0;i<r;i++)for(let k=i+1;k<r;k++){let n=ls[i]+ls[k],den=n%2?n-1:n-2,delta=max(Z,max(sub(sub(O,eo[i][1]),eo[k][0]),sub(sub(O,eo[i][0]),eo[k][1])));t=max(t,div(delta,F(den)));cycleBounds++}
+if(lt(Z,t))negative++;else positive++;let M=add(O,mul(T,t)),ints=eo.map(([e,o],i)=>[max(Z,sub(sub(O,o),mul(F(ls[i]-2),t))),min(M,add(e,mul(F(ls[i]),t)))]);assert(ints.every(([a,b])=>le(a,b)),"path interval");
+let par=[[],[]];for(let i=0;i<r;i++)par[ls[i]%2].push(i);let R=par.map(P=>P.length?P.reduce(([a,b],i)=>[max(a,ints[i][0]),min(b,ints[i][1])],[Z,M]):null);
+let q=[null,null];if(R[0]&&R[1]){mixedParity++;assert(R.every(([a,b])=>le(a,b))&&le(R[0][0],add(R[1][1],t))&&le(R[1][0],add(R[0][1],t)),"group intersection");if(le(R[0][0],R[1][1])&&le(R[1][0],R[0][1]))q=[max(R[0][0],R[1][0]),max(R[0][0],R[1][0])];else if(lt(R[0][1],R[1][0]))q=[R[0][1],R[1][0]];else q=[R[0][0],R[1][1]]}
+else{monoParity++;let v=(R[0]||R[1])[0];q=[v,v]}
+const lo=div(t,T),hi=sub(M,lo);q=q.map(v=>max(lo,min(hi,v)));let alpha=div(sub(add(q[0],q[1]),t),T),beta=div(add(sub(q[0],q[1]),t),T);assert(le(Z,alpha)&&le(alpha,add(O,t))&&le(Z,beta)&&le(beta,t),"mass split");
+for(let i=0;i<r;i++){let x=ds[i].map(v=>add(v,t)).concat([q[ls[i]%2]]),N=x.length;assert(le(ints[i][0],q[ls[i]%2])&&le(q[ls[i]%2],ints[i][1]),"clipping");intervalChecks++;for(let s=0;s<1<<N;s++)if(pop(s)%2){let D=x.reduce((a,b,k)=>add(a,(s>>k)&1?sub(M,b):b),Z);assert(le(M,D),"scaled parity");scaledFacetChecks++}}
+profiles++}
+console.log(JSON.stringify({profiles,cycleBounds,intervalChecks,scaledFacetChecks,positive,negative,mixedParity,monoParity}));
