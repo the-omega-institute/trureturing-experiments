@@ -6,6 +6,7 @@ Run standard-library Python:
 
 ```sh
 python3 author_replay.py
+python3 independent_replay.py
 ```
 
-Exact author controls: 4,800 clipped profiles, 1,123 PSD moment matrices and 1,028 comparison PSD (strict distinction). 400 actual rational-cap optimum instances, heterogeneous ranks/full-rank clusters, 36,741 route-price comparisons, 3,487 caps, 1,909 Hamilton boxes; also 48 single clusters and 13 singular comparison boundaries. The general mathematical proof is separate from finite replay.
+Exact author controls: 4,800 clipped profiles, 1,123 PSD moment matrices and 1,028 comparison PSD (strict distinction). 400 actual rational-cap optimum instances, heterogeneous ranks/full-rank clusters, 36,741 route-price comparisons, 3,487 caps, 1,909 Hamilton boxes; also 48 single clusters and 13 singular comparison boundaries. Separate independent Fraction replay EXIT0: 142 rational profiles, 14,073 reciprocal/clipped moment identities, 622 cluster identities, 602 weighted comparison inequalities, 103 Hamilton compositions, 564 invariant box rows, 206 exact root endpoint signs and 142 dual equalities. Includes singular and nonuniform witnesses. The general mathematical proof is separate from finite replay.
