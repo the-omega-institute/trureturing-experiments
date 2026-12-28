@@ -1,0 +1,5 @@
+# CFMP orbit-stabilizer saturation: exact nine-cell and odd-sheet family certificates
+
+Run `python3 author_replay.py` (standard library only). The finite replay reconstructs actual face-paired edge owners, dual connectivity, endpoint nonreversal, link Euler characteristic, sheet action, strict angle allocation, flat orbit possibilities and the forty all-C Uemura rational interval inequalities. It verifies 50 odd-sheet lifts and integer base monodromies (-2,1,0,-1); the general odd-sheet conclusion is proved in the companion theory manuscript.
+
+Expected results: 9 cells, degree multiset (24,6^5), one genus-4 link, 36 strict corner checks max 3/4 in pi units, 18 impossible and 9 saturating candidates; 40 exact interval checks; 50 odd lifts. No numerical root finding is used. Independent mathematical review and full replay passed. The analytic generalized-existence and rigidity steps remain written mathematics. The all-C failure is only asserted for the nine-cell witness and does not imply nonexistence of an ordinary metric. This is not a claim of resolving the unrestricted CFMP, which has a published counterexample.
