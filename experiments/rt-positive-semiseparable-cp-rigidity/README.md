@@ -1,0 +1,5 @@
+# Exact semiseparable CP-rank rigidity and five-label endpoint controls
+
+Run `python3 replay.py`. Independent full mathematical proof/replay PASS. Arbitrary positive semiseparable PSD matrix with c>1 and diagonal fractions ≤1 admits nonnegative leading Schur factor with exactly rank columns. Applies to every actual positive-price zero-magnitude no-lock signed-rank-one optimum after signed collapse, not just literal samples. For five nonzero magnitudes no-lock, exact nonnegative endpoint pivot gives rank≤3 CP equality and rank4 upper5; full CP equality for reflected repeated magnitude c≥d. Remaining rank4 c<d case unresolved, not a universal no-gap assertion.
+
+Exact controls:1,800 semiseparable panels,1,201 PSD,7,137 pivots,240 rank-minus-one boundary examples;240 actual mixed-rank zero-boundary fixed-price rows/20,343 routes/1,571 pivots. Five-label2,519 geometry panels/2,416 PSD endpoint checks/826 optional-upper-bound algebra stress (not actual optimized laws)/1,010 full-upper c≥d square product checks. Corrected C/t route convention. No arbitrary CP gap or unrestricted RT claim.
