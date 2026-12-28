@@ -1,0 +1,5 @@
+# Exact zero-magnitude signed-rank-one boundary controls
+
+Run `python3 replay.py`. Exact Fraction controls for fixed-price signed-pair collapse, freely adjustable reduced pair comparison cone, minimum edge contact counts, and actual arbitrary-arity target rows without any both-active pair. Auxiliary price-anchor rows may have locks; the target does not. Calibrated residual source caps as in existing physical incidence dual model. Corrected Cij/t active factor explicitly checked via N reconstruction, all tightness and dual equalities exact. Independent full proof/replay PASS.
+
+43 anchored profiles m=3..45: 31,390 target route checks, 15,179 rational baseline pair/singleton atoms (not the min; exact Hamilton-cycle proof gives minimum), 987 cycle boxes, 1,935 anchors, 7,740 anchor routes, 1,978 caps, maximum cap31/45000. Additional 100 asymmetric above/below profiles:5,721 routes,2,504 baseline atoms,593 cycle boxes,713 caps. The ordinary CP-rank is m−1 and target true-contact minimum binom(m−1,2) for m≥4 (two at m=3) in the anchored literal family. No unrestricted RT claim.
