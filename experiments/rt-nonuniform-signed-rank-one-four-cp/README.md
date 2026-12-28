@@ -1,0 +1,5 @@
+# Exact nonuniform signed rank-one CP and lock controls
+
+Run `python3 replay.py` to reproduce the square-kernel pivot identities, actual integer-cap obstruction and nonuniform locked/partial-support physical examples, plus six-label compatibility. Exact Fraction arithmetic; independent full proof and replay PASS. The 2,400 formal-floor algebra panels and other parameter matrices are not asserted actual optimizing laws. The true theorem is unrestricted CP-rank=rank for four-label signed rank-one geometric-mean physical optimum, and compulsory bidirectional lock for ≥6 positive-priced nonzero-magnitude labels (no positive-priced zeros). No bound on true tight-contact number, five-label classification, or higher-arity CP-rank equality.
+
+Receipt: 3,962 square kernels, 15,848 pivot/rank checks, 374,250 scalar integer cap controls, 10,601 algebra panels, 96 actual full nonuniform locked +40 partial supports, 2,176 routes and 544 caps; 21,127 six-label consecutive compatibility panels, 29 long-pair compatible all uniform, 3,192 corner identities. See source-theories follow-up to #1516 and #1514.
