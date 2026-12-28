@@ -1,0 +1,3 @@
+# Noisy teaching decisions with known marginals
+
+Run `node independent-replay.js` and `python four-bit-exact.py` (no nonstandard packages). The independent code compares literal finite encoder/decoder strategies with exact skew-prior risk, sharp-regime construction, marginal erasure and exchangeable grouped MAP. The four-bit certificate verifies exact rational lower/upper bounds and all 16 fixed-mask coefficients, not a numerical linear-program solver. See the source-theories mathematical proof. Distinct from intelligence #106/#108 address studies. No native certificate is implied by execution of these scripts.
