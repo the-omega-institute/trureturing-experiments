@@ -1,0 +1,5 @@
+# CFMP literal 18-cell sharp positive length-unbounded escape threshold
+
+Run `python3 author_replay.py` (standard library only). Actual face-paired owner/link reconstruction, exact Golden ideal Gram and uniform target 18/5 in pi units, complete minimal cap-box generalized escape locus and exact finite strict link transfers, full five-dimensional exposed affine target face/compatibility/Jacobian/minimax and distance identity. Independent mathematical and full exact replay review passed, including primary Luo–Yang and Feng–Lin theorem hypotheses.
+
+Expected: 5,000 exposed face averages/minimax checks, 6,000 exact cofactor/Jacobian panels, 10,000 all-positive rate omitted-link tests, 2,048 cap masks (1,834 strict and 214 saturated) with 124,712 exact transfer operations. The sharp threshold covers arbitrary length-unbounded positive generalized and ordinary sequences on this literal carrier. Uniform threshold ordinary escape explicit; ordinary realization on other saturated cap faces not asserted. Bounded-length flat boundary nonproperness and global CFMP are not included. The analytic co-volume and arbitrary-sequence proof is written theory.
