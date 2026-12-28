@@ -1,0 +1,5 @@
+# CFMP affine true-length ray phase and singular offset threshold
+
+Run `python3 author_replay.py` (Python standard library only). Exact signed Laurent polynomials classify eventual determinant signs in all nine rate regimes with arbitrary rational positive cosh prefactors. The four deliberately singular boundary cases (three mixed equality-star cases and all-ideal) check kernel equations, strict coefficient signs and highest surviving determinant coefficient. Independent cofactor angle-limit checks and the actual 18-cell owner5 intercept phase test verify exact limiting angle/target conditions.
+
+Expected: 14,000 arbitrary rate/offset sign panels, 350 each deliberately singular m1/m2/m3 mixed and all-ideal (1,400 total), 1,434 normalized cofactor limit checks, 720 actual literal row checks across 40 intercept factors including the exact factor4 threshold. Independent proof and full exact replay passed. Scope affine true-length rays with positive rates and finite fixed intercepts, not arbitrary sequences or a full-turn escape.
