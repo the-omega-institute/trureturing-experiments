@@ -202,4 +202,3 @@ print('PASS',face_checks,'actual face-owner identities;',18,'base determinant ch
       path_checks,'actual rational path determinant checks;',cone_checks,'compatible cone controls')
 print('link genera',[v[3] for v in links],'midpoint f0',f0,'model strict-flat counts',model_flat_counts,
       'exact separation denominator',rho.denominator)
-
