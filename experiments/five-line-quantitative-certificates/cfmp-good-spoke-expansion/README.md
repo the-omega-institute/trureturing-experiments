@@ -1,0 +1,3 @@
+# Exact literal good-spoke minimum-six criteria
+
+Run `python3 author_replay.py`. The script reconstructs the actual 22-, 44-, and 24-cell face-pairing quotient, oriented edge circuits, endpoints and all vertex-link genera directly from the four raw permutations. It checks the exact good-spoke counts, greatest-set deletion, the two analytically proved flow/turn constants, every first-layer sphere of every owner, and two layers from a degree-six star in each carrier, including five actual diagonal-flip r=1 cases. The two sufficient tests are incomparable on these actual carriers. Independent primary-source, full written proof and exact replay passed. No unrestricted CFMP, all-range cap failure, or native Lean claim.
