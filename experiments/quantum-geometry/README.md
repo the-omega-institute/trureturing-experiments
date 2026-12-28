@@ -966,6 +966,21 @@ A fourth [note](tribonacci-bounded-supertile-energy.md) finds an energy of the b
 python3 -B experiments/quantum-geometry/replay/tribonacci-bounded-supertile-energy-certificate.py
 ~~~
 
+A fifth [note](tribonacci-periodic-limit-gaps.md) looks at the same chain near $\rho=1$, where it becomes uniform and every gap closes. The integrated density of states in a gap always lies in $\mathbb Z[\beta]\cap(0,1)$, where $\beta\approx1.839$ is the real root of $\beta^3=\beta^2+\beta+1$, and the note asks which of these numbers $\nu$ belong to a gap when $\rho<1$ is close to $1$. Write the hopping on bond $j$ of the Tribonacci word as $\rho^{k_j}$ with $k_j\in\{0,1,2\}$, and let $\hat c(\nu)=\lim_{n\to\infty}\frac1n\sum_{j<n}k_je^{2\pi i\nu j}$. If $\hat c(\nu)\ne0$, the bulk gap with integrated density of states $\nu$ is open for all $\rho<1$ sufficiently close to $1$, its width is $(4\lvert\hat c(\nu)\rvert+o(1))(1-\rho)$, and on both sides of it the integrated density of states follows a square-root law. How close is close enough depends on $\nu$, and nothing is said about smaller $\rho$. The note proves $\hat c(\nu)\ne0$ for all $400040000$ numbers $\nu\equiv a\beta^{-1}+b\beta^{-2}$ modulo $1$ with $\lvert a\rvert,\lvert b\rvert\le10^4$, for all $\nu$ for which the field norm of $2\nu-1$ is at most $10^6$ in absolute value, of which there are infinitely many, and, counted over $\lvert a\rvert,\lvert b\rvert\le R$, for all $\nu$ outside a set of natural density zero. Whether it holds for every $\nu$ is not known. The bounds come from ball arithmetic, from double precision with an error bound that is derived in the note, and from exact rational arithmetic. A second reader re-derived the proofs and wrote separate programs, among them a second scan of all $400040000$ numbers and a second treatment of all $288569$ families behind the statement on the norm; a third reader re-derived the part of the proof of the last statement that was rewritten afterwards; the note lists what was checked and what was not. Nothing is formalized, and no literature search was made. The programs need python-flint and a C compiler, and some also need numpy, scipy or mpmath. The commands below take about 40 minutes of processor time, of which the run for norms up to $10^6$ takes about 35 minutes; all runs in the note together take about one hour.
+
+~~~sh
+python3 -B experiments/quantum-geometry/replay/tribonacci_periodic_limit_gaps_chat_bounds.py 40 /tmp/limit-gaps-table-40.tsv
+gcc -O2 -frounding-math -ffp-contract=off -o /tmp/limit-gaps-chat-scan experiments/quantum-geometry/replay/tribonacci-periodic-limit-gaps-chat-scan.c -lm
+/tmp/limit-gaps-chat-scan 10000 0 10000 4e-14 > /tmp/limit-gaps-scan.txt
+python3 -B experiments/quantum-geometry/replay/tribonacci-periodic-limit-gaps-decide-small.py /tmp/limit-gaps-scan.txt 4e-14
+python3 -B experiments/quantum-geometry/replay/tribonacci-periodic-limit-gaps-half-block.py
+python3 -B experiments/quantum-geometry/replay/tribonacci-periodic-limit-gaps-half-family.py
+python3 -B experiments/quantum-geometry/replay/tribonacci-periodic-limit-gaps-norm-strings.py 1000000 /tmp/limit-gaps-strings-1000000.tsv
+python3 -B experiments/quantum-geometry/replay/tribonacci-periodic-limit-gaps-density-cert.py
+~~~
+
+The commands for the reader's programs are in the last section of the note.
+
 Section 38.59 of the book asks for a designated-value consequence relation on the four states of an axis that is not explosive and is compatible with the eight coordinate projections. If conjunction and disjunction are lattice operations, the two classical states form a Boolean subalgebra and disjunction is the De Morgan dual of conjunction, the algebra is unique and is Belnap's four-valued lattice, and exactly two such relations exist: one validates adjunction and has no theorems, the other validates excluded middle and fails adjunction. The [proof note](four-valued-consequence-on-one-cell.md) proves this, gives a sound and complete calculus for the first relation, counts the relations that appear when the lattice laws are dropped, and compares both with the two orthomodular lattices on the cell. The [replay](replay/four-valued-consequence-certificate.py) uses only the standard library and takes under a minute.
 
 ~~~sh
