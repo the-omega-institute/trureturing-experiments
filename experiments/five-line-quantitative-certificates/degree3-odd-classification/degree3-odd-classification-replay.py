@@ -262,4 +262,3 @@ if __name__=='__main__':
   assert all(element_order(M,h)%2==1 for h in W)
   print(name,'inverter order',element_order(M,s),'literal degree3 true',True,flush=True)
  print('ALL EXACT PASS',all_hull_holes.cache_info(),flush=True)
-
