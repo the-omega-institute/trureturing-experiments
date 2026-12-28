@@ -1,0 +1,7 @@
+// Exact finite controls for the minimum-arity flag experiment.
+let exact=0,random=0,threshold=0,perfect=0,missing=0;
+let seed=15929; const next=()=>seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+const pop=x=>{let n=0;for(;x;x&=x-1)n++;return n};
+const num=(b,A,M)=>{const tab=new Map();for(let z=0;z<(1<<b);z++){if((pop(z)&1)!==(b&1))continue;let key=M.map(f=>+((f&z)===f)).join("");let sign=(pop(A&~z)&1)?-1:1;tab.set(key,(tab.get(key)||0)+sign)}return [...tab.values()].reduce((v,x)=>v+Math.abs(x),0)};
+for(let b=3;b<=9;b++){let all=[...Array(1<<b).keys()].filter(i=>pop(i)>=2);for(let a=1;a<b;a++){let A=(1<<a)-1,cap=1<<(b-1);let cross=all.filter(f=>pop(f)===2&&pop(f&A)===1);if(!(b%2)){if(num(b,A,cross)!==cap)throw Error("cross");perfect++;for(let i=0;i<cross.length;i++){if(num(b,A,cross.filter((_,j)=>i!==j))===cap)throw Error("missing");missing++}}for(let r=2;r<=b+1;r++){let small=[0,0];for(let z=0;z<(1<<b);z++)if((pop(z)&1)===(b&1)&&pop(z)<r)small[pop(A&~z)&1]++;const score=cap-2*Math.min(...small);const rm=all.filter(f=>pop(f)===r);if(num(b,A,rm)!==score)throw Error("arity");threshold++;for(let t=0;t<20;t++){let m=all.filter(f=>pop(f)>=r&&(next()%8===0));if(num(b,A,m)>score)throw Error("random");random++}}if(b<=4){for(let f=0;f<(1<<all.length);f++){const m=all.filter((_,i)=>f&(1<<i));const n=num(b,A,m);if(!(b%2)&&(n===cap)!==cross.every(k=>m.includes(k)))throw Error("exhaustive");if(b%2&&n>cap-2*Math.min(a,b-a))throw Error("odd");exact++}}}}
+console.log(JSON.stringify({exact,random,threshold,perfect,missing,status:"PASS"}));
