@@ -49,27 +49,15 @@ for _ in range(4000):
 gap=gram([[F(1),F(1),F(0),F(0)],[F(0),F(1),F(1),F(0)],[F(0),F(0),F(1),F(1)],[F(1),F(0),F(0),F(1)]])
 assert rank(gap)==3 and gap[0][2]==gap[1][3]==0 and not any(pivot_tests(gap))
 assert all(gap[i][j]>0 for i,j in [(0,1),(1,2),(2,3),(0,3)])
-# Exact scalar cap bound, including k=2 endpoint.
-scalar=0
-for k in range(2,501):
- top=F((k-1)**2,k*k)*(1+F(2,k))*(1+F(2,k*(k-1)))
- assert 1-top==F((k-2)**2,k**4)>=0
- for n2 in range(1,k):
-  for n3 in (1,k-1,rng.randrange(1,k)):
-   assert F(n3,k*k)*(1+F(2,k))*(n2+F(2,k))<=top
-   scalar+=1
-# Parameter replay: literal nonuniform signed geometric means with exact
-# triple compatibility, as well as separate floor-route algebra controls.
-# Candidate moments are NOT asserted to be physical optima or PSD: test
-# precisely the algebra and necessary route-cap/Cauchy subsets used in proof.
-params=0;cap_pass=0;cauchy_pass=0;deficient=0;floor=0;unrestricted_fail=0
+# Corrected route-to-Gram conversion: original #1519 parameter replay
+# inverted Cij/t. It is explicitly withdrawn. Here on active upper route,
+# Mij=Cij^2/t and N_ij=k n_i pi_j, so Lij=(Cij/t) N_ij.
+# The matrices below are algebraic route panels, NOT actual optimal laws.
+params=0;literal_geometry=0;floor=0;zero14=0;parameter_routes=0;product_checks=0
 for it in range(12000):
- k=rng.randrange(1,25)
- n=[rng.randrange(1,2*k+1)for _ in range(4)]
- if k>1 and it%2==0:n[1]=rng.randrange(1,k);n[2]=rng.randrange(1,k)
+ k=rng.randrange(1,25); n=[rng.randrange(1,2*k+1)for _ in range(4)]
  d=[F(min(x,k),k)for x in n]
  if it%5:
-  # exact rational compatibility p4 and two triple equations
   D=rng.choice((12,16,25,40,50,100,200,500,1000))
   p=[F(rng.randrange(1,10),D)for _ in range(3)]
   if 1/p[0]+p[2]-p[1]<=0:continue
@@ -77,54 +65,47 @@ for it in range(12000):
   if max(p)>1:continue
   C=[[1+sign[i]*sign[j]*p[i]*p[j]for j in range(4)]for i in range(4)]
   t=C[0][1]*C[1][2]/C[0][2]
-  if not F(1,2)<t<1 or C[0][3]<t:continue
+  if not F(0)<t<1 or C[0][3]<t or min(map(min,C))<t:continue
   assert t*C[1][3]==C[1][2]*C[2][3]
   assert 1/p[0]+p[2]==1/p[3]+p[1]
+  literal_geometry+=1
+  if C[0][3]==t:floor+=1
  else:
-  # independent formal-floor compatible gain panel (not claimed geometric).
-  t=F(rng.randrange(5001,9999),10000)
-  A=[1+F(rng.randrange(1,10),10000)for _ in range(3)]
+  # Separate algebraic floor controls preserving the needed strict
+  # sign-side C inequalities and compatibility (not actual rank-one).
+  t=F(1,2)
   C=[[F(1)for j in range(4)]for i in range(4)]
-  for i in range(3):C[i][i+1]=C[i+1][i]=t*A[i]
-  C[0][2]=C[2][0]=t*A[0]*A[1];C[1][3]=C[3][1]=t*A[1]*A[2];C[0][3]=C[3][0]=t
+  for i in range(3):C[i][i+1]=C[i+1][i]=F(rng.randrange(73,99),100)
+  C[0][2]=C[2][0]=C[0][1]*C[1][2]/t
+  C[1][3]=C[3][1]=C[1][2]*C[2][3]/t
+  C[0][3]=C[3][0]=t
   p=[F(1)]*4;floor+=1
- A13=C[0][2]/t;A24=C[1][3]/t;A14=C[0][3]/t;A23=C[1][2]/t
- assert A14>=1 and A23>1
- alpha=C[0][2]*C[1][3]/(C[0][3]*C[1][2])
- assert alpha==A13*A24/(A14*A23) and alpha*alpha<A13*A13*A24*A24
- assert t*t*C[0][3]**2/(C[0][1]*C[2][3]*C[0][2]*C[1][3])==1/(alpha*alpha)
+ assert C[0][2]>1 and C[1][3]>1 and 0<C[0][3]<1 and 0<C[1][2]<1
+ # Choose descending W with all reverse route dominations exact.
  W=[F(0)]*4;W[3]=1
- # Enforce adjacent Cauchy lower bounds but permit large ratios and use
- # unrelated integer ranks, then test endpoint failure implication.
  for j in (2,1,0):
-  W[j]=W[j+1]*max(F(1),t*t/(d[j]*d[j+1]*C[j][j+1]**2),C[j][j+1]**2/t**2)*F(rng.randrange(100,103),100)
+  W[j]=W[j+1]*max((C[i][h]/t)**2 for i in range(j+1)for h in range(j+1,4))*2
  U=[p[i]*n[i]for i in range(4)];V=[U[i]*W[i]for i in range(4)]
+ pi=[V[i]/p[i]for i in range(4)]
  X=[[F(0)for j in range(4)]for i in range(4)]
  for i in range(4):X[i][i]=k*d[i]*U[i]*V[i]
  for i,j in pairs+[(0,3)]:
-  X[i][j]=X[j][i]=k*t*U[i]*V[j]/C[i][j]
-  if i==0 and j==3 and C[i][j]==t:X[i][j]=X[j][i]=X[i][j]*F(rng.randrange(0,101),100)
+  A=C[i][j]/t
+  X[i][j]=X[j][i]=k*A*U[i]*V[j]
+  if i==0 and j==3 and C[i][j]==t:
+   X[i][j]=X[j][i]=X[i][j]*F(rng.randrange(0,101),100)
+   zero14+=X[i][j]==0
+  L=X[i][j]/(p[i]*p[j])
+  Mij=C[i][j]**2/t;Mji=t
+  Nij=C[i][j]*L/Mij;Nji=C[i][j]*L/Mji
+  assert Nij*Nji==L*L
+  assert Nij<=k*n[i]*pi[j] and Nji<=k*n[j]*pi[i]
+  if Mij>t:assert Nij==k*n[i]*pi[j]
+  parameter_routes+=2
  a,b,c,dd,e,f=X[0][2],X[1][3],X[0][3],X[1][2],X[0][1],X[2][3]
+ assert a*b>c*dd
  assert a*X[1][1]==d[1]*e*dd and b*X[2][2]==d[2]*dd*f
- tests=pivot_tests(X)
- assert tests[1]==(d[1]==1) and tests[2]==(d[2]==1)
- cap=(k*n[0]*t*(A13*A13-1)<=1 and k*n[1]*t*(A24*A24-1)<=1)
- cap_pass+=cap
- cauchy=(X[0][1]**2<=X[0][0]*X[1][1] and X[2][3]**2<=X[2][2]*X[3][3])
- assert cauchy;cauchy_pass+=1
- if d[1]<1 and d[2]<1:
-  deficient+=1
-  if not tests[0] and not tests[3]:
-   assert d[1]>t*C[0][3]/(C[0][1]*C[1][3])
-   assert d[2]>t*C[0][3]/(C[2][3]*C[0][2])
-   assert d[1]*d[2]*alpha*alpha>1
-   unrestricted_fail+=1
-   assert not cap
-  if cap:
-   assert alpha*alpha<(1+F(2,k*n[0]))*(1+F(2,k*n[1]))
-   assert d[1]*d[2]*alpha*alpha<1
-   assert tests[0] or tests[3]
- params+=1
+ product_checks+=1;params+=1
 # Actual arbitrary nonuniform locked signed rows and partial-price examples.
 actual=0;partial=0;route_checks=0;caps=0
 for it in range(160):
@@ -158,7 +139,7 @@ for it in range(160):
  assert sum(map(sum,N))==t*sum(map(sum,N))+sum(pi[j]*gamma[j]for j in range(4))
  assert rank(N)==1
 print('square kernels',square_panels,'pivot equivalences',pivot_checks,'rank checks',rank_checks,'intrinsic sufficient',intrinsic,'no pivot',no_pivot,'bare square cp-gap rank3')
-print('integer scalar cap controls',scalar,'parameter panels',params,'separate formal floors',floor,'cap pass',cap_pass,'pair Cauchy pass',cauchy_pass,'both deficient',deficient,'uncapped endpoint failures',unrestricted_fail)
+print('corrected parameter panels',params,'literal geometry',literal_geometry,'floor',floor,'zero14',zero14,'route equalities/domination',parameter_routes,'strict product',product_checks)
 print('actual full nonuniform locks',actual,'partial supports',partial,'routes',route_checks,'caps',caps)
 # Six-label compatibility: enumerate rational starting triples and derive
 # all remaining magnitudes from the mandatory consecutive-triple equations.
