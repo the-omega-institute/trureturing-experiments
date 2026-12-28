@@ -1,0 +1,3 @@
+# Exact residual state accounting for transient pattern reports
+
+Run `node replay.js`. Independent literal Mealy state partition refinement and signature comparisons for one-pattern arbitrary ultimately periodic schedules, finite transients, pattern-border examples, and multiple patterns sharing output-set labels. This is separate from the prior ongoing purely periodic one-pattern native theorem (Requests #4301, trureturing #47788). Written proof in trureturing-source-theories #1425. Exact finite controls complement, but do not replace, the general residual-equivalence argument. No unrestricted DFA word-separation lower bound.
