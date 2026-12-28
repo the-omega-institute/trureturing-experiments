@@ -9,7 +9,7 @@ function bin(n,k){let x=1n;for(let j=1;j<=k;j++)x=x*BigInt(n-j+1)/BigInt(j);retu
 const w=[[0,0,0,0,0],[0,0,-1,0,1],[0,0,0,-1,1],[0,1,-1,0,0],[0,1,0,-1,0]];
 function diffs(B,p,h){return Array.from({length:(p-1)*h},(_,i)=>B[i]-B[i%h+(p-1)*h])}
 function grades(D,p){let l=D.length,C=Array.from({length:l},(_,i)=>D.slice(i).reduce((a,x,j)=>a+x*bin(i+j,i),0n));return [Math.min(...C.map((x,i)=>l*vp(x,p)+i)),C]}
-function gcd(a,b){a=Math.abs(a);while(b)[a,b]=[b,a%b];return a}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a}
 function mu(n){let sign=1;for(let p=2;p<=n;p++)if(n%p===0){n/=p;sign=-sign;if(n%p===0)return 0}return sign}
 function ram(m,a){let g=gcd(a,m),z=0;for(let d=1;d<=g;d++)if(g%d===0)z+=d*mu(m/d);return BigInt(z)}
 function det(a){let n=a.length,prev=1n,sgn=1n;for(let i=0;i<n-1;i++){let r=i;while(r<n&&!a[r][i])r++;if(r===n)return 0n;if(r!==i){[a[i],a[r]]=[a[r],a[i]];sgn=-sgn;}let x=a[i][i];for(let j=i+1;j<n;j++){for(let k=i+1;k<n;k++)a[j][k]=(a[j][k]*x-a[j][i]*a[i][k])/prev;a[j][i]=0n}prev=x}return sgn*a[n-1][n-1]}
