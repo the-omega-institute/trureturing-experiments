@@ -1,0 +1,3 @@
+# Exact depth-one Eisenstein tower controls
+
+Companion to [source Section 20, PR #1434](https://github.com/the-omega-institute/trureturing-source-theories/pull/1434). Run `python3 replay.py` using Python's standard library. Exact synthetic Eisenstein quotients and multiplication-matrix Smith valuations: 63 nonresonant and 76 resonant polys, 463 uniformizer grades and 463 entire Smith vectors, 60 prescribed tie excesses, 76 coefficient thresholds, 1,954 filtration layers. All passed. The written theorem applies conditionally to the actual D=1 golden tame tower; the controls are synthetic algebra, not actual WSS primes or class group measurements.
