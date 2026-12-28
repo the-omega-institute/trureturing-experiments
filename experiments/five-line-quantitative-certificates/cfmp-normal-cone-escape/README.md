@@ -1,0 +1,5 @@
+# CFMP actual normal-cone escape and non-link facet certificates
+
+Run `python3 author_replay.py` (standard library only). Actual 18-cell owner/link reconstruction, exact primal-support dual formula, positive facet rank using a prime exceeding the Hadamard bound, coordinate facet decomposition, simultaneous diverging/shrinking original Gram and angle limits, and finite flat boundary with same-target generalized ray.
+
+Expected: 5,000 exact support formula comparisons; 358 **certified subfamily** positive facets (154 primitive binary, 204 primitive max coefficient 2) with exact rank and positive relative-interior witnesses, not exhaustive facet enumeration; 2,000 actual rational Gram panels, 320 exact Laurent limit checks, 6 bounded-flat/same-target panels. The complete positive generalized boundary/directional classification and quantitative proximal realization are proven analytically in the companion theory using actual published co-volume. Independent primary-source, mathematical and exact replay review passed. Ordinary escape on every boundary, unrestricted CFMP and world-first abstract convex recession results are not claimed.
