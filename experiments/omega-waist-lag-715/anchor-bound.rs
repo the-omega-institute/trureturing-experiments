@@ -262,6 +262,44 @@ fn same_layer(layers: [u64; 2], lag: usize) -> u32 {
     (layers[0] & (layers[0] >> lag)).count_ones() + (layers[1] & (layers[1] >> lag)).count_ones()
 }
 
+fn can_place_near(inside: [u64; 2], outside: [u64; 2]) -> bool {
+    let span = (u64::BITS - (outside[0] | outside[1]).leading_zeros()) as usize;
+    let fits = |left: [u64; 2], right: [u64; 2], shift: usize, length: usize| {
+        let [a, b] = std::array::from_fn(|i| u128::from(left[i]) | (u128::from(right[i]) << shift));
+        (1..length).all(|lag| {
+            (a & (a >> lag)).count_ones() + (b & (b >> lag)).count_ones() <= binary_budget(lag)
+                && (lag < WIDTH
+                    || (a & (b >> lag)).count_ones() + (b & (a >> lag)).count_ones() <= 2)
+        })
+    };
+    (0..RADIUS).any(|gap| {
+        let length = BLOCK_LENGTH + gap + span;
+        [outside, [outside[1], outside[0]]].into_iter().any(|lift| {
+            fits(inside, lift, BLOCK_LENGTH + gap, length) || fits(lift, inside, span + gap, length)
+        })
+    })
+}
+
+fn actual_exterior_shapes(block_lifts: &[[u64; 2]], words: &[Word]) -> Vec<Word> {
+    let anchor_mask = (1 << WIDTH) - 1;
+    words
+        .iter()
+        .copied()
+        .filter(|&word| {
+            find_binary_lift(word, WIDTH, |outside| {
+                block_lifts.iter().copied().any(|inside| {
+                    let anchor_layers = inside.map(|layer| (layer >> RADIUS) & anchor_mask);
+                    (1..WIDTH).all(|lag| {
+                        same_layer(inside, lag) + same_layer(outside, lag) <= binary_budget(lag)
+                    }) && separated_cross(anchor_layers, outside, WIDTH)
+                        && (separated_cross(inside, outside, BLOCK_LENGTH)
+                            || can_place_near(inside, outside))
+                })
+            })
+        })
+        .collect()
+}
+
 fn can_lift_separated_pair(block_lifts: &[[u64; 2]], word: Word) -> bool {
     find_binary_lift(word, WIDTH, |outside| {
         block_lifts.iter().copied().any(|inside| {
@@ -443,6 +481,8 @@ fn main() {
     let mut distant_cap_saves = 0;
     let mut localized_saves = 0;
     let mut final_survivors = 0;
+    let mut mass15_bounds = [0; 3];
+    let mut mass15_shape_counts = [0; 3];
     let mut max_bound = 0;
     let mut example = None;
     for occupied in (1..1 << WIDTH).step_by(2) {
@@ -456,6 +496,7 @@ fn main() {
                     break;
                 }
                 anchors += 1;
+                let mut exterior_shapes = None;
                 let mut right = Vec::new();
                 extensions(
                     anchor,
@@ -481,7 +522,50 @@ fn main() {
                             if block.valid(BLOCK_LENGTH, mass) {
                                 blocks += 1;
                                 let mut bound = near_bound(block, mass, far_cap, false, false);
-                                if bound >= REQUIRED_NEAR && mass >= 15 {
+                                if mass == 15 {
+                                    let category = if bound < REQUIRED_NEAR {
+                                        0
+                                    } else {
+                                        refined += 1;
+                                        let mut lifts = Vec::new();
+                                        find_binary_lift(block, BLOCK_LENGTH, |lift| {
+                                            lifts.push(lift);
+                                            false
+                                        });
+                                        if lifts.is_empty() {
+                                            unliftable += 1;
+                                            continue;
+                                        }
+                                        let shapes = exterior_shapes.get_or_insert_with(|| {
+                                            far_shape_words[0]
+                                                .1
+                                                .iter()
+                                                .copied()
+                                                .filter(|&word| {
+                                                    word.occupied & 1 != 0
+                                                        && separated_from_block(anchor, word)
+                                                })
+                                                .collect::<Vec<_>>()
+                                        });
+                                        let compatible = actual_exterior_shapes(&lifts, shapes);
+                                        mass15_shape_counts[compatible.len().min(2)] += 1;
+                                        if compatible.is_empty() {
+                                            bound =
+                                                bound.min(near_bound(block, mass, 4, false, false));
+                                            1
+                                        } else {
+                                            if compatible.iter().all(|&x| {
+                                                compatible.iter().all(|&y| x.cross(y, 0) > 4)
+                                            }) {
+                                                bound -= (TOTAL_MASS - block.mass())
+                                                    .saturating_sub(3 * far_cap)
+                                                    as i32;
+                                            }
+                                            2
+                                        }
+                                    };
+                                    mass15_bounds[category] = mass15_bounds[category].max(bound);
+                                } else if bound >= REQUIRED_NEAR && mass == 16 {
                                     refined += 1;
                                     if !has_binary_lift(block, BLOCK_LENGTH) {
                                         unliftable += 1;
@@ -495,7 +579,7 @@ fn main() {
                                     }
                                 }
                                 survivors += usize::from(bound >= REQUIRED_NEAR);
-                                if bound >= REQUIRED_NEAR && mass >= 15 {
+                                if bound >= REQUIRED_NEAR && mass == 16 {
                                     let mut lifts = Vec::new();
                                     find_binary_lift(block, BLOCK_LENGTH, |lift| {
                                         lifts.push(lift);
@@ -557,6 +641,9 @@ fn main() {
         if anchors == limit {
             break;
         }
+    }
+    if mass == 15 {
+        println!("mass15_shape_counts={mass15_shape_counts:?} mass15_bounds={mass15_bounds:?}");
     }
     println!("mass={mass} far={far_cap} anchors={anchors} blocks={blocks} refined={refined} unliftable={unliftable} survivors={survivors} distant_cap_saves={distant_cap_saves} localized_saves={localized_saves} final_survivors={final_survivors} max={max_bound} example={example:?}");
 }
