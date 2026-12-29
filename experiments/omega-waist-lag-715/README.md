@@ -2,6 +2,8 @@
 
 Consider the prescribed mismatch fractions $2(14\min(j,1)+2\min(j,7))/729$ at lags $0\le j\le715$ for a cyclic binary word of length $1458$. Folding adds the two bits at sites $i$ and $i+729$. The required ordered near-pair count is 556. The bounds below exclude maximum folded fourteen-site masses eleven through sixteen. They also exclude maximum mass nine or ten when the exterior of the padded anchor contains a mass-eight window. With maximum mass eight, an anchor whose exterior has cap seven gives $K\le548$ by a direct rank count. The longer lag-716 proof covers all window masses. [Lag-716 proof and certificate](https://github.com/the-omega-institute/trureturing-books/pull/11880)
 
+The weighted rank bound below also excludes maximum mass at most seven. When the maximum is nine, it gives $K\le554$ for a padded block of mass at most twelve with exterior cap seven.
+
 ## Reproduce the exclusion
 
 Run from this directory with Rust 1.95 or later. Everything is evaluated with integer arithmetic. The binaries may be removed after the checks finish.
@@ -37,7 +39,20 @@ The separated pair searches reject every separated $(11,9)$, $(13,7)$, $(14,7)$ 
 | 15 | 6,301 | 3,780,660 | 916,029 | 162,822 | 0 | 555 |
 | 16 | 875 | 319,770 | 12,018 | 92 | 0 | 555 |
 
-The remaining cases here are maximum mass eight when two padded cuts leave no mass-eight window, and maximum masses nine and ten with exterior cap seven. The mass-eight case with three successive cuts is bounded below.
+The following commands replay intervals in the remaining branches.
+
+```sh
+"$scratch/anchor-bound" --mass-eight-pairs 9700 9601
+"$scratch/anchor-bound" --mass-eight-pairs 14240 14240
+"$scratch/anchor-bound" --mass-nine-cap-seven 5020 5000
+"$scratch/anchor-bound" --mass-nine-cap-seven 5520 5501
+"$scratch/anchor-bound" --mass-nine-cap-seven 8900 8800
+"$scratch/anchor-bound" --mass-ten-cap-seven 46020 46001
+```
+
+The arguments are `END START`, both inclusive and one-based. Omitting the range scans the complete census of 19,883, 37,104, or 57,516 first anchors, respectively. The verifier reports any case it cannot bound below 556 and fails if one remains. A successful interval certifies only its indicated range.
+
+The two-cut replay on anchors 9601–9700 checks 14,167 shape pairs and 65,388 joint lifts. The single-anchor replay at 14,240 checks 434 pairs and 5,038 lifts. Both have no survivors and a maximum bound of 555. The other interval results appear with the cap-seven search below. Full coverage of the two-cut and cap-seven branches is still under investigation.
 
 ## Folded constraints
 
@@ -179,6 +194,107 @@ $$
 For the cap-seven lifts the only possible residual mass-seven windows have masks $(13477,0)$ and $(10571,0)$, with lift representatives $(8352,5125)$ and $(10250,321)$. Their short cost vectors are identical. No ordered pair, including a repeated shape, passes the separated cross test. For starts at distance one through 26, try both relative layer exchanges. For an overlap require agreement, then test the merged window with the remaining short budgets and both long channels. When there is a gap, leaving it empty only relaxes the test. Every attempt is incompatible. Thus there is only one compact start when seven is attained. Its seven copies cover every center with rank mass seven, so $\sum_i r_i\le6N+7$ and $C=7$. Reserve the common short cost vector in all side tests. For the same lift, also run cap six with the reservation and cover removed to bound the case where seven is absent.
 
 The full integer bound by tested lift cap is 479, 499, 526 and 530, respectively. Each is below 556. This excludes three pairwise separated mass-eight windows when the global cap is eight.
+
+## Two mass-eight cuts with residual cap at most seven
+
+After the three-window exclusion, any pair of successive mass-eight cuts leaves residual cap at most seven, even when the local core test admits a third eight. For each folded pair, use the largest mass in seven, six or five admitted by some common lift of both cores and the residual window. If none fits, use cap four. Use that cap for all lifts of the pair, then refine the seven-window cover separately for each fixed lift.
+
+For each fixed lift, grow each one-sided block from its core in order of occupied sites. Add a bit in either layer or in both. Test the newest fourteen-site window, the short costs, and both long channels, along with the possible far and near placements of the other core. Deletion can only relax these constraints, so a side can stop growing once no placement remains. The first two cuts use strip caps eight and $h$, respectively. Apply the same slope-three numerator as in the attained-eight case. The two cut blocks have at most 21 copies each, leaving at least sixteen residual copies for the end slack.
+
+At cap seven let $U$ be the bound before adding a cover. Its rank baseline uses $\sum_i r_i\le6N+C$ for a cover of mass $C$. Since the residual mass is at most 42, $U<514$ suffices. Otherwise choose groups of compact mass-seven starts by the greedy rule below, separately on each residual arc. The first windows of distinct groups have only long cross distances. Test all compatible mass-seven lifts with both fixed cores and the simultaneous short and long budgets to bound the group count up to three. One group weighs at most 21. With at most two groups and $D=556-U>0$, each member of a two-span cover reaching $D$ must weigh at least $D-21$.
+
+Enumerate every feasible extreme-start span of the tested mass. Require a common lift with the two original cores. If a single span reaches $D$, reserve its internal short costs when scoring the two padded cuts. Those edges lie outside both cuts. For two possible groups, enumerate every compatible pair of first seven-window lifts. Their internal short edges are disjoint, since distinct first starts in the same arc differ by at least 27. Reserve the sum of their short costs in the two one-sided block maximizations and take the greatest resulting score $U_2$, bounded above by $U$. A two-group cover must then have mass at least $556-U_2$. The list selected with the original threshold includes every pair meeting this stronger one.
+
+If the two spans are on distinct arcs or have at least thirteen intervening sites, check both cross channels at every relative alignment. Also check the combined internal short costs and long counts through distance 39 against the remaining budgets. Otherwise the starts differ by at least 27 and their actual offset is at most the length of the first span plus twelve. Try both orders and relative layer swaps. Require agreement on the overlap and count the union once. Check its mass and overlaps with the two original cores' internal costs reserved.
+
+For the fixed core lifts $(14336,31)$ and $(585,585)$ at first anchor 9604 the unreserved score is 541. The two-group reservation lowers it to 537, so the two spans must cover at least 19 copies. No compatible union does so. The single-group test gives at most 552 for this pair.
+
+## Weighted ranks for exterior cap seven
+
+Let $B$ be the padded block, $N=58-|B|$, and $E=(K-58)/2$. This counts unordered near pairs of distinct copies, including pairs at one site. Write $E_B=(K_B-|B|)/2$ and $E_X$ for the exterior count. Assume the exterior has cap seven.
+
+Index the exterior copies cyclically in their order along the line, breaking ties consistently. A forward span crossing the cut exceeds 26. For rank gaps $a,b$ let $X,Y$ indicate near first and second legs, $J$ a near whole span and $L$ a whole span at distance 14 through 26. Then
+$$
+X+Y\le 1+J+LXY.
+$$
+Indeed, two near legs have total length at most 26. Sum over starts, using both orders of each split and counting an equal split twice, with weights
+$$
+\begin{aligned}
+(a,b,w)\in\{&(1,4,6),(2,3,9),(1,5,14),(2,4,4),(3,3,3),\\
+ &(1,6,14),(2,5,7),(2,6,14),(3,5,6),(4,4,1),\\
+ &(3,6,13),(4,5,8),(4,6,14),(5,5,7)\}.
+\end{aligned}
+$$
+The constant is $240N$. The near-leg coefficients at gaps one through six are $68,68,68,68,98,110$. The whole-span coefficients at gaps five through ten are $30,42,42,42,42,42$. A near pair cannot have gap seven or more, since it would enclose at least eight copies. Subtraction of the near whole spans leaves $68E_X$.
+
+For an exterior pair at distance 14 through 26 the last term charges at most 42 in total and at most 14 per common center copy. The first bound follows from the whole-span coefficients. For the second, a center determines the two rank gaps and their ordered weight is at most 14, including the doubled equal splits. Use prices $p_d=42$ for $14\le d\le24$, $p_{25}=28$ and $p_{26}=14$. At 26 a doubled midpoint uses both units of the lag-13 short budget, forcing single endpoints. Thus at most one pair needs an extra 14.
+
+At 25 a charge above 28 needs at least three center copies. The sites $x,x+12,x+13,x+25$ are occupied and at least one middle site is doubled. Each doubled site forces a unit at each of lags 12 and 13, with an edge between doubles forcing two. At most two sites are doubled. If there are two, both budgets are exhausted. A different configuration would have to share an edge of each length. The length-12 edges start at $x,x+13$ and the length-13 edges at $x,x+12$. A nonzero shift would have to be both $\pm13$ and $\pm12$, which is impossible. The endpoints give at most two pairs of copies because at least one double is a center. If all such configurations have just one double, it is a center and the endpoints are singletons. Its forced length-13 edge identifies the center and one endpoint. The other endpoint lies twelve sites on the other side of the center. Thus at most two configurations fit the budget. In either case the total extra charge at 25 is at most 28.
+
+Let $V_L,V_R$ be the two end scores with near reward 68 per block copy and long charges $p_d$ as in the strip calculation above. The bound is
+$$
+68E\le 68E_B+240N+\sum_{d=14}^{26} p_d(4-F_B(d))+42+V_L+V_R.
+$$
+Every mixed near pair meets an end strip. The mixed long charges outside the strips can be dropped. The code reduces the extra allowance at 25 if fewer than two pairs remain, and omits the extra 14 at 26 if that lag is exhausted or the block already forces a short match at 13. It uses this inequality for direct rejection only.
+
+If the entire circle has cap seven, use the same rank sum around all 58 copies without a cut. The forward spans count each near pair once, including ties. Now $B$ is empty and there are no end scores. Hence
+$$
+68E\le 240\cdot58+4(11\cdot42+28+14)+42=15978.
+$$
+This gives $E\le234$ and $K\le526$, excluding all maximum masses at most seven.
+
+### A mass-nine anchor with at most three added copies
+
+Assume the global fourteen-site maximum is nine. For the anchor alone, $E_B=36$, $N=49$, and there are no end scores. The right side is at most 16,266, against the required $68\cdot249=16932$. Define
+$$
+\begin{aligned}
+f(t)&=42t-28\min(t,2)-14\min(2,(t-2)_+),\\
+g(t)&=68t-240-
+\begin{cases}
+f(9-t),&t\le2,\\
+42(9-t)-28,&3\le t\le4,\\
+42(9-t),&t\ge5.
+\end{cases}
+\end{aligned}
+$$
+Here $f$ bounds the long charges for $t$ anchor copies from below, since at most two copies lie at each of distances 25 and 26 on that side. An added copy sees all nine anchor copies within 26 sites. If it reaches distance 26 it sees at most one anchor site within thirteen, and if it reaches 25 it sees at most two. Thus with $t$ near anchor copies the increase before padding and strip interactions is at most $g(t)$.
+
+For $n\le3$ added copies on one side, number them outward, allowing ties. Their near counts satisfy $t_{i+1}\le t_i$ and $0\le t_i\le9-i$, since the first $i$ copies and the near anchor copies of the $i$th fit in fourteen sites. A strip copy near any added copy sees a terminal segment of these copies. If that segment starts at $i$, the $t_i$ near anchor copies are all at distances 14 through 26 from the strip copy. Charging just those anchors, and allowing every mutual pair of added copies to be near, gives an increase at most
+$$
+\sum_{i=1}^n g(t_i)+68\binom n2+
+7\max\left(0,\max_{1\le i\le n}\{68(n-i+1)-f(t_i)\}\right).
+$$
+Over the indicated integer ranges the maxima for $n=1,2,3$ are 262, 482 and 660, attained at the initial segments of $(8,7,6)$. Omitting the maximizing tuple for one or two copies gives 152 and 372, respectively.
+
+Opposite margins have distances at least fifteen. With one copy on each side the increase is at most $152+262$ unless both counts are eight. In that case at least seven common near anchor copies occupy at least four sites, so the cross distance is at most 23 and costs 42. Thus up to two added copies give an increase at most 482, hence $K\le550$. For a two-plus-one split the increase is at most 634 unless the counts are $(8,7)$ and $(8)$. Then each of the two copies shares at least six near anchor copies with the opposite copy. These occupy at least three sites, so both cross distances are at most 24. Deducting 42 twice gives $482+262-84=660$. In all cases up to three added copies give
+$$
+68E\le16266+660=16926<16932,\qquad K\le554.
+$$
+
+## Cap-seven searches at maximum mass nine or ten
+
+The separated tests exclude a second exterior window of mass nine. After the attained-eight branch, start with cap seven and lower it whenever the corresponding compact family is empty. For an anchor $A$ and its margins $L,R$ use the slope-three numerator from the two-block calculation with $b=h+1$ and no cover saving. The upper bound on $P(LAR)$ by $P(LA)+P(AR)-P(A)$ and the independent strip scores allow sorting the right extensions. For each left extension keep every join with numerator at least $3\cdot556$. Only the remaining suffix is skipped, before testing full-block validity. The count of skipped joins therefore includes some invalid blocks.
+
+For each valid block try the ordinary and short-leg bounds and, at cap seven, the weighted rejection. For the surviving blocks enumerate the lifts and exterior shapes as above. At the first nonempty palette of mass $h$, every uniform slope bound still uses a cap at least $h$. Thus if the maximal windows are localized, the cover saving can be subtracted once. Further tests take minima with independent bounds. The exact strip test enumerates every extension of each end by thirteen sites fitting the exterior cap, the original maximum and the lift constraints. At mass nine, for a positive ordinary center price above four, test whether a subword of that mass fits in $27-d$ sites and passes the separated folded and forced short tests with the anchor. By deletion, failure permits lowering the price. Stop at four or at the first success. Use the revised price in both the pair allowance and the strip charge. A separately charged distance retains price zero.
+
+For $h=6,7$ the following test can improve the uniform exact-strip bound $U$. Choose the first compact start of mass $h$, group all starts up to 26 positions beyond it, and repeat at the next uncovered start. Three chosen starts would be pairwise separated. For each fixed block lift, retain the lifted windows compatible with the central anchor and the remaining short budgets of the whole block. Join two if their cross channels pass and their short costs fit together. Check the combined short costs for each triangle. A repeated lift fails at zero alignment. Thus absence of a triangle for every block lift permits at most two groups.
+
+Each group covers at most forty sites of mass at most $3h$. Enumerate its two extreme windows, agreeing on the overlap and filling every gap of length one through twelve, or use a single window for a single start. Test the span's cap, budgets and lift. With two groups the starts differ by at least 27, so the spans share at most thirteen sites. For spans $X,Y$ one may therefore require
+$$
+F_B(d)+F_X(d)+F_Y(d)\le4\qquad(14\le d\le39).
+$$
+Short pairs are checked separately since they can overlap. A cover of mass $C$ gives $K\le U-(N-C)_+$, since each slope multiplies the rank sum by that slope. For $U\ge556$ a survivor requires $D=\max(0,N-(U-556))$ covered copies. Test one span reaching $D$ or two spans each of mass at least $\max(0,D-3h)$. Failure gives $K\le555$. This uses the uniform bound before any cover deduction.
+
+The interval commands above give the following counts of blocks with a lift after the initial bounds. Every interval has zero survivors and maximum bound 555.
+
+| Mode | First anchors | Liftable blocks |
+| --- | ---: | ---: |
+| Mass nine, cap seven | 5000–5020 | 221 |
+| Mass nine, cap seven | 5501–5520 | 33 |
+| Mass nine, cap seven | 8800–8900 | 8,146 |
+| Mass ten, cap seven | 46001–46020 | 1,771 |
+
+As a check on the weighted rejection, take four blocks with no doubled sites. Their occupied masks in order are $4186112,1077927936,4186128,12558336$. The earlier bounds were $560,556,556,560$. The weighted bounds are $536,534,534,536$. The mask of a block counts from its leftmost padded position, so its central fourteen sites begin at bit 13.
 
 ## Maximum mass eleven
 
