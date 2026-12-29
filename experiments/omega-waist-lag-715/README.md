@@ -1,6 +1,6 @@
-# Folded window exclusions at lag 715
+# No length-1458 binary replay through lag 715
 
-A cyclic binary word of length $1458$ with mismatch fractions $2(14\min(j,1)+2\min(j,7))/729$ through lag 715 would have ordered near-pair count $K=556$ after folding its two halves. The fourteen-site window census gives maximum mass at most sixteen. The rank bounds and finite searches exclude all maximum masses besides nine. For mass nine, they exclude an exterior mass-eight window after padding the anchor. The remaining replay concerns the mass-nine branch with exterior cap seven. [Lag-716 proof and certificate](https://github.com/the-omega-institute/trureturing-books/pull/11880)
+A cyclic binary word of length $1458$ cannot realize the mismatch fractions $2(14\min(j,1)+2\min(j,7))/729$ at every lag $0\le j\le715$. The observations force an ordered near-pair count of 556 on the folded circle. The rank inequalities and integer searches below exclude each possible maximum mass in a fourteen-site window. The shortest remaining period is therefore at least $2187$, since the first lag requires a multiple of $729$ and the original observation window already excludes length $729$. [Earlier period exclusions through lags 363 and 716](https://github.com/the-omega-institute/trureturing-books/pull/11880)
 
 ## Reproduce the exclusion
 
@@ -8,7 +8,7 @@ Run from this directory with Rust 1.95 or later. Everything is evaluated with in
 
 ```sh
 scratch=$(mktemp -d)
-for unit in separated-pairs anchor-bound; do
+for unit in separated-pairs anchor-bound mass-nine-ranks; do
   rustc --edition=2024 -O -C overflow-checks=yes "${unit}.rs" \
     -o "$scratch/$unit" || exit
 done
@@ -19,6 +19,7 @@ done
 "$scratch/anchor-bound" --mass-eight-triples
 "$scratch/anchor-bound" --mass-eight-pairs
 "$scratch/anchor-bound" --mass-nine-eight-scores
+"$scratch/mass-nine-ranks"
 "$scratch/anchor-bound" --mass-ten-eight-scores
 "$scratch/anchor-bound" --mass-ten-cap-seven
 "$scratch/anchor-bound" --mass-eleven-triples
@@ -314,6 +315,48 @@ The interval commands above give the following counts of blocks with a lift afte
 As a check on the weighted rejection, take four blocks with no doubled sites. Their occupied masks in order are $4186112,1077927936,4186128,12558336$. The earlier bounds were $560,556,556,560$. The weighted bounds are $536,534,534,536$. The mask of a block counts from its leftmost padded position, so its central fourteen sites begin at bit 13.
 
 For maximum mass ten, the complete cap-seven replay covers all 57,516 first anchors. The initial join bound skips 53,279,589,990 joins. Among the remaining joins, 78,499,193 blocks pass the folded budgets and 13,866,113 have a binary lift after the initial bounds. The extreme-cover test evaluates 16 blocks and gives at most 553 on those cases. The overall upper bound is 555 with zero survivors. The complete run at [the preceding verifier revision](https://github.com/the-omega-institute/trureturing-experiments/blob/77bdbb158c12c3ca70845a69c3a1c98024dd4c42/experiments/omega-waist-lag-715/anchor-bound.rs) used the exact end search before the positive-site pruning. The latter preserves the exact score as shown above. Together with the attained-eight result this exhausts maximum mass ten.
+
+
+## Maximum mass nine with exterior cap seven
+
+The following count uses a shared long-pair budget to bound the contribution of the padded block and its exterior. It leaves one equality case in the relaxation. A second anchor in that configuration makes its padding too heavy, which excludes it.
+
+Use $E=(K-58)/2=249$. At distances 14 through 26 there are 52 unordered long pairs. Charge each pair either one unit, for the ordinary budget 52, or $P(j)=2+\mathbf1_{j\ge2}+\mathbf1_{j\ge3}$ for the weighted budget 199. Here $j$ counts its common near centers, with copies at a doubled site counted separately. At distance 26, at most one pair has two centers and none has three. At distance 25, at most two pairs have three centers, by the shared short-lag budget argument above. Thus the two indicator sums are at most 49 and 46, giving $2\cdot52+49+46=199$.
+
+### Exterior recurrence
+
+Number the exterior copies in line order and let $z_i$ be the number of near predecessors of copy $i$, with $z_j=0$ for $j\le0$. These predecessors form a suffix, so $0\le z_i\le\min(6,i-1,1+z_{i-1})$. For $k=z_i>0$ put $h=i-k$. For $0\le o\le\min(2,k-1)$, the $(z_{h+o}-o)_+$ near predecessors of copy $h+o$ strictly before $h$ are long from $i$ and within distance 26. They have $h,\ldots,h+o$ as common near centers. Thus the ordinary charge at $i$ is $z_h$, and the weighted charge is
+$$
+2z_h+\mathbf1_{k\ge2}(z_{h+1}-1)_+
+    +\mathbf1_{k\ge3}(z_{h+2}-2)_+.
+$$
+For $k=0$ the charge is zero. Different $i$ charge different right endpoints. For each current state of six most recent predecessor counts, append $k$ with the indicated bound and add $k$ to the near score. For each number of copies yet to append and each available budget, keep the greatest possible score over these choices, deducting the charge at the step. An empty prefix has six zeros. Starting there, the upper bound $k\le1+z_{i-1}$ also ensures $k\le i-1$. This recurrence permits unrealizable count sequences, so its optimum bounds every actual sequence.
+
+### Block and strip charges
+
+Write $t$ and $s$ for the two outward lists of near anchor counts in the padded margins, with lengths $a,b\le9$. Each satisfies $0\le t_i\le\min(t_{i-1},9-i)$ and $t_0=9$, and likewise for $s$. The block near count is
+$$
+36+\binom a2+\binom b2+\sum_i t_i+\sum_j s_j.
+$$
+Each omitted anchor copy for addition $i$ is long and has all $t_i$ near anchor copies as centers. For opposite additions with $t_i+s_j\ge10$, at least $t_i+s_j-9$ anchor copies are common near centers. The pair is long and within 26. Use these charges for the internal pairs, counting each just once.
+
+At one exterior strip, the $j$th contributing copy sees a suffix of $u_j$ of the $q$ additions in that margin. The positive $u_j$ decrease weakly. The contributing copies form a prefix of length $d\le7$ and have $u_j+j\le9$ since the corresponding copies all lie in fourteen sites. For the ordinary budget allow seven optional suffix choices independently, with choice $u>0$ adding $u$ near pairs and charging $q-u+t_{q-u+1}$ long pairs. The charge covers the earlier additions omitted by that suffix and the near anchor copies of its first visible addition. Its pairs have one endpoint in the strip, so they are disjoint from block and exterior charges.
+
+For the weighted budget enumerate the nested positive suffix sizes on both sides. A skipped addition for strip copy $j$ has $u_j$ common centers among its near suffix. It also has every earlier strip copy that sees the skipped addition as a common center, since all the contributing strip copies are mutually near. The anchor copy numbered $v$ from the near end of the anchor, for $1\le v\le t_{q-u_j+1}$, has at least $\#\{i\ge q-u_j+1:t_i\ge v\}$ common centers in the suffix. Charge $P$ at each of these lower center counts. These deductions use precisely the mixed pairs just described for the ordinary budget.
+
+On the side with at least as many additions, initialize the exterior recurrence with the clique of $d$ contributing copies, whose predecessor counts are $0,\ldots,d-1$. The next exterior copy has $0\le k\le\min(d,6)$ near predecessors, the last $k$ of that clique. At any addition seen by $v>0$ of these predecessors it is long and lies within 26, with at least $v$ common centers. Charge $P(v)$ for that pair and use the weighted exterior recurrence at this first step. These new mixed pairs have a different exterior endpoint from every earlier strip charge. Maximize over the two strip lists and this first step, then continue the exterior recurrence on the remaining ranks.
+
+### Finite bounds and the second anchor
+
+For each total padding count $n$ enumerate all marginal lists with lengths $a+b=n$ and $a\le b$. The ordinary budget gives these bounds, using $49-n$ exterior copies.
+
+| Padding $n$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Bound on $E$ | 231 | 237 | 239 | 246 | 248 | 250 | 249 | 252 | 249 | 243 | 236 | 216 |
+
+At padding 12 through 18 the block alone exceeds the long-pair budget. Only 28 pairs of lists reach 249 in the ordinary test. The weighted test on those same lists admits one configuration at 249. Its left margin is empty, the right near counts are $(8,7,6,5,4,3,2,1)$, the right strip sizes are $(8)$, and the first outside count is $k=1$. The left strip is empty. The integer program asserts both the census and these equality conditions.
+
+Let $p$ be the site of the first right addition, $s$ the first exterior copy on that side, and $s'$ the next. The eight right additions and $s$ lie in $[p,p+13]$, and also in $[s-13,s]$. Each is a new maximum window of mass nine. Choose the canonical orientation on their common occupied span. The first addition saw eight copies of the old anchor in $[p-13,p-1]$. If the new anchor is $[p,p+13]$, these are in its left margin. If it is $[s-13,s]$, they are also in its left margin. The cap nine puts them strictly before $s-13$, and $p-13\ge s-26$. In either orientation $s'$ lies beyond the central window by the cap nine. Since $k=1$, it satisfies $s'\le s+13\le p+26$, so it belongs to the right margin in either orientation. Thus the new padded window has at least nine additions. The attained-eight test for the chosen canonical orientation excludes a mass-eight window in its exterior. The ordinary budget has already excluded all padding counts nine through 18 under exterior cap seven. This contradiction excludes maximum mass nine.
 
 ## Maximum mass eleven
 
