@@ -114,6 +114,7 @@ fn joint_lift(a: Window, b: Window) -> Option<([u32; 2], [u32; 2])> {
 struct Search {
     target: [u32; 2],
     checked: u64,
+    census: Option<Vec<(Window, Window)>>,
     witness: Option<(Window, Window)>,
     require_lift: bool,
     layer_witness: Option<([u32; 2], [u32; 2])>,
@@ -143,7 +144,11 @@ impl Search {
                     return;
                 }
             }
-            self.witness = Some((*a, *b));
+            if let Some(pairs) = self.census.as_mut() {
+                pairs.push((*a, *b));
+            } else {
+                self.witness = Some((*a, *b));
+            }
             return;
         }
 
@@ -291,7 +296,51 @@ fn anchor_census() {
     }
 }
 
+fn verify_mass_eleven_pairs() {
+    let mut search = Search {
+        target: [11, 8],
+        require_lift: true,
+        census: Some(Vec::new()),
+        ..Search::default()
+    };
+    search.visit(0, 0, [0; 2], &mut Window::default(), &mut Window::default());
+    let pairs = search.census.take().unwrap();
+    let mut compact = Vec::new();
+    for (first, second) in &pairs {
+        let (occupied, doubled) = first.masks();
+        let span = u32::BITS - occupied.leading_zeros();
+        let reflected = (
+            occupied.reverse_bits() >> (32 - span),
+            doubled.reverse_bits() >> (32 - span),
+        );
+        if occupied & 1 != 0 && second.at(0) != 0 && (occupied, doubled) <= reflected {
+            compact.push(((occupied, doubled), second.masks()));
+        }
+    }
+    compact.sort_unstable();
+    assert_eq!(
+        compact,
+        [
+            ((2047, 0), (10243, 10243)),
+            ((2047, 0), (12293, 12293)),
+            ((3071, 0), (12293, 12293)),
+            ((3071, 0), (12297, 12297)),
+            ((3071, 0), (12301, 12289)),
+            ((6139, 0), (12293, 12293))
+        ]
+    );
+    println!(
+        "masses=[11, 8] complete={} lifted={} compact={compact:?}",
+        search.checked,
+        pairs.len()
+    );
+}
+
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--mass-eleven-pairs") {
+        verify_mass_eleven_pairs();
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("--anchor-census") {
         anchor_census();
         return;
