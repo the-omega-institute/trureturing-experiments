@@ -1,0 +1,3 @@
+# Exact opposite-low heterogeneous high13 full-turn geometry
+
+Run `python3 author_replay.py`. Exact rational uniform turn inequalities for designated low owners degree >=6 pairwise opposite in a tetrahedron, high owners degree >=13. Raw actual 20-cell variable zero/one/two-low and 32-cell opposite-low heterogeneous carriers reconstructed with links, orientation, all local phase checks, #1444 threshold failures and 32-cell exclusion of both #1528 good-spoke tests. Independent full math/replay PASS. Companion theorem proves new general sufficient ordinary class, not unrestricted CFMP or blanket exclusion of prior methods.
