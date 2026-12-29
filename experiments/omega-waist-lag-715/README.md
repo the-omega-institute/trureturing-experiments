@@ -1,6 +1,6 @@
 # Folded window exclusions at lag 715
 
-A cyclic binary word of length $1458$ with mismatch fractions $2(14\min(j,1)+2\min(j,7))/729$ through lag 715 would have ordered near-pair count $K=556$ after folding its two halves. The fourteen-site window census gives maximum mass at most sixteen. The rank bounds and finite searches exclude masses at most seven, mass eight, and masses eleven through sixteen. At masses nine and ten they exclude the case where a padded maximum window leaves an exterior window of mass eight. The remaining searches concern exterior cap seven at masses nine and ten. [Lag-716 proof and certificate](https://github.com/the-omega-institute/trureturing-books/pull/11880)
+A cyclic binary word of length $1458$ with mismatch fractions $2(14\min(j,1)+2\min(j,7))/729$ through lag 715 would have ordered near-pair count $K=556$ after folding its two halves. The fourteen-site window census gives maximum mass at most sixteen. The rank bounds and finite searches exclude all maximum masses besides nine. For mass nine, they exclude an exterior mass-eight window after padding the anchor. The remaining replay concerns the mass-nine branch with exterior cap seven. [Lag-716 proof and certificate](https://github.com/the-omega-institute/trureturing-books/pull/11880)
 
 ## Reproduce the exclusion
 
@@ -20,6 +20,7 @@ done
 "$scratch/anchor-bound" --mass-eight-pairs
 "$scratch/anchor-bound" --mass-nine-eight-scores
 "$scratch/anchor-bound" --mass-ten-eight-scores
+"$scratch/anchor-bound" --mass-ten-cap-seven
 "$scratch/anchor-bound" --mass-eleven-triples
 "$scratch/anchor-bound" --mass-eleven-cap-seven
 "$scratch/anchor-bound" 12
@@ -311,6 +312,8 @@ The interval commands above give the following counts of blocks with a lift afte
 | Mass ten, cap seven | 46001–46020 | 1,771 |
 
 As a check on the weighted rejection, take four blocks with no doubled sites. Their occupied masks in order are $4186112,1077927936,4186128,12558336$. The earlier bounds were $560,556,556,560$. The weighted bounds are $536,534,534,536$. The mask of a block counts from its leftmost padded position, so its central fourteen sites begin at bit 13.
+
+For maximum mass ten, the complete cap-seven replay covers all 57,516 first anchors. The initial join bound skips 53,279,589,990 joins. Among the remaining joins, 78,499,193 blocks pass the folded budgets and 13,866,113 have a binary lift after the initial bounds. The extreme-cover test evaluates 16 blocks and gives at most 553 on those cases. The overall upper bound is 555 with zero survivors. The complete run at [the preceding verifier revision](https://github.com/the-omega-institute/trureturing-experiments/blob/77bdbb158c12c3ca70845a69c3a1c98024dd4c42/experiments/omega-waist-lag-715/anchor-bound.rs) used the exact end search before the positive-site pruning. The latter preserves the exact score as shown above. Together with the attained-eight result this exhausts maximum mass ten.
 
 ## Maximum mass eleven
 
