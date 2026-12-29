@@ -1,0 +1,5 @@
+# Sharp ten H2 assignments in dimension six
+
+Run `node replay.js` from this directory. The exact finite certificate enumerates all 32,767 nonempty subsets of the 15 perfect matchings, the 64 ordered type-six matching pairs and both explicit Gaussian unit complex matrices. Both signs have 75 H2 minors and ten assignments, with at most five minors incident to each row or column pair. Independent enumeration corroborates these counts.
+
+[Written source theorem](https://github.com/the-omega-institute/trureturing-source-theories/blob/dev/docs/develop/theory/MUB_SHARP_TEN_ASSIGNMENTS.md), extending [actual source #1579](https://github.com/the-omega-institute/trureturing-source-theories/pull/1579). The mathematical geometric reduction belongs in the source theorem; this finite replay does not prove unrestricted MUB6, a simultaneous-mismatch triangle theorem, or existence of exactly six assignments. Karlsson arXiv:1003.4177 and Jaming et al. arXiv:0902.0882 credited. No Lean or worldwide priority claim.
