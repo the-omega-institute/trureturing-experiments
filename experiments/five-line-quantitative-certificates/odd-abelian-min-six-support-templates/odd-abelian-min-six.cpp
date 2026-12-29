@@ -66,7 +66,7 @@ int classify(const std::vector<Edge>&E,const W&w){
  auto gen=[&](int t,int i){R v(n);if(t==0&&i)v[i-1]=1;if(t==1&&i)v[r+i-2]=1;if(t==2)v[r+c+i-2]=1;return v;};
  auto eq=[&](int i,int j,int k){R v=gen(0,i),b=gen(1,j),d=gen(2,k);for(int l=0;l<n;l++)v[l]+=b[l]-d[l];return v;};
  Mat rows;for(auto e:E)rows.push_back(eq(e[0],e[1],e[2]));R moment(n);
- for(int t=0;t<3;t++)for(int i=0;i<(int)w[t].size();i++){R v=gen(t,i);for(int j=0;j<n;j++)moment[j]+=(t==2?-1:1)*w[t][i]*v[j];}
+ for(int t=0;t<3;t++)for(int i=0;i<(int)w[t].size();i++){R v=gen(t,i);for(int j=0;j<n;j++)moment[j]+=I(t==2?-1:1)*I(w[t][i])*v[j];}
  rows.push_back(moment);Lattice L(rows,n);
  for(int t=0;t<3;t++)for(int i=0;i<(int)w[t].size();i++)for(int j=0;j<i;j++){
   R v=gen(t,i),q=gen(t,j);for(int l=0;l<n;l++)v[l]-=q[l];if(L.oddzero(v))return 0;
