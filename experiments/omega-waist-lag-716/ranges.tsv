@@ -1,0 +1,133 @@
+9	1	1261	scan	mass9-1-1261-global-cap-eight.txt
+9	1262	1262	anchor	7	anchor-1262-far-at-most-seven-corrected.txt	anchor-1262-attained-eight.txt
+9	1263	1528	prefix	mass9-1263-3000-global-cap-eight-residual.txt
+9	1529	1529	anchor	7	anchor-1529-far-at-most-seven-corrected.txt	anchor-1529-attained-eight-corrected.txt
+9	1530	1563	scan	mass9-1530-1563-global-cap-eight.txt
+9	1564	1564	anchor	7	anchor-1564-far-at-most-seven-corrected.txt	anchor-1564-attained-eight-corrected.txt
+9	1565	1566	prefix	mass9-1565-1569-global-cap-eight-residual.txt
+9	1567	1567	anchor	7	anchor-1567-far-at-most-seven-corrected.txt	anchor-1567-attained-eight-corrected.txt
+9	1568	1568	prefix	mass9-1568-1569-global-cap-eight-residual.txt
+9	1569	1569	anchor	7	anchor-1569-far-at-most-seven-corrected.txt	anchor-1569-attained-eight-corrected.txt
+9	1570	1570	anchor	6	anchor-1570-far-at-most-six-corrected.txt	anchor-1570-attained-seven-corrected.txt	anchor-1570-attained-eight-corrected.txt
+9	1571	2263	scan	mass9-1571-2263-global-cap-eight.txt
+9	2264	2264	anchor	7	anchor-2264-far-at-most-seven-corrected.txt	anchor-2264-attained-eight-corrected.txt
+9	2265	2298	scan	mass9-2265-2298-global-cap-eight.txt
+9	2299	2299	anchor	7	anchor-2299-far-at-most-seven-corrected.txt	anchor-2299-attained-eight-corrected.txt
+9	2300	2303	scan	mass9-2300-2303-global-cap-eight.txt
+9	2304	2304	anchor	7	anchor-2304-far-at-most-seven-corrected.txt	anchor-2304-attained-eight-corrected.txt
+9	2305	2305	anchor	7	anchor-2305-far-at-most-seven-corrected.txt	anchor-2305-attained-eight-corrected.txt
+9	2306	2394	scan	mass9-2306-2394-global-cap-eight.txt
+9	2395	2395	anchor	7	anchor-2395-far-at-most-seven-corrected.txt	anchor-2395-attained-eight-corrected.txt
+9	2396	2399	scan	mass9-2396-2399-global-cap-eight.txt
+9	2400	2400	anchor	7	anchor-2400-far-at-most-seven-corrected.txt	anchor-2400-attained-eight-corrected.txt
+9	2401	2401	anchor	7	anchor-2401-far-at-most-seven-corrected.txt	anchor-2401-attained-eight-corrected.txt
+9	2402	2412	scan	mass9-2402-2412-global-cap-eight.txt
+9	2413	2413	anchor	7	anchor-2413-far-at-most-seven-corrected.txt	anchor-2413-attained-eight-corrected.txt
+9	2414	2414	anchor	7	anchor-2414-far-at-most-seven-corrected.txt	anchor-2414-attained-eight-corrected.txt
+9	2415	2415	scan	mass9-2415-2415-global-cap-eight.txt
+9	2416	2416	anchor	7	anchor-2416-far-at-most-seven-corrected.txt	anchor-2416-attained-eight-corrected.txt
+9	2417	2562	scan	mass9-2417-2562-global-cap-eight.txt
+9	2563	2563	anchor	7	anchor-2563-far-at-most-seven-corrected.txt	anchor-2563-attained-eight-corrected.txt
+9	2564	3000	scan	mass9-2564-3000-global-cap-eight.txt
+9	3001	3317	scan	mass9-3001-3317-global-cap-eight.txt
+9	3318	3318	anchor	7	anchor-3318-far-at-most-seven-corrected.txt	anchor-3318-attained-eight-corrected.txt
+9	3319	3624	scan	mass9-3319-3624-global-cap-eight.txt
+9	3625	3625	anchor	7	anchor-3625-far-at-most-seven-corrected.txt	anchor-3625-attained-eight-corrected.txt
+9	3626	3626	anchor	7	anchor-3626-far-at-most-seven-corrected.txt	anchor-3626-attained-eight-corrected.txt
+9	3627	3883	scan	mass9-3627-3883-global-cap-eight.txt
+9	3884	3884	anchor	7	anchor-3884-far-at-most-seven-corrected.txt	anchor-3884-attained-eight-corrected.txt
+9	3885	3917	prefix	mass9-3885-6000-global-cap-eight-residual.txt
+9	3918	3918	anchor	7	anchor-3918-far-at-most-seven-corrected.txt	anchor-3918-attained-eight-corrected.txt
+9	3919	3922	scan	mass9-3919-3922-global-cap-eight.txt
+9	3923	3923	anchor	7	anchor-3923-far-at-most-seven-corrected.txt	anchor-3923-attained-eight-corrected.txt
+9	3924	3924	anchor	7	anchor-3924-far-at-most-seven-corrected.txt	anchor-3924-attained-eight-corrected.txt
+9	3925	4359	prefix	mass9-3925-4360-global-cap-eight-residual.txt
+9	4360	4360	anchor	7	anchor-4360-far-at-most-seven-corrected.txt	anchor-4360-attained-eight-corrected.txt
+9	4361	4455	prefix	mass9-4361-4456-global-cap-eight-residual.txt
+9	4456	4456	anchor	7	anchor-4456-far-at-most-seven-corrected.txt	anchor-4456-attained-eight-corrected.txt
+9	4457	4468	prefix	mass9-4457-4469-global-cap-eight-residual.txt
+9	4469	4469	anchor	7	anchor-4469-far-at-most-seven-corrected.txt	anchor-4469-attained-eight-corrected.txt
+9	4470	4471	scan	mass9-4470-4471-global-cap-eight.txt
+9	4472	4625	prefix	mass9-4472-4626-global-cap-eight-residual.txt
+9	4626	4626	anchor	7	anchor-4626-far-at-most-seven-corrected.txt	anchor-4626-attained-eight-corrected.txt
+9	4627	4660	prefix	mass9-4627-4661-global-cap-eight-residual.txt
+9	4661	6000	route	mass9-route-4661-6000-ordered-corrected
+9	6001	8426	route	mass9-route-6001-8426-ordered-corrected
+9	8427	8427	anchor	7	anchor-8427-direct-cap-seven-corrected.txt	anchor-8427-attained-eight-corrected.txt
+9	8428	8719	scan	mass9-8428-8719-corrected.txt
+9	8720	8720	anchor	7	mass9-route-8720-8721-corrected/mass9-route-8720-8721-anchor-8720-cap7.txt	mass9-route-8720-8721-corrected/mass9-route-8720-8721-anchor-8720-far8.txt
+9	8721	8721	anchor	7	mass9-route-8720-8721-corrected/mass9-route-8720-8721-anchor-8721-cap7.txt	mass9-route-8720-8721-corrected/mass9-route-8720-8721-anchor-8721-far8.txt
+9	8722	9147	scan	mass9-8722-9147-corrected.txt
+9	9148	11000	route	mass9-route-9148-11000-ordered-corrected
+9	11001	13500	route	mass9-route-11001-13500-ordered-corrected
+9	13501	15000	route	mass9-route-13501-15000-ordered-corrected
+9	15001	20000	route	mass9-route-15001-20000-ordered-corrected
+9	20001	40682	route	mass9-route-20001-40682-ordered-corrected
+10	1	1000	scan	mass10-1-1000-conditioned.txt
+10	1001	2015	scan	mass10-1001-2015-conditioned.txt
+10	2016	2016	anchor	6	anchor-2016-far-at-most-six-corrected.txt	anchor-2016-attained-seven-corrected.txt	anchor-2016-attained-eight-corrected.txt
+10	2017	4304	scan	mass10-2017-4304-conditioned.txt
+10	4305	4305	anchor	6	anchor-4305-far-at-most-six-corrected.txt	anchor-4305-attained-seven-corrected.txt	anchor-4305-attained-8.txt
+10	4306	4307	scan	mass10-4306-4307-conditioned.txt
+10	4308	4308	anchor	6	anchor-4308-far-at-most-six-corrected.txt	anchor-4308-attained-seven-corrected.txt	anchor-4308-attained-eight-corrected.txt
+10	4309	6480	scan	mass10-4309-6480-conditioned.txt
+10	6481	9589	scan	mass10-6481-9589-conditioned.txt
+10	9590	9590	anchor	6	anchor-9590-far-at-most-six-corrected.txt	anchor-9590-attained-seven-corrected.txt	anchor-9590-attained-eight-corrected.txt
+10	9591	10342	scan	mass10-9591-10342-conditioned.txt
+10	10343	10343	anchor	6	anchor-10343-far-at-most-six-corrected.txt	anchor-10343-attained-seven-corrected.txt	anchor-10343-attained-eight-corrected.txt
+10	10344	11457	scan	mass10-10344-11457-global-cap-eight.txt
+10	11458	11458	anchor	6	anchor-11458-far-at-most-six-corrected.txt	anchor-11458-attained-seven-corrected.txt	anchor-11458-attained-eight-corrected.txt
+10	11459	12138	scan	mass10-11459-12138-global-cap-eight.txt
+10	12139	12139	anchor	6	anchor-12139-far-at-most-six.txt	anchor-12139-attained-seven.txt
+10	12140	15000	scan	mass10-12140-15000-global-cap-eight.txt
+10	15001	20000	scan	mass10-15001-20000-global-cap-eight.txt
+10	20001	23727	prefix	mass10-20001-25000-global-cap-eight-residual.txt
+10	23728	23728	anchor	6	anchor-23728-far-at-most-six-corrected.txt	anchor-23728-attained-seven-corrected.txt	anchor-23728-attained-eight-corrected.txt
+10	23729	23729	prefix	mass10-23729-25000-global-cap-eight-residual.txt
+10	23730	23730	anchor	6	anchor-23730-far-at-most-six-corrected.txt	anchor-23730-attained-seven-corrected.txt	anchor-23730-attained-eight-corrected.txt
+10	23731	25000	scan	mass10-23731-25000-global-cap-eight.txt
+10	25001	26000	scan	mass10-25001-26000-global-cap-eight.txt
+10	26001	27000	scan	mass10-26001-27000-global-cap-eight.txt
+10	27001	28000	scan	mass10-27001-28000-global-cap-eight.txt
+10	28001	29000	scan	mass10-28001-29000-global-cap-eight.txt
+10	29001	30000	scan	mass10-29001-30000-global-cap-eight.txt
+10	30001	31000	scan	mass10-30001-31000-global-cap-eight.txt
+10	31001	32000	scan	mass10-31001-32000-global-cap-eight.txt
+10	32001	33000	scan	mass10-32001-33000-global-cap-eight.txt
+10	33001	34000	scan	mass10-33001-34000-global-cap-eight.txt
+10	34001	35000	scan	mass10-34001-35000-global-cap-eight.txt
+10	35001	36000	scan	mass10-35001-36000-global-cap-eight.txt
+10	36001	37000	scan	mass10-36001-37000-global-cap-eight.txt
+10	37001	38000	scan	mass10-37001-38000-global-cap-eight.txt
+10	38001	39000	scan	mass10-38001-39000-global-cap-eight.txt
+10	39001	40000	scan	mass10-39001-40000-global-cap-eight.txt
+10	40001	41000	scan	mass10-40001-41000-global-cap-eight.txt
+10	41001	41831	prefix	mass10-41001-42000-global-cap-eight-residual.txt
+10	41832	41832	anchor	7	anchor-41832-far-at-most-seven-corrected.txt	anchor-41832-attained-eight-corrected.txt
+10	41833	43000	scan	mass10-41833-43000-global-cap-eight.txt
+10	43001	45000	route	mass10-route-43001-45000-ordered-corrected
+10	45001	48000	route	mass10-route-45001-48000-ordered-corrected
+10	48001	53955	route	mass10-route-48001-53955-ordered-corrected
+11	1	1000	scan	mass11-1-1000-conditioned.txt
+11	1001	5000	scan	mass11-1001-5000-conditioned.txt
+11	5001	10786	scan	mass11-5001-10786-conditioned.txt
+11	10787	10787	anchor	6	anchor-10787-far-at-most-six-corrected.txt	anchor-10787-attained-seven-corrected.txt
+11	10788	11744	scan	mass11-10788-11744-conditioned.txt
+11	11745	11750	scan	mass11-11745-11750-corrected.txt
+11	11751	15500	scan	mass11-11751-15500-conditioned.txt
+11	15501	22000	scan	mass11-15501-22000-conditioned.txt
+11	22001	23000	scan	mass11-22001-23000-anchored-cap-seven.txt
+11	23001	30000	scan	mass11-23001-30000-ordered-cap-seven.txt
+11	30001	30250	scan	mass11-30001-30250-global-cap-seven.txt
+11	30251	33000	scan	mass11-30251-33000-global-cap-seven.txt
+11	33001	35000	scan	mass11-33001-35000-global-cap-seven.txt
+11	35001	39000	scan	mass11-35001-39000-global-cap-seven.txt
+11	39001	43000	scan	mass11-39001-43000-global-cap-seven.txt
+11	43001	46594	scan	mass11-43001-46594-global-cap-seven.txt
+11	46595	46595	anchor	6	anchor-46595-far-at-most-six.txt	anchor-46595-attained-seven.txt
+11	46596	50000	scan	mass11-46596-50000-conditioned.txt
+11	50001	55000	scan	mass11-50001-55000-corrected.txt
+11	55001	57000	scan	mass11-55001-57000-corrected.txt
+11	57001	58100	scan	mass11-57001-58100-corrected.txt
+11	58101	58307	scan	mass11-58101-58307-corrected.txt
+11	58308	58327	scan	mass-11-58308-58327.txt
