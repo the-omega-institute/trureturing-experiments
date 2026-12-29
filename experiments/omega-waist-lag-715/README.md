@@ -1,8 +1,6 @@
 # Folded window exclusions at lag 715
 
-Consider the prescribed mismatch fractions $2(14\min(j,1)+2\min(j,7))/729$ at lags $0\le j\le715$ for a cyclic binary word of length $1458$. Folding adds the two bits at sites $i$ and $i+729$. The required ordered near-pair count is 556. The bounds below exclude maximum folded fourteen-site masses eleven through sixteen. They also exclude maximum mass nine or ten when the exterior of the padded anchor contains a mass-eight window. With maximum mass eight, an anchor whose exterior has cap seven gives $K\le548$ by a direct rank count. The longer lag-716 proof covers all window masses. [Lag-716 proof and certificate](https://github.com/the-omega-institute/trureturing-books/pull/11880)
-
-The weighted rank bound below also excludes maximum mass at most seven. When the maximum is nine, it gives $K\le554$ for a padded block of mass at most twelve with exterior cap seven.
+A cyclic binary word of length $1458$ with mismatch fractions $2(14\min(j,1)+2\min(j,7))/729$ through lag 715 would have ordered near-pair count $K=556$ after folding its two halves. The fourteen-site window census gives maximum mass at most sixteen. The rank bounds and finite searches exclude masses at most seven, mass eight, and masses eleven through sixteen. At masses nine and ten they exclude the case where a padded maximum window leaves an exterior window of mass eight. The remaining searches concern exterior cap seven at masses nine and ten. [Lag-716 proof and certificate](https://github.com/the-omega-institute/trureturing-books/pull/11880)
 
 ## Reproduce the exclusion
 
@@ -14,10 +12,12 @@ for unit in separated-pairs anchor-bound; do
   rustc --edition=2024 -O -C overflow-checks=yes "${unit}.rs" \
     -o "$scratch/$unit" || exit
 done
+"$scratch/separated-pairs" --anchor-census
 "$scratch/separated-pairs"
 "$scratch/separated-pairs" --lifted
 "$scratch/separated-pairs" --mass-eleven-pairs
 "$scratch/anchor-bound" --mass-eight-triples
+"$scratch/anchor-bound" --mass-eight-pairs
 "$scratch/anchor-bound" --mass-nine-eight-scores
 "$scratch/anchor-bound" --mass-ten-eight-scores
 "$scratch/anchor-bound" --mass-eleven-triples
@@ -39,7 +39,7 @@ The separated pair searches reject every separated $(11,9)$, $(13,7)$, $(14,7)$ 
 | 15 | 6,301 | 3,780,660 | 916,029 | 162,822 | 0 | 555 |
 | 16 | 875 | 319,770 | 12,018 | 92 | 0 | 555 |
 
-The following commands replay intervals in the remaining branches.
+The following commands replay selected intervals. The two mass-eight intervals include both orders of the exceptional pair described below.
 
 ```sh
 "$scratch/anchor-bound" --mass-eight-pairs 9700 9601
@@ -52,7 +52,7 @@ The following commands replay intervals in the remaining branches.
 
 The arguments are `END START`, both inclusive and one-based. Omitting the range scans the complete census of 19,883, 37,104, or 57,516 first anchors, respectively. The verifier reports any case it cannot bound below 556 and fails if one remains. A successful interval certifies only its indicated range.
 
-The two-cut replay on anchors 9601–9700 checks 14,167 shape pairs and 65,388 joint lifts. The single-anchor replay at 14,240 checks 434 pairs and 5,038 lifts. Both have no survivors and a maximum bound of 555. The other interval results appear with the cap-seven search below. Full coverage of the two-cut and cap-seven branches is still under investigation.
+The two-cut replay on anchors 9601–9700 checks 14,167 shape pairs and 65,388 joint lifts. The single-anchor replay at 14,240 checks 434 pairs and 5,038 lifts. Both have no survivors and a maximum bound of 555. The other interval results appear with the cap-seven search below.
 
 ## Folded constraints
 
@@ -69,6 +69,8 @@ Use consecutive indices when assigning a folded interval to the two binary layer
 For two fourteen-site windows with thirteen or more intervening sites in each direction, all 27 cross coefficients use long lags. Their sum is the product of the masses. In `separated-pairs.rs`, at depth $r$ the outside-in assignment has determined $2r$ coefficients, and the sum of the rest is at most $4(27-2r)$. At every depth check the completed coefficients, the corresponding internal short-lag forced overlaps, and the remaining mass capacity. At depth seven check the middle thirteen coefficients and the remaining short-lag overlaps. For $(12,7)$ and $(16,5)$ also check the joint binary assignments. The folded $(13,7)$ check visits 85,844 complete candidates and finds none compatible. The folded $(14,7)$ check visits 26 complete candidates and finds none compatible. The folded $(15,6)$ check visits 25,780 complete candidates and finds none compatible. The joint $(12,7)$ check visits 12,156,506 complete candidates and finds none compatible. The joint $(16,5)$ check visits 261,008 complete candidates and finds none compatible. Deleting copies can only decrease the tested counts. The corresponding separated caps are six for mass twelve through fourteen, five for mass fifteen, and four for mass sixteen.
 
 ## Counting the exterior
+
+The local census runs over every nonempty occupied mask on fourteen sites and every doubled submask. At each short lag it rejects a sum of forced overlaps above the binary budget. The empty mask has mass zero. For a nonempty word, reflection preserves these tests and the mass, so counting one representative per reflection orbit suffices. Of the $3^{14}$ ternary words, no word with mass above sixteen passes. At mass sixteen there are 1,612 reflection representatives. The compact census then uses only words with the first site occupied, reflecting on the occupied span. The only compact representative of mass eight through sixteen that passes the forced tests but lacks a binary lift has mass thirteen and masks $(13003,8842)$. Its singleton sites $0,6,12$ would have to be pairwise in different layers since the forced contributions exhaust the budgets at lags six and twelve. The enumerator retains this representative until the full lift test.
 
 Slide a maximum window to its first occupied site. It loses no copies and gains none by maximality. Reflect and slide if necessary to select the smaller pair of masks of the occupied span in the two orientations. Enumerate the thirteen sites at each end of this anchor and recheck the joined forty-site block. The exterior is a line for distances at most 26 because the other route crosses forty sites. Every exterior fourteen-site window is separated from the anchor. Write $M$ for the anchor mass and $h$ for the exterior cap, initially eight for $M=11$, six for $M=12,13,14$, five for $M=15$, and four for $M=16$.
 
@@ -209,6 +211,20 @@ If the two spans are on distinct arcs or have at least thirteen intervening site
 
 For the fixed core lifts $(14336,31)$ and $(585,585)$ at first anchor 9604 the unreserved score is 541. The two-group reservation lowers it to 537, so the two spans must cover at least 19 copies. No compatible union does so. The single-group test gives at most 552 for this pair.
 
+The complete replay uses the following disjoint ranges. The third-eight column counts pairs for which the core test alone accepts a third eight. Those pairs still use the three-window exclusion before the residual cap test.
+
+| First anchors | Shape pairs | Joint lifts | Third eight | Maximum bound |
+| ---: | ---: | ---: | ---: | ---: |
+| 1–6,000 | 95,017 | 570,970 | 241 | 555 |
+| 6,001–9,700 | 138,906 | 815,044 | 403 | 555 |
+| 9,701–14,239 | 56,303 | 327,890 | 202 | 555 |
+| 14,240–19,883 | 58,707 | 483,141 | 195 | 555 |
+| 1–19,883 | 348,933 | 2,197,045 | 1,041 | 555 |
+
+There are 13,628 pairs at residual cap five, 281,937 at six and 53,368 at seven. The corresponding upper bounds on $K$ are 482, 532 and 555. The cap-seven score reaches the cover test on 688,584 lifts. Of these, 687,270 close with the initial group count and 1,314 use the span refinement. The two-span placement test runs on 90 lifts. Every interval has zero survivors.
+
+To exhaust maximum mass eight, take any compact maximum window and its padded block. If the exterior has cap seven, the isolated-window bound gives $K\le548$. Otherwise a second mass-eight window occurs in the exterior. After the second cut, a third eight would give three pairwise separated occupied spans, excluded above. The two-cut census therefore applies and gives $K\le555$. Both bounds contradict the required 556.
+
 ## Weighted ranks for exterior cap seven
 
 Let $B$ be the padded block, $N=58-|B|$, and $E=(K-58)/2$. This counts unordered near pairs of distinct copies, including pairs at one site. Write $E_B=(K_B-|B|)/2$ and $E_X$ for the exterior count. Assume the exterior has cap seven.
@@ -275,7 +291,7 @@ $$
 
 The separated tests exclude a second exterior window of mass nine. After the attained-eight branch, start with cap seven and lower it whenever the corresponding compact family is empty. For an anchor $A$ and its margins $L,R$ use the slope-three numerator from the two-block calculation with $b=h+1$ and no cover saving. The upper bound on $P(LAR)$ by $P(LA)+P(AR)-P(A)$ and the independent strip scores allow sorting the right extensions. For each left extension keep every join with numerator at least $3\cdot556$. Only the remaining suffix is skipped, before testing full-block validity. The count of skipped joins therefore includes some invalid blocks.
 
-For each valid block try the ordinary and short-leg bounds and, at cap seven, the weighted rejection. For the surviving blocks enumerate the lifts and exterior shapes as above. At the first nonempty palette of mass $h$, every uniform slope bound still uses a cap at least $h$. Thus if the maximal windows are localized, the cover saving can be subtracted once. Further tests take minima with independent bounds. The exact strip test enumerates every extension of each end by thirteen sites fitting the exterior cap, the original maximum and the lift constraints. At mass nine, for a positive ordinary center price above four, test whether a subword of that mass fits in $27-d$ sites and passes the separated folded and forced short tests with the anchor. By deletion, failure permits lowering the price. Stop at four or at the first success. Use the revised price in both the pair allowance and the strip charge. A separately charged distance retains price zero.
+For each valid block try the ordinary and short-leg bounds and, at cap seven, the weighted rejection. For the surviving blocks enumerate the lifts and exterior shapes as above. At the first nonempty palette of mass $h$, every uniform slope bound still uses a cap at least $h$. Thus if the maximal windows are localized, the cover saving can be subtracted once. Further tests take minima with independent bounds. The exact strip test maximizes the score of each end over thirteen sites with the exterior cap, the original maximum and the lift constraints. For each slope the score is a sum over copies. A site with nonpositive score at slope four has nonpositive score at every smaller slope. Deleting its copies preserves every upper bound and restricts a lift to the remaining sites. Thus an optimum for each slope occurs among extensions using only the positive sites. Enumerate their occupied positions in increasing order, treating skipped sites as zeros. Test the binary lift only when the score improves some current maximum, and continue the search even when the present prefix fails to improve it. At mass nine, for a positive ordinary center price above four, test whether a subword of that mass fits in $27-d$ sites and passes the separated folded and forced short tests with the anchor. By deletion, failure permits lowering the price. Stop at four or at the first success. Use the revised price in both the pair allowance and the strip charge. A separately charged distance retains price zero.
 
 For $h=6,7$ the following test can improve the uniform exact-strip bound $U$. Choose the first compact start of mass $h$, group all starts up to 26 positions beyond it, and repeat at the next uncovered start. Three chosen starts would be pairwise separated. For each fixed block lift, retain the lifted windows compatible with the central anchor and the remaining short budgets of the whole block. Join two if their cross channels pass and their short costs fit together. Check the combined short costs for each triangle. A repeated lift fails at zero alignment. Thus absence of a triangle for every block lift permits at most two groups.
 

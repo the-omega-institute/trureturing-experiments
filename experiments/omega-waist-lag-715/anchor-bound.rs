@@ -475,39 +475,10 @@ fn near_bound_with_center_limit(
     };
     let left = boundary_sites(block.reverse(BLOCK_LENGTH));
     let right = boundary_sites(block);
-    let exact_end = |word: Word, sites: &[(usize, i32, i32); RADIUS]| -> [i32; 4] {
-        let mut best = [0; 4];
-        extensions(
-            word,
-            BLOCK_LENGTH,
-            BLOCK_LENGTH + RADIUS,
-            maximum_mass,
-            far_cap,
-            &mut |extended| {
-                let end = Word {
-                    occupied: extended.occupied >> BLOCK_LENGTH,
-                    doubled: extended.doubled >> BLOCK_LENGTH,
-                };
-                if end.mass() != 0 && !has_binary_lift(extended, BLOCK_LENGTH + RADIUS) {
-                    return;
-                }
-                let (near, penalty) = sites
-                    .iter()
-                    .enumerate()
-                    .fold((0, 0), |(u, d), (i, &(_, n, p))| {
-                        (u + n * end.digit(i), d + p * end.digit(i))
-                    });
-                for (i, bound) in best.iter_mut().enumerate() {
-                    *bound = (*bound).max(2 * (i as i32 + 1) * near - penalty);
-                }
-            },
-        );
-        best
-    };
     let exact_scores = exact.then(|| {
         (
-            exact_end(block.reverse(BLOCK_LENGTH), &left),
-            exact_end(block, &right),
+            exact_end(block.reverse(BLOCK_LENGTH), &left, maximum_mass, far_cap),
+            exact_end(block, &right, maximum_mass, far_cap),
         )
     });
     // Every exterior center is charged by rank. Each end of the line
@@ -542,6 +513,62 @@ fn near_bound_with_center_limit(
         })
         .min()
         .unwrap()
+}
+
+fn exact_end(
+    block: Word,
+    sites: &[(usize, i32, i32); RADIUS],
+    maximum_mass: u32,
+    far_cap: u32,
+) -> [i32; 4] {
+    // Deleting a nonpositive site preserves the budgets, the window
+    // caps and the lift. It can only increase the corresponding score.
+    let mut best = [0; 4];
+    let costs = sites.map(|(capacity, near, penalty)| {
+        let scores = std::array::from_fn(|i| 2 * (i as i32 + 1) * near - penalty);
+        let capacity = if scores[3] > 0 { capacity.min(2) } else { 0 };
+        (capacity as u32, scores)
+    });
+    visit_end(block, 0, far_cap, [0; 4], &costs, maximum_mass, &mut best);
+    best
+}
+
+fn visit_end(
+    word: Word,
+    start: usize,
+    remaining: u32,
+    scores: [i32; 4],
+    costs: &[(u32, [i32; 4]); RADIUS],
+    maximum_mass: u32,
+    best: &mut [i32; 4],
+) {
+    if (0..4).any(|i| scores[i] > best[i]) && has_binary_lift(word, BLOCK_LENGTH + start) {
+        for i in 0..4 {
+            best[i] = best[i].max(scores[i]);
+        }
+    }
+    if remaining == 0 {
+        return;
+    }
+    // Enumerate just the occupied sites in increasing order. Zeros in a
+    // skipped gap are already encoded in the word.
+    for (offset, &(capacity, delta)) in costs.iter().enumerate().skip(start) {
+        let position = BLOCK_LENGTH + offset;
+        for digit in 1..=remaining.min(capacity) {
+            let extended = word.append(position, u64::from(digit));
+            if extended.valid(position + 1, maximum_mass) {
+                visit_end(
+                    extended,
+                    offset + 1,
+                    remaining - digit,
+                    std::array::from_fn(|i| scores[i] + digit as i32 * delta[i]),
+                    costs,
+                    maximum_mass,
+                    best,
+                );
+            }
+        }
+    }
 }
 
 // For an attained exterior eight, the remaining line has cap five
