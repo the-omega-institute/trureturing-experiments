@@ -300,6 +300,46 @@ fn actual_exterior_shapes(block_lifts: &[[u64; 2]], words: &[Word]) -> Vec<Word>
         .collect()
 }
 
+fn bound_with_mass_six_shape(block: Word) -> i32 {
+    let shape = 14343u64;
+    for shift in 1..=10 {
+        let shared = (1 << (WIDTH - shift)) - 1;
+        assert_ne!(shape >> shift, shape & shared);
+    }
+    // Five common center copies would force two mass-six windows whose
+    // starts differ by d - 13. For d=14..23 the overlap is inconsistent.
+    // At d=24 the three common sites are singletons in either window.
+    // At d=25,26 the site count alone bounds the mass by four and two.
+    let center = |d: usize| 4.min(2 * (2 * RADIUS + 1 - d) as i32);
+    let allowance: i32 = (WIDTH..=2 * RADIUS)
+        .map(|d| center(d) * (4 - block.product(d) as i32))
+        .sum();
+    let mut mixed = 0;
+    for side in [block, block.reverse(BLOCK_LENGTH)] {
+        for offset in 0..RADIUS {
+            let mut score = 0;
+            for pos in 0..BLOCK_LENGTH {
+                let d = BLOCK_LENGTH + offset - pos;
+                let weight = if d < WIDTH {
+                    6
+                } else if d <= 2 * RADIUS {
+                    -center(d)
+                } else {
+                    0
+                };
+                score += weight * side.digit(pos);
+            }
+            mixed += 2 * score.max(0);
+        }
+    }
+
+    let exterior = (TOTAL_MASS - block.mass()) as i32;
+    let fixed =
+        (block.product(0) + 2 * (1..WIDTH).map(|lag| block.product(lag)).sum::<u32>()) as i32;
+    let rank_sum = 5 * exterior + exterior.min(18);
+    (3 * (fixed + rank_sum) + 3 * exterior + allowance + mixed - 8).div_euclid(3)
+}
+
 fn can_lift_separated_pair(block_lifts: &[[u64; 2]], word: Word) -> bool {
     find_binary_lift(word, WIDTH, |outside| {
         block_lifts.iter().copied().any(|inside| {
@@ -470,7 +510,7 @@ fn main() {
     let mut survivors = 0;
     let mut refined = 0;
     let mut unliftable = 0;
-    let far_shape_words = if mass >= 15 {
+    let far_shape_words = if mass >= 14 {
         (4..=far_cap)
             .rev()
             .map(|cap| (cap, far_words(cap)))
@@ -481,8 +521,10 @@ fn main() {
     let mut distant_cap_saves = 0;
     let mut localized_saves = 0;
     let mut final_survivors = 0;
-    let mut mass15_bounds = [0; 3];
-    let mut mass15_shape_counts = [0; 3];
+    let mut shape_bounds = [0; 3];
+    let mut shape_counts = [0; 3];
+    let mut mass14_refinement_counts = [0; 3];
+    let mut mass14_refinement_bounds = [0; 3];
     let mut max_bound = 0;
     let mut example = None;
     for occupied in (1..1 << WIDTH).step_by(2) {
@@ -497,6 +539,7 @@ fn main() {
                 }
                 anchors += 1;
                 let mut exterior_shapes = None;
+                let mut mass_five_shapes = None;
                 let mut right = Vec::new();
                 extensions(
                     anchor,
@@ -522,7 +565,7 @@ fn main() {
                             if block.valid(BLOCK_LENGTH, mass) {
                                 blocks += 1;
                                 let mut bound = near_bound(block, mass, far_cap, false, false);
-                                if mass == 15 {
+                                if (14..=15).contains(&mass) {
                                     let category = if bound < REQUIRED_NEAR {
                                         0
                                     } else {
@@ -548,10 +591,50 @@ fn main() {
                                                 .collect::<Vec<_>>()
                                         });
                                         let compatible = actual_exterior_shapes(&lifts, shapes);
-                                        mass15_shape_counts[compatible.len().min(2)] += 1;
+                                        shape_counts[compatible.len().min(2)] += 1;
                                         if compatible.is_empty() {
-                                            bound =
-                                                bound.min(near_bound(block, mass, 4, false, false));
+                                            bound = bound.min(near_bound(
+                                                block,
+                                                mass,
+                                                far_cap - 1,
+                                                false,
+                                                false,
+                                            ));
+                                            if mass == 14 && bound >= REQUIRED_NEAR {
+                                                let shapes =
+                                                    mass_five_shapes.get_or_insert_with(|| {
+                                                        far_shape_words[1]
+                                                            .1
+                                                            .iter()
+                                                            .copied()
+                                                            .filter(|&word| {
+                                                                word.occupied & 1 != 0
+                                                                    && separated_from_block(
+                                                                        anchor, word,
+                                                                    )
+                                                            })
+                                                            .collect::<Vec<_>>()
+                                                    });
+                                                let fives = actual_exterior_shapes(&lifts, shapes);
+                                                let case = if fives.is_empty() {
+                                                    bound = bound.min(near_bound(
+                                                        block, mass, 4, false, false,
+                                                    ));
+                                                    0
+                                                } else {
+                                                    if fives.iter().all(|&x| {
+                                                        fives.iter().all(|&y| x.cross(y, 0) > 4)
+                                                    }) {
+                                                        bound -= (TOTAL_MASS - block.mass())
+                                                            .saturating_sub(15)
+                                                            as i32;
+                                                    }
+                                                    1
+                                                };
+                                                mass14_refinement_counts[case] += 1;
+                                                mass14_refinement_bounds[case] =
+                                                    mass14_refinement_bounds[case].max(bound);
+                                            }
                                             1
                                         } else {
                                             if compatible.iter().all(|&x| {
@@ -561,10 +644,24 @@ fn main() {
                                                     .saturating_sub(3 * far_cap)
                                                     as i32;
                                             }
+                                            if mass == 14 && bound >= REQUIRED_NEAR {
+                                                if compatible.as_slice()
+                                                    == [Word {
+                                                        occupied: 14343,
+                                                        doubled: 0,
+                                                    }]
+                                                {
+                                                    bound =
+                                                        bound.min(bound_with_mass_six_shape(block));
+                                                }
+                                                mass14_refinement_counts[2] += 1;
+                                                mass14_refinement_bounds[2] =
+                                                    mass14_refinement_bounds[2].max(bound);
+                                            }
                                             2
                                         }
                                     };
-                                    mass15_bounds[category] = mass15_bounds[category].max(bound);
+                                    shape_bounds[category] = shape_bounds[category].max(bound);
                                 } else if bound >= REQUIRED_NEAR && mass == 16 {
                                     refined += 1;
                                     if !has_binary_lift(block, BLOCK_LENGTH) {
@@ -642,8 +739,11 @@ fn main() {
             break;
         }
     }
-    if mass == 15 {
-        println!("mass15_shape_counts={mass15_shape_counts:?} mass15_bounds={mass15_bounds:?}");
+    if (14..=15).contains(&mass) {
+        println!("shape_counts={shape_counts:?} shape_bounds={shape_bounds:?}");
+    }
+    if mass == 14 {
+        println!("mass14_refinement_counts={mass14_refinement_counts:?} mass14_refinement_bounds={mass14_refinement_bounds:?}");
     }
     println!("mass={mass} far={far_cap} anchors={anchors} blocks={blocks} refined={refined} unliftable={unliftable} survivors={survivors} distant_cap_saves={distant_cap_saves} localized_saves={localized_saves} final_survivors={final_survivors} max={max_bound} example={example:?}");
 }
