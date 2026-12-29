@@ -1,0 +1,3 @@
+# Exact conic capped policy and heterogeneous star threshold 17
+
+Run `python3 author_replay.py`. Verifies the exact capped reciprocal conductance states, zero and capped special cases, actual old-face diagonal Schur complement principal minors, and the full marked-star star degree >=17 (triangle >=6) uniform strict-turn bounds under weighted coupled tails. Raw 18/36-cell heterogeneous examples below previous threshold23 are genuine, with correct links and actual sector checks. Independent complete proof and exact replay PASS. Companion theorem proves exact conic certificate feasibility and the stronger sufficient geometry class; no unrestricted CFMP claim.
