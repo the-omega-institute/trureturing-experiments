@@ -520,42 +520,15 @@ fn near_bound_with_center_limit(
 // For an attained exterior eight, the remaining line has cap five
 // after removing the two padded blocks. A block contributes this
 // amount to the slope-three numerator above the uniform baseline.
-fn slope_three_score(block: Word, strip_cap: usize) -> i32 {
-    let price = |d: usize| 4.min(2 * (27 - d) as i32);
-    let fixed =
-        block.product(0) as i32 + 2 * (1..WIDTH).map(|d| block.product(d) as i32).sum::<i32>();
-    let mut score = 3 * (fixed - 6 * block.mass() as i32);
-    score -= (WIDTH..=2 * RADIUS)
-        .map(|d| price(d) * block.product(d) as i32)
-        .sum::<i32>();
-    for direction in [block, block.reverse(BLOCK_LENGTH)] {
-        let mut scores = Vec::new();
-        for offset in 0..RADIUS {
-            let mut value = 0;
-            let mut capacity = 2;
-            for pos in 0..BLOCK_LENGTH {
-                let copies = direction.digit(pos);
-                if copies == 0 {
-                    continue;
-                }
-                let d = BLOCK_LENGTH + offset - pos;
-                if d < WIDTH {
-                    value += 6 * copies;
-                    capacity = capacity
-                        .min(binary_budget(d) as i32 - direction.forced(d) as i32 + 2 - copies);
-                } else {
-                    if d <= 2 * RADIUS {
-                        value -= copies * price(d);
-                    }
-                    capacity = capacity.min((4 - direction.product(d) as i32) / copies);
-                }
-            }
-            scores.extend(std::iter::repeat_n(value.max(0), capacity as usize));
-        }
-        scores.sort_unstable_by(|x, y| y.cmp(x));
-        score += scores.iter().take(strip_cap).sum::<i32>();
-    }
-    score
+fn score_block(block: Word, strip_cap: usize, baseline: i32, centers: i32) -> i32 {
+    spine_score(block, baseline, centers)
+        + end_score(block, BLOCK_LENGTH, strip_cap, centers)
+        + end_score(
+            block.reverse(BLOCK_LENGTH),
+            BLOCK_LENGTH,
+            strip_cap,
+            centers,
+        )
 }
 
 fn padded_blocks(anchor: Word, maximum: u32, mut accept: impl FnMut(Word)) {
@@ -660,7 +633,7 @@ fn verify_mass_eleven_triples() {
                 return;
             }
             second_count += 1;
-            score = score.max(slope_three_score(g, 5));
+            score = score.max(score_block(g, 5, 6, 4));
         });
         second_max = second_max.max(score);
         println!("secondary_blocks={second_count} maximum_score={score}");
@@ -707,7 +680,7 @@ fn verify_mass_eleven_triples() {
                 return;
             }
             first_count += 1;
-            first_max = first_max.max(slope_three_score(b, 8));
+            first_max = first_max.max(score_block(b, 8, 6, 4));
         });
     }
     let bound = (18 * TOTAL_MASS as i32 + 200 - 8 + first_max + second_max) / 3;
@@ -895,7 +868,412 @@ fn verify_mass_eleven_cap_seven(limit: usize) {
     );
 }
 
+fn gap_mass(
+    b: Word,
+    joint: Word,
+    length: usize,
+    position: usize,
+    end: usize,
+    h: u32,
+    minimum: u32,
+    words: &mut Vec<Word>,
+) {
+    if joint.mass() + (2 * (end - position) as u32).min(3 * h - joint.mass()) < minimum {
+        return;
+    }
+    if position == end {
+        if has_binary_lift(joint, length) {
+            words.push(joint);
+        }
+        return;
+    }
+    for digit in (0..=2).rev() {
+        let candidate = joint.append(position, digit);
+        if digit == 0
+            || (candidate.valid(length, h)
+                && (1..WIDTH).all(|d| candidate.forced(d) + b.forced(d) <= binary_budget(d))
+                && (WIDTH..length).all(|d| candidate.product(d) + b.product(d) <= 4))
+        {
+            gap_mass(b, candidate, length, position + 1, end, h, minimum, words);
+        }
+    }
+}
+fn spans(b: Word, p: &[Word], h: u32, minimum: u32) -> Vec<Word> {
+    let mut words = Vec::new();
+    if h >= minimum {
+        words.extend_from_slice(p);
+    }
+    for &x in p {
+        for &y in p {
+            for shift in 1..=26 {
+                if shift < 14 {
+                    let mask = (1 << (14 - shift)) - 1;
+                    if x.occupied >> shift != y.occupied & mask
+                        || x.doubled >> shift != y.doubled & mask
+                    {
+                        continue;
+                    }
+                }
+                let joint = Word {
+                    occupied: x.occupied | (y.occupied << shift),
+                    doubled: x.doubled | (y.doubled << shift),
+                };
+                let length = 14 + shift;
+                if !joint.valid(length, h)
+                    || (1..14).any(|d| joint.forced(d) + b.forced(d) > binary_budget(d))
+                    || (14..length).any(|d| joint.product(d) + b.product(d) > 4)
+                {
+                    continue;
+                }
+                if !has_binary_lift(joint, length) {
+                    continue;
+                }
+                if shift > 14 {
+                    gap_mass(b, joint, length, WIDTH, shift, h, minimum, &mut words);
+                } else if joint.mass() >= minimum {
+                    words.push(joint);
+                }
+            }
+        }
+    }
+    words.sort_unstable();
+    words.dedup();
+    words
+}
+fn spine_score(block: Word, base: i32, centers: i32) -> i32 {
+    let fixed =
+        block.product(0) as i32 + 2 * (1..WIDTH).map(|d| block.product(d) as i32).sum::<i32>();
+    let price = |d: usize| centers.min(2 * (27 - d) as i32);
+    3 * (fixed - base * block.mass() as i32)
+        - (WIDTH..=2 * RADIUS)
+            .map(|d| price(d) * block.product(d) as i32)
+            .sum::<i32>()
+}
+fn end_score(block: Word, length: usize, strip_cap: usize, centers: i32) -> i32 {
+    let mut scores = [0; 2 * RADIUS];
+    let mut n = 0;
+    for offset in 0..RADIUS {
+        let mut capacity = 2;
+        let mut value = 0;
+        let mut sites = block.occupied;
+        while sites != 0 {
+            let pos = sites.trailing_zeros() as usize;
+            sites &= sites - 1;
+            let copies = block.digit(pos);
+            let d = length + offset - pos;
+            if d < WIDTH {
+                value += 6 * copies;
+                capacity =
+                    capacity.min(binary_budget(d) as i32 - block.forced(d) as i32 + 2 - copies);
+            } else {
+                if d <= 2 * RADIUS {
+                    value -= copies * centers.min(2 * (27 - d) as i32);
+                }
+                capacity = capacity.min((4 - block.product(d) as i32) / copies);
+            }
+        }
+        for _ in 0..capacity {
+            scores[n] = value.max(0);
+            n += 1;
+        }
+    }
+    scores.sort_unstable_by(|x, y| y.cmp(x));
+    scores[..strip_cap].iter().sum()
+}
+
+fn possible_near(w: Word, other: Word) -> bool {
+    let span = (u64::BITS - other.occupied.leading_zeros()) as usize;
+    let length = WIDTH + RADIUS;
+    (0..RADIUS).any(|gap| {
+        let start = length + gap;
+        let x = Word {
+            occupied: w.occupied | (other.occupied << start),
+            doubled: w.doubled | (other.doubled << start),
+        };
+        (1..WIDTH).all(|d| x.forced(d) <= binary_budget(d))
+            && (WIDTH..start + span).all(|d| x.product(d) <= 4)
+    })
+}
+fn side_bounds(
+    a: Word,
+    other: Word,
+    strip: usize,
+    h: i32,
+    base: i32,
+    allow_near: bool,
+) -> [i32; 2] {
+    let mut scores = [i32::MIN / 4; 2];
+    extensions(
+        a,
+        WIDTH,
+        WIDTH + RADIUS,
+        a.mass(),
+        2 * RADIUS as u32,
+        &mut |w| {
+            if (1..WIDTH).any(|d| w.forced(d) + other.forced(d) > binary_budget(d)) {
+                return;
+            }
+            let far = (-(RADIUS as i32)..(WIDTH + RADIUS) as i32).all(|k| w.cross(other, k) <= 4);
+            let score = spine_score(w, base, h - 1) + end_score(w, WIDTH + RADIUS, strip, h - 1);
+            if far {
+                scores[0] = scores[0].max(score);
+            }
+            if allow_near && score > scores[1] && possible_near(w, other) {
+                scores[1] = score;
+            }
+        },
+    );
+    scores
+}
+fn cap_bound(a: Word, b: Word, h: i32, strip: usize, allow_near: bool) -> i32 {
+    let baseline = if h == 7 { 7 } else { h + 1 };
+    let l = side_bounds(a, b, strip, h, baseline, allow_near);
+    let span = (u64::BITS - b.occupied.leading_zeros()) as usize;
+    let r = side_bounds(
+        a.reverse(WIDTH),
+        b.reverse(span),
+        strip,
+        h,
+        baseline,
+        allow_near,
+    );
+    (l[0] + r[0]).max(l[0] + r[1]).max(l[1] + r[0]) - spine_score(a, baseline, h - 1)
+}
+// The two end scores can be bounded separately. Pairs between the
+// margins contribute only nonpositive charges, and the other margin
+// is too far from the exterior strip to contribute to its score.
+fn two_block_bound(a: Word, w: Word, cap: usize, cover: u32) -> i32 {
+    let h = cap as i32;
+    let baseline = if cap == 7 { 7 } else { h + 1 };
+    let first = cap_bound(a, w, h, 8, true);
+    let second = cap_bound(w, a, h, cap, false);
+    let allowance = 4
+        * (WIDTH..=2 * RADIUS)
+            .map(|d| (h - 1).min(2 * (2 * RADIUS + 1 - d) as i32))
+            .sum::<i32>();
+    (3 * baseline * TOTAL_MASS as i32 + allowance - 8 + first + second + 3 * cover as i32)
+        .div_euclid(3)
+}
+
+fn seven_pair_count(
+    a: Word,
+    b: Word,
+    joint: &[([u64; 2], [u64; 2])],
+    sevens: &[Word],
+) -> (usize, bool, u32) {
+    let mut candidates = Vec::new();
+    for &w in sevens {
+        if !separated_from_block(a, w) || !separated_from_block(b, w) {
+            continue;
+        }
+        let mut lifts = Vec::new();
+        find_binary_lift(w, WIDTH, |z| {
+            if joint.iter().any(|&(x, y)| {
+                (1..WIDTH).all(|d| {
+                    same_layer(x, d) + same_layer(y, d) + same_layer(z, d) <= binary_budget(d)
+                }) && separated_cross(x, z, WIDTH)
+                    && separated_cross(y, z, WIDTH)
+            }) {
+                lifts.push(z);
+            }
+            false
+        });
+        if !lifts.is_empty() {
+            candidates.push((w, lifts));
+        }
+    }
+    for (i, (left, first)) in candidates.iter().enumerate() {
+        for (right, second) in &candidates[..i] {
+            if (-(RADIUS as i32)..=RADIUS as i32).any(|s| left.cross(*right, s) > 4) {
+                continue;
+            }
+            for &z in first {
+                for &t in second {
+                    if separated_cross(z, t, WIDTH)
+                        && joint.iter().any(|&(x, y)| {
+                            (1..WIDTH).all(|d| {
+                                same_layer(x, d)
+                                    + same_layer(y, d)
+                                    + same_layer(z, d)
+                                    + same_layer(t, d)
+                                    <= binary_budget(d)
+                            }) && separated_cross(x, z, WIDTH)
+                                && separated_cross(x, t, WIDTH)
+                                && separated_cross(y, z, WIDTH)
+                                && separated_cross(y, t, WIDTH)
+                        })
+                    {
+                        return (candidates.len(), true, 0);
+                    }
+                }
+            }
+        }
+    }
+    // All mass-seven starts lie in a single interval of length 27.
+    // Test the entire span against both anchors with one joint lift.
+    let shapes: Vec<_> = candidates.iter().map(|(w, _)| *w).collect();
+    let mut cover = 7;
+    for span in spans(a, &shapes, 7, 8) {
+        if span.mass() <= cover {
+            continue;
+        }
+        let length = (u64::BITS - span.occupied.leading_zeros()) as usize;
+        if (-(length as i32 - 1)..WIDTH as i32)
+            .any(|k| a.cross(span, k) > 4 || b.cross(span, k) > 4)
+        {
+            continue;
+        }
+        if find_binary_lift(span, length, |t| {
+            joint.iter().any(|&(x, y)| {
+                (1..WIDTH).all(|d| {
+                    same_layer(x, d) + same_layer(y, d) + same_layer(t, d) <= binary_budget(d)
+                }) && separated_cross(t, x, length)
+                    && separated_cross(t, y, length)
+            })
+        }) {
+            cover = span.mass();
+        }
+    }
+    (candidates.len(), false, cover)
+}
+fn attained_eight(mass: u32) {
+    let mut score_maxima = [0; 9];
+    let mut score_survivors = 0;
+    let words: Vec<_> = far_words(8)
+        .into_iter()
+        .filter(|&w| w.occupied & 1 != 0 && w.valid(WIDTH, 8))
+        .collect();
+    let highest = if mass == 9 { 8 } else { 7 };
+    let test_words: Vec<_> = (5..=highest)
+        .rev()
+        .map(|h| {
+            let words: Vec<_> = far_words(h)
+                .into_iter()
+                .filter(|&w| w.occupied & 1 != 0 && w.valid(WIDTH, h))
+                .collect();
+            (h, words)
+        })
+        .collect();
+    let mut caps = [0; 9];
+    let mut sevens = 0;
+    let mut large = 0;
+    let mut two = 0;
+    let mut cover_counts = [0; 22];
+    let mut anchors = 0;
+    let mut folded = 0;
+    let mut lifted = 0;
+    let mut eligible = 0;
+    for occupied in (1..1 << WIDTH).step_by(2) {
+        let span = (u64::BITS - (occupied as u64).leading_zeros()) as usize;
+        let mut doubled = occupied;
+        loop {
+            let a = Word { occupied, doubled };
+            if a.mass() == mass && a <= a.reverse(span) && a.valid(WIDTH, mass) {
+                anchors += 1;
+                let mut lifts = Vec::new();
+                find_binary_lift(a, WIDTH, |x| {
+                    lifts.push(x);
+                    false
+                });
+                let mut pair_count = 0;
+                for &w in &words {
+                    if !separated_from_block(a, w) {
+                        continue;
+                    }
+                    folded += 1;
+                    let mut joint = Vec::new();
+                    find_binary_lift(w, WIDTH, |y| {
+                        for &x in &lifts {
+                            if (1..WIDTH)
+                                .all(|d| same_layer(x, d) + same_layer(y, d) <= binary_budget(d))
+                                && separated_cross(x, y, WIDTH)
+                            {
+                                joint.push((x, y));
+                            }
+                        }
+                        false
+                    });
+                    if joint.is_empty() {
+                        continue;
+                    }
+                    let cap = test_words
+                        .iter()
+                        .find(|(_, words)| {
+                            words.iter().copied().any(|z| {
+                                separated_from_block(a, z)
+                                    && separated_from_block(w, z)
+                                    && find_binary_lift(z, WIDTH, |t| {
+                                        joint.iter().any(|&(x, y)| {
+                                            (1..WIDTH).all(|d| {
+                                                same_layer(x, d)
+                                                    + same_layer(y, d)
+                                                    + same_layer(t, d)
+                                                    <= binary_budget(d)
+                                            }) && separated_cross(x, t, WIDTH)
+                                                && separated_cross(y, t, WIDTH)
+                                        })
+                                    })
+                            })
+                        })
+                        .map_or(4, |(h, _)| *h as usize);
+                    caps[cap] += 1;
+                    let mut rank_cover = 0;
+                    if mass == 9 && cap == 7 {
+                        let (count, pair, cover) = seven_pair_count(a, w, &joint, &test_words[1].1);
+                        cover_counts[cover as usize] += 1;
+                        assert!(count > 0);
+                        assert!(!pair);
+                        rank_cover = cover;
+                        sevens += count;
+                        large = large.max(count);
+                        two += usize::from(pair);
+                    }
+                    pair_count += 1;
+                    let bound = two_block_bound(a, w, cap, rank_cover);
+                    score_maxima[cap] = score_maxima[cap].max(bound);
+                    score_survivors += usize::from(bound >= REQUIRED_NEAR);
+                    if bound >= REQUIRED_NEAR {
+                        println!("{a:?} {w:?} h={cap} K<={bound}");
+                    }
+                }
+                if pair_count != 0 {
+                    eligible += 1;
+                    lifted += pair_count;
+                }
+            }
+            if doubled == 0 {
+                break;
+            }
+            doubled = (doubled - 1) & occupied;
+        }
+    }
+    println!("anchors={anchors} folded={folded} lifted={lifted} eligible={eligible}");
+    if mass == 9 {
+        assert_eq!(
+            (anchors, folded, lifted, eligible),
+            (37104, 15336, 7441, 1712)
+        );
+        assert_eq!(caps, [0, 0, 0, 0, 5, 2023, 5213, 200, 0]);
+        println!("sevens={sevens} largest={large} separated_pairs={two}");
+        assert_eq!((sevens, large, two), (579, 17, 0));
+        println!("covers={cover_counts:?}");
+        assert_eq!(cover_counts[7..=11], [185, 10, 0, 3, 2]);
+    } else {
+        assert_eq!((anchors, folded, lifted, eligible), (57516, 640, 379, 105));
+        assert_eq!(caps, [0, 0, 0, 0, 15, 231, 133, 0, 0]);
+    }
+    println!("third_caps={caps:?} score_maxima={score_maxima:?} survivors={score_survivors}");
+    assert_eq!(score_survivors, 0);
+}
+
 fn main() {
+    if let Some(mode) = std::env::args().nth(1) {
+        match mode.as_str() {
+            "--mass-nine-eight-scores" => return attained_eight(9),
+            "--mass-ten-eight-scores" => return attained_eight(10),
+            _ => {}
+        }
+    }
     if std::env::args().nth(1).as_deref() == Some("--mass-eleven-cap-seven") {
         let limit = std::env::args()
             .nth(2)

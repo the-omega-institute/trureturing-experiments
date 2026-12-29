@@ -1,6 +1,6 @@
-# Excluding maximum folded window masses eleven through sixteen
+# Folded window exclusions at lag 715
 
-Consider the prescribed mismatch fractions $2(14\min(j,1)+2\min(j,7))/729$ at lags $0\le j\le715$. No cyclic binary word of length $1458$ matching them can have maximum folded mass between eleven and sixteen inclusive in fourteen consecutive sites. Folding adds the two bits at sites $i$ and $i+729$. The required ordered near-pair count is 556. The bounds below give at most 555 for each of these six maximum masses. The lag-716 result covers all window masses for a longer observation interval. [Lag-716 proof and certificate links](https://github.com/the-omega-institute/trureturing-books/pull/11880)
+Consider the prescribed mismatch fractions $2(14\min(j,1)+2\min(j,7))/729$ at lags $0\le j\le715$ for a cyclic binary word of length $1458$. Folding adds the two bits at sites $i$ and $i+729$. The required ordered near-pair count is 556. The bounds below exclude maximum folded fourteen-site masses eleven through sixteen. They also exclude maximum mass nine or ten when the exterior of the padded anchor contains a mass-eight window. With maximum mass eight, an anchor whose exterior has cap seven gives $K\le548$ by a direct rank count. The longer lag-716 proof covers all window masses. [Lag-716 proof and certificate](https://github.com/the-omega-institute/trureturing-books/pull/11880)
 
 ## Reproduce the exclusion
 
@@ -15,6 +15,8 @@ done
 "$scratch/separated-pairs"
 "$scratch/separated-pairs" --lifted
 "$scratch/separated-pairs" --mass-eleven-pairs
+"$scratch/anchor-bound" --mass-nine-eight-scores
+"$scratch/anchor-bound" --mass-ten-eight-scores
 "$scratch/anchor-bound" --mass-eleven-triples
 "$scratch/anchor-bound" --mass-eleven-cap-seven
 "$scratch/anchor-bound" 12
@@ -34,7 +36,7 @@ The separated pair searches reject every separated $(11,9)$, $(13,7)$, $(14,7)$ 
 | 15 | 6,301 | 3,780,660 | 916,029 | 162,822 | 0 | 555 |
 | 16 | 875 | 319,770 | 12,018 | 92 | 0 | 555 |
 
-Maximum masses 8 through 10 remain open at lag 715.
+The remaining cases here are mass eight with a separated mass-eight window for every maximum anchor, and masses nine and ten with exterior cap seven.
 
 ## Folded constraints
 
@@ -74,6 +76,86 @@ For maximum mass eleven through fifteen, enumerate the compact shapes of exterio
 If the shape has at least thirteen intervening sites from the forty-site block in both directions, apply the same separated cross test to the whole block. Otherwise unwrap the arc at the close end. In both orders, place the shape and the forty-site block with a gap of $0,\ldots,12$ sites between them. Try both relative exchanges of the shape's layers. On the union, test all positive same-layer counts and both long-lag channels. Its length is at most 66. The union includes every known pair for that placement and omits other pairs, so a budget failure excludes the placement. Every actual window of the tested mass therefore gives a shape retained by this test.
 
 When no shape survives at mass $h$, the exterior cap drops to $h-1$. Recompute the common-center allowance, rank baseline and end scores with that smaller cap. Otherwise, test every pair of retained shapes, including repeats, for folded dot product greater than four at zero alignment. If all pass this strict test, two compact starts cannot differ by at least 27 on the exterior line. The two occupied spans would have at least thirteen intervening sites in each direction because the reverse route crosses the forty-site block. Their dot product would then contribute to a long overlap of four. Thus the occupied spans fit in at most forty exterior sites, of mass at most $3h$ by covering them with three fourteen-site windows. Every center with $r_i=h$ lies in this cover. This gives $\sum_i r_i\le(h-1)N+3h$.
+
+## Maximum mass eight with exterior cap seven
+
+Suppose the global fourteen-site cap is eight. Fix a mass-eight window whose exterior, after adding thirteen sites at each end, has cap seven. Number the 58 copies in circular order as $x_i$, with $x_{i+58}=x_i+729$. For $1\le g\le57$, let $P_g,L_g$ count starts with $x_{i+g}-x_i$ in $[0,13]$ and $[14,26]$. Thus $E=\sum_gP_g=(K-58)/2$, $P_g=0$ for $g\ge8$, and $\sum_gL_g\le52$. Mark the $m=P_7$ starting ranks of eight consecutive copies spanning at most thirteen sites.
+
+For $a,b\ge1$ and $a+b\le10$ put $\sigma_{ab}=58+P_{a+b}+L_{a+b}-P_a-P_b$. When the whole span is at most 26, the summand for a start counts the number of the two segments longer than thirteen. Otherwise at least one segment is longer than thirteen, which also makes the summand nonnegative. The segment of rank length $b$ starts at $i+a$, so summing over all starts counts it exactly $P_b$ times when short. Use $\sigma_{ab}+\sigma_{ba}$ with coefficients
+$$
+(a,b,w)\in\{(1,4,15),(1,5,7),(2,4,9),(3,3,5),(1,6,12),(2,5,9),
+(2,6,16),(3,5,5),(3,6,19),(4,5,2),(4,6,8),(5,5,13)\}.
+$$
+Let $D$ be their weighted sum and $T=\sum_{g\ge11}L_g$. The coefficient of $P_g$ is $-68$ for $1\le g\le6$ and $42$ for $7\le g\le10$. The coefficient of $L_g$ is at most $42$, and zero for $g\ge11$. Consequently
+$$
+68 E\le 240\cdot58+42\cdot52+110m-42T-D.
+$$
+
+Number the copies in the fixed window $0,\ldots,7$. Each marked interval must meet the padded block, since otherwise its eight copies would lie within a window in the exterior. A right mark $t\ge8$ must therefore lie at distance at most 26 from $x_0$. There are at most sixteen copies in these 27 sites by covering them with two fourteen-site windows, so $t\le15$. Apply the same reasoning to the left under $i\mapsto7-i$. Let $c$ count marks in $[-7,7]$, and let $T_0$ count the contributions to $T$ with both ends of rank in $[-7,14]$. Right marks $t\ge8$ and their reflected counterparts are the only marks outside this central interval.
+
+For a right mark $t\ge8$, let $s$ be the number of its predecessors within thirteen sites, counting any at the same site. Thus $0\le s\le7$. Joining any of the last $s$ predecessors to $t+7$ gives $s$ spans at most 26, of which $(s-3)_+$ have rank gap at least eleven. These contribute to $T$ outside the range of $T_0$. For $a+b\le t$, the span with endpoint $t$ and rank gap $a+b$ also has length at most 26. Its terminal subspan of rank difference $a$ or $b$ is long exactly when that difference exceeds $s$. Thus the contribution to $42T+D$ from this mark is at least
+$$
+42(s-3)_++\sum_{a+b\le t} w\bigl(\mathbf 1_{s<a}+\mathbf 1_{s<b}\bigr).
+$$
+Each of these deductions from $D$ charges a distinct terminal or initial subspan in the corresponding directed split. The left costs follow by reflection, so they use initial subspans in the original direction. Their directed spans end at ranks at most seven, whereas those charged on the right end at ranks at least eight. The pairs charged to $T$ on the right have endpoint $t+7$ and start at least $t-7\ge1$. Their reflected counterparts have starting rank at most $-8$. They are distinct on the circle. Minimizing over $s=0,\ldots,7$ gives $73,96,126$ for $t=8,9,\ge10$, respectively. Thus each side adds at most $37+14=51$ to $110m-42T-D$, even if we ignore all marks of negative net contribution.
+
+For the central term, a pair of marks $i,i+d$ with $4\le d\le7$ forces the interval from rank $i$ through rank $i+d+7$ to have length at most 26. The two marked intervals overlap, so their lengths add to at most 26. For $g=11,\ldots,d+7$, every start from $i$ through $i+d+7-g$ contributes to $T_0$. This gives $(d-2)(d-3)/2$ contributions.
+
+If $5\le c\le7$, there are two marks at a distance $d$ between $c-1$ and seven. A mark at absolute rank at least $c-1$ pairs with zero. Otherwise the marks lie in $[-c+2,c-2]$, and two agree modulo $c-1$, giving distance $c-1$. If $c\ge8$, grouping marks by their residues modulo seven gives at least $c-7$ pairs at distance seven. The only class with three possible members is $\{-7,0,7\}$, and it contains zero. For each $g=11,\ldots,14$ the start intervals from these pairs have at least $c-7+14-g$ distinct starts, since every additional interval with a different first start adds at least one position. Thus $T_0\ge4c-22$. These bounds give
+$$
+110c-42T_0\le
+\begin{cases}
+440 & c\le4,\\
+508 & c=5,\\
+534 & c=6,\\
+518 & c=7,\\
+460 & c\ge8.
+\end{cases}
+$$
+
+Adding the two outer contributions of at most 51 each leaves only $c=6$ possibly above 620. If a mark lies at rank distance one through four from zero, it gives at least four predecessors within thirteen sites of the corresponding outer rank eight. If that outer mark is present, its minimum charge rises from 73 to 91 by the displayed sum. If absent, the corresponding side already loses the possible gain of 37. Either way the total falls to at most 618. Otherwise the five nonzero central marks lie among $\pm5,\pm6,\pm7$, so some mark is at distance seven from zero. This gives $T_0\ge10$.
+
+In all cases $110m-42T-D\le620$. Hence $68E\le240\cdot58+42\cdot52+620=16724<68\cdot246$. This proves $E\le245$ and $K\le548$.
+
+## Maximum masses nine and ten with an exterior mass-eight window
+
+For a compact first anchor of mass nine or ten, the separated-window test excludes an exterior window of mass nine. Once the first anchor orientation is fixed, take a mass-eight window in the exterior of its padded block $B$. Slide it to its first occupied site, which retains all eight copies. Any entering real site must be empty by saturation. Call this compact shape $W$, and pad it on both sides by thirteen sites, clipping at $B$, to make $G$. Use virtual zeros wherever this clips the forty-site block. An unfilled arc cannot run across $B$ or $G$ at any lag up to 26. If both residual arcs are nonempty, both cuts have their full forty sites.
+
+Enumerate all compact first anchors and every oriented compact $W$. Retain pairs that pass the folded cross tests and admit a common binary assignment. For each pair, search for a third compact window compatible with a single lift of the two anchors. A residual fourteen-site window is separated from both anchors. At each tested third mass, add the three internal short-lag costs and check both channels for each pair. Deletion preserves these upper budgets. The first mass admitted by this test bounds the residual window mass $h$. If the test rejects every mass from five upwards, use $h=4$.
+
+| First mass | Compact anchors | Folded pairs | Lifted pairs | Third cap 4 | Third cap 5 | Third cap 6 | Third cap 7 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 9 | 37,104 | 15,336 | 7,441 | 5 | 2,023 | 5,213 | 200 |
+| 10 | 57,516 | 640 | 379 | 15 | 231 | 133 | 0 |
+
+For each of the 200 pairs with cap seven, enumerate its allowable mass-seven third shapes. There are 579 shapes counted with their first and second anchor, with at most seventeen for any pair. Two separated mass-seven windows would have to fit the same joint lift of the two anchors and both windows. Their four internal short-lag costs share each budget, and each of the six cross relations must pass both long channels. Identical shapes fail at zero alignment since their folded product is at least seven. Testing the remaining shape pairs rules out separated mass-seven windows. Different remaining arcs are separated by the cuts, and in one arc start distances of 27 or more also give separation. The extreme compact starts therefore lie in one arc and differ by at most 26.
+
+To bound their cover mass $C$, enumerate the intervening span. For start differences below fourteen require agreement on the overlap, and for differences above fourteen fill every gap site. Test each span against the residual cap, the internal overlap budgets and both anchors. Require a common lift of the two anchors and the span. The span has no more than forty sites, with virtual zeros if it reaches a cut. Its maximum mass $C$ is respectively $7,8,9,10,11$ for $185,10,0,3,2$ pairs. Each center with rank window mass seven lies in this cover, since a maximizing fourteen-site window can include that center. Thus $\sum_i r_i\le6N+C$ outside the two blocks. When $h\le6$ use $\sum_i r_i\le hN$ and $C=0$.
+
+Put $b=h+1$ for $h\le6$ and $b=7$ for $h=7$, let $a_d=\min(h-1,2(27-d))$, and write
+$$
+P(X)=3(K_X-b|X|)-\sum_{d=14}^{26}a_dF_X(d).
+$$
+The slope-three rank bound gives
+$$
+3K\le 3b\cdot58+4\sum_{d=14}^{26}a_d-8+3C+P(B)+V(B,8)+P(G)+V(G,h).
+$$
+Here $V$ sums the two end scores. The former includes interactions with $G$ and uses the exterior cap eight. The latter counts interactions with the residual arcs and uses cap $h$. The two blocks contain at most $M+13$ and $8+13$ copies by the internal long-lag budget and rank count. At least fourteen copies remain, so the two triples used for the slack of eight are disjoint.
+
+For a padded block $X=LAR$, every pair from $L$ to $R$ has distance at least fifteen. Dropping these nonpositive charges gives $P(X)\le P(LA)+P(AR)-P(A)$. The omitted margin is at distance at least 28 from the opposite exterior strip. Removing it preserves the strip's per-copy scores and can only relax the per-site capacities. This reduces the bound to two independent one-sided maximizations, subtracting the central $P(A)$ once.
+
+In each one-sided search extend the fourteen-site anchor by thirteen sites. In the far case require all folded cross counts with the opposite anchor to fit, along with the sum of the two forced short counts. In the near case place the other occupied span after the one-sided block, with a gap from zero through twelve, and test the forced short and folded long counts on the union. On the left reverse the central anchor on fourteen sites and the opposite shape on its occupied span. For $B$, the two physical gaps add to $689-\operatorname{span}(W)$, so the allowed combinations are far–far, near–far and far–near. For $G$ both sides use the far test because its real sites are all separated from the first anchor. A clipped side has zeros in the overhang and no residual arc. Its actual end contribution is zero, which the relaxed nonnegative score bounds from above.
+
+At a strip site, let $c$ be the digit at a fixed block site a distance $d$ away. Each new copy contributes $6c$ if $d<14$, $-a_dc$ at $14\le d\le26$ and zero beyond that. For $c>0$ the capacity at the strip site is at most the remaining forced short budget plus $2-c$ on a short lag, or the remaining folded long budget divided by $c$ and rounded down on a long lag. Use the minimum of these limits and two. Keep the largest positive per-copy scores, repeated up to their capacities, taking at most the strip cap. This relaxes the shared overlap requirements and gives an upper bound for each side.
+
+The largest integer bounds on $K$ by residual cap are
+
+| First mass | Cap 4 | Cap 5 | Cap 6 | Cap 7 | Survivors |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 9 | 463 | 504 | 540 | 541 | 0 |
+| 10 | 442 | 494 | 533 | — | 0 |
+
+All 7,441 and 379 pairs, respectively, fall below the required 556.
 
 ## Maximum mass eleven
 
