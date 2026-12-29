@@ -24,4 +24,3 @@ let A=[];for(let R of LL){let G=Array.from({length:4},(_,i)=>Array.from({length:
 function rank(A){A=A.map(r=>r.slice());let k=0;for(let j=0;j<A[0].length&&k<A.length;j++){let i=A.findIndex((r,i)=>i>=k&&r[j]!==0n);if(i<0)continue;[A[k],A[i]]=[A[i],A[k]];for(let i=k+1;i<A.length;i++){let b=A[i][j],a=A[k][j];if(b)for(let l=j;l<A[i].length;l++)A[i][l]=a*A[i][l]-b*A[k][l]}k++}return k}
 assert(A.length===6&&rank(A)===6);
 console.log(JSON.stringify({branched:{labels:LL,deg:dd,pi:pp,cosh:xx.map(String),link:[ovv.size,72,48],genus:4,groups:A.map(a=>a.map(String)),rank:rank(A),Wdim:9-rank(A)}}));
-
