@@ -6,6 +6,7 @@ const TOTAL_MASS: u32 = 58;
 const REQUIRED_NEAR: i32 = 556;
 
 const MARGIN: usize = RADIUS;
+mod joined_windows;
 mod short_leg_budget {
     include!("short-leg-budget.rs");
 }
@@ -1269,6 +1270,7 @@ fn attained_eight(mass: u32) {
 fn main() {
     if let Some(mode) = std::env::args().nth(1) {
         match mode.as_str() {
+            "--mass-eight-triples" => return joined_windows::verify_triples(),
             "--mass-nine-eight-scores" => return attained_eight(9),
             "--mass-ten-eight-scores" => return attained_eight(10),
             _ => {}

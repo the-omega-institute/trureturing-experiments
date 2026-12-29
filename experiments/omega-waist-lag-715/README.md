@@ -15,6 +15,7 @@ done
 "$scratch/separated-pairs"
 "$scratch/separated-pairs" --lifted
 "$scratch/separated-pairs" --mass-eleven-pairs
+"$scratch/anchor-bound" --mass-eight-triples
 "$scratch/anchor-bound" --mass-nine-eight-scores
 "$scratch/anchor-bound" --mass-ten-eight-scores
 "$scratch/anchor-bound" --mass-eleven-triples
@@ -36,7 +37,7 @@ The separated pair searches reject every separated $(11,9)$, $(13,7)$, $(14,7)$ 
 | 15 | 6,301 | 3,780,660 | 916,029 | 162,822 | 0 | 555 |
 | 16 | 875 | 319,770 | 12,018 | 92 | 0 | 555 |
 
-The remaining cases here are mass eight with a separated mass-eight window for every maximum anchor, and masses nine and ten with exterior cap seven.
+The remaining cases here are maximum mass eight when two padded cuts leave no mass-eight window, and maximum masses nine and ten with exterior cap seven. The mass-eight case with three successive cuts is bounded below.
 
 ## Folded constraints
 
@@ -156,6 +157,28 @@ The largest integer bounds on $K$ by residual cap are
 | 10 | 442 | 494 | 533 | — | 0 |
 
 All 7,441 and 379 pairs, respectively, fall below the required 556.
+
+## Three successive mass-eight windows at maximum mass eight
+
+Suppose two successive padded cuts leave a third mass-eight window. Compact its occupied span as above and make its padded cut. Clip each new block at the earlier cuts, using virtual zeros in the corresponding mask. Any clipped block meets an earlier block at that end. Consequently distinct remaining arcs are separated by a deleted component of length at least forty. A residual window, including one padded with zeros, is separated from all three cores. The cuts start with a compact reflection representative for the first core and keep the orientations of the two later cores. The search tests both orders of the later cuts and includes both relative layer swaps wherever a core is placed near a side.
+
+In fact any three pairwise separated occupied spans can be cut in this order. Each intervening gap has at least thirteen sites. If the first occupied site of one span lies within 26 forward steps of the first occupied site of another, all 64 cross pair units between the spans have distances from fourteen through 39. The same applies in the reflected direction. The budget at these distances is 104, so at most one unordered pair of spans can be close in this sense. Choose the first core outside that pair if there is one. Its padded cut misses both other occupied spans in either orientation, so the canonical reflection is allowed. In the remaining line take the rightmost core second. Its left padding cannot meet the leftmost core because the gap has at least thirteen sites. Compacting a window or padding a clipped one preserves its eight copies by saturation.
+
+With each block of mass $8+e_i$, the pairs at rank gap at least eight give $e_i(e_i+1)/2$ units at distances fourteen through 39. These pairs lie in disjoint blocks and together have budget $4(40-14)=104$. If $\sum_i e_i\ge24$, convexity would give at least $3\cdot36=108$. At least eleven copies therefore remain. The first three and last three residual centers in the order after the first cut are distinct. They give the slope-three slack of eight, using their one-sided windows on their own arcs.
+
+The layer test enumerates all 19,883 compact first cores and 348,933 jointly liftable ordered first–second pairs. Test the third core against the same two lifts. At each short distance add all three internal counts. For every pair of cores check both cross channels at all offsets. There are 798 shape triples after identifying the exchange of the two later cores and 1,298 joint lifts up to layer exchanges within each core. A repeated later shape fails the zero-offset folded budget. A fourth eight would already occur on the first core's list of compatible seconds. Testing that list against each fixed joint lift gives none. The largest residual cap admitted over the lifts of a triple is four, five, six or seven in respectively 16, 371, 408 and 3 triples.
+
+For a fixed lift, maximize the two one-sided block scores as above. On the first block a side may be far from both later cores or near one of them. Two later cores cannot both be near the same side because their compact starts there would differ by at most twelve. The same later core cannot be near both sides of the first block, since the two gaps around the exterior sum to at least 675. On the second block only the last core can be near. On the third block both earlier cores use the far test. At a near side enumerate gaps zero through twelve and both relative layer swaps. Sum the budgets for the side, the near core in its actual placement and the internal short costs of the other core. In the far test use both long channels. Earlier cores clear every real site of the later blocks by at least thirteen intervening sites. Charge each mixed pair to the earlier of its two cuts, so the strip caps in order are eight, eight and the residual cap.
+
+Let $h$ be the residual cap for a lift, $a_d=\min(h-1,2(27-d))$, and $b=h+1$ for $h\le6$. If residual mass seven is attained, take $b=7$ and let $C$ bound the mass covered by the residual mass-seven windows. In the other cases use $C=0$. With the one-sided scores $S_i$ computed using baseline $b$, the resulting inequality is
+
+$$
+3K\le3b\cdot58+4\sum_{d=14}^{26}a_d-8+3C+S_1+S_2+S_3.
+$$
+
+For the cap-seven lifts the only possible residual mass-seven windows have masks $(13477,0)$ and $(10571,0)$, with lift representatives $(8352,5125)$ and $(10250,321)$. Their short cost vectors are identical. No ordered pair, including a repeated shape, passes the separated cross test. For starts at distance one through 26, try both relative layer exchanges. For an overlap require agreement, then test the merged window with the remaining short budgets and both long channels. When there is a gap, leaving it empty only relaxes the test. Every attempt is incompatible. Thus there is only one compact start when seven is attained. Its seven copies cover every center with rank mass seven, so $\sum_i r_i\le6N+7$ and $C=7$. Reserve the common short cost vector in all side tests. For the same lift, also run cap six with the reservation and cover removed to bound the case where seven is absent.
+
+The full integer bound by tested lift cap is 479, 499, 526 and 530, respectively. Each is below 556. This excludes three pairwise separated mass-eight windows when the global cap is eight.
 
 ## Maximum mass eleven
 
