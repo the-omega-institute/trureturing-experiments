@@ -1,0 +1,3 @@
+# Bounded observer exact fibres and Apéry saturation
+
+Run `node bounded_observer_replay.js`. Standard library only, exact integer counts. Companion theory gives proof and explicit bounds, citing Han–Kirfel–Nathanson Theorem 2 as prior qualitative multi-sumset fringe theorem and protected native ShearObserverGroup/ObserverDenumerantCompletion as suppliers. Counts 2500 panels, 118998 inclusion-exclusion/symmetry, 99389 boundary membership, 1791 exterior-threshold gaps, 14399 scaled target positions; actual literal 120 signed targets, 167 positive tuples, 8740 binary assignments. This is proof support, not proof by enumeration or a Lean claim.
