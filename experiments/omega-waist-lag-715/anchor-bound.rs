@@ -1,0 +1,562 @@
+// Bound the lag-715 near total with one fixed fourteen-site maximum window.
+const WIDTH: usize = 14;
+const RADIUS: usize = WIDTH - 1;
+const BLOCK_LENGTH: usize = WIDTH + 2 * RADIUS;
+const TOTAL_MASS: u32 = 58;
+const REQUIRED_NEAR: i32 = 556;
+
+const MARGIN: usize = RADIUS;
+mod short_leg_budget {
+    include!("short-leg-budget.rs");
+}
+
+#[derive(Clone, Copy, Default, Debug, Eq, Ord, PartialEq, PartialOrd)]
+struct Word {
+    occupied: u64,
+    doubled: u64,
+}
+
+impl Word {
+    fn mass(self) -> u32 {
+        self.occupied.count_ones() + self.doubled.count_ones()
+    }
+
+    fn reverse(self, length: usize) -> Self {
+        Self {
+            occupied: self.occupied.reverse_bits() >> (64 - length),
+            doubled: self.doubled.reverse_bits() >> (64 - length),
+        }
+    }
+
+    fn digit(self, at: usize) -> i32 {
+        ((self.occupied >> at) & 1) as i32 + ((self.doubled >> at) & 1) as i32
+    }
+
+    fn append(self, at: usize, digit: u64) -> Self {
+        Self {
+            occupied: self.occupied | (u64::from(digit != 0) << at),
+            doubled: self.doubled | (u64::from(digit == 2) << at),
+        }
+    }
+
+    fn forced(self, lag: usize) -> u32 {
+        (self.occupied & (self.doubled >> lag)).count_ones()
+            + (self.doubled & (self.occupied >> lag)).count_ones()
+    }
+
+    fn product(self, lag: usize) -> u32 {
+        self.forced(lag)
+            + (self.occupied & (self.occupied >> lag)).count_ones()
+            + (self.doubled & (self.doubled >> lag)).count_ones()
+    }
+
+    fn cross(self, other: Self, shift: i32) -> u32 {
+        let (left, right) = if shift >= 0 {
+            (
+                self,
+                Self {
+                    occupied: other.occupied << shift,
+                    doubled: other.doubled << shift,
+                },
+            )
+        } else {
+            (
+                Self {
+                    occupied: self.occupied << -shift,
+                    doubled: self.doubled << -shift,
+                },
+                other,
+            )
+        };
+        (left.occupied & right.occupied).count_ones()
+            + (left.occupied & right.doubled).count_ones()
+            + (left.doubled & right.occupied).count_ones()
+            + (left.doubled & right.doubled).count_ones()
+    }
+
+    fn valid(self, length: usize, maximum_mass: u32) -> bool {
+        let mask = (1 << WIDTH) - 1;
+        (1..WIDTH).all(|lag| self.forced(lag) <= binary_budget(lag))
+            && (WIDTH..length).all(|lag| self.product(lag) <= 4)
+            && (0..=length - WIDTH).all(|start| {
+                ((self.occupied >> start) & mask).count_ones()
+                    + ((self.doubled >> start) & mask).count_ones()
+                    <= maximum_mass
+            })
+    }
+}
+
+fn binary_budget(lag: usize) -> u32 {
+    30 - 4 * lag.min(7) as u32
+}
+
+fn find_binary_lift(word: Word, length: usize, mut accept: impl FnMut([u64; 2]) -> bool) -> bool {
+    let singles = word.occupied ^ word.doubled;
+    let sites: Vec<_> = (0..length).filter(|&i| (singles >> i) & 1 != 0).collect();
+    let mut same: [u32; 64] = std::array::from_fn(|lag| word.forced(lag));
+    let mut opposite = same;
+    if (1..length).any(|lag| same[lag] > binary_budget(lag)) {
+        return false;
+    }
+    let mut rows = [(0_u64, false); 64];
+    for lag in WIDTH..length {
+        if word.product(lag) != 4 {
+            continue;
+        }
+        let pairs = singles & (singles >> lag);
+        let mut row = pairs ^ (pairs << lag);
+        let mut rhs = opposite[lag] % 2 != 0;
+        while row != 0 {
+            let pivot = (u64::BITS - 1 - row.leading_zeros()) as usize;
+            let (earlier, value) = rows[pivot];
+            if earlier == 0 {
+                rows[pivot] = (row, rhs);
+                break;
+            }
+            row ^= earlier;
+            rhs ^= value;
+        }
+        if row == 0 && rhs {
+            return false;
+        }
+    }
+
+    fn visit(
+        sites: &[usize],
+        count: usize,
+        assigned: u64,
+        rows: &[(u64, bool); 64],
+        same: &mut [u32; 64],
+        opposite: &mut [u32; 64],
+        accept: &mut impl FnMut(u64) -> bool,
+    ) -> bool {
+        if count == sites.len() {
+            return accept(assigned);
+        }
+        let site = sites[count];
+        let (row, rhs) = rows[site];
+        let forced = rhs ^ ((row & assigned).count_ones() % 2 != 0);
+        let values = if row != 0 {
+            std::slice::from_ref(&forced)
+        } else if count == 0 {
+            &[false][..]
+        } else {
+            &[false, true][..]
+        };
+        for &bit in values {
+            let mut valid = true;
+            for &prior in &sites[..count] {
+                let lag = site - prior;
+                if bit == ((assigned >> prior) & 1 != 0) {
+                    same[lag] += 1;
+                    valid &= same[lag] <= binary_budget(lag);
+                } else {
+                    opposite[lag] += 1;
+                    valid &= lag < WIDTH || opposite[lag] <= 2;
+                }
+            }
+            if valid
+                && visit(
+                    sites,
+                    count + 1,
+                    assigned | (u64::from(bit) << site),
+                    rows,
+                    same,
+                    opposite,
+                    accept,
+                )
+            {
+                return true;
+            }
+            for &prior in &sites[..count] {
+                let lag = site - prior;
+                if bit == ((assigned >> prior) & 1 != 0) {
+                    same[lag] -= 1;
+                } else {
+                    opposite[lag] -= 1;
+                }
+            }
+        }
+        false
+    }
+    visit(
+        &sites,
+        0,
+        0,
+        &rows,
+        &mut same,
+        &mut opposite,
+        &mut |assigned| accept([word.doubled | assigned, word.doubled | (singles ^ assigned)]),
+    )
+}
+
+fn has_binary_lift(word: Word, length: usize) -> bool {
+    find_binary_lift(word, length, |_| true)
+}
+
+fn extensions(
+    word: Word,
+    length: usize,
+    end: usize,
+    maximum_mass: u32,
+    remaining: u32,
+    emit: &mut impl FnMut(Word),
+) {
+    if length == end {
+        emit(word);
+        return;
+    }
+    for digit in 0..=remaining.min(2) {
+        let extended = word.append(length, u64::from(digit));
+        if digit == 0 || extended.valid(length + 1, maximum_mass) {
+            extensions(
+                extended,
+                length + 1,
+                end,
+                maximum_mass,
+                remaining - digit,
+                emit,
+            );
+        }
+    }
+}
+
+fn far_words(mass: u32) -> Vec<Word> {
+    fn visit(word: Word, length: usize, remaining: u32, words: &mut Vec<Word>) {
+        if remaining > 2 * (WIDTH - length) as u32 {
+            return;
+        }
+        if remaining == 0 {
+            words.push(word);
+            return;
+        }
+        for digit in 0..=remaining.min(2) {
+            visit(
+                word.append(length, digit as u64),
+                length + 1,
+                remaining - digit,
+                words,
+            );
+        }
+    }
+    let mut words = Vec::new();
+    visit(Word::default(), 0, mass, &mut words);
+    words
+}
+
+fn separated_from_block(block: Word, word: Word) -> bool {
+    (1..WIDTH).all(|lag| block.forced(lag) + word.forced(lag) <= binary_budget(lag))
+        && (-(RADIUS as i32)..BLOCK_LENGTH as i32).all(|shift| block.cross(word, shift) <= 4)
+}
+
+fn separated_cross(inside: [u64; 2], outside: [u64; 2], inside_length: usize) -> bool {
+    (-(RADIUS as i32)..inside_length as i32).all(|shift| {
+        let [a, b] = inside.map(|layer| if shift < 0 { layer << -shift } else { layer });
+        let [c, d] = outside.map(|layer| if shift >= 0 { layer << shift } else { layer });
+        (a & c).count_ones() + (b & d).count_ones() <= 2
+            && (a & d).count_ones() + (b & c).count_ones() <= 2
+    })
+}
+
+fn same_layer(layers: [u64; 2], lag: usize) -> u32 {
+    (layers[0] & (layers[0] >> lag)).count_ones() + (layers[1] & (layers[1] >> lag)).count_ones()
+}
+
+fn can_lift_separated_pair(block_lifts: &[[u64; 2]], word: Word) -> bool {
+    find_binary_lift(word, WIDTH, |outside| {
+        block_lifts.iter().copied().any(|inside| {
+            (1..WIDTH)
+                .all(|lag| same_layer(inside, lag) + same_layer(outside, lag) <= binary_budget(lag))
+                && separated_cross(inside, outside, BLOCK_LENGTH)
+        })
+    })
+}
+
+fn can_repeat_separated_word(block_lifts: &[[u64; 2]], word: Word) -> bool {
+    let mut word_lifts = Vec::new();
+    find_binary_lift(word, WIDTH, |outside| {
+        word_lifts.push(outside);
+        false
+    });
+    block_lifts.iter().copied().any(|inside| {
+        word_lifts.iter().enumerate().any(|(i, &first)| {
+            separated_cross(inside, first, BLOCK_LENGTH)
+                // The same lift in both windows fails at zero alignment
+                // because the occupied mass is at least four.
+                && word_lifts[..i].iter().copied().any(|second| {
+                    (1..WIDTH).all(|d| {
+                        same_layer(inside, d) + same_layer(first, d) + same_layer(second, d)
+                            <= binary_budget(d)
+                    }) && separated_cross(inside, second, BLOCK_LENGTH)
+                        && separated_cross(first, second, WIDTH)
+                })
+        })
+    })
+}
+
+fn near_bound(
+    block: Word,
+    maximum_mass: u32,
+    far_cap: u32,
+    exact: bool,
+    use_short_legs: bool,
+) -> i32 {
+    let exterior_mass = (TOTAL_MASS - block.mass()) as i32;
+    let near_fixed =
+        block.product(0) as i32 + 2 * (1..WIDTH).map(|lag| block.product(lag) as i32).sum::<i32>();
+    let short: [i32; WIDTH] =
+        std::array::from_fn(|lag| binary_budget(lag) as i32 - block.forced(lag) as i32);
+    let long: [i32; BLOCK_LENGTH + RADIUS] =
+        std::array::from_fn(|lag| 4 - block.product(lag) as i32);
+    let long_near: [i32; RADIUS] = std::array::from_fn(|i| long[WIDTH + i]);
+    let (pair_allowance, center_cap) = if use_short_legs {
+        short_leg_budget::center_budget(far_cap as i32, short, long_near)
+    } else {
+        let caps = std::array::from_fn(|i| (far_cap as i32 - 1).min(2 * (RADIUS - i) as i32));
+        (
+            long_near
+                .iter()
+                .zip(caps)
+                .map(|(pairs, cap)| pairs * cap)
+                .sum(),
+            caps,
+        )
+    };
+    let boundary_sites = |word: Word| -> [(usize, i32, i32); RADIUS] {
+        std::array::from_fn(|offset| {
+            let mut capacity = 2;
+            let mut near = 0;
+            let mut penalty = 0;
+            for position in 0..BLOCK_LENGTH {
+                let copies = word.digit(position);
+                if copies == 0 {
+                    continue;
+                }
+                let lag = BLOCK_LENGTH + offset - position;
+                if lag < WIDTH {
+                    near += copies;
+                    capacity = capacity.min(short[lag] + 2 - copies);
+                } else {
+                    capacity = capacity.min(long[lag] / copies);
+                    if lag <= 2 * RADIUS {
+                        penalty += center_cap[lag - WIDTH] * copies;
+                    }
+                }
+            }
+            (capacity as usize, near, penalty)
+        })
+    };
+    let left = boundary_sites(block.reverse(BLOCK_LENGTH));
+    let right = boundary_sites(block);
+    let exact_end = |word: Word, sites: &[(usize, i32, i32); RADIUS]| -> [i32; 4] {
+        let mut best = [0; 4];
+        extensions(
+            word,
+            BLOCK_LENGTH,
+            BLOCK_LENGTH + RADIUS,
+            maximum_mass,
+            far_cap,
+            &mut |extended| {
+                let end = Word {
+                    occupied: extended.occupied >> BLOCK_LENGTH,
+                    doubled: extended.doubled >> BLOCK_LENGTH,
+                };
+                if end.mass() != 0 && !has_binary_lift(extended, BLOCK_LENGTH + RADIUS) {
+                    return;
+                }
+                let (near, penalty) = sites
+                    .iter()
+                    .enumerate()
+                    .fold((0, 0), |(u, d), (i, &(_, n, p))| {
+                        (u + n * end.digit(i), d + p * end.digit(i))
+                    });
+                for (i, bound) in best.iter_mut().enumerate() {
+                    *bound = (*bound).max(2 * (i as i32 + 1) * near - penalty);
+                }
+            },
+        );
+        best
+    };
+    let exact_scores = exact.then(|| {
+        (
+            exact_end(block.reverse(BLOCK_LENGTH), &left),
+            exact_end(block, &right),
+        )
+    });
+    // Every exterior center is charged by rank. Each end of the line
+    // contributes three distinct centers with at most 0, 1, 2 predecessors
+    // in the direction out of the line.
+    assert!(exterior_mass >= 6);
+    (1..=4)
+        .map(|slope| {
+            let boundary_score = |sites: &[(usize, i32, i32)]| {
+                let mut scores = Vec::with_capacity(2 * RADIUS);
+                for &(capacity, near, penalty) in sites {
+                    let score = 2 * slope * near - penalty;
+                    if score > 0 {
+                        scores.extend(std::iter::repeat_n(score, capacity));
+                    }
+                }
+                scores.sort_unstable_by(|a, b| b.cmp(a));
+                scores.into_iter().take(far_cap as usize).sum::<i32>()
+            };
+            let i = slope as usize - 1;
+            let slack = [0, 2, 8, 20][i];
+            let mixed = exact_scores.map_or_else(
+                || boundary_score(&left) + boundary_score(&right),
+                |(l, r)| l[i] + r[i],
+            );
+            let numerator = slope * (near_fixed + far_cap as i32 * exterior_mass)
+                + slope * (slope - 1) / 2 * exterior_mass
+                + pair_allowance
+                + mixed
+                - slack;
+            numerator.div_euclid(slope)
+        })
+        .min()
+        .unwrap()
+}
+
+fn main() {
+    let mut args = std::env::args().skip(1);
+    let mass: u32 = args.next().expect("anchor mass").parse().unwrap();
+    assert!((8..=16).contains(&mass));
+    let far_cap = [8, 8, 8, 8, 6, 6, 6, 5, 4][(mass - 8) as usize];
+    let limit = args
+        .next()
+        .map(|value| value.parse().unwrap())
+        .unwrap_or(usize::MAX);
+    assert!(args.next().is_none());
+    let mut anchors = 0;
+    let mut blocks = 0;
+    let mut survivors = 0;
+    let mut refined = 0;
+    let mut unliftable = 0;
+    let far_shape_words = if mass >= 15 {
+        (4..=far_cap)
+            .rev()
+            .map(|cap| (cap, far_words(cap)))
+            .collect::<Vec<_>>()
+    } else {
+        Vec::new()
+    };
+    let mut distant_cap_saves = 0;
+    let mut localized_saves = 0;
+    let mut final_survivors = 0;
+    let mut max_bound = 0;
+    let mut example = None;
+    for occupied in (1..1 << WIDTH).step_by(2) {
+        let span = (u64::BITS - (occupied as u64).leading_zeros()) as usize;
+        let mut doubled = occupied;
+        loop {
+            let anchor = Word { occupied, doubled };
+            if anchor.mass() == mass && anchor <= anchor.reverse(span) && anchor.valid(WIDTH, mass)
+            {
+                if anchors == limit {
+                    break;
+                }
+                anchors += 1;
+                let mut right = Vec::new();
+                extensions(
+                    anchor,
+                    WIDTH,
+                    WIDTH + RADIUS,
+                    mass,
+                    2 * RADIUS as u32,
+                    &mut |word| right.push(word),
+                );
+                extensions(
+                    anchor.reverse(WIDTH),
+                    WIDTH,
+                    WIDTH + RADIUS,
+                    mass,
+                    2 * RADIUS as u32,
+                    &mut |word| {
+                        let left = word.reverse(WIDTH + RADIUS);
+                        for right in &right {
+                            let block = Word {
+                                occupied: left.occupied | (right.occupied << RADIUS),
+                                doubled: left.doubled | (right.doubled << RADIUS),
+                            };
+                            if block.valid(BLOCK_LENGTH, mass) {
+                                blocks += 1;
+                                let mut bound = near_bound(block, mass, far_cap, false, false);
+                                if bound >= REQUIRED_NEAR && mass >= 15 {
+                                    refined += 1;
+                                    if !has_binary_lift(block, BLOCK_LENGTH) {
+                                        unliftable += 1;
+                                        continue;
+                                    }
+                                    bound =
+                                        bound.min(near_bound(block, mass, far_cap, true, false));
+                                    if bound >= REQUIRED_NEAR {
+                                        bound =
+                                            bound.min(near_bound(block, mass, far_cap, true, true));
+                                    }
+                                }
+                                survivors += usize::from(bound >= REQUIRED_NEAR);
+                                if bound >= REQUIRED_NEAR && mass >= 15 {
+                                    let mut lifts = Vec::new();
+                                    find_binary_lift(block, BLOCK_LENGTH, |lift| {
+                                        lifts.push(lift);
+                                        false
+                                    });
+                                    let exterior_mass = TOTAL_MASS - block.mass();
+                                    let uniform = bound;
+                                    for (cap, words) in &far_shape_words {
+                                        let mut compatible =
+                                            words.iter().copied().filter(|&word| {
+                                                separated_from_block(block, word)
+                                                    && can_lift_separated_pair(&lifts, word)
+                                            });
+                                        let Some(first) = compatible.next() else {
+                                            distant_cap_saves += usize::from(*cap == far_cap);
+                                            // Only centers in four end windows can see rank above cap - 1.
+                                            let saving = (far_cap + 1 - cap)
+                                                * exterior_mass.saturating_sub(4 * far_cap);
+                                            bound = bound.min(uniform - saving as i32);
+                                            if bound < REQUIRED_NEAR {
+                                                break;
+                                            }
+                                            continue;
+                                        };
+                                        if compatible.next().is_none()
+                                            && !can_repeat_separated_word(&lifts, first)
+                                        {
+                                            localized_saves += 1;
+                                            // Exceptional far windows add at most three more exterior windows.
+                                            let end_excess = (far_cap + 1 - cap) * (4 * far_cap);
+                                            let cover_excess = 3 * far_cap;
+                                            let saving = ((far_cap + 1 - cap) * exterior_mass)
+                                                .saturating_sub(end_excess + cover_excess);
+                                            bound = bound.min(uniform - saving as i32);
+                                        }
+                                        break;
+                                    }
+                                }
+                                if bound > max_bound {
+                                    max_bound = bound;
+                                    example = Some((anchor, block));
+                                }
+                                final_survivors += usize::from(bound >= REQUIRED_NEAR);
+                                if mass == 16 && bound >= REQUIRED_NEAR {
+                                    println!(
+                                        "residual anchor={anchor:?} block={block:?} bound={bound}"
+                                    );
+                                }
+                            }
+                        }
+                    },
+                );
+            }
+            if doubled == 0 {
+                break;
+            }
+            doubled = (doubled - 1) & occupied;
+        }
+        if anchors == limit {
+            break;
+        }
+    }
+    println!("mass={mass} far={far_cap} anchors={anchors} blocks={blocks} refined={refined} unliftable={unliftable} survivors={survivors} distant_cap_saves={distant_cap_saves} localized_saves={localized_saves} final_survivors={final_survivors} max={max_bound} example={example:?}");
+}
