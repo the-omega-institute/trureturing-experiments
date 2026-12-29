@@ -318,6 +318,16 @@ fn can_have_five_centers(shapes: &[Word]) -> bool {
     })
 }
 
+// Every signed alignment is at a long lag if the compact starts
+// differ by at least 27 along the exterior line.
+fn all_pairs_localized(shapes: &[Word]) -> bool {
+    shapes.iter().all(|&x| {
+        shapes
+            .iter()
+            .all(|&y| (-(RADIUS as i32)..=RADIUS as i32).any(|shift| x.cross(y, shift) > 4))
+    })
+}
+
 fn mass_six_bound(block: Word, mass: u32, shapes: &[Word], localized: bool) -> i32 {
     let center_limit = if can_have_five_centers(shapes) { 5 } else { 4 };
     let mut bound = near_bound_with_center_limit(block, mass, 6, false, false, center_limit);
@@ -522,7 +532,7 @@ fn main() {
     let mut survivors = 0;
     let mut refined = 0;
     let mut unliftable = 0;
-    let far_shape_words = if mass >= 13 {
+    let far_shape_words = if mass >= 12 {
         (4..=far_cap)
             .rev()
             .map(|cap| (cap, far_words(cap)))
@@ -577,7 +587,7 @@ fn main() {
                             if block.valid(BLOCK_LENGTH, mass) {
                                 blocks += 1;
                                 let mut bound = near_bound(block, mass, far_cap, false, false);
-                                if (13..=15).contains(&mass) {
+                                if (12..=15).contains(&mass) {
                                     let category = if bound < REQUIRED_NEAR {
                                         0
                                     } else {
@@ -664,6 +674,18 @@ fn main() {
                                                     &compatible,
                                                     localized,
                                                 ));
+                                                if bound >= REQUIRED_NEAR
+                                                    && all_pairs_localized(&compatible)
+                                                {
+                                                    let saving = (TOTAL_MASS - block.mass())
+                                                        .saturating_sub(18);
+                                                    let localized_bound =
+                                                        near_bound(block, mass, 6, false, false)
+                                                            - saving as i32;
+                                                    bound = bound.min(localized_bound);
+                                                    localized_saves +=
+                                                        usize::from(bound < REQUIRED_NEAR);
+                                                }
                                                 refinement_counts[2] += 1;
                                                 refinement_bounds[2] =
                                                     refinement_bounds[2].max(bound);
@@ -749,7 +771,7 @@ fn main() {
             break;
         }
     }
-    if (13..=15).contains(&mass) {
+    if (12..=15).contains(&mass) {
         println!("shape_counts={shape_counts:?} shape_bounds={shape_bounds:?}");
     }
     if far_cap == 6 {

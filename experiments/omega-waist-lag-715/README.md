@@ -1,6 +1,6 @@
-# Excluding maximum folded window masses thirteen through sixteen
+# Excluding maximum folded window masses twelve through sixteen
 
-Consider the prescribed mismatch fractions $2(14\min(j,1)+2\min(j,7))/729$ at lags $0\le j\le715$. No cyclic binary word of length $1458$ matching them can have maximum folded mass thirteen, fourteen, fifteen or sixteen in fourteen consecutive sites. Folding adds the two bits at sites $i$ and $i+729$. The required ordered near-pair count is 556. The bounds below give at most 555 for each of these four maximum masses. The lag-716 result covers all window masses for a longer observation interval. [Lag-716 proof and certificate links](https://github.com/the-omega-institute/trureturing-books/pull/11880)
+Consider the prescribed mismatch fractions $2(14\min(j,1)+2\min(j,7))/729$ at lags $0\le j\le715$. No cyclic binary word of length $1458$ matching them can have maximum folded mass twelve, thirteen, fourteen, fifteen or sixteen in fourteen consecutive sites. Folding adds the two bits at sites $i$ and $i+729$. The required ordered near-pair count is 556. The bounds below give at most 555 for each of these five maximum masses. The lag-716 result covers all window masses for a longer observation interval. [Lag-716 proof and certificate links](https://github.com/the-omega-institute/trureturing-books/pull/11880)
 
 ## Reproduce the exclusion
 
@@ -14,22 +14,24 @@ for unit in separated-pairs anchor-bound; do
 done
 "$scratch/separated-pairs"
 "$scratch/separated-pairs" --lifted
+"$scratch/anchor-bound" 12
 "$scratch/anchor-bound" 13
 "$scratch/anchor-bound" 14
 "$scratch/anchor-bound" 15
 "$scratch/anchor-bound" 16
 ```
 
-The separated pair searches reject every separated $(13,7)$, $(14,7)$ and $(15,6)$ pair in the folded test and every $(16,5)$ pair in the joint layer test. The anchor searches report the following complete counts. Candidates at an upper bound of 556 advance to the next test.
+The separated pair searches reject every separated $(13,7)$, $(14,7)$ and $(15,6)$ pair in the folded test and every $(12,7)$ and $(16,5)$ pair in the joint layer test. The anchor searches report the following complete counts. Candidates at an upper bound of 556 advance to the next test.
 
 | Maximum mass | Compact anchors | Forty-site blocks | Initial bound at least 556 | Blocks admitting a lift among these | Final survivors | Greatest final bound |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 12 | 67,141 | 269,110,920 | 36,792,676 | 11,533,244 | 0 | 555 |
 | 13 | 46,318 | 92,014,163 | 37,493,050 | 12,126,512 | 0 | 555 |
 | 14 | 21,972 | 23,159,865 | 16,307,773 | 6,146,695 | 0 | 555 |
 | 15 | 6,301 | 3,780,660 | 916,029 | 162,822 | 0 | 555 |
 | 16 | 875 | 319,770 | 12,018 | 92 | 0 | 555 |
 
-Maximum masses 8 through 12 remain open at lag 715.
+Maximum masses 8 through 11 remain open at lag 715.
 
 ## Folded constraints
 
@@ -43,11 +45,11 @@ The lower bound excludes $c=0,1$. The polynomial $c(1319-c)-2912$ is concave and
 
 Use consecutive indices when assigning a folded interval to the two binary layers. At a fixed alignment between separated blocks, same- and opposite-layer counts spend the two budgets $A(d)$ and $A(729-d)$, each at most two. Exchanging both layers in one block interchanges these cross tests. Within a block the short same-layer budget is $A(d)=30-4\min(d,7)$. Sites of occupancy $u,v$ force $(u+v-2)_+$ in both layer relations before counting pairs between two singletons. At a long lag with folded count four, the opposite-layer count is two. This gives the parity equation used in the search, with integer same- and opposite-layer budgets still checked after the assignments.
 
-For two fourteen-site windows with thirteen or more intervening sites in each direction, all 27 cross coefficients use long lags. Their sum is the product of the masses. In `separated-pairs.rs`, at depth $r$ the outside-in assignment has determined $2r$ coefficients, and the sum of the rest is at most $4(27-2r)$. At every depth check the completed coefficients, the corresponding internal short-lag forced overlaps, and the remaining mass capacity. At depth seven check the middle thirteen coefficients and the remaining short-lag overlaps. For $(16,5)$ also check the joint binary assignments. The folded $(13,7)$ check visits 85,844 complete candidates and finds none compatible. The folded $(14,7)$ check visits 26 complete candidates and finds none compatible. The folded $(15,6)$ check visits 25,780 complete candidates and finds none compatible. The joint $(16,5)$ check visits 261,008 complete candidates and finds none compatible. Deleting copies can only decrease the tested counts. The corresponding separated caps for anchors of mass thirteen, fourteen, fifteen and sixteen are six, six, five and four.
+For two fourteen-site windows with thirteen or more intervening sites in each direction, all 27 cross coefficients use long lags. Their sum is the product of the masses. In `separated-pairs.rs`, at depth $r$ the outside-in assignment has determined $2r$ coefficients, and the sum of the rest is at most $4(27-2r)$. At every depth check the completed coefficients, the corresponding internal short-lag forced overlaps, and the remaining mass capacity. At depth seven check the middle thirteen coefficients and the remaining short-lag overlaps. For $(12,7)$ and $(16,5)$ also check the joint binary assignments. The folded $(13,7)$ check visits 85,844 complete candidates and finds none compatible. The folded $(14,7)$ check visits 26 complete candidates and finds none compatible. The folded $(15,6)$ check visits 25,780 complete candidates and finds none compatible. The joint $(12,7)$ check visits 12,156,506 complete candidates and finds none compatible. The joint $(16,5)$ check visits 261,008 complete candidates and finds none compatible. Deleting copies can only decrease the tested counts. The corresponding separated caps are six for mass twelve through fourteen, five for mass fifteen, and four for mass sixteen.
 
 ## Counting the exterior
 
-Slide a maximum window to its first occupied site. It loses no copies and gains none by maximality. Reflect and slide if necessary to select the smaller pair of masks of the occupied span in the two orientations. Enumerate the thirteen sites at each end of this anchor and recheck the joined forty-site block. The exterior is a line for distances at most 26 because the other route crosses forty sites. Every exterior fourteen-site window is separated from the anchor. Write $M$ for the anchor mass and $h$ for the exterior cap, initially six for $M=13,14$, five for $M=15$, and four for $M=16$.
+Slide a maximum window to its first occupied site. It loses no copies and gains none by maximality. Reflect and slide if necessary to select the smaller pair of masks of the occupied span in the two orientations. Enumerate the thirteen sites at each end of this anchor and recheck the joined forty-site block. The exterior is a line for distances at most 26 because the other route crosses forty sites. Every exterior fourteen-site window is separated from the anchor. Write $M$ for the anchor mass and $h$ for the exterior cap, initially six for $M=12,13,14$, five for $M=15$, and four for $M=16$.
 
 Let $N$ be the exterior mass and $K_B$ the fixed block's ordered near count. At an exterior copy $i$, let $q_i$ count its exterior neighborhood of radius thirteen, $r_i$ be the maximum mass in its intervals of at most fourteen sites, and $t_i$ count the neighborhood's pairs at distances 14–26. An interval missing the center lies to one side and has its far endpoint within thirteen sites of the center. Extend it within the exterior line to a fourteen-site window containing the center. With $e=q_i-r_i$, rank gaps at least $r_i$ produce $t_i\ge e(e+1)/2$. At integer slope $s$ the excess over $s e-\binom{s}{2}$ is at least $(e-s)(e-s+1)/2$. The first three copies at either end satisfy $e\le0,1,2$ respectively by taking the inward half-window. These triples are disjoint because a forty-site block of mass $M+e'$ requires $e'(e'+1)/2\le4(40-14)$, leaving $N\ge29$. At slopes $1,2,3,4$ the two ends save $0,2,8,20$.
 
@@ -64,11 +66,21 @@ Take the smallest bound over the four slopes, dividing the numerator by the slop
 
 ## Testing exterior shapes
 
-For maximum mass thirteen, fourteen or fifteen, enumerate the compact shapes of exterior windows of the tested mass. Each shape begins at its first occupied site, keeps its original orientation, and fits in fourteen sites. Use one lift of the forty-site block and one lift of the shape. The sum of their internal same-layer counts at each short lag must fit the one budget at that lag. The central anchor and the shape are separated, so the two binary cross counts must each be at most two at every alignment.
+For maximum mass twelve through fifteen, enumerate the compact shapes of exterior windows of the tested mass. Each shape begins at its first occupied site, keeps its original orientation, and fits in fourteen sites. Use one lift of the forty-site block and one lift of the shape. The sum of their internal same-layer counts at each short lag must fit the one budget at that lag. The central anchor and the shape are separated, so the two binary cross counts must each be at most two at every alignment.
 
 If the shape has at least thirteen intervening sites from the forty-site block in both directions, apply the same separated cross test to the whole block. Otherwise unwrap the arc at the close end. In both orders, place the shape and the forty-site block with a gap of $0,\ldots,12$ sites between them. Try both relative exchanges of the shape's layers. On the union, test all positive same-layer counts and both long-lag channels. Its length is at most 66. The union includes every known pair for that placement and omits other pairs, so a budget failure excludes the placement. Every actual window of the tested mass therefore gives a shape retained by this test.
 
 When no shape survives at mass $h$, the exterior cap drops to $h-1$. Recompute the common-center allowance, rank baseline and end scores with that smaller cap. Otherwise, test every pair of retained shapes, including repeats, for folded dot product greater than four at zero alignment. If all pass this strict test, two compact starts cannot differ by at least 27 on the exterior line. The two occupied spans would have at least thirteen intervening sites in each direction because the reverse route crosses the forty-site block. Their dot product would then contribute to a long overlap of four. Thus the occupied spans fit in at most forty exterior sites, of mass at most $3h$ by covering them with three fourteen-site windows. Every center with $r_i=h$ lies in this cover. This gives $\sum_i r_i\le(h-1)N+3h$.
+
+## Maximum mass twelve
+
+The joint $(12,7)$ test checks 12,156,506 complete assignments after the endpoint filters and finds no lift, so the exterior cap is six. Among the 11,533,244 liftable blocks at the threshold, the numbers with zero, one or multiple mass-six shapes are 11,528,881, 3,568 and 795. The cap-five recomputation and the mass-five shape test close the empty sets, including 28 cases that need the cap-four bound. Of the blocks admitting mass six, 199 require the endpoint intersection and rank refinements described below for mass thirteen. These leave 22.
+
+For the last 22 blocks, test all 27 alignments of every ordered pair of retained mass-six shapes, including repeats. Write $C_s(x,y)=\sum_j x_j y_{j-s}$, extending both shapes by zeros outside their fourteen sites. There are 224 ordered pairs. In 84 of them $C_0\le4$, but in all 224 there is some $s\in[-13,13]$ with $C_s>4$.
+
+If two compact starts on the exterior line differed by at least 27, every alignment of their occupied spans would use a long lag. The shortest forward distance is at least $27-13=14$, and the route in the other direction crosses the forty-site block. Each $C_s$ is part of the folded overlap at its corresponding distance. The alignment with $C_s>4$ therefore rules out this separation. This argument also covers shifts that align two doubled sites, since $C_s$ counts all copies.
+
+The mass-six spans fit in at most forty sites, so the rank sum is at most $5N+18$. Using this saving in the ordinary cap-six bound gives $K\le550$ across the 22 blocks. The largest bound over the full mass-twelve search is 555.
 
 ## Maximum mass thirteen
 
