@@ -86,7 +86,7 @@ fn check_four_marks() {
     }
 }
 
-// The newest bit is bit zero. Each window is a directed edge between ten-bit states.
+// The newest bit is bit zero. Each window is a directed edge between eleven-bit states.
 fn cost(window: usize) -> i64 {
     let mut value = 0;
     for (mask, weight) in MASKS.into_iter().zip(WEIGHTS) {
@@ -109,24 +109,24 @@ fn cost(window: usize) -> i64 {
 }
 
 fn check_potential() {
-    let edges: [i64; 2048] = std::array::from_fn(cost);
-    let mut p = [0; 1024];
-    for pass in 1..=36 {
+    let edges: [i64; 4096] = std::array::from_fn(cost);
+    let mut p = [0; 2048];
+    for pass in 1..=37 {
         let mut next = p;
         for (w, &price) in edges.iter().enumerate() {
-            let v = w & 1023;
+            let v = w & 2047;
             next[v] = next[v].min(p[w >> 1] + price);
         }
-        assert_eq!(p == next, pass == 36);
+        assert_eq!(p == next, pass == 37);
         p = next;
     }
     let mut zeros = 0;
     for (w, price) in edges.into_iter().enumerate() {
-        let slack = price + p[w >> 1] - p[w & 1023];
+        let slack = price + p[w >> 1] - p[w & 2047];
         assert!((0..=26).contains(&slack));
         zeros += usize::from(slack == 0);
     }
-    assert_eq!(zeros, 1012);
+    assert_eq!(zeros, 2095);
 }
 
 fn pair(j: usize) -> i64 {

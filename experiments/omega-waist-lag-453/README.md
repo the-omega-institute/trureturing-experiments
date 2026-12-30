@@ -4,7 +4,7 @@ Fix the mismatch fractions $q_j=2(14\min(j,1)+2\min(j,7))/729$. A cyclic binary 
 
 ## Reduction to the possible weights
 
-Put $N=1458$ and $A_j=\sum_{i\bmod N}x_ix_{i+j}$. Since the fraction is $2(A_0-A_j)/N$, the prescribed positive lags give $w=A_0=56+c$ and $A_j=c+4(7-j)_+$, with $0\le c\le673$. At horizon $m$ the unobserved overlaps have sum
+Complement if needed so $w\le729$. Put $N=1458$ and $A_j=\sum_{i\bmod N}x_ix_{i+j}$. Since the fraction is $2(A_0-A_j)/N$, the prescribed positive lags give $w=A_0=56+c$ and $A_j=c+4(7-j)_+$, with $0\le c\le673$. At horizon $m$ the unobserved overlaps have sum
 $$
 U=\sum_{j=m+1}^{N-m-1} A_j=2912-c(2m-111-c).
 $$
@@ -22,11 +22,11 @@ The replay uses integer, symmetric vectors. For $d=\min(i,N-i)=27k+r$ with $0\le
 
 Use the ten backward-offset triples $T=\{0,a,b\}$ with $1\le a<b\le5$. A hit at $i$ means all three positions $i-T$ are occupied. Mark a hit if the preceding six sites have no hit of that type. Two successive marks of a type have forward gap at least $364$. Gaps $1$ through $6$ contradict the definition and gaps $7$ through $363$ align three distinct occupied pairs, exceeding the observed cap of two. If there were four marks, the gaps would be a permutation of $(364,364,365,365)$ or $(364,364,364,366)$. For each type and each gap multiset the replay counts forward pairs between consecutive triples at lags $359$ through $363$. The two triples are disjoint and every counted pair has a different ordered pair of endpoints. Some lag has more than two pairs in all twenty cases. Thus each type has at most three marks.
 
-Let $L$ count the ends of the first seven ones in every run of at least seven. Use bit zero for the newest bit in an eleven-bit window $z$. In the replay the masks $T$ are represented by $(7,11,13,19,21,25,35,37,41,49)$, with weights $b=(9,9,9,7,8,7,4,4,4,2)$. Set $a=(-3,6,6,6,4,1,-6,-14,-1)$ and let $g_T(z)$ indicate a mark. Each window is an edge from its ten-bit prefix to its ten-bit suffix. Its cost is
+Let $L$ count the ends of the first seven ones in every run of at least seven. A marked triple needs offsets through $5+6=11$. Use bit zero for the newest bit in a twelve-bit window $z$. In the replay the masks $T$ are represented by $(7,11,13,19,21,25,35,37,41,49)$, with weights $b=(9,9,9,7,8,7,4,4,4,2)$. Set $a=(-3,6,6,6,4,1,-6,-14,-1)$ and let $g_T(z)$ indicate a mark. Each window is an edge from its eleven-bit prefix to its eleven-bit suffix. Its cost is
 $$
 C(z)=\sum_T b_Tg_T(z)+14[\,z\bmod256=127\,]-z_0\sum_{j=0}^8a_jz_j.
 $$
-Starting with potential zero, replace the potential of each state by the minimum of its current value and the old potential at each incoming edge's prefix plus that edge's cost. Pass 36 is unchanged. The replay checks that $C(z)+p(\mathrm{prefix})-p(\mathrm{suffix})$ is nonnegative for all 2048 windows. The potentials telescope on the cyclic word, so
+Starting with potential zero, replace the potential of each state by the minimum of its current value and the old potential at each incoming edge's prefix plus that edge's cost. Pass 37 is unchanged. The replay checks that $C(z)+p(\mathrm{prefix})-p(\mathrm{suffix})$ is nonnegative for all 4096 windows. The potentials telescope on the cyclic word, so
 $$
 224-c=\sum_{j=0}^8a_j A_j\le 3\sum_T b_T+14L=189+14L.
 $$
@@ -59,4 +59,4 @@ From the repository root run
     rustc --edition=2024 -O -C overflow-checks=yes experiments/omega-waist-lag-453/replay.rs -o /tmp/omega-waist-lag-453
     /tmp/omega-waist-lag-453
 
-The replay checks the 669 integer weight exclusions from the missing mass, the two squared-norm bounds, the 20 four-mark cases, all 2048 local inequalities, and the pair charging tables.
+The replay checks the 669 integer weight exclusions from the missing mass, the two squared-norm bounds, the 20 four-mark cases, all 4096 local inequalities, and the pair charging tables.
