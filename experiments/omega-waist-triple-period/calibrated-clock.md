@@ -276,6 +276,42 @@ For the upper bound use the equal-parity argument in the antipodal section. At d
 
 The finite period cap matters. Repeat either witness $k\ge58$ times and flip a single label at one address in the repeated word. Any lag fraction changes by at most $2/(2916k)<120/S$, so the new word still passes. Its least period is $2916k$. For a shift that changes the original witness, the repeated words disagree at at least $2k$ positions before the flip, and at most two disagreements can be removed. For a shift that fixes the repeated word, the two one-site changes occupy distinct positions unless the shift is zero modulo $2916k$. Hence arbitrarily large primitive periods pass the same eight tolerances.
 
+## How much accuracy the late reading needs
+
+Keep the step and edge of the preceding construction. Keep the early budgets fixed and write $v=v_{1458}$. For all seven early lags or for $\{1,2,4,5,7\}$, the first rival enters at the inclusive late error budget
+$$
+\frac{3158}{3441}-v.
+$$
+For $\{1,2,3,5,7\}$ it enters earlier, at $2678/2918-v$. These thresholds are respectively between $0.000048660$ and $0.000048664$, and between $0.000044079$ and $0.000044083$. More precisely, if the late budget is at least $v-2676/2916$ and strictly below the applicable rival threshold, then the data are feasible and force the same period and parity as before. A smaller budget leaves no compatible history. At equality the rival period is actually attained. These claims use the same phase-mismatch units and the same cap $3644$.
+
+Use the enclosure
+$$
+\frac{91770780259}{10^{11}}<v<\frac{91770780557}{10^{11}}.
+$$
+The calculation tightens the constant bounds used above. For Euler's constant use $n=2^{16}$ and subtract the bracket $[1/(2(n+1)),1/(2n)]$ from the harmonic sum minus $16\log2$. Accumulate each harmonic summand with lower and upper rounding at mesh $10^{-21}$. For $\pi$ use $16\arctan(1/5)-4\arctan(1/239)$, with 18 terms and the next-term bound in each alternating series. Use the same log and exponential bounds and the same order of substitution in the deficit formula. [Harmonic remainder bound](https://github.com/the-omega-institute/trureturing/blob/b382e06148a5c89fafbe93fe9383e335bf6d66e9/D5/S3/Arith/GoldenResource/RobinRationalBasis.lean#L412)
+
+Use the earlier enclosures for the early coordinates. Up through late budget $0.00005$, the integer scan gives the following possible pairs of length and lag-$1458$ half-count.
+
+| Early lags | Pairs allowed by the integer enclosures |
+|---|---|
+| $1$ through $7$ | $(2916,1338)$, $(3441,1579)$ |
+| $1,2,3,5,7$ | $(2916,1338)$, $(2918,1339)$, $(3441,1579)$ |
+| $1,2,4,5,7$ | $(2916,1338)$, $(3441,1579)$ |
+
+Both rival fractions lie above the enclosure for $v$, with $2678/2918<3158/3441$. The target-period fraction $2676/2916$ is below it, and its error is smaller than both rival errors. This proves the claimed thresholds once the rivals are realized. The paired witnesses of the preceding section supply the target-period feasibility.
+
+For the length-$3441$ rival, retain the band $(13i\bmod3441)<1742$. It has thirteen runs, indexed from zero in increasing address. In run $j$ of length $w$, put $k=(j+1)\bmod13$. Let $s=(1,1,1,1,1,1,1,2,2,2,3,4,5,6)$ with indices from zero. If $k<7$, replace the run by three runs of widths $s_k,w-s_k-s_{13-k}-14,s_{13-k}$ separated by seven zeros. Otherwise split it into two runs of total width $w-7$, with the first of width $\lfloor(w-7)/2\rfloor$ and seven zeros between. The resulting cyclic word has half-counts $(33,59,82,104,125,145,164)$ at the seven early lags and $1579$ at lag $1458$.
+
+For length $2918$, use halves of length $1459$. Pack run multiplicities $(6,2,2,0,1,1,16)$ in alternating halves, starting at projected address eight. Extend the last width-seven run by $1200$ and use a slot of width $\max(w+1,7)$ for a run of actual width $w$. The slots end at projected address $1420$. Their extra zero separates occupied slots even when the projection of one half is shifted by one site, as happens at lag $1458=1459-1$. Its early counts equal those of the length-$2916$ witnesses and its lag-$1458$ half-count is $1339$. For both rivals the replay checks every cyclic shift for primitivity, the actual half-counts, and the applicable early budgets against both endpoints of each spectral interval. The length-$2918$ word is used with the five early lags that include lag three. These are actual guarded-edge witnesses at the respective first rival thresholds.
+
+## What the damaged record can certify about calibration
+
+Even with known least period $p=2916$ and all seven early spectral budgets satisfied, a single damaged record cannot in general certify the late spectral calibration at duration $(2e+2)p-1$. In this class the sharp duration for recovering the lag profile is $(2e+2)p$, equal to $11664$ for one permitted error. The earlier common-period upper bound applies with unrestricted weight. At that duration the recovered profile also decides the late-budget test without additional readings.
+
+For the lower bound pack runs with multiplicities $(6,2,2,0,1,1,15)$ of widths one through seven starting at projected address $40$, using the same alternating-half placement, and extend the last packed run by $1199$. The slots end at $1428$. Add a run of width seven at addresses $p-8,\ldots,p-2$. Extend that last run by one position, at $p-1$, to obtain the second word. Both words have period $p$ and the same seven early half-counts as the calibrated words. Their projected occupancies lie in disjoint slots across the halves, including the added run after projected address $1428$. Their weights and antipodal half-counts are $1338$ and $1339$, respectively. Thus the first satisfies the late budget $0.000035$ and the second fails it. At lag eight the counts are $127$ and $128$. The replay verifies both least periods, the counts and the early budgets.
+
+At length $(2e+2)p-1$, delete address $p-1$ from each first cycle. Exactly $2e$ disagreements remain. A common retained record chooses each candidate's value at half of those positions. It obeys the budget of each candidate while their lag profiles and late test verdicts differ. Taking retained prefixes, with a deletion capped at the last address of each original prefix, proves ambiguity at every smaller positive duration. The $8747$ result uses the independent promise that the same history passes the late spectral calibration. The longer result applies with specified period and the early readings alone and determines the late test from the damaged record itself.
+
 ## Reproduction
 
 ```sh

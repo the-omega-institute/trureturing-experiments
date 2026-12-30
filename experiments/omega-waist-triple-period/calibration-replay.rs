@@ -309,20 +309,38 @@ fn check_late_rival(word: &[bool], half_count: usize) {
 
 const SPECTRAL_SCALE: i64 = 10_000_000;
 
+const JOINT_BRACKETS: [(i64, i64); 8] = [
+    (189784, 189789),
+    (341224, 341232),
+    (478207, 478218),
+    (605810, 605824),
+    (726445, 726460),
+    (841531, 841549),
+    (952007, 952027),
+    (9176926, 9177148),
+];
+const JOINT_PADS: [i64; 8] = [2400, 1900, 2100, 2400, 700, 2300, 1500, 350];
+const JOINT_COUNTS: [i64; 8] = [28, 50, 70, 88, 106, 123, 139, 1338];
+const ANTIPODAL_SCALE: i64 = 100_000_000_000;
+const ANTIPODAL_LOWER: i64 = 91_770_780_259;
+const ANTIPODAL_UPPER: i64 = 91_770_780_557;
+
+fn half_count_limits(length: i64, lower: i64, upper: i64, pad: i64, scale: i64) -> (i64, i64) {
+    (
+        (length * (lower - pad) + 2 * scale - 1) / (2 * scale),
+        length * (upper + pad) / (2 * scale),
+    )
+}
+
 fn check_spectral_grid<const N: usize>(
     brackets: [(i64, i64); N],
     pads: [i64; N],
     counts: [i64; N],
 ) {
-    let denominator = 2 * SPECTRAL_SCALE;
     for length in 1..=i64::from(CAP) {
         let limits = std::array::from_fn::<_, N, _>(|index| {
             let (lower, upper) = brackets[index];
-            let pad = pads[index];
-            (
-                (length * (lower - pad) + denominator - 1) / denominator,
-                length * (upper + pad) / denominator,
-            )
+            half_count_limits(length, lower, upper, pads[index], SPECTRAL_SCALE)
         });
         let admitted = limits.iter().all(|(first, last)| first <= last);
         assert_eq!(admitted, length == i64::from(TARGET_PERIOD));
@@ -390,18 +408,9 @@ fn check_spectral_calibration() {
 
 fn check_spectral_antipodal_calibration() {
     let lags = [1, 2, 3, 4, 5, 6, 7, 1458];
-    let brackets = [
-        (189784, 189789),
-        (341224, 341232),
-        (478207, 478218),
-        (605810, 605824),
-        (726445, 726460),
-        (841531, 841549),
-        (952007, 952027),
-        (9176926, 9177148),
-    ];
-    let pads = [2400, 1900, 2100, 2400, 700, 2300, 1500, 350];
-    let counts = [28, 50, 70, 88, 106, 123, 139, 1338];
+    let brackets = JOINT_BRACKETS;
+    let pads = JOINT_PADS;
+    let counts = JOINT_COUNTS;
     check_spectral_grid(brackets, pads, counts);
     for middle in [2, 3] {
         let subset = [0, 1, middle, 4, 6, 7];
@@ -450,7 +459,154 @@ fn check_spectral_antipodal_calibration() {
     assert_eq!(half_mismatch(&second, 8), 126);
 }
 
+fn check_antipodal_tolerance_frontier() {
+    const ALL_EARLY: [usize; 7] = [0, 1, 2, 3, 4, 5, 6];
+    const SHORT_THREE: [usize; 5] = [0, 1, 2, 4, 6];
+    const SHORT_FOUR: [usize; 5] = [0, 1, 3, 4, 6];
+    let expected = [(2916, 1338), (3441, 1579)];
+    for (early, expected) in [
+        (&ALL_EARLY[..], &expected[..]),
+        (
+            &SHORT_THREE[..],
+            &[(2916, 1338), (2918, 1339), (3441, 1579)][..],
+        ),
+        (&SHORT_FOUR[..], &expected[..]),
+    ] {
+        let mut candidates = Vec::new();
+        for length in 1..=i64::from(CAP) {
+            if early.iter().any(|&i| {
+                let (a, b) = JOINT_BRACKETS[i];
+                let (lo, hi) = half_count_limits(length, a, b, JOINT_PADS[i], SPECTRAL_SCALE);
+                lo > hi
+            }) {
+                continue;
+            }
+            let (lo, hi) = half_count_limits(
+                length,
+                ANTIPODAL_LOWER,
+                ANTIPODAL_UPPER,
+                5_000_000,
+                ANTIPODAL_SCALE,
+            );
+            candidates.extend((lo..=hi).map(|count| (length, count)));
+        }
+        assert_eq!(candidates, expected);
+    }
+    // The two rival fractions are above the entire enclosure and the target-period
+    // fraction is below it. Both rival errors exceed the standard 0.000035 budget.
+    assert!(2 * 1338 * ANTIPODAL_SCALE < 2916 * ANTIPODAL_LOWER);
+    assert!(1339_i64 * 3441 < 1579_i64 * 2918);
+    for (length, count) in [(2918, 1339), (3441, 1579)] {
+        assert!(2 * count * ANTIPODAL_SCALE > length * (ANTIPODAL_UPPER + 3_500_000));
+        assert!(2 * count * ANTIPODAL_SCALE < length * (ANTIPODAL_LOWER + 5_000_000));
+    }
+
+    let period = 3441;
+    let band = |i| (13 * i) % period < 1742;
+    let sides = [1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 3, 4, 5, 6];
+    let mut word = vec![false; period];
+    let starts = (0..period).filter(|&i| band(i) && !band((i + period - 1) % period));
+    for (index, start) in starts.enumerate() {
+        let width = (0..period).find(|&w| !band((start + w) % period)).unwrap();
+        let pair = (index + 1) % 13;
+        if pair < 7 {
+            let left = sides[pair];
+            let right = sides[13 - pair];
+            word[start..start + left].fill(true);
+            word[start + left + 7..start + width - right - 7].fill(true);
+            word[start + width - right..start + width].fill(true);
+        } else {
+            let left = (width - 7) / 2;
+            word[start..start + left].fill(true);
+            word[start + left + 7..start + width].fill(true);
+        }
+    }
+    check_tolerance_rival(&word, &[33, 59, 82, 104, 125, 145, 164], &ALL_EARLY, 1579);
+
+    let period = 2918;
+    let mut word = vec![false; period];
+    let mut position = 8;
+    let mut half_offset = 0;
+    for (width, multiplicity) in [6, 2, 2, 0, 1, 1, 16].into_iter().enumerate() {
+        let width = width + 1;
+        for run in 0..multiplicity {
+            let extension = if width == 7 && run == multiplicity - 1 {
+                1200
+            } else {
+                0
+            };
+            let size = width + extension;
+            let start = position + half_offset;
+            word[start..start + size].fill(true);
+            position += (size + 1).max(7);
+            half_offset = period / 2 - half_offset;
+        }
+    }
+    assert_eq!(position, 1420);
+    check_tolerance_rival(&word, &[28, 50, 70, 88, 106, 123, 139], &SHORT_THREE, 1339);
+}
+
+fn check_tolerance_rival(word: &[bool], counts: &[i64; 7], early: &[usize], late: usize) {
+    let length = word.len() as i64;
+    for (i, &count) in counts.iter().enumerate() {
+        assert_eq!(half_mismatch(word, i + 1), count as usize);
+    }
+    for &i in early {
+        let (a, b) = JOINT_BRACKETS[i];
+        let scaled_count = 2 * SPECTRAL_SCALE * counts[i];
+        assert!(length * (b - JOINT_PADS[i]) < scaled_count);
+        assert!(scaled_count < length * (a + JOINT_PADS[i]));
+    }
+    assert_eq!(half_mismatch(word, 1458), late);
+    assert!((1..word.len()).all(|lag| half_mismatch(word, lag) > 0));
+}
+
+fn check_spectral_without_parity() {
+    let period = TARGET_PERIOD as usize;
+    let mut first = vec![false; period];
+    let mut position = 40;
+    let mut half_offset = 0;
+    for (width, multiplicity) in [6, 2, 2, 0, 1, 1, 15].into_iter().enumerate() {
+        let width = width + 1;
+        for run in 0..multiplicity {
+            let extension = if width == 7 && run == multiplicity - 1 {
+                1199
+            } else {
+                0
+            };
+            let size = width + extension;
+            let start = position + half_offset;
+            first[start..start + size].fill(true);
+            position += size.max(7);
+            half_offset = period / 2 - half_offset;
+        }
+    }
+    assert_eq!(position, 1428);
+    first[period - 8..period - 1].fill(true);
+    let mut second = first.clone();
+    second[period - 1] = true;
+    let early = [0, 1, 2, 3, 4, 5, 6];
+    let counts = [28, 50, 70, 88, 106, 123, 139];
+    check_tolerance_rival(&first, &counts, &early, 1338);
+    check_tolerance_rival(&second, &counts, &early, 1339);
+    assert_eq!(first.iter().filter(|&&marked| marked).count(), 1338);
+    assert_eq!(second.iter().filter(|&&marked| marked).count(), 1339);
+    assert_eq!(half_mismatch(&first, 8), 127);
+    assert_eq!(half_mismatch(&second, 8), 128);
+    for errors in 0..=4 {
+        let duration = (2 * errors + 2) * period - 1;
+        let differences = (0..duration)
+            .filter(|&i| i != period - 1 && first[i % period] != second[i % period])
+            .count();
+        assert_eq!(differences, 2 * errors);
+    }
+}
+
 fn main() {
+    check_antipodal_tolerance_frontier();
+    println!("Checked the sharp antipodal tolerance and both competing periods");
+    check_spectral_without_parity();
+    println!("Checked the opposite-parity ambiguity without the antipodal reading");
     check_spectral_antipodal_calibration();
     println!("Checked the period, parity, and witnesses for all eight full-kernel intervals");
     check_spectral_calibration();
