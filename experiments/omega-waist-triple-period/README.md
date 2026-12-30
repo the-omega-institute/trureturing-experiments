@@ -1,0 +1,137 @@
+# A 23-lag test for a clock of length 2187
+
+For a legal reversible gate edge with a uniformly sampled clock phase, let $x_i$ indicate the chosen endpoint at tick $i$. The fraction of mismatched endpoints after a shift by $j$ is $q_j$. The expected edge deficit at that tick is $q_j$ times the fixed deficit for unequal endpoints. Test the target
+$$
+q_j^\star=\frac{2(14\min(j,1)+2\min(j,7))}{729}.
+$$
+This is the gate-edge replay question in [Appendix A](https://github.com/the-omega-institute/trureturing-books/blob/9ac9d9446d6392437b4241f6582e1f6e8901f5cf/books/omega-unification/en/appendix-a-native-rh-waist-period-certificates.md#sec-waist-lag-717-folded-rank). Assume a binary cycle of length $N=2187$. Complement if needed so that the number $w$ of ones is at most $1093$. Write $w=84+c$ and $A_j=\sum_i x_i x_{i+j}$ with indices modulo $N$. Matching through $s$ means $q_j=q_j^\star$ for $0\le j\le s$. For $s\ge7$ the identity $q_j=2(w-A_j)/N$ gives $c=A_7\ge0$ and
+$$
+A_j=c+6(7-j)_+ \qquad (1\le j\le s).
+$$
+
+**Result.** Matching through $724$ forces $w=88$. Among the next $23$ lags the positive excess of mismatch over $56/729$ must sum to at least $4/2187$. In particular no word of this length matches through $747$. If it matches through $746$, the mismatch at $747$ must be at least $172/2187$.
+
+The intermediate bounds depend only on the original prefix and the same test of excess. Write $H_{s,m}=\sum_{j=s+1}^m(c-A_j)_+$, so that $2H_{s,m}/N$ counts the total positive excess for $s\ge7$. Each contributing lag adds at most $c$ units to $H_{s,m}$.
+
+| Match through $s$ | Necessary $w$ | $m$ | $w$ tested | Lower bound on $H_{s,m}$ | At least this many rises |
+|---:|---:|---:|---:|---:|---:|
+| 363 | 87–92 | 453 | 91 | 13 | 2 |
+| 363 | 87–92 | 453 | 92 | 232 | 29 |
+| 453 | 87–90 | 724 | 89 | 203 | 41 |
+| 453 | 87–90 | 724 | 90 | 598 | 100 |
+| 724 | 88 | 747 | 88 | 2 | 1 |
+
+The [original window weight analysis](../ch39-omega-research/replay/waist-original-window-word-weights.md) already gave $87$ through $92$ at $363$. Here the first step is rederived so that the later tests can be replayed independently. Each row gives a necessary condition for the indicated observations. Existence through $363$, $453$ or $724$ at length $2187$ remains open.
+
+## Why the weight settles at 88
+
+Take a window of $m+1$ consecutive bits and count each endpoint twice. Its integer total $Y_i$ at start $i$ has coefficient sum $Q=m+3$. Under agreement to $m$,
+$$
+\sum_iY_i=wQ,\qquad \sum_iY_i^2=cQ^2+336(Q-1).
+$$
+Indeed, after removing the constant $c$ the lag costs are $84$ at zero and $6(7-j)_+$ on each side. The plain window contributes $336(m+1)-672$. Each endpoint row sums to $210$ and the two endpoints have zero residual mutual cost, giving another $4\cdot210+2\cdot84$. These computations need $7\le m\le1093$.
+
+Now $\sum_i(Y_i-r)(Y_i-r-1)\ge0$ for every integer $r$. At $(m,r)=(363,14)$ the required sum at $c=2$ is $-62982$. This expression increases with $c$ since $Q>2r+1$, excluding $c=0,1$ too.
+
+For an upper limit, count the ordered overlaps outside the observations. Reflection, the odd length and $\sum_j A_j=w^2$ give
+$$
+U_m=2\sum_{j=m+1}^{1093}A_j=6720-(2m-167)c+c^2.
+$$
+The half-count $w-A_j$ is subadditive by the Hamming triangle inequality. Each distance at most $1093$ is a sum of at most four distances at most $363$, so $A_j\ge(c-252)_+$. At $m=363$ the bound $U_m\ge1460(c-252)_+$ fails for $13\le c\le1009$. At $453$ and $724$ nonnegativity of $U_m$ leaves at most $9$ and $5$ respectively among $0\le c\le12$.
+
+## The last light weight
+
+At $m=724$ the doubled-end window at $c=3$ still has slack $174$. We now show that a word of this weight agreeing through $723$ would need $A_{724}\ge4$. Thus the mismatch at $724$ would have to **fall** below the plateau. This argument uses the two ends of a moving window together.
+
+Assume $w=87$ and $d=A_{724}-3\le0$. Write
+$$
+e_i=29-\sum_{j=0}^{724}x_{i+j}.
+$$
+The ordinary length-$725$ bit count gives $\sum_i e_i=348$ and $\sum_i e_i^2=720+2d$. Every term $e_i(e_i-1)$ is a nonnegative integer and their sum is at most $372$. Hence $-18\le e_i\le19$.
+
+At phase $i$ let $a_j=x_{i+j}$ and $b_j=x_{i+725+j}$ for $0\le j\le5$. Encode each of these two blocks as $X,Y$ respectively, with bit zero earliest. Use the 64 entries of the fixed integer array $G$ at the head of the six-bit test in the replay, indexed from zero. Define the score
+$$
+\begin{aligned}
+F={}&G[X]-G[Y]-1504b_0-82a_0a_1+74b_0b_2+430b_0b_3+342b_0b_4+540a_0a_5\\
+&+b_0(-2010a_1-2180a_2-1428a_3-636a_4-656a_5)\\
+&+1276a_0b_0-768a_0b_1+e_i(-59-182a_0+2044b_0-768b_1-38a_4+178a_5).
+\end{aligned}
+$$
+To see why no unknown overlap occurs in the sum, let $\Sigma$ sum over the initial phase. The two six-bit blocks have the same histogram. For $j=1,\ldots,5$, $\Sigma b_0a_j=A_{725-j}$. Expanding the interior terms gives
+$$
+(\Sigma e_i a_0,\Sigma e_i a_4,\Sigma e_i a_5)=(138-d,30,18).
+$$
+In the exterior terms cancel the unobserved distances first. For $r=0,1$,
+$$
+\Sigma\left(e_i b_r+a_0\sum_{j=0}^r b_j\right)
+=29\cdot87-\sum_{j=r+1}^{724}A_j.
+$$
+The two values are $225-d$ and $264-d$. Their coefficients $2044,-768$ reproduce both cross terms in $F$. Hence $\Sigma F=88122-3104d$ and
+$$
+\Sigma(119 e_i^2-F)=-2442+3342d<0.
+$$
+
+The following finite inequality contradicts the sign. Each possible $(e,X,Y)$ in the stated ranges with $e'=e+a_0-b_0$ still in range gives an edge
+$$
+(e,X\bmod32,Y\bmod32)\longrightarrow
+(e',\lfloor X/2\rfloor,\lfloor Y/2\rfloor)
+$$
+of cost $119e^2-F$. The new first coordinate follows from sliding the window by one. Every word in question therefore gives a closed walk. Start with zero potential on the $38912$ states. For $27$ synchronous passes, replace each potential by the minimum of its old value and all old incoming predecessor values plus their edge costs. The replay verifies on all $153600$ edges that cost plus start potential minus end potential is nonnegative, with $15715$ equalities. Summing around the walk cancels the potentials. This rules out $d\le0$.
+
+For this calculation both the local score and the finite inequalities matter. A change from a pair of $b$ bits to the corresponding pair of $a$ bits would preserve the total over a cycle but could change an individual edge cost.
+
+## Four finite frequency tests
+
+For $j$ modulo $N$, put $d=\min(j,N-j)$ after reduction. Use the integer table
+$$
+y_0=10^{12},\quad
+y_i=\left\lfloor\frac{y_{i-1}(710d)^2}{(113N)^2(2i)(2i-1)}\right\rfloor
+\quad(1\le i\le8),\qquad
+T_j=\left\lfloor10^{-6}\sum_{i=0}^8(-1)^iy_i\right\rfloor .
+$$
+Then $|T_j-10^6\cos(2\pi j/N)|<2$. Indeed $0<355/113-\pi<3\cdot10^{-7}$ by the alternating series for $16\arctan(1/5)-4\arctan(1/239)$ with six and seven terms in the first series and three and four in the second. The cosine remainder is at most $(355/113)^{18}/18!<1.4\cdot10^{-7}$. All multipliers are below five, so internal floors cost at most $10^{-12}\sum_{i=0}^7(8-i)5^i<1.3\cdot10^{-7}$ before the final floor.
+
+For each row below let $h_j=\sum_k b_k T_{kj\bmod N}$ with positive weights given by the listed pairs. The exact cosine version yields a sum of nonnegative terms $b_k|\sum_s x_s e^{2\pi i ks/N}|^2$ upon summing against $A$. Thus $0\le\sum_{j=0}^{N-1} h_j A_j + 2w^2\sum_k b_k$. Let
+$$
+M=\max_{m<j\le1093}h_j,\qquad
+B_m(c)=wh_0+2\sum_{j=1}^m h_j(c+6(7-j)_+)+M U_m+2w^2\sum_k b_k .
+$$
+With exact agreement through $m$, nonnegative tail counts require $B_m(c)\ge0$. The first three rows give strictly negative values for all indicated $c$, ruling them out. The final column gives the value for the least $c$ in that row.
+
+| $m$ | $c$ | $(k,b_k)$ | $B_m$ at lower endpoint |
+|---:|---:|---|---:|
+| 363 | 9–12 | $(3,2529),(4,3624),(5,1888),(6,1959)$ | $-75081860826$ |
+| 453 | 7–9 | $(3,5101),(4,2585),(5,2314)$ | $-197861312542$ |
+| 724 | 5 | $(2,1)$ | $-808225036$ |
+| 747 | 4 | $(2,521953),(5,239455),(8,130752),(11,67263),(14,29264),(17,8878),(22,1507),(27,502),(32,225),(37,136),(40,66)$ | $-2090092223320$ |
+
+Together the two window tests, the missing mass and the first three rows yield the weight restrictions. The fourth row explains why weight $88$ cannot track the plateau through $747$.
+
+## A price for each missed overlap
+
+For observations through $s<m$, keep $U_m$ as the predicted remaining mass. The actual remaining mass is $U_m+2\sum_{j=s+1}^m(c-A_j)$. Substitution into the same bound gives
+$$
+0\le B_m(c)+2\sum_{j=s+1}^m(M-h_j)(c-A_j).
+$$
+In the five charged intervals the prices $p_j=2(M-h_j)$ are all strictly positive. Thus $\sum p_j(c-A_j)_+\ge-B_m(c)$. List each price $c$ times and sort the list in decreasing order. Any deficit of $H$ units can pay at most the sum of the first $H$ entries, because one lag supplies at most $c$ units. The first prefix whose sum reaches the gap gives the lower bound in the table. Its ceiling after division by $c$ gives the lag bound. For the last interval the largest price $D$ already suffices, since
+$$
+D=1821879991570,\qquad -B_{747}(4)=2090092223320>D.
+$$
+This forces at least two units. For the first table the replay checks every price sign, the five sorted prefixes and the weight exclusions.
+
+## From word length to clock period
+
+The lag-one fraction implies $729\mid L$ for any period $L$, since the number of changes in either direction is $16L/729$. Length $729$ fails at lag $729$, where the cyclic mismatch vanishes. At length $1458$, agreement through $729$ and reflection fix the full sum of mismatch half-counts at
+$$
+1457\cdot56-2\cdot4\sum_{j=1}^6(7-j)=81424.
+$$
+Counting across all shifts gives $v(1458-v)$ for the smaller symbol count $v$. This is increasing for $0\le v\le729$ and the values at $58,59$ straddle $81424$ strictly. This excludes the doubled length at this horizon without needing the earlier cutoff at $717$ in the appendix. Consequently agreement through $747$ requires at least $2916$ ticks. The test gives a sufficient horizon and leaves the first decisive horizon open.
+
+## Integer replay
+
+Run from this directory with a current Rust compiler.
+
+    rustc --edition=2024 -C overflow-checks=yes -D warnings replay.rs -o /tmp/waist-triple
+    /tmp/waist-triple
+
+The replay needs no input or external dependencies. It checks the endpoint graph, the weight exclusions, the spectral budgets and the period lift with integer arithmetic. The analytic error estimate is given above.
