@@ -1,4 +1,4 @@
-# A 23-lag test for a clock of length 2187
+# Clock periods from a mismatch plateau
 
 For a legal reversible gate edge with a uniformly sampled clock phase, let $x_i$ indicate the chosen endpoint at tick $i$. The fraction of mismatched endpoints after a shift by $j$ is $q_j$. The expected edge deficit at that tick is $q_j$ times the fixed deficit for unequal endpoints. Test the target
 $$
@@ -9,7 +9,9 @@ $$
 A_j=c+6(7-j)_+ \qquad (1\le j\le s).
 $$
 
-**Result.** Matching through $724$ forces $w=88$. Among the next $23$ lags the positive excess of mismatch over $56/729$ must sum to at least $4/2187$. In particular no word of this length matches through $747$. Any word matching through $746$ must contain at least $116$ consecutive copies of its majority symbol. The mismatch fraction stays above the plateau for the next $22$ lags, starting at no less than $172/2187$ at lag $747$. At least $19$ of the $22$ mismatches attain the weight-$88$ maximum.
+**Unknown period.** Match through lag $1044$ on any binary clock shorter than $3645$ ticks and only $2916$ ticks remain possible. [The next two readings](#two-more-measurements-with-unknown-period) force a mismatch above the plateau and exclude this remaining length at $1046$. The argument is independent of the threefold exclusion.
+
+**At length 2187.** Matching through $724$ forces $w=88$. Among the next $23$ lags the positive excess of mismatch over $56/729$ must sum to at least $4/2187$. In particular no word of this length matches through $747$. Any word matching through $746$ must contain at least $116$ consecutive copies of its majority symbol. The mismatch fraction stays above the plateau for the next $22$ lags, starting at no less than $172/2187$ at lag $747$. At least $19$ of the $22$ mismatches attain the weight-$88$ maximum.
 
 The intermediate bounds depend only on the original prefix and the same test of excess. Write $H_{s,m}=\sum_{j=s+1}^m(c-A_j)_+$, so that $2H_{s,m}/N$ counts the total positive excess for $s\ge7$. Each contributing lag adds at most $c$ units to $H_{s,m}$.
 
@@ -169,6 +171,51 @@ $$
 $$
 Counting across all shifts gives $v(1458-v)$ for the smaller symbol count $v$. This is increasing for $0\le v\le729$ and the values at $58,59$ straddle $81424$ strictly. This excludes the doubled length at this horizon without needing the earlier cutoff at $717$ in the appendix. Consequently agreement through $747$ requires at least $2916$ ticks. The test gives a sufficient horizon and leaves the first decisive horizon open.
 
+## Two more measurements with unknown period
+
+How far can the same two endpoints reproduce the data when the length is unknown? Fix a single binary cycle of length $L<3645$. Take the starting phase uniform and assume agreement through $1044$. It must have length $2916$ and minority count $117$. Count overlaps of the minority sites. The next two readings obey
+$$
+A_{1045}+A_{1046}\le6,\qquad
+q_{1045}+q_{1046}\ge\frac{456}{2916}.
+$$
+At least one mismatch fraction therefore reaches $228/2916$ against a target of $224/2916$. If either fraction equals the target, the other is at least $232/2916$. On a fixed reversible edge with unequal-endpoint deficit $\Delta>0$, multiply these fractions by $\Delta$ to recover mean deficits. The larger of the two mean deficits therefore exceeds the target by at least $\Delta/729$. Agreement through $1046$ thus requires **at least $3645$ ticks**. This test gives no construction through $1044$ and leaves the first exclusion at length $2916$ open.
+
+**Reduce the length and weight.** This argument works directly with the mismatch data. Let $L$ be any positive word length. At lag one each direction accounts for $16L/729$ changes, hence $L=729r$ for a positive integer $r$. The case $r=1$ has zero mismatch at lag $729$. For $2\le r\le4$, complement if needed and write $w=28r+c\le L/2$. Since $q_j=2(w-A_j)/L$, we have $c=A_7\ge0$ and
+$$
+A_j=c+2r(7-j)_+\quad (1\le j\le1044).
+$$
+Let $Z_i$ count minority bits in the $729$ positions beginning at $i$. Summing over all $L$ starts gives
+$$
+\sum_i Z_i=729w,\qquad
+\sum_i Z_i^2=729^2c+112r\cdot729-224r .
+$$
+The residual diagonal contributes $28r\cdot729$ and the six short lags contribute $4r\sum_{j=1}^6(729-j)(7-j)$. Centering the count at $29$ gives $\sum_i(Z_i-29)^2=729(729-58)(c-r)-224r$. Its nonnegativity forces $c\ge r+1$.
+
+Only charge distinct reflected lags. With $s=\min(1044,\lfloor(L-1)/2\rfloor)$ the remaining ordered mass is
+$$
+R=w(w-1)-84r-2sc\ge0.
+$$
+For even $L$ the remaining mass includes the diameter just once. The quadratic is convex in $c$. At $c=r+1$ and $c=\lfloor L/2\rfloor-28r$ it gives $(-1114,-449344)$ for $r=2$ and $(-948,-913488)$ for $r=3$. For $r=4$ the values at $7,1346$ are $-910,-686478$. Thus only $L=2916$ with $c=5,6$ survives these counts.
+
+**Price both measurements together.** Recompute the cosine table at $L=2916$ by replacing $N$ by $L$ throughout the recurrence. The same error estimate holds at the diameter too. Form $h$ as above with the following frequencies and weights
+$$
+(2,11030),(5,4850),(8,2381),(11,920),(16,360),
+(19,275),(22,120),(27,40),(30,20),(35,5).
+$$
+Reserve lags $1045$ and $1046$ for direct measurement. Put $M=\max_{1047\le j\le1458} h_j$ and $D_j=2(M-h_j)$ at the two reserved lags. Charge only the remaining overlaps at the peak. The squared moduli give a lower bound of zero after adding an error allowance $2w^2\sum_k b_k$. Subtracting the two reserved contributions from $MR$ at their respective prices gives
+$$
+D_{1045}A_{1045}+D_{1046}A_{1046}
+\le w h_0+2\sum_{j=1}^{1044}h_j(c+8(7-j)_+)+M R+40002w^2 .
+$$
+Here the weights sum to $20001$. The diameter has no reflected partner and contributes $h_{1458}A_{1458}\le M A_{1458}$. The peak is $7824721330$ at lag $1200$. The prices are $D_{1045}=12533984410$ and $D_{1046}=12204748480$.
+
+| $c$ | $R$ | Right side |
+|---:|---:|---:|
+| 5 | 2796 | $84988387302$ |
+| 6 | 942 | $-20571756388980$ |
+
+Both prices are positive, excluding $c=6$. Seven units at the cheaper price cost $85433239360$, exceeding the remaining budget by $444852058$. Hence if one of the two lags has its prescribed five overlaps, the other has at most one. Substituting $q_j=2(117-A_j)/2916$ gives the stated readings.
+
 ## Integer replay
 
 Run from this directory with a current Rust compiler.
@@ -176,4 +223,4 @@ Run from this directory with a current Rust compiler.
     rustc --edition=2024 -C overflow-checks=yes -D warnings replay.rs -o /tmp/waist-triple
     /tmp/waist-triple
 
-The replay needs no input or external dependencies. It checks the endpoint graph, the weight exclusions, the spectral budgets, both tail caps, the three gap counts and the period lift with integer arithmetic. The analytic error estimate is given above.
+The replay needs no input or external dependencies. It counts the last two lags jointly at length $2916$, with a separate kernel for that length. It checks the endpoint graph, the weight exclusions, the spectral budgets, both tail caps, the three gap counts and the period lift with integer arithmetic. The analytic error estimate is given above.

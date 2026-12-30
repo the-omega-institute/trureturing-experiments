@@ -1,14 +1,14 @@
-//! Triple-period tests for the prescribed gate-edge mismatch curve.
+//! Triple-period and unknown-length tests for the prescribed gate-edge mismatch curve.
 const N: usize = 2187;
 const LAST: usize = N / 2;
 type Table = [i64; LAST + 1];
 
-fn table(j: usize) -> i64 {
+fn table(j: usize, period: usize) -> i64 {
     let mut term = 1_000_000_000_000_i128;
     let mut sum = term;
     for step in 1_i128..=8 {
         term = term * (710 * j as i128).pow(2)
-            / ((113 * N as i128).pow(2) * (2 * step) * (2 * step - 1));
+            / ((113 * period as i128).pow(2) * (2 * step) * (2 * step - 1));
         if step % 2 == 1 {
             sum -= term;
         } else {
@@ -247,8 +247,92 @@ fn check_gaps(table: &Table) {
     }
 }
 
+// The 729-site Cauchy test and unused mass apply before the period is known.
+fn check_short_periods() {
+    assert!((1..729).all(|j| (16 * j) % 729 != 0));
+    for k in 2..=4_i64 {
+        let n = 729 * k;
+        let s = 1044.min(n / 2 - 1);
+        for w in 28 * k..=n / 2 {
+            let c = w - 28 * k;
+            let second = c * 729 * 729 + 112 * k * 729 - 224 * k;
+            let free = w * (w - 1) - 84 * k - 2 * s * c;
+            let centered = second - 58 * 729 * w + 29 * 29 * n;
+            assert_eq!(centered, 729 * (729 - 58) * (c - k) - 224 * k);
+            if centered >= 0 && free >= 0 {
+                assert_eq!(k, 4);
+                assert!(c == 5 || c == 6);
+            }
+        }
+    }
+}
+
+// Beyond 1044 we bound the two unknown overlaps jointly. The last unpriced
+// lag is the diameter; its ordered mass must appear only once.
+fn check_fourth_period() {
+    const L: usize = 2916;
+    const END: usize = L / 2;
+    const WEIGHTS: [(usize, i64); 10] = [
+        (2, 11030),
+        (5, 4850),
+        (8, 2381),
+        (11, 920),
+        (16, 360),
+        (19, 275),
+        (22, 120),
+        (27, 40),
+        (30, 20),
+        (35, 5),
+    ];
+    let t: [i64; END + 1] = std::array::from_fn(|j| table(j, L));
+    let h: [i64; END + 1] = std::array::from_fn(|j| {
+        WEIGHTS
+            .iter()
+            .map(|&(k, b)| {
+                let u = k * j % L;
+                b * t[u.min(L - u)]
+            })
+            .sum()
+    });
+    assert_eq!(h[0], 20_001_000_000);
+    let peak = *h[1047..].iter().max().unwrap();
+    assert_eq!(peak, 7_824_721_330);
+    assert_eq!(peak, h[1200]);
+    let a = 2 * (peak - h[1045]);
+    let b = 2 * (peak - h[1046]);
+    assert_eq!((a, b), (12_533_984_410, 12_204_748_480));
+    assert!(a > b && b > 0);
+    for (c, mass, bound) in [(5_i64, 2796, 84_988_387_302), (6, 942, -20_571_756_388_980)] {
+        let w = 112 + c;
+        let mut available = w * (w - 1);
+        let mut budget = w * h[0] + 40_002 * w * w;
+        for (j, &v) in h.iter().enumerate().take(1045).skip(1) {
+            let overlap = c + 8 * 7_usize.saturating_sub(j) as i64;
+            available -= 2 * overlap;
+            budget += 2 * v * overlap;
+        }
+        assert_eq!(available, mass);
+        budget += available * peak;
+        assert_eq!(budget, bound);
+        if c == 6 {
+            assert!(budget < 0);
+            continue;
+        }
+        assert_eq!(budget / b, 6);
+        assert_eq!(7 * b - budget, 444_852_058);
+        assert_eq!((budget - 5 * a) / b, 1);
+        assert_eq!((budget - 5 * b) / a, 1);
+        assert_eq!(4 * w - 2 * 6, 456);
+        assert_eq!(2 * (w - 3), 228);
+        assert_eq!(2 * (w - 1), 232);
+        println!("L={L}, w={w}, two-lag overlap cap 6, one plateau leaves at most 1");
+    }
+}
+
 fn main() {
-    let table: Table = std::array::from_fn(table);
+    check_short_periods();
+    check_fourth_period();
+    let table: Table = std::array::from_fn(|j| table(j, N));
     assert_eq!(table[0], 1_000_000);
     assert_eq!(window(363, 2, 14), -62_982);
     check_window_edges();
