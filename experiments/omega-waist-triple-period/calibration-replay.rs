@@ -1,4 +1,4 @@
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 const TARGET_PERIOD: u32 = 2916;
 const CAP: u32 = 3644;
@@ -770,6 +770,33 @@ fn less(left: Fraction, right: Fraction) -> bool {
     i128::from(left.0) * i128::from(right.1) < i128::from(right.0) * i128::from(left.1)
 }
 
+fn adjacent_rivals(count: i64, ranges: &[(i64, i64, i64)]) -> Option<(Fraction, Fraction)> {
+    let period = i64::from(TARGET_PERIOD);
+    let mut lower = (0, 1);
+    let mut upper = (1, 1);
+    for &(length, first, last) in ranges {
+        let numerator = count * length;
+        let floor = numerator / period;
+        let ceiling = (numerator + period - 1) / period;
+        if floor == ceiling && (first..=last).contains(&floor) {
+            return None;
+        }
+        let left = floor.min(last);
+        let right = ceiling.max(first);
+        if left >= first && less(lower, (2 * left, length)) {
+            lower = (2 * left, length);
+        }
+        if right <= last && less((2 * right, length), upper) {
+            upper = (2 * right, length);
+        }
+    }
+    Some((lower, upper))
+}
+
+fn half_gap(lower: Fraction, upper: Fraction) -> Fraction {
+    (upper.0 * lower.1 - lower.0 * upper.1, 2 * lower.1 * upper.1)
+}
+
 fn largest_one_reading_gap(
     ranges: &[(i64, i64, i64)],
 ) -> (Fraction, i64, Fraction, Fraction, usize) {
@@ -777,28 +804,8 @@ fn largest_one_reading_gap(
     let mut best = ((0, 1), 0, (0, 1), (1, 1), 0);
     // The endpoint 1 is always itself a rival at period four for an antipodal lag.
     for count in (2..period / 2).step_by(2) {
-        let mut lower = (0, 1);
-        let mut upper = (1, 1);
-        let mut exact_rival = false;
-        for &(length, first, last) in ranges {
-            let numerator = count * length;
-            let floor = numerator / period;
-            let ceiling = (numerator + period - 1) / period;
-            if floor == ceiling && (first..=last).contains(&floor) {
-                exact_rival = true;
-                break;
-            }
-            let left = floor.min(last);
-            let right = ceiling.max(first);
-            if left >= first && less(lower, (2 * left, length)) {
-                lower = (2 * left, length);
-            }
-            if right <= last && less((2 * right, length), upper) {
-                upper = (2 * right, length);
-            }
-        }
-        if !exact_rival {
-            let radius = (upper.0 * lower.1 - lower.0 * upper.1, 2 * lower.1 * upper.1);
+        if let Some((lower, upper)) = adjacent_rivals(count, ranges) {
+            let radius = half_gap(lower, upper);
             if less(best.0, radius) {
                 best = (radius, count, lower, upper, 1);
             } else if !less(radius, best.0) {
@@ -890,7 +897,9 @@ fn check_optimal_antipodal_lag() {
     let (low_lag, low_periods) = least_lag_for_gap((311, 1090), (105, 368), 1);
     assert_eq!(
         low_periods,
-        [729, 1458, 1465, 2187, 2194, 2201, 2909, 2923, 2930, 2937, 3638]
+        [
+            729, 1458, 1465, 2187, 2194, 2201, 2909, 2923, 2930, 2937, 3638
+        ]
     );
     assert_eq!(low_lag, 234_277_726_573_367_233_276_420_890);
     assert_eq!(low_lag % u128::from(TARGET_PERIOD), 1458);
@@ -901,7 +910,9 @@ fn check_optimal_antipodal_lag() {
     let (high_lag, high_periods) = least_lag_for_gap((263, 368), (779, 1090), 3);
     assert_eq!(
         high_periods,
-        [1097, 1458, 1819, 1833, 2194, 2555, 2569, 2930, 3277, 3291, 3305, 3638]
+        [
+            1097, 1458, 1819, 1833, 2194, 2555, 2569, 2930, 3277, 3291, 3305, 3638
+        ]
     );
     assert_eq!(high_lag, 1_057_890_094_869_078_924_874_875_090);
     assert_eq!(high_lag % u128::from(TARGET_PERIOD), 1458);
@@ -950,6 +961,240 @@ fn check_optimal_antipodal_lag() {
     }
 }
 
+fn fraction_in_lowest_terms(numerator: i64, denominator: i64) -> Fraction {
+    let common = gcd(numerator, denominator);
+    (numerator / common, denominator / common)
+}
+
+fn minimal_divisibility_requirements(values: BTreeSet<u128>) -> Vec<u128> {
+    let mut minimal = Vec::new();
+    for value in values {
+        if !minimal.iter().any(|&divisor| value % divisor == 0) {
+            minimal.push(value);
+        }
+    }
+    minimal
+}
+
+fn least_multiplier(lower: Fraction, upper: Fraction, rivals: &[(i64, i64)]) -> u128 {
+    let mut multiples = vec![1_u128];
+    for &(period, count) in rivals {
+        let point = (2 * count, period);
+        if !less(lower, point) || !less(point, upper) {
+            continue;
+        }
+        let common = gcd(period, 1458);
+        let quotient = period / common;
+        let limit = (period - 2 * count) / common;
+        let divisors = (limit + 1..=quotient).filter(|divisor| quotient % divisor == 0);
+        let mut combinations = BTreeSet::new();
+        for divisor in divisors {
+            for &previous in &multiples {
+                let shared = gcd((previous % divisor as u128) as i64, divisor);
+                combinations.insert(previous / shared as u128 * divisor as u128);
+            }
+        }
+        multiples = minimal_divisibility_requirements(combinations);
+    }
+    multiples[0]
+}
+
+fn check_observation_span_frontier() {
+    let period = i64::from(TARGET_PERIOD);
+    let unavoidable: Vec<_> = (4..=i64::from(CAP))
+        .step_by(4)
+        .filter(|&length| length != period)
+        .map(|length| (length, 1, length / 2 - 1))
+        .collect();
+    let mut gap_budgets = BTreeMap::<u128, Fraction>::new();
+    let mut gap_count = 0;
+    for count in (2..period / 2).step_by(2) {
+        let center_count = (2 * count, period);
+        let Some((left, right)) = adjacent_rivals(count, &unavoidable) else {
+            continue;
+        };
+        let mut lower = BTreeSet::from([fraction_in_lowest_terms(left.0, left.1)]);
+        let mut upper = BTreeSet::from([fraction_in_lowest_terms(right.0, right.1)]);
+        let mut rivals = Vec::new();
+        for length in (1..=i64::from(CAP)).filter(|length| length % 4 != 0) {
+            let first = (length * left.0 / (2 * left.1) + 1).max(1);
+            let last = ((length * right.0 - 1) / (2 * right.1))
+                .min(primitive_half_count_range(length, 1458).1);
+            for half_count in first..=last {
+                let point = fraction_in_lowest_terms(2 * half_count, length);
+                rivals.push((length, half_count));
+                if less(point, center_count) {
+                    lower.insert(point);
+                }
+                if less(center_count, point) {
+                    upper.insert(point);
+                }
+            }
+        }
+        for &a in &lower {
+            for &b in &upper {
+                gap_count += 1;
+                let k = least_multiplier(a, b, &rivals);
+                let radius = half_gap(a, b);
+                let best = gap_budgets.entry(1458 * k).or_insert((0, 1));
+                if less(*best, radius) {
+                    *best = radius;
+                }
+            }
+        }
+    }
+    assert_eq!(gap_count, 5186);
+    let expected = [
+        (1458, (9, 10630274), 1456, 3643, 2918),
+        (4374, (9, 10629548), 4, 2917, 3644),
+        (103518, (8, 8359415), 1408, 3295, 2537),
+        (129762, (2, 2055539), 1436, 3446, 2386),
+        (313470, (8, 8099831), 1396, 2281, 3551),
+        (392202, (2, 2008115), 1424, 3602, 2230),
+        (610902, (1, 999514), 1372, 3628, 2204),
+        (2127222, (8, 7974527), 1456, 3643, 2189),
+        (9420138, (7, 6299012), 1412, 3011, 2092),
+        (23399442, (7, 5318780), 1456, 3643, 2920),
+        (6909422634, (13, 8187346), 1424, 3602, 2273),
+        (1394285249826, (13, 8067850), 1228, 2225, 3626),
+        (6889690844946, (13, 8027506), 1060, 3634, 2209),
+        (12443870163834, (11, 6530329), 1424, 2873, 2273),
+        (13212845916930, (1, 531440), 1456, 2912, 2920),
+        (455448411765378, (3, 1390372), 1424, 3602, 1544),
+        (89032424835061422, (3, 1361872), 1268, 1504, 3622),
+        (614872823747016870, (3, 1356124), 1228, 1496, 3626),
+        (820262589589445778, (5, 2217956), 1424, 2873, 1544),
+        (138624377640616336482, (1, 413792), 1424, 2144, 1544),
+        (42405520721965909868646, (1, 406832), 1268, 1504, 2164),
+        (461353221732332938949010, (1, 405416), 1228, 1496, 2168),
+        (11281114114122224674075410, (1, 402560), 1060, 2176, 1480),
+        (234277726573367233276420890, (1, 401120), 416, 2180, 736),
+    ];
+    let mut best = (0, 1);
+    let mut records = Vec::new();
+    for (lag, radius) in gap_budgets {
+        if less(best, radius) {
+            best = radius;
+            records.push((lag, fraction_in_lowest_terms(radius.0, radius.1)));
+        }
+    }
+    assert_eq!(
+        records,
+        expected.map(|(lag, radius, _, _, _)| (lag, radius))
+    );
+
+    for (lag, radius, count, left_period, right_period) in expected {
+        let ranges: Vec<_> = (1..=i64::from(CAP))
+            .filter(|&length| length != period)
+            .map(|length| {
+                let shift = (lag % length as u128) as i64;
+                let (first, last) = primitive_half_count_range(length, shift);
+                (length, first, last)
+            })
+            .collect();
+        let (lower, upper) = adjacent_rivals(count, &ranges).unwrap();
+        let (numerator, denominator) = half_gap(lower, upper);
+        assert_eq!(fraction_in_lowest_terms(numerator, denominator), radius);
+        let midpoint = (upper.0 * lower.1 + lower.0 * upper.1, denominator);
+        // The separate spectral enclosure at t = 3/50 exceeds every midpoint.
+        assert!(less((0, 1), midpoint));
+        assert!(less(midpoint, (1, 1)));
+        let target_distance = (
+            (2 * count * midpoint.1 - midpoint.0 * period).abs(),
+            period * midpoint.1,
+        );
+        assert!(less(target_distance, radius));
+        if lag == 610902 {
+            const SCALE: i64 = 10_000_000_000_000;
+            const BUDGET: i64 = SCALE / 1_000_000;
+            let (spectral_low, spectral_high) = (9_410_153_334_433, 9_410_153_334_530);
+            let target = (2 * count, period);
+            assert!(less(lower, (spectral_low - BUDGET, SCALE)));
+            assert!(less((spectral_high + BUDGET, SCALE), upper));
+            assert!(less((spectral_high - BUDGET, SCALE), target));
+            assert!(less(target, (spectral_low + BUDGET, SCALE)));
+            check_primitive_witness(period as usize, 1458, count as usize);
+        }
+        for ((num, den), length) in [(lower, left_period), (upper, right_period)] {
+            let scaled = num * length;
+            assert_eq!(scaled % (2 * den), 0);
+            check_primitive_witness(
+                length as usize,
+                (lag % length as u128) as usize,
+                (scaled / (2 * den)) as usize,
+            );
+        }
+    }
+}
+
+fn recover_cycle(retained: &[bool], period_cap: usize) -> Option<Vec<bool>> {
+    if period_cap > (retained.len() + 1) / 4 {
+        return None;
+    }
+    for period in 1..=period_cap {
+        // The first alignment deletes original address zero.
+        let mut counts = vec![[0_usize; 2]; period];
+        for (index, &bit) in retained.iter().enumerate() {
+            counts[(index + 1) % period][usize::from(bit)] += 1;
+        }
+        let minority = |row: [usize; 2]| row[0].min(row[1]);
+        let mut errors: usize = counts.iter().copied().map(minority).sum();
+        for (index, &bit) in retained.iter().enumerate() {
+            if errors <= 1 {
+                break;
+            }
+            let label = usize::from(bit);
+            let from = (index + 1) % period;
+            let to = index % period;
+            errors -= minority(counts[from]);
+            counts[from][label] -= 1;
+            errors += minority(counts[from]);
+            errors -= minority(counts[to]);
+            counts[to][label] += 1;
+            errors += minority(counts[to]);
+        }
+        if errors <= 1 {
+            return Some(counts.iter().map(|row| row[1] > row[0]).collect());
+        }
+    }
+    None
+}
+
+fn check_calibration_decoder() {
+    let cap = CAP as usize;
+    let period = TARGET_PERIOD as usize;
+    let mut word = vec![false; period];
+    word[40..1408].fill(true);
+    for offset in [27, 18, 10, 2] {
+        word[period - offset] = true;
+    }
+    let mut rival = word.clone();
+    rival[period - 2] = false;
+    rival[period - 1] = true;
+    for candidate in [&word, &rival] {
+        assert_eq!(half_mismatch(candidate, 1458), 1372);
+        assert!((1..period).all(|shift| half_mismatch(candidate, shift) > 0));
+    }
+    assert_eq!(half_mismatch(&word, 8), 10);
+    assert_eq!(half_mismatch(&rival, 8), 11);
+    for (deletion, flip) in [(0, 0), (3 * cap + 21, 2 * cap), (4 * cap - 1, 4 * cap - 2)] {
+        let mut retained: Vec<_> = (0..4 * cap)
+            .filter(|&address| address != deletion)
+            .map(|address| word[(217 + address) % period])
+            .collect();
+        retained[flip] = !retained[flip];
+        let decoded = recover_cycle(&retained, cap).unwrap();
+        assert_eq!(decoded.len(), period);
+        assert!(
+            (0..period).any(|shift| (0..period).all(|i| decoded[i] == word[(i + shift) % period]))
+        );
+        assert_eq!(half_mismatch(&decoded, 610902 % period), 1372);
+    }
+    let mut incompatible = vec![false; 23];
+    incompatible[8..10].fill(true);
+    assert!(recover_cycle(&incompatible, 6).is_none());
+}
+
 fn main() {
     check_primitive_lag_capacity();
     check_which_lags_force_parity();
@@ -957,6 +1202,10 @@ fn main() {
     println!("Checked the primitive lag capacity and optimal one-reading tolerance");
     check_optimal_antipodal_lag();
     println!("Checked the all-lag tolerance and smallest maximizing antipodal lag");
+    check_observation_span_frontier();
+    println!("Checked all 24 increases of the single-lag observation-span frontier");
+    check_calibration_decoder();
+    println!("Decoded the calibrated lag from damaged records without assuming the actual period");
     check_single_spectral_reading();
     println!("Checked the single-reading calibration and its first rival");
     check_antipodal_tolerance_frontier();

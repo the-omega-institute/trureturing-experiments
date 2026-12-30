@@ -414,11 +414,60 @@ All factors in both least common multiples are odd, so the lags are admissible. 
 
 For spectral realization keep the guarded deficit $13/14$. Evaluating the same prime-free formula at times $0.006,0.007$ gives intervals $[2595825457205,2595825457232]/10^{13}$ and $[2904096120092,2904096120122]/10^{13}$, which straddle the lower midpoint. Times $0.027,0.028$ give $[7062418085274,7062418085346]/10^{13}$ and $[7210979761367,7210979761440]/10^{13}$, which straddle the upper one. Divide either crossing time by its lag to define the step. For lower recovery witnesses use the first single-reading pair with the long run shortened to width $412$ or $1038$, respectively. The words have even weight and antipodal count $416$ or $1042$, and in each pair the lag-eight counts are $10,11$. The moved-singleton collision and equal-parity upper bound give the same sharp record length for either design.
 
+### The exact trade-off under a lag limit
+
+Suppose the largest allowed displacement is $L$ ticks and the period cap is still $3644$. The table gives the supremum of usable inclusive errors for each $L$. Use the last row with $r\le L$. There is no feasible single-lag calibration if $L<1458$. At an indicated supremum an actual rival reaches an endpoint, so the error budget must stay strictly below that value. The table concerns the displacement between compared sites. Recovering the uniform-phase fraction from damaged data is a separate problem.
+
+| First lag $r$ | New supremum | Target half-count |
+|---:|---:|---:|
+| $1458$ | $9/10630274$ | $1456$ |
+| $4374$ | $9/10629548$ | $4$ |
+| $103518$ | $8/8359415$ | $1408$ |
+| $129762$ | $2/2055539$ | $1436$ |
+| $313470$ | $8/8099831$ | $1396$ |
+| $392202$ | $2/2008115$ | $1424$ |
+| $610902$ | $1/999514$ | $1372$ |
+| $2127222$ | $8/7974527$ | $1456$ |
+| $9420138$ | $7/6299012$ | $1412$ |
+| $23399442$ | $7/5318780$ | $1456$ |
+| $6909422634$ | $13/8187346$ | $1424$ |
+| $1394285249826$ | $13/8067850$ | $1228$ |
+| $6889690844946$ | $13/8027506$ | $1060$ |
+| $12443870163834$ | $11/6530329$ | $1424$ |
+| $13212845916930$ | $1/531440$ | $1456$ |
+| $455448411765378$ | $3/1390372$ | $1424$ |
+| $89032424835061422$ | $3/1361872$ | $1268$ |
+| $614872823747016870$ | $3/1356124$ | $1228$ |
+| $820262589589445778$ | $5/2217956$ | $1424$ |
+| $138624377640616336482$ | $1/413792$ | $1424$ |
+| $42405520721965909868646$ | $1/406832$ | $1268$ |
+| $461353221732332938949010$ | $1/405416$ | $1228$ |
+| $11281114114122224674075410$ | $1/402560$ | $1060$ |
+| $234277726573367233276420890$ | $1/401120$ | $416$ |
+
+For a proof covering all $L$, write $r=1458k$ with $k$ positive and odd. At each even target half-count $c$ take $x=2c/2916$. Discard $x$ if it equals an unavoidable rival, and bound it between its adjacent unavoidable rivals $a_0,b_0$. These are the fractions from periods divisible by four other than $2916$, together with $0,1$. All other periods $q$ have odd shift order. Put $g_0=\gcd(q,1458)$. As $k$ varies, the positive rivals of period $q$ are among $2j/q$ with $1\le j\le(q-g_0)/2$, since $\gcd(q,r)$ is a multiple of $g_0$. Include those in $(a_0,b_0)$ as possible endpoints, keeping the period and count of every interior rival even when its fraction duplicates another period's fraction. For each $x$ the replay takes all pairs $a<x<b$ from these endpoints and $a_0,b_0$.
+
+An interior rival $2j/q$ is absent exactly when $\gcd(q,r)>q-2j$, by the primitive lag capacity formula. Factor out $g_0$ to rewrite this as
+$$
+\gcd(q/g_0,k)>\left\lfloor\frac{q-2j}{g_0}\right\rfloor.
+$$
+Thus $k$ must be a multiple of at least one divisor of $q/g_0$ above that threshold. The divisor $q/g_0$ is always an option, because $j>0$. Every option is odd. To impose a new rival's condition, take all least common multiples of one previous requirement and one new option. Remove any resulting requirement divisible by a smaller one, since its multiples were already covered. Starting from the requirement $1$ gives exactly the union of the allowed sets of multiples. In particular the smallest remaining number gives the first lag $1458k$ at which $(a,b)$ has no rival in its interior. An interior rival equal to $x$ is treated by the same rule.
+
+This search computes the exact upper envelope. At any allowed lag, the actual adjacent rivals for a feasible $x$ are among the listed endpoints, and their gap is included as soon as that lag is allowed. Conversely an interval from the search is free of rivals at its first lag, so the actual gap containing $x$ at that lag has at least its width. This converse also covers an endpoint that is absent at the first lag. The replay checks $5186$ endpoint pairs, compares half-widths by integer cross multiplication, and verifies the two actual neighboring rivals at each strict increase by constructing primitive words. All gaps used at strict increases have width at most $2/401120<1/1458$, so the neighboring odd counts of period $2916$ do not enter them.
+
+The guarded edge of deficit $13/14$ realizes every tabulated midpoint. At $t=3/50$, the prime-free expression for $B(t)/(MD)$ lies in $(1.05123,1.05126)$ by rational interval substitution. Use the bounds for $\gamma_{\mathrm E},\pi$, logarithms and the exponential given in the seven-reading calculation. Every midpoint is in $(0,1)$ and $B(0)=0$, so continuity gives a positive crossing time. Dividing it by the row's lag gives the clock step. The replay checks that the distance from $x$ to its midpoint is strictly smaller than the half-width.
+
+In particular, an inclusive tolerance of $10^{-6}$ first becomes feasible at lag $610902$. At that row the rival fractions are $1707/1814$ and $1037/1102$, the midpoint is $470279/499757$, and the target fraction is $686/729$. The rational step $h=76276432545/10^{18}$ gives a spectral reading between $9410153334433/10^{13}$ and $9410153334530/10^{13}$. Use the constants and rounding in the fixed-lag optimum calculation, with $t=610902h$. Enlarging this enclosure by $10^{-6}$ on both sides stays strictly inside the rival gap. The target lies within $10^{-6}$ of both enclosure endpoints, so this rational step suffices at the stated inclusive budget. The first increase, at lag $4374$, improves the supremum by only about $0.00683\%$.
+
+Once calibrated at lag $610902$, the sharp recovery length is again $8747$ ticks for one unlocated deletion and at most one wrong label. Shorten the long run in the earlier single-reading pair to width $1368$. Its four isolated marks still have projections outside the run, both weights and antipodal counts are $1372$, and their lag-eight counts are $10$ and $11$. These are the two witnesses for the moved-singleton collision at $8746$ ticks. The equal-parity upper bound applies because $610902\equiv1458\pmod{2916}$.
+
 ### Recovering the calibration reading from a finite record
 
 For every $r\equiv1458\pmod{2916}$, the exact worst-case duration needed to determine its uniform-phase mismatch fraction from an uncalibrated record is $14576$ original ticks. The hypotheses are least period at most $3644$, one deletion of unknown address and at most one wrong retained label. This duration applies to inference from the periodic model. Directly pairing observed labels at displacement $r$ requires observing across that displacement.
 
 The [four-row recovery theorem](exact-mixed.md) identifies the word up to rotation in $4\cdot3644=14576$ ticks. For any compatible word of least period $q$, reduce $r$ modulo $q$ and count over one cycle. The fraction is independent of rotation. For sharpness use the all-zero word and the word with one mark at residue $3643$ modulo $3644$. At duration $4\cdot3644-1$, delete the first mark address $3643$ in both words. The second word has two surviving marks and the first has none. A record carrying just one of these two marks fits either word with one wrong label. The two fractions are $0$ and $2/3644$ because $r\equiv2\pmod 4$ and $3644$ is divisible by four, so $r$ does not fix the singleton. The same ambiguity at shorter durations follows by keeping the retained prefix and capping each deletion address at the final original tick. This sharp bound concerns computing the fraction for any record before calibration. The $8747$-tick bound concerns recovering the full profile when the calibration has already been verified.
+
+The replay also implements a decoder at the $4B$ bound for period cap $B$. For a trial period $q\le B$ and deletion address $d$, put each retained label of index $j$ in residue $j+\mathbf{1}_{j\ge d}$ modulo $q$. The minimum number of wrong labels for this alignment is the sum of the minority counts over the residue classes. At least three labels survive in each class, so an alignment costing at most one error has a unique compatible label in each class, given by its majority. To try the next deletion address, only label $d$ changes residue, from $d+1$ to $d$ modulo $q$. Updating those counts and their contributions avoids scanning the record again. The first trial period with an alignment of cost at most one is the least period, since a proper period of its recovered word would already have passed the same test. The four-row theorem makes the recovered cycle unique up to rotation. Counting mismatches on that cycle computes the fraction at any requested lag. This takes $O(BN)$ time and $O(B)$ auxiliary space for a record of original duration $N\ge4B$. The replay exercises the lag-$610902$ calibration with one deletion and one flip, including deletions at both endpoints, and checks an incompatible record.
 
 ## Reproduction
 
