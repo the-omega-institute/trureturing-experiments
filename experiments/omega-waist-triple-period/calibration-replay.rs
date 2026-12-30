@@ -651,7 +651,283 @@ fn check_single_spectral_reading() {
     assert_eq!(half_mismatch(&second, 8), 11);
 }
 
+fn gcd(mut left: i64, mut right: i64) -> i64 {
+    while right != 0 {
+        (left, right) = (right, left % right);
+    }
+    left
+}
+
+fn primitive_half_count_range(period: i64, lag: i64) -> (i64, i64) {
+    let cycles = gcd(period, lag);
+    let order = period / cycles;
+    let upper = cycles * (order / 2) - i64::from(order > 2 && order % 2 == 0);
+    (i64::from(order > 1), upper)
+}
+
+fn primitive_lag_witness(period: usize, lag: usize, count: usize) -> Vec<bool> {
+    let cycles = gcd(period as i64, lag as i64) as usize;
+    let order = period / cycles;
+    let mut word = vec![false; period];
+    if order == 1 {
+        assert_eq!(count, 0);
+        word[0] = true;
+        return word;
+    }
+    assert!(count > 0);
+    if order == 2 && count == cycles {
+        word[..cycles].fill(true);
+        return word;
+    }
+
+    let half = order / 2;
+    let full = count / half;
+    let remainder = count % half;
+    let mut counts = vec![0; cycles];
+    counts[..full].fill(half);
+    let mut complemented = None;
+    if remainder != 0 {
+        counts[full] = remainder;
+    } else if order > 2 && order % 2 == 0 {
+        assert!(full < cycles);
+        counts[full - 1] -= 1;
+        counts[full] = 1;
+        if half == 2 {
+            complemented = Some(full);
+        }
+    } else if full == cycles {
+        complemented = Some(0);
+    }
+    for (class, marks) in counts.into_iter().enumerate() {
+        for index in 0..order {
+            word[(class + index * lag) % period] =
+                (index % 2 == 0 && index < 2 * marks) != (complemented == Some(class));
+        }
+    }
+    word
+}
+
+fn check_primitive_lag_capacity() {
+    for period in 1..=10 {
+        let mut attainable = vec![vec![false; period / 2 + 1]; period];
+        for mask in 0..1_usize << period {
+            let word: Vec<_> = (0..period).map(|index| mask & (1 << index) != 0).collect();
+            if (1..period).all(|lag| half_mismatch(&word, lag) > 0) {
+                for (lag, counts) in attainable.iter_mut().enumerate() {
+                    counts[half_mismatch(&word, lag)] = true;
+                }
+            }
+        }
+        for (lag, counts) in attainable.iter().enumerate() {
+            let (first, last) = primitive_half_count_range(period as i64, lag as i64);
+            for (count, &exists) in counts.iter().enumerate() {
+                assert_eq!(exists, (first..=last).contains(&(count as i64)));
+                if exists {
+                    check_primitive_witness(period, lag, count);
+                }
+            }
+        }
+    }
+}
+
+fn check_primitive_witness(period: usize, lag: usize, count: usize) {
+    let word = primitive_lag_witness(period, lag, count);
+    assert_eq!(half_mismatch(&word, lag), count);
+    assert!((1..period).all(|shift| half_mismatch(&word, shift) > 0));
+}
+
+type Fraction = (i64, i64);
+
+fn less(left: Fraction, right: Fraction) -> bool {
+    i128::from(left.0) * i128::from(right.1) < i128::from(right.0) * i128::from(left.1)
+}
+
+fn largest_one_reading_gap(
+    ranges: &[(i64, i64, i64)],
+) -> (Fraction, i64, Fraction, Fraction, usize) {
+    let period = i64::from(TARGET_PERIOD);
+    let mut best = ((0, 1), 0, (0, 1), (1, 1), 0);
+    // The endpoint 1 is always itself a rival at period four for an antipodal lag.
+    for count in (2..period / 2).step_by(2) {
+        let mut lower = (0, 1);
+        let mut upper = (1, 1);
+        let mut exact_rival = false;
+        for &(length, first, last) in ranges {
+            let numerator = count * length;
+            let floor = numerator / period;
+            let ceiling = (numerator + period - 1) / period;
+            if floor == ceiling && (first..=last).contains(&floor) {
+                exact_rival = true;
+                break;
+            }
+            let left = floor.min(last);
+            let right = ceiling.max(first);
+            if left >= first && less(lower, (2 * left, length)) {
+                lower = (2 * left, length);
+            }
+            if right <= last && less((2 * right, length), upper) {
+                upper = (2 * right, length);
+            }
+        }
+        if !exact_rival {
+            let radius = (upper.0 * lower.1 - lower.0 * upper.1, 2 * lower.1 * upper.1);
+            if less(best.0, radius) {
+                best = (radius, count, lower, upper, 1);
+            } else if !less(radius, best.0) {
+                best.4 += 1;
+            }
+        }
+    }
+    best
+}
+
+fn check_optimal_one_reading() {
+    const LAG: i64 = 1458;
+    let period = TARGET_PERIOD as usize;
+    let ranges: Vec<_> = (1..=i64::from(CAP))
+        .filter(|&length| length != i64::from(TARGET_PERIOD))
+        .map(|length| {
+            let (first, last) = primitive_half_count_range(length, LAG);
+            (length, first, last)
+        })
+        .collect();
+    assert_eq!(
+        largest_one_reading_gap(&ranges),
+        ((18, 21_260_548), 1456, (3638, 3643), (2914, 2918), 1)
+    );
+    check_primitive_witness(3643, LAG as usize, 1819);
+    check_primitive_witness(2918, LAG as usize, 1457);
+
+    const SCALE: i64 = 10_000_000_000_000;
+    let midpoint = (10_615_693, 10_630_274);
+    assert!(less((9_986_283_513_358, SCALE), midpoint));
+    assert!(less(midpoint, (9_986_283_521_482, SCALE)));
+    // The rational step's enclosure allows inclusive error 8.4e-7.
+    let lower = 9_986_283_514_349 - 8_400_000;
+    let upper = 9_986_283_514_452 + 8_400_000;
+    assert!(less((3638, 3643), (lower, SCALE)));
+    assert!(less((upper, SCALE), (2914, 2918)));
+    assert!(less((9_986_283_514_452 - 8_400_000, SCALE), (1456, LAG)));
+    assert!(less((1456, LAG), (9_986_283_514_349 + 8_400_000, SCALE)));
+
+    let half = period / 2;
+    let mut first = vec![false; period];
+    first[..half].fill(true);
+    for offset in [20, 10, 2, 1] {
+        first[half - offset] = false;
+    }
+    first[period - 10] = true;
+    let mut second = first.clone();
+    first[period - 2] = true;
+    second[period - 1] = true;
+    for word in [&first, &second] {
+        assert_eq!(word.iter().filter(|&&value| value).count(), 1456);
+        assert_eq!(half_mismatch(word, half), 1456);
+        assert!((1..period).all(|shift| half_mismatch(word, shift) > 0));
+    }
+    assert_eq!(half_mismatch(&first, 8), 9);
+    assert_eq!(half_mismatch(&second, 8), 10);
+}
+
+fn least_lag_for_gap(lower: Fraction, upper: Fraction, order_divisor: i64) -> (u128, Vec<i64>) {
+    let mut periods = Vec::new();
+    let mut multiple = 1_u128;
+    for length in 1..=i64::from(CAP) {
+        if length % 4 == 0 {
+            continue;
+        }
+        let first = length * lower.0 / (2 * lower.1) + 1;
+        let last = (length * upper.0 - 1) / (2 * upper.1);
+        if first <= last {
+            periods.push(length);
+            let factor = length / gcd(length, 1458 * order_divisor);
+            let shared = gcd((multiple % factor as u128) as i64, factor);
+            multiple = multiple / shared as u128 * factor as u128;
+        }
+    }
+    (1458 * multiple, periods)
+}
+
+fn check_optimal_antipodal_lag() {
+    let ranges: Vec<_> = (4..=i64::from(CAP))
+        .step_by(4)
+        .filter(|&length| length != i64::from(TARGET_PERIOD))
+        .map(|length| (length, 1, length / 2 - 1))
+        .collect();
+    assert_eq!(
+        largest_one_reading_gap(&ranges),
+        ((8, 3_208_960), 416, (622, 2180), (210, 736), 2)
+    );
+
+    let (low_lag, low_periods) = least_lag_for_gap((311, 1090), (105, 368), 1);
+    assert_eq!(
+        low_periods,
+        [729, 1458, 1465, 2187, 2194, 2201, 2909, 2923, 2930, 2937, 3638]
+    );
+    assert_eq!(low_lag, 234_277_726_573_367_233_276_420_890);
+    assert_eq!(low_lag % u128::from(TARGET_PERIOD), 1458);
+    for length in low_periods {
+        assert_eq!(low_lag % length as u128, 0);
+    }
+
+    let (high_lag, high_periods) = least_lag_for_gap((263, 368), (779, 1090), 3);
+    assert_eq!(
+        high_periods,
+        [1097, 1458, 1819, 1833, 2194, 2555, 2569, 2930, 3277, 3291, 3305, 3638]
+    );
+    assert_eq!(high_lag, 1_057_890_094_869_078_924_874_875_090);
+    assert_eq!(high_lag % u128::from(TARGET_PERIOD), 1458);
+    for length in high_periods {
+        assert_eq!((3 * high_lag) % length as u128, 0);
+    }
+    assert!(low_lag < high_lag);
+
+    const SCALE: i64 = 10_000_000_000_000;
+    let low_midpoint = (114_449, 401_120);
+    assert!(less((2_595_825_457_232, SCALE), low_midpoint));
+    assert!(less(low_midpoint, (2_904_096_120_092, SCALE)));
+    assert!(less((311, 1090), (416, 1458)));
+    assert!(less((416, 1458), (105, 368)));
+
+    let high_midpoint = (286_671, 401_120);
+    assert!(less((7_062_418_085_346, SCALE), high_midpoint));
+    assert!(less(high_midpoint, (7_210_979_761_367, SCALE)));
+    assert!(less((263, 368), (1042, 1458)));
+    assert!(less((1042, 1458), (779, 1090)));
+
+    for count in [416, 1042] {
+        let mut first = vec![false; TARGET_PERIOD as usize];
+        first[40..40 + count - 4].fill(true);
+        let period = first.len();
+        for offset in [27, 18, 10] {
+            first[period - offset] = true;
+        }
+        let mut second = first.clone();
+        first[period - 2] = true;
+        second[period - 1] = true;
+        for word in [&first, &second] {
+            assert_eq!(half_mismatch(word, 1458), count);
+            assert!((1..period).all(|shift| half_mismatch(word, shift) > 0));
+        }
+        assert_eq!(half_mismatch(&first, 8), 10);
+        assert_eq!(half_mismatch(&second, 8), 11);
+    }
+    for (lag, length, count) in [
+        (low_lag, 736_u128, 210),
+        (low_lag, 2180, 311),
+        (high_lag, 736, 263),
+        (high_lag, 2180, 779),
+    ] {
+        check_primitive_witness(length as usize, (lag % length) as usize, count);
+    }
+}
+
 fn main() {
+    check_primitive_lag_capacity();
+    check_optimal_one_reading();
+    println!("Checked the primitive lag capacity and optimal one-reading tolerance");
+    check_optimal_antipodal_lag();
+    println!("Checked the all-lag tolerance and smallest maximizing antipodal lag");
     check_single_spectral_reading();
     println!("Checked the single-reading calibration and its first rival");
     check_antipodal_tolerance_frontier();

@@ -335,6 +335,77 @@ For the rival of period $3481$, mark the addresses $2i\cdot1458\bmod3481$, for $
 
 For the target length $p=2916$, mark the long interval starting at address $40$ of width $1374$, together with $p-27,p-18,p-10,p-2$. In a second word move the last singleton to $p-1$. Neither word has an antipodal pair because the projections of the four singleton sites lie outside the long interval. Both have weight and antipodal half-count $1378$, making the target feasible at the lower budget endpoint. The unique long run forces least period $2916$. At lag eight the counts are $10,11$ respectively. These two words give the same one-deletion and $e$-flip collision as the earlier moved-singleton construction at length $(e+2)p-2$. Their common period and even weight also satisfy the earlier upper-bound argument. This proves the exact recovery length throughout the stated budget interval. This calibration uses the full RH kernel as the reference for one actual same-history lag fraction, under the prescribed finite period cap.
 
+## The primitive-word range determines the optimal single reading
+
+For the fixed lag $r=1458$ and period cap $3644$, the supremum of inclusive absolute error budgets that can admit a history and force least period $2916$ with even weight is
+$$
+\frac{9}{10630274}=8.4663857206\ldots\mathbin{\times}10^{-7}.
+$$
+Take the guarded edge of deficit $13/14$ and select the step by the full RH kernel so its lag-$1458$ target is $10615693/10630274$. The viable budgets at that center run from $725/7749469746$ inclusive to the displayed supremum exclusive. An actual word of each of the periods $3643$ and $2918$ reaches the upper endpoint. If the clock step is required to be rational, $36429925112/10^{15}$ on the same edge already permits an inclusive error of $8.4\times 10^{-7}$. The sharp one-deletion, $e$-error recovery length for these calibrated histories remains $(e+2)2916-1$.
+
+### Which counts come from primitive words
+
+Let $p\ge1$ and $r\ge0$ be arbitrary integers. Write $g=\gcd(p,r)$ and $m=p/g$. A binary word of least period $p$ can give exactly the following half-counts at lag $r$:
+$$
+\{0\}\quad(m=1),\qquad
+[1,g\lfloor m/2\rfloor]\cap\mathbb Z\quad(m=2\text{ or }m>1\text{ odd}),
+\qquad
+[1,gm/2-1]\cap\mathbb Z\quad(m>2\text{ even}).
+$$
+The cycles of the shift by $r$ are the classes modulo $g$. Each has length $m$ and contributes at most $\lfloor m/2\rfloor$ transitions from one to zero. Count zero implies that the shift fixes the word, hence $m=1$. Saturation when $m$ is even implies that the shift exchanges both labels at every site. Its square fixes the word, which for a primitive word requires $m\le2$.
+
+For $m=1$, a singleton mark gives period $p$. At $m=2$ the saturated count $g$ comes from one contiguous block of $g$ ones and $g$ zeros, which is primitive. For the rest, put $H=\lfloor m/2\rfloor$. To give one class count $c$, mark precisely the positions $0,2,\ldots,2c-2$ in its $r$-step cyclic order. Every marked site contributes one down-transition. When $0<c<m/2$, the class word is primitive because its exterior gap of zeros is uniquely longest. Complementing a class word preserves its count and period.
+
+To get total $C$, assign count $H$ to the first $k=\lfloor C/H\rfloor$ classes, the nonzero remainder to the next class if present, and zero to the rest. A nonzero remainder is unique among the class counts, so a period must fix that class. If the remainder is zero and $m$ is odd or $m=2$, a proper nonempty block of full classes has a unique start and each full class is primitive. If every class is full and $m$ is odd, complement one full class. Its weight $H+1$ distinguishes it from every other class of weight $H$. The saturated $m=2$ case was handled separately. For even $m>2$ and zero remainder, the excluded saturation ensures that there is a first empty class after the full ones. Transfer one unit of count from the last full class to that empty class. The resulting two partial counts $H-1$ and $1$ distinguish them, except when $H=2$. In that case complement the receiving class so its weight is three and the other partial class has weight one. This again gives a primitive class fixed by every period. In each case a period fixing a class is a multiple of $g$, and every translation within that class is a power of the shift by $r$. Primitivity within that class therefore forces the period to be a multiple of $p$.
+
+### Optimizing the spectral target
+
+At the target period $p=2916$, the measured shift is antipodal and the half-count $C$ satisfies $C\equiv w\pmod2$ for weight $w$. An accepted history of the desired kind must therefore have fraction $x=2C/2916$ for some even $C$ between $2$ and $1458$. For each such $x$, take as rivals the fractions of all primitive words with different periods up to $3644$, using the exact range above. A rival at $x$ prevents any feasible budget from separating that target. Otherwise let $a<x<b$ be the nearest rival fractions on the two sides. They exist because the constant word gives zero and the primitive word $1100$ gives one at $r=1458$. This also excludes $x=1$ from consideration.
+
+Any closed tolerance interval that contains $x$ and excludes every rival must lie inside $(a,b)$. Its radius is strictly below $(b-a)/2$, with the largest limiting radius at center $(a+b)/2$. This bounds every spectral target since it bounds arbitrary real centers. For a rival period $q$, only the floor and ceiling of $qx/2$, clamped to its attainable integer range on the respective sides, can contribute to $a,b$. The Rust replay enumerates all target even counts and rival periods and compares the widths by integer cross products. Its maximum uses $C=1456$ and endpoints
+$$
+a=\frac{3638}{3643},\qquad b=\frac{2914}{2918}.
+$$
+Both endpoints are attained by the class constructions with respective half-counts $1819$ and $1457$. Their midpoint and half-gap are the values stated above. At the midpoint the distance to $x=1456/1458$ is $725/7749469746$. The closest other fraction at period $2916$ lies a grid step $1/1458$ from $x$. Every budget in the stated interval excludes those fractions as well.
+
+For spectral realization use $D=13/14$ and the same $B(t)/(MD)$ formula as in the preceding section. At $t=0.0531148308$ it is below the midpoint and at $t=0.0531148309$ it is above. The rational enclosures, with denominator $10^{13}$, are $[9986283513255,9986283513358]$ and $[9986283521482,9986283521584]$. Both times are less than $\log2$, so the formula applies and is continuous between them. Take any crossing time and divide by $1458$ to obtain the step. At the stated rational step the enclosure is $[9986283514349,9986283514452]/10^{13}$, which gives the claimed rational-step budget by direct interval comparisons with $a,x,b$. The enclosures use the preceding $2^{20}$ harmonic bound and the same rational exponential, logarithm and $\pi$ bounds. The integer replay takes these enclosures as inputs.
+
+### Recovery witnesses at the optimal count
+
+Put $p=2916$ and $H=1458$. Start with marks on $[0,H)$ and clear $H-20,H-10,H-2,H-1$. Add marks at $p-10,p-2$ in the first word and at $p-10,p-1$ in the second. Opposite halves have disjoint projected marks, so both words have weight and antipodal count $1456$. The unique long run beginning at zero makes each primitive. Lag eight gives half-counts $9,10$ respectively: the terminal singleton moves away from the previous singleton at $p-10$, and its forward distances to marks near the cyclic join change by the same total overlap in both words. The replay checks both lag-eight counts directly.
+
+At duration $(e+2)p-2$, delete the moved singleton from the first cycle of each word. The intervening comparison is zero against zero, and the next $e$ full cycles each give two discrepancies. The last partial cycle ends before either moved mark. One flip per cycle can be assigned to each candidate to obtain a common retained record, and prefixes give the shorter ambiguities. The earlier equal-parity argument supplies the matching upper bound. Thus even at the optimal center the spectral calibration specifies a condition on an observed lag fraction of one actual gate history, with the same sharp recovery length.
+
+## Trading a longer observation lag for a larger error budget
+
+Allow the single sample at any positive lag $r\equiv1458\pmod{2916}$. In the same period cap $3644$, the supremum of feasible inclusive error budgets that force least period $2916$ and even weight is
+$$
+\frac{1}{401120}=2.493019545\ldots\mathbin{\times}10^{-6}.
+$$
+The smallest lag at which budgets can approach this supremum is $234277726573367233276420890$ ticks. The 8747-tick recovery threshold counts the damaged record after calibration. Two sites used by a calibration at this lag are $r$ ticks apart in the history.
+
+Every such $r$ is twice an odd integer. If a rival period $q$ is divisible by four, its shift order modulo $q$ is a multiple of four. The exact primitive range is then $1,\ldots,q/2-1$. Also zero and one are always rival fractions, at periods one and four respectively. With these unavoidable rivals, the cross-product scan has two widest gaps of equal size:
+
+| Target half-count | Lower rival | Upper rival | Midpoint |
+|---:|---:|---:|---:|
+| $416$ | $311/1090$ | $105/368$ | $114449/401120$ |
+| $1042$ | $263/368$ | $779/1090$ | $286671/401120$ |
+
+The endpoints in either row are actual fractions at periods $736$ and $2180$. Each half-gap equals $1/401120$. No other target even count has an equally wide available gap. For the two selected counts the opposite parity fractions at period $2916$ are outside the respective gaps.
+
+For each gap the replay lists the periods $q$ not divisible by four whose raw grids have a point strictly inside. It tests $\lfloor aq/2\rfloor+1\le\lceil bq/2\rceil-1$ for its endpoints $a,b$. For these periods the shift order is odd. In the lower gap the fractions are below $2/3$, so any odd order at least three attains the interior counts by the primitive-word range. Suppression therefore requires order one, equivalently $q\mid r$. In the upper gap the fractions lie strictly between $2/3$ and $4/5$. Order one or three suppresses every interior count, while every odd order at least five attains them. Suppression there requires $q\mid3r$.
+
+Write $r=1458k$ with $k$ odd. For the lower gap the least feasible $k$ is the least common multiple of $q/\gcd(q,1458)$ over its interior rival periods. For the upper gap the divisors are $q/\gcd(q,4374)$. The exact scan and least common multiples give:
+
+| Target half-count | Interior rival periods | Least admissible lag |
+|---:|---|---:|
+| $416$ | $729,1458,1465,2187,2194,2201,2909,2923,2930,2937,3638$ | $234277726573367233276420890$ |
+| $1042$ | $1097,1458,1819,1833,2194,2555,2569,2930,3277,3291,3305,3638$ | $1057890094869078924874875090$ |
+
+All factors in both least common multiples are odd, so the lags are admissible. At a smaller lag in either row an actual rival splits that gap. Every other even target count has a strictly smaller gap already among the unavoidable rivals. This proves both the supremum and the smallest lag at which budgets can approach it. At either midpoint, feasible budgets begin at $361/292416480$, the distance to its target fraction, and end just below $1/401120$.
+
+For spectral realization keep the guarded deficit $13/14$. Evaluating the same prime-free formula at times $0.006,0.007$ gives intervals $[2595825457205,2595825457232]/10^{13}$ and $[2904096120092,2904096120122]/10^{13}$, which straddle the lower midpoint. Times $0.027,0.028$ give $[7062418085274,7062418085346]/10^{13}$ and $[7210979761367,7210979761440]/10^{13}$, which straddle the upper one. Divide either crossing time by its lag to define the step. For lower recovery witnesses use the first single-reading pair with the long run shortened to width $412$ or $1038$, respectively. The words have even weight and antipodal count $416$ or $1042$, and in each pair the lag-eight counts are $10,11$. The moved-singleton collision and equal-parity upper bound give the same sharp record length for either design.
+
 ## Reproduction
 
 ```sh
