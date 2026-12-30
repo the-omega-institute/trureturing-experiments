@@ -1550,6 +1550,204 @@ fn check_chiral_reversal(bits: &[bool], right_first: usize, forward: &[[i32; 4]]
     };
     assert_eq!(count_ordered_event(forward), 5);
     assert_eq!(count_ordered_event(&backward), 3);
+    check_clock_reconstruction(&backward, &[period / 2]);
+}
+
+const CLOCK_FIELD: i64 = 58_321;
+const CLOCK_ROOT: i64 = 69;
+
+fn clock_power(mut value: i64, mut exponent: usize) -> i64 {
+    let mut power = 1;
+    while exponent > 0 {
+        if exponent % 2 == 1 {
+            power = power * value % CLOCK_FIELD;
+        }
+        value = value * value % CLOCK_FIELD;
+        exponent /= 2;
+    }
+    power
+}
+
+fn clock_divide(value: i64, divisor: i64) -> i64 {
+    assert_ne!(divisor, 0);
+    value * clock_power(divisor, CLOCK_FIELD as usize - 2) % CLOCK_FIELD
+}
+
+fn clock_evaluate(coefficients: &[i64], root: i64) -> i64 {
+    coefficients.iter().rev().fold(0, |sum, &coefficient| {
+        (root * sum + coefficient) % CLOCK_FIELD
+    })
+}
+
+fn clock_transform(coefficients: &[i64], roots: &[i64]) -> Vec<i64> {
+    roots
+        .iter()
+        .map(|&root| clock_evaluate(coefficients, root))
+        .collect()
+}
+
+fn crossing_triple_slices(directions: &[[i32; 4]], roots: &[i64]) -> [Vec<i64>; 3] {
+    let period = roots.len();
+    let switches: Vec<_> = (0..period)
+        .filter(|&i| chiral_deficit(directions[2 * i + 1], directions[2 * i]) == 7)
+        .collect();
+    assert_eq!(switches.len(), 10);
+    let masks: Vec<_> = (0..period)
+        .map(|lag| {
+            switches.iter().enumerate().fold(0_u16, |mask, (bit, i)| {
+                mask | (u16::from(directions[2 * ((i + lag) % period)] != directions[0]) << bit)
+            })
+        })
+        .collect();
+
+    let crossings = switches.len() as i64;
+    let mut projections: [Vec<i64>; 3] = std::array::from_fn(|_| Vec::with_capacity(period));
+    for &first in &masks {
+        let mut row = [0; 3];
+        for (b, &second) in masks.iter().enumerate() {
+            let count = crossings - 2 * i64::from((first ^ second).count_ones());
+            for (column, value) in row.iter_mut().enumerate() {
+                *value += count * roots[((column + 1) * b) % period];
+            }
+        }
+        for (column, value) in projections.iter_mut().zip(row) {
+            column.push(value.rem_euclid(CLOCK_FIELD));
+        }
+    }
+    projections.map(|row| clock_transform(&row, roots))
+}
+
+fn recover_clock_endpoints(slices: &[Vec<i64>; 3], roots: &[i64]) -> Vec<i64> {
+    let period = roots.len();
+    let supported = &slices[0];
+    assert!([1, 2, 3].into_iter().all(|k| supported[k] != 0));
+    let mut coefficients = vec![0; period];
+    // S_1 sets the scale and S_2 / S_1 is provisionally one.
+    coefficients[1] = 1;
+    coefficients[2] = 1;
+    let mut index = 2;
+    let wrap = loop {
+        let step = if supported[(index + 1) % period] != 0 {
+            1
+        } else {
+            2
+        };
+        let next = (index + step) % period;
+        assert_ne!(supported[next], 0);
+        let ratio = clock_divide(supported[next], slices[step][index]);
+        let coefficient =
+            coefficients[index] * coefficients[step + 1] % CLOCK_FIELD * ratio % CLOCK_FIELD;
+        if next == 1 {
+            break coefficient;
+        }
+        coefficients[next] = coefficient;
+        index = next;
+    };
+    let ratio_power = clock_divide(1, wrap);
+    let ratio = (1..CLOCK_FIELD)
+        .find(|&x| clock_power(x, period) == ratio_power)
+        .unwrap();
+    // Residue zero is reached after residue period - 1 in the frequency walk.
+    coefficients[0] = coefficients[0] * clock_power(ratio, period - 1) % CLOCK_FIELD;
+    let mut power = 1;
+    for coefficient in &mut coefficients[1..] {
+        *coefficient = *coefficient * power % CLOCK_FIELD;
+        power = power * ratio % CLOCK_FIELD;
+    }
+    let reference = clock_evaluate(&coefficients, 1);
+    let scale = clock_divide(1, reference);
+    (0..period)
+        .map(|j| clock_evaluate(&coefficients, roots[(period - j) % period]) * scale % CLOCK_FIELD)
+        .collect()
+}
+
+fn recover_clock_midpoints(
+    directions: &[[i32; 4]],
+    endpoint_signs: &[i64],
+    roots: &[i64],
+) -> Vec<Option<bool>> {
+    let period = roots.len();
+    let switch_indicator: Vec<_> = (0..period)
+        .map(|i| i64::from(endpoint_signs[i] != endpoint_signs[(i + 1) % period]))
+        .collect();
+    let switch_spectrum = clock_transform(&switch_indicator, roots);
+    assert!(switch_spectrum.iter().all(|&value| value != 0));
+    let anchor = switch_indicator
+        .iter()
+        .position(|&value| value == 1)
+        .unwrap();
+    let scale = clock_divide(1, period as i64);
+    let odd = |i: usize| directions[2 * (i % period) + 1];
+
+    (0..period)
+        .map(|j| {
+            if switch_indicator[j] == 0 {
+                return None;
+            }
+            if j == anchor {
+                return Some(false);
+            }
+            let a = (j + period - anchor) % period;
+            let distinct: Vec<_> = (0..period)
+                .filter(|&start| chiral_deficit(odd(start), odd(start + a)) == 8)
+                .collect();
+            let counts: Vec<_> = (0..period)
+                .map(|b| {
+                    distinct
+                        .iter()
+                        .filter(|&&start| {
+                            matches!(chiral_deficit(odd(start), odd(start + b)), 0 | 8)
+                        })
+                        .count() as i64
+                })
+                .collect();
+            let mut spectrum = clock_transform(&counts, roots);
+            for (value, &marked) in spectrum.iter_mut().zip(&switch_spectrum) {
+                *value = clock_divide(*value, marked);
+            }
+            let label = clock_evaluate(&spectrum, roots[anchor]) * scale % CLOCK_FIELD;
+            assert!(matches!(label, 0 | 1));
+            Some(label == 1)
+        })
+        .collect()
+}
+
+fn check_clock_reconstruction(directions: &[[i32; 4]], expected_zeros: &[usize]) {
+    let period = directions.len() / 2;
+    assert!((2..=241).all(|divisor| CLOCK_FIELD % divisor != 0));
+    assert_eq!(clock_power(CLOCK_ROOT, period), 1);
+    assert_ne!(clock_power(CLOCK_ROOT, period / 2), 1);
+    assert_ne!(clock_power(CLOCK_ROOT, period / 3), 1);
+    let roots: Vec<_> = (0..period).map(|k| clock_power(CLOCK_ROOT, k)).collect();
+    let slices = crossing_triple_slices(directions, &roots);
+    let zeros: Vec<_> = slices[0]
+        .iter()
+        .enumerate()
+        .filter_map(|(k, &value)| (value == 0).then_some(k))
+        .collect();
+    assert_eq!(zeros, expected_zeros);
+    let endpoint_signs = recover_clock_endpoints(&slices, &roots);
+    assert!(
+        endpoint_signs
+            .iter()
+            .all(|&value| value == 1 || value == CLOCK_FIELD - 1)
+    );
+    let midpoint_marks = recover_clock_midpoints(directions, &endpoint_signs, &roots);
+    let shift = (0..period)
+        .find(|&shift| {
+            let reference = directions[2 * shift];
+            (0..period).all(|i| {
+                (endpoint_signs[i] == endpoint_signs[0])
+                    == (directions[2 * ((i + shift) % period)] == reference)
+            })
+        })
+        .unwrap();
+    let anchor = midpoint_marks.iter().position(Option::is_some).unwrap();
+    let reference = directions[2 * ((anchor + shift) % period) + 1];
+    for (i, &mark) in midpoint_marks.iter().enumerate() {
+        let payload = directions[2 * ((i + shift) % period) + 1];
+        assert_eq!(mark, (payload[0] != 0).then_some(payload != reference));
+    }
 }
 
 fn check_chiral_return_clock() {
@@ -1584,8 +1782,26 @@ fn check_chiral_return_clock() {
         assert_eq!(half_mismatch(&bits, 2), expected_count_at_two);
         let directions = verify_chiral_return_clock(&bits, &[half + 19], 5, 1372, true);
         if second_different_run == 1 {
+            check_clock_reconstruction(&directions, &[half]);
             check_chiral_reversal(&bits, half + 19, &directions);
+        } else {
+            check_clock_reconstruction(&directions, &[period / 4, half, 3 * period / 4]);
         }
+    }
+
+    for (x, zeros) in [
+        (684, &[0, half][..]),
+        (685, &[0, period / 3, 2 * period / 3]),
+    ] {
+        let mut bits = Vec::with_capacity(period);
+        for coordinate in 0..2 {
+            for ((first, second), length) in pairs.into_iter().zip([42, 43, 1, x, 1, 1, 1370 - x]) {
+                let bit = if coordinate == 0 { first } else { second };
+                bits.extend(std::iter::repeat_n(bit, length));
+            }
+        }
+        let directions = verify_chiral_return_clock(&bits, &[half + 41], 5, 1372, true);
+        check_clock_reconstruction(&directions, zeros);
     }
 
     let alternative_pairs = [
@@ -1608,13 +1824,14 @@ fn check_chiral_return_clock() {
         }
     }
     assert_eq!(odd_weight.iter().filter(|&&bit| bit).count(), 1451);
-    verify_chiral_return_clock(
+    let directions = verify_chiral_return_clock(
         &odd_weight,
         &[half + 19, half + 39, half + 59],
         5,
         1371,
         false,
     );
+    check_clock_reconstruction(&directions, &[]);
 
     for runs in 1_i64..=4 {
         for single_pairs in 1..=runs {
@@ -1646,7 +1863,7 @@ fn main() {
     check_native_return_clock();
     println!("Checked autonomous 2916-step returns and approximate-return competitors");
     check_chiral_return_clock();
-    println!("Checked sharp chiral clocks, all reversal phase reads, and the ordered witness");
+    println!("Checked sharp chiral clocks, reversal, and reconstruction from three-point reads");
     check_single_spectral_reading();
     println!("Checked the single-reading calibration and its first rival");
     check_antipodal_tolerance_frontier();

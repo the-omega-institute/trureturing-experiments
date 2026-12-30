@@ -582,6 +582,38 @@ w_i\ne w_{i+1},\qquad w_{i+2}\ne w_{i+348}.
 $$
 Using the second row of the seven-block table above, the forward successful indices are $586,1477,1997,1998,2915$. For the reversed word $w_{-i}$ they are $1418,2329,2896$. The event probabilities are therefore $5/2916$ and $3/2916$ under uniform odd phase. This event is invariant under cyclic relabelling of the launch while distinguishing the two orientations. The replay executes both rule tables, verifies the histograms for both phases at all $5832$ lag residues, and evaluates the ordered test on the emitted states.
 
+### Reconstructing the signed clock from ordered Gram laws
+
+The complete ordered three-point Gram laws determine the normalized microscopic history for every clock meeting the finite spectral conditions below. The ambiguity consists of a cyclic change of phase origin and independent global exchanges of the endpoint and midpoint labels. The comparison is against all binary histories of the known coarse period on the fixed two-endpoint edge, with the original two-factor splits and scalar-only holds. The argument uses exact integer observation counts. Its first step uses the frequency-marching idea of Bendory, Boumal, Ma, Zhao and Singer, with the observed crossing indicator in the third factor. A second inversion recovers the midpoint labels. [Bispectrum Inversion with Application to Multireference Alignment](https://arxiv.org/abs/1705.00641)
+
+Write $s_i=(-1)^{w_i}$ and $c_i=1_{w_i\ne w_{i+1}}$, with indices in $\mathbb Z/p\mathbb Z$. From an odd start at tick $2i+1$, read the states at offsets $2a-1,2b-1$ for $a,b\in\mathbb Z/p\mathbb Z$, interpreting offsets modulo $2p$. These states are coarse endpoints. The start is a midpoint precisely when its deficit to either endpoint is $1/2$. The two endpoint deficits identify equality of their bits. The observed counts therefore give
+$$
+F(a,b)=\sum_i c_i s_{i+a}s_{i+b}.
+$$
+Use the field $\mathbb F_{58321}$ with primitive $p=2916$-th root $r=69$. Trial division through $241$ proves primality, and $r^p=1$ with $r^{p/2},r^{p/3}\ne1$ verifies the order. Write $S_k=\sum_i s_i r^{ki}$ and $C_k=\sum_i c_i r^{ki}$. Summing in both lag variables gives
+$$
+B(k,l)=\sum_{a,b}F(a,b)r^{ka+lb}=S_kS_lC_{-k-l}.
+$$
+Translation by $i$ in the two lag sums contributes $r^{-ki}$ and $r^{-li}$. Frequency indices are modulo $p$. Both transforms have an inverse with normalization $1/p$.
+
+The conditions are that $C_k\ne0$ for every $k$, and that the set $I=\{k:S_k\ne0\}$ contains $1,2,3$ and has no two consecutive excluded residues on the circle. These conditions hold for both five-run words in the table, the second word's reversal, and the odd-weight five-run word. They also hold for the two delayed-separation words with the same pair labels as the first table but widths $(42,43,1,x,1,1,1370-x)$, where $x=684,685$, and right first only at $p/2+41$. For the five forward words in the order just specified (first table rows, odd-weight word, and the two delayed-separation words), the excluded sets are $\{729,1458,2187\}$, $\{1458\}$, $\varnothing$, $\{0,1458\}$ and $\{0,972,1944\}$. To check the listed sets by sums over crossings use
+$$(1-r^k)S_k=\sum_i(s_i-s_{i-1})r^{ki}$$
+at nonzero $k$ and the sign sum at zero. Both transforms retain the required conditions under reversal for the second word. The reconstruction replay checks the known clocks against the stated conditions.
+
+If a rival has the same data, the nonzero $B(k,1)$ forces $S'_k\ne0$ for every $k\in I$. For any $k\notin I$, $k+1,k-1\in I$. The nonzero $B(k-1,2)$ therefore forces $C'_{-k-1}\ne0$. Now $B(k,1)=0$ forces $S'_k=0$. This gives equality of supports without any symmetry assumption on roots. Put $U_i=S_{i+1}/S_1$, and let $J=I-1$ be its support. For $i,j,i+j\in J$,
+$$
+\frac{B(i+1,j+1)}{B(i+j+1,1)}=\frac{U_iU_j}{U_{i+j}}.
+$$
+If two spectra agree on the observations and $d_i=U'_i/U_i$, then $d_{i+j}=d_i d_j$ on these indices. The residues $0,1,2$ belong to $J$, so $d_0=1$ and $d_2=d_1^2$. Walk forwards through $J$ starting from zero in cyclic order. Each step is of length one or two. The corresponding relations propagate $d_1$ to the power of the unwrapped index. Returning to zero gives $d_1^p=1$. Hence $d_1=r^j$, and the inverse transform shows that the rival sign word is a cyclic translate times one common nonzero scalar. Because both words take values in $\{1,-1\}$, the scalar is $1$ or $-1$. This also gives the decoder: set the provisional first ratio to one, use the observed relation with $(i,j)=(1,1)$ to fix the provisional second ratio, and propagate until the wrap determines the first ratio's $p$-th power. Any root gives a translated answer. Normalize the first recovered sign to one. The decoder uses the $l=1,2,3$ slices of $B$ only.
+
+Having recovered the coarse word, its switch indicator and hence $C$ are known, up to the chosen translation. Let $m_a(i)$ indicate that the two odd vertices at coarse offsets $i,i+a$ are both midpoints of different types. Their deficit is $4/7$, which occurs exactly in this case. The complete odd-phase triple law gives the joint count
+$$
+G_a(b)=\sum_i m_a(i)c_{i+b}.
+$$
+Indeed, conditional on that first pair of deficit $4/7$, the first-to-third deficit is either $0$ or $4/7$ exactly when the third odd vertex is a midpoint. Transforming the lag $b$ gives $\widehat G_a(k)=\widehat m_a(-k) C_k$. There are no zeros of $C_k$, so inverse transformation recovers every bit of $m_a$. This remains true at frequencies missing from $S$. Choose any reconstructed switch $i_0$ as the reference midpoint. For every other switch $j$, $m_{j-i_0}(i_0)$ says whether its midpoint agrees with that reference. Holds are already determined by the endpoint word. This reconstructs the two possible midpoint labels up to a single global exchange. The independent global exchanges preserve all Gram laws: the endpoint pair, midpoint pair and all mixed pairs have fixed deficits $13/14,4/7,1/2$. With either exchange every prescribed crossing remains executable by selecting one of its two orders. Thus the stated equivalence is exact.
+
+The Rust replay computes the mixed observation counts from the six emitted integer histories, reconstructs the signs from the three spectral slices, recovers the midpoint labels by inverse transforms, and checks agreement with the emitted history under a common cyclic shift and the two global exchanges. The known coarse period and the endpoint–midpoint geometry are essential inputs. The recovered history carries no information about the magnitude of the scalar tags used in its execution.
+
 ## Reproduction
 
 ```sh
