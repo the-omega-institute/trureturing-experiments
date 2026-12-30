@@ -1406,7 +1406,7 @@ fn verify_chiral_return_clock(
     one_runs: usize,
     coarse_half_count: usize,
     phase_agreement: bool,
-) {
+) -> Vec<[i32; 4]> {
     let period = bits.len();
     assert_eq!(period, TARGET_PERIOD as usize);
     assert_eq!(half_mismatch(bits, period / 2), coarse_half_count);
@@ -1480,17 +1480,7 @@ fn verify_chiral_return_clock(
     let size = directions.len();
     let mut total_deficit = 0;
     for phase in 0..2 {
-        let deficit: i32 = (phase..size)
-            .step_by(2)
-            .map(|i| {
-                let dot: i32 = directions[i]
-                    .iter()
-                    .zip(directions[(i + lag) % size])
-                    .map(|(x, y)| x * y)
-                    .sum();
-                14 - dot
-            })
-            .sum();
+        let deficit = chiral_phase_deficit(&directions, lag, phase);
         if phase_agreement {
             assert_eq!(deficit * 729, 637 * 14 * period as i32);
         } else {
@@ -1503,6 +1493,63 @@ fn verify_chiral_return_clock(
     assert!(
         (1..size).all(|shift| (0..size).any(|i| directions[i] != directions[(i + shift) % size]))
     );
+    directions.rotate_right(2 * starts[0]);
+    directions
+}
+
+fn chiral_deficit(first: [i32; 4], second: [i32; 4]) -> usize {
+    (14 - first
+        .into_iter()
+        .zip(second)
+        .map(|(a, b)| a * b)
+        .sum::<i32>()) as usize
+}
+
+fn chiral_phase_deficit(directions: &[[i32; 4]], lag: usize, phase: usize) -> i32 {
+    (phase..directions.len())
+        .step_by(2)
+        .map(|i| chiral_deficit(directions[i], directions[(i + lag) % directions.len()]) as i32)
+        .sum()
+}
+
+fn check_chiral_reversal(bits: &[bool], right_first: usize, forward: &[[i32; 4]]) {
+    let period = bits.len();
+    let size = forward.len();
+    let reversed_bits: Vec<_> = (0..period).map(|i| bits[(period - i) % period]).collect();
+    let reversed_right_first: Vec<_> = (0..period)
+        .filter(|&i| i != right_first && bits[i] != bits[(i + 1) % period])
+        .map(|i| period - 1 - i)
+        .collect();
+    let backward = verify_chiral_return_clock(&reversed_bits, &reversed_right_first, 5, 1372, true);
+    assert_eq!(reversed_right_first.len(), 9);
+    assert!((0..size).all(|i| backward[i] == forward[(size - i) % size]));
+
+    let histogram = |directions: &[[i32; 4]], lag, phase| {
+        let mut counts = [0; 29];
+        for i in (phase..size).step_by(2) {
+            counts[chiral_deficit(directions[i], directions[(i + lag) % size])] += 1;
+        }
+        counts
+    };
+    for lag in 0..size {
+        for phase in 0..2 {
+            assert_eq!(
+                histogram(forward, lag, phase),
+                histogram(&backward, lag, phase)
+            );
+        }
+    }
+
+    let count_ordered_event = |directions: &[[i32; 4]]| {
+        (1..size)
+            .step_by(2)
+            .filter(|&i| {
+                directions[i][0] != 0 && directions[(i + 3) % size] != directions[(i + 695) % size]
+            })
+            .count()
+    };
+    assert_eq!(count_ordered_event(forward), 5);
+    assert_eq!(count_ordered_event(&backward), 3);
 }
 
 fn check_chiral_return_clock() {
@@ -1535,7 +1582,10 @@ fn check_chiral_return_clock() {
         }
         assert_eq!(half_mismatch(&bits, 1), 5);
         assert_eq!(half_mismatch(&bits, 2), expected_count_at_two);
-        verify_chiral_return_clock(&bits, &[half + 19], 5, 1372, true);
+        let directions = verify_chiral_return_clock(&bits, &[half + 19], 5, 1372, true);
+        if second_different_run == 1 {
+            check_chiral_reversal(&bits, half + 19, &directions);
+        }
     }
 
     let alternative_pairs = [
@@ -1596,7 +1646,7 @@ fn main() {
     check_native_return_clock();
     println!("Checked autonomous 2916-step returns and approximate-return competitors");
     check_chiral_return_clock();
-    println!("Checked sharp five-run and six-run chiral clocks, including two distinct minimizers");
+    println!("Checked sharp chiral clocks, all reversal phase reads, and the ordered witness");
     check_single_spectral_reading();
     println!("Checked the single-reading calibration and its first rival");
     check_antipodal_tolerance_frontier();

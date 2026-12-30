@@ -562,6 +562,26 @@ The uniform-phase constraint alone also admits an odd-weight coarse word at the 
 
 Here $C=1371$, the weight is $1451$, and the transitions give $f=2,m=0,n=3$. Apply the right factor first at indices $H+19,H+39,H+59$ and the left factor first everywhere else. This makes $a=3,b=0$, hence $K=26$. Consequently the mean has $26C+K=26\cdot1372$, exactly the same target. The even and odd phases separately have deficits $5941/6804$ and $17849/20412$, respectively. Their difference is nonzero. All ten crossings and the holding ticks use the same twenty-one-rule prime-tag construction. The coarse word has a uniquely longest zero run, and the complete microscopic word is primitive by the earlier argument. The replay verifies both phase deficits through their sum, all $5832$ distinct raw states, and the exact return. Thus for the refined clock, parity identification by the original rational fraction requires observing the registered coarse phase or resolving the two phase averages. The uniform mean and minimum native angular cost admit both parities.
 
+### All two-point reads can lose the direction of time
+
+The second five-run clock above and its time reversal have identical distributions of signed Gram deficits at **every lag, separately on both microscopic phases**. They are two legal shortest clocks with exact integer returns. An ordered three-point observation on the same signed histories distinguishes them.
+
+Write $x_i=v_{w_i}$ and let $y_i$ be the odd-tick state between $x_i$ and $x_{i+1}$, using normalized signed directions. Let $A(k)$ be the mean coarse endpoint deficit at lag $k$, and let $c$ count coarse crossings per period $p$. A hold has $y_i=x_i=x_{i+1}$. At a crossing the midpoint has dot product $1/2$ with either endpoint. The vector $(x_i+x_{i+1})/2$ has dot product $(1+1/14)/2=15/28$ with either endpoint. Thus the deficit to a coarse endpoint increases by $1/28$ relative to this linear interpolation whenever the odd tick is a crossing. For an odd microscopic lag this gives, for either starting phase,
+$$
+D_0(2k+1)=D_1(2k+1)=\frac{A(k)+A(k+1)}2+\frac{c}{28p}.
+$$
+For the odd starting phase, shift the comparison to read the crossing at the initial site; its two endpoint lags are $k+1$ and $k$. This identity is independent of the order chosen at each crossing.
+
+Under reversal with tick map $t\mapsto-t$ modulo $2p$, the deficit in phase $e$ at lag $j$ becomes the original deficit in phase $e+j$ modulo two. This follows by shifting the start and exchanging the two arguments of the dot product. For even $j$ the phase stays the same. For odd $j$ the two phase means coincide by the formula. Each phase has exactly $c$ pairs at deficit $1/2$, one for each midpoint, and all other pairs have deficit $0$ or $13/14$. The mean and the midpoint count fix those two remaining counts. Reversal therefore preserves the entire distribution at each lag and phase.
+
+The reverse crossing uses the inverses of the two original factors in reverse order; the original alphabet contains both inverse factors. Reversing the coarse word and applying the prime-tag construction gives a static first-enabled table for that direction as well. It uses the same number of traversals and has all $5832$ raw states distinct before the exact return. Each normalized history is primitive.
+
+For the separation, count odd ticks $t$ at which the state is a crossing midpoint and the even-tick states at $t+3$ and $t+695$ are different. This event uses two entries of the ordered three-point Gram matrix. The deficits from $t$ to $t+3$ and from $t+3$ to $t+695$ must be $1/2$ and $13/14$, respectively. With $t=2i+1$, this is exactly the coarse test
+$$
+w_i\ne w_{i+1},\qquad w_{i+2}\ne w_{i+348}.
+$$
+Using the second row of the seven-block table above, the forward successful indices are $586,1477,1997,1998,2915$. For the reversed word $w_{-i}$ they are $1418,2329,2896$. The event probabilities are therefore $5/2916$ and $3/2916$ under uniform odd phase. This event is invariant under cyclic relabelling of the launch while distinguishing the two orientations. The replay executes both rule tables, verifies the histograms for both phases at all $5832$ lag residues, and evaluates the ordered test on the emitted states.
+
 ## Reproduction
 
 ```sh
