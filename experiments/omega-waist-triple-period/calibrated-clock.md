@@ -644,6 +644,23 @@ In addition to the six clocks of the preceding reconstruction, the replay uses t
 
 The first has the same two phase values as the odd-weight example, while the other two have $637/729$ in each phase. In the first row five crossings are even and five odd, so the alternating mode vanishes already over the integers. The second row has crossing counts $(3,2,3,2)$ modulo four, so both primitive fourth-root modes vanish. In the last row each midpoint type appears five times. The replay executes all nine integer tables, checks the spectral conditions and uses six actual pair counts to recover the ten midpoint labels of each clock under the same cyclic shift as its endpoint word.
 
+### Identical pair laws can hide different midpoint words
+
+Fix the first table's half-pair labels and choose widths $(32,32,335,351,22,351,335)$. The crossing sites in increasing order are
+$$
+31,398,771,1122,1489,1521,1856,2207,2580,2915.
+$$
+Choose the midpoint labels $0101110000$ and $0000111010$ on this list. They are realized by right-first sites $1489,2207,2915$ and $398,1122,1489,1856,2207,2580,2915$, respectively. Both words have opposite midpoint labels at all three antipodal crossing pairs. They have the same coarse half-count $1372$, and both calibrate to $637/729$ in each phase with twenty traversals and an exact $5832$-tick integer return. The common primitive endpoint word fixes the alignment. The midpoint words are distinct even after permitting a global midpoint exchange.
+
+For a pair of crossing sites with increasing indices $i,j$, its unordered circular distance is $min(j-i,p-j+i)$. Count it if its midpoint labels differ. Both words have precisely the following common multiset of counted distances:
+$$
+egin{aligned}
+335,351,367,367,373,399,686,718,718,734,734,750,1059,1085,\
+1091,1091,1107,1123,1394,1426,1426,1458,1458,1458.
+end{aligned}
+$$
+This is obtained by listing the $4cdot6=24$ pairs with one member of each label. The common multiset determines the odd-to-odd counts of deficit $4/7$, with multiplicity two at the antipodal lag. At every even lag the crossing locations and held endpoints also fix the midpoint-pair total and all cases involving endpoints. At every odd lag midpoint labels have no effect, since the other state is an endpoint. Thus the two clocks have the same full phase-resolved two-point deficit histograms at every lag. They also have the same mixed three-point data $F$ used in the endpoint reconstruction. These data cannot determine the midpoint word uniformly, even with a known endpoint word and a nonvanishing crossing spectrum. The replay checks the histograms directly and distinguishes the clocks with an odd-phase ordered triple at offsets $(0,670,734)$. Require that the first and second states be different midpoints, and the third be a midpoint. The first word gives zero occurrences and the second gives one. In the second word the successful starting crossing is $1521$.
+
 ## Reproduction
 
 ```sh

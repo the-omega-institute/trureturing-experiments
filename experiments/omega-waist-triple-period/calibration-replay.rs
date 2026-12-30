@@ -1524,21 +1524,7 @@ fn check_chiral_reversal(bits: &[bool], right_first: usize, forward: &[[i32; 4]]
     assert_eq!(reversed_right_first.len(), 9);
     assert!((0..size).all(|i| backward[i] == forward[(size - i) % size]));
 
-    let histogram = |directions: &[[i32; 4]], lag, phase| {
-        let mut counts = [0; 29];
-        for i in (phase..size).step_by(2) {
-            counts[chiral_deficit(directions[i], directions[(i + lag) % size])] += 1;
-        }
-        counts
-    };
-    for lag in 0..size {
-        for phase in 0..2 {
-            assert_eq!(
-                histogram(forward, lag, phase),
-                histogram(&backward, lag, phase)
-            );
-        }
-    }
+    assert_same_chiral_pair_histograms(forward, &backward);
 
     let count_ordered_event = |directions: &[[i32; 4]]| {
         (1..size)
@@ -1861,6 +1847,41 @@ fn check_clock_reconstruction_allowing_holes(
     }
 }
 
+fn assert_same_chiral_pair_histograms(first: &[[i32; 4]], second: &[[i32; 4]]) {
+    let size = first.len();
+    let histogram = |directions: &[[i32; 4]], lag, phase| {
+        let mut counts = [0; 29];
+        for i in (phase..size).step_by(2) {
+            counts[chiral_deficit(directions[i], directions[(i + lag) % size])] += 1;
+        }
+        counts
+    };
+    for lag in 0..size {
+        for phase in 0..2 {
+            assert_eq!(histogram(first, lag, phase), histogram(second, lag, phase));
+        }
+    }
+}
+
+fn check_midpoint_pair_collision(first: &[[i32; 4]], second: &[[i32; 4]]) {
+    assert_ne!(first, second);
+    assert_same_chiral_pair_histograms(first, second);
+    let size = first.len();
+    let count = |directions: &[[i32; 4]]| {
+        (1..size)
+            .step_by(2)
+            .filter(|&i| {
+                let initial = directions[i];
+                let near = directions[(i + 670) % size];
+                let far = directions[(i + 734) % size];
+                chiral_deficit(initial, near) == 8 && matches!(chiral_deficit(initial, far), 0 | 8)
+            })
+            .count()
+    };
+    assert_eq!(count(first), 0);
+    assert_eq!(count(second), 1);
+}
+
 fn check_chiral_return_clock() {
     let period = TARGET_PERIOD as usize;
     let half = period / 2;
@@ -1993,6 +2014,23 @@ fn check_chiral_return_clock() {
         check_clock_reconstruction_allowing_holes(&directions, endpoint_zeros, marker_zeros);
     }
 
+    let mut collision_bits = Vec::with_capacity(period);
+    for coordinate in 0..2 {
+        for ((first, second), length) in pairs.into_iter().zip([32, 32, 335, 351, 22, 351, 335]) {
+            let bit = if coordinate == 0 { first } else { second };
+            collision_bits.extend(std::iter::repeat_n(bit, length));
+        }
+    }
+    let first = verify_chiral_return_clock(&collision_bits, &[1489, 2207, 2915], 5, 1372, true);
+    let second = verify_chiral_return_clock(
+        &collision_bits,
+        &[398, 1122, 1489, 1856, 2207, 2580, 2915],
+        5,
+        1372,
+        true,
+    );
+    check_midpoint_pair_collision(&first, &second);
+
     for runs in 1_i64..=4 {
         for single_pairs in 1..=runs {
             for opposite_pairs in 0..=runs - single_pairs {
@@ -2023,7 +2061,9 @@ fn main() {
     check_native_return_clock();
     println!("Checked autonomous 2916-step returns and approximate-return competitors");
     check_chiral_return_clock();
-    println!("Checked sharp chiral clocks, reversal, and reconstruction from three-point reads");
+    println!(
+        "Checked sharp chiral clocks, six-read reconstruction and midpoint pair-law collision"
+    );
     check_single_spectral_reading();
     println!("Checked the single-reading calibration and its first rival");
     check_antipodal_tolerance_frontier();
