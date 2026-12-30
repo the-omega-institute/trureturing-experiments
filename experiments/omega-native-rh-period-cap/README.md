@@ -32,64 +32,64 @@ Here $`H\in\mathcal C_P`$ means a Gram matrix induced by a law in the respective
 
 **Main theorem.** Use the frozen classical RH declaration to supply the strict Gram theorem’s `RiemannHypothesis` argument. For each fixed integer $`P\ge2`$ there is $`\Delta_P>0`$ such that, for $`0<\Delta<\Delta_P`$:
 
-1. The stationary threshold is
+**Stationary threshold.** The stationary threshold is
 
-   ```math
-   T^{\mathrm{stat}}_P(\Delta)=\left\lfloor\frac P2\right\rfloor+2.
-   ```
+```math
+T^{\mathrm{stat}}_P(\Delta)=\left\lfloor\frac P2\right\rfloor+2.
+```
 
-   Exact native matching holds on the preceding $`\lfloor P/2\rfloor+1`$ stations. On the first excluding window an explicit linear inequality gives a strictly positive minimax error of order at least $`\Delta\log(1/\Delta)`$.
+Exact native matching holds on the preceding $`\lfloor P/2\rfloor+1`$ stations. On the first excluding window an explicit linear inequality gives a strictly positive minimax error of order at least $`\Delta\log(1/\Delta)`$.
 
-2. Arbitrary-phase laws match exactly on $`P`$ consecutive stations, and
+**Arbitrary-phase thresholds.** Arbitrary-phase laws match exactly on $`P`$ consecutive stations, and
 
-   ```math
-   P+1\le T^{\mathrm{arb}}_P(\Delta)\le d(P)+1,
-   \qquad d(P)=\sum_{p=1}^{P}\varphi(p).
-   ```
+```math
+P+1\le T^{\mathrm{arb}}_P(\Delta)\le d(P)+1,
+\qquad d(P)=\sum_{p=1}^{P}\varphi(p).
+```
 
-   Here $`\varphi`$ is Euler's totient, with $`\varphi(1)=1`$. The exact small-spacing thresholds and the distinct universal rank thresholds are
+Here $`\varphi`$ is Euler's totient, with $`\varphi(1)=1`$. The exact small-spacing thresholds and the distinct universal rank thresholds are
 
-   | Period cap $`P`$ | Stationary target threshold | Arbitrary-phase target threshold | First universal rank-obstruction window |
-   | --- | ---: | ---: | ---: |
-   | $`1`$ | $`2`$ | $`2`$ | $`2`$ |
-   | $`2`$ | $`3`$ | $`3`$ | $`3`$ |
-   | $`3`$ | $`3`$ | $`4`$ | $`5`$ |
-   | $`4`$ | $`4`$ | $`5`$ | $`7`$ |
-   | $`5\le P\le8`$ | $`\lfloor P/2\rfloor+2`$ | $`P+1`$ | $`d(P)+1`$ |
-   | fixed $`P\ge9`$ | $`\lfloor P/2\rfloor+2`$ | between $`P+1`$ and $`d(P)+1`$ | $`d(P)+1`$ |
+| Period cap $`P`$ | Stationary target threshold | Arbitrary-phase target threshold | First universal rank-obstruction window |
+| --- | ---: | ---: | ---: |
+| $`1`$ | $`2`$ | $`2`$ | $`2`$ |
+| $`2`$ | $`3`$ | $`3`$ | $`3`$ |
+| $`3`$ | $`3`$ | $`4`$ | $`5`$ |
+| $`4`$ | $`4`$ | $`5`$ | $`7`$ |
+| $`5\le P\le8`$ | $`\lfloor P/2\rfloor+2`$ | $`P+1`$ | $`d(P)+1`$ |
+| fixed $`P\ge9`$ | $`\lfloor P/2\rfloor+2`$ | between $`P+1`$ and $`d(P)+1`$ | $`d(P)+1`$ |
 
-3. At cap $`3`$, the following are exact errors for all sufficiently small $`\Delta`$:
+**Exact small-cap errors.** At cap $`3`$, the following are exact errors for all sufficiently small $`\Delta`$:
 
-   ```math
-   E^{\mathrm{stat}}_{3,3}=\frac{u_2-u_1}{2},\qquad
-   E^{\mathrm{arb}}_{3,3}=0,
-   ```
+```math
+E^{\mathrm{stat}}_{3,3}=\frac{u_2-u_1}{2},\qquad
+E^{\mathrm{arb}}_{3,3}=0,
+```
 
-   ```math
-   E^{\mathrm{arb}}_{3,4}=E^{\mathrm{stat}}_{3,4}
-   =\frac{u_3+u_2-u_1}{3},\qquad
-   E^{\mathrm{arb}}_{3,5}=E^{\mathrm{stat}}_{3,5}
-   =\frac{u_3+u_4-u_1}{3}.
-   ```
+```math
+E^{\mathrm{arb}}_{3,4}=E^{\mathrm{stat}}_{3,4}
+=\frac{u_3+u_2-u_1}{3},\qquad
+E^{\mathrm{arb}}_{3,5}=E^{\mathrm{stat}}_{3,5}
+=\frac{u_3+u_4-u_1}{3}.
+```
 
-   At cap $`4`$, $`E^{\mathrm{arb}}_{4,5}=(u_4+u_3-u_1)/3`$. At cap $`2`$, $`E^{\mathrm{arb}}_{2,3}=E^{\mathrm{stat}}_{2,3}=u_2`$.
+At cap $`4`$, $`E^{\mathrm{arb}}_{4,5}=(u_4+u_3-u_1)/3`$. At cap $`2`$, $`E^{\mathrm{arb}}_{2,3}=E^{\mathrm{stat}}_{2,3}=u_2`$.
 
-4. For every $`\Delta>0`$, without stationarity, the universal annihilator, with $`\Phi_p`$ the $`p`$-th cyclotomic polynomial,
+**Universal rank obstruction.** For every $`\Delta>0`$, without stationarity, the universal annihilator, with $`\Phi_p`$ the $`p`$-th cyclotomic polynomial,
 
-   ```math
-   Q_P(z)=\prod_{p=1}^{P}\Phi_p(z)=\sum_{j=0}^{d(P)}c_jz^j
-   ```
+```math
+Q_P(z)=\prod_{p=1}^{P}\Phi_p(z)=\sum_{j=0}^{d(P)}c_jz^j
+```
 
-   forces singularity on $`d(P)+1`$ consecutive stations and gives the positive error bound
+forces singularity on $`d(P)+1`$ consecutive stations and gives the positive error bound
 
-   ```math
-   E^{\mathrm{arb}}_{P,d(P)+1}(\Delta)
-   \ge\frac{c^T G^{(d(P)+1)}c}{D_P}>0,
-   \qquad
-   D_P=\left(\sum_j|c_j|\right)^2-\sum_jc_j^2.
-   ```
+```math
+E^{\mathrm{arb}}_{P,d(P)+1}(\Delta)
+\ge\frac{c^T G^{(d(P)+1)}c}{D_P}>0,
+\qquad
+D_P=\left(\sum_j|c_j|\right)^2-\sum_jc_j^2.
+```
 
-   The same bound applies to the stationary subclass. Native stationary mixtures attain rank $`d(P)`$ on $`d(P)`$ consecutive stations. Thus this is a sharp **universal rank test**; it need not be the shortest window excluding this particular target.
+The same bound applies to the stationary subclass. Native stationary mixtures attain rank $`d(P)`$ on $`d(P)`$ consecutive stations. Thus this is a sharp **universal rank test**; it need not be the shortest window excluding this particular target.
 
 All limits as the common spacing tends to zero keep $`P`$ fixed. The arbitrary-phase consecutive threshold for $`P\ge9`$ beyond the displayed lower and upper bounds remains open here.
 
