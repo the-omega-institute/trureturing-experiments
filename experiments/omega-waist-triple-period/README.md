@@ -264,3 +264,91 @@ Run from this directory with a current Rust compiler.
     /tmp/waist-triple
 
 The replay compiles with the checked-in rational tail and needs no runtime input or external dependencies. It counts the last two lags jointly at length $2916$, with a separate kernel for that length. It checks the endpoint graph, the weight exclusions, the spectral budgets, both tail caps, the three gap counts and the period lift with integer arithmetic. The analytic error estimate is given above.
+
+## Random histories and common cycle length
+
+A uniformly phased fixed binary word is different from choosing a word afresh for each history and then drawing its phase uniformly. Allow a finite probability law on words of a common length $n$; individual words may have smaller least periods. All lags use the same law, and the drawn word is fixed within one history.
+
+For the prescribed target, the least common length under agreement through any integer $m\ge7$ is exactly $m+7$. In particular the dense and sparse schedules used above have least common lengths $1053$ and $816$ in this model.
+
+Every such law gives $q_n=0$ and $q_j=q_{n-j}$. Thus $n\le m$ is impossible. If $m<n<m+7$, then $1\le n-m\le6$ and $q^*_{n-m}<q^*_m$, contrary to symmetry. For attainment let $n=m+7=7k+s$ with $0\le s<7$. With probability $617/729$, use a constant zero word. In the remaining case, with conditional probability $\alpha=n/(14k)$ partition the cycle into $k$ adjacent seven-site blocks and $s$ singleton blocks, giving each block an independent fair binary label. With conditional probability $1-\alpha$, give each site an independent fair label. Since $k\ge2$, $\alpha\le5/7$.
+
+At any nonzero residue $j$ modulo $n$, write $d=\min(j\bmod n,-j\bmod n)$. The block scheme places both endpoints in the same block with probability $k(7-d)_+/n$. Distinct blocks have independent labels, so the mean mismatch is
+$$
+q_j=\frac{56}{729}\left(1-\frac{(7-d)_+}{14}\right)=q_d^\star .
+$$
+At residue zero it vanishes. For $1\le j\le m$, folding $j$ to $d$ preserves the target because $n-j\ge7$. At $m=809$, $1458\bmod816=642$ gives circular distance $174$, so the later observation matches too. This proves both minima and gives a finite law of the required legal schedules.
+
+## Second moments of a retained word
+
+Let $X_j$ be the uniform-phase mismatch fraction of the word drawn for a history at lag $j$. On one fixed reversible edge the mean deficit is $\Delta X_j$, with $\Delta>0$. If two independent uniform phases within the same word supply binary mismatch indicators $I_j^{(1)},I_j^{(2)}$, then
+$$
+\mathrm E[(I_j^{(1)}-q_j^\star)(I_j^{(2)}-q_j^\star)]
+=\mathrm E[(X_j-q_j^\star)^2].
+$$
+This follows by conditioning on the word and using independence. In particular the covariance is $\operatorname{Var}(X_j)$, while the centered product also measures squared population bias. With exact mean agreement, the sum of these variances over either of the two observation schedules is at least $1/1458^2$ for every law at one fixed length $L<3645$.
+
+To see this, each $X_j$ lies on the grid $2\mathbb Z/L$. Put $a_j=2\lfloor Lq_j^\star/2\rfloor/L$, $b_j=a_j+2/L$. The nonnegative polynomial $(X_j-a_j)(X_j-b_j)$ gives
+$$
+\operatorname{Var}(X_j)\ge(q_j^\star-a_j)(b_j-q_j^\star)
+=\frac{4u_j(729-u_j)}{729^2L^2},\qquad u_j=(729Lq_j^\star/2)\bmod729 .
+$$
+Equality under exact mean agreement requires the distribution to be supported on the two surrounding grid points. At $729\mid L$ the short-period exclusion implies that on every history at least one lag differs by $2/L\ge1/1458$. The sum of squared errors is thus at least $1/1458^2$ even before expectation.
+
+If $729\nmid L$, the plateau residue $u=28L\bmod729$ is nonzero. For $u\ne1,728$ each of the at least $804$ plateau lags contributes at least $2\cdot727$ to the sum of $u_j(729-u_j)$. For $u=1$ or $728$, since $28^{-1}\equiv703\pmod{729}$ the first six residues are $(313,261,209,157,105,53)$ or their reflections. Together with the plateau terms these give a sum at least $1137500$. The smaller of both case bounds is $1137500>(25/16)729^2$. Since $L<5\cdot729$ the stated squared threshold follows. Summing exact squared errors also handles varying lengths, by the robust sparse criterion: if $\epsilon_j$ is the sparse tolerance at lag $j$, then
+$$
+\sum_{j\in\{1,\ldots,809,1458\}}
+\epsilon_j^{-2}\mathrm E[(X_j-q_j^\star)^2]\ge\mathbb P(L<3645).
+$$
+The same population law at all measured lags suffices, with no independence across lags. Independently resampling words for the two phase queries removes the between-word variance. With deficit measurements scale squared thresholds by $\Delta^2$.
+
+
+## Sharp recovery from a retained endpoint record
+
+Fix one reversible gate edge and label its two signed endpoints by bits. Record consecutive effective ticks, including the addresses of erased bits. Suppose a putative periodic completion has period at most $B\ge2$, with at most $e$ erroneous retained labels and at most $s$ erased labels. The actual period parameter, when there is a completion, need not be its least period. Let $h=2e+s+1$.
+
+The least record length that always distinguishes the lag-mismatch profiles of two possible short completions is
+$$
+T^\star(B,e,s)=
+\begin{cases}
+2B-2,& e=s=0,\\
+hB,& e+s>0.
+\end{cases}
+$$
+The same lower bounds hold when the number of observations is fixed in advance but their tick addresses may be arbitrary. At the contiguous threshold there is at most one periodic endpoint sequence in the bounded class, so every conditional mismatch mean can be recovered exactly whenever the record has a short completion. For $B=3644$ the lengths are $7286$ clean slots, $7288$ slots with one erasure, and $10932$ slots with one mislabeled bit.
+
+### Distances between different periodic sequences
+
+Let the two periods be $p\ge q$, and write $g=\gcd(p,q)$. On a contiguous record of at least $p+q-g$ ticks, equality of the labels implies equality of the two entire periodic sequences. Here is the finite-word argument. If $p=q$, one period suffices. If $p>q$, a common prefix of length $T$ has periods $p,q$. Its first $T-q$ positions have periods $q,p-q$, since whenever both positions lie in that prefix the equality at distance $p-q$ follows by shifting by $p$ and back by $q$. As $T-q\ge p-g=q+(p-q)-g$, induction makes this shorter prefix $g$-periodic. Also $T-q\ge q$ because $p-q\ge g$. Copying each of the remaining $q$ entries back by $q$ extends $g$-periodicity to the whole record. The record contains at least one full period of each sequence, giving equality of their periodic extensions. This is the classical Fine–Wilf argument (N. J. Fine and H. S. Wilf, [Uniqueness theorems for periodic functions, 1965](https://doi.org/10.1090/S0002-9939-1965-0174934-9)).
+
+For an integer $k\ge2$, every two distinct sequences of periods $p,q$ differ at least $k$ times on any $kp$ consecutive ticks. To prove it, start the index at the first tick. Each residue $i\in\{0,\ldots,p-1\}$ of the first sequence is compared with the second labels at $i,i+p,\ldots,i+(k-1)p$ modulo $q$. Divide the second residues into the orbits of translation by $p$, each of size $m=q/g$. From the first $q$ residues $i$ we get one comparison block from every possible start on each orbit.
+
+It suffices to show a distance of at least two on $2p$ ticks and at least three on $3p$ ticks. Every integer $k\ge2$ is a sum of twos and threes, and the interval can then be partitioned into blocks of those lengths in multiples of $p$. If every orbit has constant labels, a first-residue label that differs in the periodic extensions contributes a discrepancy in each of its comparisons.
+
+Otherwise consider a nonconstant orbit. For two comparisons, each start at a change of label gives at least one discrepancy, and there are at least two such starts. For three comparisons and orbit size at least three, a change between successive sites lies in two length-three blocks. Two distinct changes yield distinct two-start sets, whose union has at least three starts. For a nonconstant orbit of size two, both starts yield discrepancies. Since $p>q$ and $g$ divides $p-q$, the extra first-residue starts $q,\ldots,p-1$ cover each residue modulo $g$ at least once. This gives a third discrepancy on that orbit. The proof applies from any starting tick.
+
+### Correction and equality cases
+
+Two completions compatible with the damaged record can differ at at most $2e+s$ positions: at a retained differing position one of their labels must be wrong, and an erased position contributes at most one difference. The distance results give strict separation at the stated lengths.
+
+For sharpness without label errors use periods $B$ and $B-1$, with one marked bit at residue $B-2$ in each period and all other bits zero. The first $2B-3$ ticks coincide. At lag one their mismatch fractions differ, since singleton marks have mismatch fractions $2/B$ and $2/(B-1)$ for $B\ge3$. For $B=2$ the length-one completion is constant, with mismatch fraction zero. For sharpness when $e+s>0$, use the all-zero sequence and a sequence of period $B$ whose unique marked residue is $B-1$. They differ at exactly $h-1=2e+s$ ticks of the first $hB-1$. Erase any $s$ of those ticks and split the remaining $2e$ disagreements into two sets of $e$, retaining one candidate's labels on the first set and the other's on the second. Both completions fit, and their lag-one fractions are $0$ and $2/B$.
+
+These are also lower bounds on the number of observed slots at any addresses chosen in advance. In the damaged case fewer than $hB$ observations leave some residue modulo $B$ sampled at most $h-1$ times. Comparing the zero word with the word marked on that residue makes the same split possible within the upper budgets: erase at most $s$ differing positions and divide the at most $2e$ remaining disagreements as evenly as needed. In the clean case use the bipartite graph on the $B$ and $B-1$ residue sets with one edge per observed address. With fewer than $2B-2$ edges it is disconnected. If there is an edge, at least one side is split between components, since an edge joins the two sides. If there are no edges the side of size $B$ is split. Color a component so that one split side has both labels, and color all other components the other way. The resulting completions agree on the sampled addresses. If their entire lag profiles were equal, the profile of the length-$B$ word would vanish at lag $B-1$, and the other at lag $B$. Each word would then have both periods, hence both would be constant by coprimality. This contradicts the chosen split.
+
+To decode when the data meet the threshold, try each period from $1$ through $B$. For each residue choose the majority of the retained labels there, and sum the minority counts. This is the least number of flips needed for that period. Return the first period with total at most $e$, or report that the record has no compatible short completion. At threshold any feasible candidate produces the same entire bounded periodic sequence. Conditional on the bounded model, its full period supplies the uniform-phase lag fractions exactly, including lags extending beyond the retained record. Unknown timing errors, lost addresses and unknown changes of gate edge are outside this label-error contract.
+
+### Move and wait records on one edge
+
+A clean tick-indexed move/wait record supplies the transition bit $u_t$ at each effective step. On the declared single edge, $u_t=x_t\oplus x_{t+1}$, with zero for a wait and one for traversing the edge. Integrating these bits recovers consecutive endpoint labels up to global complement, which preserves every lag mismatch. Thus $2B-3$ consecutive recorded moves or waits suffice in the clean case. The same lower example loses one observed label when converted to transitions, giving two distinct lag profiles that agree on the first $2B-4$ transition bits. One slot per step, or an equivalent exact tick-addressed event list with known start and end, is necessary for interpreting a zero as a wait. This clean conversion does not preserve the label-error budget: an incorrect move bit can change all subsequent reconstructed labels.
+
+### Same-history paired phases
+
+Across histories, retain which decoded cyclic word is used at each lag. The mismatch mean $X_j$ is the average over that word's phases. For a fixed target $q_j^\star$, the product $(I_j^{(1)}-q_j^\star)(I_j^{(2)}-q_j^\star)$ from two independent uniform phases of the same word has conditional mean $(X_j-q_j^\star)^2$. Thus a sufficiently long labeled record can supply the conditional statistic by counting once, or simulate the pair by drawing two independent positions in its decoded period. If a record has no short completion it lies outside the tested short class, subject to the declared timing and error model. The estimator requires the two phase samples to preserve the same word even if the surrounding experimental histories are randomized. Replicates made from independently redrawn words omit the between-history variance.
+
+
+The same universal label-record thresholds hold over any alphabet with at least two symbols. For distinct sequences, pick a mismatched position and project one of its labels to one and all other labels to zero. The projected pair remains distinct and has no more Hamming discrepancies than the original pair. The binary examples give the lower bounds for the larger alphabet. The move/wait conversion is specific to the fixed two-endpoint edge.
+
+The retained-record proof applies to all integer periods and budgets. The short independent replay checks every pair of binary words at small periods and the sharp examples. From this directory run:
+
+    rustc --edition=2024 -C overflow-checks=yes -D warnings -O retained-replay.rs -o /tmp/waist-retained
+    /tmp/waist-retained
