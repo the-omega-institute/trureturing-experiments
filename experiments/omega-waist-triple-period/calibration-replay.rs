@@ -1296,6 +1296,27 @@ fn check_native_return_clock() {
             hamilton_product(hamilton_product(left, source), conjugate(right)),
             destination.map(|coordinate| 4 * coordinate)
         );
+        let half_units: Vec<_> = (0..8)
+            .map(|mask| {
+                [
+                    1,
+                    2 * (mask & 1) - 1,
+                    2 * ((mask >> 1) & 1) - 1,
+                    2 * ((mask >> 2) & 1) - 1,
+                ]
+            })
+            .collect();
+        let mut crossing = Vec::new();
+        for &a in &half_units {
+            for &b in &half_units {
+                if hamilton_product(hamilton_product(a, source), conjugate(b))
+                    == destination.map(|coordinate| 4 * coordinate)
+                {
+                    crossing.push((a, b));
+                }
+            }
+        }
+        assert_eq!(crossing, [(left, right)]);
     }
     let three_primes = [
         ClockRule {
@@ -1379,19 +1400,14 @@ impl ChiralRule {
     }
 }
 
-fn check_chiral_return_clock() {
-    let period = TARGET_PERIOD as usize;
-    let half = period / 2;
-    let mut bits = vec![false; period];
-    bits[40..1407].fill(true);
-    for position in [20, 27, 39, 1420, 1430] {
-        bits[half + position] = true;
-    }
-    assert_eq!(half_mismatch(&bits, half), 1372);
+fn verify_chiral_return_clock(bits: &[bool], right_first: Option<usize>, one_runs: usize) {
+    let period = bits.len();
+    assert_eq!(period, TARGET_PERIOD as usize);
+    assert_eq!(half_mismatch(bits, period / 2), 1372);
     let starts: Vec<_> = (0..period)
         .filter(|&i| bits[i] != bits[(i + period - 1) % period])
         .collect();
-    assert_eq!(starts.len(), 12);
+    assert_eq!(starts.len(), 2 * one_runs);
     let lengths: Vec<_> = (0..starts.len())
         .map(|i| (starts[(i + 1) % starts.len()] + period - starts[i]) % period)
         .collect();
@@ -1408,25 +1424,31 @@ fn check_chiral_return_clock() {
         } else {
             factor
         };
+        let right = conjugate(left);
+        let (first, second) = if right_first == Some((start + lengths[i] - 1) % period) {
+            ((right, true), (left, false))
+        } else {
+            ((left, false), (right, true))
+        };
         rules.push(ChiralRule {
             source: prime_tags[2 * i],
             target: prime_tags[2 * i + 1],
             add_to_countdown: 0,
-            doubled_factor: left,
-            right: false,
+            doubled_factor: first.0,
+            right: first.1,
         });
         rules.push(ChiralRule {
             source: prime_tags[2 * i + 1],
             target: prime_tags[2 * next],
             add_to_countdown: 2 * (lengths[next] - 1),
-            doubled_factor: conjugate(left),
-            right: true,
+            doubled_factor: second.0,
+            right: second.1,
         });
     }
     let initial = ChiralClockState {
         tag: prime_tags[0],
         countdown: 2 * (lengths[0] - 1),
-        payload: endpoints[1],
+        payload: endpoints[usize::from(bits[starts[0]])],
     };
     let mut state = initial;
     let mut seen = BTreeSet::new();
@@ -1469,6 +1491,55 @@ fn check_chiral_return_clock() {
     );
 }
 
+fn check_chiral_return_clock() {
+    let period = TARGET_PERIOD as usize;
+    let half = period / 2;
+    let mut six_run = vec![false; period];
+    six_run[40..1407].fill(true);
+    for position in [20, 27, 39, 1420, 1430] {
+        six_run[half + position] = true;
+    }
+    verify_chiral_return_clock(&six_run, None, 6);
+
+    let pairs = [
+        (false, false),
+        (true, true),
+        (true, false),
+        (false, true),
+        (false, false),
+        (true, false),
+        (false, true),
+    ];
+    for (second_different_run, last_run, expected_count_at_two) in [(200, 372, 10), (1, 571, 9)] {
+        let lengths = [20, 20, 500, second_different_run, 46, 300, last_run];
+        let mut bits = Vec::with_capacity(period);
+        for coordinate in 0..2 {
+            for ((first, second), length) in pairs.into_iter().zip(lengths) {
+                let bit = if coordinate == 0 { first } else { second };
+                bits.extend(std::iter::repeat_n(bit, length));
+            }
+        }
+        assert_eq!(half_mismatch(&bits, 1), 5);
+        assert_eq!(half_mismatch(&bits, 2), expected_count_at_two);
+        verify_chiral_return_clock(&bits, Some(half + 19), 5);
+    }
+
+    for runs in 1_i64..=4 {
+        for single_pairs in 1..=runs {
+            for opposite_pairs in 0..=runs - single_pairs {
+                let same_pairs = runs - single_pairs - opposite_pairs;
+                for different_midpoints in 0..=same_pairs {
+                    for equal_midpoints in 0..=opposite_pairs {
+                        let correction = single_pairs - 5 * opposite_pairs
+                            + 8 * (different_midpoints - equal_midpoints);
+                        assert_ne!(correction % 26, 0);
+                    }
+                }
+            }
+        }
+    }
+}
+
 fn main() {
     check_primitive_lag_capacity();
     check_which_lags_force_parity();
@@ -1483,7 +1554,7 @@ fn main() {
     check_native_return_clock();
     println!("Checked autonomous 2916-step returns and approximate-return competitors");
     check_chiral_return_clock();
-    println!("Checked the primitive 5832-step chiral return and exact mean on both phases");
+    println!("Checked sharp five-run and six-run chiral clocks, including two distinct minimizers");
     check_single_spectral_reading();
     println!("Checked the single-reading calibration and its first rival");
     check_antipodal_tolerance_frontier();

@@ -522,6 +522,36 @@ Start at $2^{2(l_0-1)}P_0u_0$. The scalar holding rule fires $2(l_0-1)$ times. T
 
 The normalized microscopic history is primitive as well. A translation preserving it must take each midpoint to a midpoint, hence has even length since midpoints appear only at odd ticks. Its action on even ticks would preserve the primitive coarse word, which has a uniquely longest run of ones. Thus such a translation is a multiple of $2p$. This construction realizes the bridge with literal left and right primitive factors and scalar-only holding ticks. Its integer return is proved from the static guards.
 
+## The minimum number of native traversals does not select a history
+
+Allow every binary coarse word of period $p=2916$ on the two signed endpoints $v_0,v_1$. At lag $p/2$ require half-count $C=1372$. Split each crossing into its literal two factors, allowing either order, and keep both microscopic phases at exact signed Gram deficit $637/729$ at this displacement. The least possible number of coarse crossings is **ten**, giving **twenty** chiral traversals. With the same order of factors at all crossings the minimum is twelve coarse crossings. In either model every traversal has angle $\arccos(1/2)=\pi/3$, so these are also length minima on this edge. Two inequivalent words attain the ten-crossing bound, even with the one-tick coarse mismatch fixed. These minima allow both endpoints to be occupied at an antipodal pair. The original bilateral alphabet has just one letter carrying $v_0$ to $v_1$ and just one carrying $v_1$ to $v_0$, as the replay checks by enumerating all $64$ pairs of factors on each endpoint. Each crossing therefore has just the two possible orders of this factorization.
+
+### Counting the odd-phase correction
+
+Regard the $p/2$ unordered pairs $\{i,i+p/2\}$ as a cyclic sequence. Each is at first equal or unequal, according to the bits at its two sites. A crossing at a site means its bit changes on passing to the next coarse tick. Let $f$ count pairs with exactly one crossing whose initial bits are equal. The same number of one-crossing pairs have initially unequal bits: these are the opposite changes of the cyclic equal/unequal indicator. Let $m$ count two-crossing pairs with opposite initial bits, and $n$ count two-crossing pairs with equal initial bits. Thus the number of one-runs in the coarse word is $s=f+m+n$. Both equal and unequal pairs occur since $0<C<p/2$. Hence $f\ge1$.
+
+Measure changes in the sum of deficits over the unordered pairs in units of $1/14$. For one crossing the two possibilities contribute $+7$ and $-6$, so their combined contribution is $f$. For the two-crossing pairs counted by $m$, different midpoints contribute $-5$, and equal midpoints contribute $-13$. Let $b$ of these pairs have equal midpoints. For the pairs counted by $n$, equal midpoints contribute zero, and different midpoints contribute $+8$. Let $a$ of these pairs have different midpoints. Indeed, the original deficits of matching and differing bits were $0$ and $13/14$, each endpoint-to-midpoint deficit is $1/2$, and different midpoints give deficit $4/7$. Exact phase agreement is therefore equivalent to
+$$
+f-5m+8(a-b)=0,
+\qquad 0\le a\le n,\quad 0\le b\le m.
+$$
+If a uniform order of factors is used, then $a=b=0$, giving $f=5m$ and $s\ge6$. With either order, if $a\le b$, then $f\ge5m$ and $m\ge1$, since $f>0$. If $a>b$, then $n\ge a-b\ge1$ and $5m\ge f+8(a-b)\ge9$, hence $m\ge2$. The only way this could give $s\le4$ is $f=1,m=2,n=1,a-b=1$. In that case the proposed correction is $-1$. Hence $s\ge5$. With the earlier $10^{-6}$ tolerance on each phase's normalized reading, the difference of the two deficits is at most $2(13/14)10^{-6}<2/(14p)$. The correction still must vanish, and the spectral enclosure selects the unique even-phase half-count $1372$.
+
+There is the same lower bound even if the spectral tolerance applies only to the uniform mean over all $2p$ ticks and the coarse half-count is unspecified. For $K=f-5m+8(a-b)$ the uniform mean in units of $13/14$ is $(26C+K)/(13p)$, since the odd-phase change divided by two is $K/(14p)$. The spectral enclosure lies less than $2.5\cdot10^{-7}$ away from $686/729$, so the $10^{-6}$ budget pins the uniform mean to $686/729$ on this grid. Thus $K=26(1372-C)$. If the match indicator is constant, then $C=0$ or $C=p/2$, and neither is possible for $s\le5$ since $|K|\le13s$. Otherwise $f\ge1$. For $s\le4$ we have $14-13s\le K\le8s-7$, leaving only $0$ or $-26$ as possible multiples of 26. Zero was excluded above. To reach $-26$ one needs $m\ge3$ because $K\ge f-13m$. With $s\le4$ this forces $(f,m,n)=(1,3,0)$, for which $K=-14-8b\ne-26$. For a uniform order and $s\le5$ the bounds instead give $-19\le K\le5$, so $K=0$ and the six-run lower bound still applies.
+
+### Two different shortest clocks
+
+Let $H=p/2=1458$. Define a period by writing its first-half and second-half bits as the two entries of a pair at each of $H$ consecutive positions. Use the following seven constant pair blocks in order:
+
+| Pair | $00$ | $11$ | $10$ | $01$ | $00$ | $10$ | $01$ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| First word | 20 | 20 | 500 | 200 | 46 | 300 | 372 |
+| Second word | 20 | 20 | 500 | 1 | 46 | 300 | 571 |
+
+In each row the unequal pair blocks have total length $1372$ and the equal ones have total length $86$. When comparing the last position to the next one, swap the two coordinates of the initial pair, since the first half now enters the second. In both rows the changes of the pair sequence give $f=2,m=2,n=1$. Use the left factor first except at the transition of the second half's bit from the first $00$ block to $11$, namely at absolute index $H+19$. There the right factor comes first. That pair now has different midpoints and the two opposite-bit transition pairs still have different midpoints, so $a=1,b=0$. The correction vanishes exactly.
+
+Both coarse words have five runs of ones and a uniquely longest zero run, so their coarse least periods are $2916$. Their chiral refinements have least period $5832$ by the odd-only midpoints. Each can be executed by the preceding prime-tag scheme, with twenty chiral rules and the common scalar hold for a total of twenty-one rules. At the one right-first crossing use right multiplication first and left multiplication second. They commute as operators on the quaternion, so the signed endpoint is unchanged. Distinct tags and the decreasing exponent give the raw integer return. The two words each have coarse half-count five at lag one. At lag two the half-count is ten for the first and nine for the second, as both have all runs of length at least two except for the single one-site run in the second word. Thus even the exact return, optimal chiral length and the two calibrated phase averages leave different normalized histories.
+
 ## Reproduction
 
 ```sh
