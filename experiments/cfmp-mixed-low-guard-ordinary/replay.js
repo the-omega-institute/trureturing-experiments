@@ -61,3 +61,22 @@ let a=44n,b=49n,num=720n*b**6n-360n*a*a*b**4n+30n*a**4n*b*b-a**6n,den=720n*b**6n
 ck(2500n*num>1551n*den,"cos(2pi/7)>31/50+1/2500");
 console.log({mixedTets:n,deg:deg2,links,ht,D,T,tripleCoefficients:coeff,tripleMinimum:String(min)});
 }
+
+{
+// Opposite-slot free variant: literal 16 cells, two low-opposite cells plus four low-adjacent cells.
+const R3=[[0,0,1,1,1,0],[0,0,1,1,1,0],[0,0,1,1,1,0],[0,0,1,1,1,0],[1,1,0,0,0,1],[1,1,0,0,0,1],[1,1,0,0,0,1],[1,1,0,0,0,1],[0,1,1,0,1,0],[0,1,1,0,1,0],[2,0,0,3,0,1],[2,1,1,3,1,0],[2,3,0,1,0,1],[2,1,1,0,0,3],[2,3,1,0,1,1],[2,1,0,1,1,3]],P3=[[7,3,6,3,[0,2,1,3]],[5,3,4,3,[1,0,2,3]],[14,2,11,2,[1,0,2,3]],[15,0,11,1,[1,2,3,0]],[15,3,14,3,[1,0,2,3]],[13,3,12,3,[1,0,2,3]],[15,1,3,2,[1,2,3,0]],[14,0,0,2,[2,3,1,0]],[13,1,2,2,[3,2,0,1]],[12,0,2,0,[0,1,3,2]],[9,2,8,1,[2,3,1,0]],[9,1,3,1,[3,1,2,0]],[8,2,0,0,[2,1,0,3]],[3,0,1,1,[1,0,2,3]],[2,1,1,0,[1,0,2,3]],[1,2,0,1,[0,2,1,3]],[3,3,2,3,[1,0,2,3]],[1,3,0,3,[1,0,2,3]],[9,3,8,0,[1,2,3,0]],[9,0,7,2,[2,0,3,1]],[8,3,5,1,[0,3,2,1]],[7,1,4,2,[0,2,1,3]],[7,0,5,2,[2,1,0,3]],[6,2,5,0,[2,1,0,3]],[6,1,4,1,[2,1,0,3]],[6,0,4,0,[0,2,1,3]],[14,1,10,0,[2,0,3,1]],[12,1,11,0,[2,0,3,1]],[13,0,10,1,[1,2,3,0]],[12,2,10,2,[1,0,2,3]],[15,2,10,3,[0,1,3,2]],[13,2,11,3,[0,1,3,2]]],n=R3.length;
+let [F,U]=ds(6*n),[G,V]=ds(12*n),[H,W]=ds(4*n),[J,K]=ds(n),faces=new Set;
+for(let [t,a,u,b,p]of P3){ck(p[a]===b&&new Set(p).size===4&&p.reduce((n,x,i)=>n+p.slice(i+1).filter(y=>y<x).length,0)%2===1,"opposite-free odd face");K(t,u);for(let k of [4*t+a,4*u+b]){ck(!faces.has(k),"opposite-free face unique");faces.add(k)}
+for(let v=0;v<4;v++)if(v!==a){W(4*t+v,4*u+p[v]);for(let w=v+1;w<4;w++)if(w!==a){let i=idx(v,w),j=idx(p[v],p[w]);ck(R3[t][i]===R3[u][j],"opposite-free labels");U(6*t+i,6*u+j);let q=p[v]>p[w]?1:0;V(12*t+2*i,12*u+2*j+q);V(12*t+2*i+1,12*u+2*j+1-q);}}}
+let deg3=Array(4).fill(0);for(let l=0;l<4;l++){let I=R3.flatMap((r,t)=>r.map((x,i)=>x===l?6*t+i:-1)).filter(i=>i>=0);deg3[l]=I.length;ck(new Set(I.map(F)).size===1&&new Set(I.flatMap(i=>[G(2*i),G(2*i+1)])).size===2&&I.every(i=>G(2*i)!==G(2*i+1)),"opposite-free actual owner/ends")}
+ck(deg3.join()==="40,44,6,6"&&faces.size===4*n&&new Set(Array.from({length:n},(_,i)=>J(i))).size===1&&new Set(Array.from({length:4*n},(_,i)=>H(i))).size===1,"opposite-free topology");
+let ht=[0,0],oldD=[0,0,0,0],newD=[0,0,0,0],opp=0;
+for(let r of R3){for(let v=0;v<4;v++){let a=E.map(([x,y],i)=>x===v||y===v?BigInt(deg3[r[i]]):0n).filter(x=>x);ck(3001n*(a[0]*a[1]+a[0]*a[2]+a[1]*a[2])<1500n*a[0]*a[1]*a[2],"opposite-free allocation")}
+ for(let h of [0,1])if(Array.from({length:4},(_,v)=>v).some(v=>E.every(([a,b],i)=>(a===v||b===v)?r[i]!==h:r[i]===h)&&new Set(E.map(([a,b],i)=>a===v||b===v?r[i]:-1).filter(x=>x>=0)).size===1))ht[h]++;
+ let L=r.map((x,i)=>x>=2?i:-1).filter(i=>i>=0);
+ ck(L.length===0||L.length===2&&r[L[0]]!==r[L[1]],"two distinct low or none");
+ if(L.length===2){let adj=E[L[0]].some(x=>E[L[1]].includes(x));if(!adj)opp++;for(let i of L){newD[r[i]]++;if(adj)oldD[r[i]]++;}}
+}
+ck(ht.join()==="4,4"&&oldD.join()==="0,0,4,4"&&newD.join()==="0,0,6,6"&&opp===2,"opposite-free strict extension");
+console.log({oppositeFreeTets:n,deg:deg3,euler:-24,ht,oldD,newD,opp});
+}
