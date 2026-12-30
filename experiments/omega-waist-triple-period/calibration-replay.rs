@@ -1400,10 +1400,16 @@ impl ChiralRule {
     }
 }
 
-fn verify_chiral_return_clock(bits: &[bool], right_first: Option<usize>, one_runs: usize) {
+fn verify_chiral_return_clock(
+    bits: &[bool],
+    right_first: &[usize],
+    one_runs: usize,
+    coarse_half_count: usize,
+    phase_agreement: bool,
+) {
     let period = bits.len();
     assert_eq!(period, TARGET_PERIOD as usize);
-    assert_eq!(half_mismatch(bits, period / 2), 1372);
+    assert_eq!(half_mismatch(bits, period / 2), coarse_half_count);
     let starts: Vec<_> = (0..period)
         .filter(|&i| bits[i] != bits[(i + period - 1) % period])
         .collect();
@@ -1425,7 +1431,7 @@ fn verify_chiral_return_clock(bits: &[bool], right_first: Option<usize>, one_run
             factor
         };
         let right = conjugate(left);
-        let (first, second) = if right_first == Some((start + lengths[i] - 1) % period) {
+        let (first, second) = if right_first.contains(&((start + lengths[i] - 1) % period)) {
             ((right, true), (left, false))
         } else {
             ((left, false), (right, true))
@@ -1472,6 +1478,7 @@ fn verify_chiral_return_clock(bits: &[bool], right_first: Option<usize>, one_run
     assert_eq!(state, initial);
     let lag = 2 * (610902 % period);
     let size = directions.len();
+    let mut total_deficit = 0;
     for phase in 0..2 {
         let deficit: i32 = (phase..size)
             .step_by(2)
@@ -1484,8 +1491,15 @@ fn verify_chiral_return_clock(bits: &[bool], right_first: Option<usize>, one_run
                 14 - dot
             })
             .sum();
-        assert_eq!(deficit * 729, 637 * 14 * period as i32);
+        if phase_agreement {
+            assert_eq!(deficit * 729, 637 * 14 * period as i32);
+        } else {
+            let expected = [(5941, 6804), (17849, 20412)][phase];
+            assert_eq!(deficit * expected.1, expected.0 * 14 * period as i32);
+        }
+        total_deficit += deficit;
     }
+    assert_eq!(total_deficit * 729, 637 * 28 * period as i32);
     assert!(
         (1..size).all(|shift| (0..size).any(|i| directions[i] != directions[(i + shift) % size]))
     );
@@ -1499,7 +1513,7 @@ fn check_chiral_return_clock() {
     for position in [20, 27, 39, 1420, 1430] {
         six_run[half + position] = true;
     }
-    verify_chiral_return_clock(&six_run, None, 6);
+    verify_chiral_return_clock(&six_run, &[], 6, 1372, true);
 
     let pairs = [
         (false, false),
@@ -1521,8 +1535,36 @@ fn check_chiral_return_clock() {
         }
         assert_eq!(half_mismatch(&bits, 1), 5);
         assert_eq!(half_mismatch(&bits, 2), expected_count_at_two);
-        verify_chiral_return_clock(&bits, Some(half + 19), 5);
+        verify_chiral_return_clock(&bits, &[half + 19], 5, 1372, true);
     }
+
+    let alternative_pairs = [
+        (false, false),
+        (true, true),
+        (false, false),
+        (true, true),
+        (true, false),
+        (false, false),
+        (true, false),
+    ];
+    let mut odd_weight = Vec::with_capacity(period);
+    for coordinate in 0..2 {
+        for ((first, second), length) in alternative_pairs
+            .into_iter()
+            .zip([20, 20, 20, 20, 500, 7, 871])
+        {
+            let bit = if coordinate == 0 { first } else { second };
+            odd_weight.extend(std::iter::repeat_n(bit, length));
+        }
+    }
+    assert_eq!(odd_weight.iter().filter(|&&bit| bit).count(), 1451);
+    verify_chiral_return_clock(
+        &odd_weight,
+        &[half + 19, half + 39, half + 59],
+        5,
+        1371,
+        false,
+    );
 
     for runs in 1_i64..=4 {
         for single_pairs in 1..=runs {

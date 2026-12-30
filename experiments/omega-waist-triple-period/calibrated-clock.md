@@ -552,6 +552,16 @@ In each row the unequal pair blocks have total length $1372$ and the equal ones 
 
 Both coarse words have five runs of ones and a uniquely longest zero run, so their coarse least periods are $2916$. Their chiral refinements have least period $5832$ by the odd-only midpoints. Each can be executed by the preceding prime-tag scheme, with twenty chiral rules and the common scalar hold for a total of twenty-one rules. At the one right-first crossing use right multiplication first and left multiplication second. They commute as operators on the quaternion, so the signed endpoint is unchanged. Distinct tags and the decreasing exponent give the raw integer return. The two words each have coarse half-count five at lag one. At lag two the half-count is ten for the first and nine for the second, as both have all runs of length at least two except for the single one-site run in the second word. Thus even the exact return, optimal chiral length and the two calibrated phase averages leave different normalized histories.
 
+### A uniform reading can lose parity at the same minimum length
+
+The uniform-phase constraint alone also admits an odd-weight coarse word at the ten-crossing minimum. Take the coarse half-pairs from seven blocks as follows:
+
+| Pair | $00$ | $11$ | $00$ | $11$ | $10$ | $00$ | $10$ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Width | 20 | 20 | 20 | 20 | 500 | 7 | 871 |
+
+Here $C=1371$, the weight is $1451$, and the transitions give $f=2,m=0,n=3$. Apply the right factor first at indices $H+19,H+39,H+59$ and the left factor first everywhere else. This makes $a=3,b=0$, hence $K=26$. Consequently the mean has $26C+K=26\cdot1372$, exactly the same target. The even and odd phases separately have deficits $5941/6804$ and $17849/20412$, respectively. Their difference is nonzero. All ten crossings and the holding ticks use the same twenty-one-rule prime-tag construction. The coarse word has a uniquely longest zero run, and the complete microscopic word is primitive by the earlier argument. The replay verifies both phase deficits through their sum, all $5832$ distinct raw states, and the exact return. Thus for the refined clock, parity identification by the original rational fraction requires observing the registered coarse phase or resolving the two phase averages. The uniform mean and minimum native angular cost admit both parities.
+
 ## Reproduction
 
 ```sh
