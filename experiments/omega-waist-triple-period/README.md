@@ -378,6 +378,8 @@ For even $B\ge4$, any odd $p\le B-1$ has $3p<3B-1$. For odd $B\ge3$ use $n\ge3B+
 
 For $B=3644$ the threshold is 10931 original ticks and 10930 surviving labels. One marked erasure requires 7288 original ticks. The deletion result concerns one actual history with its duration known, and the recovered fractions use uniform phase on its compatible cyclic word.
 
+If a retained label can also be wrong, the same model gives the necessary duration $4B$ and sufficient duration $5B-1$. A common candidate period $p$ makes $4p$ sharp. [Two faults in one record, including the proof and replay](mixed-deletion.md).
+
 ### Move and wait records on one edge
 
 A clean tick-indexed move/wait record supplies the transition bit $u_t$ at each effective step. On the declared single edge, $u_t=x_t\oplus x_{t+1}$, with zero for a wait and one for traversing the edge. Integrating these bits recovers consecutive endpoint labels up to global complement, which preserves every lag mismatch. Thus $2B-3$ consecutive recorded moves or waits suffice in the clean case. The same lower example loses one observed label when converted to transitions, giving two distinct lag profiles that agree on the first $2B-4$ transition bits. One slot per step, or an equivalent exact tick-addressed event list with known start and end, is necessary for interpreting a zero as a wait. This clean conversion does not preserve the label-error budget: an incorrect move bit can change all subsequent reconstructed labels.
