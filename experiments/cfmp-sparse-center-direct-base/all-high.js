@@ -1,0 +1,18 @@
+// Exact standalone literal topology for sparse-center star, no geometry approximation.
+const R=[[2,0,3,2,[2,0,3,1]],[1,0,1,1,[1,2,3,0]],[0,1,3,3,[2,3,1,0]],[6,2,4,1,[2,3,1,0]],[5,3,6,1,[0,3,2,1]],[3,1,0,0,[2,0,3,1]],[7,0,7,2,[2,0,3,1]],[2,2,0,2,[0,3,2,1]],[4,0,5,0,[0,2,1,3]],[2,3,3,0,[2,3,1,0]],[0,3,5,2,[1,3,0,2]],[6,0,7,1,[1,0,2,3]],[2,1,5,1,[2,1,0,3]],[4,3,7,3,[2,1,0,3]],[1,3,4,2,[0,1,3,2]],[6,3,1,2,[1,3,0,2]]];
+const E=[[0,1],[0,2],[0,3],[2,3],[1,3],[1,2]], G=[[0,1,6,7,8,9,10,11,13,14,23,24,25,26,27,28,30,31,33,34,36,37,38,40,41,43,44,47],[2,3,4,12,16,18,19,21],[5,15,17,20,22,32],[29,35,39,42,45,46]], VREC=10;
+const assert=(p,m)=>{if(!p)throw Error(m)};
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const idx=(a,b)=>E.findIndex(z=>z.includes(a)&&z.includes(b));
+class DS{constructor(n){this.p=Array.from({length:n},(_,i)=>i)}get(x){while(this.p[x]!==x){this.p[x]=this.p[this.p[x]];x=this.p[x]}return x}join(x,y){this.p[this.get(x)]=this.get(y)}}
+const row=Array(48);G.forEach((g,i)=>g.forEach(x=>row[x]=i));
+const baseFaces=new Set();for(const [t,f,u,g,p] of R){assert(!baseFaces.has(4*t+f)&&!baseFaces.has(4*u+g)&&4*t+f!==4*u+g,'face pairing');baseFaces.add(4*t+f);baseFaces.add(4*u+g);assert(p[f]===g&&new Set(p).size===4&&p.reduce((s,x,i)=>s+p.slice(i+1).filter(y=>x>y).length,0)%2===1,'orientation')}
+assert(baseFaces.size===32,'all faces');
+function build(n){let ed=new DS(48*n),en=new DS(96*n),co=new DS(32*n),adj=Array.from({length:48*n},()=>[]),j=0;
+for(let s=0;s<n;s++)for(let k=0;k<R.length;k++){let [t,f,u,g,p]=R[k],T=t+8*s,U=u+8*((s+(k===VREC?1:0))%n);for(let v=0;v<4;v++)if(v!==f)co.join(4*T+v,4*U+p[v]);for(let i=0;i<6;i++){let [a,b]=E[i];if(a===f||b===f)continue;let v=idx(p[a],p[b]),x=6*T+i,y=6*U+v,flip=p[a]!==E[v][0]?1:0;assert(row[x%48]===row[y%48],'label');ed.join(x,y);en.join(2*x,2*y+flip);en.join(2*x+1,2*y+1-flip);adj[x].push([y,j,k,1,flip]);adj[y].push([x,j,k,-1,flip]);j++}}
+let O=new Map();for(let i=0;i<48*n;i++){let a=ed.get(i);if(!O.has(a))O.set(a,[]);O.get(a).push(i)};let Q=[...O.values()];assert(Q.every(g=>new Set(g.flatMap(e=>[en.get(2*e),en.get(2*e+1)])).size===2&&new Set(g.map(e=>row[e%48])).size===1),'unreversed');assert(new Set(Array.from({length:32*n},(_,i)=>co.get(i))).size===1,'one vertex link');
+for(let g of Q){let x=g[0],prev=-1,w=Array(R.length).fill(0),flip=0,seen=new Set();for(let k=0;k<g.length;k++){let a=adj[x].find(a=>a[1]!==prev);assert(a&&!seen.has(x),'one edge cycle');seen.add(x);w[a[2]]+=a[3];flip^=a[4];x=a[0];prev=a[1]}assert(x===g[0]&&flip===0&&seen.size===g.length,'both endpoint winds same');if(n===1){let z=row[g[0]];assert(eq(g,G[z]),'literal owner');assert(w[VREC]===[-2,0,-1,0][z],'wind')}}
+let gs=n%2?1:2;for(let z=0;z<4;z++){let t=Q.filter(g=>row[g[0]%48]===z),count=[gs,n,1,n][z],len=[28*n/gs,8,6*n,6][z];assert(t.length===count&&t.every(g=>g.length===len),'counts')}
+let leaves=Q.filter(g=>[1,3].includes(row[g[0]%48])),C=Q.find(g=>row[g[0]%48]===2),seen=new Set();for(let l of leaves){let cells=new Set(l.map(e=>Math.floor(e/6)));assert([...cells].every(x=>!seen.has(x)),'no leaf pair');cells.forEach(x=>seen.add(x));let ct=C.filter(x=>cells.has(Math.floor(x/6))).length;assert(ct===(row[l[0]%48]===1?5:1),'sparse count')}
+assert(C.length<6*leaves.length,'outside earlier block class');for(let g of Q.filter(g=>row[g[0]%48]===0)){let count=g.filter(e=>row.slice(6*Math.floor((e%48)/6),6*Math.floor((e%48)/6)+6).every(z=>z===0)).length;assert(count>=6*n/gs,'high-only supply')}assert(2*Q.length-16*n===2+2*gs-12*n&&2*Q.length-16*n<0,'negative link');return {n,owners:Q.length,leaf:leaves.length,center:C.length,chi:2*Q.length-16*n}}
+let all=[];for(let n=1;n<=24;n++)all.push(build(n));console.log('PASS sparse-center literal topology',all.length,all[0],all[23]);
