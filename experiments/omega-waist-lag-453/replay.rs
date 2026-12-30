@@ -1,8 +1,8 @@
 // Integer witnesses for the periodic binary mismatch profile. No inputs or dependencies.
 const N: usize = 1458;
 const QUADS: [usize; 10] = [15, 23, 27, 29, 39, 43, 51, 45, 53, 57];
-const QUAD_WEIGHTS: [i64; 10] = [13, 11, 10, 11, 9, 9, 7, 10, 9, 9];
-const QUAD_LOCAL: [i64; 10] = [-7, 7, 7, 6, 5, 5, -3, -9, -6, -5];
+const QUAD_WEIGHTS: [i64; 10] = [44, 40, 38, 40, 36, 36, 32, 38, 36, 36];
+const QUAD_LOCAL: [i64; 11] = [-23, 23, 23, 21, 19, 19, -15, -13, -18, -7, -14];
 const MASKS: [usize; 10] = [7, 11, 13, 19, 21, 25, 35, 37, 41, 49];
 const WEIGHTS: [i64; 10] = [9, 9, 9, 7, 8, 7, 4, 4, 4, 2];
 const LOCAL: [i64; 9] = [-3, 6, 6, 6, 4, 1, -6, -14, -1];
@@ -111,21 +111,32 @@ fn cost(window: usize, masks: [usize; 10], weights: [i64; 10], local: &[i64], ru
     value
 }
 
-fn check_potential(cost: fn(usize) -> i64, stable: usize, max_slack: i64, zero_count: usize) {
-    let edges: [i64; 4096] = std::array::from_fn(cost);
-    let mut p = [0; 2048];
+fn check_potential<const STATES: usize>(
+    cost: fn(usize) -> Option<i64>,
+    stable: usize,
+    max_slack: i64,
+    zero_count: usize,
+) {
+    let edges: Vec<_> = (0..2 * STATES)
+        .filter_map(|w| cost(w).map(|c| (w, c)))
+        .collect();
+    let mut p = [0; STATES];
     for pass in 1..=stable {
         let mut next = p;
-        for (w, &price) in edges.iter().enumerate() {
-            let v = w & 2047;
+        for &(w, price) in &edges {
+            let v = w % STATES;
             next[v] = next[v].min(p[w >> 1] + price);
         }
         assert_eq!(p == next, pass == stable);
         p = next;
     }
+    if STATES == 4096 {
+        assert_eq!(edges.len(), 7884);
+        assert_eq!(p.iter().min(), Some(&-186));
+    }
     let mut zeros = 0;
-    for (w, price) in edges.into_iter().enumerate() {
-        let slack = price + p[w >> 1] - p[w & 2047];
+    for &(w, price) in &edges {
+        let slack = price + p[w >> 1] - p[w % STATES];
         assert!((0..=max_slack).contains(&slack));
         zeros += usize::from(slack == 0);
     }
@@ -189,6 +200,37 @@ fn table(i: usize) -> i64 {
     i64::try_from(value.div_euclid(1_000_000)).unwrap()
 }
 
+fn correlation(t: &[i64; N], modes: &[(usize, i64)]) -> Vec<i64> {
+    let h: [i64; N] = std::array::from_fn(|i| {
+        let sum = modes.iter().map(|&(k, b)| b * t[i * k % N]).sum::<i64>();
+        (sum + 500_000).div_euclid(1_000_000)
+    });
+    (0..=N / 2)
+        .map(|j| (0..N).map(|i| h[i] * h[(i + j) % N]).sum())
+        .collect()
+}
+
+fn check_deficits(t: &[i64; N]) {
+    let r = correlation(t, &[(2, 108), (3, 56), (5, 47), (8, 31), (11, 15)]);
+    let cap = *r[488..].iter().max().unwrap();
+    let budget = 59 * r[0]
+        + 2 * (1..=363).map(|j| overlap(3, j) * r[j]).sum::<i64>()
+        + missing(3, 363) * cap;
+    let prices: Vec<_> = r[364..=487].iter().map(|v| 2 * (cap - v)).collect();
+    let top = *prices.iter().max().unwrap();
+    let need = 3 * prices.iter().sum::<i64>() - budget;
+    assert_eq!((missing(3, 363), cap, budget), (1076, 5154645, 7928666228));
+    assert_eq!(
+        (*prices.iter().min().unwrap(), top, need),
+        (16470762, 25928222, 985994410)
+    );
+    let units = (need + top - 1) / top;
+    assert_eq!((units, (units + 2) / 3), (39, 13));
+    println!(
+        "After lag 363 at least 13 lags through 487 exceed the mismatch plateau by a combined >=39/729."
+    );
+}
+
 fn check_tail(t: &[i64; N]) {
     const MODES: [(usize, i64); 9] = [
         (2, 10886),
@@ -201,13 +243,7 @@ fn check_tail(t: &[i64; N]) {
         (23, 116),
         (28, 52),
     ];
-    let h: [i64; N] = std::array::from_fn(|i| {
-        let sum = MODES.iter().map(|&(k, b)| b * t[i * k % N]).sum::<i64>();
-        (sum + 500_000).div_euclid(1_000_000)
-    });
-    let r: Vec<i64> = (0..=N / 2)
-        .map(|j| (0..N).map(|i| h[i] * h[(i + j) % N]).sum())
-        .collect();
+    let r = correlation(t, &MODES);
     let observed = 59 * r[0] + 2 * (1..=452).map(|j| overlap(3, j) * r[j]).sum::<i64>();
     let cap = *r[453..].iter().max().unwrap();
     let budget = observed + cap * missing(3, 452);
@@ -278,49 +314,99 @@ fn check_completion(t: &[i64; N]) {
                 0
             }
     });
-    assert_eq!(a.iter().sum::<i64>(), 59 * 59);
+    let verify = |a: &[i64; N], minimum: i64, examples: &[[usize; 4]], gap: usize| {
+        assert_eq!(a.iter().sum::<i64>(), 59 * 59);
+        assert!(a.iter().all(|&v| v >= 0));
+        assert_eq!(a[729], 2);
+        for j in 1..N {
+            assert_eq!(a[j], a[N - j]);
+            if j <= 452 {
+                assert_eq!(a[j], overlap(3, j));
+            }
+        }
+        let counts: [i64; 18] = [0, 0, 3, 2, 4, 1, 3, 5, 5, 3, 4, 4, 4, 4, 6, 4, 3, 4];
+        assert_eq!(counts.iter().sum::<i64>(), 59);
+        // Each partial placement is checked separately against all lag and residue capacities.
+        for quartet in examples {
+            let sites: [usize; 8] = std::array::from_fn(|i| quartet[i % 4] + (i / 4) * gap);
+            assert!(sites.windows(2).all(|w| w[0] < w[1]) && sites[7] < N);
+            for j in 1..N {
+                let pairs = sites
+                    .iter()
+                    .filter(|&&i| sites.contains(&((i + j) % N)))
+                    .count();
+                assert!(pairs as i64 <= a[j]);
+            }
+            for (i, &n) in counts.iter().enumerate() {
+                assert!(sites.iter().filter(|&&s| s % 18 == i).count() as i64 <= n);
+            }
+        }
+        for k in 0..18 {
+            let folded = a[k..].iter().step_by(18).sum::<i64>();
+            let expected = (0..18)
+                .map(|i| counts[i] * counts[(i + k) % 18])
+                .sum::<i64>();
+            assert_eq!(folded, expected);
+        }
+        let least = (0..=N / 2)
+            .map(|k| {
+                let score = (0..N).map(|i| a[i] * t[(i * k) % N]).sum::<i64>();
+                (score, k)
+            })
+            .min()
+            .unwrap();
+        assert_eq!(least, (minimum, 2));
+        assert!(least.0 > 2 * 59 * 59);
+    };
+    verify(&a, 28_204, &[], 0);
     assert!(a[7..=729].iter().all(|v| (0..=3).contains(v)));
-    let counts: [i64; 18] = [0, 0, 3, 2, 4, 1, 3, 5, 5, 3, 4, 4, 4, 4, 6, 4, 3, 4];
-    assert_eq!(counts.iter().sum::<i64>(), 59);
-    for k in 0..18 {
-        let folded = a[k..].iter().step_by(18).sum::<i64>();
-        let expected = (0..18)
-            .map(|i| counts[i] * counts[(i + k) % 18])
-            .sum::<i64>();
-        assert_eq!(folded, expected);
-    }
-    let least = (0..=N / 2)
-        .map(|k| {
-            let score = (0..N).map(|i| a[i] * t[(i * k) % N]).sum::<i64>();
-            (score, k)
-        })
-        .min()
-        .unwrap();
-    assert_eq!(least, (28_204, 2));
-    assert!(least.0 > 2 * 59 * 59);
+
+    let edit = |changes: &[(usize, i64)]| {
+        let mut b = a;
+        for &(j, v) in changes {
+            b[j] += v;
+            b[N - j] += v;
+        }
+        b
+    };
+    let second = edit(&[(551, 1), (547, -1)]);
+    verify(&second, 97_140, &[[2, 3, 4, 6]], 551);
+    let excess = |x: &[i64; N]| (7..729).map(|j| (x[j] - 3).max(0)).sum::<i64>();
+    assert_eq!((second[551], excess(&second)), (4, 1));
+
+    let third = edit(&[(537, -1), (561, -1), (555, 2), (562, -1), (554, 1)]);
+    verify(&third, 98_008, &[[6, 7, 8, 11], [6, 9, 10, 11]], 555);
+    assert_eq!((third[555], excess(&third)), (5, 2));
+    assert_eq!(third[556..=565].iter().sum::<i64>(), 8);
     println!(
-        "At lag 452 the positive-spectrum completion folds modulo 18 but fails the four-site test."
+        "Three lag-452 arrays pass positivity and folding. The last fits the two shapes separately but fails joint counting."
     );
 }
 
 fn main() {
     check_weights();
     check_four_marks();
-    check_potential(|w| cost(w, MASKS, WEIGHTS, &LOCAL, 14), 37, 26, 2095);
-    check_potential(
-        |w| cost(w, QUADS, QUAD_WEIGHTS, &QUAD_LOCAL, 0),
-        30,
-        35,
-        2045,
+    check_potential::<2048>(|w| Some(cost(w, MASKS, WEIGHTS, &LOCAL, 14)), 37, 26, 2095);
+    // A thirteenth bit lets the local graph discard windows violating A_7 = 3.
+    check_potential::<4096>(
+        |w| {
+            ((w & (w >> 7)).count_ones() <= 3).then(|| cost(w, QUADS, QUAD_WEIGHTS, &QUAD_LOCAL, 0))
+        },
+        33,
+        146,
+        4072,
     );
     let score = QUAD_LOCAL
         .iter()
         .enumerate()
         .map(|(j, t)| t * overlap(3, j))
         .sum::<i64>();
-    assert_eq!(score, 100);
-    assert_eq!(QUAD_WEIGHTS.iter().sum::<i64>(), 98);
+    assert_eq!(score, 425);
+    let once = QUAD_WEIGHTS.iter().sum::<i64>();
+    assert_eq!(once, 376);
+    assert!(score > once + QUAD_WEIGHTS.iter().max().unwrap());
     let t = std::array::from_fn(table);
+    check_deficits(&t);
     check_tail(&t);
     check_completion(&t);
     check_pairs();

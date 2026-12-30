@@ -1,6 +1,6 @@
 # Length 1458 is excluded at lag 453
 
-Fix the mismatch fractions $q_j=2(14\min(j,1)+2\min(j,7))/729$. A cyclic binary word of length $1458$ that realizes the observations through lag $363$ must have weight $59$ after complementation to weight at most $729$. The observations through lag $453$ exclude even that weight. The shortest period through lag $363$ remains open.
+Fix the mismatch fractions $q_j=2(14\min(j,1)+2\min(j,7))/729$. A cyclic binary word of length $1458$ that realizes the observations through lag $363$ must have weight $59$ after complementation to weight at most $729$. The observations through lag $453$ exclude even that weight. In lags $364$ through $487$ the positive excess over $56/729$ sums to at least $39/729$ across at least thirteen lags, while some lag in $364$ through $728$ must fall below it. The shortest period through lag $363$ remains open.
 
 ## Reduction to the possible weights
 
@@ -54,15 +54,11 @@ The first positive lag requires $16L'/729$ to be an integer for any realizing cy
 
 ## What a word must do just beyond 452
 
-Here are two extra constraints on the remaining weight $59$. Write $G_j$ for the number of marks of the $j$-th four-site pattern, defined by the same preceding-six-site rule as above. The ten patterns contain zero and three other offsets from $1$ through $5$. In the order of masks
+**Two repeated pairs.** In the weight-$59$ case, mark each four-site pattern $P$ containing offset zero and three other offsets from $1$ through $5$ as for triples. Let $G_P$ count its marks. In mask order $(15,23,27,29,39,43,51,45,53,57)$, use $u=(44,40,38,40,36,36,32,38,36,36)$ and $v=(-23,23,23,21,19,19,-15,-13,-18,-7,-14)$. The two other sites are unrestricted. Drop the run term. Use thirteen bits, with twelve-bit states. Discard a window $z$ if it contains four or more occupied pairs at lag seven, since $A_7=3$ globally. On the remaining $7884$ edges the same iteration stabilizes at pass $33$. The potential minimum is $-186$. The reduced costs range from $0$ to $146$ with $4072$ zeros. Thus
 $$
-(15,23,27,29,39,43,51,45,53,57),
+425=\sum_{j=0}^{10}v_j A_j\le\sum_P u_P G_P,\qquad \sum_P u_P=376.
 $$
-use weights $u=(13,11,10,11,9,9,7,10,9,9)$ and coefficients $v=(-7,7,7,6,5,5,-3,-9,-6,-5)$. In the same potential check replace the triples and their weights by these patterns and weights, drop the run term, and use $v$ for the local coefficients. Pass 30 is unchanged. The 4096 reduced costs are in $[0,35]$, with 2045 zeros. The lag data through 363 give
-$$
-100=\sum_{j=0}^9 v_j A_j\le\sum_{s=1}^{10}u_s G_s,\qquad \sum_su_s=98.
-$$
-Thus at least two marks have the same four-site pattern. Their shorter circular distance $d$ is at least seven. The four aligned pairs require $A_d\ge4$, hence $d>363$. This conclusion uses only the original observations.
+A mark $(P,i)$ requires all of $i-P$ occupied and no same-type hit at the preceding six sites. Window $z$ goes from $\lfloor z/2\rfloor$ to $z\bmod4096$ at cost $\sum_P u_P g_P(z)-z_0\sum_{j=0}^{10}v_j z_j$, where $g_P$ indicates a mark. If $\sum_P\binom{G_P}{2}\le1$, at most one type has two marks and the rest at most one each. This gives at most $376+44=420$. Thus there are at least two pairs counted as $(P,\{i,j\})$, possibly of the same type. Marking gives circular distance $d\ge7$. Aligning the copies gives $A_d\ge4$, so $d>363$.
 
 Suppose now the word agrees through lag $452$. To bound the missing pairs we retain the loss at each lag in the squared-norm proof instead of replacing every coefficient by the same upper bound. The following integer table is used in the replay. For $t=\min(i,N-i)$ start at $y_0=10^{12}$ and use
 $$
@@ -81,11 +77,23 @@ $$
 $$
 Indeed the right side minus the left side is precisely the nonnegative squared norm. For endpoints $459,478,487$ the minima of $D_j$ from $453$ through the endpoint are respectively $72890705932,37095731962,24300079200$. Thus the cumulative numbers of pairs in those three intervals are at most $0,1,2$. In particular the mismatch fraction jumps from $112/1458$ at lag $452$ to $118/1458$ throughout lags $453$ through $459$. Even one additional plateau observation at any lag from $453$ through $487$ is impossible.
 
-The repeated four-site pattern must now have $d\ge512$. Distances through $452$ are excluded by the cap. At $453\le d\le511$ its two disjoint copies give sixteen distinct cross pairs. For each offset set $P$ enumerate the sum $\sum_{a,b\in P}D_{d+a-b}$. The minimum over all ten shapes and 59 distances is $75165198900$, larger than the entire budget. The shape $\{0,1,2,3\}$ at distance $512$ fits this particular cross-pair budget. This proves the spacing claim without excluding a full word through $452$.
+Each pair of marks of the same type must now have $d\ge512$. Distances through $452$ are excluded by the cap. At $453\le d\le511$ its two disjoint copies give sixteen distinct cross pairs. For each offset set $P$ enumerate the sum $\sum_{a,b\in P}D_{d+a-b}$. The minimum over all ten shapes and 59 distances is $75165198900$, larger than the entire budget. The shape $\{0,1,2,3\}$ at distance $512$ fits this particular cross-pair budget. Three marks of one type would require $3\cdot512>1458$ sites around the circle. Hence at least two types repeat.
 
-Even the antipodal case forces a large overlap short of the diameter. If $d=729$, the six internal positive differences of the pattern use only five possible values. For a repeated difference $e$ the two copies give at least four pairs at circular distance $729-e$, two per occurrence. Thus some overlap in $364$ through $728$ exceeds three already at horizon $363$, and in $512$ through $728$ at horizon $452$.
+**A drop in the mismatch rate.** Set $L=364$ for the original observations, or $L=512$ under agreement through $452$ by the spacing bound. In both cases
+$$
+\sum_{j=L}^{728}(A_j-3)_+\ge2.
+$$
+For $d<729$ orient each mark pair along its shorter arc. Its four starting sites belong to $I_d=\{i:x_ix_{i+d}=1\}$. They determine the mark and its type uniquely because the occupied quartet has a unique endpoint with the other three sites at most five steps behind. If the displayed sum were at most one, at most one ordinary pair could occur, using all four sites at the unique lag with $A_d=4$.
 
-## A completion passing the norm and residue tests at 452
+Thus at least one of the two mark pairs must be antipodal. It projects to four sites modulo $729$, each with both lifts occupied. For each projected pair $r,r+f$ with $1\le f\le5$, both lifts of $r+f$ are starts in $I_{729-f}$. A start and $f$ recover the projected pair. The six internal pairs of the quartet use at most five distances, so some $I_{729-f}$ contains two antipodal pairs. Under the assumed bound these would exhaust its four sites, which cannot fit a short quartet. Both mark pairs must therefore be antipodal. Their projections are distinct since each projected quartet recovers its short-arc endpoint and type, hence both marks. Distinct quartets share at most three sites. Together they have at least $12-3=9$ distinct internal pairs. Yet $\sum_{f=1}^5\lfloor A_{729-f}/2\rfloor\le6$, a contradiction.
+
+**How often the mismatch rises.** Return to the observations through $363$ alone. Recompute the integer vector and its correlation using $(k,b_k)=(2,108),(3,56),(5,47),(8,31),(11,15)$. Set $M'=\max_{488\le j\le729}R_j=5154645$ and $D'_j=2(M'-R_j)$. On $I=\{364,\ldots,487\}$ these prices range from $16470762$ to $25928222$. The remaining ordered mass is $1076$. Dropping the nonnegative costs beyond $487$ gives
+$$
+\sum_{j\in I}D'_j A_j\le 59R_0+2\sum_{j=1}^{363}A_j R_j+1076M'=7928666228.
+$$
+Charging three per lag costs $8914660638$, so $25928222\sum_{j\in I}(3-A_j)_+\ge985994410>38\cdot25928222$. Each unit of deficit adds $1/729$ to the mismatch rate above the plateau. At least $39$ units are missing across at least $13$ lags, since one lag can lose at most three. If exactly thirteen lags rise above the plateau, each has zero overlap.
+
+## Three completions passing the norm and residue tests at 452
 
 A symmetric integer array can satisfy the prefix data, all squared-norm tests and the residue-count test modulo $18$ and still violate the four-site condition. Here is one such array $a$. Take $a_0=59$ and the prescribed entries through $452$. Put $a_{729}=2$. For $453\le j<729$ set $s=729-j$ and take
 $$
@@ -105,6 +113,10 @@ $$
 
 To check the spectrum, the same integer table satisfies $|10^{-6}T_i-\cos(2\pi i/N)|<2\cdot10^{-6}$. Indeed the angle changes by less than $3\cdot10^{-7}$ using $355/113$ for $\pi$. The Taylor remainder is at most $(355/113)^{18}/18!<1.4\cdot10^{-7}$. Each recurrence multiplier is less than five, so all internal floors together cost less than $10^{-12}\sum_{k=0}^7(8-k)5^k<1.3\cdot10^{-7}$ before the final flooring error of less than $10^{-6}$. The minimum of $\sum_i a_i T_{ki\bmod N}$ over $0\le k\le729$ is $28204$, attained at $k=2$. The accumulated error in scaled units is below $2\cdot59^2=6962$. By symmetry every eigenvalue of the circulant matrix is positive, so every squared-norm test passes. The repeated four-site condition fails because the entire tail is capped at three. This distinguishes an admissible array for these tests from a binary support. It does not decide the other completions at lag $452$.
 
+Move one unit from lag $547$ to $551$ and reflect the edit. Folding is unchanged since $551\equiv-547\pmod{18}$. The minimum scaled transform becomes $97140$ at $k=2$. The entries from $547$ to $555$ are now $(1,3,2,2,4,2,2,2,3)$. They accommodate the cross counts $(1,1,2,2,4,2,2,1,1)$ of $\{2,3,4,6\}$ and its translate by $551$. The eight sites also fit the short pair counts and residue capacities. Yet the entire sum of positive overlap excesses from $512$ to $728$ is one. A single repeated shape can fit the array while two forced repetitions rule it out.
+
+**Can two shapes share one support?** Start again with the first array. Move one unit each from $537$ and $561$ to $555$, and one from $562$ to $554$, reflecting all changes. The fold is unchanged, and the least scaled score is $98008$ at $k=2$. Only the proposed entry $a_{555}=5$ exceeds three on $7$ through $728$, giving excess exactly two. Each of $\{6,7,8,11\}$ and $\{6,9,10,11\}$ separately fits with its translate by $555$, both in lag counts and in residue capacities. But $a_{729}=2$ rules out an antipodal mark pair, which needs eight starts. Both forced pairs must use four starts in $I_{555}$ since $555$ is the only possible separation with four overlaps. Their distinct quartets exhaust its five sites. They share a site, so unwrap within five steps on either side of it. Each pair of starts $u<v$ supplies a distinct occupied pair $(u,v+555)$. Thus $\sum_{j=556}^{565}A_j\ge10$, whereas $(a_{556},\ldots,a_{565})=(2,1,1,1,1,0,0,1,1,0)$ sums to eight.
+
 ## Reproduction
 
 From the repository root run
@@ -112,4 +124,4 @@ From the repository root run
     rustc --edition=2024 -O -C overflow-checks=yes experiments/omega-waist-lag-453/replay.rs -o /tmp/omega-waist-lag-453
     /tmp/omega-waist-lag-453
 
-The replay checks the 669 integer weight exclusions from the missing mass, the two squared-norm bounds, the 20 four-mark cases, all 4096 local inequalities, and the pair charging tables. It also checks the four-point marks, the missing-pair budget, all 590 placement costs and the positive-spectrum completion.
+The replay checks the 669 integer weight exclusions from the missing mass, the two squared-norm bounds, the 20 four-mark cases, all 4096 local inequalities, and the pair charging tables. It also checks the restricted 13-bit mark graph, the 39-unit deficit, the missing-pair budget, all 590 placement costs and all three positive-spectrum completions.
