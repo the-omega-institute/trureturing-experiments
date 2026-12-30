@@ -119,6 +119,80 @@ For $c=1$ start from three repeats of a block with singleton positions $8i$ for 
 
 If $u<1/1458$, the only rival frontier point satisfying that budget has $c=84$. Excluding it is equivalent to $v<56/729$. At the forced period 2916, the first late reading supplies even parity as above. Exact late targets are attained by the even-weight pair from the previous section. At $u=1/1458$ the odd-weight construction from the unrestricted-weight case is also admissible even if $v=0$. At $v=56/729$ a period-$2187$ rival survives even if $u=0$. The two late readings require access to the same actual history across the declared delays.
 
+## The frozen RH kernel has a positive seven-lag fitting error
+
+Let $K$ be the full arithmetic kernel, $M=K(0)$ its first Li mass, and $B(t)=M-K(t)$. Applying the [complete cosine-series identity](https://github.com/the-omega-institute/trureturing/blob/b382e06148a5c89fafbe93fe9383e335bf6d66e9/D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelGlobalStrictPositivity.lean#L38) with the [frozen classical RH theorem](https://github.com/the-omega-institute/trureturing/blob/b382e06148a5c89fafbe93fe9383e335bf6d66e9/D5/S3/Zeros/GRH.lean#L18) identifies $B(t)/M$ with the deficit of the full normalized spectral reading. On a fixed reversible edge with deficit $D$, a lag with mismatch fraction $q$ has expected deficit $Dq$ under uniform phase. Direct calibration asks whether $B(jh)/(MD)$ matches the seven prescribed fractions $q_j=(28+4j)/729$ at the same step $h$. [Fixed-edge readout and target fractions](https://github.com/the-omega-institute/trureturing-books/blob/fd81fbd3217a8fae5bcc6cdbe1a653dae47e72ab/books/omega-unification/en/appendix-a-native-rh-waist-finite-spacing.md#sec-waist-finite-spacing-period-729)
+
+**Theorem.** For each $0<D\le1$, the unique step minimizing $\max_{1\le j\le7}|B(jh)/(MD)-q_j|$ over $0<h\le1/10$ is the solution $h_D\in(0,1/3000)$ of
+$$
+B(h_D)+B(7h_D)=MD\,\frac{88}{729}.
+$$
+The optimal error is $E(D)=32/729-B(h_D)/(MD)$. The first and seventh residuals are $-E(D)$ and $+E(D)$, and the five interior residuals lie strictly between them. The error decreases strictly with $D$. For the guarded reversible-edge family with $1/2<D<1$ and deficits approaching one, the sharp uniform lower bound is the infimum $E(1)$, with
+$$
+\frac{2369}{100000}<E(1)<\frac{2384}{100000}.
+$$
+The interval of steps includes the entire range $7h<\log 2$ in which all seven samples precede the first prime-power contribution.
+
+### Proof
+
+The frozen mass bounds give $0<M<1/20$. The cusp estimates, with $c=(\gamma_{\mathrm E}-1+\log(2\pi))/2$, are
+$$
+A(t)=\tfrac12\log(1/t)-c,\quad
+B(t)=tA(t)-R(t),\quad |R(t)|\le2t^2,\quad |R'(t)|\le4t
+\qquad(0<t\le1/2).
+$$
+The derivative estimate is the bound on the derivative of the remainder used in the proof of the quadratic estimate. The rational comparisons below use $0<c<3/4$, $31/5<\log500$, $8<\log3000<9$, $1<\log7<39/20$, and $\log10>2$. The rational calculation at the end verifies these bounds and $\log2<7/10$. [Positive mass](https://github.com/the-omega-institute/trureturing/blob/b382e06148a5c89fafbe93fe9383e335bf6d66e9/D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelLocalPositivity.lean#L95) · [Upper mass bound](https://github.com/the-omega-institute/trureturing/blob/b382e06148a5c89fafbe93fe9383e335bf6d66e9/D5/S3/Weil/Mertens/IntegratedExplicit/RobinActualWeightedBound.lean#L277) · [Remainder and derivative estimates](https://github.com/the-omega-institute/trureturing/blob/b382e06148a5c89fafbe93fe9383e335bf6d66e9/D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelCusp.lean#L317)
+
+For $0<t\le7/500$, we have $A(t)>5/4$ because $\log(500/7)>4$. Hence $B'(t)\ge A(t)-1/2-4t>0$. Continuity at zero and $B(0)=0$ make $B$ strictly increasing on $[0,7/500]$. At $h=1/3000$, $A(h)>13/4$ and $A(7h)>91/40$. Thus
+$$
+B(h)+B(7h)>
+\frac{1}{3000}\left(\frac{13}{4}-\frac{2}{3000}
++7\left(\frac{91}{40}-\frac{14}{3000}\right)\right)
+>\frac{88}{20\cdot729}.
+$$
+Since $MD<1/20$, strict increase proves existence and uniqueness of the balanced step in $(0,1/500]$ and locates it below $1/3000$.
+
+For $0<h\le1/3000$ the quadratic remainder bound gives
+$$
+\frac{B(7h)-4B(h)}{h}\ge 3A(h)-\tfrac72\log7-106h>0,
+$$
+where the last step uses $3(13/4)>(7/2)(39/20)+106/3000$. At the balanced step this gives $B(7h_D)/(MD)>(4/5)(88/729)$ and $0<E(D)<q_1$. To control the interior residuals, put $h=h_D$. For $0<t\le7h$,
+$$
+B'(t)\ge A(7h)-\tfrac12-28h,\qquad
+\frac{B(7h)}{14h}\le \tfrac12(A(7h)+14h).
+$$
+The lower derivative bound exceeds the right side since $A(7h)>5/4>1+70h$. After division by $MD$, each adjacent pair of lag deficits differs by more than $B(7h)/(14MD)>4/729$. The target differences equal $4/729$. This gives strict increase of the seven residuals at $h_D$, so the two endpoint errors attain the maximum.
+
+For $0<h<h_D$, the first residual is strictly smaller than $-E(D)$. For $h_D<h\le1/500$, the seventh is strictly larger than $E(D)$. For $1/500\le h\le1/10$ use the concave lower bound $B(h)\ge h(A(h)-2h)$, whose second derivative is $-1/(2h)-4$. At $1/500$ this lower bound exceeds $(31/10-3/4-2/500)/500$. At $1/10$ it exceeds $(1-3/4-2/10)/10$. Both rational values exceed $64/(20\cdot729)$. Thus the first reading satisfies $B(h)/(MD)>2q_1$ on this interval and its error exceeds $q_1>E(D)$. This proves the global minimization and uniqueness on the stated step range.
+
+For monotonicity in $D$, write $\beta=\tfrac12\log7$ and $\mathcal L(t)=tB'(t)/B(t)$ for $0<t\le7/3000$. From the remainder estimates,
+$$
+\mathcal L(t)=1-\frac{1/2+R'(t)-R(t)/t}{A(t)-R(t)/t}.
+$$
+The numerator and denominator bounds below are positive. At $h\le1/3000$ the fraction subtracted at $7h$ is at least $(1/2-42h)/(A(h)-\beta+14h)$ and the fraction subtracted at $h$ is at most $(1/2+6h)/(A(h)-2h)$. Cross multiplication subtracting the second cross product from the first gives
+$$
+\beta/2-8h-48hA(h)+6h\beta>0.
+$$
+Indeed $\beta>1/2$ and $hA(h)\le\tfrac12 h\log(1/h)<9/6000$ since $h\log(1/h)$ increases on this range. Hence $\mathcal L(7h)<\mathcal L(h)$ and the derivative of $\log(B(7h)/B(h))$ is $(\mathcal L(7h)-\mathcal L(h))/h<0$. The balanced step $h_D$ increases continuously with $D$ by strict increase and continuity of $B(h)+B(7h)$. The formula
+$$
+E(D)=\frac{32}{729}-\frac{88/729}{\,1+B(7h_D)/B(h_D)\,}
+$$
+then gives strict decrease and shows that $E(1)$ is the limit as admissible deficits approach one.
+
+### Rational bounds for the limiting error
+
+Use $0.5772155<\gamma_{\mathrm E}<0.5772161$, $3.141592<\pi<3.141593$, and $M=2+\gamma_{\mathrm E}-\log(4\pi)$. For each log argument $x\ge1$, write $x=2^k y$ with $1\le y\le2$ and use $z=(y-1)/(y+1)$ to evaluate $\log y$. Use $z=1/3$ for $\log 2$. The tail after the terms $i=0,\ldots,15$ of $2\sum_i z^{2i+1}/(2i+1)$ lies between zero and $2z^{33}/(33(1-z^2))$. [Euler constant bracket](https://github.com/the-omega-institute/trureturing/blob/b382e06148a5c89fafbe93fe9383e335bf6d66e9/D5/S3/Arith/GoldenResource/RobinRationalBasis.lean#L466) · [Mass identity](https://github.com/the-omega-institute/trureturing/blob/b382e06148a5c89fafbe93fe9383e335bf6d66e9/D5/S3/Weil/ZeroData/ActualReciprocalSquareBounds.lean#L326)
+
+With $a=273/10^6$ and $b=275/10^6$, substituting the logarithm bounds and $|R(t)|\le2t^2$ gives the following outward-rounded endpoints.
+
+| Quantity | Lower | Upper |
+|---|---:|---:|
+| $B(a)+B(7a)$ | 0.00554894 | 0.00556385 |
+| $88M/729$ | 0.00557588 | 0.00557600 |
+| $B(b)+B(7b)$ | 0.00558150 | 0.00559664 |
+
+Thus $a<h_1<b$. Use the same rational bounds for $B(a)$, $B(b)$ and $M$ in $32/729-B(b)/M<E(1)<32/729-B(a)/M$ to obtain the stated interval. The error is in units of mismatch fraction. In normalized spectral-deficit units it is $D$ times the mismatch-fraction error for each fixed edge. The result quantifies the gap between the rational targets and direct sampling of the full kernel at a common short step. The period and parity theorem above uses measured fractions of a single periodic gate history.
+
 ## Reproduction
 
 ```sh
