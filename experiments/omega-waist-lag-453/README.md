@@ -4,7 +4,7 @@ Fix the mismatch fractions $q_j=2(14\min(j,1)+2\min(j,7))/729$. A cyclic binary 
 
 ## Reduction to the possible weights
 
-Complement if needed so $w\le729$. Put $N=1458$ and $A_j=\sum_{i\bmod N}x_ix_{i+j}$. Since the fraction is $2(A_0-A_j)/N$, the prescribed positive lags give $w=A_0=56+c$ and $A_j=c+4(7-j)_+$, with $0\le c\le673$. At horizon $m$ the unobserved overlaps have sum
+Complement if needed so $w\le729$. Put $N=1458$ and $A_j=\sum_{i\bmod N}x_ix_{i+j}$. Since the fraction is $2(A_0-A_j)/N$, the prescribed positive lags give $w=A_0=56+c$ and $A_j=c+4(7-j)_+$, with $0\le c\le673$. At horizon $7\le m<729$ the unobserved overlaps have sum
 $$
 U=\sum_{j=m+1}^{N-m-1} A_j=2912-c(2m-111-c).
 $$
@@ -52,6 +52,59 @@ apart from pairs with other removed sites. The second sum bounds all positive in
 
 The first positive lag requires $16L'/729$ to be an integer for any realizing cycle length $L'$, so $729\mid L'$. Repeating a length-$729$ word twice would give a length-$1458$ word with the same mismatch fractions. Thus every realizing period through lag $453$ is at least $2187$.
 
+## What a word must do just beyond 452
+
+Here are two extra constraints on the remaining weight $59$. Write $G_j$ for the number of marks of the $j$-th four-site pattern, defined by the same preceding-six-site rule as above. The ten patterns contain zero and three other offsets from $1$ through $5$. In the order of masks
+$$
+(15,23,27,29,39,43,51,45,53,57),
+$$
+use weights $u=(13,11,10,11,9,9,7,10,9,9)$ and coefficients $v=(-7,7,7,6,5,5,-3,-9,-6,-5)$. In the same potential check replace the triples and their weights by these patterns and weights, drop the run term, and use $v$ for the local coefficients. Pass 30 is unchanged. The 4096 reduced costs are in $[0,35]$, with 2045 zeros. The lag data through 363 give
+$$
+100=\sum_{j=0}^9 v_j A_j\le\sum_{s=1}^{10}u_s G_s,\qquad \sum_su_s=98.
+$$
+Thus at least two marks have the same four-site pattern. Their shorter circular distance $d$ is at least seven. The four aligned pairs require $A_d\ge4$, hence $d>363$. This conclusion uses only the original observations.
+
+Suppose now the word agrees through lag $452$. To bound the missing pairs we retain the loss at each lag in the squared-norm proof instead of replacing every coefficient by the same upper bound. The following integer table is used in the replay. For $t=\min(i,N-i)$ start at $y_0=10^{12}$ and use
+$$
+y_s=\left\lfloor\frac{y_{s-1}(355t)^2}{(113\cdot729)^2(2s)(2s-1)}\right\rfloor\quad(1\le s\le8),
+\qquad T_i=\left\lfloor10^{-6}\sum_{s=0}^8(-1)^s y_s\right\rfloor .
+$$
+Take $h_i=\lfloor 1/2+10^{-6}\sum_k b_k T_{ki\bmod N}\rfloor$ with the nine $(k,b_k)$ pairs
+$$
+(2,10886),(3,8737),(6,3212),(9,1827),(12,1117),(15,660),(18,332),(23,116),(28,52).
+$$
+No approximation is needed to justify the norm inequality. With $R$ as before, set $M=\max_{453\le j\le729} R_j$ and $D_j=2(M-R_j)$ on this interval, zero for smaller circular distances. Let $n_j$ be the number of unordered occupied pairs at distance $j$, so $n_j=A_j$ for $1\le j<729$ and $n_{729}=A_{729}/2$. The unobserved ordered mass is $542$. Hence
+$$
+\sum_{j=453}^{729}n_jD_j\le
+59R_0+2\sum_{j=1}^{452} A_jR_j+542M=72\,155\,876\,984,
+\qquad M=36\,495\,190\,472.
+$$
+Indeed the right side minus the left side is precisely the nonnegative squared norm. For endpoints $459,478,487$ the minima of $D_j$ from $453$ through the endpoint are respectively $72890705932,37095731962,24300079200$. Thus the cumulative numbers of pairs in those three intervals are at most $0,1,2$. In particular the mismatch fraction jumps from $112/1458$ at lag $452$ to $118/1458$ throughout lags $453$ through $459$. Even one additional plateau observation at any lag from $453$ through $487$ is impossible.
+
+The repeated four-site pattern must now have $d\ge512$. Distances through $452$ are excluded by the cap. At $453\le d\le511$ its two disjoint copies give sixteen distinct cross pairs. For each offset set $P$ enumerate the sum $\sum_{a,b\in P}D_{d+a-b}$. The minimum over all ten shapes and 59 distances is $75165198900$, larger than the entire budget. The shape $\{0,1,2,3\}$ at distance $512$ fits this particular cross-pair budget. This proves the spacing claim without excluding a full word through $452$.
+
+Even the antipodal case forces a large overlap short of the diameter. If $d=729$, the six internal positive differences of the pattern use only five possible values. For a repeated difference $e$ the two copies give at least four pairs at circular distance $729-e$, two per occurrence. Thus some overlap in $364$ through $728$ exceeds three already at horizon $363$, and in $512$ through $728$ at horizon $452$.
+
+## A completion passing the norm and residue tests at 452
+
+A symmetric integer array can satisfy the prefix data, all squared-norm tests and the residue-count test modulo $18$ and still violate the four-site condition. Here is one such array $a$. Take $a_0=59$ and the prescribed entries through $452$. Put $a_{729}=2$. For $453\le j<729$ set $s=729-j$ and take
+$$
+a_j=[s\le207]+[173\le s\le206]+[s\in E]-[s\in\{131,148,164\}]+2[j=519]-2[j=524],
+$$
+where
+$$
+\begin{aligned}
+E=\{&6,13,19,26,32,38,45,51,58,64,70,75,80,85,89,94,99,104,109,114,119,123,\\
+&174,178,181,185,188,192,195,199,202,206\}.
+\end{aligned}
+$$
+Reflect to fill the other lags. The sum is $59^2$, and all entries at circular distances at least seven are integers from zero to three. For an actual word the occupancies $t_i$ in the eighteen residue classes would satisfy $\sum_i t_it_{i+k}=\sum_{j\equiv k\bmod18}a_j$. All eighteen equalities hold with the nonnegative vector
+$$
+t=(0,0,3,2,4,1,3,5,5,3,4,4,4,4,6,4,3,4),\qquad \sum_i t_i=59.
+$$
+
+To check the spectrum, the same integer table satisfies $|10^{-6}T_i-\cos(2\pi i/N)|<2\cdot10^{-6}$. Indeed the angle changes by less than $3\cdot10^{-7}$ using $355/113$ for $\pi$. The Taylor remainder is at most $(355/113)^{18}/18!<1.4\cdot10^{-7}$. Each recurrence multiplier is less than five, so all internal floors together cost less than $10^{-12}\sum_{k=0}^7(8-k)5^k<1.3\cdot10^{-7}$ before the final flooring error of less than $10^{-6}$. The minimum of $\sum_i a_i T_{ki\bmod N}$ over $0\le k\le729$ is $28204$, attained at $k=2$. The accumulated error in scaled units is below $2\cdot59^2=6962$. By symmetry every eigenvalue of the circulant matrix is positive, so every squared-norm test passes. The repeated four-site condition fails because the entire tail is capped at three. This distinguishes an admissible array for these tests from a binary support. It does not decide the other completions at lag $452$.
+
 ## Reproduction
 
 From the repository root run
@@ -59,4 +112,4 @@ From the repository root run
     rustc --edition=2024 -O -C overflow-checks=yes experiments/omega-waist-lag-453/replay.rs -o /tmp/omega-waist-lag-453
     /tmp/omega-waist-lag-453
 
-The replay checks the 669 integer weight exclusions from the missing mass, the two squared-norm bounds, the 20 four-mark cases, all 4096 local inequalities, and the pair charging tables.
+The replay checks the 669 integer weight exclusions from the missing mass, the two squared-norm bounds, the 20 four-mark cases, all 4096 local inequalities, and the pair charging tables. It also checks the four-point marks, the missing-pair budget, all 590 placement costs and the positive-spectrum completion.
