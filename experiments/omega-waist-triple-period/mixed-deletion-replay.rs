@@ -87,6 +87,40 @@ fn check_large_lower_bound() {
     assert_eq!(5 * period - 1, 18219);
 }
 
+fn minimum_disagreements(p: usize, q: usize, duration: usize) -> usize {
+    let mut minimum = duration;
+    for mark in 0..q {
+        for deletion_x in 0..duration {
+            for deletion_y in 0..duration {
+                let mut counts = vec![[0; 2]; p];
+                for rank in 0..duration - 1 {
+                    let i = rank + usize::from(rank >= deletion_x);
+                    let j = rank + usize::from(rank >= deletion_y);
+                    let bit = usize::from(j % q == mark);
+                    counts[i % p][bit] += 1;
+                }
+                let distance = counts.iter().map(|c| c[0].min(c[1])).sum();
+                minimum = minimum.min(distance);
+            }
+        }
+    }
+    minimum
+}
+
+fn check_small_period_comparisons() {
+    for p in 3..=13 {
+        for q in 2..=3 {
+            if q >= p || p % q == 0 {
+                continue;
+            }
+            let duration = 4 * p.max(6);
+            let min = minimum_disagreements(p, q, duration);
+            assert!(min > 2, "p={p}, q={q}, n={duration}");
+            println!("p={p}, q={q}, n={duration}, minimum disagreement count {min}");
+        }
+    }
+}
+
 fn main() {
     let thresholds = [8, 12, 18, 22, 24, 28, 32, 36, 40, 44];
     for (b, n) in (2..=11).zip(thresholds) {
@@ -106,5 +140,6 @@ fn main() {
         }
         assert!(collision(b, n).is_none(), "collision at bound {b}");
     }
+    check_small_period_comparisons();
     check_large_lower_bound();
 }

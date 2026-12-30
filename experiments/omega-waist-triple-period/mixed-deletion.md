@@ -1,10 +1,6 @@
 # Recovering a periodic clock after a deletion and a label error
 
-On a fixed reversible edge let each compatible binary word have period at most $B$. The original duration $n$ is known. Exactly one label is deleted at an unknown address, and at most one retained label is flipped. For $B\ge2$, write $T$ for the least duration that always identifies every uniform-phase lag-mismatch fraction. Then
-$$
-4B\le T\le5B-1.
-$$
-In particular $14576\le T\le18219$ at $B=3644$. If two candidates have a common period $p\ge2$, the exact threshold for that class is $4p$. More generally, with at most $e$ retained flips and one unlocated deletion, the common-period threshold is $(2e+2)p$. At the upper bound, the compatible words are rotations of one another. Their deletion addresses may differ. For $B=1$ all lag-mismatch fractions are zero.
+On a fixed reversible edge a periodic binary word of period at most $B$ may lose one label at an unknown address, then have up to $e$ retained labels flipped. The original duration $n$ is known. We give general bounds $(2e+2)B$ and $(2e+3)B-1$ for $B\ge2$ and $e\ge1$, with an exact common-period threshold $(2e+2)p$. For the special case $e=1$, the [four-row argument](exact-mixed.md) closes the gap and proves the sharp threshold $4B$ for $B\ge6$, including $14576$ at $B=3644$. A [density and two-lag calibration](calibrated-clock.md) can reduce this threshold to $8747$ for the same binary history when its three measurement errors satisfy the stated tolerances.
 
 The two deletion-only survivor strings of any compatible pair have Hamming distance at most two. Conversely, any two deletion-only survivor strings at distance at most two give a shared corrupted record by distributing their differing bits, at most one per candidate. More generally the corresponding distance budget is $2e$.
 
@@ -43,7 +39,7 @@ Thus $G$ takes only values zero and one, and its support modulo $q$ equals both 
 
 For the upper bound take $n=5B-1$. Equal least periods are covered by the common-period result. For greater durations, take a common prefix of the survivor lists at the claimed sufficient length. Complete the corresponding prefix of the original record by keeping the original deletion if it lies inside it, or deleting the last tick of that prefix otherwise. The error count cannot increase. A surviving word then identifies all lag fractions by uniform phase on any compatible cycle.
 
-An exhaustive finite replay through $B=11$ also finds sharp thresholds $18$ and $22$ at $B=4$ and $B=5$, respectively, so $4B$ cannot be a general upper bound without further analysis. At $B=4$ and $n=17$, the phase-zero words $0010$ and $001$ yield survivor strings at Hamming distance two by deleting ticks $3$ and $11$. At $B=5$ and $n=21$, the phase-zero words $10110$ and $101$ yield distance two by deleting ticks $6$ and $14$. The general sharp value at $B=3644$ remains between the stated bounds.
+An exhaustive finite replay through $B=11$ also finds sharp thresholds $18$ and $22$ at $B=4$ and $B=5$, respectively, so $4B$ cannot be a general upper bound without further analysis. At $B=4$ and $n=17$, the phase-zero words $0010$ and $001$ yield survivor strings at Hamming distance two by deleting ticks $3$ and $11$. At $B=5$ and $n=21$, the phase-zero words $10110$ and $101$ yield distance two by deleting ticks $6$ and $14$. The separate four-row proof settles the one-flip case at $B=3644$ and at every cap at least six.
 
 ### Any positive budget of retained flips
 

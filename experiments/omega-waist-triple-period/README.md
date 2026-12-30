@@ -378,7 +378,7 @@ For even $B\ge4$, any odd $p\le B-1$ has $3p<3B-1$. For odd $B\ge3$ use $n\ge3B+
 
 For $B=3644$ the threshold is 10931 original ticks and 10930 surviving labels. One marked erasure requires 7288 original ticks. The deletion result concerns one actual history with its duration known, and the recovered fractions use uniform phase on its compatible cyclic word.
 
-If a retained label can also be wrong, the same model gives the necessary duration $4B$ and sufficient duration $5B-1$. A common candidate period $p$ makes $4p$ sharp. [Two faults in one record, including the proof and replay](mixed-deletion.md).
+For one unlocated deletion and one retained label error, the sharp duration is $4B$ at every period cap $B\ge6$. Under a joint calibration of endpoint density and two lag fractions, the cap $3644$ reduces to a fixed period of $2916$, with sharp recovery at $8747$ original ticks. [Four-row proof](exact-mixed.md) · [Joint calibration](calibrated-clock.md) · [Bounds for several retained errors](mixed-deletion.md).
 
 ### Move and wait records on one edge
 
