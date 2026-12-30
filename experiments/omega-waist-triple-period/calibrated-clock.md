@@ -193,6 +193,51 @@ With $a=273/10^6$ and $b=275/10^6$, substituting the logarithm bounds and $|R(t)
 
 Thus $a<h_1<b$. Use the same rational bounds for $B(a)$, $B(b)$ and $M$ in $32/729-B(b)/M<E(1)<32/729-B(a)/M$ to obtain the stated interval. The error is in units of mismatch fraction. In normalized spectral-deficit units it is $D$ times the mismatch-fraction error for each fixed edge. The result quantifies the gap between the rational targets and direct sampling of the full kernel at a common short step. The period and parity theorem above uses measured fractions of a single periodic gate history.
 
+## Seven readings of the full kernel can calibrate a different clock
+
+Take $h=2033/4000000$ and the guarded edge with launch parameter $s=27/50$. Its deficit is
+$$
+D=\frac{1+3s+3s^2}{2(1+s+s^2)}=\frac{8737}{9158}.
+$$
+Use the spectral readings $v_j=B(jh)/(MD)$ as the seven targets. If the actual lag fractions of a single binary history of least period $p\le3644$ are within $0.00012$ of all seven $v_j$, then $p=2916$ and its half-counts are $(52,92,128,161,192,221,249)$. Two explicit primitive histories on the guarded edge have errors strictly below $0.000085$. With a separate reading of the same history at lag $1458$ within a strict $1/1458$ of $125/729$, the sharp one-deletion, $e$-error recovery duration is $(e+2)2916-1$. For $e=1$ it is $8747$. [Guarded edge and deficit formula](https://github.com/the-omega-institute/trureturing-books/blob/fd81fbd3217a8fae5bcc6cdbe1a653dae47e72ab/books/omega-unification/en/appendix-a-native-rh-waist-finite-spacing.md#sec-waist-finite-spacing-periodic-recovery)
+
+### Certified spectral readings and period separation
+
+All seven samples are below $\log2$. Write $y=\exp(-t/2)$, $x=y^2$. The trivial-zero coefficient at index $n\ge1$ is $1/(2n)-1/(2n+1)$. Summing the two power series gives $T(t)=1-\log(1+x)-(x^{-1}-1)\log((1+x)/(1-x))/2$. Substitute it in the prime-free formula for $K(t)$ and use $M=2+\gamma_{\mathrm E}-\log(4\pi)$ to get
+$$
+B(t)=(1+\gamma_{\mathrm E})(1-1/y)+t/y
+ +(1-y)(1-\log(4\pi))+y\log((1+x)/2)
+ +\frac{1-x}{2y}\log((1+x)/(1-x)).
+$$
+This expression uses the full kernel at the seven positive times. [Trivial-zero coefficients](https://github.com/the-omega-institute/trureturing/blob/b382e06148a5c89fafbe93fe9383e335bf6d66e9/D5/S3/Weil/Mertens/IntegratedExplicit/TrivialZeroLaplace.lean#L23) · [Prime-free formula](https://github.com/the-omega-institute/trureturing/blob/b382e06148a5c89fafbe93fe9383e335bf6d66e9/D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelLocalPositivity.lean#L80)
+
+The following integer endpoints enclose $10^7v_j$. To reproduce them, use the same bounds for $\gamma_{\mathrm E},\pi$ and logarithms as above, using $\log z=-\log(1/z)$ when $z<1$. For $y$, use the alternating series for $\exp(-t/2)$ through degree eight and subtract the absolute degree-nine term for its lower endpoint. Substitute the intervals in the displayed formula in the written order, take $x=y^2$, and divide by $MD$. Rational arithmetic also works with outward rounding of interval operations to the mesh $10^{-21}$.
+
+| $j$ | Lower $a_j$ | Upper $b_j$ | Forced $C_j$ at $p=2916$ |
+|---:|---:|---:|---:|
+| 1 | 355816 | 355825 | 52 |
+| 2 | 631793 | 631807 | 92 |
+| 3 | 877699 | 877718 | 128 |
+| 4 | 1104112 | 1104135 | 161 |
+| 5 | 1316056 | 1316083 | 192 |
+| 6 | 1516491 | 1516522 | 221 |
+| 7 | 1707372 | 1707407 | 249 |
+
+For a trial period $1\le p\le3644$, a permissible integer half-count must lie in
+$$
+\left[
+\left\lceil\frac{p(a_j-1200)}{2\cdot10^7}\right\rceil,\
+\left\lfloor\frac{p(b_j+1200)}{2\cdot10^7}\right\rfloor
+\right]
+$$
+for every $j$. The integer replay checks that only $p=2916$ passes, with the intervals equal to the seven singletons in the table. It checks also that $2C_j/2916$ lies within $0.000085$ of both spectral interval endpoints for every $j$, so the constructed words satisfy the actual spectral tolerances.
+
+### Realizing the readings and recovering the profile
+
+Pack runs of widths $1,\ldots,7$ in multiplicities $(12,4,3,2,2,1,28)$ and separate each by at least seven zeros, including at the cyclic join. Then $C_j=\sum_{k=1}^7 n_k\min(j,k)$ for $j\le7$ because no pair of ones crosses a separating gap. Extend one width-seven run to width eight so the total weight is 250 while the first seven counts stay fixed. Reserve two of the singleton runs, and pack all the others from address 40 with exactly seven zeros after each run. Put the two reserved singletons at $p-10,p-2$ in the first word and at $p-10,p-1$ in the second. All marks fit in a cyclic interval shorter than $p/2$, so neither word has an antipodal pair and $C_{1458}=250$ in both. The spectral constraints already force least period $p$. Lag eight has half-count 200 in the first word and 201 in the second because the two reserved marks are eight apart only in the first word.
+
+In any compatible history the separate lag-$1458$ reading fixes $C_{1458}=250$ by grid spacing, hence the weight is even by the antipodal parity argument above. The equal-parity upper bound then applies with these spectral targets. At duration $(e+2)p-2$, delete the moved singleton in the first cycle of each word. The only shifted comparison is zero against zero. The next $e$ cycles each contribute two disagreements, which can be divided as one flip per candidate per cycle. Taking prefixes proves ambiguity at shorter positive durations. This proves sharpness inside the new calibration class. The seven numerical targets come from the full RH kernel. The antipodal reading is a separate observation on the gate history, and the construction gives actual periodic witnesses for that observation.
+
 ## Reproduction
 
 ```sh

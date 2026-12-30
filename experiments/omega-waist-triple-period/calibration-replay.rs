@@ -307,7 +307,70 @@ fn check_late_rival(word: &[bool], half_count: usize) {
     assert!(half_mismatch(word, 729) > 0);
 }
 
+fn check_spectral_calibration() {
+    // Outward rational enclosures of the seven full-kernel readings.
+    const SCALE: i64 = 10_000_000;
+    const PAD: i64 = 1200;
+    const WITNESS_PAD: i64 = 850;
+    let brackets = [
+        (355816, 355825),
+        (631793, 631807),
+        (877699, 877718),
+        (1104112, 1104135),
+        (1316056, 1316083),
+        (1516491, 1516522),
+        (1707372, 1707407),
+    ];
+    let counts = [52, 92, 128, 161, 192, 221, 249];
+    let period = i64::from(TARGET_PERIOD);
+    for length in 1..=i64::from(CAP) {
+        let limits = brackets.map(|(lower, upper)| {
+            (
+                (length * (lower - PAD) + 2 * SCALE - 1) / (2 * SCALE),
+                length * (upper + PAD) / (2 * SCALE),
+            )
+        });
+        let admitted = limits.iter().all(|(first, last)| first <= last);
+        assert_eq!(admitted, length == period);
+        if admitted {
+            assert_eq!(limits, counts.map(|count| (count, count)));
+        }
+    }
+    for ((lower, upper), count) in brackets.into_iter().zip(counts) {
+        let twice_count = 2 * SCALE * count;
+        assert!(twice_count - period * lower < period * WITNESS_PAD);
+        assert!(period * upper - twice_count < period * WITNESS_PAD);
+    }
+
+    let length = TARGET_PERIOD as usize;
+    let mut first = vec![false; length];
+    let mut start = 40;
+    for (width, multiplicity) in [10, 4, 3, 2, 2, 1, 28].into_iter().enumerate() {
+        let width = width + 1;
+        for run in 0..multiplicity {
+            let size = width + usize::from(width == 7 && run == multiplicity - 1);
+            first[start..start + size].fill(true);
+            start += size + 7;
+        }
+    }
+    first[length - 10] = true;
+    let mut second = first.clone();
+    first[length - 2] = true;
+    second[length - 1] = true;
+    for bits in [&first, &second] {
+        assert_eq!(bits.iter().filter(|&&marked| marked).count(), 250);
+        for (index, count) in counts.into_iter().enumerate() {
+            assert_eq!(half_mismatch(bits, index + 1), count as usize);
+        }
+        assert_eq!(half_mismatch(bits, length / 2), 250);
+    }
+    assert_eq!(half_mismatch(&first, 8), 200);
+    assert_eq!(half_mismatch(&second, 8), 201);
+}
+
 fn main() {
+    check_spectral_calibration();
+    println!("Checked the period and witnesses for the seven full-kernel intervals");
     check_three_block_late_frontier();
     println!("Verified all 84 positive rival half-counts for the two late readings");
     exact_density_lag_selection();
