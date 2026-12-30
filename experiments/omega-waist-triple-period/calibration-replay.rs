@@ -1266,17 +1266,21 @@ fn verify_native_clock(rules: [ClockRule; 3], initial_scale: [i32; 3]) -> Vec<bo
     bits
 }
 
+fn hamilton_product([a, b, c, d]: [i32; 4], [w, x, y, z]: [i32; 4]) -> [i32; 4] {
+    [
+        a * w - b * x - c * y - d * z,
+        a * x + b * w + c * z - d * y,
+        a * y - b * z + c * w + d * x,
+        a * z + b * y - c * x + d * w,
+    ]
+}
+
+fn conjugate([a, b, c, d]: [i32; 4]) -> [i32; 4] {
+    [a, -b, -c, -d]
+}
+
 fn check_native_return_clock() {
     use ClockAction::{Cross, Hold, Reverse};
-    let multiply = |[a, b, c, d]: [i32; 4], [w, x, y, z]: [i32; 4]| {
-        [
-            a * w - b * x - c * y - d * z,
-            a * x + b * w + c * z - d * y,
-            a * y - b * z + c * w + d * x,
-            a * z + b * y - c * x + d * w,
-        ]
-    };
-    let conjugate = |[a, b, c, d]: [i32; 4]| [a, -b, -c, -d];
     let factor = [1, 1, -1, 1];
     let endpoints = [[0, 1, 2, -3], [0, -2, 3, 1]];
     for (source, destination, left, right) in [
@@ -1289,7 +1293,7 @@ fn check_native_return_clock() {
         ),
     ] {
         assert_eq!(
-            multiply(multiply(left, source), conjugate(right)),
+            hamilton_product(hamilton_product(left, source), conjugate(right)),
             destination.map(|coordinate| 4 * coordinate)
         );
     }
@@ -1340,6 +1344,131 @@ fn check_native_return_clock() {
     }
 }
 
+#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
+struct ChiralClockState {
+    // The full scale is the odd prime tag times two to this exponent.
+    tag: u32,
+    countdown: usize,
+    payload: [i32; 4],
+}
+
+struct ChiralRule {
+    source: u32,
+    target: u32,
+    add_to_countdown: usize,
+    doubled_factor: [i32; 4],
+    right: bool,
+}
+
+impl ChiralRule {
+    fn apply(&self, state: ChiralClockState) -> Option<ChiralClockState> {
+        if state.tag != self.source {
+            return None;
+        }
+        let doubled_payload = if self.right {
+            hamilton_product(state.payload, self.doubled_factor)
+        } else {
+            hamilton_product(self.doubled_factor, state.payload)
+        };
+        assert!(doubled_payload.iter().all(|x| x % 2 == 0));
+        Some(ChiralClockState {
+            tag: self.target,
+            countdown: state.countdown + self.add_to_countdown,
+            payload: doubled_payload.map(|x| x / 2),
+        })
+    }
+}
+
+fn check_chiral_return_clock() {
+    let period = TARGET_PERIOD as usize;
+    let half = period / 2;
+    let mut bits = vec![false; period];
+    bits[40..1407].fill(true);
+    for position in [20, 27, 39, 1420, 1430] {
+        bits[half + position] = true;
+    }
+    assert_eq!(half_mismatch(&bits, half), 1372);
+    let starts: Vec<_> = (0..period)
+        .filter(|&i| bits[i] != bits[(i + period - 1) % period])
+        .collect();
+    assert_eq!(starts.len(), 12);
+    let lengths: Vec<_> = (0..starts.len())
+        .map(|i| (starts[(i + 1) % starts.len()] + period - starts[i]) % period)
+        .collect();
+    let prime_tags = [
+        3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97,
+    ];
+    let factor = [1, 1, -1, 1];
+    let endpoints = [[0, 1, 2, -3], [0, -2, 3, 1]];
+    let mut rules = Vec::new();
+    for (i, &start) in starts.iter().enumerate() {
+        let next = (i + 1) % starts.len();
+        let left = if bits[start] {
+            conjugate(factor)
+        } else {
+            factor
+        };
+        rules.push(ChiralRule {
+            source: prime_tags[2 * i],
+            target: prime_tags[2 * i + 1],
+            add_to_countdown: 0,
+            doubled_factor: left,
+            right: false,
+        });
+        rules.push(ChiralRule {
+            source: prime_tags[2 * i + 1],
+            target: prime_tags[2 * next],
+            add_to_countdown: 2 * (lengths[next] - 1),
+            doubled_factor: conjugate(left),
+            right: true,
+        });
+    }
+    let initial = ChiralClockState {
+        tag: prime_tags[0],
+        countdown: 2 * (lengths[0] - 1),
+        payload: endpoints[1],
+    };
+    let mut state = initial;
+    let mut seen = BTreeSet::new();
+    let mut directions = Vec::new();
+    for tick in 0..2 * period {
+        assert!(seen.insert(state));
+        if tick % 2 == 0 {
+            assert_eq!(
+                state.payload,
+                endpoints[usize::from(bits[(starts[0] + tick / 2) % period])]
+            );
+        }
+        assert_eq!(state.payload.iter().map(|x| x * x).sum::<i32>(), 14);
+        directions.push(state.payload);
+        if state.countdown > 0 {
+            state.countdown -= 1;
+        } else {
+            state = rules.iter().find_map(|rule| rule.apply(state)).unwrap();
+        }
+    }
+    assert_eq!(state, initial);
+    let lag = 2 * (610902 % period);
+    let size = directions.len();
+    for phase in 0..2 {
+        let deficit: i32 = (phase..size)
+            .step_by(2)
+            .map(|i| {
+                let dot: i32 = directions[i]
+                    .iter()
+                    .zip(directions[(i + lag) % size])
+                    .map(|(x, y)| x * y)
+                    .sum();
+                14 - dot
+            })
+            .sum();
+        assert_eq!(deficit * 729, 637 * 14 * period as i32);
+    }
+    assert!(
+        (1..size).all(|shift| (0..size).any(|i| directions[i] != directions[(i + shift) % size]))
+    );
+}
+
 fn main() {
     check_primitive_lag_capacity();
     check_which_lags_force_parity();
@@ -1353,6 +1482,8 @@ fn main() {
     println!("Decoded the calibrated lag from damaged records without assuming the actual period");
     check_native_return_clock();
     println!("Checked autonomous 2916-step returns and approximate-return competitors");
+    check_chiral_return_clock();
+    println!("Checked the primitive 5832-step chiral return and exact mean on both phases");
     check_single_spectral_reading();
     println!("Checked the single-reading calibration and its first rival");
     check_antipodal_tolerance_frontier();
