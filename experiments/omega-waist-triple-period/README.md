@@ -216,6 +216,46 @@ Here the weights sum to $20001$. The diameter has no reflected partner and contr
 
 Both prices are positive, excluding $c=6$. Seven units at the cheaper price cost $85433239360$, exceeding the remaining budget by $444852058$. Hence if one of the two lags has its prescribed five overlaps, the other has at most one. Substituting $q_j=2(117-A_j)/2916$ gives the stated readings.
 
+## Fewer observations with an antipodal reading
+
+Under the same uniform-phase and fixed-edge assumptions, agreement at lags $1$ through $809$ and at lag $1458$ still forces $L\ge3645$. This uses 810 positive-lag readings, 236 fewer than the consecutive test, with a later final measurement. If $L<3645$ and the consecutive prefix matches, the length is $2916$, the minority weight is $117$, and the antipodal reading differs from $56/729$ by at least $1/1458$.
+
+For a short candidate write $L=729r$ and $w=28r+c$ as in the preceding calculation. The lag-$729$ observation excludes $r=1$. The centered 729-site count requires $c\ge r+1$. With $m=809$ and $s=\min(m,\lfloor(L-1)/2\rfloor)$, the same pair count requires $w(w-1)-84r-2sc\ge0$. Checking the bounded range $r+1\le c\le\lfloor L/2\rfloor-28r$ gives exactly $(r,c)=(3,4),(4,5),(4,6),(4,7),(4,8)$. The triple-period frequency test at lag $747$ excludes $(3,4)$.
+
+For $L=2916$, set $h_j=\sum_k b_kT_{kj\bmod L}$ using the following positive weights.
+$$
+\begin{aligned}
+&(2,368597),(3,278750),(6,142964),(7,113322),(10,48549),(11,33679),\\
+&(14,5286),(17,2496),(20,3222),(21,2540),(24,435),(27,161).
+\end{aligned}
+$$
+Take $M=\max_{810\le j\le1458}h_j=138212519422$ and $R=w(w-1)-336-1618c$. The diameter contributes once to $R$. The weighted sum of squared Fourier moduli and the two-unit table error bound require
+$$
+0\le wh_0+2\sum_{j=1}^{809}h_j\big(c+8(7-j)_+\big)+MR+2w^2\sum_k b_k.
+$$
+The right side is $-308209081504$ for $c=6$, $-352665282217360$ for $c=7$, and $-704745926314368$ for $c=8$. Only $c=5$ survives. At the diameter $i\mapsto i+1458$ is a fixed-point-free involution. Every overlapping pair is counted twice, so $A_{1458}$ is even. The target would require $A_{1458}=117-112=5$. The mismatch must differ from the target by at least $2/2916$.
+
+For measured errors $e_j=|q_j-q_j^\star|$, the same conclusion holds if
+$$
+\max(e_6,e_7)<\frac{28}{729\cdot3281},\qquad
+\max_{1\le j\le809}e_j<\frac1{1458},\qquad
+e_{1458}<\frac1{1458}.
+$$
+Here the first two conditions use the same integrality argument as for the consecutive test. For $L<3645$, write $a=729Lq_6/2-26L$ and $b=729Lq_7/2-28L$. Both are integers of absolute value below $14L/3281<16$, and $13b-14a$ is a multiple of $729$ of absolute value below $432$. Hence $(a,b)=(13d,14d)$, with $|d|\le1$ and $d\equiv-2L\pmod{729}$. If $d\ne0$, the first tolerance requires $6564\le 2L\le7288$, which contains no integer congruent to $1$ or $-1$ modulo $729$. Thus $729\mid L$. The $2/L$ grid then forces exact agreement through $809$, and the last tolerance contradicts the antipodal discrepancy. For a fixed positive unequal-endpoint deficit $\Delta$, multiply each tolerance by $\Delta$ when measuring phase-averaged deficit.
+
+## What the Fourier test leaves possible at lag 1045
+
+There is a symmetric rational array $A$ of period $2916$ with $A_0=117$, $\sum_j A_j=117^2$, $0\le A_j\le117$, and $A_{1458}=2$. The sums over even and odd lags are $59^2+58^2$ and $2\cdot59\cdot58$, respectively, giving exactly the autocorrelation of the occupancy vector $(59,58)$ modulo two. It has the prescribed entries $A_j=5+8(7-j)_+$ for all $1\le j\le1045$. Its full discrete Fourier spectrum is strictly positive, and the corresponding half-mismatches $117-A_j$ obey the cyclic triangle inequalities.
+
+The file [relaxed-tail.txt](relaxed-tail.txt) gives $2000 A_j$ at lags $1046$ through $1458$, inclusive. Fill in the prefix and reflect the other entries. For frequency $k$, let $B_j=2000A_j$ and $U=\sum_j B_j$. The true cosine sum is bounded below by
+$$
+\sum_{j=0}^{2915}B_j\cos(2\pi kj/2916)
+\ \ge\ 10^{-6}\left(\sum_j B_jT_{kj\bmod2916}-2U\right).
+$$
+Integer evaluation over all frequencies gives minimum numerator $817609042$ at $k=1243$ and its reflection. Thus the transform of $A$ is at least $817609042/(2000\cdot10^6)$. For the triangle inequalities it suffices to check all pairs with a distance at most six from zero, since any two longer half-mismatches already sum to at least $117$. The replay checks both facts directly. The spectrum also gives a real cyclic autocorrelation by taking a real inverse Fourier transform of the conjugate-symmetric square roots.
+
+The tail contains nonintegral overlaps, so the array is a feasible point for the stated relaxation. Whether a single binary clock can match through lag $1045$ remains open. A proof of exclusion at that horizon must use information beyond the stated real-valued bounds, symmetry, mass, diameter constraint, modulo-two occupancy, triangle inequalities and Fourier positivity.
+
 ## Integer replay
 
 Run from this directory with a current Rust compiler.
@@ -223,4 +263,4 @@ Run from this directory with a current Rust compiler.
     rustc --edition=2024 -C overflow-checks=yes -D warnings replay.rs -o /tmp/waist-triple
     /tmp/waist-triple
 
-The replay needs no input or external dependencies. It counts the last two lags jointly at length $2916$, with a separate kernel for that length. It checks the endpoint graph, the weight exclusions, the spectral budgets, both tail caps, the three gap counts and the period lift with integer arithmetic. The analytic error estimate is given above.
+The replay compiles with the checked-in rational tail and needs no runtime input or external dependencies. It counts the last two lags jointly at length $2916$, with a separate kernel for that length. It checks the endpoint graph, the weight exclusions, the spectral budgets, both tail caps, the three gap counts and the period lift with integer arithmetic. The analytic error estimate is given above.

@@ -247,31 +247,72 @@ fn check_gaps(table: &Table) {
     }
 }
 
-// The 729-site Cauchy test and unused mass apply before the period is known.
-fn check_short_periods() {
+// Test the 729-site second moment and the ordered mass not yet observed.
+fn short_candidates(horizon: usize) -> Vec<(i64, i64)> {
     assert!((1..729).all(|j| (16 * j) % 729 != 0));
-    for k in 2..=4_i64 {
-        let n = 729 * k;
-        let s = 1044.min(n / 2 - 1);
-        for w in 28 * k..=n / 2 {
-            let c = w - 28 * k;
-            let second = c * 729 * 729 + 112 * k * 729 - 224 * k;
-            let free = w * (w - 1) - 84 * k - 2 * s * c;
+    let mut candidates = Vec::new();
+    for r in 2..=4_i64 {
+        let n = 729 * r;
+        let s = horizon.min((n as usize - 1) / 2) as i64;
+        for w in 28 * r..=n / 2 {
+            let c = w - 28 * r;
+            let second = c * 729 * 729 + 112 * r * 729 - 224 * r;
+            let free = w * (w - 1) - 84 * r - 2 * s * c;
             let centered = second - 58 * 729 * w + 29 * 29 * n;
-            assert_eq!(centered, 729 * (729 - 58) * (c - k) - 224 * k);
+            assert_eq!(centered, 729 * (729 - 58) * (c - r) - 224 * r);
             if centered >= 0 && free >= 0 {
-                assert_eq!(k, 4);
-                assert!(c == 5 || c == 6);
+                candidates.push((r, c));
             }
         }
     }
+    candidates
+}
+
+const FOURTH_PERIOD: usize = 2916;
+const FOURTH_END: usize = FOURTH_PERIOD / 2;
+type FourthTable = [i64; FOURTH_END + 1];
+
+fn fourth_table() -> FourthTable {
+    std::array::from_fn(|j| table(j, FOURTH_PERIOD))
+}
+
+fn fourth_kernel(t: &FourthTable, weights: &[(usize, i64)]) -> FourthTable {
+    assert!(
+        weights
+            .iter()
+            .all(|&(k, b)| k > 0 && k <= FOURTH_END && b > 0)
+    );
+    std::array::from_fn(|j| {
+        weights
+            .iter()
+            .map(|&(k, b)| {
+                let u = k * j % FOURTH_PERIOD;
+                b * t[u.min(FOURTH_PERIOD - u)]
+            })
+            .sum()
+    })
+}
+
+fn fourth_budget(
+    h: &FourthTable,
+    weights: &[(usize, i64)],
+    c: i64,
+    horizon: usize,
+    peak: i64,
+) -> (i64, i64) {
+    let w = 112 + c;
+    let mass = w * (w - 1) - 336 - 2 * horizon as i64 * c;
+    let prefix = (1..=horizon)
+        .map(|j| h[j] * (c + 8 * (7 - j as i64).max(0)))
+        .sum::<i64>();
+    let allowance = 2 * w * w * weights.iter().map(|&(_, b)| b).sum::<i64>();
+    (mass, w * h[0] + 2 * prefix + peak * mass + allowance)
 }
 
 // Beyond 1044 we bound the two unknown overlaps jointly. The last unpriced
 // lag is the diameter; its ordered mass must appear only once.
 fn check_fourth_period() {
-    const L: usize = 2916;
-    const END: usize = L / 2;
+    let l = FOURTH_PERIOD;
     const WEIGHTS: [(usize, i64); 10] = [
         (2, 11030),
         (5, 4850),
@@ -284,16 +325,7 @@ fn check_fourth_period() {
         (30, 20),
         (35, 5),
     ];
-    let t: [i64; END + 1] = std::array::from_fn(|j| table(j, L));
-    let h: [i64; END + 1] = std::array::from_fn(|j| {
-        WEIGHTS
-            .iter()
-            .map(|&(k, b)| {
-                let u = k * j % L;
-                b * t[u.min(L - u)]
-            })
-            .sum()
-    });
+    let h = fourth_kernel(&fourth_table(), &WEIGHTS);
     assert_eq!(h[0], 20_001_000_000);
     let peak = *h[1047..].iter().max().unwrap();
     assert_eq!(peak, 7_824_721_330);
@@ -304,15 +336,8 @@ fn check_fourth_period() {
     assert!(a > b && b > 0);
     for (c, mass, bound) in [(5_i64, 2796, 84_988_387_302), (6, 942, -20_571_756_388_980)] {
         let w = 112 + c;
-        let mut available = w * (w - 1);
-        let mut budget = w * h[0] + 40_002 * w * w;
-        for (j, &v) in h.iter().enumerate().take(1045).skip(1) {
-            let overlap = c + 8 * 7_usize.saturating_sub(j) as i64;
-            available -= 2 * overlap;
-            budget += 2 * v * overlap;
-        }
-        assert_eq!(available, mass);
-        budget += available * peak;
+        let (remaining, budget) = fourth_budget(&h, &WEIGHTS, c, 1044, peak);
+        assert_eq!(remaining, mass);
         assert_eq!(budget, bound);
         if c == 6 {
             assert!(budget < 0);
@@ -325,12 +350,122 @@ fn check_fourth_period() {
         assert_eq!(4 * w - 2 * 6, 456);
         assert_eq!(2 * (w - 3), 228);
         assert_eq!(2 * (w - 1), 232);
-        println!("L={L}, w={w}, two-lag overlap cap 6, one plateau leaves at most 1");
+        println!("L={l}, w={w}, two-lag overlap cap 6, one plateau leaves at most 1");
     }
 }
 
+fn check_sparse_observations() {
+    assert_eq!(
+        short_candidates(809),
+        [(3, 4), (4, 5), (4, 6), (4, 7), (4, 8)]
+    );
+    let weights = [
+        (2, 368_597),
+        (3, 278_750),
+        (6, 142_964),
+        (7, 113_322),
+        (10, 48_549),
+        (11, 33_679),
+        (14, 5_286),
+        (17, 2_496),
+        (20, 3_222),
+        (21, 2_540),
+        (24, 435),
+        (27, 161),
+    ];
+    let h = fourth_kernel(&fourth_table(), &weights);
+    let peak = *h[810..].iter().max().unwrap();
+    assert_eq!(peak, 138_212_519_422);
+    assert_eq!(peak, h[1111]);
+    for (c, mass, bound) in [
+        (6, 3762, -308_209_081_504),
+        (7, 2380, -352_665_282_217_360),
+        (8, 1000, -704_745_926_314_368),
+    ] {
+        assert_eq!(fourth_budget(&h, &weights, c, 809, peak), (mass, bound));
+    }
+
+    // The triple-period test below excludes (3,4) at lag 747.
+    // For (4,5) the two orientations of every antipodal pair force even A.
+    let w = 117;
+    let target_half_mismatch = 112_i64;
+    assert_eq!((w - target_half_mismatch) % 2, 1);
+    let min_error = (0..=w)
+        .step_by(2)
+        .map(|a| 2 * (w - a - target_half_mismatch).abs())
+        .min()
+        .unwrap();
+    assert_eq!(min_error, 2);
+    println!("prefix 809, then diameter: mismatch error >= {min_error}/{FOURTH_PERIOD}");
+}
+
+fn check_relaxed_prefix() {
+    const SCALE: i64 = 2000;
+    const PREFIX: usize = 1045;
+    const W: i64 = 117;
+    let tail = include_str!("relaxed-tail.txt")
+        .split_whitespace()
+        .map(|t| t.parse::<i64>().unwrap())
+        .collect::<Vec<_>>();
+    assert_eq!(tail.len(), FOURTH_END - PREFIX);
+    let mut profile = vec![0; FOURTH_PERIOD];
+    profile[0] = SCALE * W;
+    for j in 1..=FOURTH_END {
+        let a = if j <= PREFIX {
+            SCALE * (5 + 8 * (7 - j as i64).max(0))
+        } else {
+            tail[j - PREFIX - 1]
+        };
+        assert!((0..=profile[0]).contains(&a));
+        profile[j] = a;
+        profile[FOURTH_PERIOD - j] = a;
+    }
+    assert_eq!(profile[FOURTH_END], 2 * SCALE);
+    let mass = profile.iter().sum::<i64>();
+    assert_eq!(mass, SCALE * W * W);
+    let even_mass = profile.iter().step_by(2).sum::<i64>();
+    assert_eq!(even_mass, SCALE * (59_i64.pow(2) + 58_i64.pow(2)));
+    assert_eq!(mass - even_mass, SCALE * 2 * 59 * 58);
+    assert!(profile.iter().any(|a| a % SCALE != 0));
+
+    let t = fourth_table();
+    let min_spectrum = (0..FOURTH_PERIOD)
+        .map(|k| {
+            let lower = profile
+                .iter()
+                .enumerate()
+                .map(|(j, a)| {
+                    let u = j * k % FOURTH_PERIOD;
+                    a * t[u.min(FOURTH_PERIOD - u)]
+                })
+                .sum::<i64>()
+                - 2 * mass;
+            (lower, k)
+        })
+        .min()
+        .unwrap();
+    assert_eq!(min_spectrum, (817_609_042, 1243));
+
+    // A mismatch is subadditive. For two long lags their sum already
+    // bounds the entire range, so only the short lags need a scan.
+    let mismatch = |j: usize| profile[0] - profile[j];
+    let min_long = (7..FOURTH_PERIOD - 6).map(mismatch).min().unwrap();
+    assert!(2 * min_long >= profile[0]);
+    for lag in (1..7).chain(FOURTH_PERIOD - 6..FOURTH_PERIOD) {
+        for j in 0..FOURTH_PERIOD {
+            assert!(mismatch((lag + j) % FOURTH_PERIOD) <= mismatch(lag) + mismatch(j));
+        }
+    }
+    println!(
+        "Fourier-positive rational prefix {PREFIX}: certified spectrum margin = {}/2000000000",
+        min_spectrum.0
+    );
+}
+
 fn main() {
-    check_short_periods();
+    assert_eq!(short_candidates(1044), [(4, 5), (4, 6)]);
+    check_sparse_observations();
+    check_relaxed_prefix();
     check_fourth_period();
     let table: Table = std::array::from_fn(|j| table(j, N));
     assert_eq!(table[0], 1_000_000);
