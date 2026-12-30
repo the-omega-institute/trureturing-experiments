@@ -312,6 +312,29 @@ For the lower bound pack runs with multiplicities $(6,2,2,0,1,1,15)$ of widths o
 
 At length $(2e+2)p-1$, delete address $p-1$ from each first cycle. Exactly $2e$ disagreements remain. A common retained record chooses each candidate's value at half of those positions. It obeys the budget of each candidate while their lag profiles and late test verdicts differ. Taking retained prefixes, with a deletion capped at the last address of each original prefix, proves ambiguity at every smaller positive duration. The $8747$ result uses the independent promise that the same history passes the late spectral calibration. The longer result applies with specified period and the early readings alone and determines the late test from the damaged record itself.
 
+## One late spectral reading is enough with a different clock
+
+A single lag suffices when the clock step and edge are chosen for that reading. Take $s=1/2$ on the guarded reversible edge, so $D=13/14$, and set $h=322587681/10^{13}$. Write $v=B(1458h)/(MD)$ and use the same original period cap $3644$. The exact range of budgets that admit a word and force least period $2916$ and even weight is
+$$
+v-\frac{2756}{2916}\ \le\ \epsilon\ <\ \frac{3290}{3481}-v.
+$$
+The lower endpoint lies between $2.0\cdot10^{-10}$ and $3.1\cdot10^{-10}$, and the upper endpoint lies between $3.937\cdot10^{-7}$ and $3.940\cdot10^{-7}$. Thus an inclusive budget of $10^{-7}$ works. The sharp recovery length inside this calibration class for one unlocated deletion and at most $e$ wrong labels is again $(e+2)2916-1$. No early lag measurements are assumed.
+
+The time $1458h$ is less than $\log2$. The same rational evaluation as in the preceding sections uses the harmonic sum with $n=2^{20}$ and the subtraction of $[1/(2(n+1)),1/(2n)]$ after subtracting $20\log2$. With the earlier $\pi$, logarithm and exponential bounds, this gives
+$$
+9451303157399/10^{13}<v<9451303157496/10^{13}.
+$$
+For a trial period $p$ write $g=\gcd(p,1458)$. Translation by $1458$ gives $g$ cycles, each of length $p/g$. On each cycle the number of mismatches is twice the number of transitions from one to zero. Consequently the half-count $C$ is an integer at most $g\lfloor p/(2g)\rfloor$. Retain the intersection of this integer range with
+$$
+\left[\left\lceil p(v-\epsilon)/2\right\rceil,
+      \left\lfloor p(v+\epsilon)/2\right\rfloor\right].
+$$
+The integer replay uses the rational enclosure endpoints and scans $1\le p\le3644$ at $\epsilon=4\cdot10^{-7}$. Only $(p,C)=(2916,1378),(3481,1645)$ survive. In particular a numerical candidate with period $1458$ is excluded by the cycle bound, since the measured shift would be the identity. The target-period fraction is below $v$, and the rival fraction is above $v$ with larger absolute error. The narrow tolerance range follows once the two candidates are realized. At $p=2916$ the count $1378$ forces even weight since the shift is antipodal.
+
+For the rival of period $3481$, mark the addresses $2i\cdot1458\bmod3481$, for $0\le i<1645$. The step $1458$ generates the cyclic group since $\gcd(1458,3481)=1$. In its order these marks occupy every other position of a consecutive arc of length $3289$, hence no mark is matched by its translate at lag $1458$. Thus its half-count is $1645$. Translation by any period in the cyclic group has to preserve this marking set. Since $\gcd(1645,3481)=1$, the order of such a translation must be one, proving primitivity. This word meets the budget at the rival endpoint.
+
+For the target length $p=2916$, mark the long interval starting at address $40$ of width $1374$, together with $p-27,p-18,p-10,p-2$. In a second word move the last singleton to $p-1$. Neither word has an antipodal pair because the projections of the four singleton sites lie outside the long interval. Both have weight and antipodal half-count $1378$, making the target feasible at the lower budget endpoint. The unique long run forces least period $2916$. At lag eight the counts are $10,11$ respectively. These two words give the same one-deletion and $e$-flip collision as the earlier moved-singleton construction at length $(e+2)p-2$. Their common period and even weight also satisfy the earlier upper-bound argument. This proves the exact recovery length throughout the stated budget interval. This calibration uses the full RH kernel as the reference for one actual same-history lag fraction, under the prescribed finite period cap.
+
 ## Reproduction
 
 ```sh

@@ -602,7 +602,58 @@ fn check_spectral_without_parity() {
     }
 }
 
+fn check_single_spectral_reading() {
+    const SCALE: i64 = 10_000_000_000_000;
+    const LOWER: i64 = 9_451_303_157_399;
+    const UPPER: i64 = 9_451_303_157_496;
+    const LAG: usize = 1458;
+    const WEIGHT: usize = 1378;
+    let period = TARGET_PERIOD as usize;
+    let mut candidates = Vec::new();
+    for length in 1..=CAP as usize {
+        let mut a = length;
+        let mut b = LAG;
+        while b != 0 {
+            (a, b) = (b, a % b);
+        }
+        let capacity = a * (length / a / 2);
+        let (first, last) = half_count_limits(length as i64, LOWER, UPPER, 4_000_000, SCALE);
+        candidates.extend((first.max(0)..=last.min(capacity as i64)).map(|count| (length, count)));
+    }
+    assert_eq!(candidates, [(period, WEIGHT as i64), (3481, 1645)]);
+    assert!(2 * WEIGHT as i64 * SCALE < period as i64 * LOWER);
+    assert!(period as i64 * (UPPER - 1_000_000) < 2 * WEIGHT as i64 * SCALE);
+    assert!(3481_i64 * (UPPER + 3_000_000) < 2 * 1645 * SCALE);
+    assert!(2 * 1645 * SCALE < 3481_i64 * (LOWER + 4_000_000));
+
+    let mut rival = vec![false; 3481];
+    for index in 0..1645 {
+        rival[(2 * index * LAG) % 3481] = true;
+    }
+    assert_eq!(rival.iter().filter(|&&marked| marked).count(), 1645);
+    assert_eq!(half_mismatch(&rival, LAG), 1645);
+    assert!((1..rival.len()).all(|lag| half_mismatch(&rival, lag) > 0));
+
+    let mut first = vec![false; period];
+    first[40..40 + WEIGHT - 4].fill(true);
+    for offset in [27, 18, 10] {
+        first[period - offset] = true;
+    }
+    let mut second = first.clone();
+    first[period - 2] = true;
+    second[period - 1] = true;
+    for word in [&first, &second] {
+        assert_eq!(word.iter().filter(|&&marked| marked).count(), WEIGHT);
+        assert_eq!(half_mismatch(word, LAG), WEIGHT);
+        assert!((1..period).all(|lag| half_mismatch(word, lag) > 0));
+    }
+    assert_eq!(half_mismatch(&first, 8), 10);
+    assert_eq!(half_mismatch(&second, 8), 11);
+}
+
 fn main() {
+    check_single_spectral_reading();
+    println!("Checked the single-reading calibration and its first rival");
     check_antipodal_tolerance_frontier();
     println!("Checked the sharp antipodal tolerance and both competing periods");
     check_spectral_without_parity();
