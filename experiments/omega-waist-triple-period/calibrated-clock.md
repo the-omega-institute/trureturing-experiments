@@ -238,6 +238,44 @@ Pack runs of widths $1,\ldots,7$ in multiplicities $(12,4,3,2,2,1,28)$ and separ
 
 In any compatible history the separate lag-$1458$ reading fixes $C_{1458}=250$ by grid spacing, hence the weight is even by the antipodal parity argument above. The equal-parity upper bound then applies with these spectral targets. At duration $(e+2)p-2$, delete the moved singleton in the first cycle of each word. The only shifted comparison is zero against zero. The next $e$ cycles each contribute two disagreements, which can be divided as one flip per candidate per cycle. Taking prefixes proves ambiguity at shorter positive durations. This proves sharpness inside the new calibration class. The seven numerical targets come from the full RH kernel. The antipodal reading is a separate observation on the gate history, and the construction gives actual periodic witnesses for that observation.
 
+## The full kernel calibrates both period and parity
+
+Use the original reversible edge with launch parameter $s=1853/3000$, deficit $D=35977827/35985218$, and step $h=6391/25000000$. These values give $0<s<(\sqrt5-1)/2$, so the strict guard holds. Define $v_j=B(jh)/(MD)$ with the same full RH kernel as above. If a single binary history with least period at most $3644$ has uniform-phase mismatch rates within the eight inclusive budgets below, then its least period is $2916$ and its weight is even. The bound on the maximum retained-label error is $e\ge0$ errors, and the record contains exactly one deletion of unknown address. The sharp number of original ticks needed to recover the full lag profile is $(e+2)2916-1$, which is $8747$ for $e=1$.
+
+### Spectral enclosures and joint integer test
+
+All eight times, including $1458h=4659039/12500000$, lie below $\log2$. Thus the preceding prime-free formula applies to the full kernel at every sample. The same rational logarithm, exponential, $\gamma_{\mathrm E}$ and $\pi$ bounds give the following enclosures. Write $S=10^7$, so that $Sv_j\in[a_j,b_j]$ and the budget is $u_j/S$.
+
+| Lag $j$ | $a_j$ | $b_j$ | $u_j$ | Forced $C_j$ |
+|---:|---:|---:|---:|---:|
+| 1 | 189784 | 189789 | 2400 | 28 |
+| 2 | 341224 | 341232 | 1900 | 50 |
+| 3 | 478207 | 478218 | 2100 | 70 |
+| 4 | 605810 | 605824 | 2400 | 88 |
+| 5 | 726445 | 726460 | 700 | 106 |
+| 6 | 841531 | 841549 | 2300 | 123 |
+| 7 | 952007 | 952027 | 1500 | 139 |
+| 1458 | 9176926 | 9177148 | 350 | 1338 |
+
+For every trial length $p$ through $3644$, retain it if every interval
+$$
+\left[\left\lceil\frac{p(a_j-u_j)}{2S}\right\rceil,
+      \left\lfloor\frac{p(b_j+u_j)}{2S}\right\rfloor\right]
+$$
+is nonempty. The replay finds just $p=2916$ with the singletons in the table. It also gives the same period and antipodal count using either of the six-lag sets $\{1,2,3,5,7,1458\}$ or $\{1,2,4,5,7,1458\}$, with the same budgets. At that length all eight fractions $2C_j/p$ lie within $(u_j-120)/S$ of both endpoints of their spectral enclosures. This verifies the actual budgets for any word realizing those counts. The antipodal pairs of ones contribute an even number to the overlap, so even $C_{1458}=1338$ forces even weight. Both the early and antipodal references are values of the same full kernel at the same step and deficit. The test acts on the measured fractions of one gate history. Either six-lag set gives the same sharp recovery duration, since the upper bound uses only period and parity, and the witnesses below pass all eight tests.
+
+### Two actual histories and the recovery boundary
+
+The successive slopes of the first seven counts are $(28,22,20,18,18,17,16)$, so these counts are $\sum_{k=1}^7 n_k\min(j,k)$ for run multiplicities $(6,2,2,0,1,1,16)$. Reserve two singletons, and increase the length of the last width-seven run by $1338-139=1199$. This preserves the first seven contributions and raises the total weight to $1338$.
+
+Pack the remaining runs in increasing order of width, with the extended run last. Number them from zero and project both half cycles to the same interval $[0,1458)$. Starting at projected address $40$, give each run of size $w$ a slot of length $\max(w,7)$ and advance to the next slot. Place even-numbered runs in the first half and odd-numbered runs in the second. The 26 slots end at address $1421$ on the projected interval. In each half, two successive packed runs are separated by at least the seven addresses of the intervening slot. No occupied positions from opposite halves have the same projected address.
+
+Place the two reserved singletons at positions $p-10,p-2$ in the first word and $p-10,p-1$ in the second. Their projected addresses exceed $1421$, and the cyclic joins preserve the seven-zero separation. Thus the clipped run counts apply at lags $1,\ldots,7$. The halves still have disjoint projected occupancies, giving $C_{1458}=1338$. The finite test forces each word to be primitive. Lag eight gives half-counts $125,126$ respectively: the moved singleton forms a pair at distance eight with the other reserved singleton only in the first word. Reading each bit as one endpoint of the guarded edge gives an actual reversible path. Consecutive changes use inverse moves, and a common uniform origin on the cycle gives the stated mismatch fractions.
+
+For the upper bound use the equal-parity argument in the antipodal section. At duration $(e+2)p-1$, two compatible nonrotational words have at least $2(e+1)-1>2e$ disagreements after aligning deletions. For the lower bound use the two packed words at duration $(e+2)p-2$. Delete the moved singleton in the first cycle of each word. The single intervening comparison is zero against zero. The next $e$ cycles each contribute two disagreements and the partial last cycle ends before either differing address. Assign one flip per candidate per pair to get the same retained record. Prefixing both histories and the common record gives ambiguity at every shorter positive duration, using the last available address as deletion if the original one lies beyond the prefix.
+
+The finite period cap matters. Repeat either witness $k\ge58$ times and flip a single label at one address in the repeated word. Any lag fraction changes by at most $2/(2916k)<120/S$, so the new word still passes. Its least period is $2916k$. For a shift that changes the original witness, the repeated words disagree at at least $2k$ positions before the flip, and at most two disagreements can be removed. For a shift that fixes the repeated word, the two one-site changes occupy distinct positions unless the shift is zero modulo $2916k$. Hence arbitrarily large primitive periods pass the same eight tolerances.
+
 ## Reproduction
 
 ```sh
