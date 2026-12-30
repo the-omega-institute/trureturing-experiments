@@ -119,7 +119,129 @@ fn boundary_witness() {
     }
 }
 
+// Returns the numerator on the common error grid 1/(1458 k), and the
+// integer half-counts attaining it at the specified trial period 324 k.
+fn lag_error(k: u32, first: u32, last: u32) -> (u32, u32, u32) {
+    let scaled_first = 4 * k * (14 + 2 * first);
+    let scaled_last = 4 * k * (14 + 2 * last);
+    let a = (scaled_first + 4) / 9;
+    let b = (scaled_last + 4) / 9;
+    (
+        (9 * a)
+            .abs_diff(scaled_first)
+            .max((9 * b).abs_diff(scaled_last)),
+        a,
+        b,
+    )
+}
+
+fn check_separated_runs(k: u32, first: u32, last: u32, a: u32, b: u32) {
+    let weight = 13 * k;
+    let mut runs;
+    if first == last {
+        runs = vec![1; (a - first) as usize];
+        runs.push(first + weight - a);
+    } else {
+        let rise = b - a;
+        let step = last - first;
+        let whole = rise / step;
+        let rest = rise % step;
+        assert!(whole > 0);
+        runs = vec![last; whole as usize];
+        if rest > 0 {
+            runs.push(first + rest);
+        }
+        let singles = a - first * runs.len() as u32;
+        runs.extend(std::iter::repeat_n(1, singles as usize));
+        runs[0] += weight - b;
+    }
+
+    let mut bits = vec![false; (324 * k) as usize];
+    let mut start = 0;
+    for width in runs {
+        let end = start + width as usize;
+        bits[start..end].fill(true);
+        start = end + last as usize;
+    }
+    assert!(start < bits.len());
+    assert_eq!(bits.iter().filter(|&&bit| bit).count(), weight as usize);
+    assert_eq!(half_mismatch(&bits, first as usize), a as usize);
+    assert_eq!(half_mismatch(&bits, last as usize), b as usize);
+    assert!((1..bits.len()).all(|j| {
+        bits.iter()
+            .zip(bits.iter().cycle().skip(j))
+            .any(|(a, b)| a != b)
+    }));
+}
+
+fn exact_density_lag_selection() {
+    let singles = [(1, 10), (0, 1), (1, 10), (1, 5), (0, 3), (1, 11), (1, 11)];
+    let pairs = [
+        &[(1, 10), (1, 10), (2, 10), (3, 11), (2, 11), (2, 11)][..],
+        &[(1, 10), (1, 5), (0, 3), (1, 11), (1, 11)],
+        &[(2, 10), (3, 11), (2, 11), (2, 11)],
+        &[(3, 10), (4, 11), (4, 11)],
+        &[(3, 11), (3, 11)],
+        &[(1, 11)],
+        &[],
+    ];
+    for first in 1..=7 {
+        for last in first..=7 {
+            let (numerator, k) = if last == first {
+                singles[(first - 1) as usize]
+            } else {
+                pairs[(first - 1) as usize][(last - first - 1) as usize]
+            };
+            let (error, a, b) = lag_error(k, first, last);
+            assert_eq!(error, numerator);
+            for rival in 1..=CAP / 324 {
+                if 324 * rival != TARGET_PERIOD {
+                    assert!(numerator * rival <= lag_error(rival, first, last).0 * k);
+                }
+            }
+            check_separated_runs(k, first, last, a, b);
+        }
+    }
+}
+
+fn known_period_without_weight() {
+    let p = TARGET_PERIOD as usize;
+    let mut x = vec![false; p];
+    for i in 0..56 {
+        x[20 + 16 * i] = true;
+    }
+    for i in 0..7 {
+        let start = 1000 + 30 * i;
+        x[start..start + 7].fill(true);
+    }
+    x[p - 8..p - 1].fill(true);
+    let mut y = x.clone();
+    y[p - 1] = true;
+
+    for bits in [&x, &y] {
+        for j in 1..=7 {
+            assert_eq!(half_mismatch(bits, j), 56 + 8 * j);
+        }
+        assert!((1..p).all(|j| half_mismatch(bits, j) > 0));
+    }
+    assert_eq!(x.iter().filter(|&&bit| bit).count(), 112);
+    assert_eq!(y.iter().filter(|&&bit| bit).count(), 113);
+    assert_eq!(half_mismatch(&x, 8), 112);
+    assert_eq!(half_mismatch(&y, 8), 113);
+    for e in 0..=4 {
+        let n = (2 * e + 2) * p - 1;
+        let mismatches = (0..n)
+            .filter(|&i| i != p - 1 && x[i % p] != y[i % p])
+            .count();
+        assert_eq!(mismatches, 2 * e);
+    }
+}
+
 fn main() {
+    exact_density_lag_selection();
+    known_period_without_weight();
+    println!("Checked seven single-lag and 21 two-lag choices and every nearest-integer witness");
+    println!("The known-period, unrestricted-weight threshold for one flip is 11664");
     frontier();
     boundary_witness();
     println!("Checked the six period obstructions and their witnesses under the cap {CAP}");

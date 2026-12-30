@@ -44,6 +44,46 @@ At duration $(e+2)p-2$, delete the first $p-2$ mark of the first word and the fi
 
 The result gives a conditional readout guarantee for a finite gate history. Quantifying the cost of obtaining the three calibration measurements, or deriving a fixed short gate history from a spectral model, is a separate observation problem.
 
+## Which early lags to measure when the density is exact
+
+Suppose the density $13/324$ on this same history is known exactly. Among individual lags $1,\ldots,7$, lag four has the largest sharp absolute tolerance, $1/7290$. Among pairs from this set, the best choices are $(4,6)$ and $(4,7)$, with sharp common tolerance $2/8019$. The radius is strict in each case. The pair $(6,7)$ has radius $1/16038$ under exact density. Keeping one fewer lag reading reduces the best radius, but lag four alone identifies the period from exact readings.
+
+To compute these radii write $L=324k$ and $W=13k$, with $1\le k\le11$. The target at lag $j$ is $2U_j/729$, where $U_j=14+2j$. At every rival $k\ne9$ an integer count $C_j$ incurs absolute error
+$$
+\left|\frac{2C_j}{324k}-\frac{2U_j}{729}\right|
+=\frac{|9C_j-4kU_j|}{1458k}.
+$$
+Let $r_j(k)$ be the distance from $4kU_j$ to the nearest multiple of nine. Rounding independently at the measured lags gives the lower bound $\min_{k\ne9}\max_j r_j(k)/(1458k)$ on the common error needed to admit a rival. Each choice has ten rival multipliers. The tables give the radius and a minimizing $k$. At radius zero a rival already matches exactly.
+
+| Lag | Radius | $k$ |
+|---:|---:|---:|
+| 1, 3 | $1/14580$ | 10 |
+| 2 | $0$ | 1 |
+| 4 | $1/7290$ | 5 |
+| 5 | $0$ | 3 |
+| 6, 7 | $1/16038$ | 11 |
+
+| First lag | Second lag 2 | 3 | 4 | 5 | 6 | 7 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | $1/14580,\ 10$ | $1/14580,\ 10$ | $1/7290,\ 10$ | $1/5346,\ 11$ | $1/8019,\ 11$ | $1/8019,\ 11$ |
+| 2 |  | $1/14580,\ 10$ | $1/7290,\ 5$ | $0,\ 3$ | $1/16038,\ 11$ | $1/16038,\ 11$ |
+| 3 |  |  | $1/7290,\ 10$ | $1/5346,\ 11$ | $1/8019,\ 11$ | $1/8019,\ 11$ |
+| 4 |  |  |  | $1/4860,\ 10$ | $2/8019,\ 11$ | $2/8019,\ 11$ |
+| 5 |  |  |  |  | $1/5346,\ 11$ | $1/5346,\ 11$ |
+| 6 |  |  |  |  |  | $1/16038,\ 11$ |
+
+The rounded counts are realized simultaneously at each displayed $k$. For one lag $s$ with count $a$, take a run of length $s+W-a$ and $a-s$ singleton runs. For two lags $s<t$ with rounded counts $a,b$, divide $b-a$ by $t-s$, with quotient $h$ and remainder $v$. Take $h$ runs of length $t$, another run of length $s+v$ if $v>0$, and $a-s(h+\mathbf{1}_{v>0})$ singleton runs. Extend one length-$t$ run by $W-b$. These cases satisfy $h\ge1$, $W\ge b$ and nonnegative singleton counts. Follow each run by as many zeros as the largest measured lag, and put all remaining zeros at the end. There are at most $W$ runs, so the total length before padding is at most $8W<324k$. The final gap is uniquely longest and forces least period $324k$. No measured overlap crosses a zero gap. Each half-count is consequently the sum of the run lengths clipped at that lag.
+
+For lag four the boundary occurs at $k=5,W=65,C_4=49$. For $(4,6)$ and $(4,7)$ use $k=11,W=143$ with respective counts $(108,127)$ and $(108,137)$. Each pair uses its own witness. These words force the strict budgets even when density is known exactly.
+
+## Knowing the period without the density
+
+If the least period is already known to be $p=2916$ but the weight is unrestricted, the sharp record duration is $(2e+2)p$, even when the first seven lag fractions are fixed at their exact targets. A single retained error requires $11664$ original ticks with exact period and seven lag fractions, compared with $8747$ when the weight is fixed as well.
+
+For sufficiency, take two candidates of period $p$ and duration $kp$ for $k=2e+2$. Let the earlier and later deletion addresses differ by $M$. In the aligned survivors the shifted stretch has $M$ consecutive positions and contains at least $\lfloor M/p\rfloor$ of each residue. The unshifted positions contain at least $k-\lceil(M+1)/p\rceil$ of each residue. The lower bounds sum to $k-1$. Unless the words are rotations, each alignment has a disagreeing residue. The retained distance is therefore at least $k-1=2e+1$.
+
+At $kp-1$ put singletons at $20+16i$ for $0\le i<56$, seven length-seven runs at $1000+30i$ for $0\le i<7$, and one length-seven run at $p-8,\ldots,p-2$. Extend the final run by marking $p-1$ to make the second word. All gaps have at least eight zeros and each word has a uniquely longest gap. Both have $C_j=56+8j$ for $1\le j\le7$. Their $C_8$ values are $112$ and $113$, and their weights are $112$ and $113$. Delete $p-1$ in the first cycle of both records. Exactly $k-2=2e$ differences survive, so the common record can divide them into $e$ flips per candidate. Taking retained prefixes gives ambiguity at all shorter durations. The lag readings certify agreement through seven, and the weight is the extra observation that excludes this ambiguity.
+
 ## Reproduction
 
 ```sh
