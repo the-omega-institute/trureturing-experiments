@@ -529,7 +529,7 @@ The target comparison forces error at least $`(u_4+u_3-u_1)/3=e_5>0`$. The stati
 
 ### The arbitrary-phase threshold through cap eight
 
-For any period $`p\le P`$ put $`s=P\bmod p`$. Then $`s\le r=\lfloor(P-1)/2\rfloor`$. If $`p>P/2`$ the residue is $`P-p<P/2`$, and otherwise $`s<p\le P/2`$. In either case $`X_P=X_s`$. Each deficit $`D_{0j}=1-\langle X_0,X_j\rangle`$ is nonnegative. Thus, pathwise, $`D_{0P}\le\sum_{j=1}^rD_{0j}`$. For the expected deficits the same inequality holds, with no restriction on phase probabilities.
+For any period $`p\le P`$ put $`s=P\bmod p`$. Then $`s\le r=\lfloor(P-1)/2\rfloor`$. If $`p>P/2`$ the residue is $`P-p<P/2`$, and otherwise $`s<p\le P/2`$. In either case $`X_P=X_s`$, so the unit normalization (2) gives $`Y_P=Y_s`$. Define the pathwise deficits $`\delta_{0j}=1-\langle Y_0,Y_j\rangle=\|Y_0-Y_j\|^2/2\ge0`$, with $`\delta_{00}=0`$. Hence $`\delta_{0P}=\delta_{0s}\le\sum_{j=1}^r\delta_{0j}`$. Taking expectations gives $`D_{0P}\le\sum_{j=1}^rD_{0j}`$ for the expected deficits $`D_{0j}=\mathbb E\delta_{0j}`$, with no restriction on phase probabilities.
 
 At $`P+1`$ consecutive stations a uniform off-diagonal error $`\epsilon`$ must therefore satisfy
 
