@@ -1195,6 +1195,151 @@ fn check_calibration_decoder() {
     assert!(recover_cycle(&incompatible, 6).is_none());
 }
 
+#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
+struct ClockState {
+    // Exact prime factors of the common coordinate scale, in the order 2, 3, 5.
+    scale: [i32; 3],
+    payload: [i32; 4],
+}
+
+#[derive(Clone, Copy)]
+enum ClockAction {
+    Hold,
+    Cross,
+    Reverse,
+}
+
+#[derive(Clone, Copy)]
+struct ClockRule {
+    scale_change: [i32; 3],
+    action: ClockAction,
+}
+
+impl ClockRule {
+    fn apply(self, state: ClockState) -> Option<ClockState> {
+        let scale = std::array::from_fn(|i| state.scale[i] + self.scale_change[i]);
+        if scale.iter().any(|&exponent| exponent < 0) {
+            return None;
+        }
+        let [w, x, y, z] = state.payload;
+        let payload = match self.action {
+            ClockAction::Hold => state.payload,
+            ClockAction::Cross => [w, -y, -z, x],
+            ClockAction::Reverse => [w, z, -x, -y],
+        };
+        Some(ClockState { scale, payload })
+    }
+}
+
+fn verify_native_clock(rules: [ClockRule; 3], initial_scale: [i32; 3]) -> Vec<bool> {
+    let period = TARGET_PERIOD as usize;
+    let endpoints = [[0, 1, 2, -3], [0, -2, 3, 1]];
+    let dot = |left: [i32; 4], right: [i32; 4]| {
+        left.into_iter().zip(right).map(|(x, y)| x * y).sum::<i32>()
+    };
+    assert_eq!(dot(endpoints[0], endpoints[0]), 14);
+    assert_eq!(dot(endpoints[1], endpoints[1]), 14);
+    assert_eq!(dot(endpoints[0], endpoints[1]), 1);
+    let initial = ClockState {
+        scale: initial_scale,
+        payload: endpoints[0],
+    };
+    let mut state = initial;
+    let mut seen = BTreeSet::new();
+    let mut bits = Vec::with_capacity(period);
+    let mut switches = 0;
+    for _ in 0..period {
+        assert!(seen.insert(state));
+        assert!(endpoints.contains(&state.payload));
+        bits.push(state.payload == endpoints[1]);
+        let next = rules.iter().find_map(|rule| rule.apply(state)).unwrap();
+        switches += usize::from(state.payload != next.payload);
+        state = next;
+    }
+    assert_eq!(state, initial);
+    assert_eq!(switches, 2);
+    assert!(bits[..1544].iter().all(|&bit| !bit));
+    assert!(bits[1544..].iter().all(|&bit| bit));
+    assert!((1..period).all(|shift| half_mismatch(&bits, shift) > 0));
+    assert_eq!(half_mismatch(&bits, period), 0);
+    assert_eq!(half_mismatch(&bits, 610902 % period), 1372);
+    bits
+}
+
+fn check_native_return_clock() {
+    use ClockAction::{Cross, Hold, Reverse};
+    let multiply = |[a, b, c, d]: [i32; 4], [w, x, y, z]: [i32; 4]| {
+        [
+            a * w - b * x - c * y - d * z,
+            a * x + b * w + c * z - d * y,
+            a * y - b * z + c * w + d * x,
+            a * z + b * y - c * x + d * w,
+        ]
+    };
+    let conjugate = |[a, b, c, d]: [i32; 4]| [a, -b, -c, -d];
+    let factor = [1, 1, -1, 1];
+    let endpoints = [[0, 1, 2, -3], [0, -2, 3, 1]];
+    for (source, destination, left, right) in [
+        (endpoints[0], endpoints[1], factor, factor),
+        (
+            endpoints[1],
+            endpoints[0],
+            conjugate(factor),
+            conjugate(factor),
+        ),
+    ] {
+        assert_eq!(
+            multiply(multiply(left, source), conjugate(right)),
+            destination.map(|coordinate| 4 * coordinate)
+        );
+    }
+    let three_primes = [
+        ClockRule {
+            scale_change: [-1, 0, 0],
+            action: Hold,
+        },
+        ClockRule {
+            scale_change: [1371, -1, 1],
+            action: Cross,
+        },
+        ClockRule {
+            scale_change: [1543, 1, -1],
+            action: Reverse,
+        },
+    ];
+    let two_primes = [
+        ClockRule {
+            scale_change: [-1, -1, 0],
+            action: Hold,
+        },
+        ClockRule {
+            scale_change: [2915, -1, 0],
+            action: Cross,
+        },
+        ClockRule {
+            scale_change: [-1, 2915, 0],
+            action: Reverse,
+        },
+    ];
+    let bits = verify_native_clock(three_primes, [1543, 1, 0]);
+    assert_eq!(bits, verify_native_clock(two_primes, [1543, 2915, 0]));
+
+    let period = bits.len();
+    let lag = 610902;
+    for repeats in 3..=6 {
+        let mut competitor = bits.repeat(repeats);
+        // The first site has unlike antipodes, the second has like antipodes.
+        assert_ne!(bits[100], bits[(100 + lag) % period]);
+        assert_eq!(bits[1480], bits[(1480 + lag) % period]);
+        competitor[100] = !competitor[100];
+        competitor[1480] = !competitor[1480];
+        let length = competitor.len();
+        assert_eq!(half_mismatch(&competitor, lag % length), repeats * 1372);
+        assert_eq!(half_mismatch(&competitor, period), 2);
+        assert!((1..length).all(|shift| half_mismatch(&competitor, shift) > 0));
+    }
+}
+
 fn main() {
     check_primitive_lag_capacity();
     check_which_lags_force_parity();
@@ -1206,6 +1351,8 @@ fn main() {
     println!("Checked all 24 increases of the single-lag observation-span frontier");
     check_calibration_decoder();
     println!("Decoded the calibrated lag from damaged records without assuming the actual period");
+    check_native_return_clock();
+    println!("Checked autonomous 2916-step returns and approximate-return competitors");
     check_single_spectral_reading();
     println!("Checked the single-reading calibration and its first rival");
     check_antipodal_tolerance_frontier();
