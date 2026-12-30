@@ -1586,7 +1586,7 @@ fn clock_transform(coefficients: &[i64], roots: &[i64]) -> Vec<i64> {
         .collect()
 }
 
-fn crossing_triple_slices(directions: &[[i32; 4]], roots: &[i64]) -> [Vec<i64>; 3] {
+fn crossing_triple_slices(directions: &[[i32; 4]], roots: &[i64], width: usize) -> Vec<Vec<i64>> {
     let period = roots.len();
     let switches: Vec<_> = (0..period)
         .filter(|&i| chiral_deficit(directions[2 * i + 1], directions[2 * i]) == 7)
@@ -1601,42 +1601,62 @@ fn crossing_triple_slices(directions: &[[i32; 4]], roots: &[i64]) -> [Vec<i64>; 
         .collect();
 
     let crossings = switches.len() as i64;
-    let mut projections: [Vec<i64>; 3] = std::array::from_fn(|_| Vec::with_capacity(period));
+    let mut projections = vec![Vec::with_capacity(period); width];
+    let mut row = vec![0; width];
     for &first in &masks {
-        let mut row = [0; 3];
+        row.fill(0);
         for (b, &second) in masks.iter().enumerate() {
             let count = crossings - 2 * i64::from((first ^ second).count_ones());
             for (column, value) in row.iter_mut().enumerate() {
                 *value += count * roots[((column + 1) * b) % period];
             }
         }
-        for (column, value) in projections.iter_mut().zip(row) {
+        for (column, &value) in projections.iter_mut().zip(&row) {
             column.push(value.rem_euclid(CLOCK_FIELD));
         }
     }
-    projections.map(|row| clock_transform(&row, roots))
+    projections
+        .iter()
+        .map(|row| clock_transform(row, roots))
+        .collect()
 }
 
-fn recover_clock_endpoints(slices: &[Vec<i64>; 3], roots: &[i64]) -> Vec<i64> {
+fn clock_endpoint_support(slices: &[Vec<i64>]) -> Vec<bool> {
+    let period = slices[0].len();
+    (0..period)
+        .map(|k| slices[..slices.len() - 2].iter().any(|slice| slice[k] != 0))
+        .collect()
+}
+
+fn recover_clock_endpoints(slices: &[Vec<i64>], roots: &[i64]) -> Vec<i64> {
     let period = roots.len();
-    let supported = &slices[0];
-    assert!([1, 2, 3].into_iter().all(|k| supported[k] != 0));
+    let supported = clock_endpoint_support(slices);
+    assert!(supported[1..=slices.len()].iter().all(|&found| found));
     let mut coefficients = vec![0; period];
     // S_1 sets the scale and S_2 / S_1 is provisionally one.
     coefficients[1] = 1;
     coefficients[2] = 1;
-    let mut index = 2;
+    for l in 2..slices.len() {
+        coefficients[l + 1] = clock_divide(
+            coefficients[l] * slices[0][l + 1] % CLOCK_FIELD,
+            slices[l - 1][2],
+        );
+    }
+    let mut index = slices.len();
     let wrap = loop {
-        let step = if supported[(index + 1) % period] != 0 {
+        let step = if supported[(index + 1) % period] {
             1
         } else {
             2
         };
         let next = (index + step) % period;
-        assert_ne!(supported[next], 0);
-        let ratio = clock_divide(supported[next], slices[step][index]);
-        let coefficient =
-            coefficients[index] * coefficients[step + 1] % CLOCK_FIELD * ratio % CLOCK_FIELD;
+        assert!(supported[next]);
+        let l = (1..slices.len() - 1)
+            .find(|&l| slices[l - 1][next] != 0)
+            .unwrap();
+        let seed = clock_divide(coefficients[l + step], coefficients[l]);
+        let ratio = clock_divide(slices[l - 1][next], slices[l + step - 1][index]);
+        let coefficient = coefficients[index] * seed % CLOCK_FIELD * ratio % CLOCK_FIELD;
         if next == 1 {
             break coefficient;
         }
@@ -1659,6 +1679,73 @@ fn recover_clock_endpoints(slices: &[Vec<i64>; 3], roots: &[i64]) -> Vec<i64> {
     (0..period)
         .map(|j| clock_evaluate(&coefficients, roots[(period - j) % period]) * scale % CLOCK_FIELD)
         .collect()
+}
+
+fn recover_midpoints_from_pairs(
+    directions: &[[i32; 4]],
+    endpoint_signs: &[i64],
+) -> (Vec<Option<bool>>, usize) {
+    let period = endpoint_signs.len();
+    let switches: Vec<_> = (0..period)
+        .filter(|&i| endpoint_signs[i] != endpoint_signs[(i + 1) % period])
+        .collect();
+    let mut by_distance = vec![Vec::new(); period / 2 + 1];
+    for (left, &a) in switches.iter().enumerate() {
+        for (right, &b) in switches.iter().enumerate().skip(left + 1) {
+            let distance = (b - a).min(period - (b - a));
+            by_distance[distance].push((left, right));
+        }
+    }
+
+    let mut adjacent = vec![Vec::new(); switches.len()];
+    for (distance, pairs) in by_distance.iter().enumerate() {
+        if let &[(left, right)] = pairs.as_slice() {
+            adjacent[left].push((right, distance));
+            adjacent[right].push((left, distance));
+        }
+    }
+
+    let mut labels = vec![None; period];
+    let mut antipodal = vec![None; switches.len()];
+    for &(left, right) in &by_distance[period / 2] {
+        antipodal[left] = Some(right);
+        antipodal[right] = Some(left);
+    }
+    labels[switches[0]] = Some(false);
+    let mut stack = vec![0];
+    if let Some(j) = antipodal[0] {
+        labels[switches[j]] = Some(true);
+        stack.push(j);
+    }
+    let mut queries = 0;
+    while let Some(i) = stack.pop() {
+        let mark = labels[switches[i]].unwrap();
+        for &(j, distance) in &adjacent[i] {
+            if labels[switches[j]].is_some() {
+                continue;
+            }
+            let count = (0..period)
+                .filter(|&i| {
+                    chiral_deficit(
+                        directions[2 * i + 1],
+                        directions[2 * ((i + distance) % period) + 1],
+                    ) == 8
+                })
+                .count();
+            assert!(count <= 1);
+            labels[switches[j]] = Some(mark ^ (count == 1));
+            // Consume the antipodal constraint before considering another read.
+            if let Some(other) = antipodal[j] {
+                assert!(labels[switches[other]].is_none());
+                labels[switches[other]] = Some(mark ^ (count == 0));
+                stack.push(other);
+            }
+            queries += 1;
+            stack.push(j);
+        }
+    }
+    assert_eq!(queries + 1 + by_distance[period / 2].len(), switches.len());
+    (labels, queries)
 }
 
 fn recover_clock_midpoints(
@@ -1713,17 +1800,25 @@ fn recover_clock_midpoints(
 }
 
 fn check_clock_reconstruction(directions: &[[i32; 4]], expected_zeros: &[usize]) {
+    check_clock_reconstruction_allowing_holes(directions, expected_zeros, &[]);
+}
+
+fn check_clock_reconstruction_allowing_holes(
+    directions: &[[i32; 4]],
+    expected_zeros: &[usize],
+    marker_zeros: &[usize],
+) {
     let period = directions.len() / 2;
     assert!((2..=241).all(|divisor| CLOCK_FIELD % divisor != 0));
     assert_eq!(clock_power(CLOCK_ROOT, period), 1);
     assert_ne!(clock_power(CLOCK_ROOT, period / 2), 1);
     assert_ne!(clock_power(CLOCK_ROOT, period / 3), 1);
     let roots: Vec<_> = (0..period).map(|k| clock_power(CLOCK_ROOT, k)).collect();
-    let slices = crossing_triple_slices(directions, &roots);
-    let zeros: Vec<_> = slices[0]
+    let slices = crossing_triple_slices(directions, &roots, marker_zeros.len() + 3);
+    let zeros: Vec<_> = clock_endpoint_support(&slices)
         .iter()
         .enumerate()
-        .filter_map(|(k, &value)| (value == 0).then_some(k))
+        .filter_map(|(k, &found)| (!found).then_some(k))
         .collect();
     assert_eq!(zeros, expected_zeros);
     let endpoint_signs = recover_clock_endpoints(&slices, &roots);
@@ -1732,7 +1827,23 @@ fn check_clock_reconstruction(directions: &[[i32; 4]], expected_zeros: &[usize])
             .iter()
             .all(|&value| value == 1 || value == CLOCK_FIELD - 1)
     );
-    let midpoint_marks = recover_clock_midpoints(directions, &endpoint_signs, &roots);
+    let marker: Vec<_> = (0..period)
+        .map(|i| i64::from(endpoint_signs[i] != endpoint_signs[(i + 1) % period]))
+        .collect();
+    let actual_marker_zeros: Vec<_> = clock_transform(&marker, &roots)
+        .iter()
+        .enumerate()
+        .filter_map(|(k, &value)| (value == 0).then_some(k))
+        .collect();
+    assert_eq!(actual_marker_zeros, marker_zeros);
+    let (midpoint_marks, queries) = recover_midpoints_from_pairs(directions, &endpoint_signs);
+    assert_eq!(queries, 6);
+    if marker_zeros.is_empty() {
+        assert_eq!(
+            midpoint_marks,
+            recover_clock_midpoints(directions, &endpoint_signs, &roots)
+        );
+    }
     let shift = (0..period)
         .find(|&shift| {
             let reference = directions[2 * shift];
@@ -1832,6 +1943,55 @@ fn check_chiral_return_clock() {
         false,
     );
     check_clock_reconstruction(&directions, &[]);
+
+    for (
+        pair_labels,
+        widths,
+        right_first,
+        coarse_count,
+        both_phases,
+        endpoint_zeros,
+        marker_zeros,
+    ) in [
+        (
+            alternative_pairs,
+            [18, 18, 19, 18, 496, 14, 875],
+            &[half + 17, half + 35, half + 54][..],
+            1371,
+            false,
+            &[][..],
+            &[half][..],
+        ),
+        (
+            pairs,
+            [17, 18, 497, 4, 51, 300, 571],
+            &[half + 16][..],
+            1372,
+            true,
+            &[][..],
+            &[period / 4, 3 * period / 4][..],
+        ),
+        (
+            pairs,
+            [20, 20, 500, 1, 46, 300, 571],
+            &[half + 19, half + 39][..],
+            1372,
+            true,
+            &[half][..],
+            &[][..],
+        ),
+    ] {
+        let mut bits = Vec::with_capacity(period);
+        for coordinate in 0..2 {
+            for ((first, second), length) in pair_labels.into_iter().zip(widths) {
+                let bit = if coordinate == 0 { first } else { second };
+                bits.extend(std::iter::repeat_n(bit, length));
+            }
+        }
+        let directions =
+            verify_chiral_return_clock(&bits, right_first, 5, coarse_count, both_phases);
+        check_clock_reconstruction_allowing_holes(&directions, endpoint_zeros, marker_zeros);
+    }
 
     for runs in 1_i64..=4 {
         for single_pairs in 1..=runs {

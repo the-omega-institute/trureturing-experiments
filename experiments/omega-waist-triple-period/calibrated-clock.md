@@ -614,6 +614,36 @@ Indeed, conditional on that first pair of deficit $4/7$, the first-to-third defi
 
 The Rust replay computes the mixed observation counts from the six emitted integer histories, reconstructs the signs from the three spectral slices, recovers the midpoint labels by inverse transforms, and checks agreement with the emitted history under a common cyclic shift and the two global exchanges. The known coarse period and the endpoint–midpoint geometry are essential inputs. The recovered history carries no information about the magnitude of the scalar tags used in its execution.
 
+### Recovering ten crossing midpoints with six pair readings
+
+The midpoint step can use only six additional odd-phase pair readings after reconstructing the endpoint word. This holds when the unique-distance edges connect the crossing positions after the three antipodal pairs are contracted. The replay verifies this on nine actual shortest clocks, including witnesses with one or two zeros of the crossing spectrum and one with equal midpoint populations.
+
+Use $p=2916$ and the two-factor split model of the preceding sections. For a shortest clock satisfying the $10^{-6}$ uniform calibration, $s=f+m+n=5$ and $K=26(1372-C)$. The cases $C=0,p/2$ are excluded by $|K|\le65$, so $f\ge1$. Substituting $1\le f\le5$, $0\le m\le5-f$, $n=5-f-m$, $0\le a\le n$ and $0\le b\le m$ into $K=f-5m+8(a-b)$ leaves only
+$$
+(f,m,n,a,b)=(2,2,1,1,0)\quad\text{or}\quad(2,0,3,3,0).
+$$
+Indeed the bounds $14-13s\le K\le8s-7$ permit $-26,0,26$ here. For $-26$ the congruence gives $f-5m\equiv6\pmod8$, whose only feasible $(f,m)$ is $(3,1)$, too small in magnitude even for $b=1$. For zero the only feasible $(f,m)$ is $(2,2)$ with $a-b=1$. For $26$ the congruence gives $f-5m\equiv2\pmod8$, leaving $(2,0)$ or $(1,3)$. In the latter $n=1$ and $K\le 1-15+8=-6$, so $m=0$ and $a=3$. Thus in either retained case $m+n=3$, $a=n$ and $b=0$. Each of the three antipodal crossing pairs has different midpoints. All assignments satisfying those three relations give the same calibration for the fixed coarse word, since the formula for $K$ has no other midpoint dependence.
+
+Given the endpoint word, list the ten crossing positions. For a circular distance $0<d<p/2$ occurring in just one unordered pair of crossing positions, take the odd-phase count of pairs at microscopic lag $2d$ with deficit $4/7$. Only two different midpoint types have that deficit. The unique pair contributes exactly once when its midpoint types differ, so the count is its inequality bit. Join those two crossing positions by an edge. The free antipodal relations contract the ten positions to seven components, with the sign within each pair known up to its component choice. If the unique-distance edges connect those components, a spanning tree gives six reads. Propagating from one reference midpoint recovers all labels up to global exchange. There are $2^6$ possible calibrated assignments modulo that exchange before reading the edges, since the unpaired crossings and the three pairs may each be flipped independently. Binary queries of this unique-distance kind therefore require six in the worst case, even if chosen adaptively. This count concerns the midpoint step after the endpoint word has been determined.
+
+The endpoint step also admits holes in the crossing spectrum. Keep $B(k,l)=S_kS_lC_{-k-l}$ over the same field, and suppose $C$ has $z$ zero modes. Require that $S$ be nonzero at $1$ through $z+3$, with no consecutive omitted modes, and that $C$ be nonzero at $-4$ through $-(z+4)$. The slices $l=1$ through $z+3$ suffice. For a supported $k$, at least one entry $B(k,l)$ with $1\le l\le z+1$ is nonzero, since the sums are distinct. When $S_k=0$, all these entries vanish. For a competing history, a nonzero entry forces the same supported coefficient. At an omitted $k$, use a nonzero $B(k-1,l+1)$, which exists by the same count and shares its crossing factor with the zero $B(k,l)$. This forces the competitor to omit $k$ too.
+
+Write $d_k$ for the quotient of the competing and reference endpoint spectra on their common support. The identity for $B$ gives
+$$
+d_2d_l=d_1d_{l+1}\qquad(2\le l\le z+2)
+$$
+by comparing $B(2,l)$ with $B(l+1,1)$ at the identical frequency sum. Thus the initial quotients form a geometric progression with ratio $d_2/d_1$. At a step of length $e=1$ or $2$ between supported endpoint frequencies $k,k+e$, choose $1\le l\le z+1$ so that $B(k+e,l)\ne0$. Comparing it with $B(k,l+e)$ gives $d_{k+e}/d_k=d_{l+e}/d_l=(d_2/d_1)^e$. Traversal around the support and the inverse transform work as above. The only freedom in the endpoint sequence is a cyclic origin and a common sign.
+
+In addition to the six clocks of the preceding reconstruction, the replay uses these three exact shortest witnesses. In the first row use the seven pair labels of the odd-weight example and in the other rows use the first table's labels. The right-first positions are specified by their offsets from $p/2$.
+
+| Widths | Right-first offsets | Missing crossing modes |
+|---|---|---|
+| $(18,18,19,18,496,14,875)$ | $17,35,54$ | $1458$ |
+| $(17,18,497,4,51,300,571)$ | $16$ | $729,2187$ |
+| $(20,20,500,1,46,300,571)$ | $19,39$ | none |
+
+The first has the same two phase values as the odd-weight example, while the other two have $637/729$ in each phase. In the first row five crossings are even and five odd, so the alternating mode vanishes already over the integers. The second row has crossing counts $(3,2,3,2)$ modulo four, so both primitive fourth-root modes vanish. In the last row each midpoint type appears five times. The replay executes all nine integer tables, checks the spectral conditions and uses six actual pair counts to recover the ten midpoint labels of each clock under the same cyclic shift as its endpoint word.
+
 ## Reproduction
 
 ```sh
