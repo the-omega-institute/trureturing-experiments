@@ -81,23 +81,41 @@ fn frontier() {
     }
 }
 
-fn boundary_witness() {
+fn check_boundary_witness(antipodal: bool) {
     let p = TARGET_PERIOD as usize;
     let mut x = vec![false; p];
     for i in 0..54 {
         x[20 + 9 * i] = true;
     }
     x[p - 10] = true;
+    if antipodal {
+        for mark in [20, 29] {
+            x[mark] = false;
+        }
+        for mark in [56, 65] {
+            x[mark + p / 2] = true;
+        }
+    }
     for i in 0..8 {
         let start = 600 + 24 * i;
-        let width = if i == 0 { 12 } else { 7 };
+        let width = if i == 0 {
+            12 - usize::from(antipodal)
+        } else {
+            7
+        };
         x[start..start + width].fill(true);
     }
     let mut y = x.clone();
     x[p - 2] = true;
     y[p - 1] = true;
     for bits in [&x, &y] {
-        assert_eq!(bits.iter().filter(|&&v| v).count(), 117);
+        assert_eq!(
+            bits.iter().filter(|&&v| v).count(),
+            117 - usize::from(antipodal)
+        );
+        if antipodal {
+            assert_eq!(half_mismatch(bits, p / 2), 112);
+        }
         for j in 1..=7 {
             assert_eq!(half_mismatch(bits, j), 4 * (14 + 2 * j));
         }
@@ -228,6 +246,8 @@ fn known_period_without_weight() {
     assert_eq!(y.iter().filter(|&&bit| bit).count(), 113);
     assert_eq!(half_mismatch(&x, 8), 112);
     assert_eq!(half_mismatch(&y, 8), 113);
+    assert_eq!(half_mismatch(&x, p / 2), 112);
+    assert_eq!(half_mismatch(&y, p / 2), 113);
     for e in 0..=4 {
         let n = (2 * e + 2) * p - 1;
         let mismatches = (0..n)
@@ -243,7 +263,9 @@ fn main() {
     println!("Checked seven single-lag and 21 two-lag choices and every nearest-integer witness");
     println!("The known-period, unrestricted-weight threshold for one flip is 11664");
     frontier();
-    boundary_witness();
+    check_boundary_witness(false);
+    check_boundary_witness(true);
+    println!("Checked the sharp antipodal parity boundary at 1/1458");
     println!("Checked the six period obstructions and their witnesses under the cap {CAP}");
     println!(
         "The calibrated mixed-fault threshold for one flip is 8747; lag eight differs one tick below"

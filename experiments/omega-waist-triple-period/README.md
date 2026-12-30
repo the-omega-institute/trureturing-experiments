@@ -382,6 +382,8 @@ For one unlocated deletion and one retained label error, the sharp duration is $
 
 Given exact density, lag four is the most tolerant single reading among the first seven. Lags four and six or four and seven are tied for the best pair. Knowing the exact period and all first seven lags without the weight has sharp one-error duration 11664 ticks. [Lag selection and the weight obstruction](calibrated-clock.md#which-early-lags-to-measure-when-the-density-is-exact).
 
+When the actual period is already known to be $2916$, a sufficiently accurate half-period mismatch supplies the weight parity needed for the shorter sharp duration. The boundary tolerance is $1/1458$, with a distinct collision at equality. [Antipodal readout](calibrated-clock.md#antipodal-parity-in-place-of-labeled-density).
+
 ### Move and wait records on one edge
 
 A clean tick-indexed move/wait record supplies the transition bit $u_t$ at each effective step. On the declared single edge, $u_t=x_t\oplus x_{t+1}$, with zero for a wait and one for traversing the edge. Integrating these bits recovers consecutive endpoint labels up to global complement, which preserves every lag mismatch. Thus $2B-3$ consecutive recorded moves or waits suffice in the clean case. The same lower example loses one observed label when converted to transitions, giving two distinct lag profiles that agree on the first $2B-4$ transition bits. One slot per step, or an equivalent exact tick-addressed event list with known start and end, is necessary for interpreting a zero as a wait. This clean conversion does not preserve the label-error budget: an incorrect move bit can change all subsequent reconstructed labels.

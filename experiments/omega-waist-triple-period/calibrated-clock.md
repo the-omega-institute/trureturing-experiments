@@ -84,6 +84,24 @@ For sufficiency, take two candidates of period $p$ and duration $kp$ for $k=2e+2
 
 At $kp-1$ put singletons at $20+16i$ for $0\le i<56$, seven length-seven runs at $1000+30i$ for $0\le i<7$, and one length-seven run at $p-8,\ldots,p-2$. Extend the final run by marking $p-1$ to make the second word. All gaps have at least eight zeros and each word has a uniquely longest gap. Both have $C_j=56+8j$ for $1\le j\le7$. Their $C_8$ values are $112$ and $113$, and their weights are $112$ and $113$. Delete $p-1$ in the first cycle of both records. Exactly $k-2=2e$ differences survive, so the common record can divide them into $e$ flips per candidate. Taking retained prefixes gives ambiguity at all shorter durations. The lag readings certify agreement through seven, and the weight is the extra observation that excludes this ambiguity.
 
+## Antipodal parity in place of labeled density
+
+Suppose the least period $p=2916$ is known and the first seven mismatch fractions equal their targets. Compare the lag-$1458$ fraction of the same history to $56/729$, with an inclusive absolute error budget $\eta$. With one unlocated deletion and at most $e$ wrong retained labels, the sharp record duration is
+$$
+n=
+\begin{cases}
+(e+2)p-1,&0\le\eta<1/1458,\\
+(2e+2)p,&\eta\ge1/1458.
+\end{cases}
+$$
+The antipodal reading supplies the weight parity needed in the short-threshold proof. The numerical weight and the labeling orientation can remain unknown.
+
+Write $A_j$ for the number of ordered one-to-one pairs at lag $j$, so $C_j=W-A_j$. At lag $p/2$ every such pair is counted twice, hence $C_{p/2}\equiv W\pmod2$. Since the lag fractions lie on the grid $2\mathbb{Z}/p$, an error strictly below $2/p$ around $56/729=224/p$ forces $C_{p/2}=112$ and even weight. Two nonrotational words of equal weight parity have positive even Hamming distances in both cyclic alignments. The calibrated upper bound therefore applies with fixed parity in place of fixed weight. The unconditional known-period bound gives the upper branch.
+
+To attain the lower bound in the strict-error branch, modify both calibrated words before moving their last singleton. Shorten the run starting at $600$ from twelve slots to eleven. Remove the singletons at $20,29$ and place them at $1514,1523$, antipodal to the existing singletons at $56,65$. Each word then has weight $116$ and exactly two unordered antipodal pairs, so $C_{1458}=116-4=112$. The relocated singletons have distance greater than eight from every other mark. Shortening the run preserves its contribution at lags through eight. Thus the first seven fractions still match exactly and $C_8$ is $112$ versus $113$. Both words remain primitive because the zero gap ending at $p-10$ is uniquely longest. The only difference between the two modified words is still the singleton move from $p-2$ to $p-1$, so the same deletion-and-flip witness holds at $(e+2)p-2$.
+
+For $\eta\ge2/p$, use the preceding unrestricted-weight witnesses. They have no antipodal one-to-one pair, so their antipodal half-counts equal their weights $112,113$. Both pass the error budget, including equality, and their corrupted records coincide at $(2e+2)p-1$. Taking retained prefixes proves failure at every shorter positive duration in both regimes. The readout must measure the antipodal fraction of the same bounded-period history.
+
 ## Reproduction
 
 ```sh
