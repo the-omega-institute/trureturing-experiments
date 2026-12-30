@@ -335,7 +335,48 @@ For sharpness without label errors use periods $B$ and $B-1$, with one marked bi
 
 These are also lower bounds on the number of observed slots at any addresses chosen in advance. In the damaged case fewer than $hB$ observations leave some residue modulo $B$ sampled at most $h-1$ times. Comparing the zero word with the word marked on that residue makes the same split possible within the upper budgets: erase at most $s$ differing positions and divide the at most $2e$ remaining disagreements as evenly as needed. In the clean case use the bipartite graph on the $B$ and $B-1$ residue sets with one edge per observed address. With fewer than $2B-2$ edges it is disconnected. If there is an edge, at least one side is split between components, since an edge joins the two sides. If there are no edges the side of size $B$ is split. Color a component so that one split side has both labels, and color all other components the other way. The resulting completions agree on the sampled addresses. If their entire lag profiles were equal, the profile of the length-$B$ word would vanish at lag $B-1$, and the other at lag $B$. Each word would then have both periods, hence both would be constant by coprimality. This contradicts the chosen split.
 
-To decode when the data meet the threshold, try each period from $1$ through $B$. For each residue choose the majority of the retained labels there, and sum the minority counts. This is the least number of flips needed for that period. Return the first period with total at most $e$, or report that the record has no compatible short completion. At threshold any feasible candidate produces the same entire bounded periodic sequence. Conditional on the bounded model, its full period supplies the uniform-phase lag fractions exactly, including lags extending beyond the retained record. Unknown timing errors, lost addresses and unknown changes of gate edge are outside this label-error contract.
+To decode when the data meet the threshold, try each period from $1$ through $B$. For each residue choose the majority of the retained labels there, and sum the minority counts. This is the least number of flips needed for that period. Return the first period with total at most $e$, or report that the record has no compatible short completion. At threshold any feasible candidate produces the same entire bounded periodic sequence. Conditional on the bounded model, its full period supplies the uniform-phase lag fractions exactly, including lags extending beyond the retained record. The next result treats one lost tick address when the original duration is known.
+
+### Recovery after one unlocated deletion
+
+Let $B\ge1$. From a binary history of period at most $B$ on a fixed reversible edge, retain the labels in order after deleting exactly one tick. The original duration $n\ge1$ is known. The least duration guaranteeing recovery of every uniform-phase lag-mismatch fraction is
+$$
+T(B)=
+\begin{cases}
+1,&B=1,\\
+4,&B=2,\\
+3B-1,&B\ge4\text{ even},\\
+3B+1,&B\ge3\text{ odd}.
+\end{cases}
+$$
+For $B\ge2$, at the threshold all compatible words are cyclic shifts. The lower bound holds even for the lag-one fraction alone.
+
+Let compatible histories $X,Y$ have least periods $p\ge q$. We show that if $n\ge3p-1$ and they are distinct up to shift, then $p$ is odd, $q=2$, and $n\le3p$. Reverse both if necessary so $X$ has the earlier deletion. Reversal preserves shift equivalence and the cyclic mismatch fractions. Number original ticks from zero. The two histories agree before the earlier deletion and after the later deletion, and satisfy $X_{i+1}=Y_i$ from the earlier deletion up to but excluding the later one. If the unshifted strings agree on the whole record, its length at least $p+q$ lets us compare $Y_i$ and $Y_{i+p}$ for $q$ consecutive starts, so $Y$ has period $p$ and the two histories agree everywhere. Otherwise let $S=\{i:X_i\ne Y_i\}$ on the record, with first and last elements $a,b$ and span $d=b-a$. The agreement $X_{i+1}=Y_i$ still holds on $[a,b)$.
+
+If $q=1$, each $X$ residue occurs at least twice in the original record, so the constant survivors make $X$ constant. If $p=q$ and $d\ge p$, shifted agreement covers a whole period. If $p=q$ and $d<p$, the nonempty mismatch set, which is $p$-periodic within the record, would contain two occurrences of one residue separated by $p$ since $n\ge2p$. Thus assume $p>q\ge2$.
+
+**Short mismatch span $d<p$.** Write $E_i=\mathbf{1}_{i\in S}$. On $0\le i<n-q$, the bit $F_i=E_i\oplus E_{i+q}=X_i\oplus X_{i+q}$ is $p$-periodic. Each residue has at least two indices in this range, since $n-q\ge2p$. Each of $E_i,E_{i+q}$ has at most one mark per residue. Their occupied residue sets must therefore coincide, as otherwise $F$ has a single mark in a residue with at least two indices. Their total mark counts are equal, so the first and last $q$ ticks of the record contain the same number of marks of $E$. They cannot both contain a mark because their closest sites are $n-2q+1>p$ apart. Thus neither contains a mark.
+
+Now $S$ and $S-q$ have the same residues modulo $p$. With $g=\gcd(p,q)$, the entire class of $a$ modulo $g$ is represented in $[a,a+p)$ by members of $S$. In particular $a+p-g,a+p-q\in S$ and $d\ge p-g\ge q$. For any $i\in S$ with $i+q>b$, the representative of $i+q$ within $S$ is $i+q-p$. The two marks of $F$ in residue $i$ occur at $i$ and $i-p$, both valid because $S$ avoids the two tails. Periodicity excludes $i+p$ and $i-2p$ from the comparison range, giving $n-q-p\le i<2p$. At $i=a+p-q$ and $i=b$ this yields $a\ge n-2p\ge p-1$ and $b<2p$.
+
+For $a\le i<b$ we have $0\le i+1-p<a$. By the shifted agreement and the agreement before $a$, $Y_i=X_{i+1}=X_{i+1-p}=Y_{i+1-p}$. There are at least $q$ consecutive starts, so $q\mid p-1$. Now $g=1$ and $S$ fills $[a,a+p)$, with $d=p-1$. For $a\le i<b$ the equality $X_{i+1}=Y_i$ and the mismatch at $i+1$ force $Y_i\ne Y_{i+1}$. These starts cover a period of $Y$, so $Y$ alternates and has least period $2$. Since $q\mid p-1$, $p$ is odd. Finally $b=a+p-1<2p$ and $a\ge n-2p$ imply $n\le3p$.
+
+**Long mismatch span $d=p+t$.** Translate $a$ to zero and write the record as $[-l,d+r]$ with $l,r\ge0$. The shifted agreement is now on $[0,d)$. Comparing $X$ at distance $p$ gives the following equalities in the indicated half-open intervals.
+$$
+\begin{array}{c|c}
+\text{interval of }i & \text{equality}\\
+[-\min(l,p-1),0) & Y_i=Y_{i+p-1}\\
+[0,t) & Y_i=Y_{i+p}\\
+[t,t+\min(r,p)) & Y_i=Y_{i+p+1}.
+\end{array}
+$$
+The first compares $X_i,X_{i+p}$. The other two compare $X_{i+1},X_{i+p+1}$. If two shifts of $Y$ agree on $q-1$ consecutive sites, they agree on the missing site by equality of cyclic weights. Thus any row of length at least $q-1$ gives a period of $Y$. If $l\ge q-1$, the first row implies $X_0=X_p=Y_{p-1}=Y_0$, contradicting the mismatch at zero. If $t\ge q-1$, then $p$ is a period of $Y$ and shifted agreement on $p$ sites makes the histories shifts. If $r\ge q-1$, then $q\mid p+1$. For $t>0$ this gives $X_d=X_t=Y_{t-1}=Y_d$, contradicting the mismatch at $d$. For $t=0$, $p>q$ gives $p\ge2q-1$ and $r=n-p-1-l\ge2p-q\ge p+q-1$. In this suffix the histories agree, so comparing $X$ at distance $p$ gives $q-1$ equalities for $Y_i,Y_{i+p}$. Therefore $q\mid p$ as well, impossible.
+
+Consequently $l,t,r\le q-2$ and $l+t+r=n-p-1\ge2p-2\ge2q$, so $t>0$. The three intervals in the table are consecutive and cover each residue modulo $q$ at least twice, in different rows. Set $M_j$ to the majority of $Y_{j-1},Y_j,Y_{j+1}$. Two of the three equalities hold at each residue, so $M_{i+p}=Y_i$ everywhere. The majority operation flips exactly the sites whose neighbors are both opposite. Every cyclic edge crossing from the flipped set to its complement loses a transition, and every other edge keeps its transition status. Since $M$ is a rotation, neither loss nor a nonempty proper flipped set is possible. All sites cannot flip, since the nonempty middle row gives equality with the unflipped center $Y_{i+p}$ for some $i$. If none flips, $p$ is a period of $Y$, again making the histories shifts. This finishes the upper bound for the pair.
+
+For even $B\ge4$, any odd $p\le B-1$ has $3p<3B-1$. For odd $B\ge3$ use $n\ge3B+1$ to exclude every exception. For the even lower example take $n=3B-2$. Use a single one at residue $B-1$ modulo $B$ or at residue $1$ modulo $B-1$, with other bits zero. Deleting tick $B$ or tick $1$, respectively, leaves ones only at survivor indices $B-1,2B-2$. The lag-one fractions are $2/B$ and $2/(B-1)$. For odd $B\ge3$ use $n=3B$, $X_i=(i\bmod B)\bmod 2$ and $Y_i=i\bmod 2$. Deleting $X_B$ or $Y_{2B-1}$ leaves identical survivors: outside $[B,2B-1]$ the histories agree and $X_{i+1}=Y_i$ for $B\le i<2B-1$. The lag-one fractions are $(B-1)/B$ and $1$. For $B=2$, $010$ and $000$ give the same survivors after deleting the middle bit, while four consecutive ticks of an alternating word retain both labels after any single deletion. At that length two compatible alternating words are shifts, and two compatible constant words are equal. For $B=1$, all profiles have value zero. To obtain a witness at a shorter positive duration $m$, truncate both originals to length $m$ and replace each deletion address by its minimum with $m-1$. The resulting survivors are the common prefix of length $m-1$.
+
+For $B=3644$ the threshold is 10931 original ticks and 10930 surviving labels. One marked erasure requires 7288 original ticks. The deletion result concerns one actual history with its duration known, and the recovered fractions use uniform phase on its compatible cyclic word.
 
 ### Move and wait records on one edge
 
