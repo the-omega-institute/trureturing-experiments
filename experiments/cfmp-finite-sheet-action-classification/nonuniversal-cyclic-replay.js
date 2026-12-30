@@ -1,0 +1,38 @@
+const ok=(v,m)=>{if(!v)throw Error(m)};
+const E=[[0,1],[0,2],[0,3],[2,3],[1,3],[1,2]],idx=(a,b)=>E.findIndex(e=>e.includes(a)&&e.includes(b));
+const seedSingle={"types":[3,3,4],"R":[[0,1,0,0,1,0],[1,0,1,0,0,1],[0,0,1,0,1,2],[0,0,1,0,1,2],[0,0,1,0,2,1]],"P":[[1,0,0,3,[3,2,0,1]],[0,0,0,1,[1,2,3,0]],[1,2,1,3,[1,2,3,0]],[0,2,2,1,[2,3,1,0]],[1,1,3,1,[3,1,2,0]],[2,0,4,0,[0,1,3,2]],[2,2,3,2,[1,0,2,3]],[2,3,3,3,[0,2,1,3]],[3,0,4,2,[2,3,1,0]],[4,1,4,3,[1,3,0,2]]]},seedMixed={"counts":[1,1,2],"R":[[0,1,0,0,1,0],[1,0,1,0,0,1],[0,0,1,1,2,1],[0,0,1,1,2,1],[0,0,2,0,1,2]],"P":[[1,0,0,3,[3,2,0,1]],[0,0,0,1,[1,2,3,0]],[1,2,1,3,[1,2,3,0]],[0,2,2,3,[0,1,3,2]],[1,1,3,3,[1,3,0,2]],[2,0,3,0,[0,3,2,1]],[2,1,3,1,[2,1,0,3]],[2,2,4,0,[3,2,0,1]],[3,2,4,2,[1,0,2,3]],[4,1,4,3,[1,3,0,2]]]};
+function ds(n){let p=Array.from({length:n},(_,i)=>i),f=x=>p[x]===x?x:p[x]=f(p[x]);return [f,(x,y)=>p[f(x)]=f(y)]}
+function incidence(R,P,verify=true){let n=R.length,[F,U]=ds(6*n),[G,V]=ds(12*n),[H,W]=ds(4*n),faces=new Set;for(let [t,a,u,b,p]of P){ok(p[a]===b&&p.reduce((n,x,i)=>n+p.slice(i+1).filter(y=>y<x).length,0)%2===1,"odd face");for(let k of [4*t+a,4*u+b]){ok(!faces.has(k),"face unique");faces.add(k)}for(let v=0;v<4;v++)if(v!==a){W(4*t+v,4*u+p[v]);for(let w=v+1;w<4;w++)if(w!==a){let i=idx(v,w),j=idx(p[v],p[w]);if(verify)ok(R[t][i]===R[u][j],"labels");U(6*t+i,6*u+j);let q=p[v]>p[w]?1:0;V(12*t+2*i,12*u+2*j+q);V(12*t+2*i+1,12*u+2*j+1-q)}}}return [F,G,H,faces]}
+function closed(X,n,mask,lowCount,o,lbase){let R=Array.from({length:n},()=>X.R).flat(),P=[];for(let s=0;s<n;s++)for(let [i,[t,a,u,b,p]]of X.P.entries())P.push([5*s+t,a,5*((s+(mask>>i&1))%n)+u,b,p]);
+let [F,G,H,faces]=incidence(R,P);let lowRoots=[...new Set(R.flat().map((x,i)=>x===2?i:-1).filter(i=>i>=0).map(F))];ok(lowRoots.length===lowCount,"lows");let rr=R.map((r,t)=>r.map((x,i)=>x<2?x:lbase+lowRoots.indexOf(F(6*t+i))));return {R:rr,P:P.map(([t,f,u,g,p])=>[t+o,f,u+o,g,p])}}
+
+
+let A=closed(seedSingle,2,32,1,0,2),B=closed(seedMixed,6,609,2,A.R.length,3),R=[...A.R,...B.R],P=[...A.P,...B.P];for(let i of [0,2]){let a=P[i],b=P[A.P.length+i],temp=a[2];a[2]=b[2];b[2]=temp;}
+let [F,G,H,faces]=incidence(R,P),deg=Array(5).fill(0),cyc=[0,0],opp=[0,0],tri=[0,0],guards=[0,0,0,0,0],mixed=0;
+for(let l=0;l<5;l++){let I=R.flat().map((x,i)=>x===l?i:-1).filter(i=>i>=0);deg[l]=I.length;ok(new Set(I.map(F)).size===1&&new Set(I.flatMap(i=>[G(2*i),G(2*i+1)])).size===2&&I.every(i=>G(2*i)!==G(2*i+1)),"owner roots/ends");}
+ok(new Set(Array.from({length:R.length*6},(_,i)=>F(i))).size===5&&new Set(Array.from({length:R.length*12},(_,i)=>G(i))).size===10&&new Set(Array.from({length:R.length*4},(_,i)=>H(i))).size===1&&faces.size===4*R.length,"actual topology");
+for(let r of R){let L=r.filter(i=>i>=2);if(L.length===1)guards[L[0]]++;if(new Set(L).size>=2)mixed++;let seen=new Set;for(let j=0;j<3;j++){let I=[0,1,2,3,4,5].filter(i=>i!==j&&i!==j+3),h=r[I[0]];if(h<2&&I.every(i=>r[i]===h)&&L.length===0)seen.add(h)}for(let h of seen)cyc[h]++;if(L.length===0){let O=new Set;for(let j=0;j<3;j++)if(r[j]===r[j+3]&&r[j]<2)O.add(r[j]);for(let h of O)opp[h]++;}
+for(let h of [0,1])for(let v=0;v<4;v++)if(E.every(([a,b],i)=>(a===v||b===v)||r[i]===h)||E.every(([a,b],i)=>(a!==v&&b!==v)||r[i]===h))tri[h]++;
+for(let v=0;v<4;v++){let a=E.map(([x,y],i)=>x===v||y===v?BigInt(deg[r[i]]):0n).filter(x=>x);ok(2n*(a[0]*a[1]+a[0]*a[2]+a[1]*a[2])<a[0]*a[1]*a[2],"strict");}}
+ok(cyc.join()==='8,0'&&opp[1]>=4&&tri.every(c=>c===0)&&guards.slice(2).every(c=>c===6)&&Math.min(...deg)===6,"cycle only");
+console.log({tets:R.length,owners:5,euler:10-2*R.length,deg,cyc,opp,tri,guards,mixed})
+
+
+let adj=Array.from({length:R.length*6},()=>[]);for(let[i,[t,f,u,g,m]]of P.entries())for(let[j,[a,b]]of E.entries())if(a!==f&&b!==f){let k=idx(m[a],m[b]),A=6*t+j,B=6*u+k;adj[A].push([B,i,1]);adj[B].push([A,i,-1])}
+function wind(h){let st=R.flat().indexOf(h),cur=st,prev=null,w=Array(P.length).fill(0),count=0;do{let [n,i,d]=adj[cur].find(([n,i,d])=>!prev||!(n===prev[0]&&i===prev[1]&&d===-prev[2]));w[i]+=d;prev=[cur,i,d];cur=n;count++;}while(cur!==st);ok(count===deg[h],"cycle");return w}
+
+let shifts=new Set([1,2,28]),height=Array(R.length*6).fill(null);
+for(let h of [0,1]){let st=R.flat().indexOf(h),cur=st,prev=null,lev=0,cnt=0;do{ok(height[cur]===null,"once");height[cur]=lev;let [j,i,d]=adj[cur].find(([j,i,d])=>!prev||!(j===prev[0]&&i===prev[1]&&d===-prev[2]));lev+=shifts.has(i)?d:0;prev=[cur,i,d];cur=j;cnt++}while(cur!==st);ok(lev===0&&cnt===deg[h],"height exact zero wind")}
+let C=[0,0],O=[0,0],details=[];for(let t=0;t<R.length;t++){let r=R[t];if(r.some(x=>x>=2))continue;let c=new Set,o=new Set;for(let j=0;j<3;j++){let I=[0,1,2,3,4,5].filter(i=>i!==j&&i!==j+3);if(I.every(i=>r[i]===r[I[0]]&&height[6*t+i]===height[6*t+I[0]]))c.add(r[I[0]]);if(r[j]===r[j+3]&&height[6*t+j]===height[6*t+j+3])o.add(r[j])}for(let h of c)C[h]++;for(let h of o)O[h]++;details.push([t,[...c],[...o]])}
+
+let W=Array.from({length:5},(_,i)=>wind(i)),ww=W.map(v=>[...shifts].reduce((s,i)=>s+v[i],0));ok(ww.join()==="0,0,0,0,1","exact owner winds");
+ok(C.join()==="2,0"&&O.join()==="14,13"&&Math.min(...height.filter(x=>x!==null))===-1&&Math.max(...height.filter(x=>x!==null))===2,"integer-height witness floors");
+ok(details.some(([t,c,o])=>t===5&&c.includes(0)&&o.includes(1)),"each high absent in other sheets via t5");
+let cases=0,tets=0,examples=[];for(let n=2;n<=10;n++){let N=R.length,RR=Array.from({length:n},()=>R).flat(),PP=[];for(let s=0;s<n;s++)for(let [i,[t,f,u,g,p]]of P.entries())PP.push([s*N+t,f,((s+(shifts.has(i)?1:0))%n)*N+u,g,p]);
+let [F,G,H,faces]=incidence(RR,PP),root=new Map,orig=[],dd=[],rr=RR.map((r,t)=>r.map((o,i)=>{let k=F(6*t+i);if(!root.has(k)){root.set(k,root.size);orig.push(o);dd.push(0)}let l=root.get(k);ok(orig[l]===o,"same projection");dd[l]++;return l}));
+ok(root.size===4*n+1&&new Set(Array.from({length:RR.length*12},(_,i)=>G(i))).size===2*root.size&&new Set(Array.from({length:RR.length*4},(_,i)=>H(i))).size===1&&faces.size===4*RR.length,"actual topology");for(let l=0;l<dd.length;l++){let I=rr.flat().map((x,i)=>x===l?i:-1).filter(i=>i>=0);ok(new Set(I.flatMap(i=>[G(2*i),G(2*i+1)])).size===2&&I.every(i=>G(2*i)!==G(2*i+1)),"unreversed roots")}
+for(let h of [0,1,2,3,4]){let q=orig.map((o,i)=>o===h?i:-1).filter(i=>i>=0);ok(q.length===(h===4?1:n)&&q.every(i=>dd[i]===deg[h]*(h===4?n:1)),"exact degree and orbit count")}
+let hi=orig.map((o,i)=>o<2?i:-1).filter(i=>i>=0),CC=Array(dd.length).fill(0),OO=Array(dd.length).fill(0),TT=Array(dd.length).fill(0),GG=Array(dd.length).fill(0),M=0;for(let r of rr){let low=r.filter(x=>orig[x]>=2);if(low.length===1)GG[low[0]]++;if(new Set(low).size>=2)M++;if(low.length===0){let sc=new Set,so=new Set;for(let j=0;j<3;j++){let I=[0,1,2,3,4,5].filter(i=>i!==j&&i!==j+3);if(I.every(i=>r[i]===r[I[0]]))sc.add(r[I[0]]);if(r[j]===r[j+3])so.add(r[j])}for(let h of sc)CC[h]++;for(let h of so)OO[h]++}for(let h of hi)for(let v=0;v<4;v++)if(E.every(([a,b],i)=>(a===v||b===v)||r[i]===h)||E.every(([a,b],i)=>(a!==v&&b!==v)||r[i]===h))TT[h]++;
+for(let v=0;v<4;v++){let a=E.map(([x,y],i)=>x===v||y===v?BigInt(dd[r[i]]):0n).filter(x=>x);ok(2n*(a[0]*a[1]+a[0]*a[2]+a[1]*a[2])<a[0]*a[1]*a[2],"strict corner")}}
+ok(hi.every(i=>CC[i]>=C[orig[i]]&&OO[i]>=O[orig[i]]&&TT[i]===0&&rr.some(r=>!r.includes(i)))&&orig.every((o,i)=>o<2||GG[i]===6*(o===4?n:1))&&M===6*n,"exact all witness floors & nonuniversal");ok(2*dd.length-2*RR.length===2-72*n&&Math.min(...dd)===6,"Euler and valence");cases++;tets+=RR.length;if(n===2||n===10)examples.push({n,tets:RR.length,owners:dd.length,euler:2-72*n,high:hi.map(i=>[dd[i],CC[i],OO[i]]),min:6,mixed:M})}
+console.log({cases,tets,examples,winds:ww,heightFloorC:C,heightFloorO:O});
