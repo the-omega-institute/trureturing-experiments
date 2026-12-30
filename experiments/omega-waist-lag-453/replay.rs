@@ -210,25 +210,143 @@ fn correlation(t: &[i64; N], modes: &[(usize, i64)]) -> Vec<i64> {
         .collect()
 }
 
+// Every row gives sum W_k P_k >= -B under its stated amplitude condition.
+fn check_row(t: &[i64; N], weights: &[(usize, i64)], b: i64, cap: i64, margin: i64) {
+    let r: Vec<i64> = (0..=N / 2)
+        .map(|j| 2 * weights.iter().map(|&(k, w)| w * t[k * j % N]).sum::<i64>())
+        .collect();
+    let peak = *r[364..].iter().max().unwrap();
+    let prefix = 59 * r[0] / 2 + (1..=363).map(|j| overlap(3, j) * r[j]).sum::<i64>();
+    let error = 2 * 59 * 59 * weights.iter().map(|&(_, w)| w.abs()).sum::<i64>();
+    assert_eq!(missing(3, 363), 2 * 538);
+    let budget = prefix + 538 * peak + 1_000_000 * b + error;
+    let charge = 3 * r[364..=487]
+        .iter()
+        .map(|&x| (peak - x).min(cap))
+        .sum::<i64>();
+    assert_eq!(charge - budget - 42 * cap, margin);
+    assert!(margin > 0 && cap > 0);
+}
+
 fn check_deficits(t: &[i64; N]) {
-    let r = correlation(t, &[(2, 108), (3, 56), (5, 47), (8, 31), (11, 15)]);
-    let cap = *r[488..].iter().max().unwrap();
-    let budget = 59 * r[0]
-        + 2 * (1..=363).map(|j| overlap(3, j) * r[j]).sum::<i64>()
-        + missing(3, 363) * cap;
-    let prices: Vec<_> = r[364..=487].iter().map(|v| 2 * (cap - v)).collect();
-    let top = *prices.iter().max().unwrap();
-    let need = 3 * prices.iter().sum::<i64>() - budget;
-    assert_eq!((missing(3, 363), cap, budget), (1076, 5154645, 7928666228));
+    check_row(t, &[(1, -6), (3, 1)], 6 * 32 * 32, 9_000_000, 29_411_612);
+    check_row(
+        t,
+        &[(1, 33), (2, 53), (3, 16), (5, 5), (8, 3), (11, 1)],
+        -33 * 33 * 33,
+        102_000_000,
+        632_723_210,
+    );
+    check_row(
+        t,
+        &[(2, 18), (4, -7), (8, 1)],
+        7 * 22 * 22,
+        71_000_000,
+        77_806_940,
+    );
+    check_row(
+        t,
+        &[(2, 25), (3, 35), (4, 26), (5, 9)],
+        -26 * 24 * 24,
+        6_000_000,
+        41_522_660,
+    );
+
+    // Half the sum of squares of A(z)+eta z^11 A(1/z).
+    let a = [9_i128, -1, -46, 100, -109, 48];
+    let mut p = [0_i128; 12];
+    let mut q = [0_i128; 12];
+    for (i, &x) in a.iter().enumerate() {
+        for (j, &y) in a.iter().enumerate() {
+            if j > i {
+                p[j - i] += 2 * x * y;
+            }
+            q[11 - i - j] += x * y;
+        }
+    }
+    assert_eq!(q[7], -46);
+    assert!(q[1] > 0 && p[4] < 0);
+    // The first eleven weights pay for the moments. The rest cost only nonnegative powers.
+    let w = [0, -601_i64, 9300, 1950, -614, 2016, 260, 9, 965, 27, 1, 346];
+    let mut row: Vec<_> = w.iter().copied().enumerate().skip(1).collect();
+    row.extend([(14, 72), (23, 2), (36, 1)]);
+    let scale = 187_175_101_276_800_i128;
+    let mut slope = (32 * q[1] + 24 * p[4]) * scale;
+    let mut constant = 59 * a.iter().map(|x| x * x).sum::<i128>() * scale;
+    for k in 1..=11 {
+        let price = i128::from(w[k]);
+        if k == 1 || k == 4 {
+            let (l, r) = if k == 1 { (32, 33) } else { (22, 24) };
+            let h = (p[k] + q[k]) * (scale / (l + r));
+            assert_eq!(scale % (l + r), 0);
+            assert!(h <= price * scale && price < 0);
+            constant += l * r * h;
+        } else {
+            assert!(price > 0);
+            assert_eq!(scale % (4 * price), 0);
+            slope += p[k] * q[k] * (scale / (2 * price));
+            constant += (p[k] + q[k]).pow(2) * (scale / (4 * price));
+        }
+    }
+    assert_eq!(slope, 67_363_867 * (scale / 13650));
     assert_eq!(
-        (*prices.iter().min().unwrap(), top, need),
-        (16470762, 25928222, 985994410)
+        constant,
+        9_007_008_150_776_127_143 * (scale / 11_698_443_829_800)
     );
-    let units = (need + top - 1) / top;
-    assert_eq!((units, (units + 2) / 3), (39, 13));
-    println!(
-        "After lag 363 at least 13 lags through 487 exceed the mismatch plateau by a combined >=39/729."
-    );
+    assert!(constant < 769933 * scale);
+    check_row(t, &row, 769933, 31_030_000_000, 4_392_093_680);
+    println!("At least 15 lags in 364..487 exceed the plateau by a total of at least 43/729.");
+}
+
+fn check_control(t: &[i64; N]) {
+    // Reflect automatically, including both units at the antipode.
+    let a: [i64; N] = std::array::from_fn(|i| {
+        let j = i.min(N - i);
+        (match j {
+            0..=363 => overlap(3, j),
+            364..=368 | 399..=406 => 0,
+            369..=487 | 664..=696 => 3,
+            594 | 622 | 703..=728 => 1,
+            602 => 3,
+            584..=621 | 697 | 729 => 2,
+            _ => 0,
+        }) + if j == 680 {
+            2
+        } else if j == 688 {
+            -2
+        } else {
+            0
+        }
+    });
+    assert_eq!(a.iter().sum::<i64>(), 59 * 59);
+    assert_eq!(a[364..=487].iter().map(|v| (3 - v).max(0)).sum::<i64>(), 39);
+    let counts = [4, 5, 2, 2, 2, 5, 4, 6, 4, 6, 5, 2, 4, 2, 1, 2, 1, 2];
+    assert_eq!(counts.iter().sum::<i64>(), 59);
+    for k in 0..18 {
+        assert_eq!(
+            a[k..].iter().step_by(18).sum::<i64>(),
+            (0..18)
+                .map(|i| counts[i] * counts[(i + k) % 18])
+                .sum::<i64>()
+        );
+    }
+    let least = (0..=N / 2)
+        .map(|k| ((0..N).map(|i| a[i] * t[k * i % N]).sum::<i64>(), k))
+        .min()
+        .unwrap();
+    assert_eq!(least, (366_644, 8));
+    assert!(least.0 > 2 * 59 * 59);
+    let sites = [0, 1, 2, 3, 5, 680, 681, 682, 683, 685];
+    for j in 1..N {
+        let used = sites
+            .iter()
+            .filter(|&&i| sites.contains(&((i + j) % N)))
+            .count();
+        assert!(used as i64 <= a[j]);
+    }
+    for (r, &cap) in counts.iter().enumerate() {
+        assert!(sites.iter().filter(|&&i| i % 18 == r).count() as i64 <= cap);
+    }
 }
 
 fn check_tail(t: &[i64; N]) {
@@ -407,6 +525,7 @@ fn main() {
     assert!(score > once + QUAD_WEIGHTS.iter().max().unwrap());
     let t = std::array::from_fn(table);
     check_deficits(&t);
+    check_control(&t);
     check_tail(&t);
     check_completion(&t);
     check_pairs();
