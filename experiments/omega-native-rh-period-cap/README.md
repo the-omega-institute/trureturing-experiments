@@ -394,7 +394,7 @@ For any pair of stations define its expected deficit by $`D_{ab}=1-H_{ab}`$. At 
 
 At $`P=1`$ every observation is constant, so two stations already exclude the target since $`F(\Delta)<1`$. The exact two-station error is $`u_1`$, while one station matches its diagonal. This conclusion holds for every positive spacing under the strict Gram input.
 
-At $`P=2`$, every path satisfies $`Y_2=Y_0`$. Thus its $`(0,2)`$ deficit is zero and its error on three stations is at least $`u_2>0`$. The two-tick orthogonal pulse has odd-lag deficit one and even-lag deficit zero, under either phase. Mix it with weight $`u_1`$ and a constant observation with weight $`1-u_1`$. For small spacing these are valid weights. Both lag-one entries match exactly and the only remaining error is $`u_2`$. This stationary construction proves the stated exact error for both classes. Two stations match, so both thresholds are three.
+At $`P=2`$, every path satisfies $`Y_2=Y_0`$. Thus its $`(0,2)`$ deficit is zero and its error on three stations is at least $`u_2>0`$. The two-tick orthogonal pulse has odd-lag deficit one and even-lag deficit zero, under either phase. Choose its initial phase uniformly from the two possibilities; this leaves the Gram data unchanged and makes the joint observation law stationary. Mix it with weight $`u_1`$ and a constant observation with weight $`1-u_1`$. For small spacing these are valid weights. Both lag-one entries match exactly and the only remaining error is $`u_2`$. This stationary construction proves the stated exact error for both classes. Two stations match, so both thresholds are three.
 
 For $`P=3`$, first describe all stationary competitors at the level needed here. The period-two contribution has one nonnegative odd-lag deficit, denoted $`A`$ after mixture weighting. For period three, stationarity and symmetry give the same weighted deficit $`B\ge0`$ at lags one and two. One way to see this even when phase stationarity holds only after mixing is to perform the common-cycle averaging used for (6): each cohort becomes uniform in phase without changing the Gram function. Consequently all stationary lag losses through four have the form
 
@@ -525,7 +525,7 @@ E^{\mathrm{arb}}_{3,5}=E^{\mathrm{stat}}_{3,5}
 D_{01}=D_{04}+D_{14}.
 ```
 
-The target comparison forces error at least $`(u_4+u_3-u_1)/3=e_5>0`$. The stationary cap-three construction attaining (20) is available under cap four as well and attains that error on every five-station pair. The general arbitrary-phase construction matches exactly on four stations. Hence $`T^{\mathrm{arb}}_4=5`$ and $`E^{\mathrm{arb}}_{4,5}=e_5`$.
+The target comparison forces error at least $`(u_4+u_3-u_1)/3=e_5>0`$. The stationary cap-three construction attaining (20) is available under cap four as well and attains maximum error $`e_5`$ over all ten pairs on five stations. The three lag-two pairs have strictly smaller error $`|u_4-u_2-e_5|<e_5`$ for sufficiently small spacing. The general arbitrary-phase construction matches exactly on four stations. Hence $`T^{\mathrm{arb}}_4=5`$ and $`E^{\mathrm{arb}}_{4,5}=e_5`$.
 
 ### The arbitrary-phase threshold through cap eight
 
@@ -570,7 +570,7 @@ For the frozen target the strict Gram theorem gives $`c^TG^{(d(P)+1)}c>0`$. Henc
 
 The denominator is strictly positive. Indeed $`Q_P(1)=0`$ because it includes $`\Phi_1(z)=z-1`$, so its nonzero coefficient vector has sum zero and at least two nonzero coefficients. Dividing (22) proves the claimed uniform positive error bound. In a stationary law the error on this window equals the maximum lag error over $`1,\ldots,d(P)`$, so it is also a bound on that maximum.
 
-There is a more distant simple obstruction: every permitted path satisfies $`Y_L=Y_0`$ at $`L=\operatorname{lcm}(1,\ldots,P)`$, giving error at least $`1-F(L\Delta)>0`$ on that pair. The polynomial $`Q_P`$ divides $`z^L-1`$, so $`d(P)\le L`$. For $`P\ge3`$, $`L>P`$: if $`L=P`$, then $`P-1`$ would divide $`P`$, impossible for $`P\ge3`$. Thus a primitive $`L`$-th root is omitted from $`R_P`$, and $`d(P)<L`$. The rank certificate uses a shorter consecutive window than the distant-return window; the distant pair remains its own valid certificate.
+There is a more distant simple obstruction: every permitted path satisfies $`Y_L=Y_0`$ at $`L=\operatorname{lcm}(1,\ldots,P)`$, giving error at least $`1-F(L\Delta)>0`$ on that pair. The polynomial $`Q_P`$ divides $`z^L-1`$, so $`d(P)\le L`$. For $`P\ge3`$, $`L>P`$: if $`L=P`$, then $`P-1`$ would divide $`P`$, impossible for $`P\ge3`$. Thus a primitive $`L`$-th root is omitted from $`R_P`$, and $`d(P)<L`$. The rank certificate uses $`d(P)+1`$ consecutive stations, strictly fewer than the $`L+1`$ stations of the distant-return window for $`P\ge3`$ and equally many for $`P=1,2`$; the distant pair remains its own valid certificate.
 
 For the explicit small-spacing leading term, put $`d=d(P)`$ and $`S_k=\sum_{j=0}^{k}c_j`$ for $`0\le k<d`$. The zero sum of the coefficients cancels the constant part of the target Gram matrix. A cut between stations $`k`$ and $`k+1`$ separates $`i,j`$ exactly when one lies on each side. Therefore
 
