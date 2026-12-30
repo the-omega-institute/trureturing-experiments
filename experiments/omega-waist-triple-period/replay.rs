@@ -190,6 +190,63 @@ fn check_window_edges() {
     }
 }
 
+// For fixed prefix 746, a tail overlap at 746+t consumes this much of B.
+fn tail_prices(h: &Table) -> Vec<i64> {
+    let tail = &h[747..];
+    let peak = *tail.iter().max().unwrap();
+    tail.iter().map(|&v| 2 * (peak - v)).collect()
+}
+
+fn check_readings(h: &Table) {
+    let b = budget(h, 746, 4);
+    let prices = tail_prices(h);
+    assert_eq!(b, 3_084_994_549_904);
+    for (count, floor, cap) in [(11, 1_040_425_172_490, 2), (22, 775_681_103_868, 3)] {
+        assert_eq!(prices[..count].iter().min(), Some(&floor));
+        assert_eq!(b / floor, cap);
+        println!("747..={}, at most {cap} overlaps", 746 + count);
+    }
+}
+
+// Each of the two directed probes either falls in a long gap or pays for a
+// genuine tail pair. Account for a second use at either end via gap length.
+fn check_gaps(table: &Table) {
+    let h = kernel(
+        table,
+        &[
+            (2, 6832852),
+            (5, 2534298),
+            (8, 878762),
+            (11, 183783),
+            (20, 10343),
+            (25, 5344),
+            (32, 3354),
+            (35, 2302),
+            (40, 417),
+        ],
+    );
+    let b = budget(&h, 746, 4);
+    assert_eq!(b, 304_202_233_146_128);
+    let prices = tail_prices(&h);
+    assert!(prices[..116].windows(2).all(|a| a[0] > a[1]));
+    let d = |j: usize| prices[j - 1];
+    let span_mass = N as i64 - 2 * 88 + 40;
+    for (limit, pivot, slope_at, count) in [(97, 76, 97, 49), (110, 80, 110, 18), (116, 82, 113, 1)]
+    {
+        let p = d(pivot);
+        let discount = 4 * (pivot + 1..=limit).map(|j| p - d(j)).sum::<i64>();
+        let q = 2 * p - d(slope_at);
+        let scale = slope_at as i64 - 2;
+        assert!(q > 0);
+        for g in 1..=limit {
+            assert!(scale * (2 * p - d(g)) <= q * (g as i64 - 2).max(0));
+        }
+        let demand = |n: i64| scale * ((176 - n) * p - discount - b) - span_mass * q;
+        assert!(demand(count - 1) > 0 && demand(count) <= 0);
+        println!("gap > {limit}: directed probes >= {count}");
+    }
+}
+
 fn main() {
     let table: Table = std::array::from_fn(table);
     assert_eq!(table[0], 1_000_000);
@@ -249,6 +306,8 @@ fn main() {
     force(&h724, 453, 724, 5, 203);
     force(&h724, 453, 724, 6, 598);
     force(&h747, 724, 747, 4, 2);
+    check_readings(&h747);
+    check_gaps(&table);
 
     let total = 1457 * 56 - 8 * (1..=6).sum::<i64>();
     assert_eq!(total, 81424);

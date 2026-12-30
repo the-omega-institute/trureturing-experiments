@@ -9,7 +9,7 @@ $$
 A_j=c+6(7-j)_+ \qquad (1\le j\le s).
 $$
 
-**Result.** Matching through $724$ forces $w=88$. Among the next $23$ lags the positive excess of mismatch over $56/729$ must sum to at least $4/2187$. In particular no word of this length matches through $747$. If it matches through $746$, the mismatch at $747$ must be at least $172/2187$.
+**Result.** Matching through $724$ forces $w=88$. Among the next $23$ lags the positive excess of mismatch over $56/729$ must sum to at least $4/2187$. In particular no word of this length matches through $747$. Any word matching through $746$ must contain at least $116$ consecutive copies of its majority symbol. The mismatch fraction stays above the plateau for the next $22$ lags, starting at no less than $172/2187$ at lag $747$. At least $19$ of the $22$ mismatches attain the weight-$88$ maximum.
 
 The intermediate bounds depend only on the original prefix and the same test of excess. Write $H_{s,m}=\sum_{j=s+1}^m(c-A_j)_+$, so that $2H_{s,m}/N$ counts the total positive excess for $s\ge7$. Each contributing lag adds at most $c$ units to $H_{s,m}$.
 
@@ -119,6 +119,48 @@ D=1821879991570,\qquad -B_{747}(4)=2090092223320>D.
 $$
 This forces at least two units. For the first table the replay checks every price sign, the five sorted prefixes and the weight exclusions.
 
+## What the last surviving prefix would look like
+
+Suppose the observations agree through $746$. This assumption forces $w=88$. It predicts both the next readings and a long run in the word itself. It does not supply a word matching that far.
+
+**Twenty-two readings.** For any of the kernels above, take $m=746$ and set $D_t=2(M-h_{746+t})$ for $1\le t\le347$. The known prefix accounts for $3110$ of the $3828$ unordered pairs, leaving $718$. Each unordered pair beyond the observed range has a unique orientation of length at most $1093$. Keeping its actual overlap rather than charging it at the peak gives
+$$
+\sum_{t=1}^{347} D_t A_{746+t}\le B_{746}(4).
+$$
+For the row labeled $747$, recomputing the peak after $746$ gives a budget of $3084994549904$. The smallest prices in the first $11$ and first $22$ positions are $1040425172490$ and $775681103868$. Thus the first eleven overlaps sum to at most two and all twenty-two sum to at most three. Every mismatch fraction from lag $747$ through $768$ reaches at least $170/2187$ and at least nineteen equal $176/2187$, the largest possible value at this weight. The sum of the excesses above $56/729$ is at least $2(4\cdot22-3)/2187=170/2187$.
+
+**Where to look for a long run.** Write $S$ for the support of the rarer bit. A gap of length $g$ is the clockwise distance between consecutive sites of $S$. For each $x\in S$, bracket $x+746$ by consecutive sites $a\le x+746<b$ in a lift of the cycle. In the opposite direction bracket $x-746$ by $a<x-746\le b$. If the translated site is occupied, the forward probe uses the following gap and the backward probe uses the preceding gap. Count the resulting $176$ probes with multiplicity. At least one lands in a gap of length at least $117$, forcing at least $116$ consecutive occurrences of the other bit. The count below refers to probes, so several may use the same gap.
+
+Use the same cosine table with the following frequency and weight pairs
+$$
+(2,6832852),(5,2534298),(8,878762),(11,183783),(20,10343),
+(25,5344),(32,3354),(35,2302),(40,417).
+$$
+Now $B_{746}(4)=304202233146128$ and $D_t$ decreases through $116$. For each row let $n$ count probes in gaps longer than $G$. Put $p=D_T$, $C=4\sum_{j=T+1}^G(p-D_j)$ and $Q=2p-D_h$.
+
+| $G$ | $T$ | $h$ | Lower bound on $n$ |
+|---:|---:|---:|---:|
+| 97 | 76 | 97 | 49 |
+| 110 | 80 | 110 | 18 |
+| 116 | 82 | 113 | 1 |
+
+Keep the $176-n$ probes in gaps of length $g\le G$. In the forward direction the prefix pair goes from $x$ to $a$ and the tail pair from $x$ to $b$. In the backward direction they go from $b$ to $x$ and from $a$ to $x$. Their lengths are $746-r$ and $746+t$ with $r\ge0$, $t\ge1$ and $r+t=g$. Each pair identifies its probe within either direction. Both lengths are below half the cycle.
+
+Assign a charge $\min(p,D_t)$ to each kept probe. Two adjustments let the same spectral budget pay these charges.
+
+1. The discount from $p$ is $(p-D_t)_+$. For each distinct prefix pair take one copy, preferring the backward one. At each $r$ there are at most four distinct pairs since $A_{746-r}=4$. As $t\le G-r$, these discounts total at most $C$. If a prefix pair is used twice, assign its extra forward discount to the gap after its right endpoint. This gap has length $g$ and receives at most $(p-D_g)_+$. Such assignments are distinct because the right endpoint is the backward probe's anchor.
+2. A tail pair used once pays its charge from $D_t$. If used twice, its shortfall is $(2\min(p,D_t)-D_t)_+$. Assign it to the gap after the pair's start. These starts are distinct because each is the forward anchor. By the backward bracketing, the length $g$ of this gap satisfies $t\le g$. The shortfall is at most $(2p-D_g)_+$ when $g<T$, and at most $p$ otherwise.
+
+The combined charge to a gap is at most $(2p-D_g)_+$. For $g<T$ the extra prefix discount is zero. For $g\ge T$ it is at most $p-D_g$ and the tail shortfall is at most $p$. Only kept gaps receive assignments. For each row, $Q>0$ and direct comparison for $1\le g\le G$ gives
+$$
+(h-2)(2p-D_g)_+\le Q(g-2)_+ .
+$$
+There are $88$ gaps summing to $2187$, and exactly $A_1=40$ have length one. Hence $\sum_g(g-2)_+=2187-176+40=2051$, counting every gap. Together the two adjustments give
+$$
+(h-2)\big((176-n)p-C-B_{746}(4)\big)\le2051Q .
+$$
+Substituting one less than each stated lower bound violates this inequality. The two orientations share a single budget throughout.
+
 ## From word length to clock period
 
 The lag-one fraction implies $729\mid L$ for any period $L$, since the number of changes in either direction is $16L/729$. Length $729$ fails at lag $729$, where the cyclic mismatch vanishes. At length $1458$, agreement through $729$ and reflection fix the full sum of mismatch half-counts at
@@ -134,4 +176,4 @@ Run from this directory with a current Rust compiler.
     rustc --edition=2024 -C overflow-checks=yes -D warnings replay.rs -o /tmp/waist-triple
     /tmp/waist-triple
 
-The replay needs no input or external dependencies. It checks the endpoint graph, the weight exclusions, the spectral budgets and the period lift with integer arithmetic. The analytic error estimate is given above.
+The replay needs no input or external dependencies. It checks the endpoint graph, the weight exclusions, the spectral budgets, both tail caps, the three gap counts and the period lift with integer arithmetic. The analytic error estimate is given above.
