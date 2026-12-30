@@ -414,6 +414,12 @@ All factors in both least common multiples are odd, so the lags are admissible. 
 
 For spectral realization keep the guarded deficit $13/14$. Evaluating the same prime-free formula at times $0.006,0.007$ gives intervals $[2595825457205,2595825457232]/10^{13}$ and $[2904096120092,2904096120122]/10^{13}$, which straddle the lower midpoint. Times $0.027,0.028$ give $[7062418085274,7062418085346]/10^{13}$ and $[7210979761367,7210979761440]/10^{13}$, which straddle the upper one. Divide either crossing time by its lag to define the step. For lower recovery witnesses use the first single-reading pair with the long run shortened to width $412$ or $1038$, respectively. The words have even weight and antipodal count $416$ or $1042$, and in each pair the lag-eight counts are $10,11$. The moved-singleton collision and equal-parity upper bound give the same sharp record length for either design.
 
+### Recovering the calibration reading from a finite record
+
+For every $r\equiv1458\pmod{2916}$, the exact worst-case duration needed to determine its uniform-phase mismatch fraction from an uncalibrated record is $14576$ original ticks. The hypotheses are least period at most $3644$, one deletion of unknown address and at most one wrong retained label. This duration applies to inference from the periodic model. Directly pairing observed labels at displacement $r$ requires observing across that displacement.
+
+The [four-row recovery theorem](exact-mixed.md) identifies the word up to rotation in $4\cdot3644=14576$ ticks. For any compatible word of least period $q$, reduce $r$ modulo $q$ and count over one cycle. The fraction is independent of rotation. For sharpness use the all-zero word and the word with one mark at residue $3643$ modulo $3644$. At duration $4\cdot3644-1$, delete the first mark address $3643$ in both words. The second word has two surviving marks and the first has none. A record carrying just one of these two marks fits either word with one wrong label. The two fractions are $0$ and $2/3644$ because $r\equiv2\pmod 4$ and $3644$ is divisible by four, so $r$ does not fix the singleton. The same ambiguity at shorter durations follows by keeping the retained prefix and capping each deletion address at the final original tick. This sharp bound concerns computing the fraction for any record before calibration. The $8747$-tick bound concerns recovering the full profile when the calibration has already been verified.
+
 ## Reproduction
 
 ```sh
