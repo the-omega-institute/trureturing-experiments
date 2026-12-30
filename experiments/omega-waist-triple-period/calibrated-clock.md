@@ -102,6 +102,23 @@ To attain the lower bound in the strict-error branch, modify both calibrated wor
 
 For $\eta\ge2/p$, use the preceding unrestricted-weight witnesses. They have no antipodal one-to-one pair, so their antipodal half-counts equal their weights $112,113$. Both pass the error budget, including equality, and their corrupted records coincide at $(2e+2)p-1$. Taking retained prefixes proves failure at every shorter positive duration in both regimes. The readout must measure the antipodal fraction of the same bounded-period history.
 
+## Two late readings identify the period without a density measurement
+
+Take one periodic binary history with least period $p\le3644$. Assume its first seven uniform-phase mismatch fractions are exactly $2(14+2j)/729$. At lags $1458$ and $2916$, use target fractions $56/729$ and $0$, with inclusive absolute budgets $u,v\ge0$. The data force $p=2916$ precisely when
+$$
+\left\lfloor\frac{2187u}{2}\right\rfloor
++\left\lfloor\frac{2187v}{2}\right\rfloor <84.
+$$
+In particular a shared budget must be strictly below $28/729$. Separate budgets $u<1/1458$ and $v<56/729$ force both $p=2916$ and even weight. They give the $8747$-tick one-error threshold of the previous section without knowing the period or measuring the density separately.
+
+The lag-one denominator forces $p=729k$, $1\le k\le4$. For $k=1,2$ both late shifts are periods, giving the error pair $(56/729,0)$. Period $729$ realizes the first seven targets by packing 14 isolated ones and two runs of seven, with seven zeros after each run and the remaining zeros at the end. When $k=3$ the two late shifts are opposite modulo $2187$, so their half-counts are equal, say $c$. For $0\le c\le84$ the two errors are $(2(84-c)/2187,2c/2187)$. Counts above 84 give errors no smaller than the pair at 84. The point $c=0$ represents the period-$729$ rival. A rival with $c\in\{0,\ldots,84\}$ fits both budgets exactly when $84-c\le\lfloor2187u/2\rfloor$ and $c\le\lfloor2187v/2\rfloor$. It remains to attain all positive counts at period $2187$.
+
+Place separated run positions in a prefix of each of three blocks of length 729. A position contains a run of the same width in one, two or all three blocks, or zeros throughout the blocks that omit it. When a run appears in one or two blocks, its width contributes once to each late half-count. A run in every block contributes zero. Keep 42 singleton copies and six seven-run copies in total, so the early counts are $42+6j$ for $1\le j\le7$. With $m$ copies of one width and $h$ positions used in one or two blocks, take $r=(m-h)\bmod 3$ positions with two copies, $h-r$ positions with one copy and $(m-h-r)/3$ with three. For each of $m=42,6$ this is possible for $h=0$ and every $2\le h\le m$. Thus $c=a+7b$ can equal every integer from 2 through 84, already using $2\le a\le42$ and $b\in\{0,2,6\}$. Separate all positions in the prefix by seven zeros. Its length is at most 420.
+
+For $c=1$ start from three repeats of a block with singleton positions $8i$ for $0\le i<14$ and two length-eight runs starting at 112 and 128. Mark position 120 in just the first block. For each early lag exactly one of its two neighbors is marked, so $W$ and $A_j$ each increase by one and the early half-counts are preserved. The late half-counts both increase to one. Every positive $c$ produces a word changed by shift 729. As the least period divides $2187=3^7$, this proves primitivity.
+
+If $u<1/1458$, the only rival frontier point satisfying that budget has $c=84$. Excluding it is equivalent to $v<56/729$. At the forced period 2916, the first late reading supplies even parity as above. Exact late targets are attained by the even-weight pair from the previous section. At $u=1/1458$ the odd-weight construction from the unrestricted-weight case is also admissible even if $v=0$. At $v=56/729$ a period-$2187$ rival survives even if $u=0$. The two late readings require access to the same actual history across the declared delays.
+
 ## Reproduction
 
 ```sh

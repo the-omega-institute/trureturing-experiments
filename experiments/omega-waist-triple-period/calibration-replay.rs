@@ -257,7 +257,59 @@ fn known_period_without_weight() {
     }
 }
 
+fn check_three_block_late_frontier() {
+    const BLOCK: usize = 729;
+    let mut one_count = vec![false; 3 * BLOCK];
+    for block in 0..3 {
+        let base = block * BLOCK;
+        for i in 0..14 {
+            one_count[base + 8 * i] = true;
+        }
+        one_count[base + 112..base + 120].fill(true);
+        one_count[base + 128..base + 136].fill(true);
+    }
+    one_count[120] = true;
+    check_late_rival(&one_count, 1);
+
+    for c in 2_usize..=84 {
+        let (singles, sevens) = [0, 2, 6]
+            .into_iter()
+            .filter_map(|h| c.checked_sub(7 * h).map(|a| (a, h)))
+            .find(|&(a, _)| (2..=42).contains(&a))
+            .expect("the three intervals cover 2 through 84");
+        let mut word = vec![false; 3 * BLOCK];
+        let mut position = 0;
+        for (width, total, active) in [(1, 42, singles), (7, 6, sevens)] {
+            let doubled = (total - active) % 3;
+            let tripled = (total - active - doubled) / 3;
+            for (copies, slots) in [(1, active - doubled), (2, doubled), (3, tripled)] {
+                for _ in 0..slots {
+                    for block in 0..copies {
+                        let start = block * BLOCK + position;
+                        word[start..start + width].fill(true);
+                    }
+                    position += width + 7;
+                }
+            }
+        }
+        assert!(position <= 420);
+        check_late_rival(&word, c);
+    }
+}
+
+fn check_late_rival(word: &[bool], half_count: usize) {
+    for j in 1..=7 {
+        assert_eq!(half_mismatch(word, j), 42 + 6 * j);
+    }
+    assert_eq!(half_mismatch(word, 1458), half_count);
+    assert_eq!(half_mismatch(word, 2916), half_count);
+    // A proper divisor of 2187 also divides 729.
+    assert!(half_mismatch(word, 729) > 0);
+}
+
 fn main() {
+    check_three_block_late_frontier();
+    println!("Verified all 84 positive rival half-counts for the two late readings");
     exact_density_lag_selection();
     known_period_without_weight();
     println!("Checked seven single-lag and 21 two-lag choices and every nearest-integer witness");
