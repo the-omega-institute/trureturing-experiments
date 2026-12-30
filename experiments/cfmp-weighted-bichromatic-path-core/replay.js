@@ -51,4 +51,20 @@ let a=27n,d=20n;
 ck(-2n*a**3n+9n*a*a*d-11n*d**3n>0n,"xx lower endpoint");
 ck(-9n*a**4n+50n*a**3n*d-43n*a*a*d*d-9n*d**4n>0n,"mixed lower endpoint");
 ck(-36n*a*a+150n*a*d-86n*d*d>0n&&-36n*25n+150n*10n-86n*4n>0n,"mixed derivative endpoint");
-console.log({tets:R.length,owners:3,deg,euler:6-2*R.length,old,now,panels,positive,negative,ap,midChecks});
+
+let quantitative=0,qp=0;for(let i=0;i<60000;i++){
+ let D=1000n,X=1731n+rnd(i%2===0?2300n:50000n);
+ let A=D+1n+rnd(X-D),B=D+1n+rnd(X-D),C=D+1n+rnd(X-D);
+ const pass=v=>1000000n*X*X*(v+D)>249001n*(2n*X-D)*(2n*X*X+v*D-D*D);
+ if(pass(A)&&pass(B)&&pass(C)){
+   const ED=v=>(v*v+2n*X*X-D*D)*D+2n*X*X*v;
+   let M=X**3n+X*A*C+X*(A+C)*D-(X*X-D*D)*B;
+   if(X>=4n*D){ck(2n*A>X&&2n*B>X&&2n*C>X,"half-threshold");ck(M<=0n||16n*M*M<9n*ED(A)*ED(C),"large-x quantitative middle")}
+   else ck(M<=0n||1200n**2n*M*M<1009n**2n*ED(A)*ED(C),"bounded-x quantitative middle");
+   quantitative++;
+ }qp++;
+}
+ck(3n*1000000n<14n*249001n,"3/14 < .499²");
+ck(30n*(17n-10n)*10n>4n*17n*27n&&30n*3n>4n*4n*5n,"derivative concavity endpoints");
+ck(4n*(1009n*1250n+1200n)**2n<3n*(1200n*1250n)**2n,"quantitative middle margin");
+console.log({tets:R.length,owners:3,deg,euler:6-2*R.length,old,now,panels,positive,negative,ap,midChecks,qp,quantitative});
