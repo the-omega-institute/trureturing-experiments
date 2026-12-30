@@ -376,9 +376,17 @@ Put $p=2916$ and $H=1458$. Start with marks on $[0,H)$ and clear $H-20,H-10,H-2,
 
 At duration $(e+2)p-2$, delete the moved singleton from the first cycle of each word. The intervening comparison is zero against zero, and the next $e$ full cycles each give two discrepancies. The last partial cycle ends before either moved mark. One flip per cycle can be assigned to each candidate to obtain a common retained record, and prefixes give the shorter ambiguities. The earlier equal-parity argument supplies the matching upper bound. Thus even at the optimal center the spectral calibration specifies a condition on an observed lag fraction of one actual gate history, with the same sharp recovery length.
 
+### Why a single reading must be antipodal
+
+Suppose $p$ is a multiple of four. For any lag of order other than two, every attainable half-count has both weight parities among primitive words of period $p$. At order one, use a single mark or a contiguous pair. Their half-count is zero. At odd order $m>1$, consider the class assignment from the capacity proof. A distinguished class of nonzero count can be complemented, preserving its count and primitivity but reversing the total parity. A proper block of full classes is distinguished by its start, so complementing the first full class also works in that case. If all classes are full, compare complementing just the first class with complementing the first two. There are at least four classes since $g$ is divisible by four. Each complemented block is proper and determines the start, and the weights differ by one.
+
+At even order $m>2$, the same assignment has a nonempty partial class of count $0<c<m/2$ after transferring one unit of count if necessary. Add a mark at position $2c-1$ of that class in its $r$-step order. This extends its last run of ones by one, preserving the down-transition count and reversing the total parity. The exterior zero gap shortens to $m-2c\ge2$ and stays uniquely longest, so the class remains primitive. If there is only one partial class, or two with different counts, it is distinguished by its count. In the exceptional order-four case with two count-one classes, use a singleton in the first and either a complemented singleton of weight three or an adjacent pair of weight two in the second. The two classes are distinguished by their weights and the total parities differ. In all cases the argument that a period must fix a primitive class ensures that the whole word keeps least period $p$.
+
+Consequently only an antipodal lag can force even weight from a single mismatch fraction at $p=2916$. This remains necessary even when a spectral reference forces the period and the half-count numerically. For the antipodal shift the parity is exactly that of the half-count, as used above.
+
 ## Trading a longer observation lag for a larger error budget
 
-Allow the single sample at any positive lag $r\equiv1458\pmod{2916}$. In the same period cap $3644$, the supremum of feasible inclusive error budgets that force least period $2916$ and even weight is
+Allow the single sample at any positive lag. The parity result forces $r\equiv1458\pmod{2916}$ for any feasible calibration. In the same period cap $3644$, the supremum of feasible inclusive error budgets that force least period $2916$ and even weight is
 $$
 \frac{1}{401120}=2.493019545\ldots\mathbin{\times}10^{-6}.
 $$

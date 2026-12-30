@@ -736,6 +736,34 @@ fn check_primitive_witness(period: usize, lag: usize, count: usize) {
     assert!((1..period).all(|shift| half_mismatch(&word, shift) > 0));
 }
 
+fn check_which_lags_force_parity() {
+    for period in [4, 8, 12] {
+        let mut parities = vec![vec![0_u8; period / 2 + 1]; period];
+        for mask in 0..1_usize << period {
+            let word: Vec<_> = (0..period).map(|index| mask & (1 << index) != 0).collect();
+            let parity = mask.count_ones() % 2;
+            if (1..period).all(|lag| half_mismatch(&word, lag) > 0) {
+                for (lag, measured) in parities.iter_mut().enumerate() {
+                    measured[half_mismatch(&word, lag)] |= 1 << parity;
+                }
+            }
+        }
+        for (lag, measured) in parities.iter().enumerate() {
+            let (first, last) = primitive_half_count_range(period as i64, lag as i64);
+            for (count, &actual) in measured.iter().enumerate() {
+                let expected = if !(first..=last).contains(&(count as i64)) {
+                    0
+                } else if lag == period / 2 {
+                    1 << (count % 2)
+                } else {
+                    3
+                };
+                assert_eq!(actual, expected);
+            }
+        }
+    }
+}
+
 type Fraction = (i64, i64);
 
 fn less(left: Fraction, right: Fraction) -> bool {
@@ -924,6 +952,7 @@ fn check_optimal_antipodal_lag() {
 
 fn main() {
     check_primitive_lag_capacity();
+    check_which_lags_force_parity();
     check_optimal_one_reading();
     println!("Checked the primitive lag capacity and optimal one-reading tolerance");
     check_optimal_antipodal_lag();
