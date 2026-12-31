@@ -284,9 +284,9 @@ assert min(separator_lower(coefficients, q) for q in off_face) > Q(1,250)
 
 def filter_leakage_bound(cosine):
     period = 41
-    powers = (3, 6, 0, 1, 1, 1, 1, 2, -1, 0, 1, -2, -1, 0, -3, -2, -2, -4, -1)
-    peak = Q(146, 5)
-    small = Q(3, 200_000_000)
+    powers = (1, 6, 0, 1, 1, 1, 0, 2, -1, 0, 0, -1, -1, 0, -2, -1, -2, -4, -1)
+    peak = Q(239, 10)
+    small = Q(23, 500_000_000)
     sizes = {}
     for frequency in range(1, (period + 1) // 2):
         angle = cosine(Q(frequency, period))
@@ -305,16 +305,16 @@ def filter_leakage_bound(cosine):
                 bound *= (num_hi / den_lo) ** exponent
         assert bound < (small if frequency in (1, 14) else peak) ** 2
 
-    rank_bounds = [(r + 1)*4**(r - 1) / ((4*period)**r * peak**(2*r - 2))
-                   for r in range(1, 5)]
+    rank_bounds = [determinant / ((4*period)**r * peak**(2*r - 2))
+                   for r, determinant in enumerate((8, 48, 256, 1024), 1)]
     assert min(rank_bounds) == rank_bounds[-1]
-    leakage = Q(1, 2 * 10**18)
+    leakage = Q(9, 10**18)
     assert (rank_bounds[-1] - small**2) / peak**2 > leakage
     return leakage
 
 leakage = filter_leakage_bound(cosine)
-previous_leakage = Q(1, 2*(4*cap)**4 * 42**8)
-assert leakage > 7000*previous_leakage
+previous_leakage = Q(1, 2 * 10**18)
+assert leakage == 18*previous_leakage
 assert 60*leakage < 1
 assert Q(1,2)/boundary_lo + Q(1000, cap) < 2000
 width = leakage/100_000
