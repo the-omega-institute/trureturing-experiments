@@ -6,6 +6,8 @@ There is a uniquely specified $`\tau\in(0.00026590,0.00026595)`$ at which the 23
 
 For the full cap-41 native class, stride inequalities exclude the frozen 23-station Gram for every positive span through 0.00026608. A 490-row table matches throughout [0.000675, 0.000685]. The all-table first-match infimum therefore lies in (0.00026608, 0.000675]. [All-period separator and integer witnesses](onset.md)
 
+One fixed 1,760-row table matches 22 stations throughout $`[9.9\cdot10^{-9},0.00026608]`$ and 23 stations throughout $`[0.000675,0.006]`$. The first excluded counts for the full stationary closure on these two windows are 23 and 24, respectively. The replay checks 1,783 full tagged states and uses exact rational bounds to include all four endpoints. [Common table and station-count proof](station-windows.md)
+
 ## Arithmetic enclosure
 
 Use $`b_j=(M-K(j\Delta))/\Delta`$, so that $`u_j=(\Delta/M)b_j`$. The pinned cusp gives
