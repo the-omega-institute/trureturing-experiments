@@ -31,9 +31,7 @@ b_*\le1025H^4\sum_s\mathbb E[g_s]\le1025H^4\varepsilon\sum_s d_s .
 
 Write $`G_s`$ for the signed contribution of the good orbits and $`\delta_s`$ for their contribution to the $`i`$-axis deficit minus signed deficit. Since the signed deficit on any pair is in $`[0,1]`$ and the absolute difference of these two deficits is at most two, one has $`d_s-b_*\le G_s\le d_s`$ and $`|\delta_s|\le\varepsilon d_s+2b_*`$. On a good mismatch, the $`i`$-axis deficit is $`2(1-q)`$. The weighted sum of $`q`$ at lag $`s`$ over the good mismatches is $`(G_s-\delta_s)/2`$. Bound this sum below by $`\alpha L_s+\beta(G_s-L_s)`$ and above by $`\alpha L_s+(G_s-L_s)`$. With $`\lambda_-=(\beta-1/2)/(\beta-\alpha)=162911/345600`$ and $`\lambda_+=(1/2)/(1-\alpha)=1369/2450`$, this gives
 ~~~math
-\lambda_-(d_s-b_*)-\frac{\varepsilon d_s+2b_*}{2(\beta-\alpha)}
-\ \le\ L_s\ \le\
-\lambda_+d_s+\frac{\varepsilon d_s+2b_*}{2(1-\alpha)} .
+\lambda_-(d_s-b_*)-\frac{\varepsilon d_s+2b_*}{2(\beta-\alpha)}\ \le\ L_s\ \le\ \lambda_+d_s+\frac{\varepsilon d_s+2b_*}{2(1-\alpha)} .
 ~~~
 Use the lower inequality at lag 23 and the upper one at lag one. The pinned interval evaluation below gives $`d_1>0`$, $`d_{23}>9d_1`$ and $`d_s\le10d_1`$ on all 23 lags. Combining these facts with $`L_{23}\le7L_1`$ yields
 ~~~math
@@ -52,7 +50,7 @@ Label each phase of the 23 [fixed binary masks](https://github.com/the-omega-ins
 
 Use disjoint consecutive blocks with starts given in [the verifier](verify.py), and read each block in increasing order around its mask. Successive labels within a block are coprime. The wrap from $`a+p-1`$ to $`a`$ is coprime because the start satisfies $`\gcd(a,p-1)=1`$. The largest tag is 725. This value is optimal among globally distinct integer labels $`q\ge2`$ with coprime consecutive phases on these masks. Each cycle of odd period $`p`$ needs at least $`(p+1)/2`$ odd labels because consecutive even labels are forbidden on the cycle. Each even period needs at least $`p/2`$ odd labels. Thus the 710 phases, including 14 odd-period cycles, need at least 362 distinct odd labels. The 362nd odd integer starting at three is 725.
 
-The exact probabilities of the 23 masks solve the square mismatch system $`D_{\mathrm{mask}}\mu=d`$. The interval replay checks their positivity and total mass less than $`9/10`$ on the whole span interval. Assign the remaining mass to the hold and split each mask's weight between its two launches in the fixed ratio above. Uniform phases give one stationary law at each span. The 710 addressed rows and one hold have tagged period at most 41, shortest lifts on all pairs, and full-state height $`725\sqrt{37}`$. The table and launch ratio are independent of span. For each span, the first exact-matching height over all tables lies in $`[16\sqrt{37},725\sqrt{37}]`$.
+The exact probabilities of the 23 masks solve the square mismatch system $`D_{\mathrm{mask}}\mu=d`$. The interval replay checks their positivity and total mass less than $`9/10`$ on the whole span interval. Assign the remaining mass to the hold and split each mask's weight between its two launches in the fixed ratio above. Uniform phases give one stationary law at each span. The 710 addressed rows and one hold have tagged period at most 41, shortest lifts on all pairs, and full-state height $`725\sqrt{37}`$. The table and launch ratio are independent of span. At each span the attained heights are square roots of positive integers, and the witness makes that set nonempty. The minimum exact-matching height over all tables lies in $`[16\sqrt{37},725\sqrt{37}]`$.
 
 ## Exact replay
 
