@@ -6,7 +6,7 @@ For the original guarded quaternion alphabet, the orientation of two observation
 
 Identify the imaginary quaternions with $`\mathbb R^3`$, using the basis $`i,j,k`$. A native table has ordered rows. Each row applies the identity or the map $`Gx=\ell x\bar r`$ with $`\ell=(1+\alpha)/2`$, $`r=(1+\sigma)/2`$, and $`\alpha,\sigma\in\{-1,1\}^3`$ imaginary. It scales the result by a positive rational number. The first row with integral output fires on the current nonzero integer quaternion. The letters are orthogonal, and all $`2G`$ have integer entries. The full integer state includes the phase tags. Its period on a supported orbit is at most 41.
 
-Fix orthonormal imaginary unit axes $`a,b`$, and let $`P=\operatorname{span}(a,b)`$. Start with a stationary probability law on these periodic histories. Conditional on an orbit, the start is uniform among its phases. The same history provides the normalized signed state $`x`$ and the Hopf observations $`H_a(x)=xa\bar x`$ and $`H_b(x)=xb\bar x`$. At each origin and each of the first 23 lags, require that the signed pair $`x,y`$ use a shortest lift. Equivalently, $`\langle x,y\rangle\ge0`$. The signed deficit $`d_s`$ at lag $`s`$ is the expected $`1-\langle x,y\rangle`$. Write $`d^a_s,d^b_s`$ for the corresponding expected Hopf deficits. The mean-matching condition is $`(d^a_s+d^b_s)/2=d_s`$ for every $`s`$.
+Fix orthonormal imaginary unit axes $`a,b`$, and let $`P={\rm span}(a,b)`$. Start with a stationary probability law on these periodic histories. Conditional on an orbit, the start is uniform among its phases. The same history provides the normalized signed state $`x`$ and the Hopf observations $`H_a(x)=xa\bar x`$ and $`H_b(x)=xb\bar x`$. At each origin and each of the first 23 lags, require that the signed pair $`x,y`$ use a shortest lift. Equivalently, $`\langle x,y\rangle\ge0`$. The signed deficit $`d_s`$ at lag $`s`$ is the expected $`1-\langle x,y\rangle`$. Write $`d^a_s,d^b_s`$ for the corresponding expected Hopf deficits. The mean-matching condition is $`(d^a_s+d^b_s)/2=d_s`$ for every $`s`$.
 
 For a cyclic binary word $`u=(u_0,\ldots,u_{p-1})`$ of length $`1\le p\le41`$, its lag column $`m(u)`$ has entries $`m_s(u)=p^{-1}\#\{t:u_t\ne u_{t+s}\}`$, with cyclic indexing. Let $`B`$ be the finite convex hull of these columns, including zero. The following finite set records the available half-turn axes in the observation plane:
 ~~~math
@@ -27,7 +27,7 @@ The hull ranges over stationary laws and native tables. Every finite mixture can
 Suppose $`W(P)`$ is nonempty and let $`J`$ be the closed interval from the smallest to the largest value of $`(w\cdot a)^2`$ on $`W(P)`$. Every prescribed signed vector $`d\in B`$ is attainable under mean matching. Each separate Hopf error satisfies
 ~~~math
  |d_s^a-d_s|=|d_s^b-d_s|
-       \ \ge\ \gamma d_s,\qquad \gamma=2\,\operatorname{dist}(1/2,J).
+       \ \ge\ \gamma d_s,\qquad \gamma=2\,{\rm dist}(1/2,J).
 ~~~
 One law attains this bound at all 23 lags for any prescribed $`d\in B`$. Consequently, the common signed and two-axis lag set is $`B`$ if $`1/2\in J`$, and is $`\{0\}`$ otherwise, including when $`W(P)`$ is empty.
 
@@ -57,7 +57,7 @@ For a lag with $`d_s>0`$, reweight the mixture by each orbit's probability times
 
 ## A fixed plane with a variable error
 
-Let $`e=(j+\sqrt2\,k)/\sqrt3`$, so $`P=\operatorname{span}(i,e)`$. A rational vector in $`P`$ must have zero $`j,k`$ components, because the ratio of the two components is $`\sqrt2`$ whenever they are nonzero. Therefore $`W(P)=\{\pm i\}`$. Set
+Let $`e=(j+\sqrt2\,k)/\sqrt3`$, so $`P={\rm span}(i,e)`$. A rational vector in $`P`$ must have zero $`j,k`$ components, because the ratio of the two components is $`\sqrt2`$ whenever they are nonzero. Therefore $`W(P)=\{\pm i\}`$. Set
 ~~~math
  a_\theta=(\cos\theta)i+(\sin\theta)e,\qquad
  b_\theta=-(\sin\theta)i+(\cos\theta)e .
