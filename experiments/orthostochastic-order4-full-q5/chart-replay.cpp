@@ -3,7 +3,7 @@ using namespace std; using U=uint64_t;
 int P[6][2]={{0,1},{0,2},{0,3},{1,2},{1,3},{2,3}},M[3][2]={{0,5},{1,4},{2,3}},opp[6]={5,4,3,2,1,0};
 int ix[4][4],vm[6],parity[8];
 struct Profile{int S,alts,eq;bool mult;};vector<Profile> dom[8][64];
-int sign(int x){return (x>0)-(x<0);} 
+int sign(int x){return (x>0)-(x<0);}
 int get(int S,int j){return (S>>(2*j)&3)-1;}
 int scode(int S[4]){int m=0;for(int j=0;j<4;j++)m|=(S[j]+1)<<(2*j);return m;}
 bool forest(int mask){int n=__builtin_popcount((unsigned)mask);if(n<3)return true;if(n>3)return false;int d[4]={};for(int k=0;k<6;k++)if(mask>>k&1)d[P[k][0]]++,d[P[k][1]]++;sort(d,d+4);return d[0]==1&&d[1]==1&&d[2]==2&&d[3]==2;}
