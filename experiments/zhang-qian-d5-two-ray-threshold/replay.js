@@ -1,0 +1,34 @@
+"use strict";
+const assert=(b,msg)=>{if(!b)throw Error(msg)};
+const gcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){let c=a%b;a=b;b=c}return a};
+const Q=(a,b=1n)=>{a=BigInt(a);b=BigInt(b);let g=gcd(a,b);if(b<0n)g=-g;return[a/g,b/g]};
+const add=([a,b],[c,d])=>Q(a*d+b*c,b*d), neg=([a,b])=>Q(-a,b), sub=(x,y)=>add(x,neg(y)),mul=([a,b],[c,d])=>Q(a*c,b*d),div=([a,b],[c,d])=>Q(a*d,b*c),lt=([a,b],[c,d])=>a*d<c*b,pow=(a,n)=>{let z=Q(1);while(n--)z=mul(z,a);return z};
+const sq=x=>pow(x,2);
+const eq=(x,y)=>!lt(x,y)&&!lt(y,x);
+const rlo=Q(2236,1000),rhi=Q(2237,1000);
+assert(lt(sq(rlo),Q(5))&&lt(Q(5),sq(rhi)),"sqrt5 enclosure");
+const slo=Q(961,1000),shi=Q(9611,10000),t2hi=Q(526,1000);
+assert(lt(sq(slo),div(add(Q(7),rlo),Q(10)))&&lt(div(add(Q(7),rhi),Q(10)),sq(shi)),"s bounds");
+assert(lt(div(sub(Q(5),rlo),Q(10)),sq(t2hi)),"s2 upper");
+const gap=sub(slo,t2hi);assert(eq(gap,Q(435,1000)),"spectral gap");
+const Ehi=Q(7,80),Elo=mul(Q(2),sub(Q(1),shi));
+assert(eq(Elo,Q(389,5000)),"E lower");
+const deficiency=div(sub(Ehi,Elo),gap);
+assert(lt(deficiency,Q(23,1000)),"eigenvector loss");
+assert(lt(sq(Q(988,1000)),Q(977,1000)),"phase-adjusted overlap");
+assert(lt(Q(24,1000),sq(Q(155,1000))),"distance");
+assert(lt(sq(Q(7,10)),div(add(Q(1),slo),Q(4))),"extremal large amplitudes");
+assert(lt(Q(1,2),sub(Q(7,10),Q(155,1000))),"all selected large amplitudes exceed half");
+assert(lt(sub(Ehi,sub(Q(1),shi)),Q(1,20)),"one-ray minor mass bound");
+const Nlo=sub(mul(Q(2),sub(Q(1),div(add(Q(7),rhi),Q(10)))),Ehi);
+assert(eq(Nlo,Q(651,10000)),"positive numerator bound");
+const Xlo=Q(2,125);
+assert(lt(mul(Xlo,sub(Ehi,Xlo)),sq(div(Nlo,mul(Q(2),shi)))),"small-error aggregate threshold");
+assert(lt(Q(7,40),add(mul(Q(2),Elo),mul(Q(4,3),Xlo))),"total deficit > 7/40");
+assert(lt(mul(Q(2),Xlo),Ehi),"quadratic monotonicity regime");
+// Show S_star > 153/40. S_star=4-(8/log2)(1.5 log(4/3)-log2+g(1/2)).
+function logBounds(z,n=20){let w=div(sub(z,Q(1)),add(z,Q(1))),sum=Q(0);for(let i=0;i<n;i++)sum=add(sum,div(pow(w,2*i+1),Q(2*i+1)));sum=mul(Q(2),sum);let tail=div(mul(Q(2),pow(w,2*n+1)),mul(Q(2*n+1),sub(Q(1),sq(w))));return[sum,add(sum,tail)]}
+let g=Q(0),n=20;for(let k=1;k<=n;k++)g=add(g,div(pow(Q(1,2),k),Q(2*k*(2*k-1))));let gup=add(g,div(pow(Q(1,2),n),Q((2*n+2)*(2*n+1))));
+let l2=logBounds(Q(2)),l43=logBounds(Q(4,3));
+assert(lt(add(mul(Q(3,2),l43[1]),gup),mul(Q(327,320),l2[0])),"Sstar strict comparator");
+console.log("PASS exact rational constants, angular-product gate, spectral stability, entropy envelope comparator.");
