@@ -14,6 +14,8 @@ The 22-station Fourier relaxation matches on the closed span [5.576, 5.578] × 1
 
 Across all legal starts of the same 1,929-row table, the first-match infima lie in (5.43, 5.46) × 10⁻⁹ for 22 stations and (0.0006570, 0.00065715) for 23 stations. Exact matches hold on [5.46 × 10⁻⁹, 0.000266096] and [0.00065715, 0.00620], respectively. The full native stationary closure excludes the next station count on each interval. Over all native tables, the first 23-station matching infimum lies in (0.000266096, 0.00065715). [Fixed-table proof and exact replay](common-table-first-matches.md) · [Earlier matching windows](earlier-native-windows.md)
 
+The Fourier relaxation first matches 24 stations at a unique span between 0.006212 and 0.006214. The full native closure excludes a match through a strictly larger span. The original 1,929-row table matches 23 and excludes 24 through 0.0071. A separate 529-row table matches 24 on [0.0103999, 0.0104001], giving a strict upper bound on the first native 24-station matching infimum. [Fourier crossing and exclusion](fourier24.md) · [Native witness and replay](native24-match.md)
+
 ## Arithmetic enclosure
 
 Use $`b_j=(M-K(j\Delta))/\Delta`$, so that $`u_j=(\Delta/M)b_j`$. The pinned cusp gives
