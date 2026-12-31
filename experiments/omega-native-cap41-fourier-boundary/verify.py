@@ -167,29 +167,67 @@ ramp_value = sum((j*w for j, w in enumerate(coefficients, 1)), I(0))
 assert ramp_value.hi < -Q(99,100)
 weighted_norm = sum(j*j*abs_upper(w) for j,w in enumerate(coefficients, 1))
 assert 2*weighted_norm < 1000
-assert Q(99,100)/(2*boundary_hi) > 1000/cap
+assert Q(99,100)/(2*boundary_hi) > Q(1000, cap)
 assert pairing(coefficients, boundary_lo, boundary_lo).hi < -Q(29, 10**6)
 assert pairing(coefficients, boundary_hi, boundary_hi).lo > Q(63, 10**6)
 
-fourier = [[1-cosine(j*phase) for phase in zeros] for j in range(1, 22)]
-grid = 10**18
-midpoint = [[Q(round((a.lo + a.hi)*grid/2),grid) for a in row] for row in fourier]
-B = K["inverse"](midpoint)
-matrix_error = max(sum(max(abs(a.lo-b),abs(a.hi-b)) for a,b in zip(r,s))
-                   for r,s in zip(fourier,midpoint))
-inverse_norm = max(sum(map(abs,row)) for row in B)
-eta = inverse_norm*matrix_error
-assert eta < Q(1,10**12)
-weights = [pairing(row, boundary_lo, boundary_hi) for row in B]
-radius = eta/(1-eta)*max(map(abs_upper,weights))
-assert min(w.lo for w in weights)-radius > Q(1,200)
-assert sum(w.hi+radius for w in weights)*boundary_hi/(cap*M.lo) < Q(1,100)
+def inverse_enclosure(nodes):
+    matrix = [[1-cosine(j*phase) for phase in nodes]
+              for j in range(1, len(nodes)+1)]
+    grid = 10**18
+    midpoint = [[Q(round((x.lo+x.hi)*grid/2), grid) for x in row] for row in matrix]
+    inverse = K["inverse"](midpoint)
+    error = max(sum(max(abs(x.lo-y), abs(x.hi-y)) for x, y in zip(row, center))
+                for row, center in zip(matrix, midpoint))
+    norm = max(sum(map(abs, row)) for row in inverse)
+    eta = norm*error
+    assert eta < Q(1, 10**12)
+    return inverse, eta/(1-eta), norm
 
-# The first 22 positive-degree Chebyshev polynomials determine the normal.
-# Adding an allowed node outside the facet gives an invertible 22x22 loss
-# matrix, by the Vandermonde argument in the proof.
-extra_frequency = Q(1,2)
-assert extra_frequency not in zeros and extra_frequency in frequencies
+
+def fourier_weights(inverse, perturbation, lo, hi):
+    boxes = [pairing(row, lo, hi) for row in inverse]
+    radius = perturbation*max(map(abs_upper, boxes))
+    return [x+I(-radius, radius) for x in boxes]
+
+
+B, perturbation, inverse_norm = inverse_enclosure(zeros)
+weights = fourier_weights(B, perturbation, boundary_lo, boundary_hi)
+assert min(w.lo for w in weights) > Q(1, 200)
+assert sum(w.hi for w in weights)*boundary_hi/(cap*M.lo) < Q(1,100)
+
+# The interpolation row recovers the two order-41 face weights.
+order_41 = [i for i, q in enumerate(zeros) if q.denominator == 41]
+assert len(order_41) == 2
+row_error = len(order_41)*perturbation*inverse_norm
+readout = [I(sum(B[i][j] for i in order_41))+I(-row_error, row_error)
+           for j in range(len(zeros))]
+assert sum(map(abs_upper, readout)) < 30
+assert pairing(readout, boundary_lo, boundary_hi).lo > 31
+assert sum(map(abs_upper, coefficients)) < 2
+off_face = [q for q in frequencies[1:] if q not in zeros]
+assert min(separator_lower(coefficients, q) for q in off_face) > Q(1,250)
+
+scale_bound = 4*cap**2
+leakage = Q(1, scale_bound**80)
+assert 60*leakage < 1
+assert Q(1,2)/boundary_lo + Q(1000, cap) < 2000
+width = leakage/100_000
+assert 2000*width < Q(63, 10**6)
+assert Q(31,500) - 2000*width/leakage > Q(1,25)
+assert boundary_lo/(cap*Q(1,20)*75) > Q(1,10**6)
+print("Explicit native exclusion width beyond tau: (4*41**2)**(-80)/100000.")
+
+extra_frequency = Q(1,22)
+relaxed_hi = Q(3,10_000)
+assert extra_frequency in off_face
+assert boundary_hi < relaxed_hi
+assert Q(99,100)/(2*relaxed_hi) > Q(1000, cap)
+expanded, error, _ = inverse_enclosure((*zeros, extra_frequency))
+weights = fourier_weights(expanded, error, boundary_lo, relaxed_hi)
+assert min(w.lo for w in weights[:-1]) > Q(1,200)
+assert sum(w.hi for w in weights)*relaxed_hi/(cap*M.lo) < Q(1,100)
+print("Exact Fourier fits persist up to the closed endpoint T = 3/10000.")
 print(f"Fourier boundary: one zero tau in ({boundary_lo},{boundary_hi}).")
 print("At tau the 21 face weights are positive, including the two order-41 pairs.")
 print("Original replay and all new exact checks passed.")
