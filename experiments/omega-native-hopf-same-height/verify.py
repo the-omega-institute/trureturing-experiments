@@ -2,7 +2,7 @@
 
 from fractions import Fraction
 from hashlib import sha256
-from math import gcd
+from math import gcd, isqrt
 from pathlib import Path
 from typing import NamedTuple
 import json
@@ -69,17 +69,48 @@ def verify_height_obstruction(kernel, target):
     low = {w for w in plane_directions if w[0] ** 2 == ALPHA}
     assert len(low) == 4 and all(w[0].denominator == 37 for w in low)
 
+    apply = kernel["apply"]
+    basis = tuple(zip(*kernel["ID"]))
+    for gate in kernel["LETTERS"]:
+        assert all(apply(gate, apply(gate, apply(gate, vector))) == vector for vector in basis)
+        entries = [value for row in gate for value in row]
+        assert all((2 * value).denominator == 1 for value in entries)
+        if all(value.denominator == 1 for value in entries):
+            assert all(norm_squared(row) == 1 for row in gate)
+        else:
+            assert all(abs(value) == Fraction(1, 2) for value in entries)
+
+    first_cap = 37 * 21**2 - 1
+    second_cap = 37 * 22**2 - 1
+    assert isqrt(first_cap // 37) + isqrt(first_cap // 148) == 30
+    assert isqrt(second_cap // 37) + isqrt(second_cap // 148) == 31
+    assert 2 * isqrt(second_cap // 74) == 30
+    assert isqrt(second_cap // 37) == 21
     assert max(min(23 % p, (-23) % p) for p in range(1, 31)) == 7
+    two_changes = (0,) * 21 + (1,) * 10
+    assert tuple(mismatch(two_changes, s) for s in (1, 10, 23)) == tuple(
+        Fraction(t, 31) for t in (2, 20, 16)
+    )
+    assert Fraction(20, 31) <= 7 * Fraction(4, 31)
+
     assert target[0].lo > 0
-    assert target[22].lo > 9 * target[0].hi
+    ratio_23 = Fraction(183, 20)
+    ratio_10 = Fraction(28, 5)
+    assert target[22].lo > ratio_23 * target[0].hi
+    assert target[9].hi < ratio_10 * target[0].lo
     assert all(entry.hi <= 10 * target[0].lo for entry in target)
     lam_min = (BETA - Fraction(1, 2)) / (BETA - ALPHA)
+    coeff = 11 + 10 * 1025 * 230
     gap = 9 * lam_min - 7 * LOW_WEIGHT
     assert gap == Fraction(17797, 53760)
-    assert Fraction(5) / (BETA - ALPHA) + 7 * LOW_WEIGHT < 11
-    assert lam_min + 1 / (BETA - ALPHA) + 14 * LOW_WEIGHT < 10
-    assert gap / (11 + 10 * 1025 * 230) > Fraction(1, 8_000_000)
-    print("All native half-turn types, period-30 lag bound and same-height error constant replayed.")
+    assert gap / coeff > Fraction(1, 8_000_000)
+    eta = Fraction(1, 10)
+    gap = ratio_23 * lam_min - (7 + eta * ratio_10) * LOW_WEIGHT
+    assert gap == Fraction(7163977, 80640000)
+    assert gap / coeff > Fraction(1, 30_000_000)
+    assert Fraction(5) / (BETA - ALPHA) + (7 + eta * ratio_10) * LOW_WEIGHT < 11
+    assert lam_min + 1 / (BETA - ALPHA) + (7 + eta) / (1 - ALPHA) < 10
+    print("Native half-turn types, period bounds and both same-height error constants replayed.")
 
 
 def verify_mask_weights(kernel, spacing, target, words):
