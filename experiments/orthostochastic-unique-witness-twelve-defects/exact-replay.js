@@ -147,3 +147,48 @@ assert.deepEqual(near.counts.map(x=>x.all),[1,0,0,0,0,0,24,0,108,0,288,0,696]);
 assert.deepEqual(near.counts.map(x=>x.nearCovered),[0,0,0,0,0,0,0,0,18,0,0,0,72]);
 assert.deepEqual(near.orbits,[{base:[2,3,10,11,13,17,18,22,24,25,32,33],orbit:72}]);
 console.log(JSON.stringify({sparse,cover,classify,near,status:'PASS'}));
+
+// Extend the support classification to weight 13 and verify the signed-anchor rank certificate.
+function replay4(){
+
+const P=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],M=[[0,5],[1,4],[2,3]],tri=[[0,1,3],[0,2,4],[1,2,5]];
+const cell=Array.from({length:9},()=>[]);
+for(let a=0;a<3;a++)for(let b=0;b<3;b++)for(let i=0;i<2;i++)for(let j=0;j<2;j++){
+ let x=M[a][i], y=M[b][j], syndrome=0,cover=0;
+ for(let h=0;h<3;h++)for(let k=0;k<3;k++)if(tri[h].includes(x)&&tri[k].includes(y))syndrome^=1<<(3*h+k);
+ for(let u of P[x])for(let v of P[y])cover|=1<<(4*u+v);
+ cell[3*a+b].push({syndrome,cover,index:6*x+y});
+}
+let choices=cell.map(c=>[0,6,9,7,11,13,14,15].map(m=>{
+ let n=0,syndrome=0,cover=0,indices=[];
+ for(let k=0;k<4;k++)if(m&(1<<k)){n++;syndrome^=c[k].syndrome;cover|=c[k].cover;indices.push(c[k].index)}
+ return {m,n,syndrome,cover,indices}
+}));
+let result=Array.from({length:14},(_,n)=>({n,all:0,covered:0,nearCovered:0,examples:[]}));
+function dfs(b,n,s,c,indices){
+ if(b===9){if(s!==0)return;let r=result[n];r.all++;if(c===65535){r.covered++;
+ let good=true;
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+  let rm=0,cm=0;
+  for(let k of indices){let a=P[k/6|0],b=P[k%6];if(a.includes(i)&&b.includes(j)){rm|=1<<a.find(x=>x!==i);cm|=1<<b.find(x=>x!==j)}}
+  if(!(rm&(rm-1))||!(cm&(cm-1)))good=false;
+ }
+ if(good)r.nearCovered++;
+ if(good&&r.examples.length<2)r.examples.push([...indices].sort((a,b)=>a-b));}return}
+ for(let q of choices[b])if(n+q.n<=13)dfs(b+1,n+q.n,s^q.syndrome,c|q.cover,indices.concat(q.indices));
+}
+dfs(0,0,0,0,[]);
+function assert(x){if(!x)throw Error("failed")}
+assert(result[6].all===24&&result[6].covered===0);
+return result;
+// [{"n":0,"all":1,"covered":0,"nearCovered":0,"examples":[]},{"n":1,"all":0,"covered":0,"nearCovered":0,"examples":[]},{"n":2,"all":0,"covered":0,"nearCovered":0,"examples":[]},{"n":3,"all":0,"covered":0,"nearCovered":0,"examples":[]},{"n":4,"all":0,"covered":0,"nearCovered":0,"examples":[]},{"n":5,"all":0,"covered":0,"nearCovered":0,"examples":[]},{"n":6,"all":24,"covered":0,"nearCovered":0,"examples":[]},{"n":7,"all":0,"covered":0,"nearCovered":0,"examples":[]},{"n":8,"all":108,"covered":36,"nearCovered":18,"examples":[[8,9,13,16,19,22,26,27],[8,9,12,17,18,23,26,27]]},{"n":9,"all":0,"covered":0,"nearCovered":0,"examples":[]},{"n":10,"all":288,"covered":144,"nearCovered":0,"examples":[]},{"n":11,"all":0,"covered":0,"nearCovered":0,"examples":[]},{"n":12,"all":696,"covered":456,"nearCovered":72,"examples":[[2,3,10,11,13,17,18,22,24,25,32,33],[2,3,10,11,12,16,19,23,24,25,32,33]]},{"n":13,"all":1728,"covered":1728,"nearCovered":0,"examples":[]},{"n":14,"all":1656,"covered":1656,"nearCovered":792,"examples":[[3,8,9,10,13,16,17,18,19,22,25,26,27,32],[3,7,8,9,12,13,16,19,22,23,26,27,28,32]]},{"n":15,"all":144,"covered":144,"nearCovered":144,"examples":[[2,3,6,10,11,13,16,17,18,19,23,24,25,28,32],[2,3,6,7,11,12,13,16,18,22,23,25,28,29,32]]},{"n":16,"all":4302,"covered":4302,"nearCovered":2142,"examples":[[8,9,12,13,14,15,16,17,18,19,20,21,22,23,26,27],[7,10,12,13,14,15,16,17,18,19,20,21,22,23,25,28]]},{"n":17,"all":13824,"covered":13824,"nearCovered":4608,"examples":[[3,8,9,10,12,13,15,17,19,20,21,22,23,25,26,27,32],[3,8,9,10,12,14,16,17,19,20,21,22,23,25,26,27,32]]},{"n":18,"all":11200,"covered":10800,"nearCovered":6912,"examples":[[6,7,9,10,11,12,13,15,16,17,20,21,22,23,24,25,26,27],[6,7,9,10,11,14,15,16,17,18,19,21,22,23,24,25,26,27]]},{"n":19,"all":8640,"covered":8640,"nearCovered":6336,"examples":[[2,3,6,7,9,10,11,15,16,17,18,19,20,22,23,24,25,26,32],[2,3,6,7,8,10,11,14,16,17,18,19,21,22,23,24,25,27,32]]},{"n":20,"all":21744,"covered":21600,"nearCovered":19152,"examples":[[3,6,7,8,9,10,11,12,13,15,16,17,18,20,21,22,24,25,26,32],[3,6,7,8,9,10,11,12,13,15,16,17,19,20,21,23,24,25,26,32]]}]
+}
+const thirteen=replay4();
+assert.equal(thirteen[13].all,1728); assert.equal(thirteen[13].covered,1728); assert.equal(thirteen[13].nearCovered,0);
+const ep=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+const support=[2,3,10,11,13,17,18,22,24,25,32,33];
+const anchors=[0,1,2,3,4,10,6,7,8,9,11,12];
+const mat=anchors.map(a=>support.map(z=>BigInt(ep[Math.floor(z/6)].includes(Math.floor(a/4)) && ep[z%6].includes(a%4))));
+function bareiss(A){let sign=1n,prev=1n; const B=A.map(r=>r.slice()), n=B.length; for(let k=0;k<n-1;k++){let p=k;while(p<n&&B[p][k]===0n)p++;if(p===n)return 0n;if(p!==k){[B[p],B[k]]=[B[k],B[p]];sign=-sign}const pivot=B[k][k]; for(let i=k+1;i<n;i++){for(let j=k+1;j<n;j++){const num=pivot*B[i][j]-B[i][k]*B[k][j]; assert.equal(num%prev,0n);B[i][j]=num/prev;} B[i][k]=0n;}prev=pivot;}return sign*B[n-1][n-1];}
+const det=bareiss(mat); assert.equal(det,-16n);
+console.log(JSON.stringify({weight13:thirteen[13],anchorMinorDeterminant:det.toString(),status:'PASS'}));
