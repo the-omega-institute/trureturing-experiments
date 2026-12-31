@@ -282,6 +282,36 @@ assert sum(map(abs_upper, coefficients)) < 2
 off_face = [q for q in frequencies[1:] if q not in zeros]
 assert min(separator_lower(coefficients, q) for q in off_face) > Q(1,250)
 
+def verify_dipole_preimages(period, powers):
+    def convolution(left, right):
+        result = [0]*period
+        for i, a in enumerate(left):
+            for j, b in enumerate(right):
+                result[(i+j) % period] += a*b
+        return result
+
+    identity = [1] + [0]*(period-1)
+    unit, inverse = identity, identity
+    for a, exponent in enumerate(powers, 2):
+        q = [int(j < a) for j in range(period)]
+        other_terms = {a*j % period for j in range(pow(a, -1, period))}
+        u = [int(j in other_terms) for j in range(period)]
+        if exponent < 0:
+            q, u = u, q
+        for _ in range(abs(exponent)):
+            unit = convolution(unit, q)
+            inverse = convolution(inverse, u)
+
+    difference = [1, -1] + [0]*(period-2)
+    filt = convolution(difference, unit)
+    for distance in range(1, period):
+        arc = [int(j < distance) for j in range(period)]
+        preimage = convolution(inverse, arc)
+        dipole = [int(j == 0)-int(j == distance) for j in range(period)]
+        assert convolution(filt, preimage) == dipole
+        assert len(set(preimage)) == 21
+
+
 def filter_leakage_bound(cosine):
     period = 41
     powers = (1, 6, 0, 1, 1, 1, 0, 2, -1, 0, 0, -1, -1, 0, -2, -1, -2, -4, -1)
@@ -305,16 +335,19 @@ def filter_leakage_bound(cosine):
                 bound *= (num_hi / den_lo) ** exponent
         assert bound < (small if frequency in (1, 14) else peak) ** 2
 
+    verify_dipole_preimages(period, powers)
+    minor_counts = [3**(4-k)*2**k + 12*k for k in range(5)]
+    assert 4**3 * min(minor_counts) == 3840
     rank_bounds = [determinant / ((4*period)**r * peak**(2*r - 2))
-                   for r, determinant in enumerate((8, 48, 256, 1024), 1)]
+                   for r, determinant in enumerate((8, 48, 256, 3840), 1)]
     assert min(rank_bounds) == rank_bounds[-1]
-    leakage = Q(9, 10**18)
+    leakage = Q(45, 10**18)
     assert (rank_bounds[-1] - small**2) / peak**2 > leakage
     return leakage
 
 leakage = filter_leakage_bound(cosine)
-previous_leakage = Q(1, 2 * 10**18)
-assert leakage == 18*previous_leakage
+previous_leakage = Q(9, 10**18)
+assert leakage == 5*previous_leakage
 assert 60*leakage < 1
 assert Q(1,2)/boundary_lo + Q(1000, cap) < 2000
 width = leakage/100_000
