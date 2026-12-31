@@ -208,15 +208,40 @@ assert sum(map(abs_upper, coefficients)) < 2
 off_face = [q for q in frequencies[1:] if q not in zeros]
 assert min(separator_lower(coefficients, q) for q in off_face) > Q(1,250)
 
-scale_bound = 4*cap**2
-leakage = Q(1, scale_bound**80)
+def filter_leakage_bound(cosine):
+    period = 41
+    powers = (2, 8, -1, 2, 1, 1, 1, 3, -2, 2, 0, -1, -2, -1, -3, -2, -3, -5, -1)
+    peak = 42
+    small = Q(3, 10**10)
+    sizes = {}
+    for frequency in range(1, (period + 1) // 2):
+        angle = cosine(Q(frequency, period))
+        sizes[frequency] = (2 - 2 * angle.hi, 2 - 2 * angle.lo)
+        assert sizes[frequency][0] > 0
+
+    for frequency, (den_lo, den_hi) in sizes.items():
+        bound = den_hi
+        for step, exponent in enumerate(powers, 2):
+            index = step * frequency % period
+            num_lo, num_hi = sizes[min(index, period - index)]
+            # Take powers in Q before any rounding. The target squares are tiny.
+            if exponent < 0:
+                bound *= (den_hi / num_lo) ** -exponent
+            else:
+                bound *= (num_hi / den_lo) ** exponent
+        assert bound < (small if frequency in (1, 14) else peak) ** 2
+
+    assert small * (4 * period) ** 2 * peak**3 < Q(2, 3)
+    return Q(1, 2 * (4 * period) ** 4 * peak**8)
+
+leakage = filter_leakage_bound(cosine)
 assert 60*leakage < 1
 assert Q(1,2)/boundary_lo + Q(1000, cap) < 2000
 width = leakage/100_000
 assert 2000*width < Q(63, 10**6)
 assert Q(31,500) - 2000*width/leakage > Q(1,25)
 assert boundary_lo/(cap*Q(1,20)*75) > Q(1,10**6)
-print("Explicit native exclusion width beyond tau: (4*41**2)**(-80)/100000.")
+print("Explicit native exclusion width beyond tau: 1/(200000*(4*41)**4*42**8).")
 
 extra_frequency = Q(1,22)
 relaxed_hi = Q(3,10_000)

@@ -2,7 +2,7 @@
 
 Let a native integer history use the signed bilateral quaternion letters and positive rational row scales of the original ordered table. Each row passes exactly when its full scaled output is integral. The observation is the signed unit normalization of the state. A stationary law has shift-invariant joint two-point distributions, and every history has full tagged period at most 41. Write $`T=41\Delta`$ for the span, $`M=K(0)`$ for the mass of the pinned arithmetic kernel, and $`u_j=1-K(j\Delta)/M`$ for its lag deficits. The first excluded station count is the least $`n`$ for which no such law has expected Gram matrix $`[1-u_{|i-j|}]_{0\le i,j<n}`$. [Original native guard and stationary model](https://github.com/the-omega-institute/trureturing-experiments/blob/79228118f70b2c87af69556c0654f08b436b698a/experiments/omega-native-rh-period-cap/README.md)
 
-There is a uniquely specified $`\tau\in(0.00026590,0.00026595)`$ at which the 23-station arithmetic Gram first enters the Fourier relaxation as $`T`$ increases. Put $`\varepsilon=(4\cdot41^2)^{-80}`$ and $`\delta=\varepsilon/10^5`$. The Fourier relaxation matches on 23 stations throughout $`[\tau,0.0003]`$. On $`[\tau,\tau+\delta]`$ the arithmetic Gram has maximum pairwise error greater than $`\varepsilon/10^6`$ against every native competitor, even in the closure. The first excluded native station count is 23 throughout $`[9.9\cdot10^{-9},\tau+\delta]`$. Throughout $`[1/1000,3/500]`$ the native first excluded station count is 24. One fixed ordered integer table supplies all the native matches in these two ranges. [Earlier isolated span certificates](https://github.com/the-omega-institute/trureturing-experiments/pull/4572) · [Two wider-span centers](https://github.com/the-omega-institute/trureturing-experiments/pull/4570)
+There is a uniquely specified $`\tau\in(0.00026590,0.00026595)`$ at which the 23-station arithmetic Gram first enters the Fourier relaxation as $`T`$ increases. Put $`\eta=1/[2(4\cdot41)^4 42^8]`$ and $`\delta=\eta/10^5`$. The Fourier relaxation matches on 23 stations throughout $`[\tau,0.0003]`$. On $`[\tau,\tau+\delta]`$ the arithmetic Gram has maximum pairwise error greater than $`\eta/10^6`$ against every native competitor, even in the closure. The first excluded native station count is 23 throughout $`[9.9\cdot10^{-9},\tau+\delta]`$. Throughout $`[1/1000,3/500]`$ the native first excluded station count is 24. One fixed ordered integer table supplies all the native matches in these two ranges. [Earlier isolated span certificates](https://github.com/the-omega-institute/trureturing-experiments/pull/4572) · [Two wider-span centers](https://github.com/the-omega-institute/trureturing-experiments/pull/4570)
 
 ## Arithmetic enclosure
 
@@ -87,28 +87,56 @@ For every seed $`x`$ choose $`y`$ with $`P_\perp Dx=P_\perp D_Jy`$. Then $`P_{\r
  \|P_{\rm out}Dx\|^2\ge C^{-20r}\|P_\perp Dx\|^2
                          \ge\varepsilon\|P_\perp Dx\|^2 .
 ```
-Parseval turns this into the same ratio of Fourier masses. The proof works for any choice of two order-41 pairs.
+Write $`\varepsilon=(4\cdot41^2)^{-80}`$ for this general bound. Parseval turns it into the same ratio of Fourier masses. The proof works for any choice of two order-41 pairs.
+
+## A stronger bound for the two frequencies on the facet
+
+The algebraic norm above works for any two order-41 pairs. For the particular pairs $`h=\pm1,\pm14`$ on the facet, an integer filter improves the lower bound to
+```math
+\eta=\frac{1}{2(4\cdot41)^4 42^8}>7\cdot10^{-23}.
+```
+The filter acts on the temporal coordinate and identically on the four state coordinates. Let $`P`$ be the cyclic shift by one position, and let $`Q_a=\sum_{j=0}^{a-1}P^j`$ for $`2\le a\le20`$. On the nonconstant modes, $`Q_a`$ is invertible over the integers in the following sense. Choose the integer $`b\in\{1,\ldots,40\}`$ with $`ab\equiv1\pmod{41}`$ and set $`U_a=\sum_{j=0}^{b-1}P^{aj}`$, an integer operator on the full sample space. On a nonconstant mode with shift eigenvalue $`z`$, the geometric-sum identity gives
+```math
+ Q_a(z)U_a(z)=\frac{1-z^{ab}}{1-z}=1.
+```
+Thus negative powers of $`Q_a`$ below mean positive powers of the integer polynomial $`U_a`$ on all modes. The factor $`I-P`$ kills the constant mode.
+
+Use $`F=(I-P)\prod_{a=2}^{20}Q_a^{k_a}`$ with exponents in the listed order
+```math
+(k_2,\ldots,k_{20})=(2,8,-1,2,1,1,1,3,-2,2,0,-1,-2,-1,-3,-2,-3,-5,-1).
+```
+The rational verifier certifies $`|F(z)|<42`$ on every nonconstant mode and $`|F(z)|<3/10^{10}`$ on the four selected modes by bounding the exact squares $`|1-z^m|^2=2-2\cos(2\pi hm/41)`$. This certificate uses the displayed exponents and directly checks every nonconstant mode up to complex conjugation.
+
+For the integer stack $`D`$ of doubled prefix matrices, choose the $`r`$ columns $`D_J`$ as above and work on the nonzero image of $`P_\perp D`$. The integer matrix $`B=FD_J`$ has rank $`r`$ because $`F`$ kills exactly the constants. Hence $`\det(B^{\mathsf T}B)`$ is a positive integer. Let $`A=\sqrt{4\cdot41}`$ and $`m=3/10^{10}`$. The operator norm satisfies $`\|B\|\le42 A`$, so the smallest singular value is at least $`(42A)^{-(r-1)}`$. For $`v=P_\perp D_J y`$, use $`\|v\|\le A\|y\|`$ and $`FD_Jy=Fv`$ to get
+```math
+ \|Fv\|\ge 42^{-3}A^{-4}\|v\|=s\|v\|.
+```
+The inequality uses only $`1\le r\le4`$, and the zero rank case has no nonconstant mass. On the other hand the orthogonal decomposition into Fourier modes gives
+```math
+ \|Fv\|^2\le m^2\|v\|^2+42^2\|P_{\rm out}v\|^2 .
+```
+Since $`m/s<2/3`$, rearrangement yields $`\|P_{\rm out}v\|^2\ge (1-m^2/s^2)s^2\|v\|^2/42^2\ge\eta\|v\|^2`$. Every projected real-seed trajectory is in this image. Parseval transfers the inequality to its Fourier weights, with no enumeration of words.
 
 ## A separator for the original native class
 
-For a native stationary law let $`s`$ be the total Fourier weight on the two order-41 nodes of $`S`$ and $`e`$ the weight outside $`S\cup\{0\}`$, after common-period phase averaging. On tagged period 41 the previous bound gives $`e\ge\varepsilon s`$. A smaller period has $`s=0`$. Averaging gives $`e\ge\varepsilon s`$ for the full law.
+For a native stationary law let $`s`$ be the total Fourier weight on the two order-41 nodes of $`S`$ and $`e`$ the weight outside $`S\cup\{0\}`$, after common-period phase averaging. On tagged period 41 the previous bound gives $`e\ge\eta s`$. A smaller period has $`s=0`$. Averaging gives $`e\ge\eta s`$ for the full law.
 
-Let $`L`$ be the sum of the two order-41 rows of $`A^{-1}`$ on the first 21 lags, with coefficient zero at lag 22. It is one on the two selected columns and zero on the other 19. The replay uses the midpoint inverse perturbation bound to verify $`\|L\|_1<30`$ and $`L(b(T))>31`$ throughout the crossing bracket. Since each Fourier column has entries in $`[0,2]`$, a native deficit vector $`U`$ satisfies $`L(U)\le s+60e`$. With $`60\varepsilon<1`$ we get $`e\ge\varepsilon L(U)/2`$. The replay verifies $`F_c(x_q)>1/250`$ at every nonzero node outside the facet. Thus $`\mathbf c\cdot U\ge e/250`$, and every native deficit vector and every point of its closure satisfies
+Let $`L`$ be the sum of the two order-41 rows of $`A^{-1}`$ on the first 21 lags, with coefficient zero at lag 22. It is one on the two selected columns and zero on the other 19. The replay uses the midpoint inverse perturbation bound to verify $`\|L\|_1<30`$ and $`L(b(T))>31`$ throughout the crossing bracket. Since each Fourier column has entries in $`[0,2]`$, a native deficit vector $`U`$ satisfies $`L(U)\le s+60e`$. With $`60\eta<1`$ we get $`e\ge\eta L(U)/2`$. The replay verifies $`F_c(x_q)>1/250`$ at every nonzero node outside the facet. Thus $`\mathbf c\cdot U\ge e/250`$, and every native deficit vector and every point of its closure satisfies
 ```math
- g\cdot U\ge0,\qquad g=\mathbf c-\frac{\varepsilon}{500}L .
+ g\cdot U\ge0,\qquad g=\mathbf c-\frac{\eta}{500}L .
 ```
 
 Across the crossing bracket the derivative estimate gives $`H'(T)<2000`$. Its strict positive value at the upper endpoint exceeds $`63\cdot10^{-6}`$. The same derivative bound shows that the distance from $`\tau`$ to that endpoint exceeds $`63\cdot10^{-6}/2000>\delta`$. On $`[\tau,\tau+\delta]`$ we therefore have
 ```math
- g\cdot b(T)<2000\delta-\frac{31\varepsilon}{500}
-             <-\frac{\varepsilon}{25}.
+ g\cdot b(T)<2000\delta-\frac{31\eta}{500}
+             <-\frac{\eta}{25}.
 ```
 The replay verifies $`\|\mathbf c\|_1<2`$, and $`\|L\|_1<30`$ gives $`\|g\|_1<3`$. For $`u(T)=(T/(41M))b(T)`$, comparing $`g\cdot U\ge0`$ to $`g\cdot u(T)<0`$ yields
 ```math
  \max_{1\le j\le22}|U_j-u_j(T)|
-       >\frac{T\varepsilon}{41M\cdot75}>\frac{\varepsilon}{10^6}.
+       >\frac{T\eta}{41M\cdot75}>\frac{\eta}{10^6}.
 ```
-The left side is the maximum absolute error among pairs on the 23-station window. The lower-interval integer table realizes 22 stations here and throughout $`[9.9\cdot10^{-9},\tau]`$. Below $`\tau`$ the original Fourier facet excludes 23 stations. This establishes the claimed native cutoff. The explicit $`\delta`$ is a conservative lower bound. The true endpoint of native exclusion is still unknown.
+The left side is the maximum absolute error among pairs on the 23-station window. The lower-interval integer table realizes 22 stations here and throughout $`[9.9\cdot10^{-9},\tau]`$. Below $`\tau`$ the original Fourier facet excludes 23 stations. This establishes the claimed native cutoff. The certificate gives $`\delta>7\cdot10^{-28}`$. This is a conservative lower bound on the width of native exclusion to the right of $`\tau`$. The true endpoint of native exclusion is still unknown.
 
 ## Exact replay
 
