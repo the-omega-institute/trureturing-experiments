@@ -49,28 +49,33 @@ fn diff(a: Matrix, b: Matrix) -> Matrix {
 }
 
 const S: i64 = 1024;
-// beta_0 = -2029/1024. Check R_beta0^T R_beta0 >= (4/S^2) D^T D.
+// beta_0 = -2029/1024. All prefix and residual matrices use the same doubled normalization.
 const C: i64 = 2029;
+const TWO_STEP_COEFF: i64 = 61_440;
 
-fn gram(incs: &[Matrix; 4]) -> [[i128; 4]; 4] {
+fn energy_gram(stack: &[Matrix]) -> Matrix {
+    std::array::from_fn(|i| {
+        std::array::from_fn(|j| stack.iter().flatten().map(|row| row[i] * row[j]).sum())
+    })
+}
+
+fn grams(incs: &[Matrix; 4]) -> [[[i128; 4]; 4]; 2] {
     let residuals: [Matrix; 2] = std::array::from_fn(|t| {
         std::array::from_fn(|i| {
             std::array::from_fn(|j| S * (incs[t][i][j] + incs[t + 2][i][j]) + C * incs[t + 1][i][j])
         })
     });
-    std::array::from_fn(|i| {
-        std::array::from_fn(|j| {
-            let residual: i64 = residuals
-                .iter()
-                .flat_map(|a| a.iter())
-                .map(|row| row[i] * row[j])
-                .sum();
-            let energy: i64 = incs
-                .iter()
-                .flat_map(|a| a.iter())
-                .map(|row| row[i] * row[j])
-                .sum();
-            i128::from(residual - 4 * energy)
+    let two_step: [Matrix; 3] = std::array::from_fn(|t| {
+        std::array::from_fn(|i| std::array::from_fn(|j| incs[t][i][j] + incs[t + 1][i][j]))
+    });
+    let residual = energy_gram(&residuals);
+    let denominators = [energy_gram(incs), energy_gram(&two_step)];
+    let coefficients = [4, TWO_STEP_COEFF];
+    std::array::from_fn(|k| {
+        std::array::from_fn(|i| {
+            std::array::from_fn(|j| {
+                i128::from(residual[i][j] - coefficients[k] * denominators[k][i][j])
+            })
         })
     })
 }
@@ -151,16 +156,17 @@ fn main() {
                 let c = diff(group[w3], group[w2]);
                 for &w4 in &next[w3] {
                     let d = diff(group[w4], group[w3]);
-                    let matrix = gram(&[a, b, c, d]);
-                    assert!(
-                        (1..16).all(|subset| det(&matrix, subset, subset) >= 0),
-                        "{w1},{w2},{w3},{w4}"
-                    );
+                    for (case, matrix) in grams(&[a, b, c, d]).iter().enumerate() {
+                        assert!(
+                            (1..16).all(|subset| det(matrix, subset, subset) >= 0),
+                            "case={case}; {w1},{w2},{w3},{w4}"
+                        );
+                    }
                     total += 1;
                 }
             }
         }
     }
     assert_eq!(total, 5 * 65usize.pow(3));
-    println!("{total} representative four-letter Gram inequalities verified.");
+    println!("{total} representative four-letter windows verified for both Gram inequalities.");
 }

@@ -2,7 +2,7 @@
 
 Let a native integer history use the signed bilateral quaternion letters and positive rational row scales of the original ordered table. Each row passes exactly when its full scaled output is integral. The observation is the signed unit normalization of the state. A stationary law has shift-invariant joint two-point distributions, and every history has full tagged period at most 41. Write $`T=41\Delta`$ for the span, $`M=K(0)`$ for the mass of the pinned arithmetic kernel, and $`u_j=1-K(j\Delta)/M`$ for its lag deficits. The first excluded station count is the least $`n`$ for which no such law has expected Gram matrix $`[1-u_{|i-j|}]_{0\le i,j<n}`$. [Original native guard and stationary model](https://github.com/the-omega-institute/trureturing-experiments/blob/79228118f70b2c87af69556c0654f08b436b698a/experiments/omega-native-rh-period-cap/README.md)
 
-There is a uniquely specified $`\tau\in(0.00026590,0.00026595)`$ at which the 23-station arithmetic Gram first enters the Fourier relaxation as $`T`$ increases. The Fourier relaxation matches on 23 stations throughout $`[\tau,0.0003]`$. On $`[\tau,\tau+10^{-14}]`$ the arithmetic Gram has maximum pairwise error greater than $`5\cdot10^{-16}`$ against every native competitor, even in the closure. The first excluded native station count is 23 throughout $`[9.9\cdot10^{-9},\tau+10^{-14}]`$. Throughout $`[0.00084665,3/500]`$ the native first excluded station count is 24. One ordered table of 70 words supplies all the native matches in these two ranges. The first 69 words alone have a first 23-station match at $`s\in(0.00084685,0.0008469)`$. A legal seven-step word violates the supporting inequality for those 69 words and gives an exact match strictly before $`s`$. The first matching span for the full native class remains open. [Earlier isolated span certificates](https://github.com/the-omega-institute/trureturing-experiments/pull/4572) · [Two wider-span centers](https://github.com/the-omega-institute/trureturing-experiments/pull/4570)
+There is a uniquely specified $`\tau\in(0.00026590,0.00026595)`$ at which the 23-station arithmetic Gram first enters the Fourier relaxation as $`T`$ increases. The Fourier relaxation matches on 23 stations throughout $`[\tau,0.0003]`$. On $`[\tau,\tau+10^{-8}]`$ the arithmetic Gram has maximum pairwise error greater than $`9\cdot10^{-11}`$ against every native competitor, even in the closure. The first excluded native station count is 23 throughout $`[9.9\cdot10^{-9},\tau+10^{-8}]`$. Throughout $`[0.00084665,3/500]`$ the native first excluded station count is 24. One ordered table of 70 words supplies all the native matches in these two ranges. The first 69 words alone have a first 23-station match at $`s\in(0.00084685,0.0008469)`$. A legal seven-step word violates the supporting inequality for those 69 words and gives an exact match strictly before $`s`$. The full 70-word table first matches at a span between 0.0008465912915 and 0.0008465921027. The first matching span for the full native class remains open. [Earlier isolated span certificates](https://github.com/the-omega-institute/trureturing-experiments/pull/4572) · [Two wider-span centers](https://github.com/the-omega-institute/trureturing-experiments/pull/4570)
 
 ## Arithmetic enclosure
 
@@ -69,6 +69,17 @@ Use seed $`(0,1,0,0)`$ and the gate indices $`(37,21,34,28,28,64,10)`$. Its tagg
 This legal word violates the 69-word supporting inequality.
 
 For $`T\in[0.00084665,0.0008469]`$, put $`u_\star=D^{-1}d_\star`$. At a corner $`r`$, give the new word scaled weight $`q_r=0.038`$ when the logarithmic parameter is at its value for the left endpoint and $`q_r=0.014`$ when it is at its value for the right endpoint. Use the old basis weights $`D^{-1}(v^r+e)-q_r u_\star`$. Multiplying by $`D`$ and adding $`q_r d_\star`$ recovers $`v^r+e`$. The replay verifies that each old weight exceeds $`1/1000`$ and that the total probability, including the added word, is less than $`1/40`$. Interpolate across the rectangle and put the remaining probability on the constant launch. On $`[0.0008469,0.000847]`$ the old square basis gives positive weights at every corner, and on $`[0.000847,0.0008485]`$ the replay uses the old basis at the left logarithmic endpoint and the first previously used basis for the piece starting at 0.0008485 at the right logarithmic endpoint. These three pieces join the original interval.
+
+## The first match for the 70-word table
+
+The same 70 words, with a different set of phase-mixture weights, first match at the unique zero $`s_{70}`$ of $`H_{70}(T)=y\cdot b(T)`$ in $`(0.0008465912915,0.0008465921027)`$. Let $`D`$ have the following 22 deficit columns, indexed from zero and listed in order.
+
+    5, 27, 30, 31, 32, 33, 35, 36, 39, 40, 69, 43, 44, 45, 47,
+    52, 60, 61, 62, 63, 68, 42
+
+Take the final row of $`D^{-1}`$ and scale it by a positive factor to obtain $`y`$ with $`\sum_{j=1}^{22} j y_j=-1`$. The replay checks $`y\cdot d_k\ge0`$ on every one of the 70 columns, with 24 zero values. Its pairing with the constant launch is zero. The derivative argument for the 69-word table now gives $`H_{70}'(T)>1/(2T)-38>0`$ for $`0<T\le0.00084665`$. The two endpoints of the bracket have strictly opposite signs. The replay evaluates the pinned closed formula for the deficits, collecting the common logarithm and Euler constant before interval evaluation.
+
+At the zero and through $`0.00084665`$, the final coordinate of $`D^{-1}b(T)`$ is nonnegative by monotonicity. Direct interval bounds keep all the other coordinates positive and the total normalized probability of all 22 cycles below $`1/40`$. The remaining mass goes to the constant launch. Thus the first match is attained on this table at $`s_{70}`$, and the rational upper bracket endpoint is an explicit witness on the full native class. The corresponding positive weights are certified on the original guarded cycles. This supporting facet bounds the first match from below only for laws on those 70 columns and the constant launch.
 
 ## The Fourier facet and its crossing
 
@@ -217,6 +228,40 @@ is nonnegative on the native stationary closure by the off-face bound $`\mathbf 
 
 The derivative and bracket bounds above give $`\mathbf c\cdot b(T)\le2000\cdot10^{-14}`$ on $`[\tau,\tau+10^{-14}]`$, which lies in the crossing bracket. Therefore $`g_{23}(b(T))<2000\cdot10^{-14}-\eta_{23}/5000=-1.75\cdot10^{-11}`$. The replay checks $`\|g_{23}\|_1<3`$ and $`T/(41M)>10^{-4}`$. Scaling to normalized deficits gives maximum pairwise error greater than $`5\cdot10^{-16}`$ throughout the stated closed interval. The 22-station native matching interval covers it, so the first excluded station count there is 23.
 
+## A two-step increment separator
+
+The same four-letter representatives give more separation when the residual is compared to two-step increments. Keep $`X_j=Y_{j+1}-Y_j`$, $`R_j=X_j-\beta_0X_{j+1}+X_{j+2}`$, and the rational $`\beta_0=-2029/1024`$. For each window, the verifier also checks the 15 principal minors of
+```math
+ A_0^{\mathsf T}A_0+A_1^{\mathsf T}A_1
+ -61440\sum_{j=0}^{2}(D_j+D_{j+1})^{\mathsf T}(D_j+D_{j+1}).
+```
+Thus $`\|R_0\|^2+\|R_1\|^2\ge (15/256)\sum_{j=0}^{2}\|Y_{j+2}-Y_j\|^2`$, since $`61440/1024^2=15/256`$. The orthogonal conjugation argument covers every real seed and all 65 letters at each position. Phase averaging over the tagged period gives
+```math
+ \mathbb E_{\rm phase}\|R_0\|^2
+ \ \ge\ \frac{45}{512}\,\mathbb E_{\rm phase}\|Y_2-Y_0\|^2.
+```
+
+Write $`\alpha(q)=2\cos(2\pi q)`$, and let $`v(q)=a(q)`$ be the 22-lag Fourier deficit column above. The last inequality means $`\sum_q w(q)\mu(q)\ge0`$, where $`\mu(q)`$ is the paired phase-averaged spectral mass and
+```math
+ w(q)=(2-\alpha(q))
+       \left((\alpha(q)-\beta_0)^2-\frac{45}{512}(2+\alpha(q))\right).
+```
+The residual term is the Fourier multiplier of $`(S-1)(S^2-\beta_0 S+1)`$ squared in modulus, with $`S`$ the time shift. The two-step multiplier is $`|e^{4\pi iq}-1|^2=(2-\alpha(q))(2+\alpha(q))`$. The constant mode contributes zero to both.
+
+Put $`C(q)=\mathbf c\cdot v(q)`$ and let $`L_{23}`$ be the interpolation row above. The exact rational intervals check
+
+- $`L_{23}(v(q))<6500 C(q)`$ at every off-face nonconstant pair.
+- $`L_{23}(v(q))+154 w(q)<6500 C(q)`$ at the ten pairs $`q=h/23`$, $`1\le h\le10`$.
+- $`1+154 w(11/23)<0`$ at the selected pair.
+
+On a tagged period-23 history the last two lines cover all nonconstant pairs, with $`C(11/23)=0`$ and $`L_{23}(v(11/23))=1`$. They imply $`L_{23}(U)+154\sum_q w(q)\mu(q)\le6500\,\mathbf c\cdot U`$. Dropping the nonnegative spectral sum gives $`L_{23}(U)\le6500\,\mathbf c\cdot U`$. Other periods at most 41 cannot carry $`11/23`$. On those periods the first line and the vanishing of $`L_{23}`$ on every other face column give the same inequality. The constant column vanishes under both functionals. This proves that $`g_2=\mathbf c-L_{23}/6500`$ is nonnegative on the full native stationary closure.
+
+The replay checks $`L_{23}(b(T))>37/250`$ throughout the crossing bracket and $`\|g_2\|_1<3`$. Because $`2000\cdot10^{-8}<63\cdot10^{-6}`$, the derivative and upper-endpoint bounds put the entire interval $`[\tau,\tau+10^{-8}]`$ inside that bracket. Throughout it,
+```math
+ g_2\cdot b(T)<2000\cdot10^{-8}-\frac{37}{250\cdot6500}.
+```
+Multiplying the positive separation margin by $`T/(41M)>10^{-4}`$ and dividing by the bound on $`\|g_2\|_1`$ gives maximum pairwise error strictly greater than $`9\cdot10^{-11}`$. The 22-station exact native matching interval covers this whole closed interval.
+
 ## Exact replay
 
 Download the pinned [kernel and interval verifier](https://github.com/the-omega-institute/trureturing-experiments/blob/c4c298bb2df6f48e01685e8b4cbe3e3cdd543df1/experiments/omega-native-stationary-cap41/stationary-cap41-native.py) next to the supplied word list. Run the support, four-letter and arithmetic checks together.
@@ -231,4 +276,4 @@ rustc --edition=2021 -C overflow-checks=yes -O verify_order23.rs -o "$checks/ord
 "$checks/order23" && python3 -I -B verify.py stationary-cap41-native.py
 ```
 
-The first Rust command checks 548,340 finite-field ranks for the order-41 filter. The second checks the four-letter residual inequality for the order-23 pair. The Python command verifies the SHA-256 of the kernel dependency and runs the original certificate before the new checks. It uses integer guard arithmetic, exact rational matrices, and outward rational intervals. The derivative and support arguments are written proofs using the pinned kernel declarations.
+The first Rust command checks 548,340 finite-field ranks for the order-41 filter. The second checks both four-letter residual inequalities for the order-23 pair. The Python command verifies the SHA-256 of the kernel dependency and runs the original certificate before the new checks. It uses integer guard arithmetic, exact rational matrices, and outward rational intervals. The derivative and support arguments are written proofs using the pinned kernel declarations.

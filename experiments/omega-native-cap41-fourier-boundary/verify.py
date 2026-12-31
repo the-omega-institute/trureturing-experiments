@@ -168,6 +168,54 @@ for log_end, step_end in product((extension_lo, frontier_hi), repeat=2):
     assert (extra + sum(w.hi for w in weights))*frontier_hi/(cap*M.lo) < Q(1, 40)
 print(f"One table matches 23 stations for {extension_lo} <= T <= {frontier_hi}.")
 
+def exact_pairings(rows, span):
+    # Combine the shared log(2*pi) and gamma terms before bounding them.
+    spacing = span/cap
+    exp = K["exp"]
+    terms = []
+    for j in frontier_indices:
+        t = I(j*spacing)
+        q, ep, em = exp(-t), exp(t/2), exp(-t/2)
+        trivial = 1-(1+1/q)*log(1+q)/2+(1/q-1)*log(1-q)/2
+        terms.append((2-ep*(1-t)-em*trivial, em-1, 1-ep))
+    log2pi = log(2*K["PI"])
+    values = []
+    for row in rows:
+        core, log_weight, gamma_weight = (
+            sum((v*term[i] for v, term in zip(row, terms)), I(0))
+            for i in range(3)
+        )
+        values.append((core+log2pi*log_weight-K["LN2"]*sum(row)
+                       +K["GAMMA"]*gamma_weight)/spacing)
+    return values
+
+
+table_basis = (5, 27, 30, 31, 32, 33, 35, 36, 39, 40, 69,
+               43, 44, 45, 47, 52, 60, 61, 62, 63, 68, 42)
+table_inverse = checked_inverse([[columns[k][j-1] for k in table_basis]
+                                 for j in frontier_indices])
+table_row = table_inverse[-1]
+table_scale = -sum(j*v for j, v in enumerate(table_row, 1))
+assert table_scale > 0
+table_normal = [v/table_scale for v in table_row]
+table_support = [sum(v*d for v, d in zip(table_normal, column)) for column in columns]
+assert min(table_support) == 0 and table_support.count(0) == 24
+assert table_support[table_basis[-1]] == 1/table_scale
+table_lo = Q("0.0008465912915")
+table_hi = Q("0.0008465921027")
+assert 0 < table_lo < table_hi < extension_lo
+assert Q(2, cap)*sum(j*j*abs(v) for j, v in enumerate(table_normal, 1)) < 38
+assert 1/(2*extension_lo) > 38
+assert exact_pairings([table_normal], table_lo)[0].hi < 0
+assert exact_pairings([table_normal], table_hi)[0].lo > 0
+witness = exact_pairings(table_inverse, table_hi)
+assert min(v.lo for v in witness) > Q(1, 10**10)
+assert sum(v.hi for v in witness)*table_hi/(cap*M.lo) < Q(9, 500)
+bridge_weights = [pairing(row, table_lo, extension_lo) for row in table_inverse]
+assert min(v.lo for v in bridge_weights[:-1]) > 0
+assert sum(max(0, v.hi) for v in bridge_weights)*extension_lo/(cap*M.lo) < Q(1, 40)
+print(f"First 70-word match: the unique root in ({table_lo}, {table_hi}).")
+
 bridge_low = (0, 1, 28, 29, 30, 31, 32, 33, 35, 36, 37, 38, 39, 41, 42, 43, 44, 45, 46, 47, 53, 58)
 bridge_high = (0, 1, *range(28, 48))
 retimed_bases = (
@@ -353,6 +401,40 @@ assert 2+order23_leakage/50 < 3
 assert boundary_lo/(cap*Q(1, 20)) > Q(1, 10**4)
 assert margin*Q(1, 10**4)/3 > Q(5, 10**16)
 print(f"Order-23 residual certifies native exclusion width {order23_width} beyond tau.")
+
+# verify_order23.rs checks two triple residuals against three
+# two-step increments on every native four-letter window.
+two_step_window_ratio = Q(61_440, 1024**2)
+two_step_period_ratio = Q(3, 2)*two_step_window_ratio
+assert two_step_period_ratio == Q(45, 512)
+
+def two_step_residual(phase):
+    doubled_cosine = 2*cosine(phase)
+    error = doubled_cosine-beta_center
+    return (2-doubled_cosine)*(error*error-two_step_period_ratio*(2+doubled_cosine))
+
+def order23_readout_at(phase):
+    return sum((weight*(1-cosine(j*phase))
+                for j, weight in enumerate(order23_readout, 1)), I(0))
+
+two_step_multiplier = 154
+two_step_facet_bound = 6500
+assert (1+two_step_multiplier*two_step_residual(order23_node)).hi < 0
+for phase in off_face:
+    value = order23_readout_at(phase)
+    lower = separator_lower(coefficients, phase)
+    assert value.hi < two_step_facet_bound*lower
+    if phase.denominator == 23:
+        augmented = value + two_step_multiplier*two_step_residual(phase)
+        assert augmented.hi < two_step_facet_bound*lower
+
+assert pairing(order23_readout, boundary_lo, boundary_hi).lo > Q(37, 250)
+assert 2+10*Q(1, two_step_facet_bound) < 3
+two_step_width = Q(1, 10**8)
+assert 2000*two_step_width < Q(63, 10**6)
+two_step_margin = Q(37, 250*two_step_facet_bound)-2000*two_step_width
+assert two_step_margin*Q(1, 10**4)/3 > Q(9, 10**11)
+print(f"Two-step residual certifies native exclusion width {two_step_width} beyond tau.")
 
 extra_frequency = Q(1,22)
 relaxed_hi = Q(3,10_000)
