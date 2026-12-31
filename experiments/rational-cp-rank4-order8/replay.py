@@ -34,28 +34,48 @@ def primitive(a):
     assert d>0
     return tuple(x//d for x in a)
 
-P=[(K(0,F(-12,13)),K(F(-28,13))),(K(0,F(-6,13)),K(F(13,28))),(K(F(5,13)),K(F(-49,71),F(61,71))),(K(F(25,13)),K(F(17,431),F(305,431))),(K(F(27,14)),K(F(31,49),F(41,49))),(K(F(135,14)),K(F(271,103),F(205,103)))]
+P=[(K(0,F(-20027,1479)),K(F(-10,9))),(K(0,F(-28,3)),K(F(-6249,21715))),(K(F(1,14)),K(-7,5)),(K(F(1037,2030)),K(F(-592729,882697),F(751825,882697))),(K(F(1050481,226142)),K(F(46430322713,110637192241),F(84842097965,110637192241))),(K(F(656550625,60832198)),K(F(13080488312627729,15356713578382303),F(14264077720365625,15356713578382303)))]
 B=[[add(I,mul(T,v)),sub(v,T),mul(u,sub(I,mul(T,v))),mul(u,add(T,v))] for u,v in P]
-W=[K(-33148505870053818814006803274146984665379866155788090,29355410620189866273878172708280493053022769358476860),
-K(282817400077645324144833924992740477567447387237842720,46212373936922957253853113308589387221018928755079680),
-K(91050778789210568064044088547439915557805600099863935,-64330834249558816076492700117293781813452113663861950),
-K(194025484886376304063446062597183351929932547138738125,-123663851564430721984186189100143481522267087066610042),
-K(-284350387147132936017658629374993502274785322670045460,221497220684351620021497286112622481286373002086603760),
-K(9559685220843691324821652609386559525743230718165292,-6707866321842953356303695431872479190826229224391840)]
-W=[mul(K(169),w) for w in W]
+pairs=list(combinations(range(4),2))+[(i,i) for i in range(4)]
+Tensors=[[mul(b[i],b[j]) for b in B] for i,j in pairs]
+# Unique exact solution for the imaginary coefficient cancellation, with two prescribed free coordinates.
+C=[[v[1] for v in row]+[v[0] for v in row] for row in Tensors]
+C.append([F(int(i==10)) for i in range(12)])
+C.append([F(int(i==11)) for i in range(12)])
+rhs=[F(0)]*10+[F(-141234453,100000000),F(275305275,100000000)]
+M=[list(r)+[s] for r,s in zip(C,rhs)]
+for j in range(12):
+ p=next(i for i in range(j,12) if M[i][j])
+ M[p],M[j]=M[j],M[p];u=M[j][j];M[j]=[x/u for x in M[j]]
+ for i in range(12):
+  if i==j:continue
+  z=M[i][j]
+  if z:M[i]=[x-z*y for x,y in zip(M[i],M[j])]
+x=[row[-1] for row in M]
+W=[K(x[i],x[i+6]) for i in range(6)]
 assert all(sign(w)>0 for w in W)
 G=[[ks(mul(w,mul(b[i],b[j])) for w,b in zip(W,B)) for j in range(4)] for i in range(4)]
-assert all(z[1]==0 and z[0].denominator==1 for row in G for z in row)
-G=[[int(z[0]) for z in row] for row in G]
+assert all(z[1]==0 for row in G for z in row)
+from math import lcm
+L=lcm(*(z[0].denominator for row in G for z in row))
+W=[mul(K(L),w) for w in W];G=[[int(z[0]*L) for z in row] for row in G]
+assert all(ks(mul(w,mul(b[i],b[j])) for w,b in zip(W,B))==K(G[i][j]) for i in range(4) for j in range(4))
 assert det(G)>0
 assert all(q(b)==Z and polar(b,[sig(x) for x in b])==Z and sign(q([sig(x) for x in b]))>0 for b in B)
+from math import lcm
 
-R=[[-350868205,-2323714135,-1197703351,-230311185],[-1566295,-2675360,-10521927,1867190],[-45,-115,-143,-13],[81,-378,-70,-56],[336,156,-169,364],[81610758,159911808,-281985522,37921637],[486790047,-402056136,91937230,50283268],[823293234,-7326898767,-3443973680,-1670999134],[5281303224,-7830756036,3901201499,3594000111]]
+R=[(-6111041,-17036873,-11391954,-2877322),(-71,-73,-518,126),
+   (16862734,1401890,-384540,992409),(145358869,238382292,-2425503682,2979047764),
+   (685742441509,-7618716399638,-967246195146,-481231080568),
+   (11309450180098,5679491196302,-746264236416,733060921083),
+   (661583188327898854393525,-1463089716837400206309050,67257446574147264117606,-2369052363769866055792),
+   (61708532191205062451107269234311674,-155611004631476130500898093881077793,7184352278114660092020816231644001,680383063477129772409896461600104)]
 n=len(B)
 assert all(sign(ks(mul(K(r[k]),b[k]) for k in range(4)))>=0 for r in R for b in B)
 assert any(det(list(rows))!=0 for rows in combinations(R,4))
 bs=[ks(b[i] for b in B) for i in range(4)]
 assert all(sign(ks(mul(K(r[k]),bs[k]) for k in range(4)))>0 for r in R)
+
 # Exact extreme rays and rational rank
 def norm(a):return primitive(a)
 def extremes(RR):
@@ -103,7 +123,7 @@ def solveK(A,b):
  return M,piv,fixed
 
 rays=extremes(R);N=len(rays)
-assert N==14
+assert N==12
 Q=[list(map(K,r)) for r in rays]
 H=[[polar(x,y) for y in Q] for x in Q]
 assert all(sign(q(x))>0 for x in Q)
@@ -119,7 +139,7 @@ for k in range(1,5):
   if sign(fx[k])<0:
    negatives+=1
    assert any(j in fx and sign(fx[j])<=0 for j in range(k)),(ix,fx)
-assert checked==1470
+assert checked==793
 zeros=[]
 for i,j in combinations(range(N),2):
  h=H[i][j];dd=sub(mul(H[i][i],H[j][j]),mul(h,h))
@@ -143,7 +163,8 @@ assert len(piv)==6
 print('R order',len(R),'rays',len(rays),'rays=',rays)
 print('stationary supports:',checked,'negative lambda excluded:',negatives)
 print('zero contact pairs and original atom:',zeros)
-print('G literal:',G)
-print('integer covariance G determinant:',det(G))
+print('integer G SHA256:',sha256(('\n'.join(','.join(map(str,row)) for row in G)+'\n').encode()).hexdigest())
+print('integer G determinant positive:',det(G)>0)
+print('integer scale digits:',len(str(L)))
 print('A all positive integer entries, rank 4, six independent atom tensors: PASS')
 print('A SHA256:',sha256(('\n'.join(','.join(map(str,row)) for row in A)+'\n').encode()).hexdigest())
