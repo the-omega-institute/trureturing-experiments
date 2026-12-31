@@ -29,7 +29,7 @@ Assign one distinct odd prime $q_t$ to every phase of every copy. With original 
 Let $T$ be in the stated closed interval, put $\Delta=T/41$, and use lags $1\le j\le23$. With $M=K(0)$, solve the exact 23-column system
 
 $$
-Dz=b,qquad b_j=\frac{M-K(j\Delta)}{\Delta}.
+Dz=b,\qquad b_j=\frac{M-K(j\Delta)}{\Delta}.
 $$
 
 The replay inverts $D$ over the rationals and checks that the matrix times its inverse is the identity and encloses $D^{-1}b$. It uses the frozen local kernel formula, whose domain includes all the lags because $23\Delta<1/20<\log 2$. It combines the shared coefficients of the logarithmic and Euler constants before enclosing each row. Every $z_k>1/200$, and $\sum_k (\Delta/M)z_k<3/4$ on the entire interval. [Frozen local kernel identity](https://github.com/the-omega-institute/trureturing/blob/8e1644d356dc1d98fd9242d515babf316b3d4c58/D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelLocalPositivity.lean#L80)
