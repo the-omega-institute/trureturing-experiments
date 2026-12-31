@@ -104,22 +104,45 @@ def verify_interpolation():
 
 
 def verify_tilt():
-    checks = 0
-    for h, sigma in product((1, 2, 4, 8, 16, 32, 64), SIGNS):
-        tilt = Q(1, 8*h)
-        for a, b in product(range(-h, h + 1), repeat=2):
-            norm = a*a + 3*b*b
-            if norm > h*h or gcd(a, b) != 1:
+    signs = tuple(product((1, -1), repeat=3))
+    factor_pairs = tuple(product(signs, repeat=2))
+    checked = 0
+    half_turns = 0
+    for h in (1, 2, 3, 4):
+        tilt_denominator = 32*h
+        normal_norm = tilt_denominator**2 + 2
+        for state in product(range(-h, h + 1), repeat=4):
+            state_norm = dot(state, state)
+            if not 0 < state_norm <= h*h:
                 continue
-            w = direction(sigma, a, b)
-            if w[2] == 0:
-                assert sorted(map(abs, w)) == [0, 0, 1]
-            else:
-                assert abs(w[2]) >= Q(1, 2*h)
-            normal_square = (w[2] + tilt*(w[0] + w[1]))**2 / (1 + 2*tilt*tilt)
-            assert normal_square >= Q(1, 256*h*h)
-            checks += 1
-    print(f"Tilted planes: {checks:,} exact launch–height checks across all four families.")
+            conjugate = (state[0], *(-entry for entry in state[1:]))
+            denominator = 4*state_norm
+            for left, right in factor_pairs:
+                # These integral factors are twice the actual native factors.
+                doubled_left = (1, *left)
+                doubled_right_bar = (1, *(-entry for entry in right))
+                image = multiply(multiply(doubled_left, state), doubled_right_bar)
+                assert all(entry % 2 == 0 for entry in image)
+                relative = multiply(conjugate, image)
+                assert dot(relative, relative) == denominator**2
+                c, i, j, k = relative
+                if c < 0:
+                    continue
+                if c == 0:
+                    assert dot((i, j, k), right) == -denominator
+                    if k == 0:
+                        assert sorted(map(abs, (i, j))) == [0, denominator]
+                    else:
+                        assert abs(k)*8*h >= denominator
+                    half_turns += 1
+                else:
+                    assert c*2*h*h >= denominator
+                normal_numerator = tilt_denominator*k + i + j
+                excess_numerator = c*(denominator-c)*normal_norm + normal_numerator**2
+                assert excess_numerator*4096*h*h >= (denominator-c)*denominator*normal_norm
+                checked += 1
+    print(f"Tilted planes: {checked:,} shortest adjacent controls, including "
+          f"{half_turns:,} half-turns, over all 64 nonidentity factor pairs.")
 
 
 if __name__ == "__main__":
