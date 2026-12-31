@@ -10,6 +10,8 @@ One fixed 1,760-row table matches 22 stations throughout $`[9.9\cdot10^{-9},0.00
 
 A 1,929-row table extends the 22-station window through 0.000266087888 and the 23-station window to [0.000660, 0.00620]. The full-class first 23-station matching infimum lies in (0.000266087888, 0.000660]. It is strictly larger than the zero of the all-period separator. At spans up to $`5.5\cdot10^{-11}`$, the first excluded count is 22. [Three exact station windows and strict gap](station-thresholds.md)
 
+The 22-station Fourier relaxation matches on the closed span [5.576, 5.578] × 10⁻¹¹ while the native stationary closure has maximum absolute Gram-entry error greater than 10⁻¹⁶. The sharp local two-increment constant gives 23-station exclusion through 0.000266096, extending the 22-station window on the same 1,929-row table. [Explicit native gaps and replays](explicit-native-gaps.md)
+
 ## Arithmetic enclosure
 
 Use $`b_j=(M-K(j\Delta))/\Delta`$, so that $`u_j=(\Delta/M)b_j`$. The pinned cusp gives
