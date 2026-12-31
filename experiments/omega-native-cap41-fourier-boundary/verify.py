@@ -1,4 +1,4 @@
-"""Rational certificate for two stationary windows and a cap-41 Fourier boundary."""
+"""Rational certificate for stationary windows and a cap-41 Fourier boundary."""
 from fractions import Fraction as Q
 from hashlib import sha256
 from itertools import product
@@ -71,7 +71,7 @@ def pairing(row, lo, hi, log_corner=None, step_corner=None):
 
 data = json.loads(Path(__file__).with_name("words.json").read_text())
 words = data["words"]
-assert len(words) == 60 and len(data["bases"]) == len(limits)
+assert len(words) == 69 and len(data["bases"]) == len(limits)
 doubled = tuple(tuple(tuple(int(2*v) for v in row) for row in g)
                 for g in K["LETTERS"])
 assert len(set(doubled)) == 65
@@ -102,7 +102,7 @@ def verify_guard(cycles):
     const = len(states)
     states.append((1, 0, 0, 0))
     rows.append((1, 2, 0, const))
-    assert const == 1414 and len(states) == len(set(states))
+    assert const == 1576 and len(states) == len(set(states))
     for i, state in enumerate(states):
         good = []
         for j, (num, den, g, nxt) in enumerate(rows):
@@ -121,8 +121,31 @@ def deficit(cycle, lag):
                  for j, row in enumerate(cycle)), 2*p*s)
 
 verify_guard(cycles)
-for (m, lo, hi), bases, slack, max_mass in zip(
-        limits, data["bases"], (Q(1, 40), Q(1, 500)), (Q(7, 500), Q(13, 100))):
+bridge_low = (0, 1, 28, 29, 30, 31, 32, 33, 35, 36, 37, 38, 39, 41, 42, 43, 44, 45, 46, 47, 53, 58)
+bridge_high = (0, 1, *range(28, 48))
+retimed_bases = (
+    (1, 5, 27, 30, 31, 32, 33, 35, 36, 39, 40, 43, 45, 47, 52, 53, 60, 62, 63, 65, 66, 68),
+    (5, 27, 30, 31, 32, 33, 35, 36, 39, 40, 43, 45, 47, 52, 60, 61, 62, 63, 64, 65, 66, 68),
+    (5, 26, 27, 30, 31, 32, 34, 36, 39, 40, 41, 42, 43, 44, 47, 52, 60, 61, 62, 63, 64, 68),
+    (5, 26, 27, 30, 31, 32, 34, 36, 39, 40, 41, 42, 43, 44, 47, 52, 60, 61, 62, 63, 64, 68),
+)
+bridge_ends = tuple(map(Q, ("0.0008485", "0.00096605", "0.0009661", "0.000967", "0.001")))
+assert bridge_ends[-1] == limits[1][1]
+bridges = tuple(zip(bridge_ends, bridge_ends[1:]))
+original_windows = tuple(zip(
+    limits, data["bases"], (Q(1, 40), Q(1, 500)), (Q(7, 500), Q(13, 100))
+))
+bridge_bases = (
+    retimed_bases,
+    (bridge_low,) * 4,
+    (bridge_low,) * 4,
+    (bridge_low, bridge_low, bridge_high, bridge_high),
+)
+bridge_windows = tuple(
+    ((22, lo, hi), bases, Q(9, 100_000), Q(1, 40))
+    for (lo, hi), bases in zip(bridges, bridge_bases, strict=True)
+)
+for (m, lo, hi), bases, slack, max_mass in (*original_windows, *bridge_windows):
     assert len(bases) == 4
     for indices, (log_end, step_end) in zip(bases, product((lo, hi), repeat=2)):
         assert len(indices) == len(set(indices)) == m
@@ -142,7 +165,9 @@ def separator_lower(weights, phase):
 assert min(separator_lower(wider, phase) for phase in frequencies[1:]) > Q(1, 2)
 _, lo, hi = limits[1]
 assert max(pairing(wider, lo, hi, a, b).hi for a, b in product((lo, hi), repeat=2)) < -29_000
-print("The same lag-23 separator excludes 24 stations on [1/1000,3/500].")
+for lo, hi in bridges:
+    assert max(pairing(wider, lo, hi, a, b).hi for a, b in product((lo, hi), repeat=2)) < -3_000_000
+print(f"The same lag-23 separator excludes 24 stations on [{bridge_ends[0]}, {limits[1][2]}].")
 
 def multiply_linear(cheb, alpha, beta):
     coefficients = [I(0) for _ in range(len(cheb) + 1)]
