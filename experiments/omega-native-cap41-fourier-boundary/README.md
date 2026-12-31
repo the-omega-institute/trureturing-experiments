@@ -8,6 +8,8 @@ For the full cap-41 native class, stride inequalities exclude the frozen 23-stat
 
 One fixed 1,760-row table matches 22 stations throughout $`[9.9\cdot10^{-9},0.00026608]`$ and 23 stations throughout $`[0.000675,0.006]`$. The first excluded counts for the full stationary closure on these two windows are 23 and 24, respectively. The replay checks 1,783 full tagged states and uses exact rational bounds to include all four endpoints. [Common table and station-count proof](station-windows.md)
 
+A 1,929-row table extends the 22-station window through 0.000266087888 and the 23-station window to [0.000660, 0.00620]. The full-class first 23-station matching infimum lies in (0.000266087888, 0.000660]. It is strictly larger than the zero of the all-period separator. At spans up to $`5.5\cdot10^{-11}`$, the first excluded count is 22. [Three exact station windows and strict gap](station-thresholds.md)
+
 ## Arithmetic enclosure
 
 Use $`b_j=(M-K(j\Delta))/\Delta`$, so that $`u_j=(\Delta/M)b_j`$. The pinned cusp gives
