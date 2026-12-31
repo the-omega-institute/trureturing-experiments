@@ -2,6 +2,8 @@
 
 For a fixed tagged period cap $`P=9,\ldots,16`$, the complete normalized arithmetic RH Gram data can be matched on $`P`$ consecutive microticks by one native ordered integer table. The first excluding window has $`P+1`$ stations when the common tick spacing is sufficiently small. For caps 9–11, a handful of observed pairs cover the possible endpoint residues. For caps 12–16, exact integer quadratic forms separate the Gram matrices of adjacent increments.
 
+The [uniform separating matrix](all-caps.md) proves the same cutoff for every fixed positive cap. This page gives separate finite error certificates for caps 9–16.
+
 ## Target and native histories
 
 Use the [fixed native model and matching proof](https://github.com/the-omega-institute/trureturing-experiments/blob/79228118f70b2c87af69556c0654f08b436b698a/experiments/omega-native-rh-period-cap/README.md#exact-short-window-matching-for-every-fixed-cap). Each path comes from a finite ordered table of the original bilateral quaternion letters and the identity hold with positive rational scales. The first integral full output is selected at each tick. A full tagged integer state $`X_n\ne0`$ has exact first return period $`p\le P`$. Its readout $`Y_n=X_n/\|X_n\|`$ is the signed unit quaternion. Full-state return and determinism ensure $`Y_{n+p}=Y_n`$, including all initial phases. A probability law can mix periods and initial phases on one table. No shift invariance is assumed.
