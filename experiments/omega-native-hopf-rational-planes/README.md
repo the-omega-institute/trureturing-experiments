@@ -29,7 +29,7 @@ W(P)=\{w\in\mathbb Q^3:\ \|w\|=1,\ m\cdot w=0,
 Exact simultaneous matching is possible if and only if
 
 ~~~math
-\frac{\Pi_P}{2}\in C(P):=\operatorname{conv}\{ww^{\mathsf T}:w\in W(P)\}. \tag{1}
+\frac{\Pi_P}{2}\in C(P):=\mathop{\rm conv}\{ww^{\mathsf T}:w\in W(P)\}. \tag{1}
 ~~~
 
 If (1) holds, one finite-height law on the fixed rows works at each span, with a height bound independent of span. If (1) fails, there are $`c_P,C_P>0`$ and $`H_P<\infty`$, independent of $`T`$, such that
@@ -183,7 +183,7 @@ for some $`0<c\le1/2`$. Take the last two regular continued-fraction convergents
 
 ~~~math
 q_k>cM,\qquad q_{k-1}>c q_k>c^2M,\qquad
-t_+-t_- =\frac1{q_{k-1}q_k}<c^{-3}M^{-2}. \tag{13}
+t_+-t_- =\frac1{q_{k-1}q_k}\lt c^{-3}M^{-2}. \tag{13}
 ~~~
 
 This argument establishes denominator comparability without assuming an unproved bound on a chosen numerical prefix of partial quotients.
