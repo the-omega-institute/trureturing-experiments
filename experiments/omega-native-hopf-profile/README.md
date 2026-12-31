@@ -38,7 +38,7 @@ The scale of this transfer error is intrinsic to half-turn mixtures. Summing $`f
 
 For a fixed orthonormal pair $`a,b`$ let $`P_m(a,b)`$ be the distance in maximum norm from $`(1,1)`$ to
 ~~~math
- \operatorname{conv}\{(2(1-(a\cdot w)^2),\,2(1-(b\cdot w)^2)):w\in D_m\}.
+ {\rm conv}\{(2(1-(a\cdot w)^2),\,2(1-(b\cdot w)^2)):w\in D_m\}.
 ~~~
 Let $`E(H,T)`$ be the infimum of the maximum separate relative error over both axes and all positive-deficit lags, among all original tables and stationary shortest-lift laws at height at most $`H`$ realizing the signed target at span $`T`$. The infimum of the empty set is $`+\infty`$. Then
 ~~~math
