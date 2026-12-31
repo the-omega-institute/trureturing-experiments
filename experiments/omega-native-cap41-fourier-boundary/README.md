@@ -2,7 +2,7 @@
 
 Let a native integer history use the signed bilateral quaternion letters and positive rational row scales of the original ordered table. Each row passes exactly when its full scaled output is integral. The observation is the signed unit normalization of the state. A stationary law has shift-invariant joint two-point distributions, and every history has full tagged period at most 41. Write $`T=41\Delta`$ for the span, $`M=K(0)`$ for the mass of the pinned arithmetic kernel, and $`u_j=1-K(j\Delta)/M`$ for its lag deficits. The first excluded station count is the least $`n`$ for which no such law has expected Gram matrix $`[1-u_{|i-j|}]_{0\le i,j<n}`$. [Original native guard and stationary model](https://github.com/the-omega-institute/trureturing-experiments/blob/79228118f70b2c87af69556c0654f08b436b698a/experiments/omega-native-rh-period-cap/README.md)
 
-There is a uniquely specified $`\tau\in(0.00026590,0.00026595)`$ at which the 23-station arithmetic Gram first enters the Fourier relaxation as $`T`$ increases. Put $`\eta=1/[2(4\cdot41)^4 42^8]`$ and $`\delta=\eta/10^5`$. The Fourier relaxation matches on 23 stations throughout $`[\tau,0.0003]`$. On $`[\tau,\tau+\delta]`$ the arithmetic Gram has maximum pairwise error greater than $`\eta/10^6`$ against every native competitor, even in the closure. The first excluded native station count is 23 throughout $`[9.9\cdot10^{-9},\tau+\delta]`$. Throughout $`[0.00084665,3/500]`$ the native first excluded station count is 24. One ordered table of 70 words supplies all the native matches in these two ranges. The first 69 words alone have a first 23-station match at $`s\in(0.00084685,0.0008469)`$. A legal seven-step word violates the supporting inequality for those 69 words and gives an exact match strictly before $`s`$. The first matching span for the full native class remains open. [Earlier isolated span certificates](https://github.com/the-omega-institute/trureturing-experiments/pull/4572) · [Two wider-span centers](https://github.com/the-omega-institute/trureturing-experiments/pull/4570)
+There is a uniquely specified $`\tau\in(0.00026590,0.00026595)`$ at which the 23-station arithmetic Gram first enters the Fourier relaxation as $`T`$ increases. Put $`\eta=5\cdot10^{-19}`$ and $`\delta=\eta/10^5=5\cdot10^{-24}`$. The Fourier relaxation matches on 23 stations throughout $`[\tau,0.0003]`$. On $`[\tau,\tau+\delta]`$ the arithmetic Gram has maximum pairwise error greater than $`\eta/10^6`$ against every native competitor, even in the closure. The first excluded native station count is 23 throughout $`[9.9\cdot10^{-9},\tau+\delta]`$. Throughout $`[0.00084665,3/500]`$ the native first excluded station count is 24. One ordered table of 70 words supplies all the native matches in these two ranges. The first 69 words alone have a first 23-station match at $`s\in(0.00084685,0.0008469)`$. A legal seven-step word violates the supporting inequality for those 69 words and gives an exact match strictly before $`s`$. The first matching span for the full native class remains open. [Earlier isolated span certificates](https://github.com/the-omega-institute/trureturing-experiments/pull/4572) · [Two wider-span centers](https://github.com/the-omega-institute/trureturing-experiments/pull/4570)
 
 ## Arithmetic enclosure
 
@@ -114,31 +114,30 @@ Write $`\varepsilon=(4\cdot41^2)^{-80}`$ for this general bound. Parseval turns 
 
 ## A stronger bound for the two frequencies on the facet
 
-The algebraic norm above works for any two order-41 pairs. For the particular pairs $`h=\pm1,\pm14`$ on the facet, an integer filter improves the lower bound to
+The algebraic norm above works for any two order-41 pairs. For the pairs $`h=\pm1,\pm14`$ on the facet, we use the arithmetic of the doubled prefix stack to prove
 ```math
-\eta=\frac{1}{2(4\cdot41)^4 42^8}>7\cdot10^{-23}.
+ \|P_{\rm out}v\|^2\ \ge\ \eta\|v\|^2,\qquad
+ \eta=5\cdot10^{-19},\qquad v\in\operatorname{im}(P_\perp D).
 ```
-The filter acts on the temporal coordinate and identically on the four state coordinates. Let $`P`$ be the cyclic shift by one position, and let $`Q_a=\sum_{j=0}^{a-1}P^j`$ for $`2\le a\le20`$. On the nonconstant modes, $`Q_a`$ is invertible over the integers in the following sense. Choose the integer $`b\in\{1,\ldots,40\}`$ with $`ab\equiv1\pmod{41}`$ and set $`U_a=\sum_{j=0}^{b-1}P^{aj}`$, an integer operator on the full sample space. On a nonconstant mode with shift eigenvalue $`z`$, the geometric-sum identity gives
-```math
- Q_a(z)U_a(z)=\frac{1-z^{ab}}{1-z}=1.
-```
-Thus negative powers of $`Q_a`$ below mean positive powers of the integer polynomial $`U_a`$ on all modes. The factor $`I-P`$ kills the constant mode.
+This bound is more than 7,000 times the earlier $`1/[2(4\cdot41)^4 42^8]`$. [Earlier integer-filter certificate](https://github.com/the-omega-institute/trureturing-experiments/blob/48fd5fe40b56f18ece4fc6aeec0e00655c5e4714/experiments/omega-native-cap41-fourier-boundary/README.md#a-stronger-bound-for-the-two-frequencies-on-the-facet)
 
-Use $`F=(I-P)\prod_{a=2}^{20}Q_a^{k_a}`$ with exponents in the listed order
+Let $`P`$ be the cyclic shift by one position, acting separately on each spatial coordinate, and $`Q_a=\sum_{j=0}^{a-1}P^j`$ for $`2\le a\le20`$. Choose $`b\in\{1,\ldots,40\}`$ with $`ab\equiv1\pmod{41}`$. The integer polynomial $`U_a=\sum_{j=0}^{b-1}P^{aj}`$ satisfies $`Q_a(z)U_a(z)=(1-z^{ab})/(1-z)=1`$ for each nonconstant shift eigenvalue $`z`$. In the filter $`F=(I-P)\prod_{a=2}^{20}Q_a^{k_a}`$, evaluate negative powers as positive powers of $`U_a`$. The resulting filter has integer entries and kills exactly the constants. Use
 ```math
-(k_2,\ldots,k_{20})=(2,8,-1,2,1,1,1,3,-2,2,0,-1,-2,-1,-3,-2,-3,-5,-1).
+ (k_2,\ldots,k_{20})=(3,6,0,1,1,1,1,2,-1,0,1,-2,-1,0,-3,-2,-2,-4,-1).
 ```
-The rational verifier certifies $`|F(z)|<42`$ on every nonconstant mode and $`|F(z)|<3/10^{10}`$ on the four selected modes by bounding the exact squares $`|1-z^m|^2=2-2\cos(2\pi hm/41)`$. This certificate uses the displayed exponents and directly checks every nonconstant mode up to complex conjugation.
+The rational replay checks the squared moduli via $`|1-z^a|^2=2-2\cos(2\pi ha/41)`$ at $`z=\exp(2\pi i h/41)`$. It gives the upper bound $`\rho=146/5`$ on every nonconstant mode and $`m=3/200{,}000{,}000`$ on the four selected modes.
 
-For the integer stack $`D`$ of doubled prefix matrices, choose the $`r`$ columns $`D_J`$ as above and work on the nonzero image of $`P_\perp D`$. The integer matrix $`B=FD_J`$ has rank $`r`$ because $`F`$ kills exactly the constants. Hence $`\det(B^{\mathsf T}B)`$ is a positive integer. Let $`A=\sqrt{4\cdot41}`$ and $`m=3/10^{10}`$. The operator norm satisfies $`\|B\|\le42 A`$, so the smallest singular value is at least $`(42A)^{-(r-1)}`$. For $`v=P_\perp D_J y`$, use $`\|v\|\le A\|y\|`$ and $`FD_Jy=Fv`$ to get
+As above, take $`r>0`$ and select $`D_J`$ so that $`P_\perp D_J`$ has rank $`r`$ and spans the projected image. Set $`B=FD_J`$. The native product group makes each doubled prefix either twice a signed permutation matrix or a matrix with every entry in $`\{1,-1\}`$. Each row of $`D_J`$ therefore has congruent entries modulo two, and integer filtering preserves this property. Subtract the first column of a square minor of $`B`$ from each other column. This shows that every $`r\times r`$ minor is divisible by $`2^{r-1}`$.
+
+The sum of all rows of $`B`$ vanishes because the sum over times at each fixed spatial coordinate vanishes. Pick a nonzero minor with row set $`S`$. For each index $`i\in S`$, replace row $`i`$ in its slot by each row outside $`S`$ in turn. By multilinearity the sum of these determinants is minus the original determinant. Thus for each $`i`$ at least one replacement minor is nonzero. These minors are distinct because their intersections with $`S`$ differ. This gives at least $`r+1`$ nonzero minors counting the original. Cauchy–Binet gives $`\det(B^{\mathsf T}B)\ge (r+1)4^{r-1}`$.
+
+Put $`A=\sqrt{164}`$. Orthogonality of each prefix gives $`D^{\mathsf T}D=A^2 I`$, so $`\|B\|\le\rho A`$ and $`\|v\|\le A\|y\|`$ for $`v=P_\perp D_Jy`$. The Gram determinant bounds the square of the least singular value after division by $`(\rho A)^{2r-2}`$. It follows that
 ```math
- \|Fv\|\ge 42^{-3}A^{-4}\|v\|=s\|v\|.
+ \|Fv\|^2=\|By\|^2
+ \ \ge\ \frac{(r+1)4^{r-1}}{A^{2r}\rho^{2r-2}}\|v\|^2
+ \ \ge\ \frac{320}{A^8\rho^6}\|v\|^2 .
 ```
-The inequality uses only $`1\le r\le4`$, and the zero rank case has no nonconstant mass. On the other hand the orthogonal decomposition into Fourier modes gives
-```math
- \|Fv\|^2\le m^2\|v\|^2+42^2\|P_{\rm out}v\|^2 .
-```
-Since $`m/s<2/3`$, rearrangement yields $`\|P_{\rm out}v\|^2\ge (1-m^2/s^2)s^2\|v\|^2/42^2\ge\eta\|v\|^2`$. Every projected real-seed trajectory is in this image. Parseval transfers the inequality to its Fourier weights, with no enumeration of words.
+The middle coefficient decreases for $`r=1,\ldots,4`$, and the rank-zero case has only $`v=0`$. The bounds on the filter give $`\|Fv\|^2\le m^2\|v\|^2+\rho^2\|P_{\rm out}v\|^2`$. The replay verifies $`(320/(164^4\rho^6)-m^2)/\rho^2>5\cdot10^{-19}`$. These inequalities hold for every real seed in the projected image. Parseval transfers the bound to Fourier weights, without enumerating words.
 
 ## A separator for the original native class
 
@@ -159,7 +158,7 @@ The replay verifies $`\|\mathbf c\|_1<2`$, and $`\|L\|_1<30`$ gives $`\|g\|_1<3`
  \max_{1\le j\le22}|U_j-u_j(T)|
        >\frac{T\eta}{41M\cdot75}>\frac{\eta}{10^6}.
 ```
-The left side is the maximum absolute error among pairs on the 23-station window. The lower-interval integer table realizes 22 stations here and throughout $`[9.9\cdot10^{-9},\tau]`$. Below $`\tau`$ the original Fourier facet excludes 23 stations. This establishes the claimed native cutoff. The certificate gives $`\delta>7\cdot10^{-28}`$. This is a conservative lower bound on the width of native exclusion to the right of $`\tau`$. The true endpoint of native exclusion is still unknown.
+The left side is the maximum absolute error among pairs on the 23-station window. The lower-interval integer table realizes 22 stations here and throughout $`[9.9\cdot10^{-9},\tau]`$. Below $`\tau`$ the original Fourier facet excludes 23 stations. This establishes the claimed native cutoff. The certified width is $`\delta=5\cdot10^{-24}`$. This is a conservative lower bound on the width of native exclusion to the right of $`\tau`$. The true endpoint of native exclusion is still unknown.
 
 ## Exact replay
 
