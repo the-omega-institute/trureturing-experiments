@@ -1,0 +1,92 @@
+# The cap-41 Fourier boundary and the native stationary cutoff
+
+Let a native integer history use the signed bilateral quaternion letters and positive rational row scales of the original ordered table. Each row passes exactly when its full scaled output is integral. The observation is the signed unit normalization of the state. A stationary law has shift-invariant joint two-point distributions, and every history has full tagged period at most 41. Write $`T=41\Delta`$ for the span, $`M=K(0)`$ for the mass of the pinned arithmetic kernel, and $`u_j=1-K(j\Delta)/M`$ for its lag deficits. The first excluded station count is the least $`n`$ for which no such law has expected Gram matrix $`[1-u_{|i-j|}]_{0\le i,j<n}`$. [Original native guard and stationary model](https://github.com/the-omega-institute/trureturing-experiments/blob/79228118f70b2c87af69556c0654f08b436b698a/experiments/omega-native-rh-period-cap/README.md)
+
+There is a uniquely specified $`\tau\in(0.00026590,0.00026595)`$ at which the 23-station arithmetic Gram first enters the Fourier relaxation as $`T`$ increases. At this span the relaxation has an exact law, while the arithmetic Gram lies outside even the closure of the original native class. Both statements hold on some right-hand interval of positive length beginning at $`\tau`$. The native first excluded station count is 23 throughout $`[9.9\cdot10^{-9},\tau]`$ and for a positive distance to its right. Throughout $`[1/1000,3/500]`$ the native first excluded station count is 24. One fixed ordered integer table supplies all the native matches in these two ranges. [Earlier isolated span certificates](https://github.com/the-omega-institute/trureturing-experiments/pull/4572) · [Two wider-span centers](https://github.com/the-omega-institute/trureturing-experiments/pull/4570)
+
+## Arithmetic enclosure
+
+Use $`b_j=(M-K(j\Delta))/\Delta`$, so that $`u_j=(\Delta/M)b_j`$. The pinned cusp gives
+```math
+ K(t)=M+\tfrac12t\log t+ct+R(t),\qquad
+ c=\tfrac12(\gamma_E-1+\log(2\pi)),\qquad |R(t)|\le2t^2
+```
+for $`0<t\le 1/2`$. The derivative formulas give $`R(0)=R'(0^+)=0`$ and, for positive $`t`$ in the local domain,
+```math
+ R''(t)=K(t)/4-e^{t/2}+\frac{e^{-t/2}}{e^{2t}-1}-\frac1{2t}.
+```
+Here $`1/25<M<1/20`$ and $`0<c<1`$, as follows by enclosing $`M=2+\gamma_E-\log(4\pi)`$ and $`c`$. See the exact bounds in the replay. [Pinned cusp and derivatives](https://github.com/the-omega-institute/trureturing/blob/8e1644d356dc1d98fd9242d515babf316b3d4c58/D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelCusp.lean) · [Pinned mass and second derivative](https://github.com/the-omega-institute/trureturing/blob/8e1644d356dc1d98fd9242d515babf316b3d4c58/D5/S3/Weil/Mertens/IntegratedExplicit/ActualKernelLocalPositivity.lean#L88)
+
+For $`0<t\le1/100`$ put $`A=(e^{2t}-1)/(2t)`$ and $`E=e^{-t/2}`$. Taylor's formula gives $`1+t\le A\le1+t+t^2`$ and $`0\le E-(1-t/2)\le t^2/8`$. Indeed, integrating the pointwise remainder of $`e^{2st}`$ over $`0\le s\le1`$ bounds the first tail by $`2e^{2t}t^2/3<t^2`$. Thus
+```math
+ 0\le E-(1-3t/2)A\le13t^2/8,
+ \qquad 0\le \frac{E}{e^{2t}-1}-\frac1{2t}+\frac34\le13t/16.
+```
+Using the cusp bound for $`K(t)-M`$ and $`e^{t/2}-1\le 3t/5`$ yields
+```math
+ \left|R''(t)-(M-7)/4\right|\le t\left(2+\frac{\log(1/t)}8\right).
+```
+This bound is integrable at zero. Twice integrating from zero and using $`\int_0^1 s(1-s)\log(1/s)\,ds=5/36`$ gives
+```math
+ \left|R(t)-(M-7)t^2/8\right|
+ \le t^3\left(\frac25+\frac{\log(1/t)}{48}\right).
+```
+In particular, with $`A_0(\Delta)=\tfrac12\log(1/\Delta)-c`$ and $`a=(7-M)/8`$ we have
+```math
+ b_j=jA_0(\Delta)-\tfrac12j\log j+a\Delta j^2+e_j.
+```
+On $`T\in[L,H]`$ the error satisfies $`|e_j|\le j^3(H/41)^2(2/5+\log(41/L)/48)`$. All arguments $`j\Delta`$ used below are positive and at most $`23(3/500)/41<1/250`$. The bound for $`R''`$ also gives $`|R''|\le4`$ there.
+
+## Native matching on intervals
+
+For a cycle of integer payloads $`v_0,\ldots,v_{p-1}`$ with common squared norm $`s`$, the uniform phase has deficit column with entries $`\sum_j\|v_j-v_{j+\ell\bmod p}\|^2/(2ps)`$. For each of the two stated closed span intervals use the rectangle of parameters $`(A_0,\Delta)`$ formed by their separate endpoint intervals. At its four corners $`r`$, let $`v^r`$ be the vector of the first $`m`$ terms of the displayed formula for $`b_j`$ with $`e_j`$ omitted, where $`m=21`$ on the lower interval $`[9.9\cdot10^{-9},0.00026595]`$ and $`m=22`$ on $`[1/1000,3/500]`$. If the actual pair of parameters is represented as a convex combination of corners with weights $`\alpha_r`$, then
+```math
+ b=\sum_r\alpha_r(v^r+e).
+```
+The same error vector occurs at every corner. For each corner the supplied word list gives a square rational deficit matrix $`D_r`$. The replay checks its inverse and encloses every coordinate of $`D_r^{-1}(v^r+e)`$ with the bound on $`e_j`$, including arbitrary signs or correlations among these errors. On the lower interval every resulting scaled weight is above $`1/40`$, and its total probability after multiplying by $`\Delta/M`$ is below $`7/500`$. On the higher interval the respective bounds are $`1/500`$ and $`13/100`$. Therefore the convex combination of these four probability laws, with remaining mass on a constant path, gives exact matching through lag $`m`$. This proves matching on $`m+1`$ stations at every span in the interval, including the endpoints.
+
+All eight matrices use one list of 60 words in the original 65-letter alphabet including the identity hold. At gate index $`1+8a+b`$, the two sign triples are indexed lexicographically with $`+1`$ before $`-1`$ on each coordinate. Each cycle starts from twice a primitive integer seed. At phase $`j`$ assign a globally distinct odd prime $`q_j`$ and make the intended row's scale $`q_{j+1}/q_j`$, with wrap at the end of the cycle. The replay checks the designated successor and all rows at each tagged state $`q_jv_j`$. The only other passing row at a tagged state is the final scale-one identity. All 1414 tagged states are distinct, giving exact first returns within the cap. The untagged coordinate-unit launch selects only the final identity. Hence the same single table realizes the probability laws above. At spans in the upper interval, the pinned lag-23 separator is nonnegative on all period-41 Fourier atoms. The rational corner bounds give its pairing with $`b`$ below $`-29{,}000`$, uniformly. Thus 24 stations are strictly excluded there. [Pinned lag-23 separator](https://github.com/the-omega-institute/trureturing-experiments/blob/c4c298bb2df6f48e01685e8b4cbe3e3cdd543df1/experiments/omega-native-stationary-cap41/stationary-cap41-native.py)
+
+## The Fourier facet and its crossing
+
+Put
+```math
+ \Lambda=\{0\}\cup\{h/p:2\le p\le41,\ 1\le h\le p/2,\ (h,p)=1\}.
+```
+Let $`a(q)=(1-\cos(2\pi jq))_{j=1}^{22}`$. The Fourier relaxation of the normalized 22-lag vector is the convex hull of $`a(q)`$ for $`q\in\Lambda`$. For a stationary native law, average over a common period. Finite Fourier expansion and Parseval then express its deficit vector as a convex combination of these columns. Because $`u=(\Delta/M)b`$, the relaxed constraint on $`b`$ is a nonnegative mixture of the nonconstant columns with total weight at most $`M/\Delta`$.
+
+The following 21 fractions, listed in increasing order, form the nonconstant zero set $`S`$ of the separating functional:
+```math
+ 1/41,\ 2/29,\ 1/14,\ 4/35,\ 3/26,\ 4/25,\ 5/31,\ 8/39,\ 7/34,\ 1/4,\ 10/39,
+ \ 5/17,\ 8/27,\ 14/41,\ 13/38,\ 5/13,\ 12/31,\ 3/7,\ 16/37,\ 10/21,\ 11/23 .
+```
+For $`x_q=\cos(2\pi q)`$ set $`F(x)=(x-1)\prod_{q\in S}(x-x_q)`$. The first fraction in $`S`$ is the least positive fraction in $`\Lambda`$. Each of the ten successive pairs after it consists of neighbors in $`\Lambda`$. The replay verifies these finite ordering facts exactly. Thus $`F(x_q)>0`$ at every other allowed node. In the real Chebyshev basis write $`F=\sum_{j=0}^{22}f_j T_j`$. Since $`F(1)=0`$, its value at $`x_q`$ is $`\sum_{j=1}^{22}(-f_j)a_j(q)`$. Write $`\mathbf c=(c_j)`$ for these coefficients after a positive common scaling to $`\sum_j jc_j=-1`$. The replay uses $`xT_j=(T_{j-1}+T_{j+1})/2`$ for $`j\ge1`$ and $`xT_0=T_1`$ to bound the coefficients, verifies that the scaling exists, and verifies $`2\sum_j j^2|c_j|<1000`$.
+
+Define $`H(T)=\mathbf c\cdot b(T)`$. Its derivative is strictly positive for $`0<T\le0.00026595`$. In fact
+```math
+ (tR'(t)-R(t))=\int_0^t vR''(v)\,dv
+```
+has absolute value at most $`2t^2`$. Differentiating $`-R(j\Delta)/\Delta`$ with respect to $`T`$ consequently has absolute value at most $`2j^2/41`$. The main logarithm contributes $`1/(2T)`$ to $`H'`$, which dominates the combined error $`1000/41`$ throughout this range. The replay gives $`H(0.00026590)<-29\cdot10^{-6}`$ and $`H(0.00026595)>63\cdot10^{-6}`$. The intermediate value theorem gives exactly one root $`\tau`$ there and strict Fourier exclusion for every $`0<T<\tau`$.
+
+The 21 columns at $`S`$ restricted to the first 21 rows form an invertible matrix $`A`$. Indeed, $`1-T_j(x)`$, $`1\le j\le21`$, form a basis of the degree-at-most-21 polynomials that vanish at 1. If a polynomial in this space vanishes at all 21 distinct nodes $`x_q`$ as well, it has 22 distinct roots and is zero. The rational replay obtains an independent inverse bound by perturbing a rational midpoint matrix within its interval enclosure. At every span in the stated bracket, all coordinates of $`A^{-1}b_{1:21}`$ exceed $`1/200`$, and their normalized sum is below $`1/100`$. At $`T=\tau`$ the 22nd lag also matches because $`H(\tau)=0`$, every used column is annihilated by $`\mathbf c`$, and $`c_{22}\ne0`$ by the degree of $`F`$. Add the remaining probability at $`q=0`$. This gives the exact Fourier law at $`\tau`$.
+
+Add any one allowed nonconstant node outside $`S`$, for example $`q=1/2`$, and use all 22 rows. The same polynomial argument makes this square system invertible. The new coordinate is $`H(T)/F_c(x_{1/2})`$, where $`F_c`$ is the positively scaled $`F`$. It vanishes at $`\tau`$ and is positive immediately to its right. The other coordinates and the positive constant mass persist by continuity. Thus the Fourier relaxation matches the 23-station target on some right-hand interval.
+
+## Why the native closure misses the facet
+
+For a native word of full tagged length $`p`$, let $`W_j`$ be the prefix product of its rational orthogonal letters. The real seed lies in the rational fixed subspace of the return product $`W_p`$. Its unnormalized position vector over one cycle thus belongs to a rational subspace $`E\subset\mathbb R^{4p}`$ of dimension $`d\le4`$. For a word with a nonzero order-41 frequency one must have $`p=41`$. Such a word has at least $`\lceil20/d\rceil\ge5`$ order-41 frequency pairs, even with a real seed. To see this, use the real cyclotomic field $`\mathbb Q(\cos(2\pi/41))`$. The paired Fourier projections have entries in this field, since each scalar block of a projector is $`2\cos(2\pi h(j-k)/41)/41`$ times the identity. Restrict $`E`$ by the linear equations that all pairs outside the support of the given vector vanish. Scalar extension of a row-reduced basis gives a vector over the cyclotomic field obeying these support restrictions and having a nonzero order-41 pair. Its Galois conjugates lie in the field extension of $`E`$ and permute the 20 pairs transitively. They collectively contain all 20 pairs. A basis of at most $`d`$ of these conjugates contains their entire support union, because projection is linear. Every conjugate has the same support cardinality, giving the lower bound.
+
+Take the convex hull of the unit real-seed periodic atoms in 22 lags. It is compact because there are finitely many words of length at most 41, each fixed-seed unit sphere is compact, and the ambient lag space is finite dimensional. It contains the closure of the native class by the stationary phase average. At $`\tau`$, any representation in this convex hull has nonnegative spectral weights. Since the separating functional vanishes on the target and is strictly positive on all nonzero nodes outside $`S`$, each atom of positive mixture weight has no frequencies outside $`S`$ other than zero. But $`S`$ contains exactly two order-41 pairs, at $`1/41`$ and $`14/41`$. The support bound therefore forces both order-41 weights to vanish in every such atom. The uniquely determined nonconstant weights on $`S`$, from the first 21 lags and the invertibility of $`A`$, are positive at both pairs. This is a contradiction.
+
+Continuity of the normalized deficit curve $`u(T)=(T/(41M))b(T)`$ and compactness of the enclosing native deficit set give an open neighborhood of $`\tau`$ in which the native 23-station exclusion persists. The lower-interval integer table supplies exact matching on 22 stations throughout a right-hand subinterval of this neighborhood. Together with Fourier exclusion below $`\tau`$, this proves the stated native cutoff. The location of the first native match on 23 stations beyond this neighborhood remains open.
+
+## Exact replay
+
+Download the pinned [kernel and interval verifier](https://github.com/the-omega-institute/trureturing-experiments/blob/c4c298bb2df6f48e01685e8b4cbe3e3cdd543df1/experiments/omega-native-stationary-cap41/stationary-cap41-native.py) next to the supplied word list. The raw source and replay command are:
+
+```sh
+curl -fL https://raw.githubusercontent.com/the-omega-institute/trureturing-experiments/c4c298bb2df6f48e01685e8b4cbe3e3cdd543df1/experiments/omega-native-stationary-cap41/stationary-cap41-native.py -o stationary-cap41-native.py
+python3 -I -B verify.py stationary-cap41-native.py
+```
+
+The command verifies the SHA-256 of the dependency and runs the original certificate before the new checks. The new finite checks use integer guard arithmetic, exact rational matrices, and outward rational intervals. The derivative and support arguments are written proofs using the pinned kernel declarations.
