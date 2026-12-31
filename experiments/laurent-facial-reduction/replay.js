@@ -30,3 +30,21 @@ if(!S.map(r=>r.reduce(add,zero)).every(is0))throw Error("stress balances");
 const G10=Array.from({length:10},(_,i)=>Array.from({length:10},(_,j)=>i&&j?G[i-1][j-1]:zero));
 if(!mm(S,G10).flat().every(is0))throw Error("stress equilibrium");
 console.log("PASS determinant",d.map(String),"kernel 45 entries; omitted 50 zeros; rank2 cancellation; stress; integer edges",k,"irrational free",m);
+
+// Explicit 9x9 supported lift of scaled rank2 second step; avoid division
+// by representing 2W2 (offdiagonal functional coefficients directly).
+const W2=Array.from({length:9},()=>Array.from({length:9},()=>zero));
+const diagTerm=(i,c)=>{W2[i][i]=add(W2[i][i],mul(q(2),c))};
+const edgeTerm=(i,j,c)=>{W2[i][j]=add(W2[i][j],c);W2[j][i]=add(W2[j][i],c)};
+const L=q(20,4),la=q(8),mu=q(12,4);
+diagTerm(0,q(10,10));diagTerm(1,q(2,2));diagTerm(2,q(4));diagTerm(3,q(4));diagTerm(4,q(6,2));diagTerm(5,q(6,2));
+for(const [i,j] of [[2,4],[2,5],[3,4],[3,5]])edgeTerm(i,j,q(-4,-4));
+edgeTerm(6,7,neg(la));edgeTerm(6,8,neg(mu));edgeTerm(1,2,L);edgeTerm(1,4,L);edgeTerm(0,3,neg(la));edgeTerm(3,4,neg(la));edgeTerm(0,5,neg(mu));edgeTerm(2,5,neg(mu));
+if(!miss.every(([i,j])=>is0(W2[i][j])))throw Error("second-step mask");
+const target=U.map((u,i)=>U.map((w,j)=>mul(q(2),add(mul(q(2,2),mul(u,w)),mul(V[i],V[j])))));
+const compress=mm(mm(C,W2),tr(C));
+if(!compress.every((r,i)=>r.every((v,j)=>eq(v,target[i][j]))))throw Error("second-step lift");
+let pairing=zero;
+for(let i=0;i<9;i++)for(let j=0;j<9;j++)pairing=add(pairing,mul(W2[i][j],G[i][j]));
+if(!is0(pairing))throw Error("second-step affine pairing");
+console.log("PASS explicit second-step supported lift, 36 compression entries, trace zero");
