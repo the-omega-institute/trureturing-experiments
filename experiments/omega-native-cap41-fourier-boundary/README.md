@@ -12,7 +12,7 @@ A 1,929-row table extends the 22-station window through 0.000266087888 and the 2
 
 The 22-station Fourier relaxation matches on the closed span [5.576, 5.578] × 10⁻¹¹ while the native stationary closure has maximum absolute Gram-entry error greater than 10⁻¹⁶. The sharp local two-increment constant gives 23-station exclusion through 0.000266096, extending the 22-station window on the same 1,929-row table. [Explicit native gaps and replays](explicit-native-gaps.md)
 
-Different primitive seeds on the same 1,929 ordered rows extend exact 22-station matching down to 6.26 × 10⁻⁹ and exact 23-station matching down to 0.00065751. The first 23-station matching infimum over all native tables lies in (0.000266096, 0.00065751). [Earlier matching windows on the same table](earlier-native-windows.md)
+Across all legal starts of the same 1,929-row table, the first-match infima lie in (5.43, 5.46) × 10⁻⁹ for 22 stations and (0.0006570, 0.00065715) for 23 stations. Exact matches hold on [5.46 × 10⁻⁹, 0.000266096] and [0.00065715, 0.00620], respectively. The full native stationary closure excludes the next station count on each interval. Over all native tables, the first 23-station matching infimum lies in (0.000266096, 0.00065715). [Fixed-table proof and exact replay](common-table-first-matches.md) · [Earlier matching windows](earlier-native-windows.md)
 
 ## Arithmetic enclosure
 
