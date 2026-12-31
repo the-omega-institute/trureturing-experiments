@@ -71,7 +71,7 @@ def pairing(row, lo, hi, log_corner=None, step_corner=None):
 
 data = json.loads(Path(__file__).with_name("words.json").read_text())
 words = data["words"]
-assert len(words) == 69 and len(data["bases"]) == len(limits)
+assert len(words) == 70 and len(data["bases"]) == len(limits)
 doubled = tuple(tuple(tuple(int(2*v) for v in row) for row in g)
                 for g in K["LETTERS"])
 assert len(set(doubled)) == 65
@@ -102,7 +102,7 @@ def verify_guard(cycles):
     const = len(states)
     states.append((1, 0, 0, 0))
     rows.append((1, 2, 0, const))
-    assert const == 1576 and len(states) == len(set(states))
+    assert const == 1583 and len(states) == len(set(states))
     for i, state in enumerate(states):
         good = []
         for j, (num, den, g, nxt) in enumerate(rows):
@@ -120,7 +120,54 @@ def deficit(cycle, lag):
     return Q(sum(sum((u-v)**2 for u, v in zip(row, cycle[(j+lag) % p]))
                  for j, row in enumerate(cycle)), 2*p*s)
 
+def checked_inverse(matrix):
+    size = len(matrix)
+    inverse = K["inverse"](matrix)
+    assert all(sum(matrix[i][k]*inverse[k][j] for k in range(size)) == int(i == j)
+               for i, j in product(range(size), repeat=2))
+    return inverse
+
+
 verify_guard(cycles)
+frontier_basis = (5, 27, 30, 31, 32, 33, 35, 36, 39, 40, 42, 43, 44, 45, 47, 52, 60, 61, 62, 63, 64, 68)
+frontier_indices = range(1, 23)
+columns = [[deficit(cycle, j) for j in frontier_indices] for cycle in cycles]
+frontier_inverse = checked_inverse([
+    [columns[index][j - 1] for index in frontier_basis] for j in frontier_indices
+])
+crossing_coordinate = 9
+normal = frontier_inverse[crossing_coordinate]
+support_values = [sum(a*b for a, b in zip(normal, column)) for column in columns]
+assert min(support_values[:69]) == 0 and support_values[:69].count(0) == 24
+assert support_values[frontier_basis[crossing_coordinate]] == 1
+assert words[69] == [[0, 1, 0, 0], [37, 21, 34, 28, 28, 64, 10]]
+assert columns[69] == [Q(x, 7) for x in (6, 6, 10, 10, 6, 6, 0)*3 + (6,)]
+assert support_values[69] == Q(-36476255753559648716421605715, 10113744927682684630050524438)
+
+frontier_lo, frontier_hi = Q("0.00084685"), Q("0.0008469")
+ramp = -sum(j*y for j, y in enumerate(normal, 1))
+derivative_error = Q(2, cap) * sum(j*j*abs(y) for j, y in enumerate(normal, 1))
+assert ramp / (2 * frontier_hi) > derivative_error
+assert pairing(normal, frontier_lo, frontier_lo).hi < Q("-0.001")
+assert pairing(normal, frontier_hi, frontier_hi).lo > Q("0.004")
+for log_end, step_end in product((frontier_lo, frontier_hi), repeat=2):
+    weights = [pairing(row, frontier_lo, frontier_hi, log_end, step_end)
+               for row in frontier_inverse]
+    assert min(w.lo for i, w in enumerate(weights) if i != crossing_coordinate) > 0
+    assert sum(w.hi for w in weights)*frontier_hi/(cap*M.lo) < 1
+print(f"First 69-word match: the unique root in ({frontier_lo}, {frontier_hi}).")
+
+extension_lo = Q("0.00084665")
+added_coordinates = [sum(a*b for a, b in zip(row, columns[69]))
+                     for row in frontier_inverse]
+for log_end, step_end in product((extension_lo, frontier_hi), repeat=2):
+    extra = Q("0.038") if log_end == extension_lo else Q("0.014")
+    weights = [pairing(row, extension_lo, frontier_hi, log_end, step_end) - extra*u
+               for row, u in zip(frontier_inverse, added_coordinates)]
+    assert min(w.lo for w in weights) > Q(1, 1000)
+    assert (extra + sum(w.hi for w in weights))*frontier_hi/(cap*M.lo) < Q(1, 40)
+print(f"One table matches 23 stations for {extension_lo} <= T <= {frontier_hi}.")
+
 bridge_low = (0, 1, 28, 29, 30, 31, 32, 33, 35, 36, 37, 38, 39, 41, 42, 43, 44, 45, 46, 47, 53, 58)
 bridge_high = (0, 1, *range(28, 48))
 retimed_bases = (
@@ -129,13 +176,17 @@ retimed_bases = (
     (5, 26, 27, 30, 31, 32, 34, 36, 39, 40, 41, 42, 43, 44, 47, 52, 60, 61, 62, 63, 64, 68),
     (5, 26, 27, 30, 31, 32, 34, 36, 39, 40, 41, 42, 43, 44, 47, 52, 60, 61, 62, 63, 64, 68),
 )
-bridge_ends = tuple(map(Q, ("0.0008485", "0.00096605", "0.0009661", "0.000967", "0.001")))
+bridge_ends = (frontier_hi, *map(Q, ("0.000847", "0.0008485", "0.00096605",
+                                      "0.0009661", "0.000967", "0.001")))
+assert extension_lo < frontier_lo < frontier_hi == bridge_ends[0]
 assert bridge_ends[-1] == limits[1][1]
 bridges = tuple(zip(bridge_ends, bridge_ends[1:]))
 original_windows = tuple(zip(
     limits, data["bases"], (Q(1, 40), Q(1, 500)), (Q(7, 500), Q(13, 100))
 ))
 bridge_bases = (
+    (frontier_basis,) * 4,
+    (frontier_basis, frontier_basis, retimed_bases[0], retimed_bases[0]),
     retimed_bases,
     (bridge_low,) * 4,
     (bridge_low,) * 4,
@@ -151,9 +202,7 @@ for (m, lo, hi), bases, slack, max_mass in (*original_windows, *bridge_windows):
         assert len(indices) == len(set(indices)) == m
         assert all(0 <= k < len(cycles) for k in indices)
         D = [[deficit(cycles[k], j) for k in indices] for j in range(1, m+1)]
-        inverse = K["inverse"](D)
-        assert all(sum(D[i][k]*inverse[k][j] for k in range(m)) == int(i == j)
-                   for i, j in product(range(m), repeat=2))
+        inverse = checked_inverse(D)
         weights = [pairing(row, lo, hi, log_end, step_end) for row in inverse]
         assert min(x.lo for x in weights) > slack
         assert sum(x.hi for x in weights)*hi/(cap*M.lo) < max_mass
@@ -165,9 +214,9 @@ def separator_lower(weights, phase):
 assert min(separator_lower(wider, phase) for phase in frequencies[1:]) > Q(1, 2)
 _, lo, hi = limits[1]
 assert max(pairing(wider, lo, hi, a, b).hi for a, b in product((lo, hi), repeat=2)) < -29_000
-for lo, hi in bridges:
+for lo, hi in ((extension_lo, frontier_hi), *bridges):
     assert max(pairing(wider, lo, hi, a, b).hi for a, b in product((lo, hi), repeat=2)) < -3_000_000
-print(f"The same lag-23 separator excludes 24 stations on [{bridge_ends[0]}, {limits[1][2]}].")
+print(f"The same lag-23 separator excludes 24 stations on [{extension_lo}, {limits[1][2]}].")
 
 def multiply_linear(cheb, alpha, beta):
     coefficients = [I(0) for _ in range(len(cheb) + 1)]
