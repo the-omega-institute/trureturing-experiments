@@ -59,7 +59,7 @@ Reweight the lag-one law by the signed deficit $`1-c`$ and normalize by $`d_1>0`
 
 ## The matching construction
 
-Choose a reduced $`p/q`$ attaining $`\rho_\alpha(R)`$. For all sufficiently large $`R`$, $`p/q`$ has the sign of α and $`|p/q|\le|\alpha|+1`$. Choose a positive-product sign triple with $`\gamma=\operatorname{sgn}\alpha`$ and take
+Choose a reduced $`p/q`$ attaining $`\rho_\alpha(R)`$. For all sufficiently large $`R`$, $`p/q`$ has the sign of α and $`|p/q|\le|\alpha|+1`$. Choose a positive-product sign triple with $`\gamma={\rm sgn}\alpha`$ and take
 ~~~math
  A=p-\gamma q,\qquad B=p+\gamma q .
 ~~~
