@@ -324,7 +324,35 @@ width = leakage/100_000
 assert 2000*width < Q(63, 10**6)
 assert Q(31,500) - 2000*width/leakage > Q(1,25)
 assert boundary_lo/(cap*Q(1,20)*75) > Q(1,10**6)
-print(f"Explicit native exclusion width beyond tau: {width}.")
+print(f"Order-41 leakage alone certifies native exclusion width {width} beyond tau.")
+
+# verify_order23.rs certifies the residual estimate at beta_center.
+order23_node = Q(11, 23)
+assert [q for q in zeros if q.denominator == 23] == [order23_node]
+assert 2*order23_node.denominator > cap
+beta = 2*cosine(order23_node)
+beta_center = Q(-2029, 1024)
+beta_error = Q(1, 2048)
+assert abs_upper(beta-beta_center) < beta_error
+assert -2 <= beta.lo and beta.hi < -1
+window_energy_ratio = Q(1, 500_000)
+assert (Q(2, 1024)-beta_error)**2 > window_energy_ratio
+period_energy_ratio = 2*window_energy_ratio
+order23_leakage = 3*period_energy_ratio/64
+
+order23_index = zeros.index(order23_node)
+row_error = perturbation*inverse_norm
+order23_readout = [I(value)+I(-row_error, row_error) for value in B[order23_index]]
+assert sum(map(abs_upper, order23_readout)) < 10
+assert pairing(order23_readout, boundary_lo, boundary_hi).lo > Q(1, 10)
+assert 20*order23_leakage < 1
+order23_width = Q(1, 10**14)
+assert 2000*order23_width < Q(63, 10**6)
+margin = order23_leakage/5000-2000*order23_width
+assert 2+order23_leakage/50 < 3
+assert boundary_lo/(cap*Q(1, 20)) > Q(1, 10**4)
+assert margin*Q(1, 10**4)/3 > Q(5, 10**16)
+print(f"Order-23 residual certifies native exclusion width {order23_width} beyond tau.")
 
 extra_frequency = Q(1,22)
 relaxed_hi = Q(3,10_000)
