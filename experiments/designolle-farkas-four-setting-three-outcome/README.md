@@ -1,0 +1,3 @@
+# Exact four-setting three-outcome lower certificate and strict physical gap
+
+Run `python verify-coefficients.py` and `python verify-positivity.py` from this folder (Python 3.12, SymPy exact arithmetic). The compressed certificate SHA256 cf00c849257103294b8b0223e7fa60d13a8bb5da529cf775ae0a22a7fa4ab5ee; raw JSON SHA256 d54e935af75f4e69428fdcf695e57d486413cbb2f15a50819a5d7d077fdd913a. Both actual Gram blocks 20/127 strictly positive by rational enclosure, exact Bareiss, and 147 positive leading minors. Exact literal parent/marginal identities and contact spans independently passed. The proof of strict physical gap is in the companion source. Does not determine the hierarchy upper or full conjecture.
