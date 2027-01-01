@@ -1,12 +1,13 @@
 # Certificates used by written proofs of Omega Unification
 
-Three written proofs in *Omega Unification* use finite computations. The programs here recompute them with exact rationals or Arb balls. Each section below states the setting, the claim and why the computed inequalities give it, so that it can be read without the book.
+Several written proofs in *Omega Unification* use finite computations. The programs here recompute them with exact integer and rational arithmetic, Arb balls, or numerical sampling followed by exact checks. Each section below states the setting, the claim and why the computed inequalities give it, so that it can be read without the book.
 
 | Program | Place in the book | What it certifies | Checks |
 | --- | --- | --- | ---: |
 | [six-prime-clocks.py](six-prime-clocks.py) | Appendix D, *Prime-power weights at critical spectral bandwidth*: the six-prime cube and the discrimination of six-prime clocks | Least spacing of the 64 sums of $\pm(\log p)/\sqrt p$, and the three coefficients of the optimal success probability | 10 |
 | [height-dependent-clock.py](height-dependent-clock.py) | Appendix G.8.1, height-dependent zero-clock preparations. The bounds on $F(a)$ and $\Delta_a$ also serve §15.5, signed redraw bias | $\Delta_a>1.0940$ at $a=(\log2)/3$ and the listed spectral mass | 7 |
 | [prime-register-selection.py](prime-register-selection.py) | Appendix G.8.1, minimal stable selections of the six prime registers | Inverse constants $48$ and $20$, and common zeros of the symbols for $\{2,7\}$ and $\{2,3,5\}$ | 15 |
+| [clairaut-holonomy-replay.py](clairaut-holonomy-replay.py) | Appendix G.10, *Common clocks and different transports on the minimal arc body* | Rational comparison rotations, exact order-sensitive Hopf images and one guarded integer replay | Four scales |
 
 The interval calculation behind the two singular delays and the condition number of the zero-controlled tangent frame (Appendix G.8.1) is [tangent_frame_clock.py](../../ch39-omega-research/replay/route-readout-certificates/tangent_frame_clock.py) in the chapter 39 archive.
 
@@ -48,15 +49,22 @@ For a prime $p$ let $q=p^{-1/2}$ and $(T_{p,n}x)_j=\sum_{m\le n/j}mq^{m-1}x_{jm}
 
 On both boxes $|\chi(p)|\le p^{-0.0001}$ at every prime, hence $|\chi(k)|\le k^{-0.0001}$. The truncation $x_j=\chi(j)$, $j\le n$, then has $x_1=1$ and outputs of size $O(n^{-0.0001})$. Spreading $-\sum_{j\le n}x_j$ over $n$ further entries makes the total zero, changes each output by $O(n^{-0.0001})$ and turns $x$ into a multiple of a difference of two probability vectors. So neither set is stable, and neither is any subset of them. The program checks that the subsets of $\{2,3,5,7,11,13\}$ containing none of $\{11\},\{13\},\{3,7\},\{5,7\}$ are exactly the subsets of $\{2,7\}$ and of $\{2,3,5\}$.
 
+## Clairaut comparison holonomy
+
+The script constructs two pairs of short forward one- and two-join paths with shared geometric data through numerical shooting. It then samples and reflects rational normals exactly. At each of four scales, integer comparisons verify regular-belt registration, nonparallel axes, traces strictly between two and three, and distinct meridional Hopf images for the two orders with equal Spin half-traces. At scale 0.08, the guarded commutator has 208 exact transitions with primes 19, 53, 59 and 61. The script checks each selected rule, exact coordinate divisibility, the final tangent action and the halt.
+
+The continuous comparison paths are treated in the written proof. The shooting and scaled-gap comparisons use floating point. The exact certificate applies to the rational inverse-Gauss samples and the executed word.
+
 ## Running
 
-Run from the repository root. `six-prime-clocks.py` uses only the Python standard library, and the other two need python-flint 0.9.0. Each prints `PASS <n> checks` and exits with status 0 when all checks pass.
+Run from the repository root. `six-prime-clocks.py` uses only the Python standard library, and the other two need python-flint 0.9.0. The three prime programs print `PASS <n> checks`. The Clairaut replay uses the standard library and prints the transition and holonomy checks. Each exits with status 0 when its checks pass.
 
 ```sh
 python3 experiments/omega-unification/written-proof-certificates/six-prime-clocks.py
 python3 experiments/omega-unification/written-proof-certificates/height-dependent-clock.py
 python3 experiments/omega-unification/written-proof-certificates/height-dependent-clock.py zeros1
 python3 experiments/omega-unification/written-proof-certificates/prime-register-selection.py
+python3 -B experiments/omega-unification/written-proof-certificates/clairaut-holonomy-replay.py
 ```
 
 Without the table the height program computes the zeros itself, which takes about a minute and a half. The others finish in about a second.
