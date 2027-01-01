@@ -84,4 +84,3 @@ for mask in range(1,64):
     assert all(any(i in S for i in e) for S in covers if len(S)==k for e in H)
 assert cnt=={1:22,2:40,3:1},cnt
 print('PASS exact determinants, reduced lengths, all Hessian entries, 63 edge masks:',cnt)
-
