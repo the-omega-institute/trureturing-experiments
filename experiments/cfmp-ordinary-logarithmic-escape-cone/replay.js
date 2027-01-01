@@ -1,0 +1,11 @@
+const opp=[[0,3],[1,4],[2,5]],tri=[[0,1,5],[0,2,4],[1,2,3],[3,4,5]];
+function criterion(u){let p=opp.map(([i,j])=>u[i]+u[j]),pmax=Math.max(...p),tops=p.map((x,i)=>x===pmax?i:-1).filter(i=>i>=0),T=Math.max(...tri.map(ids=>ids.reduce((s,i)=>s+u[i],0)));if(tops.length>=2||T>=2*pmax)return {ok:true,w:0,kind:tops.length>=2?"tie":"triangle"};let i=tops[0],pair=opp[i];if(u[pair[0]]!==0&&u[pair[1]]!==0)return {ok:false};let p2=Math.max(...p.filter((_,j)=>j!==i)),m=Math.max(pmax+p2,T);return {ok:true,w:2*pmax-m,kind:"singleton"};}
+function deltaBig(u,b,w){b=BigInt(b);let den=10n*b**BigInt(w),x=u.map(v=>(den+1n)*b**BigInt(v)),P=opp.map(([i,j])=>x[i]*x[j]);let delta=den**4n-x.reduce((s,a)=>s+a*a*den*den,0n)-2n*tri.reduce((s,ids)=>s+ids.reduce((p,i)=>p*x[i],1n)*den,0n)+P.reduce((s,a)=>s+a*a,0n)-2n*(P[0]*P[1]+P[0]*P[2]+P[1]*P[2]);return {delta,x,den};}
+const perms=(a)=>a.length===0?[[]]:a.flatMap((x,i)=>perms(a.filter((_,j)=>i!==j)).map(p=>[x,...p]));const ps=perms([0,1,2,3]).map(p=>({p,s:p.reduce((v,x,i)=>v+p.slice(i+1).filter(y=>y<x).length,0)%2?-1n:1n}));
+function direct(x,d){let g=[[d,-x[0],-x[1],-x[2]],[-x[0],d,-x[5],-x[4]],[-x[1],-x[5],d,-x[3]],[-x[2],-x[4],-x[3],d]];return ps.reduce((s,{p,s:sg})=>s+sg*p.reduce((a,j,i)=>a*g[i][j],1n),0n);}
+let counts={tie:0,triangle:0,singleton:0,excluded:0},detTests=0,expanded=0;
+for(let code=0;code<5**6;code++){let u=[],z=code;for(let i=0;i<6;i++){u.push(z%5);z=Math.floor(z/5)}let c=criterion(u);counts[c.ok?c.kind:"excluded"]++;for(let b of c.ok?[1,2,16,256]:[256]){let r=deltaBig(u,b,c.ok?c.w:0);if((r.delta<0n)!==c.ok)throw Error("sign");detTests++;if(b===2||b===256){if(r.delta!==direct(r.x,r.den))throw Error("expansion");expanded++}}}
+let owners=[];for(let a=0;a<3;a++)for(let b=5;b<8;b++)owners.push([a,3,4,b,8,9]);
+let carrier=0,carrierExcluded=0,carrierTests=0;
+for(let mask=0;mask<(1<<10);mask++){let w=Array.from({length:10},(_,i)=>(mask>>i)&1),cs=owners.map(row=>criterion(row.map(i=>w[i])));if(cs.some(c=>!c.ok)){carrierExcluded++;continue}carrier++;let W=Math.max(...cs.map(c=>c.w));for(let row of owners)for(let b of [1,2,256]){if(deltaBig(row.map(i=>w[i]),b,W).delta>=0n)throw Error("carrier");carrierTests++}}
+console.log({counts,detTests,expanded,carrier,carrierExcluded,carrierTests});
