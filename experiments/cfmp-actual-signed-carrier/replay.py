@@ -49,4 +49,3 @@ for row in product(range(3),repeat=6):
    if e not in shared: assert row.count(e)<6
    occ+=1
 print('PASS exact regular Gram and collar strip margin, signed budget',nchecks,'threshold',tc,'six-slot occurrence controls',occ)
-

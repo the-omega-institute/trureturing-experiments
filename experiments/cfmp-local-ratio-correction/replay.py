@@ -32,4 +32,3 @@ assert s.trigsimp(KA[2,2]+4*s.cos(3*d/2)*s.cos(d/2)**3,method='fu')==0
 assert Q(243,50000)<Q(1,24)
 assert Q(9,2)*Q(1,10000)*(2+48+4)==Q(243,10000)
 print('PASS exact determinant, cofactor-angle limits, spacelike equal-distance sign, 99 rational controls, principal cofactor factors, strict ratio constants')
-
