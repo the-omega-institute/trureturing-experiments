@@ -1,0 +1,3 @@
+'D5.S0.Computability.WordNetwork.Q6After500.terminalTagRightEntryFloor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
