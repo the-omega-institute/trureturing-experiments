@@ -1,6 +1,6 @@
 # Time and tape lower bounds for the fixed six-state identity request
 
-The input is the [original 953-bit request](../n3-identity-finite-windows/original/identity.nat), with SHA-256 `77c4d2eaa1964af7b5121780e8d7e319cc28f195706c237feb7c70fd93619ab5`. It is the same closed identity example at atom 0, with source checker budget 222529 and evaluator budget 155971. This record supports the original physical machine entries in the joint resource account of §38.59.1.1 of *Geometric Intuition for Quantum Computing*.
+The input is the [original 953-bit request](../n3-identity-finite-windows/original/identity.nat), with SHA-256 `77c4d2eaa1964af7b5121780e8d7e319cc28f195706c237feb7c70fd93619ab5`. It is the same closed identity example at atom 0, with source checker budget 222529 and evaluator budget 155971. This record supports the original physical machine entries in the joint resource account of §38.59.2.1 of *Geometric Intuition for Quantum Computing*.
 
 | Quantity | Kernel-checked bound | Scope |
 | --- | ---: | --- |
