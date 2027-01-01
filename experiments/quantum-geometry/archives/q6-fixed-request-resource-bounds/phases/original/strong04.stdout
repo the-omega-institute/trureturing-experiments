@@ -1,0 +1,6 @@
+StrongTerminalBudget.lean:32:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+'D5.S0.Computability.WordNetwork.Q6After500.originalStrongTerminalBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
