@@ -1,0 +1,2 @@
+mode=accept boundaries=7681 continuation_ticks=7680 first_boundary=512 last_boundary=8192 distinct_graphs=14
+scan_interval=(-174, 43) touched_interval=(-174, 43) final_offset=0 final_state=1 next_scan=1 bounded_tape_sides=513,513
