@@ -1,0 +1,3 @@
+'D5.S0.Computability.WordNetwork.Q6After500.dividerTicksExact' depends on axioms: [propext]
+'D5.S0.Computability.WordNetwork.Q6After500.coveredCellsExact' depends on axioms: [propext, Quot.sound]
+'D5.S0.Computability.WordNetwork.Q6After500.dividerCellsExact' depends on axioms: [propext, Quot.sound]

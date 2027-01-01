@@ -1,0 +1,1 @@
+'Q6.TerminalCost.indexFloor' depends on axioms: [propext, Quot.sound]

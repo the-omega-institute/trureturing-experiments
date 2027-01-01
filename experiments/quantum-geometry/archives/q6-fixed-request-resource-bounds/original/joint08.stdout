@@ -1,0 +1,14 @@
+CountedTimeSpace.lean:8:0: warning: Unscoped option maxHeartbeats is not allowed:
+Please scope this to individual declarations, as in
+```
+set_option maxHeartbeats in
+-- comment explaining why this is necessary
+example : ... := ...
+```
+
+Note: This linter can be disabled with `set_option linter.style.setOption false`
+CountedTimeSpace.lean:16:8: error: (kernel) excessive memory consumption detected
+'D5.S0.Computability.WordNetwork.Q6After500.fixedRequestTimeAndSpaceFloor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ fixedRequestTimeAndSpaceFloor]
