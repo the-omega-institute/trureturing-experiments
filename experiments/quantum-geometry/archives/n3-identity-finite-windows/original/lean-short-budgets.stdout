@@ -1,0 +1,5 @@
+'R5.ShortIdentity.both_short_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R5.ShortIdentity.both_outer_budgets_gt_512' depends on axioms: [propext, Classical.choice, Quot.sound]
+short-check raw-bits=953 check=222528 evaluation=155971 context=0 source-bits=60 normal-bits=60
+short-evaluation raw-bits=953 check=222529 evaluation=155970 context=0 source-bits=60 normal-bits=60
+shared-trace-runs=1 ticks=512 offset=4 state=0 next-scan=2 left=517 right=509 export_ns=67388295

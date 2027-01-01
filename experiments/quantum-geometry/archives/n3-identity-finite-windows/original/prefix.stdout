@@ -1,0 +1,2 @@
+mode=accept boundaries=513 ticks=512 distinct_graphs=16
+scan_interval=(-30, 14) final_offset=4 final_state=0 next_scan=2 bounded_tape_sides=517,509

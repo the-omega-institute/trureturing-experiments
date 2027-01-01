@@ -1,0 +1,3 @@
+'R5.BadIdentityNormal.prefix_with_original_tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R5.BadIdentityNormal.no_result_in_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R5.BadIdentityNormal.first_budget_gt_512' depends on axioms: [propext, Classical.choice, Quot.sound]
