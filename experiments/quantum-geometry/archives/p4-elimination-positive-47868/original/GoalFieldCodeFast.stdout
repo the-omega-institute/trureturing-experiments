@@ -1,0 +1,101 @@
+GoalFieldCodeFast.lean:14:0: error: 'field' not found in the provided declarations:
+D5.S0.Rewriting.TypedSKGoalCodec.readType_exact✝
+@D5.S0.Rewriting.TypedSKGoalCodec.readType._sparseCasesOn_2✝
+D5.S0.Rewriting.TypedSKGoalCodec.field.match_1.eq_1✝
+D5.S0.Rewriting.TypedSKGoalCodec.readField.match_3.splitter._redArg
+D5.S0.Rewriting.TypedSKGoalCodec.readContext._f✝
+D5.S0.Rewriting.TypedSKGoalCodec.readContext.eq_2✝
+D5.S0.Rewriting.TypedSKGoalCodec.readContext.match_3.eq_2✝
+D5.S0.Rewriting.TypedSKGoalCodec.readContext._boxed
+D5.S0.Rewriting.TypedSKGoalCodec.field.match_1.splitter✝
+D5.S0.Rewriting.TypedSKGoalCodec.readContext.eq_def✝
+D5.S0.Rewriting.TypedSKGoalCodec.readContext_complete✝
+D5.S0.Rewriting.TypedSKGoalCodec.field.match_1.splitter._redArg
+D5.S0.Rewriting.TypedSKGoalCodec.typeField✝
+D5.S0.Rewriting.TypedSKGoalCodec.field.match_1.eq_2✝
+D5.S0.Rewriting.TypedSKGoalCodec.readType.match_1.splitter✝
+D5.S0.Rewriting.TypedSKGoalCodec.readType.eq_1✝
+D5.S0.Rewriting.TypedSKGoalCodec.readField.match_3.eq_2✝
+D5.S0.Rewriting.TypedSKGoalCodec.readContext_sound✝
+D5.S0.Rewriting.TypedSKGoalCodec.readField.match_3.eq_1✝
+D5.S0.Rewriting.TypedSKGoalCodec.readField.match_3.eq_3✝
+D5.S0.Rewriting.TypedSKGoalCodec.readContext✝
+@D5.S0.Rewriting.TypedSKGoalCodec.readType._sparseCasesOn_2.else_eq✝
+D5.S0.Rewriting.TypedSKGoalCodec.A✝
+D5.S0.Rewriting.TypedSKGoalCodec.rest_lt_field✝
+D5.S0.Rewriting.TypedSKGoalCodec.readContext.eq_1✝
+D5.S0.Rewriting.TypedSKGoalCodec.B._closed_0
+Array.foldrMUnsafe.fold._at_.List.foldrTR._at_._private.D5.S0.Rewriting.TypedSKGoalCodec.0.D5.S0.Rewriting.TypedSKGoalCodec.contextFields.spec_0.spec_0._boxed
+D5.S0.Rewriting.TypedSKGoalCodec.readContext.match_3.eq_3✝
+@D5.S0.Rewriting.TypedSKGoalCodec.readContext_sound._simp_1_6✝
+D5.S0.Rewriting.TypedSKGoalCodec.readField.match_1.splitter._redArg
+D5.S0.Rewriting.TypedSKGoalCodec.readContext.match_3✝
+D5.S0.Rewriting.TypedSKGoalCodec.readType.match_1.eq_1✝
+D5.S0.Rewriting.TypedSKGoalCodec.contextFields✝
+D5.S0.Rewriting.TypedSKGoalCodec.readField.match_1.splitter✝
+@D5.S0.Rewriting.TypedSKGoalCodec.readType._sparseCasesOn_1✝
+D5.S0.Rewriting.TypedSKGoalCodec.readContext._unsafe_rec✝
+D5.S0.Rewriting.TypedSKGoalCodec.readContext.eq_3✝
+D5.S0.Rewriting.TypedSKGoalCodec.readContext.match_3.eq_1✝
+D5.S0.Rewriting.TypedSKGoalCodec.readField.match_3.splitter✝
+D5.S0.Rewriting.TypedSKGoalCodec.readContext.match_1.splitter✝
+D5.S0.Rewriting.TypedSKGoalCodec.A._closed_0
+D5.S0.Rewriting.TypedSKGoalCodec.typeField.eq_1✝
+D5.S0.Rewriting.TypedSKGoalCodec.readContext._sunfold✝
+D5.S0.Rewriting.TypedSKGoalCodec.readContext.match_3.splitter✝
+D5.S0.Rewriting.TypedSKGoalCodec.readContext.match_1.eq_1✝
+D5.S0.Rewriting.TypedSKGoalCodec.readContext.match_1.splitter._redArg
+D5.S0.Rewriting.TypedSKGoalCodec.readField.match_1.eq_1✝
+D5.S0.Rewriting.TypedSKGoalCodec.readContext.match_3.splitter._redArg
+D5.S0.Rewriting.TypedSKGoalCodec.readType.match_1.splitter._redArg
+D5.S0.Rewriting.TypedSKGoalCodec.readType.match_1.eq_2✝
+D5.S0.Rewriting.TypedSKGoalCodec.readType✝
+@D5.S0.Rewriting.TypedSKGoalCodec.readType._sparseCasesOn_1.else_eq✝
+D5.S0.Rewriting.TypedSKGoalCodec.readContext._closed_0
+D5.S0.Rewriting.TypedSKGoalCodec.B✝
+D5.S0.Rewriting.TypedSKGoalCodec.readType.match_1✝
+D5.S0.Rewriting.TypedSKGoalCodec.readContext.match_1✝
+@D5.S0.Rewriting.TypedSKGoalCodec.readContext_sound._simp_1_5✝
+Array.foldrMUnsafe.fold._at_.List.foldrTR._at_._private.D5.S0.Rewriting.TypedSKGoalCodec.0.D5.S0.Rewriting.TypedSKGoalCodec.contextFields.spec_0.spec_0
+GoalFieldCodeFast.lean:139:15: error(lean.unknownIdentifier): Unknown identifier `readField`
+
+Note: It is not possible to treat `readField` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+GoalFieldCodeFast.lean:140:23: error(lean.unknownIdentifier): Unknown identifier `readField.induct`
+GoalFieldCodeFast.lean:179:48: error(lean.unknownIdentifier): Unknown identifier `readField`
+
+Note: It is not possible to treat `readField` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+GoalFieldCodeFast.lean:184:2: error: No goals to be solved
+GoalFieldCodeFast.lean:201:66: error(lean.unknownIdentifier): Unknown identifier `readField`
+
+Note: It is not possible to treat `readField` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+GoalFieldCodeFast.lean:211:48: error(lean.unknownIdentifier): Unknown identifier `readField`
+GoalFieldCodeFast.lean:218:60: error(lean.unknownIdentifier): Unknown identifier `field`
+
+Note: It is not possible to treat `field` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+GoalFieldCodeFast.lean:227:18: error(lean.unknownIdentifier): Unknown identifier `contextFields`
+
+Note: It is not possible to treat `contextFields` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+GoalFieldCodeFast.lean:233:23: error(lean.unknownIdentifier): Unknown identifier `field`
+
+Note: It is not possible to treat `field` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+GoalFieldCodeFast.lean:242:20: error(lean.unknownIdentifier): Unknown identifier `readField`
+GoalFieldCodeFast.lean:243:6: error: Invalid alternative name `none`: Expected `nil` or `cons`
+GoalFieldCodeFast.lean:244:6: error: Invalid alternative name `some`: Expected `nil` or `cons`
+GoalFieldCodeFast.lean:242:6: error: Alternative `nil` has not been provided
+GoalFieldCodeFast.lean:242:6: error: Alternative `cons` has not been provided
+GoalFieldCodeFast.lean:262:23: error(lean.unknownIdentifier): Unknown identifier `field`
+
+Note: It is not possible to treat `field` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+GoalFieldCodeFast.lean:266:0: warning: declaration uses `sorry`
+GoalFieldCodeFast.lean:266:73: warning: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+GoalFieldCodeFast.lean:267:0: warning: declaration uses `sorry`
+GoalFieldCodeFast.lean:269:2: warning: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+GoalFieldCodeFast.lean:270:0: warning: declaration uses `sorry`
+GoalFieldCodeFast.lean:272:2: warning: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+GoalFieldCodeFast.lean:273:0: warning: declaration uses `sorry`
