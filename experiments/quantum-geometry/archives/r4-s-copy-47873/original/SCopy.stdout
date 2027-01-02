@@ -1,0 +1,2 @@
+'Roadmap45.R4SCopy.source_shape' depends on axioms: [propext]
+'Roadmap45.R4SCopy.recorded_r4_profile' depends on axioms: [propext, Classical.choice, Quot.sound]

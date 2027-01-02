@@ -1,0 +1,2 @@
+'Roadmap45.SCopyMovement.delete_shift_padded' depends on axioms: [propext, Quot.sound]
+'Roadmap45.SCopyMovement.delete_pass_padded' depends on axioms: [propext, Quot.sound]

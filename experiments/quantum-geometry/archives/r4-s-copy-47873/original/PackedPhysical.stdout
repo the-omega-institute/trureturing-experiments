@@ -1,0 +1,3 @@
+'Roadmap45.PackedReplay.source_profile' depends on axioms: [propext, Quot.sound]
+'Roadmap45.PackedReplay.check_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.PackedReplay.norm_physical' depends on axioms: [propext, Classical.choice, Quot.sound]

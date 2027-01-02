@@ -1,0 +1,3 @@
+'Roadmap45.R4SCopy.K2Long.source_short' depends on axioms: [propext, Quot.sound]
+'Roadmap45.R4SCopy.K2Long.source_stop' depends on axioms: [propext, Quot.sound]
+'Roadmap45.R4SCopy.K2Long.checking_all_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+SCopyCaptured.lean:32:0: warning: Definition `checked_profile` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+'Roadmap45.R4SCopy.Captured.captured_cells' depends on axioms: [propext]
+'Roadmap45.R4SCopy.Captured.captured_frame' depends on axioms: [propext, Quot.sound]
+'Roadmap45.R4SCopy.Captured.checked_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
