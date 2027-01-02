@@ -1,0 +1,15 @@
+# Rebuilding shared proof search with public evaluation laws
+
+This replay serves [P4](https://github.com/the-omega-institute/trureturing/issues/47868). It uses the shared-search program from [the previously published archive](https://github.com/the-omega-institute/trureturing-experiments/blob/e4d1b6fdfaa0f55b252efb8cd3b0c0786a8b066f/experiments/quantum-geometry/archives/p4-shared-request-47868/verification.md). The source proving the endpoint now uses public composition, pairing, projection and zero equations for `Code.eval`. In the 88 existing sources, 35 proofs changed and 53 files are reused byte for byte. The one new proof module is [EvalLaws](proofs/EvalLaws.lean). It preserves both the computed result and undefinedness.
+
+The closed syntax measurement is unchanged at 46,285,037 constructor occurrences, edge depth 164 and binary edge depth 164. The original statements and all 164 old axiom records are unchanged. The axiom records use only propext, Classical.choice and Quot.sound. Other pinned D5 implementation dependencies remain in use.
+
+## Rebuild
+
+Verify this directory with `sha256sum -c SHA256SUMS`. [Source selection](original/selection.tsv) lists 89 modules in dependency order. Take the 36 files under `proofs/` from this archive and take the other 53 from the repository commit named in the selection table. Verify the source digests. The [external object records](original/external-objects.tsv), [package identities](original/root-prefixes.tsv) and [module parts](original/observed-module-parts.tsv) identify the pinned inputs. Use the full D5 donor and full package roots from the same build. Some modules have companion interface or IR files that belong in those roots.
+
+Put a fresh, empty output directory at the head of the search path, followed only by the full external roots in [this order](original/root-order.txt). Supply the Lean toolchain recorded [here](original/toolchain.txt). Compile the selected modules in order with Lean arguments `--trust=0 -j1 -M4096 -o OUTPUT/MODULE.olean MODULE.lean`. The original replay used 75 seconds per target and one CPU. Do not reuse prior local output roots.
+
+The clean rebuild compiled all 89 targets. Every exit was 0 and stderr was empty for every target. The previous 88 stdout files match byte for byte, and EvalLaws has empty output. The [result table](original/results.tsv) sums to 195.785 seconds, with a maximum target time of 11.507 seconds. The elapsed times describe the replay on this host. See the [output and command digests](original/receipts.tsv), [syntax measurement](original/ProgramSize.stdout) and [original setup failure](original/first-setup.stderr). The initial wrapper looked for the wrong exit filename and stopped before starting Lean. The second wrapper checked the earlier recovered receipt and then ran this clean replay.
+
+The replay establishes reproducibility of the proof chain for the same search program. It does not supply a physical terminal-tape run or an independent production receipt.
