@@ -1,0 +1,68 @@
+seed 26992 8239
+contexts 1 0 rows 26992 keys 8239
+cohort 1 contexts 28979 rows 50096 keys 8250
+contexts 2 0 rows 50097 keys 8250
+cohort 2 contexts 12395 rows 57846 keys 8250
+contexts 3 0 rows 57847 keys 8250
+cohort 3 contexts 1659 rows 58554 keys 8250
+elimination 0 1
+elimination 1000 655
+elimination 2000 1138
+elimination 3000 1820
+elimination 4000 2194
+elimination 5000 2644
+elimination 6000 3125
+elimination 7000 3521
+elimination 8000 3638
+elimination 9000 3761
+elimination 10000 3938
+elimination 11000 3998
+elimination 12000 4061
+elimination 13000 4248
+elimination 14000 4625
+elimination 15000 4951
+elimination 16000 5282
+elimination 17000 5588
+elimination 18000 5663
+elimination 19000 5738
+elimination 20000 5826
+elimination 21000 5979
+elimination 22000 6112
+elimination 23000 6147
+elimination 24000 6212
+elimination 25000 6224
+elimination 26000 6389
+elimination 27000 6490
+elimination 28000 6596
+elimination 29000 6705
+elimination 30000 6777
+elimination 31000 6861
+elimination 32000 6964
+elimination 33000 7096
+elimination 34000 7148
+elimination 35000 7175
+elimination 36000 7189
+elimination 37000 7280
+elimination 38000 7323
+elimination 39000 7349
+elimination 40000 7403
+elimination 41000 7497
+elimination 42000 7544
+elimination 43000 7562
+elimination 44000 7703
+elimination 45000 7762
+elimination 46000 7788
+elimination 47000 7814
+elimination 48000 7825
+elimination 49000 7835
+elimination 50000 7857
+elimination 51000 7862
+elimination 52000 7863
+elimination 53000 7867
+elimination 54000 7902
+elimination 55000 7919
+elimination 56000 7921
+elimination 57000 8027
+elimination 58000 8028
+RANK 8028 FREE 222 INCONSISTENT False
+total contexts 43033

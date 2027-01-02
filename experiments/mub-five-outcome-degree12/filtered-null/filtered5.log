@@ -1,0 +1,21 @@
+sources 2480
+block 0 words 769
+relations 624
+eliminate 0 1
+quotient 0 rank 480 free 289
+block 1 words 925
+relations 504
+eliminate 0 1
+quotient 1 rank 417 free 508
+block 2 words 776
+relations 382
+eliminate 0 1
+quotient 2 rank 332 free 444
+block 3 words 606
+relations 250
+eliminate 0 1
+quotient 3 rank 226 free 380
+block 4 words 456
+relations 100
+eliminate 0 1
+quotient 4 rank 100 free 356
