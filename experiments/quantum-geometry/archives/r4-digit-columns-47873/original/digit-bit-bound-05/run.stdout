@@ -1,0 +1,6 @@
+some (3, 8)
+some (2, 5)
+none
+'Roadmap45.ReadoutWork.parseDigitColumns_result' depends on axioms: [propext, Quot.sound]
+'Roadmap45.ReadoutWork.parseDigitColumns_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.ReadoutWork.readValue_digitColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
