@@ -1,0 +1,2 @@
+'Roadmap45.Discovery.Batch.positive_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.Discovery.Batch.empty_class' depends on axioms: [propext, Classical.choice, Quot.sound]
