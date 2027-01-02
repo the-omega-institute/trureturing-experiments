@@ -1,1 +1,1 @@
-cmp: /home/auric/.local/share/heca/container-daemon/worktrees/4871db86/lucid-crane/.chrono-harness/state/roadmap-m-r/implementation/recent-round-evidence/round-45-20270102-0020/p4-seam-integration/shared-packet/proof-05/TraceDriverV3.stdout: No such file or directory
+cmp: p4-seam-integration/shared-packet/proof-05/TraceDriverV3.stdout: No such file or directory
