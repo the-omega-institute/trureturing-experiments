@@ -1,0 +1,4 @@
+BitmapOutputV3.lean:48:6: warning: Unused tactic linter: `change (marked old ((states u).get i) || _) = false` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Roadmap45.Discovery.bitmap_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

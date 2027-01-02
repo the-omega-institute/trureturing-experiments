@@ -1,0 +1,8 @@
+SlotJobV5.lean:76:51: warning: This simp argument is unused:
+  f
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [address, sub_value, pred, width, column, s, comp, fst, snd, slot]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Roadmap45.Discovery.emit_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
