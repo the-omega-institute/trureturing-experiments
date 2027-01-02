@@ -1,0 +1,8 @@
+ReadoutNumerical.lean:8:5: error: unknown namespace `BiTagTM0Tape`
+ReadoutNumerical.lean:44:67: error(lean.unknownIdentifier): Unknown identifier `TapeLists`
+
+Note: It is not possible to treat `TapeLists` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+'Roadmap45.ReadoutWork.ringOutput_length' depends on axioms: [sorryAx]
+'Roadmap45.ReadoutWork.readPresent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.ReadoutWork.countDigits_result' depends on axioms: [propext]
+'Roadmap45.ReadoutWork.countDigits_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

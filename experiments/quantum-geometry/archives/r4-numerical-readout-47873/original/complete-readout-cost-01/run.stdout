@@ -1,0 +1,39 @@
+CompleteReadoutCost.lean:25:6: error: Tactic `subst` failed: did not find equation for eliminating 'c'
+
+case cons.isTrue
+q n : ℕ
+tag : Fin (n + 2)
+c : BiTagClockwise.Config q n
+first : Fin q
+rest : List (Fin q)
+h✝ : tag = BiTagClockwise.terminal n
+read : some { state := tag, head := first, tail := rest } = some c
+⊢ c.ring = first :: rest
+CompleteReadoutCost.lean:58:62: error: Application type mismatch: The argument
+  read
+has type
+  (do
+      let ring ← some c
+      let tape ← BiTagTM0Ring.decodeClockwise ring
+      BiTagUniversalNumbering.readNumbered tape) =
+    some value
+but is expected to have type
+  BiTagUniversalNumbering.readNumbered native = some value
+in the application
+  And.intro read
+CompleteReadoutCost.lean:54:27: warning: This simp argument is unused:
+  decoded
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [halted, Option.bind_some] at read
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CompleteReadoutCost.lean:54:36: warning: This simp argument is unused:
+  Option.bind_some
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [halted, decoded] at read
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Roadmap45.ReadoutWork.readValue_parts' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Roadmap45.ReadoutWork.readValue_allowance' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
