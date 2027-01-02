@@ -1,0 +1,22 @@
+import K2Terminal
+import IndexedWindow
+import Batteries.Tactic.OpenPrivate
+
+set_option autoImplicit false
+set_option exponentiation.threshold 4096
+
+namespace Roadmap45.IndexedWindow.K2Witness
+open D5.S0.Computability.WordNetwork
+open D5.S0.Rewriting
+open TypedSKExecutableAcceptance (checkingTarget)
+open P4PreparedEliminationRoot (A Γ root)
+open TypedSKCodec (encodeResult encodeInput)
+open RandomAccessTape (Window IndexedAdvances)
+open LoadedCap (bits)
+open private read_place from WindowLoad
+
+theorem numericFrame : Roadmap45.IndexedWindow.frame 5 0 finish = 54295536054874008156929192443566173185111140802399545208477538054727750077339153449654334805169127372569697623170416618118302697538787514376715177894578088116160711394504118079821061362190439482756167037214506546846445085137025053243892199623758628127279640178278795391758728220225830033302012405768276049744 := by
+  decide +kernel
+
+#print axioms numericFrame
+end Roadmap45.IndexedWindow.K2Witness

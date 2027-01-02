@@ -1,0 +1,34 @@
+NegativeWireFields.lean:77:4: error(lean.unknownIdentifier): Unknown identifier `TypedSKGoalCodec.field`
+NegativeWireFields.lean:80:26: error(lean.unknownIdentifier): Unknown identifier `TypedSKGoalCodec.field`
+NegativeWireFields.lean:80:17: error: unsolved goals
+case cons
+suffix : Bits
+b : Bool
+bs : List Bool
+ih : sorry = payloadBits bs ++ false :: suffix
+⊢ payloadBits bs ++ false :: suffix = true :: b :: (payloadBits bs ++ false :: suffix)
+NegativeWireFields.lean:84:20: error(lean.unknownIdentifier): Unknown identifier `TypedSKGoalCodec.field`
+NegativeWireFields.lean:84:57: error: unsolved goals
+n : ℕ
+xs : Bits
+fits : n.bits.length ≤ fieldLimit
+stop :
+  Scalar.value writeBit (Nat.pair 0 (buffer (xs ++ payloadBits n.bits))) = buffer (xs ++ payloadBits n.bits ++ [false])
+⊢ buffer (xs ++ (payloadBits n.bits ++ [false])) = buffer (xs ++ (payloadBits ?payload ++ false :: ?suffix))
+
+case payload
+n : ℕ
+xs : Bits
+fits : n.bits.length ≤ fieldLimit
+stop :
+  Scalar.value writeBit (Nat.pair 0 (buffer (xs ++ payloadBits n.bits))) = buffer (xs ++ payloadBits n.bits ++ [false])
+⊢ Bits
+
+case suffix
+n : ℕ
+xs : Bits
+fits : n.bits.length ≤ fieldLimit
+stop :
+  Scalar.value writeBit (Nat.pair 0 (buffer (xs ++ payloadBits n.bits))) = buffer (xs ++ payloadBits n.bits ++ [false])
+⊢ Bits
+'D5.S0.Rewriting.P4NegativeWireFields.append_field' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
