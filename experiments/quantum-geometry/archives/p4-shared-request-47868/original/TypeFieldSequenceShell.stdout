@@ -1,0 +1,2 @@
+'D5.S0.Rewriting.TypeFieldSequenceShell.fields_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.TypeFieldSequenceShell.reader_goal' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1 @@
+'D5.S0.Rewriting.P4FormulaContextMask.project_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

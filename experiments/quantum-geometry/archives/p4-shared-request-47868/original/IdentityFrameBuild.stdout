@@ -1,0 +1,1 @@
+'D5.S0.Rewriting.IdentityFrameBuild.closed_atom_frame' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,85 @@
+AbstractGate.lean:83:26: warning: This simp argument is unused:
+  abstractHead
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [compact, h₁, h₂] at finished
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+AbstractGate.lean:83:40: warning: This simp argument is unused:
+  compact
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [abstractHead, h₁, h₂] at finished
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+AbstractGate.lean:83:49: warning: This simp argument is unused:
+  h₁
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [abstractHead, compact, h₂] at finished
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+AbstractGate.lean:83:53: warning: This simp argument is unused:
+  h₂
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [abstractHead, compact, h₁] at finished
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+AbstractGate.lean:86:18: warning: This simp argument is unused:
+  abstractHead
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [compact, h₁, h₂, h] at finished
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+AbstractGate.lean:86:32: warning: This simp argument is unused:
+  compact
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [abstractHead, h₁, h₂, h] at finished
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+AbstractGate.lean:86:41: warning: This simp argument is unused:
+  h₁
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [abstractHead, compact, h₂, h] at finished
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+AbstractGate.lean:86:45: warning: This simp argument is unused:
+  h₂
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [abstractHead, compact, h₁, h] at finished
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+AbstractGate.lean:88:18: warning: This simp argument is unused:
+  abstractHead
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [compact, h₁, h₂, h] at finished
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+AbstractGate.lean:88:32: warning: This simp argument is unused:
+  compact
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [abstractHead, h₁, h₂, h] at finished
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+AbstractGate.lean:88:41: warning: This simp argument is unused:
+  h₁
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [abstractHead, compact, h₂, h] at finished
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+AbstractGate.lean:88:45: warning: This simp argument is unused:
+  h₂
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [abstractHead, compact, h₁, h] at finished
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'D5.S0.Rewriting.P4AbstractionGate.exact' depends on axioms: [propext, Classical.choice, Quot.sound]

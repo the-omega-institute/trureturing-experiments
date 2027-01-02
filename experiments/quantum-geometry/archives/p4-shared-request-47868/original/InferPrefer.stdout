@@ -1,0 +1,207 @@
+InferPrefer.lean:85:33: warning: This simp argument is unused:
+  arg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [step, dispatch_value, workOut, valueOut, isApp, leafType, todo, values, job, tag, fields,
+    descendJobs, next, environment, ft, sd, machine, waiting, ite_false, id_eq, comp, pair, fst, snd, lit,
+    equalFlag_value, sub_value, visit, term, ready, Nat.unpair_pair, queue]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+InferPrefer.lean:85:38: warning: This simp argument is unused:
+  id_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [step, dispatch_value, workOut, valueOut, isApp, leafType, todo, values, job, tag, fields,
+    descendJobs, next, environment, ft, sd, machine, waiting, ite_false, arg, comp, pair, fst, snd, lit,
+    equalFlag_value, sub_value, visit, term, ready, Nat.unpair_pair, queue]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+InferPrefer.lean:93:47: warning: This simp argument is unused:
+  arg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, dispatch_value, workOut, valueOut, isApp, leafType, todo, values, job, tag, fields, marked, arrow,
+    kType, next, environment, ft, sd, machine, comp, pair, fst, snd, lit, equalFlag_value, push, visit, term, got, ast,
+    small, infer, queue, waiting, sub_value]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+InferPrefer.lean:94:23: warning: This simp argument is unused:
+  got
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, dispatch_value, workOut, valueOut, isApp, leafType, todo, values, job, tag, fields, marked, arrow,
+    kType, next, environment, ft, sd, machine, arg, comp, pair, fst, snd, lit, equalFlag_value, push, visit, term, ast,
+    small, infer, queue, waiting, sub_value]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+InferPrefer.lean:100:47: warning: This simp argument is unused:
+  arg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, dispatch_value, workOut, valueOut, isApp, leafType, todo, values, job, tag, fields, marked, arrow,
+    sType, next, environment, ft, sd, machine, comp, pair, fst, snd, lit, equalFlag_value, push, visit, term, got, ast,
+    small, infer, queue, waiting, sub_value]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+InferPrefer.lean:101:23: warning: This simp argument is unused:
+  got
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, dispatch_value, workOut, valueOut, isApp, leafType, todo, values, job, tag, fields, marked, arrow,
+    sType, next, environment, ft, sd, machine, arg, comp, pair, fst, snd, lit, equalFlag_value, push, visit, term, ast,
+    small, infer, queue, waiting, sub_value]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+InferPrefer.lean:110:39: warning: This simp argument is unused:
+  comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [toCompact, choose, pair, arg, fst, snd, lit, ast, small]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+InferPrefer.lean:139:21: warning: This simp argument is unused:
+  arg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [step, dispatch_value, workOut, valueOut, isApp, leafType, todo, values, job, tag, fields, lookup,
+    next, environment, ft, sd, machine, id_eq, comp, pair, fst, snd, lit, push, visit, term, Nat.unpair_pair, queue,
+    waiting, equalFlag_value, sub_value, ite_false, ite_true, infer]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+InferPrefer.lean:139:26: warning: This simp argument is unused:
+  id_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [step, dispatch_value, workOut, valueOut, isApp, leafType, todo, values, job, tag, fields, lookup,
+    next, environment, ft, sd, machine, arg, comp, pair, fst, snd, lit, push, visit, term, Nat.unpair_pair, queue,
+    waiting, equalFlag_value, sub_value, ite_false, ite_true, infer]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+InferPrefer.lean:158:23: warning: This simp argument is unused:
+  arg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, choose, dispatch_value, workOut, valueOut, isApp, leafType, equalFlag_value, tag, ready,
+    sub_value, waiting, todo, values, job, assembleValues, next, environment, ft, sd, machine, comp, pair, fst, snd,
+    lit, push, queue, small, applyTy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+InferPrefer.lean:163:63: warning: This simp argument is unused:
+  got
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, choose, dispatch_value, workOut, valueOut, isApp, leafType, equalFlag_value, tag, ready,
+    sub_value, waiting, todo, values, job, assembleValues, next, environment, ft, sd, machine, arg, comp, pair, fst,
+    snd, lit, push, queue, marked_ne_zero, small, ast, equalFlag_value, toCompact, toAST, pair_one, pair_two, applyTy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+InferPrefer.lean:163:75: warning: This simp argument is unused:
+  marked_ne_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, choose, dispatch_value, workOut, valueOut, isApp, leafType, equalFlag_value, tag, ready,
+    sub_value, waiting, todo, values, job, assembleValues, next, environment, ft, sd, machine, arg, comp, pair, fst,
+    snd, lit, push, got, queue, small, ast, equalFlag_value, toCompact, toAST, pair_one, pair_two, applyTy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+InferPrefer.lean:163:138: warning: This simp argument is unused:
+  pair_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, choose, dispatch_value, workOut, valueOut, isApp, leafType, equalFlag_value, tag, ready,
+    sub_value, waiting, todo, values, job, assembleValues, next, environment, ft, sd, machine, arg, comp, pair, fst,
+    snd, lit, push, got, queue, marked_ne_zero, small, ast, equalFlag_value, toCompact, toAST, pair_two, applyTy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+InferPrefer.lean:168:65: warning: This simp argument is unused:
+  got
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, choose, dispatch_value, workOut, valueOut, isApp, leafType, equalFlag_value, tag, ready,
+    sub_value, waiting, todo, values, job, assembleValues, next, environment, ft, sd, machine, arg, comp, pair, fst,
+    snd, lit, push, queue, marked_ne_zero, small, ast, equalFlag_value, toCompact, toAST, pair_one, pair_two, applyTy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+InferPrefer.lean:168:77: warning: This simp argument is unused:
+  marked_ne_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, choose, dispatch_value, workOut, valueOut, isApp, leafType, equalFlag_value, tag, ready,
+    sub_value, waiting, todo, values, job, assembleValues, next, environment, ft, sd, machine, arg, comp, pair, fst,
+    snd, lit, push, got, queue, small, ast, equalFlag_value, toCompact, toAST, pair_one, pair_two, applyTy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+InferPrefer.lean:168:150: warning: This simp argument is unused:
+  pair_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, choose, dispatch_value, workOut, valueOut, isApp, leafType, equalFlag_value, tag, ready,
+    sub_value, waiting, todo, values, job, assembleValues, next, environment, ft, sd, machine, arg, comp, pair, fst,
+    snd, lit, push, got, queue, marked_ne_zero, small, ast, equalFlag_value, toCompact, toAST, pair_one, applyTy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+InferPrefer.lean:173:27: warning: This simp argument is unused:
+  arg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [step, choose, dispatch_value, workOut, valueOut, isApp, leafType, equalFlag_value, tag, ready,
+    sub_value, waiting, todo, values, job, assembleValues, next, environment, ft, sd, machine, id_eq, comp, pair, fst,
+    snd, lit, push, queue, Nat.unpair_pair, ite_true, ite_false, Nat.succ_sub_succ_eq_sub, Nat.sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+InferPrefer.lean:173:32: warning: This simp argument is unused:
+  id_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [step, choose, dispatch_value, workOut, valueOut, isApp, leafType, equalFlag_value, tag, ready,
+    sub_value, waiting, todo, values, job, assembleValues, next, environment, ft, sd, machine, arg, comp, pair, fst,
+    snd, lit, push, queue, Nat.unpair_pair, ite_true, ite_false, Nat.succ_sub_succ_eq_sub, Nat.sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+InferPrefer.lean:174:10: warning: This simp argument is unused:
+  ite_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [step, choose, dispatch_value, workOut, valueOut, isApp, leafType, equalFlag_value, tag, ready,
+    sub_value, waiting, todo, values, job, assembleValues, next, environment, ft, sd, machine, arg, id_eq, comp, pair,
+    fst, snd, lit, push, queue, Nat.unpair_pair, ite_false, Nat.succ_sub_succ_eq_sub, Nat.sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+InferPrefer.lean:175:53: warning: This simp argument is unused:
+  equalFlag_value
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [small.eq_3, ast, Nat.unpair_pair, pair_one, ite_false, ite_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+InferPrefer.lean:231:19: warning: This simp argument is unused:
+  choose
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pair, boot, dispatch_value, remaining, initial, appInitial, appFlag, rawTag, rawTerm, preJobs,
+    rawChildren, comp, equalFlag_value, ft, sd, fst, snd, lit, term, request, sub_value, afterBoot, machine, queue,
+    visit, ready, termFuel, Nat.add_comm, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+InferPrefer.lean:256:20: warning: This simp argument is unused:
+  sd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [readValues, ft, values, arg, fst, snd, comp, machine, push, unpack_correct]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+InferPrefer.lean:256:36: warning: This simp argument is unused:
+  arg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [readValues, sd, ft, values, fst, snd, comp, machine, push, unpack_correct]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+InferPrefer.lean:256:46: warning: This simp argument is unused:
+  snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [readValues, sd, ft, values, arg, fst, comp, machine, push, unpack_correct]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'D5.S0.Rewriting.P4InferencePrefer.infer_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

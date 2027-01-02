@@ -1,0 +1,2 @@
+'D5.S0.Rewriting.P4FormulaIndex.search_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+actual fixed code matched 6 lookups, including a 512-bit value

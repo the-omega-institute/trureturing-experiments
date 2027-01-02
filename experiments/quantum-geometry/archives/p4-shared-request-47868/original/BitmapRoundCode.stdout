@@ -1,0 +1,14 @@
+'D5.S0.Rewriting.P4AddressCode.round_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+some 1
+some 3
+some 1
+some 9
+some 7
+'_private.BitmapRoundCode.0.D5.S0.Rewriting.P4AddressCode.fold_reads' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D5.S0.Rewriting.P4AddressCode.all_rows_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4AddressCode.update_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4AddressCode.iterate_round_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4AddressCode.frozen_trace_bitmap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4AddressCode.frozen_root_decision' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'D5.S0.Rewriting.GoalFrameSequenceFast.reader_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.GoalFrameSequenceFast.reader_success_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.GoalFrameSequenceFast.evaln_success_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.GoalFrameSequenceFast.reader_goal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.GoalFrameSequenceFast.reader_rejects_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.GoalFrameSequenceFast.goal_evaln_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+ShallowOrdinal.lean:40:6: warning: Variable name `payload` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _payload
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'D5.S0.Rewriting.P4ShallowOrdinal.code_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

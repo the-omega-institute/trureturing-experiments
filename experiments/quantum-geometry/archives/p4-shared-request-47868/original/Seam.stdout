@@ -1,0 +1,5 @@
+[(11916, 71013402, 49151, 16384), (11199, 62725599, 49151, 16384), (222529, 24759911714, 786431, 262144),
+  (155971, 12163710377, 786431, 262144)]
+'D5.S0.Rewriting.P4PositiveEndpoint.same_on_extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4PositiveEndpoint.upgraded_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4PositiveEndpoint.bound_slots' depends on axioms: [propext, Quot.sound]

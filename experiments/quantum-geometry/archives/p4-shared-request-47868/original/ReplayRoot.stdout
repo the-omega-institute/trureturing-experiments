@@ -1,0 +1,3 @@
+'Roadmap45.TermTable.root_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.TermTable.original_first_variable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.TermTable.absent_context' depends on axioms: [propext, Classical.choice, Quot.sound]

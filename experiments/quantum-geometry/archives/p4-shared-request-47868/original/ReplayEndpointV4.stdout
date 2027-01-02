@@ -1,0 +1,2 @@
+'Roadmap45.TermTable.endpoint_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.TermTable.missing_root' depends on axioms: [propext, Classical.choice, Quot.sound]

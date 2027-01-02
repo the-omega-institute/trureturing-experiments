@@ -1,0 +1,9 @@
+HeadMergeGate.lean:63:68: warning: This simp argument is unused:
+  comp_value
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [result, hasResult, resultType, resultTerm, guard_value, hasLeft, hasRight, leftEntry, rightEntry, first,
+    second, input, wire, combine, comp, fst, snd, pair, pair_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'D5.S0.Rewriting.P4MergeGuarded.exact' depends on axioms: [propext, Classical.choice, Quot.sound]

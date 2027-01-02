@@ -1,0 +1,5 @@
+'D5.S0.Rewriting.P4RootAddress.first_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4RootAddress.original_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4RootAddress.root_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4RootAddress.root_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4RootAddress.root_below_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

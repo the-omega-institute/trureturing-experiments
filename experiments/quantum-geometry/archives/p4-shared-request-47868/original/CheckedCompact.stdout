@@ -1,0 +1,15 @@
+CheckedCompact.lean:189:30: warning: This simp argument is unused:
+  snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [state, got, lit, compactAbstract, inferred, wire]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CheckedCompact.lean:189:35: warning: This simp argument is unused:
+  lit
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [state, got, snd, compactAbstract, inferred, wire]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'D5.S0.Rewriting.P4CheckedCompact.exact_compact_checked' depends on axioms: [propext, Classical.choice, Quot.sound]

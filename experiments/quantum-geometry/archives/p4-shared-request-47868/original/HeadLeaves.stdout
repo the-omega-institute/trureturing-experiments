@@ -1,0 +1,4 @@
+'D5.S0.Rewriting.P4AbstractLeaves.var_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4AbstractLeaves.var_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4AbstractLeaves.k_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4AbstractLeaves.s_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]

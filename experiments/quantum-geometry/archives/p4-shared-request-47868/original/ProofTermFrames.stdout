@@ -1,0 +1,4 @@
+'D5.S0.Rewriting.P4ProofTermFrames.var_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4ProofTermFrames.k_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4ProofTermFrames.s_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4ProofTermFrames.app_frame' depends on axioms: [propext, Classical.choice, Quot.sound]

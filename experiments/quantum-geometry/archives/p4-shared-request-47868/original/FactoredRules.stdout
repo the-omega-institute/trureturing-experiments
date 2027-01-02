@@ -1,0 +1,5 @@
+'D5.S0.Rewriting.P4FactoredRules.insert_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4FactoredRules.old_intro_address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4FactoredRules.expand_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4FactoredRules.source_intro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4FactoredRules.source_elimination' depends on axioms: [propext, Classical.choice, Quot.sound]
