@@ -1,0 +1,9 @@
+sources/SharedCosts.lean:import OutputWidth
+sources/SharedCosts.lean:import D5.S0.Computability.WordNetwork.TapeBoundaryAccounting
+sources/OutputWidth.lean:import BatchSummary
+sources/BatchSearch.lean:import SearchTotal
+sources/ExactBatchV5.lean:import ResourceEnvelopeV2
+sources/BatchSummary.lean:import ExactBatchV5
+sources/ResourceEnvelopeV2.lean:import BatchVerificationV5
+sources/ResourceEnvelopeV2.lean:import PublicProduction
+sources/BatchVerificationV5.lean:import BatchSearch

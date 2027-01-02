@@ -1,0 +1,2 @@
+'Roadmap45.Discovery.Batch.output_width_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.Discovery.Batch.absent_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
