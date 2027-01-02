@@ -1,0 +1,9 @@
+CopyReadback.lean:23:0: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+CopyReadback.lean:23:0: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+'_private.CopyReadback.0.captured_frame' does not depend on any axioms
+'_private.CopyReadback.0.captured_type' depends on axioms: [propext]
+'_private.CopyReadback.0.uses_parameter_twice' depends on axioms: [propext]

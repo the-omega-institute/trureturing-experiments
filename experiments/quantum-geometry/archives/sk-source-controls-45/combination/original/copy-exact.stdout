@@ -1,0 +1,3 @@
+'_private.CopyReadbackExact.0.captured_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.CopyReadbackExact.0.captured_type' depends on axioms: [propext]
+'_private.CopyReadbackExact.0.uses_parameter_twice' depends on axioms: [propext]

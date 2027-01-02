@@ -1,0 +1,25 @@
+SourceControls.lean:48:66: error(lean.unknownIdentifier): Unknown identifier `c`
+SourceControls.lean:56:74: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  run p (n + remaining) next
+in the target expression
+  (match Outcome.next next with
+    | Outcome.next next => run p (n + remaining) next
+    | Outcome.halt b t => some (Sum.inr (b, t))
+    | Outcome.invalid fault => some (Sum.inl fault)) =
+    run p remaining last
+
+case more
+p : Program 4008
+n✝ : ℕ
+c✝ last✝ : Config
+remaining n : ℕ
+c next last : Config
+move : tick p c = Outcome.next next
+steps : Advances p n next last
+ih : run p (n + remaining) next = run p remaining last
+⊢ (match Outcome.next next with
+    | Outcome.next next => run p (n + remaining) next
+    | Outcome.halt b t => some (Sum.inr (b, t))
+    | Outcome.invalid fault => some (Sum.inl fault)) =
+    run p remaining last
+'BooksMSourceControls.adjacent_budgets' depends on axioms: [propext, sorryAx, Quot.sound]
