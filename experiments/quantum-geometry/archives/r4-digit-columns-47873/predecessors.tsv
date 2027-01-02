@@ -1,0 +1,4 @@
+role	kernel_exit	wrapper_exit	original_source_sha256
+digit-bit-bound-01	1	1	978a22e62995c721335781bf4ab11cca04aa3c435c87c7c7af9b42c4fdfd831b
+digit-bit-bound-02	1	1	93b8ef06422ec05ec8d06f2a039abde3f202a1e014a03c7f987e0fa376137f49
+digit-bit-bound-03	1	1	484f797c9a2a3d7f924d40614acd8038e2531ab450426b564f7000d5576a61fc

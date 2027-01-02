@@ -1,0 +1,3 @@
+'Roadmap45.ReadoutWork.digitReceipt_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.ReadoutWork.receipt_digitColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.ReadoutWork.bounded_digitColumns' depends on axioms: [propext, Classical.choice, Quot.sound]

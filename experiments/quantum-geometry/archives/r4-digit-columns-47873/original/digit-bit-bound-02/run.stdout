@@ -1,0 +1,50 @@
+DigitBitBudget.lean:31:98: error: Tactic `rfl` failed: The left-hand side
+  Option.map Prod.fst (Option.map (fun x => (x.1 + x.1, x.2 + additionColumns x.1 x.1)) (parseDigitColumns tail✝))
+is not definitionally equal to the right-hand side
+  Option.map (fun n => n + n) (decodeDigits tail✝)
+
+case case2
+tail✝ : List Γ'
+ih1✝ : Option.map Prod.fst (parseDigitColumns tail✝) = decodeDigits tail✝
+⊢ Option.map Prod.fst (Option.map (fun x => (x.1 + x.1, x.2 + additionColumns x.1 x.1)) (parseDigitColumns tail✝)) =
+    Option.map (fun n => n + n) (decodeDigits tail✝)
+DigitBitBudget.lean:31:98: error: Tactic `rfl` failed: The left-hand side
+  Option.map Prod.fst
+    (Option.map (fun x => (x.1 + x.1 + 1, x.2 + additionColumns x.1 x.1 + additionColumns (x.1 + x.1) 1))
+      (parseDigitColumns tail✝))
+is not definitionally equal to the right-hand side
+  Option.map (fun n => n + n + 1) (decodeDigits tail✝)
+
+case case3
+tail✝ : List Γ'
+ih1✝ : Option.map Prod.fst (parseDigitColumns tail✝) = decodeDigits tail✝
+⊢ Option.map Prod.fst
+      (Option.map (fun x => (x.1 + x.1 + 1, x.2 + additionColumns x.1 x.1 + additionColumns (x.1 + x.1) 1))
+        (parseDigitColumns tail✝)) =
+    Option.map (fun n => n + n + 1) (decodeDigits tail✝)
+DigitBitBudget.lean:31:59: warning: This simp argument is unused:
+  ← Option.map_map
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all (config := { zetaDelta := true }) [decodeDigits, Function.comp_def]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+DigitBitBudget.lean:31:75: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all (config := { zetaDelta := true }) [decodeDigits, ← Option.map_map]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+DigitBitBudget.lean:50:13: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+DigitBitBudget.lean:50:13: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+DigitBitBudget.lean:107:37: error: unexpected identifier; expected ','
+'Roadmap45.ReadoutWork.parseDigitColumns_result' depends on axioms: [propext, sorryAx, Quot.sound]
+'Roadmap45.ReadoutWork.parseDigitColumns_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Roadmap45.ReadoutWork.readValue_digitColumns' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
