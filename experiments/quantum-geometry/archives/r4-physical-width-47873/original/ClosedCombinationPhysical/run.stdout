@@ -1,0 +1,6 @@
+'_private.ClosedCombinationPhysical.0.Roadmap45.ClosedCombinationPhysical.input_width' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Roadmap45.ClosedCombinationPhysical.closed_combination_physical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
