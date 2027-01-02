@@ -1,0 +1,3 @@
+'D5.S0.Rewriting.P4Radix.Checker.Wide.chunk_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4Radix.Checker.Wide.chunk_evaln' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4Radix.Checker.Wide.chunk_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

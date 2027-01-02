@@ -1,0 +1,3 @@
+'D5.S0.Rewriting.P4Radix.Six.bounded_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4Radix.Six.source_exact' depends on axioms: [propext, Quot.sound]
+'D5.S0.Rewriting.P4Radix.Six.run_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

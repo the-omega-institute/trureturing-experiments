@@ -1,0 +1,4 @@
+'D5.S0.Rewriting.P4CompactReplay.head_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4CompactReplay.tail_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4CompactReplay.push_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4CompactReplay.side_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'D5.S0.Rewriting.P4Radix.Checker.Wide.loop_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4Radix.Checker.Wide.prefix_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

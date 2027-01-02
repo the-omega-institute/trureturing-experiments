@@ -1,0 +1,2 @@
+'Roadmap45.IndexedWindow.replay_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.IndexedWindow.replay_halt' depends on axioms: [propext, Classical.choice, Quot.sound]

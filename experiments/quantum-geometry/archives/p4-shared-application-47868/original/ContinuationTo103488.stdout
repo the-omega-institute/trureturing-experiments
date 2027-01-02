@@ -1,0 +1,3 @@
+'Roadmap45.NormalFullContinuation.continuationTo103488' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.NormalFullContinuation.full_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.NormalFullContinuation.actualPrefix103488' depends on axioms: [propext, Classical.choice, Quot.sound]

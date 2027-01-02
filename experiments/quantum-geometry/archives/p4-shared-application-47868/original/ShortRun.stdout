@@ -1,0 +1,3 @@
+'D5.S0.Rewriting.P4Radix.Checker.exact_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4Radix.Checker.source_exact' depends on axioms: [propext]
+'D5.S0.Rewriting.P4Radix.Checker.split_run' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'Roadmap45.RandomAccessTape.Window.place_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.RandomAccessTape.Window.place_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.RandomAccessTape.valid_step' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+'_private.SourceReceipt.0.Roadmap45.SharedApplicationP1.checker_halt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.SourceReceipt.0.Roadmap45.SharedApplicationP1.normal_halt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Roadmap45.SharedApplicationP1.old_receipt_of_source_paths' depends on axioms: [propext, Classical.choice, Quot.sound]

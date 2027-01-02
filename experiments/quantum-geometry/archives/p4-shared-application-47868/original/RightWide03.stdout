@@ -1,0 +1,2 @@
+'D5.S0.Rewriting.P4Radix.Checker.right_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4Radix.Checker.right_tick' depends on axioms: [propext, Classical.choice, Quot.sound]

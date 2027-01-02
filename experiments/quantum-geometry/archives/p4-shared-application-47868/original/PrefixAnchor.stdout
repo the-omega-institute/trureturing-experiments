@@ -1,0 +1,3 @@
+'Roadmap45.NormalPrefixFirstBlock.start_state' depends on axioms: [propext, Quot.sound]
+'Roadmap45.NormalPrefixFirstBlock.start_tape' depends on axioms: [propext, Quot.sound]
+'Roadmap45.NormalPrefixFirstBlock.start_window' depends on axioms: [propext, Quot.sound]
