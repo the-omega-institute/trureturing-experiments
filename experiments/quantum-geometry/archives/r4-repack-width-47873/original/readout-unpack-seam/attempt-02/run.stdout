@@ -1,0 +1,14 @@
+UnpackSeam.lean:131:2: error: Type mismatch
+  result
+has type
+  (Nat.pair (Nat.pair (bitCode (encodeInput Γ t)) e.checkingFuel)
+        (Nat.pair e.evaluationFuel
+          (Nat.pair (bitCode (encodeResult (TypedSKCodec.Result.accepted a)))
+            (bitCode (encodeInput Γ e.normal))))).size ≤
+    2 * (4 * k)
+but is expected to have type
+  (pack (TypedSKProofWireBounds.request Γ a (t, e))).size ≤
+    8 *
+      max (2 * (wire.size + List.length (putTokens (contextTokens Γ))))
+        (bitCode (encodeResult (TypedSKCodec.Result.accepted a))).size
+'Roadmap45.R4ReadoutUnpack.terminal_request_width' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
