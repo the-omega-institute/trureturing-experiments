@@ -1,0 +1,2 @@
+'D5.S0.Rewriting.P4CompactSaturation.original_bitmap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4CompactSaturation.original_decision' depends on axioms: [propext, Classical.choice, Quot.sound]

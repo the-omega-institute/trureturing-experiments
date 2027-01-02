@@ -1,0 +1,2 @@
+'D5.S0.Rewriting.P4PositiveEndpoint.exact_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4PositiveEndpoint.exact_positive_decode' depends on axioms: [propext, Classical.choice, Quot.sound]

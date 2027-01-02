@@ -1,0 +1,3 @@
+'D5.S0.Rewriting.P4PositiveEndpoint.real_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4PositiveEndpoint.endpoint_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4PositiveEndpoint.singleton_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

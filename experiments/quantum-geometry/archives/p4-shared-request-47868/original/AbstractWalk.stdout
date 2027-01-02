@@ -1,0 +1,13 @@
+'_private.AbstractWalk.0.D5.S0.Rewriting.P4AbstractionWalk.compact_intro' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.AbstractWalk.0.D5.S0.Rewriting.P4AbstractionWalk.fallback_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.AbstractWalk.0.D5.S0.Rewriting.P4AbstractionWalk.assemble_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.AbstractWalk.0.D5.S0.Rewriting.P4AbstractionWalk.path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'D5.S0.Rewriting.P4AbstractionWalk.exact_abstract' depends on axioms: [propext, Classical.choice, Quot.sound]

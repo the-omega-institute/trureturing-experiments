@@ -1,0 +1,4 @@
+'D5.S0.Rewriting.P4RawRuleJoin.table_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4RawRuleJoin.original_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4RawRuleJoin.original_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4RawRuleJoin.rejected_table' depends on axioms: [propext, Classical.choice, Quot.sound]

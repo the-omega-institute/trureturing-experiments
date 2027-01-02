@@ -1,0 +1,4 @@
+'D5.S0.Rewriting.TypeFieldAST.reader_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.TypeFieldAST.reader_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.TypeFieldAST.reader_rejects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.TypeFieldAST.evaln_field' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'D5.S0.Rewriting.P4AbstractMerge.merge_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4AbstractMerge.original_application' depends on axioms: [propext, Classical.choice, Quot.sound]

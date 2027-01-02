@@ -1,0 +1,4 @@
+'Roadmap45.Discovery.PublicProduction.eval_extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.Discovery.PublicProduction.returned_extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.Discovery.PublicProduction.search_extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.Discovery.PublicProduction.verifier_lane' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'D5.S0.Rewriting.P4Positive.exact_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4Positive.marked_extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4Positive.exact_replay' depends on axioms: [propext, Classical.choice, Quot.sound]

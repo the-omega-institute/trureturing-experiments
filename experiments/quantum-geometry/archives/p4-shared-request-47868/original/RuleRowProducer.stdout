@@ -1,0 +1,4 @@
+'D5.S0.Rewriting.P4RuleRowProducer.arrow_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4RuleRowProducer.table_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4RuleRowProducer.original_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4RuleRowProducer.cell_original' depends on axioms: [propext, Classical.choice, Quot.sound]
