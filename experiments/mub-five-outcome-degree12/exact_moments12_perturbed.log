@@ -1,0 +1,7 @@
+exact affine candidate PASS 58554 source rows; coefficient denominator bits 48 max abs integer bits 48
+block 0 moments 7094 den bits 48
+block 1 moments 48805 den bits 48
+block 2 moments 121107 den bits 48
+block 3 moments 151931 den bits 48
+block 4 moments 83614 den bits 48
+PASS exact unitary moment bounds, all actual sector keys 162603

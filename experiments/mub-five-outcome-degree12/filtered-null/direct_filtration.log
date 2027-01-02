@@ -1,0 +1,16 @@
+PASS filtered null rank 0 3 0
+PASS filtered null rank 0 4 84
+PASS filtered null rank 0 5 480
+PASS filtered null rank 1 3 3
+PASS filtered null rank 1 4 39
+PASS filtered null rank 1 5 417
+PASS filtered null rank 2 3 2
+PASS filtered null rank 2 4 22
+PASS filtered null rank 2 5 332
+PASS filtered null rank 3 3 0
+PASS filtered null rank 3 4 15
+PASS filtered null rank 3 5 226
+PASS filtered null rank 4 3 0
+PASS filtered null rank 4 4 0
+PASS filtered null rank 4 5 100
+PASS all 15 exact filtered quotient ranks

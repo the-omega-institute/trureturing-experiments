@@ -1,0 +1,18 @@
+sources 240
+block 0 words 1
+relations 0
+quotient 0 rank 0 free 1
+block 1 words 13
+relations 3
+eliminate 0 1
+quotient 1 rank 3 free 10
+block 2 words 8
+relations 2
+eliminate 0 1
+quotient 2 rank 2 free 6
+block 3 words 6
+relations 0
+quotient 3 rank 0 free 6
+block 4 words 0
+relations 0
+quotient 4 rank 0 free 0

@@ -1,0 +1,20 @@
+sources 1200
+block 0 words 193
+relations 96
+eliminate 0 1
+quotient 0 rank 84 free 109
+block 1 words 85
+relations 45
+eliminate 0 1
+quotient 1 rank 39 free 46
+block 2 words 74
+relations 24
+eliminate 0 1
+quotient 2 rank 22 free 52
+block 3 words 60
+relations 15
+eliminate 0 1
+quotient 3 rank 15 free 45
+block 4 words 24
+relations 0
+quotient 4 rank 0 free 24
