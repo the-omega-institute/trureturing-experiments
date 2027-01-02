@@ -1,0 +1,78 @@
+BoundedRepack.lean:21:0: error: unknown module Roadmap45.R4ReadoutUnpack
+BoundedRepack.lean:26:8: error: unsolved goals
+case nil
+rest : Bits
+⊢ List.length rest + 1 = 1 + List.length rest
+BoundedRepack.lean:43:46: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≥ 1
+  e ≥ 1
+  d ≥ 0
+  c ≥ 0
+  a ≥ 0
+  a - c ≥ -1
+  a - d ≤ -1
+where
+ a := ↑(bitsValue (b :: bs)).size
+ c := ↑(b :: bs).length
+ d := ↑bs.length
+ e := ↑(Nat.bit false (bitsValue (b :: bs)))
+ f := ↑(bitsValue (b :: bs))
+BoundedRepack.lean:59:18: error: Tactic `decide` proved that the proposition
+  (true :: false :: field [] []).length ≤ (Nat.bit false (bitsValue (field [] []))).size.succ + 1
+is false
+BoundedRepack.lean:65:32: error(lean.unknownIdentifier): Unknown identifier `tokens_append`
+BoundedRepack.lean:84:37: error(lean.unknownIdentifier): Unknown identifier `tokens_append`
+BoundedRepack.lean:98:8: error(lean.unknownIdentifier): Unknown identifier `pair_cap`
+BoundedRepack.lean:121:18: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  o ≥ 0
+  n ≥ 0
+  m ≥ 0
+  m - o ≤ -1
+  l ≥ 0
+  k ≥ 0
+  k - 2*l ≥ 1
+  k - m ≤ 0
+  h ≥ 0
+  h - i ≥ 0
+  g ≥ 2
+  2*g - l ≤ 1
+  2*g - n ≥ 0
+  f ≥ 0
+  f - l ≥ 1
+  e ≥ 0
+  e + 2*g - l ≥ 0
+  d ≥ 0
+  d + 2*g - l ≤ 4
+  c ≥ 0
+  c - j ≥ 0
+  b - c ≥ 1
+where
+ b := ↑2 ^ width
+ c := ↑(TypedSKGoalCodec.encode Γ a)
+ d := ↑(List.length (putTokens (contextTokens Γ)))
+ e := ↑(bitsValue (contextFields Γ)).size
+ f := ↑(bitsValue raw).size
+ g := ↑(List.length xs)
+ h := ↑(bitsValue raw)
+ i := ↑2 ^ (List.length raw - 2)
+ j := ↑2 ^ (2 * (List.length raw - 2))
+ k := ↑(TypedSKGoalCodec.encode Γ a).size
+ l := ↑(List.length raw - 2)
+ m := ↑width
+ n := ↑(bitCode xs).size
+ o := ↑(bitCode (encodeResult (TypedSKCodec.Result.accepted a))).size
+BoundedRepack.lean:140:28: error(lean.unknownIdentifier): Unknown identifier `observation`
+
+Note: It is not possible to treat `observation` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+BoundedRepack.lean:140:50: error(lean.invalidDottedIdent): Invalid dotted identifier notation: The expected type of `.ok` could not be determined
+
+Hint: Using one of these would be unambiguous:
+  [apply] `Except.ok`
+  [apply] `EST.Out.ok`
+  [apply] `EStateM.Result.ok`
+  [apply] `Lean.Meta.Grind.CheckCoverageResult.ok`
+  [apply] `P4Radix.LoadCheck.ok`
+BoundedRepack.lean:146:26: error(lean.unknownIdentifier): Unknown identifier `result`
+BoundedRepack.lean:160:14: error(lean.unknownIdentifier): Unknown constant `bounded_repack`

@@ -1,0 +1,18 @@
+UnpackSeam.lean:43:4: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+UnpackSeam.lean:128:92: error: Application type mismatch: The argument
+  both
+has type
+  (Nat.pair e.evaluationFuel
+        (Nat.pair (bitCode (encodeResult (TypedSKCodec.Result.accepted a))) (bitCode (encodeInput Γ e.normal)))).size ≤
+    2 * (2 * k)
+but is expected to have type
+  Nat.size ?m.175 ≤ 4 * k
+in the application
+  pair_cap (Nat.pair (bitCode (encodeInput Γ t)) e.checkingFuel) ?m.175 (4 * k)
+    (have this := Decidable.byContradiction fun a_1 => decoded_pack_width._proof_1_3 Γ a wire t e checks a_1;
+    this)
+    both
+'Roadmap45.R4ReadoutUnpack.terminal_request_width' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

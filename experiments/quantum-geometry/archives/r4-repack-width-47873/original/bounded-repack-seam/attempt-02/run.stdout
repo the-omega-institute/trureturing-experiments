@@ -1,0 +1,7 @@
+BoundedRepack.lean:37:10: error: unsolved goals
+case nil.nil
+bound : [].length ≤ (bitsValue []).size + 2
+nz : [] ≠ [] → bitsValue [] ≠ 0
+⊢ 1 ≤ 2 + (bitsValue [false]).size
+BoundedRepack.lean:147:26: error(lean.unknownIdentifier): Unknown identifier `result`
+'Roadmap45.R4ReadoutUnpack.bounded_repack' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
