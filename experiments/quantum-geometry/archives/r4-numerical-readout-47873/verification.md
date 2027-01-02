@@ -24,4 +24,6 @@ Use the same original Lean 4.35.0 and full prerequisite object roots as the term
 The two complete synthetic layouts are verified by the kernel against the original readValue definition. A separate attempt to evaluate the generated layouts hit the 45-second limit before producing a value. That original timeout and its source are retained. The smaller native number inputs independently give 3 and none.
 The model ends at the numerical reader. Unpacking and classifying a proof request, producing a new loader tape, external proof transport, independent reception, wall-clock time and peak memory retain their original measurements and open conditions.
 
-Three archived inputs omit one final blank line. Append one newline to the listed files to restore the original source bytes. The [identity table](source-eof-recovery.tsv) records both digests.
+Some archived inputs omit one final blank line. Append one newline to the listed files to restore the original source bytes. The [identity table](source-eof-recovery.tsv) records both digests.
+
+The reader-budget witness includes the original `decodeHalt` and `decodeClockwise` equalities. These connect the specific letters and native tape used for the charge to the original word tape. The count remains a conservative allowance.

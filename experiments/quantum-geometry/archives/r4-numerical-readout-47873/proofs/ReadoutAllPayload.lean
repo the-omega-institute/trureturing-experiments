@@ -8,7 +8,7 @@ open D5.S0.Computability.WordNetwork
 open D5.S0.Rewriting
 open D5.S3.Quantum.Algebra.AffineWalsh
 open BiTagTM0Ring (TapeLists)
-open BiTagUniversalReduction (sourceLetters sourceControl)
+open BiTagUniversalReduction (sourceLetters sourceControl sourceNativeStates)
 open BiTagSixStateUniversal (readValue)
 open TypedSK (Ty)
 open TypedSKSixStateAcceptance (observation)
@@ -19,8 +19,10 @@ open Roadmap45.Discovery.Batch (charge receipt together cellLimit receipt_exists
 
 def readerBudget (t : Tape) (value units : Nat) : Prop :=
   ∃ (tag : Fin (sourceControl+2)) (letters : List (Fin sourceLetters))
-    (native : TapeLists (Fin 1250)),
+    (c : BiTagClockwise.Config sourceLetters sourceControl) (native : TapeLists (Fin 1250)),
     BiTagTerminalReadout.decodeWords sourceLetters (sourceControl+2) t = some (tag, letters) ∧
+    BiTagClockwise.decodeHalt ([], tag, letters) = some c ∧
+    BiTagTM0Ring.decodeClockwise (g:=1250) (k:=sourceNativeStates) c = some native ∧
     BiTagUniversalNumbering.readNumbered native = some value ∧
     units = (inspectWordTerminal sourceLetters (sourceControl+2) t).1 +
       postLetterAllowance letters.length (native.right.length + 1) ∧
@@ -28,8 +30,8 @@ def readerBudget (t : Tape) (value units : Nat) : Prop :=
 
 theorem readValue_budget (t : Tape) (value : Nat) (read : readValue t = some value) :
     ∃ units, readerBudget t value units ∧ units ≤ 15 * t.size + 1 := by
-  obtain ⟨tag,letters,native,decoded,numbered,visits,width⟩ := readValue_allowance t value read
-  refine ⟨_, ⟨tag,letters,native,decoded,numbered,rfl,width⟩,?_⟩
+  obtain ⟨tag,letters,c,native,decoded,halted,recovered,numbered,visits,width⟩ := readValue_allowance t value read
+  refine ⟨_, ⟨tag,letters,c,native,decoded,halted,recovered,numbered,rfl,width⟩,?_⟩
   unfold Tape.size at visits ⊢
   omega
 

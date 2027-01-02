@@ -69,15 +69,17 @@ def postLetterAllowance (letters nativeHeadRight : Nat) : Nat :=
 theorem readValue_allowance (t : Tape) (value : Nat)
     (read : BiTagSixStateUniversal.readValue t = some value) :
     ∃ (tag : Fin (sourceControl+2)) (letters : List (Fin sourceLetters))
-      (native : TapeLists (Fin 1250)),
+      (c : BiTagClockwise.Config sourceLetters sourceControl) (native : TapeLists (Fin 1250)),
       BiTagTerminalReadout.decodeWords sourceLetters (sourceControl+2) t = some (tag, letters) ∧
+      BiTagClockwise.decodeHalt ([], tag, letters) = some c ∧
+      BiTagTM0Ring.decodeClockwise (g:=1250) (k:=sourceNativeStates) c = some native ∧
       BiTagUniversalNumbering.readNumbered native = some value ∧
       (inspectWordTerminal sourceLetters (sourceControl+2) t).1 +
         postLetterAllowance letters.length (native.right.length + 1) ≤
         t.size + 14 * t.right.length + 1 ∧
       value.size ≤ native.right.length + 1 := by
-  obtain ⟨tag,letters,c,native,decoded,_,_,numbered,_,lengths,fits⟩ := readValue_parts t value read
-  refine ⟨tag,letters,native,decoded,numbered,?_,?_⟩
+  obtain ⟨tag,letters,c,native,decoded,halted,recovered,numbered,_,lengths,fits⟩ := readValue_parts t value read
+  refine ⟨tag,letters,c,native,decoded,halted,recovered,numbered,?_,?_⟩
   · have front := inspectWordTerminal_le sourceLetters (sourceControl+2) t
     unfold postLetterAllowance
     omega
