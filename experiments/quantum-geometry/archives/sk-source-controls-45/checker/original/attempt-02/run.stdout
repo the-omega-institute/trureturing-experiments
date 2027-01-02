@@ -1,0 +1,7 @@
+'BooksMSourceControls.adjacent_budgets' depends on axioms: [propext, Quot.sound]
+input trailing bits=8 initial=8 q=0 scan=2 cap=1000000 historical=none
+halt trailing budget=3778 short=3777 short_result=none decision=false payload=00 packed=40 q=385 scan=1 left=2 right=25 terminal=27 tick_scan_ns=2085287
+input identity-b bits=123 initial=123 q=0 scan=2 cap=1000000 historical=(some 867336)
+halt identity-b budget=867336 short=867335 short_result=none decision=true payload=10000000000100000000001001 packed=2030972053958789485317050295006 q=2833 scan=2 left=2 right=255 terminal=257 tick_scan_ns=466624354
+input last-k bits=67 initial=67 q=0 scan=2 cap=1000000 historical=(some 262219)
+halt last-k budget=262219 short=262218 short_result=none decision=false payload=01 packed=68 q=385 scan=1 left=2 right=143 terminal=145 tick_scan_ns=140612419
