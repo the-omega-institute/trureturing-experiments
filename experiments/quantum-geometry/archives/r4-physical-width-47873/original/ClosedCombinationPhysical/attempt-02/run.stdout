@@ -1,0 +1,12 @@
+ClosedCombinationPhysical.lean:19:29: error: Tactic `decide` proved that the proposition
+  2 ^ 2600 ≤ pack closedRequest
+is false
+ClosedCombinationPhysical.lean:23:8: error: (kernel) the kernel refused to evaluate `Nat.pow` because its second argument does not fit in a 32-bit unsigned integer
+'_private.ClosedCombinationPhysical.0.Roadmap45.ClosedCombinationPhysical.input_width' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Roadmap45.ClosedCombinationPhysical.closed_combination_physical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ closed_combination_physical]
