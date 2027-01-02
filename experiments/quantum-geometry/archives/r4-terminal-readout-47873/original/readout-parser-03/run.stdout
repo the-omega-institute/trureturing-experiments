@@ -1,0 +1,32 @@
+ReadoutParser.lean:129:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 0
+  a - c + 3*d ≤ -2
+where
+ a := ↑t.size
+ b := ↑(tapePass t).1
+ c := ↑(match none with
+    | none => ((tapePass t).1, none)
+    | some decoded => ((tapePass t).1 + (inspectTerminal q h decoded).1, (inspectTerminal q h decoded).2)).1
+ d := ↑t.right.length
+ReadoutParser.lean:134:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  b ≥ 0
+  3*b - c ≥ -1
+  a ≥ 0
+  a + 3*b - d ≤ -2
+where
+ a := ↑t.size
+ b := ↑t.right.length
+ c := ↑(inspectTerminal q h decoded).1
+ d := ↑(match some decoded with
+    | none => ((tapePass t).1, none)
+    | some decoded => ((tapePass t).1 + (inspectTerminal q h decoded).1, (inspectTerminal q h decoded).2)).1
+'Roadmap45.ReadoutWork.inspectWordTerminal_result' depends on axioms: [propext, Quot.sound]
+'Roadmap45.ReadoutWork.inspectWordTerminal_le' depends on axioms: [propext, sorryAx, Quot.sound]

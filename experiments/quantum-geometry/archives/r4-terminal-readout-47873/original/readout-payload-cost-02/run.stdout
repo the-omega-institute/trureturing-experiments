@@ -1,0 +1,5 @@
+(72, some (1, [1]))
+(6, none)
+(16, none)
+'Roadmap45.ReadoutWork.receipt_payload' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.ReadoutWork.bounded_payload' depends on axioms: [propext, Classical.choice, Quot.sound]

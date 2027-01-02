@@ -1,0 +1,116 @@
+ReadoutParser.lean:30:68: error: unsolved goals
+case case2
+q h : ℕ
+rest✝ : List Complexity.Symbol
+n✝ : ℕ
+xs✝ : List (Fin q)
+after✝ : ℕ × Option (List (Fin q)) := inspectBlocks q h rest✝ (n✝ + 1) xs✝
+ih1✝ : (inspectBlocks q h rest✝ (n✝ + 1) xs✝).2 = blocks q h rest✝ (n✝ + 1) xs✝
+⊢ after✝.2 = blocks q h (Complexity.Symbol.bit false :: rest✝) n✝ xs✝
+
+case case3
+q h : ℕ
+tail✝ : List Complexity.Symbol
+n✝ : ℕ
+xs✝ : List (Fin q)
+⊢ (if n✝ = 0 then none else some xs✝) = blocks q h (Complexity.Symbol.sep :: Complexity.Symbol.sep :: tail✝) n✝ xs✝
+
+case case4
+q h : ℕ
+rest✝ : List Complexity.Symbol
+n✝ : ℕ
+xs✝ : List (Fin q)
+x✝¹ : ∀ (tail : List Complexity.Symbol), rest✝ = Complexity.Symbol.sep :: tail → False
+inspected✝ : ℕ := if rest✝.isEmpty = true then 1 else 2
+x✝ : readLetter q h n✝ = none
+⊢ none = blocks q h (Complexity.Symbol.sep :: rest✝) n✝ xs✝
+
+case case5
+q h : ℕ
+rest✝ : List Complexity.Symbol
+n✝ : ℕ
+xs✝ : List (Fin q)
+x✝¹ : ∀ (tail : List Complexity.Symbol), rest✝ = Complexity.Symbol.sep :: tail → False
+inspected✝ : ℕ := if rest✝.isEmpty = true then 1 else 2
+a✝ : Fin q
+x✝ : readLetter q h n✝ = some a✝
+after✝ : ℕ × Option (List (Fin q)) := inspectBlocks q h rest✝ 0 (a✝ :: xs✝)
+ih1✝ : (inspectBlocks q h rest✝ 0 (a✝ :: xs✝)).2 = blocks q h rest✝ 0 (a✝ :: xs✝)
+⊢ after✝.2 = blocks q h (Complexity.Symbol.sep :: rest✝) n✝ xs✝
+
+case case6
+q h : ℕ
+head✝ : Complexity.Symbol
+tail✝ : List Complexity.Symbol
+x✝⁴ : ℕ
+x✝³ : List (Fin q)
+x✝² : head✝ = Complexity.Symbol.bit false → False
+x✝¹ : ∀ (tail : List Complexity.Symbol), head✝ = Complexity.Symbol.sep → tail✝ = Complexity.Symbol.sep :: tail → False
+x✝ : head✝ = Complexity.Symbol.sep → False
+⊢ none = blocks q h (head✝ :: tail✝) x✝⁴ x✝³
+ReadoutParser.lean:36:63: error: unsolved goals
+case case2
+q h : ℕ
+rest✝ : List Complexity.Symbol
+n✝ : ℕ
+xs✝ : List (Fin q)
+after✝ : ℕ × Option (List (Fin q)) := inspectBlocks q h rest✝ (n✝ + 1) xs✝
+ih1✝ : (inspectBlocks q h rest✝ (n✝ + 1) xs✝).1 ≤ 2 * rest✝.length
+⊢ 1 + after✝.1 ≤ 2 * (rest✝.length + 1)
+
+case case3
+q h : ℕ
+tail✝ : List Complexity.Symbol
+n✝ : ℕ
+xs✝ : List (Fin q)
+⊢ 2 ≤ 2 * (tail✝.length + 1 + 1)
+
+case case4
+q h : ℕ
+rest✝ : List Complexity.Symbol
+n✝ : ℕ
+xs✝ : List (Fin q)
+x✝¹ : ∀ (tail : List Complexity.Symbol), rest✝ = Complexity.Symbol.sep :: tail → False
+inspected✝ : ℕ := if rest✝.isEmpty = true then 1 else 2
+x✝ : readLetter q h n✝ = none
+⊢ inspected✝ ≤ 2 * (rest✝.length + 1)
+
+case case5
+q h : ℕ
+rest✝ : List Complexity.Symbol
+n✝ : ℕ
+xs✝ : List (Fin q)
+x✝¹ : ∀ (tail : List Complexity.Symbol), rest✝ = Complexity.Symbol.sep :: tail → False
+inspected✝ : ℕ := if rest✝.isEmpty = true then 1 else 2
+a✝ : Fin q
+x✝ : readLetter q h n✝ = some a✝
+after✝ : ℕ × Option (List (Fin q)) := inspectBlocks q h rest✝ 0 (a✝ :: xs✝)
+ih1✝ : (inspectBlocks q h rest✝ 0 (a✝ :: xs✝)).1 ≤ 2 * rest✝.length
+⊢ inspected✝ + after✝.1 ≤ 2 * (rest✝.length + 1)
+
+case case6
+q h : ℕ
+head✝ : Complexity.Symbol
+tail✝ : List Complexity.Symbol
+x✝⁴ : ℕ
+x✝³ : List (Fin q)
+x✝² : head✝ = Complexity.Symbol.bit false → False
+x✝¹ : ∀ (tail : List Complexity.Symbol), head✝ = Complexity.Symbol.sep → tail✝ = Complexity.Symbol.sep :: tail → False
+x✝ : head✝ = Complexity.Symbol.sep → False
+⊢ 1 ≤ 2 * (tail✝.length + 1)
+ReadoutParser.lean:128:15: warning: This simp argument is unused:
+  observed
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ReadoutParser.lean:132:15: warning: This simp argument is unused:
+  observed
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Roadmap45.ReadoutWork.inspectWordTerminal_result' depends on axioms: [propext, sorryAx, Quot.sound]
+'Roadmap45.ReadoutWork.inspectWordTerminal_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

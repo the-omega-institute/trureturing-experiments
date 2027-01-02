@@ -1,0 +1,136 @@
+ReadoutParser.lean:30:68: error: unsolved goals
+case case2
+q h : ℕ
+rest✝ : List Complexity.Symbol
+n✝ : ℕ
+xs✝ : List (Fin q)
+after✝ : ℕ × Option (List (Fin q)) := inspectBlocks q h rest✝ (n✝ + 1) xs✝
+ih1✝ : (inspectBlocks q h rest✝ (n✝ + 1) xs✝).2 = blocks q h rest✝ (n✝ + 1) xs✝
+⊢ after✝.2 = blocks q h rest✝ (n✝ + 1) xs✝
+
+case case5
+q h : ℕ
+rest✝ : List Complexity.Symbol
+n✝ : ℕ
+xs✝ : List (Fin q)
+inspected✝ : ℕ := 1 + min 1 rest✝.length
+a✝ : Fin q
+after✝ : ℕ × Option (List (Fin q)) := inspectBlocks q h rest✝ 0 (a✝ :: xs✝)
+x✝¹ : ∀ (tail : List Complexity.Symbol), ¬rest✝ = Complexity.Symbol.sep :: tail
+x✝ : readLetter q h n✝ = some a✝
+ih1✝ : (inspectBlocks q h rest✝ 0 (a✝ :: xs✝)).2 = blocks q h rest✝ 0 (a✝ :: xs✝)
+⊢ after✝.2 = blocks q h rest✝ 0 (a✝ :: xs✝)
+ReadoutParser.lean:32:22: warning: This simp argument is unused:
+  inspectBlocks
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [blocks]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ReadoutParser.lean:38:33: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  a ≥ 0
+  2*a - b ≥ 0
+  2*a - c ≤ -2
+where
+ a := ↑rest✝.length
+ b := ↑(inspectBlocks q h rest✝ (n✝ + 1) xs✝).1
+ c := ↑after✝.1
+ReadoutParser.lean:38:33: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  a ≥ 1
+  2*a - b ≥ 0
+  2*a - c ≤ -1
+where
+ a := ↑rest✝.length
+ b := ↑(inspectBlocks q h rest✝ 0 (a✝¹ :: xs✝)).1
+ c := ↑after✝.1
+ReadoutParser.lean:38:14: warning: This simp argument is unused:
+  inspectBlocks
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ReadoutParser.lean:81:2: error: unsolved goals
+case h_1
+q h : ℕ
+t : Complexity.Tape
+h✝ : 0 < h
+x✝ rest✝ : List Complexity.Symbol
+heq✝ :
+  (inspectBlanks t.right.reverse).2 =
+    Complexity.Symbol.bit false ::
+      Complexity.Symbol.bit false :: Complexity.Symbol.bit false :: Complexity.Symbol.sep :: rest✝
+⊢ (match (inspectBlanks t.right.reverse).2 with
+      |
+      Complexity.Symbol.bit false ::
+          Complexity.Symbol.bit false :: Complexity.Symbol.bit false :: Complexity.Symbol.sep :: rest =>
+        (t.right.length + (inspectBlanks t.right.reverse).1 + 4 + (inspectBlocks q h rest 0 []).1,
+          Option.map (fun xs => (⟨h - 1, ⋯⟩, xs)) (blocks q h rest 0 []))
+      | other => (t.right.length + (inspectBlanks t.right.reverse).1 + min 4 other.length, none)).2 =
+    Option.map (fun xs => (⟨h - 1, ⋯⟩, xs)) (blocks q h rest✝ 0 [])
+ReadoutParser.lean:91:4: error: Tactic `split` failed: Could not split an `if` or `match` expression in the goal
+
+Hint: Use `set_option trace.split.failure true` to display additional diagnostic information
+
+case isTrue
+q h : ℕ
+t : Complexity.Tape
+h✝ : 0 < h
+bound : (inspectBlanks t.right.reverse).1 + (inspectBlanks t.right.reverse).2.length ≤ t.right.length + 1
+⊢ (have trimmed := inspectBlanks t.right.reverse;
+      match trimmed.2 with
+      |
+      Complexity.Symbol.bit false ::
+          Complexity.Symbol.bit false :: Complexity.Symbol.bit false :: Complexity.Symbol.sep :: rest =>
+        have after := inspectBlocks q h rest 0 [];
+        (t.right.length + trimmed.1 + 4 + after.1, Option.map (fun xs => (⟨h - 1, ⋯⟩, xs)) after.2)
+      | other => (t.right.length + trimmed.1 + min 4 other.length, none)).1 ≤
+    3 * t.right.length + 1
+ReadoutParser.lean:116:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (tapePass ?t).2
+in the target expression
+  (have initial := tapePass t;
+      match initial.2 with
+      | none => (initial.1, none)
+      | some decoded =>
+        have final := inspectTerminal q h decoded;
+        (initial.1 + final.1, final.2)).2 =
+    (decodeTape t).bind (BiTagTerminalReadout.decode q h)
+
+q h : ℕ
+t : Tape
+⊢ (have initial := tapePass t;
+      match initial.2 with
+      | none => (initial.1, none)
+      | some decoded =>
+        have final := inspectTerminal q h decoded;
+        (initial.1 + final.1, final.2)).2 =
+    (decodeTape t).bind (BiTagTerminalReadout.decode q h)
+ReadoutParser.lean:122:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (tapePass ?t).2
+in the target expression
+  (have initial := tapePass t;
+      match initial.2 with
+      | none => (initial.1, none)
+      | some decoded =>
+        have final := inspectTerminal q h decoded;
+        (initial.1 + final.1, final.2)).1 ≤
+    t.size + 3 * t.right.length + 1
+
+q h : ℕ
+t : Tape
+⊢ (have initial := tapePass t;
+      match initial.2 with
+      | none => (initial.1, none)
+      | some decoded =>
+        have final := inspectTerminal q h decoded;
+        (initial.1 + final.1, final.2)).1 ≤
+    t.size + 3 * t.right.length + 1
+'Roadmap45.ReadoutWork.inspectWordTerminal_result' depends on axioms: [propext, sorryAx, Quot.sound]
+'Roadmap45.ReadoutWork.inspectWordTerminal_le' depends on axioms: [propext, sorryAx, Quot.sound]
