@@ -1,0 +1,9 @@
+'_private.ReadoutNumberExamples.0.Roadmap45.ReadoutWork.read_example' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.ReadoutNumberExamples.0.Roadmap45.ReadoutWork.numberNative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.ReadoutNumberExamples.0.Roadmap45.ReadoutWork.numberBroken' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

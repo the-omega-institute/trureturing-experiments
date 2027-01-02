@@ -1,0 +1,23 @@
+ReadoutNumerical.lean:17:16: error: `simp` made no progress
+ReadoutNumerical.lean:28:4: error: `simp` made no progress
+ReadoutNumerical.lean:33:15: warning: This simp argument is unused:
+  splitEdges
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only at read
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ReadoutNumerical.lean:43:14: warning: This simp argument is unused:
+  splitEdges
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ReadoutNumerical.lean:45:67: error(lean.unknownIdentifier): Unknown identifier `TapeLists`
+
+Note: It is not possible to treat `TapeLists` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+'Roadmap45.ReadoutWork.ringOutput_length' depends on axioms: [sorryAx]
+'Roadmap45.ReadoutWork.readPresent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.ReadoutWork.countDigits_result' depends on axioms: [propext]
+'Roadmap45.ReadoutWork.countDigits_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

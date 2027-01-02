@@ -1,0 +1,9 @@
+ReadoutNumerical.lean:124:6: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≤ 0
+where
+ a := ↑2 ^ [Γ'.cons].length
+'Roadmap45.ReadoutWork.ringOutput_length' depends on axioms: [propext, Quot.sound]
+'Roadmap45.ReadoutWork.clockwise_cells' depends on axioms: [propext, Quot.sound]
+'Roadmap45.ReadoutWork.readNumbered_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.ReadoutWork.decodeDigits_value' depends on axioms: [propext, sorryAx, Quot.sound]

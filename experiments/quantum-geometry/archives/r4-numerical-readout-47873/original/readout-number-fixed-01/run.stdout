@@ -1,0 +1,5 @@
+FixedNumericalReadout.lean:34:14: error: `simp` made no progress
+'Roadmap45.SharedApplicationP1.fixed_numerical_readers' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

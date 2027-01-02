@@ -1,0 +1,21 @@
+ReadoutNumerical.lean:114:10: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.99 = ?m.99
+but is expected to have type
+  True
+in the application
+  And.intro rfl
+ReadoutNumerical.lean:114:14: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.103 = ?m.103
+but is expected to have type
+  True
+in the application
+  And.intro rfl
+ReadoutNumerical.lean:122:16: error: `simp` made no progress
+'Roadmap45.ReadoutWork.ringOutput_length' depends on axioms: [propext, Quot.sound]
+'Roadmap45.ReadoutWork.clockwise_cells' depends on axioms: [propext, Quot.sound]
+'Roadmap45.ReadoutWork.readNumbered_work' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Roadmap45.ReadoutWork.decodeDigits_value' depends on axioms: [propext, sorryAx]
