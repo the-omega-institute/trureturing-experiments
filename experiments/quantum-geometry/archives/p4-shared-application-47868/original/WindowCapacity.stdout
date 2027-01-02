@@ -1,0 +1,3 @@
+'Roadmap45.IndexedWindow.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.IndexedWindow.body_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.IndexedWindow.all_bodies' depends on axioms: [propext, Classical.choice, Quot.sound]

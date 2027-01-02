@@ -1,0 +1,2 @@
+'Roadmap45.IndexedWindow.original_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.IndexedWindow.original_halt' depends on axioms: [propext, Classical.choice, Quot.sound]

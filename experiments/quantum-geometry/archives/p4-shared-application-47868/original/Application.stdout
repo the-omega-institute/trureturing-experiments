@@ -1,0 +1,3 @@
+'Roadmap45.SharedApplicationP1.term_exact' depends on axioms: [propext]
+'Roadmap45.SharedApplicationP1.fixed_wire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.SharedApplicationP1.fixed_request' depends on axioms: [propext, Classical.choice, Quot.sound]

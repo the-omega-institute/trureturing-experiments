@@ -1,0 +1,4 @@
+'D5.S0.Rewriting.P4Radix.Digits.head_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4Radix.Digits.push_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4Radix.Digits.pack_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D5.S0.Rewriting.P4Radix.Digits.push_input_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

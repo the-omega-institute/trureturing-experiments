@@ -1,0 +1,2 @@
+'Roadmap45.IndexedTapeBlock.read_digit_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.IndexedTapeBlock.write_digit_correct' depends on axioms: [propext, Classical.choice, Quot.sound]

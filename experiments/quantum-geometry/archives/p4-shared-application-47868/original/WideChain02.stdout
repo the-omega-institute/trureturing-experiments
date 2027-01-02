@@ -1,0 +1,13 @@
+input=471647534198907645832589251453767056469902979888744293814132483121707039 passedFuel=(some 222529) sampledTicks=160 budgetBits=4097 start=true
+tick=1 q=1 op=6 before=0 L=0 R=61 bits=809 ns=3121702895 exact=true
+tick=2 q=2 op=11 before=1 L=1 R=60 bits=1867 ns=3169092039 exact=true
+tick=66 q=6 op=11 before=5 L=64 R=0 bits=2047 ns=6302528833 exact=true
+tick=67 q=7 op=11 before=6 L=65 R=0 bits=2048 ns=6351592070 exact=true
+tick=68 q=8 op=11 before=7 L=66 R=0 bits=2048 ns=6404848044 exact=true
+  complete L=[3, 3, 3, 3, 3, 2, 1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 2, 2, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3] R=[]
+tick=80 q=12 op=7 before=12 L=60 R=9 bits=1788 ns=7035930586 exact=true
+tick=96 q=12 op=5 before=12 L=44 R=25 bits=1788 ns=7994457162 exact=true
+tick=128 q=12 op=5 before=12 L=12 R=57 bits=1788 ns=9889507776 exact=true
+tick=160 q=16 op=9 before=16 L=17 R=53 bits=1787 ns=11541653050 exact=true
+  complete L=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 0] R=[1, 1, 2, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 2, 2, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 1, 2, 3, 3, 3, 3, 3, 3, 3, 3]
+verified all 160 chained ticks; source opcodes=#[6, 11, 10, 9, 3, 7, 5, 8]

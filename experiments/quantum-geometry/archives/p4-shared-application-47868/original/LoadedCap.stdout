@@ -1,0 +1,7 @@
+'Roadmap45.LoadedCap.packed_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.LoadedCap.load_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.LoadedCap.loaded_for_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.LoadedCap.bounded_for_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.LoadedCap.from_fuel_producer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.LoadedCap.packed_by_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.LoadedCap.replay_entry_below' depends on axioms: [propext, Classical.choice, Quot.sound]

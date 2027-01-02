@@ -1,0 +1,2 @@
+'Roadmap45.IndexedWindow.front_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.IndexedWindow.write_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

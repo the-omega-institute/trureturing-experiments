@@ -1,0 +1,2 @@
+'Roadmap45.IndexedWindow.L2Input.load_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.IndexedWindow.L2Input.with_fuel_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
