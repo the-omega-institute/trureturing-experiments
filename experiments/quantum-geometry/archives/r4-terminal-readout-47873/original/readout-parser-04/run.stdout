@@ -1,0 +1,2 @@
+'Roadmap45.ReadoutWork.inspectWordTerminal_result' depends on axioms: [propext, Quot.sound]
+'Roadmap45.ReadoutWork.inspectWordTerminal_le' depends on axioms: [propext, Classical.choice, Quot.sound]
