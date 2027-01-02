@@ -1,0 +1,11 @@
+fresh output
+complete D5 donor
+mathlib
+batteries
+Qq
+aesop
+proofwidgets
+importGraph
+LeanSearchClient
+plausible
+Lean toolchain (appended by Lean)
