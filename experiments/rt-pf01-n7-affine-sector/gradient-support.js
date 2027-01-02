@@ -1,0 +1,11 @@
+const ck=x=>{if(!x)throw Error("assert")},pop=x=>{let c=0;while(x){x&=x-1;c++}return c};
+function rank(A){A=A.map(a=>a.map(BigInt));let r=0;const abs=x=>x<0n?-x:x,gcd=(a,b)=>{a=abs(a);b=abs(b);while(b)[a,b]=[b,a%b];return a};for(let j=0;j<A[0].length&&r<A.length;j++){let i=r;while(i<A.length&&!A[i][j])i++;if(i===A.length)continue;[A[r],A[i]]=[A[i],A[r]];for(let i=r+1;i<A.length;i++)if(A[i][j]){let a=A[r][j],b=A[i][j],g=gcd(a,b);a/=g;b/=g;let d=0n;for(let k=j;k<A[i].length;k++){A[i][k]=a*A[i][k]-b*A[r][k];d=gcd(d,A[i][k])}if(d>1n)for(let k=j;k<A[i].length;k++)A[i][k]/=d}r++}return r}
+let mon=[];function gen(a,m){if(a.length===6){mon.push([...a,m]);return}for(let i=0;i<=m;i++)gen([...a,i],m-i)}gen([],4);let T=Array.from({length:128},(_,x)=>x).filter(x=>pop(x)===3),P=Array.from({length:128},(_,x)=>x).filter(x=>pop(x)===2);
+let G=[],C=[];for(let I of T){let g=Array.from({length:7},(_,i)=>mon.map(e=>e[i]&&e.every((v,j)=>(I>>j&1)||v===(i===j?1:0))?e[i]:0));G.push(...g);let o=[];for(let i=0;i<7;i++)if(I>>i&1)C.push(g[i]);else o.push(i);for(let i of o.slice(1))C.push(g[i].map((x,j)=>x-g[o[0]][j]))}
+ck(rank(G)===175&&rank(C)===154);ck(rank(T.map(t=>P.map(p=>+(p&t)===p?1:0)))===21);
+let I=7,A=[0,1,2],B=[3,4,5,6],cubes=[];
+for(let a of B)for(let b of B)for(let c of B)if(a!==b&&a!==c&&b!==c){let X=[a,b,c],o=[];for(let mask of [1,2,4,7]){let z=I;for(let i=0;i<3;i++)if(mask>>i&1)z^=(1<<A[i])|(1<<X[i]);o.push(z)}cubes.push(o)}
+let eligible=T.filter(x=>cubes.some(c=>c.includes(x)));ck(eligible.length===16&&cubes.length===24);ck(eligible.every(x=>cubes.filter(c=>c.includes(x)).length===6));let out=[];
+for(let i=0;i<eligible.length;i++)for(let j=i+1;j<eligible.length;j++)for(let k=j+1;k<eligible.length;k++)for(let l=k+1;l<eligible.length;l++){let S=[eligible[i],eligible[j],eligible[k],eligible[l]];if(cubes.every(c=>c.some(x=>S.includes(x))))out.push([I,...S])}
+ck(out.length===8);let star=0,other=0;for(let S of out){let s=S.reduce((x,y)=>x&y,127);if(pop(s)===2){star++;ck(T.filter(t=>(t&s)===s).every(t=>S.includes(t)))}else{other++;ck(Array.from({length:128},(_,h)=>h).some(h=>pop(h)===4&&S.includes(127^h)&&T.filter(t=>(t&h)===t).every(t=>S.includes(t))))}}ck(star===3&&other===5);
+console.log("PASS exact ranks",175,154,21,"cube",24,16,"minimal patterns",star,other);
