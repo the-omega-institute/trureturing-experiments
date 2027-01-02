@@ -1,0 +1,4 @@
+'Roadmap45.SCopyMovement.first_home' depends on axioms: [propext, Quot.sound]
+'Roadmap45.SCopyMovement.finalTape_exact' depends on axioms: [propext, Quot.sound]
+'Roadmap45.SCopyMovement.full_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.SCopyMovement.resource_profile' depends on axioms: [propext, Classical.choice, Quot.sound]

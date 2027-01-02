@@ -1,0 +1,4 @@
+'Roadmap45.R4SCopy.PairChecked.accepted' depends on axioms: [propext, Quot.sound]
+'Roadmap45.R4SCopy.PairChecked.check_short_one' depends on axioms: [propext, Quot.sound]
+'Roadmap45.R4SCopy.PairChecked.normalize_short_one' depends on axioms: [propext, Quot.sound]
+'Roadmap45.R4SCopy.PairChecked.outer_result' depends on axioms: [propext, Classical.choice, Quot.sound]

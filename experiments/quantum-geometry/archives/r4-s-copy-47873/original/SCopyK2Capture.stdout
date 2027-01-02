@@ -1,0 +1,3 @@
+'Roadmap45.R4SCopy.K2Capture.k2_contents' depends on axioms: [propext]
+'Roadmap45.R4SCopy.K2Capture.n2_contents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.R4SCopy.K2Capture.combine_captured' depends on axioms: [propext, Quot.sound]

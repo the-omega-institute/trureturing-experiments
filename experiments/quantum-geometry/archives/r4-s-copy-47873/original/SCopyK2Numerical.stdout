@@ -1,0 +1,2 @@
+'Roadmap45.R4SCopy.K2Long.read_from_profile' depends on axioms: [propext, Quot.sound]
+'Roadmap45.R4SCopy.K2Long.compile_from_profile' depends on axioms: [propext, Classical.choice, Quot.sound]

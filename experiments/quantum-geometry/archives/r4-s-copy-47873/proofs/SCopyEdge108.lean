@@ -1,0 +1,15 @@
+import SCopyK2Pages
+import SCopyPackedPath
+
+set_option autoImplicit false
+set_option maxRecDepth 8192
+
+namespace Roadmap45.R4SCopy.K2Long
+open Roadmap45.PackedReplay
+open Roadmap45.IdentityCertificate (checker)
+def p221184 : Result := .inr ⟨67, ⟨10571713924413100044110325772492271754185846262535918212089430147866968188823368065986907716431731029, 633794592454106619204307604821⟩⟩
+def p223232 : Result := .inr ⟨133, ⟨1724590983308118642939530547390538915972470374, 33025182930429262962627368438831611589843865563872303232517966280960246348226261260697⟩⟩
+
+theorem edge108 : stages (checker.states+1) pages [11] p221184 = some p223232 := by decide +kernel
+
+end Roadmap45.R4SCopy.K2Long

@@ -1,0 +1,6 @@
+'Roadmap45.R4SCopy.PairChecked.checking_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.R4SCopy.PairChecked.normalizing_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.R4SCopy.PairChecked.accepted_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.R4SCopy.PairChecked.short_check_fault' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.R4SCopy.PairChecked.short_normalize_fault' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.R4SCopy.PairChecked.original_six_state_accepts' depends on axioms: [propext, Classical.choice, Quot.sound]

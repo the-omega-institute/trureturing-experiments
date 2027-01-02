@@ -1,0 +1,5 @@
+SCopyEndpoint.lean:56:0: warning: Definition `profile_of_endpoint` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+'Roadmap45.R4SCopy.Endpoint.profile_of_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.R4SCopy.Endpoint.actual_load_size' depends on axioms: [propext, Classical.choice, Quot.sound]

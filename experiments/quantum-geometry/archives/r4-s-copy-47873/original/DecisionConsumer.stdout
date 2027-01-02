@@ -1,0 +1,12 @@
+(false, true)
+'N3DecisionConsumer.search_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N3DecisionConsumer.search_false_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N3DecisionConsumer.false_request_reports_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N3DecisionConsumer.extractedRequest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N3DecisionConsumer.extracted_term_replays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N3DecisionConsumer.search_true_extracts_request' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N3DecisionConsumer.empty_atom_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N3DecisionConsumer.empty_identity_accepting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N3DecisionConsumer.rejected_submission_and_accepting_request' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

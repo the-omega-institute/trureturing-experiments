@@ -1,0 +1,6 @@
+SCopyRowsAt3968.lean:11:0: warning: Definition `prefix32` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+SCopyRowsAt3968.lean:14:0: warning: Definition `prefix40` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`

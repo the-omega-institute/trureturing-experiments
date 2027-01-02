@@ -1,0 +1,3 @@
+'Roadmap45.SCopyMovement.all_transfers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.SCopyMovement.s_copy_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roadmap45.SCopyMovement.s_copy_resources' depends on axioms: [propext, Classical.choice, Quot.sound]

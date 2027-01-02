@@ -1,0 +1,9 @@
+ExactPop.lean:92:15: warning: This simp argument is unused:
+  List.length_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.length_reverse]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Roadmap45.SCopyMovement.pop_bit_region' depends on axioms: [propext, Quot.sound]
+'Roadmap45.SCopyMovement.pop_bit_home' depends on axioms: [propext, Quot.sound]
